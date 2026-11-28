@@ -1,0 +1,408 @@
+# Adding CBSE PYQs to the Test Builder — runbook
+
+First done for **Class 12 Accountancy, CBSE 2026** (papers 67/4/3, 67/2/3, 67/5/1, 67/3/1, 67/5/2;
+228 questions × English + Hindi = 456 rows, loaded 28 Nov 2026). Use this for the next subject, year or batch of
+papers. Section 9 has a ready-to-paste prompt for Claude Code.
+
+---
+
+## 1. How it fits together
+
+```
+board paper PDFs (bilingual)
+        │  scripts/pyq_extract.py   — Gemini reads each PDF in 4 calls (by question range)
+        ▼
+data/pyq/<subject>_<class>_<year>/<67_4_3>.json   ← REVIEW / FIX BY HAND HERE
+        │  scripts/pyq_load.py      — checks, merges repeats across sets, dry run by default
+        ▼
+Supabase: public.ncert_questions   (source='pyq', one English row + one Hindi row per question)
+        │  GET /test-generator/ncert-questions, /ncert-question-stats   (filters: source, language, year,
+        ▼                                                                difficulty, marks, sort)
+Frontend (a4ai): Test Builder — All · NCERT · PYQ toggle, English / हिंदी / Both, year, PYQ badges
+                 Practice — stays NCERT-only (source=ncert) until PYQ answer keys are reviewed
+```
+
+PYQs live in the same table as the textbook questions, so a PYQ id works everywhere a question id works
+(builder, saved papers, by-ids, export).
+
+### Files
+
+| Repo | File | Role |
+|---|---|---|
+| backend | `migrations/37_ncert_pyq.sql` (+ `_rollback`) | adds `source`, `language`, `pyq_year`, `pyq_exam`, `pyq_papers`, `pair_id` — **already applied** |
+| backend | `scripts/pyq_extract.py` | PDF → JSON. Holds `CHAPTERS` (per subject/class), `RANGES`, the Gemini prompt |
+| backend | `scripts/pyq_load.py` | JSON → DB. All checks; `--apply` to write |
+| backend | `app/services/ncert_library.py` | filters, sort, stats facets for the endpoints |
+| backend | `app/api/v1/endpoints/test_generator.py` | endpoints; probes for the migration columns |
+| backend | `app/services/ncert_dedupe.py` | read-time dedupe never merges PYQ↔NCERT or en↔hi |
+| backend | `tests/unit/test_ncert_library_pyq.py` | 27 tests |
+| frontend | `src/lib/ncert/builderQuery.ts`, `src/pages/TestBuilderPage.tsx` | builder filters, badges, Hindi font |
+| frontend | `src/lib/practiceApi.ts` | practice asks for `source=ncert` |
+
+### Row shape (what the loader writes)
+
+| column | value |
+|---|---|
+| `source` | `'pyq'` |
+| `language` | `'en'` or `'hi'` (textbook rows are NULL = English) |
+| `pair_id` | `pyq-<sha1>` — same on the en and hi row of one question |
+| `pyq_year`, `pyq_exam` | `2026`, `'CBSE'` |
+| `pyq_papers` | every Q.P. code the question appeared in, e.g. `{67/5/1,67/5/2}` |
+| `question_number` | as printed, choices split: `7(a)`, `7(b)` |
+| `section` | `CBSE 2026` or `CBSE 2026 · Part B Option II` |
+| `chapter` | **exact** NCERT chapter name already in the table (or a new PYQ-only chapter) |
+| `question_type` | `mcq` / `short_answer` / `long_answer` / `case_study` |
+| `options` | JSON list `["A. …", "B. …"]` like textbook rows |
+| `quality_status` | NULL (visible). Never set `quality_rank` — it is a generated column |
+
+---
+
+## 2. Before you start (checklist)
+
+- [ ] PDFs named like `67_4_3_Accountancy_cl12.pdf` or `67-4-3_Accountancy.pdf` (the Q.P. code is read from the
+      first three numbers).
+- [ ] Backend `.env` has ingestion keys for Gemini: `PYQ_GEMINI_API_KEYS=key1,key2` or the rotation keys
+      `GEMINI_API_KEY_2…_9`. The extractor never uses `GEMINI_API_KEY` / `CHECKER_GEMINI_API_KEY` — the live app
+      does, and one bulk read can spend their daily quota (the free tier is 20 requests per model per day).
+- [ ] A **real** `SUPABASE_SERVICE_KEY` (service_role). The anon key cannot write to `ncert_questions` (migration 27).
+- [ ] No SQL to run: migration 37 is already applied (28 Nov 2026). A new year or subject only needs the loader.
+- [ ] Always use the venv: `.venv/bin/python …`. Plain `python` is the system interpreter (no httpx, etc.).
+- [ ] Work on a branch; do not push until reviewed.
+
+---
+
+## 3. New subject or class? Prepare the script (skip for more papers of Accountancy 12)
+
+### 3a. Chapter list — names must match the DB exactly
+
+```sql
+-- Supabase SQL editor
+select chapter, count(*) from ncert_questions
+where class_grade = '12' and subject = 'Economics' and source = 'ncert'
+group by chapter order by chapter;
+```
+
+Add an entry to `CHAPTERS` in `scripts/pyq_extract.py`, keyed `("<subject lower>", "<class>")`:
+each exact chapter name → a short list of topic hints (syllabus units that belong to it). Add PYQ-only chapters
+(e.g. "Computerised Accounting") if the paper has an option the textbook rows don't cover. Watch for odd
+spellings in the DB (e.g. `RetirementDeath` with no slash, en dash `–`) — copy them, don't retype.
+
+### 3b. Paper structure
+
+`RANGES = [(1, 16), (17, 22), (23, 26), (27, 34)]` and the prompt rules (Part A / Part B Option I / II, 27–34)
+are **Accountancy-2026 specific**. For another paper:
+
+- Read one PDF and note: total questions, sections, which questions have internal choice, whether there are
+  alternative options (like Accountancy Part B), case-based questions, marks per section.
+- A passage shared by two numbered MCQs ("Read the following hypothetical situation and answer question numbers
+  5 and 6" — Accountancy 2024) is copied into the start of each question's text, so each stands alone in a test.
+  The prompt already has this rule; check it in review.
+- Set `RANGES` so each call returns ≈ 8–20 questions (long-answer ranges smaller — one reply must fit in the
+  output limit).
+- Edit the `part` enum and the prompt rules in `prompt()` to the paper's sections. Keep the rules about
+  copying exactly (no translation), `7(a)`/`7(b)` for OR choices, markdown tables, answer format.
+- If `part` values change, update the `B-II` → section text in `pyq_load.build_rows`.
+
+### 3c. Run the tests
+
+```bash
+cd ~/RAG/test-generator-backend
+.venv/bin/python -m pytest -q tests/unit/test_ncert_library_pyq.py
+```
+
+---
+
+## 4. Extract (PDF → JSON)
+
+```bash
+cd ~/RAG/test-generator-backend
+D=~/Downloads/Accountancy/Accountancy
+.venv/bin/python scripts/pyq_extract.py --subject Accountancy --class 12 --year 2026 $D/67_1_1_Accountancy_cl12.pdf
+```
+
+- One JSON per paper in `data/pyq/accountancy_12_2026/`. Existing files are **skipped** (your edits are safe);
+  `--force` re-reads.
+- Each call can take 1–13 minutes. Several papers can run in parallel as separate processes:
+  ```bash
+  for p in 67_1_1 67_1_2 67_1_3; do
+    .venv/bin/python scripts/pyq_extract.py --subject Accountancy --class 12 --year 2026 \
+      $D/${p}_Accountancy_cl12.pdf > /tmp/extract_$p.log 2>&1 &
+  done; wait; tail -n 3 /tmp/extract_*.log
+  ```
+- Log line per call: `67/4/3 Q23-26: 6 questions in 61s (21 outside the range dropped)` — the drop is normal.
+- 503 "high demand": the script retries 8× with growing waits. If it still fails, re-run that paper — finished
+  ranges are kept in `<code>.partial.json` and not read again (the loader ignores partial files).
+- 429 "exceeded your current quota" with a `PerDay` quota: that key + model is spent for the day; the script moves
+  to the next key, then the fallback model, and stops when all are spent. Re-run after the reset (~13:30 IST);
+  finished ranges are kept. A per-minute 429 is just retried.
+- 402 "prepayment credits are depleted": that key's project has no prepaid credit; the script drops the key (all
+  models) and moves to the next one.
+- Another year = another folder: `--year 2025` writes `data/pyq/accountancy_12_2025/`. The same Q.P. code (67/2/3)
+  exists every year; `pair_id` includes the year, so years never merge or overwrite each other.
+
+Expected count for Accountancy: ~56–58 entries per paper (34 numbers + OR choices split + both Part B options).
+
+---
+
+## 5. Review the JSON (the step that prevents NCERT-style mess)
+
+Quick table of a paper:
+
+```bash
+.venv/bin/python - <<'EOF'
+import json, re
+qs = json.load(open("data/pyq/accountancy_12_2026/67_4_3.json"))["questions"]
+for q in qs:
+    print(f'{q["question_number"]:6} {q["part"]:4} {q["question_type"]:12} {q["marks"]:2} {q["difficulty"]:6} '
+          f'{q["chapter"][:38]:38} deva={bool(re.search("[ऀ-ॿ]", q["hi"]["text"]))} '
+          f'opts={len(q["en"]["options"])}/{len(q["hi"]["options"])} ans={q["answer"][:35]!r}')
+EOF
+```
+
+Check, against the PDF:
+
+- [ ] Every question number present; OR choices split (`9(a)`, `9(b)`); both Part B options present.
+- [ ] Numbers/amounts exact (₹ 2,10,000 vs 2,01,000) — a misread number is the one thing no check catches.
+- [ ] Tables (balance sheets) present as markdown and complete.
+- [ ] Hindi is the printed Hindi (not a translation), MCQs have 4 options in both languages.
+- [ ] Chapter is right (goodwill / change in ratio → Admission chapter; retirement/death → RetirementDeath).
+- [ ] Marks as printed; difficulty sensible.
+- [ ] **Answer keys** are written by Gemini and can be wrong (e.g. 67/4/3 Q25(a): goodwill premium debited to
+      Raghav's capital changes the capital base). Correct them or leave a note; teachers see them in the builder.
+
+Edit the JSON directly. Re-loading after an edit is safe (section 7).
+
+---
+
+## 6. Dry run, then load
+
+```bash
+.venv/bin/python scripts/pyq_load.py data/pyq/accountancy_12_2026            # dry run
+.venv/bin/python scripts/pyq_load.py data/pyq/accountancy_12_2026 --apply    # write
+```
+
+Dry run prints counts by chapter / marks / type / difficulty, "in more than one set", any **errors** (nothing is
+written if there is one) and **warnings** (near-identical questions not merged — usually a transcription
+difference; make the JSON match). `--apply` prints `updated N, inserted N, hid N`.
+
+Load a folder with all papers of the year together; re-running with more papers added is fine.
+
+### Verify
+
+```bash
+curl -s "http://127.0.0.1:8000/api/v1/test-generator/ncert-question-stats?subject=Accountancy&class_grade=12" \
+  | python3 -m json.tool | head -40          # facets.sources has pyq; chapters have "pyq" counts
+```
+
+Or in the Supabase SQL editor (read-only):
+
+```sql
+select pyq_year, language, count(*) filter (where quality_status is null) as visible, count(*) as total
+from ncert_questions
+where source = 'pyq' and subject = 'Accountancy' and class_grade = '12'
+group by 1, 2 order by 1 desc, 2;
+```
+
+Then the builder (hard refresh, Ctrl+Shift+R): PYQ toggle, हिंदी, year, "PYQ n" chips, PYQ badge with paper codes.
+The year list, the badge year and the "Newest year" sort come from the data — a new year needs no frontend change.
+The backend notices new columns within a minute; restart it if the toggle doesn't show.
+
+---
+
+## 7. Edge cases the loader handles (and what it doesn't)
+
+| Case | Handling |
+|---|---|
+| Same question in several sets | stored once; `pyq_papers` lists every set; number from the lowest set code |
+| Same question, options shuffled between sets | merged (options compared as a set) |
+| Sets disagree on marks / chapter / type for a merged question | **error**, load stops |
+| Merged MCQ whose sets' answers pick different options | **error** — one answer key is wrong |
+| Same printed question copied slightly differently (comma, word) | **warning** — fix JSON so they merge |
+| Same template, different names/figures | not flagged (different numbers ⇒ different question) |
+| Model returns questions outside the asked range / twice | extractor drops them; a number twice in one paper is an **error** |
+| English text edited after a load | new `pair_id`; `--apply` hides the old row (`quality_status='duplicate'`), never deletes — saved papers keep working |
+| A later load of other papers (other folder) | rows from papers not in that load are untouched |
+| Re-running `--apply` | updates rows in place (same ids) |
+| PYQ vs textbook / English vs Hindi at read time | never merged by `dedupe_ncert_rows` |
+| Hindi rows in NCERT-only screens | default `language=en`; Practice asks `source=ncert` |
+| **Not caught:** a misread number, or a wrong answer key on a question in only one set | human review (section 5) |
+
+---
+
+## 8. Troubleshooting (all seen on the first run)
+
+| Symptom | Cause / fix |
+|---|---|
+| `ModuleNotFoundError: No module named 'httpx'` when starting the backend | started with system Python. Use `.venv/bin/python -m uvicorn app.main:app --reload` |
+| `cannot insert a non-DEFAULT value into column "quality_rank"` | generated column — the loader must not send it (fixed) |
+| `row-level security` / `42501` on `--apply` | `SUPABASE_SERVICE_KEY` is the anon key; put the service_role key in `.env` |
+| `SUPABASE_SERVICE_KEY is identical to the anon key` warning | config smell; set a real `SUPABASE_ANON_KEY` separately |
+| Gemini `HTTP 503 high demand` | transient; script retries, else re-run the paper (finished ranges are kept) |
+| Gemini `HTTP 429 … exceeded your current quota` | daily free-tier quota (20/model/day) spent on every PYQ key; add a key to `PYQ_GEMINI_API_KEYS` or re-run after ~13:30 IST |
+| Gemini `HTTP 402 … prepayment credits are depleted` | that key's AI Studio project is out of credit; the script skips the key. Top it up or remove it from `PYQ_GEMINI_API_KEYS` |
+| A call returns 20+ questions for a 4-question range | model repeated another part; dropped automatically |
+| Builder shows no PYQ controls | no PYQ rows for that class+subject, the frontend points at a backend without this code, or stale cache (hard refresh) |
+| Vite overlay `Unexpected token div. Expected jsx identifier` | the dev tagger breaks generic JSX `<Comp<T>>`; write `<Comp …>` and let TS infer |
+
+Rollback (deletes all PYQ rows and the columns): `migrations/37_ncert_pyq_rollback.sql`. To remove one batch only:
+`delete from ncert_questions where source='pyq' and pyq_year=2026 and subject='Accountancy' and class_grade='12';`
+
+### Known gaps / follow-ups
+
+- Hindi text in the **PDF export**: ReportLab has no Devanagari shaping (needs a Devanagari font + uharfbuzz).
+- Export payload doesn't carry PYQ fields (year, paper codes) yet.
+- Answer keys unreviewed → Practice is NCERT-only until they are.
+- 10 more Accountancy 2026 papers on disk (67/1/x, 67/2/1–2, 67/3/2–3, 67/4/1–2, 67/5/3).
+
+---
+
+## 9. Prompt for Claude Code (paste next time)
+
+Fill in the `<…>` fields in **Batch** and delete the ones that don't apply. Run it from the repo root (`RAG/`), in the
+backend folder. The frontend needs no change for a new subject, class or year: the year / language / difficulty
+/ marks filters and sorts are built from the data.
+
+```text
+Add CBSE previous-year questions (PYQs) to the Test Builder question library.
+
+Read first, in full, before doing anything else:
+- test-generator-backend/docs/pyq-ingestion.md (this runbook; follow it exactly)
+- test-generator-backend/scripts/pyq_extract.py and scripts/pyq_load.py
+- test-generator-backend/tests/unit/test_ncert_library_pyq.py
+Then summarise in 5 lines what the pipeline does, so I know you have read it.
+
+## Batch
+- Subject: <Economics>            (as stored in ncert_questions.subject, exact case)
+- Class: <12>
+- Exam: CBSE
+- Year: <2024>                    (the year the board exam was SAT, not the "year ended 31 March" in questions)
+- PDFs: <~/Downloads/ECONOMICS 24/>  (one folder; files named like 58_1_1_Economics.pdf or 58-1-1_….pdf —
+        the Q.P. code is read from the first three numbers)
+- Sets to load: <all in the folder | only 58/1/1, 58/2/1, …>
+- Official CBSE marking scheme PDFs: <path, or "none">
+- Branch: <add/pyq-economics-2024> — create it from the current branch if missing; commit locally, do NOT push.
+
+## Ground rules (non-negotiable)
+- Use .venv/bin/python for everything. Never plain `python`.
+- Gemini keys: only PYQ_GEMINI_API_KEYS / GEMINI_API_KEY_2…9 (pyq_keys()). Never GEMINI_API_KEY or
+  CHECKER_GEMINI_API_KEY — the live app uses them. Never print a key; report key counts only.
+- Supabase: read-only SELECTs are fine. The ONLY write allowed is `pyq_load.py --apply`, and only after I say
+  "apply". No UPDATE/DELETE/INSERT by hand, no migrations — migration 37 is already applied.
+- Never translate. English and Hindi text are both copied as printed. If a paper is English-only, stop and tell
+  me (the loader expects both languages).
+- Never set quality_rank. Never delete rows. Never re-extract over a reviewed JSON (`--force`) without asking.
+- Fix data problems by editing the JSON, never by loosening a loader check.
+- Chapter names must match the DB byte for byte (en dashes, odd spellings like "RetirementDeath").
+- Do not edit the frontend.
+
+## Step 0 — Preflight (report, then continue)
+1. `git status`; create/switch to the branch. Note any uncommitted work you didn't make and leave it alone.
+2. Check .env has ingestion keys and a SUPABASE_SERVICE_KEY different from the anon key (print yes/no + counts).
+3. Run tests/unit/test_ncert_library_pyq.py — must be green before you change anything.
+4. For every PDF: page count and whether it has a text layer (`pdftotext file - | wc -c`; ~0 = scanned).
+   Scanned papers can still be extracted (Gemini reads images); for spot-checks you then read the page images.
+5. Does data/pyq/<subject>_<class>_<year>/ already exist? If yes, list it and ask before touching it.
+
+## Step 1 — Chapters (skip if CHAPTERS already has ("<subject lower>", "<class>"))
+- Read-only query for the exact chapter names:
+    select chapter, count(*) from ncert_questions
+    where class_grade = '<12>' and subject = '<Economics>' and source = 'ncert'
+    group by chapter order by chapter;
+- Add a CHAPTERS entry: each exact name → short topic hints (syllabus units / keywords that belong there).
+  Put hints on any chapter where the paper's topic name differs from the NCERT chapter title.
+- If the paper has a unit the textbook rows don't cover (e.g. a Part B option, a supplementary reader), add a
+  PYQ-only chapter and tell me its name.
+- Also look at 5 textbook rows of this subject (question_text, options, answer) and note how they write
+  formulas, fractions, units and chemical equations. PYQ text must use the same notation.
+
+## Step 2 — Paper structure (STOP and show me before extracting)
+Read one PDF end to end (the general instructions page AND the questions) and report:
+- total questions, sections/parts and their question numbers, marks per question, maximum marks
+- which questions have an internal choice ("(a) … OR (b) …")
+- alternative options for the whole section (like Accountancy Part B Option I / II) and their numbering
+- case-based / source-based questions: one question with sub-parts (→ ONE case_study row, marks = total)
+- a passage shared by separately numbered questions ("read … and answer questions 5 and 6") (→ separate
+  questions, passage copied at the start of each — the prompt has this rule; keep it)
+- assertion–reason, statement I/II, match-the-column, fill-in-the-blank
+- questions that depend on a figure, graph, map or circuit that text cannot carry
+- "for visually impaired candidates in lieu of Q.n" questions
+- anything else the current prompt rules don't cover
+Then propose, as a diff, the changes to: RANGES (≈8–20 questions per call, fewer for long answers, so one reply
+fits the output limit), the `part` enum in schema(), the rules in prompt(), and the section label in
+pyq_load.build_rows if `part` values change. Also say what you'll do with figure-dependent and visually-impaired
+questions (my default: keep figure questions only if they still make sense without the figure, otherwise drop
+them and list them; drop visually-impaired variants). Wait for my OK.
+After the change: add/adjust unit tests for any new `part` value or loader behaviour, run the tests.
+
+## Step 3 — Extract ONE paper, review it (STOP and show me)
+  .venv/bin/python scripts/pyq_extract.py --subject <Economics> --class <12> --year <2024> "<one PDF>"
+Run it in the background; calls take 1–13 min each. Progress is <code>.partial.json (stdout is buffered).
+Then show me:
+a) the per-question table from runbook section 5 (number, part, type, marks, difficulty, chapter, Devanagari
+   yes/no, option counts en/hi, answer start);
+b) completeness: every printed number present, OR choices split, every alternative option present; expected
+   count vs actual;
+c) MARKS CHECK: per part/option, sum the marks counting one side of each OR choice once; Part A + each option
+   must equal the printed maximum marks. Any mismatch = a misread mark or a missing/extra question;
+d) spot-check 4 questions against the PDF (text layer or page image): one with a table, one long numeric
+   question, one Hindi version, one shared-passage or case-based question. Quote both sides;
+e) ANSWER KEYS: solve every MCQ yourself, independently, before looking at Gemini's answer; list each
+   disagreement with your working. If marking-scheme PDFs were given, the official key wins — use it for every
+   question it covers and say which ones it changed. For long answers, check the key figures (final balances,
+   totals, ratios). Fix wrong keys in the JSON; if the printed question itself is flawed, keep the official
+   answer and add a one-line note in the answer;
+f) difficulty spread (easy/medium/hard). If it's nearly all one level, re-judge by the runbook's definition
+   (easy = recall or one step; medium = a few steps; hard = long multi-step or a common trap) and fix the JSON.
+If the prompt got something systematically wrong, fix the prompt and re-extract this paper with --force (it
+is not reviewed yet), then show the table again.
+
+## Step 4 — Extract the rest
+In parallel, at most one process per available key, logs to the scratchpad. On HTTP 402/429 the script rotates
+keys; if every key is spent, stop and tell me — finished ranges are kept in .partial.json, a re-run resumes.
+For each paper repeat 3(a)–(c) and 3(e)–(f) (spot-check (d) on one question per paper is enough). Give one
+summary table across papers: questions, marks check pass/fail, answer keys changed.
+
+## Step 5 — Dry run (STOP and ask before --apply)
+  .venv/bin/python scripts/pyq_load.py data/pyq/<subject>_<class>_<year>
+- Every error: fix in the JSON, re-run until clean.
+- Every near-identical warning: open both, say whether it's the same printed question (then make the texts
+  match so they merge) or truly different (leave it, say why).
+- Show the summary: questions per chapter, marks, type, difficulty, "in more than one set".
+- Run the unit tests again.
+- Then give me the exact apply command and wait:
+    .venv/bin/python scripts/pyq_load.py data/pyq/<subject>_<class>_<year> --apply
+
+## Step 6 — After I've applied
+1. Read-only checks in Supabase (give me the SQL and/or run it read-only):
+     -- rows per year and language (en and hi counts must be equal)
+     select pyq_year, language, count(*) from ncert_questions
+     where source='pyq' and subject='<Economics>' and class_grade='<12>'
+       and coalesce(quality_status,'') <> 'duplicate'
+     group by 1,2 order by 1,2;
+     -- every question has exactly one English and one Hindi row (must return 0 rows)
+     select pair_id, count(*) from ncert_questions
+     where source='pyq' and subject='<Economics>' and class_grade='<12>' and pyq_year=<2024>
+     group by pair_id having count(*) <> 2;
+     -- per chapter / marks / difficulty for this year
+     select chapter, marks, difficulty, count(*) from ncert_questions
+     where source='pyq' and language='en' and subject='<Economics>' and class_grade='<12>' and pyq_year=<2024>
+     group by 1,2,3 order by 1,2,3;
+2. Local backend (.venv/bin/python -m uvicorn app.main:app --reload), then:
+     curl -s "http://127.0.0.1:8000/api/v1/test-generator/ncert-question-stats?subject=<Economics>&class_grade=<12>&source=pyq"
+   Confirm facets.years has <2024>, facets.languages has en and hi, chapters carry pyq counts, and
+   /ncert-questions with sort=difficulty_asc, sort=marks_desc, sort=year_desc, year=<2024>, language=hi
+   each return what they say.
+3. Tell me what to click in the builder (hard refresh): PYQ toggle, हिंदी / Both, year <2024>, difficulty and
+   marks filters, sorts, PYQ badge with paper codes.
+4. Update the runbook: what you learned that the next person needs (new paper features, new troubleshooting
+   rows, Known gaps). Keep it short.
+5. Commit on the branch (data JSON + script/test/doc changes), message "PYQ: <Subject> <class> CBSE <year>
+   (<n> papers, <q> questions)". Do NOT push.
+
+## Final report
+- papers loaded, questions, rows (en + hi), per chapter
+- prompt/script changes and why
+- answer keys you changed (paper, number, old → new, reason) and any you're unsure about
+- dropped questions (figure-dependent, visually impaired) by number
+- anything left for a human to check
+```

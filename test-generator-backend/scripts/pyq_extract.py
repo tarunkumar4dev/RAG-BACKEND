@@ -8,7 +8,7 @@ One JSON per paper in data/pyq/<subject>_<class>_<year>/<paper code>.json (67_4_
 hand, then load with scripts/pyq_load.py. An existing JSON is skipped unless --force, so re-running never
 overwrites a file you corrected.
 
-Each paper is read by Gemini (CONTEST_IMPORT_MODELS, key CHECKER_GEMINI_API_KEY else GEMINI_API_KEY) in four
+Each paper is read by Gemini (CONTEST_IMPORT_MODELS; keys from pyq_keys: never the live app's keys) in four
 calls by question range, so one reply never runs out of output tokens. The papers are bilingual: every
 question comes back with its English and its Hindi version, both copied from the paper, never translated.
 Internal-choice questions ("7 (a) OR 7 (b)") become two questions, "7(a)" and "7(b)"; Part B has two options
@@ -129,6 +129,10 @@ Rules:
   Option I and "B-II" for Option II. Part A questions have part "A".
 - A case-based question with sub-questions (i)…(vi) is ONE question of type case_study with all sub-questions and
   their options inside the text; its marks are the total of the sub-questions.
+- A passage shared by separately numbered questions ("Read the following hypothetical situation and answer
+  question numbers 5 and 6") is NOT a case_study: keep each numbered question on its own (its own type and
+  marks), and start EACH one's text with the full passage (without the "Read the following … answer question
+  numbers …" line), then a blank line, then the question itself — every question must stand alone. Same in hi.
 - question_type: mcq (one-mark choice questions, including assertion–reason and statement I/II questions),
   short_answer (3 marks), long_answer (4 or 6 marks), case_study.
 - marks: as printed on the right margin.
@@ -145,7 +149,29 @@ Rules:
 """
 
 
-def call_gemini(pdf_b64: str, text: str, body_schema: dict, models: list, key: str) -> dict:
+_SPENT: set = set()  # (key index, model) whose daily quota is used up
+
+
+def pyq_keys() -> list:
+    """Ingestion keys only: PYQ_GEMINI_API_KEYS (comma-separated), else the rotation keys GEMINI_API_KEY_2…_9.
+    Never GEMINI_API_KEY / CHECKER_GEMINI_API_KEY: the live app uses them, and a bulk read can spend their daily
+    quota (the checker then waits until it resets)."""
+    if os.getenv("PYQ_GEMINI_API_KEYS"):
+        return [k.strip() for k in os.environ["PYQ_GEMINI_API_KEYS"].split(",") if k.strip()]
+    return [os.environ[f"GEMINI_API_KEY_{i}"] for i in range(2, 10) if os.getenv(f"GEMINI_API_KEY_{i}")]
+
+
+def daily_quota_spent(r: httpx.Response) -> bool:
+    if r.status_code != 429:
+        return False
+    try:
+        details = r.json().get("error", {}).get("details", [])
+    except ValueError:
+        return False
+    return any("PerDay" in (v.get("quotaId") or "") for d in details for v in d.get("violations", []))
+
+
+def call_gemini(pdf_b64: str, text: str, body_schema: dict, models: list, keys: list) -> dict:
     body = {
         "contents": [{"role": "user", "parts": [
             {"inlineData": {"mimeType": "application/pdf", "data": pdf_b64}}, {"text": text}]}],
@@ -157,12 +183,17 @@ def call_gemini(pdf_b64: str, text: str, body_schema: dict, models: list, key: s
     }
     last_error = None
     for attempt in range(8):
-        for model in models:
+        # best model on every key before the fallback model, so one paper is read by one model where possible
+        live = [(k, m) for m in models for k in range(len(keys)) if (k, m) not in _SPENT]
+        if not live:
+            raise RuntimeError(f"Gemini daily quota or prepaid credit used up on every PYQ key and model — re-run "
+                               f"after it resets or is topped up (finished ranges are kept). Last: {last_error}")
+        for k, model in live:
             try:
                 r = httpx.post(f"{API}/{model}:generateContent", json=body, timeout=600,
-                               headers={"x-goog-api-key": key})
+                               headers={"x-goog-api-key": keys[k]})
             except httpx.HTTPError as e:
-                last_error = f"{model}: {type(e).__name__}"
+                last_error = f"key {k + 1} {model}: {type(e).__name__}"
                 continue
             if r.status_code == 200:
                 data = r.json()
@@ -173,10 +204,18 @@ def call_gemini(pdf_b64: str, text: str, body_schema: dict, models: list, key: s
                     last_error = f"{model}: finishReason {cand.get('finishReason')}"
                     continue
                 return json.loads(reply)
-            last_error = f"{model}: HTTP {r.status_code} {r.text[:200]}"
+            last_error = f"key {k + 1} {model}: HTTP {r.status_code} {r.text[:200]}"
+            if daily_quota_spent(r):
+                _SPENT.add((k, model))
+                continue
+            if r.status_code == 402:  # the key's project has no prepaid credit left: no model on it will answer
+                _SPENT.update((k, m) for m in models)
+                continue
             if r.status_code not in (404, 429, 500, 503, 504):
                 raise RuntimeError(last_error)
-        time.sleep(min(30 * (attempt + 1), 180))  # 503 "high demand" spells last minutes
+        wait = min(30 * (attempt + 1), 180)  # 503 "high demand" spells last minutes
+        print(f"  round {attempt + 1}/8 failed ({last_error[:160]}); retrying in {wait}s", flush=True)
+        time.sleep(wait)
     raise RuntimeError(f"Gemini failed: {last_error}")
 
 
@@ -193,9 +232,9 @@ def in_range(questions: list, first: int, last: int, seen: set) -> list:
 
 
 def paper_code(pdf: Path) -> str:
-    m = re.match(r"(\d+)_(\d+)_(\d+)", pdf.name)
+    m = re.match(r"(\d+)[_-](\d+)[_-](\d+)", pdf.name)
     if not m:
-        raise SystemExit(f"{pdf.name}: expected a name like 67_4_3_Accountancy_cl12.pdf")
+        raise SystemExit(f"{pdf.name}: expected a name like 67_4_3_Accountancy_cl12.pdf or 67-4-3_Accountancy.pdf")
     return "/".join(m.groups())
 
 
@@ -212,9 +251,9 @@ def main() -> None:
     chapters = CHAPTERS.get((args.subject.lower(), args.class_grade))
     if not chapters:
         raise SystemExit(f"No chapter list for {args.subject} class {args.class_grade}: add it to CHAPTERS")
-    key = os.getenv("CHECKER_GEMINI_API_KEY") or os.getenv("GEMINI_API_KEY")
-    if not key:
-        raise SystemExit("Set CHECKER_GEMINI_API_KEY or GEMINI_API_KEY in .env")
+    keys = pyq_keys()
+    if not keys:
+        raise SystemExit("Set PYQ_GEMINI_API_KEYS (or the rotation keys GEMINI_API_KEY_2…) in .env")
     models = [m.strip() for m in os.getenv("CONTEST_IMPORT_MODELS", "gemini-3-flash-preview,gemini-3.8-flash")
               .split(",") if m.strip()]
     out_dir = DATA_DIR / f"{args.subject.lower()}_{args.class_grade}_{args.year}"
@@ -228,19 +267,29 @@ def main() -> None:
             print(f"{code}: {out.relative_to(ROOT)} exists, skipped (--force to redo)")
             continue
         pdf_b64 = base64.b64encode(pdf.read_bytes()).decode("ascii")
+        # finished ranges are kept here, so a failed call (quota, 503) does not redo the ones already read
+        partial = out.with_suffix(".partial.json")
+        done = json.loads(partial.read_text()) if partial.exists() else {}
         questions, seen = [], set()
         for first, last in RANGES:
+            if f"{first}-{last}" in done:
+                questions.extend(in_range(done[f"{first}-{last}"], first, last, seen))
+                print(f"{code} Q{first}-{last}: kept from an earlier run")
+                continue
             t = time.time()
-            reply = call_gemini(pdf_b64, prompt(first, last, chapters), body_schema, models, key)
+            reply = call_gemini(pdf_b64, prompt(first, last, chapters), body_schema, models, keys)
             got = reply.get("questions") or []
             kept = in_range(got, first, last, seen)
             print(f"{code} Q{first}-{last}: {len(kept)} questions in {time.time() - t:.0f}s"
                   + (f" ({len(got) - len(kept)} outside the range dropped)" if len(got) > len(kept) else ""))
             questions.extend(kept)
+            done[f"{first}-{last}"] = kept
+            partial.write_text(json.dumps(done, ensure_ascii=False))
         out.write_text(json.dumps({
             "exam": args.exam, "year": args.year, "subject": args.subject, "class_grade": args.class_grade,
             "paper": code, "source_pdf": pdf.name, "questions": questions,
         }, ensure_ascii=False, indent=1))
+        partial.unlink()
         print(f"{code}: {len(questions)} questions → {out.relative_to(ROOT)}")
 
 

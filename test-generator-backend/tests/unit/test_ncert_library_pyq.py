@@ -328,3 +328,62 @@ def test_loader_warns_about_near_identical_questions():
 def test_loader_clears_a_hidden_status_on_reload():
     rows, _ = pyq_load.build_rows([_paper("67/1/1", [_q("1", "Some question?")])])
     assert all(r["quality_status"] is None for r in rows)
+
+
+def test_extractor_never_uses_the_live_app_keys(monkeypatch):
+    import pyq_extract
+    for name in ("PYQ_GEMINI_API_KEYS", *(f"GEMINI_API_KEY_{i}" for i in range(2, 10))):
+        monkeypatch.delenv(name, raising=False)
+    monkeypatch.setenv("GEMINI_API_KEY", "live-app")
+    monkeypatch.setenv("CHECKER_GEMINI_API_KEY", "checker")
+    assert pyq_extract.pyq_keys() == []
+    monkeypatch.setenv("GEMINI_API_KEY_3", "rot3")
+    monkeypatch.setenv("GEMINI_API_KEY_2", "rot2")
+    assert pyq_extract.pyq_keys() == ["rot2", "rot3"]
+    monkeypatch.setenv("PYQ_GEMINI_API_KEYS", " a, b ")
+    assert pyq_extract.pyq_keys() == ["a", "b"]
+
+
+def test_extractor_rotates_past_a_spent_daily_quota(monkeypatch):
+    import httpx
+    import pyq_extract
+
+    def quota(kind):
+        return httpx.Response(429, json={"error": {"details": [{"violations": [{"quotaId": kind}]}]}})
+
+    calls = []
+
+    def post(url, json, timeout, headers):
+        calls.append((headers["x-goog-api-key"], url.rsplit("/", 1)[1].split(":")[0]))
+        if headers["x-goog-api-key"] == "k1":
+            return quota("GenerateRequestsPerDayPerProjectPerModel-FreeTier")
+        return httpx.Response(200, json={"candidates": [{"finishReason": "STOP",
+                                                         "content": {"parts": [{"text": '{"questions": []}'}]}}]})
+
+    monkeypatch.setattr(pyq_extract.httpx, "post", post)
+    monkeypatch.setattr(pyq_extract, "_SPENT", set())
+    assert pyq_extract.call_gemini("pdf", "prompt", {}, ["m1", "m2"], ["k1", "k2"]) == {"questions": []}
+    assert calls == [("k1", "m1"), ("k2", "m1")]  # best model on the next key, not the fallback model
+    assert pyq_extract.call_gemini("pdf", "prompt", {}, ["m1", "m2"], ["k1", "k2"]) == {"questions": []}
+    assert calls[2:] == [("k2", "m1")]  # the spent key is not asked again
+    assert not pyq_extract.daily_quota_spent(quota("GenerateRequestsPerMinutePerProjectPerModel-FreeTier"))
+
+
+def test_extractor_drops_a_key_without_prepaid_credit(monkeypatch):
+    import httpx
+    import pyq_extract
+
+    calls = []
+
+    def post(url, json, timeout, headers):
+        calls.append((headers["x-goog-api-key"], url.rsplit("/", 1)[1].split(":")[0]))
+        if headers["x-goog-api-key"] == "k1":
+            return httpx.Response(402, json={"error": {"code": 402, "message": "prepayment credits are depleted"}})
+        return httpx.Response(200, json={"candidates": [{"finishReason": "STOP",
+                                                         "content": {"parts": [{"text": '{"questions": []}'}]}}]})
+
+    monkeypatch.setattr(pyq_extract.httpx, "post", post)
+    monkeypatch.setattr(pyq_extract, "_SPENT", set())
+    assert pyq_extract.call_gemini("pdf", "prompt", {}, ["m1", "m2"], ["k1", "k2"]) == {"questions": []}
+    assert calls == [("k1", "m1"), ("k2", "m1")]
+    assert pyq_extract._SPENT == {(0, "m1"), (0, "m2")}  # no model is tried on that key again

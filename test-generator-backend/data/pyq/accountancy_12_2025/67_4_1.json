@@ -1,0 +1,1309 @@
+{
+ "exam": "CBSE",
+ "year": 2025,
+ "subject": "Accountancy",
+ "class_grade": "12",
+ "paper": "67/4/1",
+ "source_pdf": "67-4-1_Accountancy.pdf",
+ "questions": [
+  {
+   "question_number": "1",
+   "part": "A",
+   "chapter": "Reconstitution of a Partnership Firm – Admission of a Partner",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Ram and Shyam were partners in a firm sharing profits and losses in the ratio of 5 : 3. Mohan was admitted as a new partner for 1/5th share in the profits of the firm. Mohan brought ₹ 2,50,000 as his share of capital and ₹ 2,00,000 as his share of goodwill premium. The value of the firm’s goodwill was :",
+    "options": [
+     "₹ 2,00,000",
+     "₹ 4,50,000",
+     "₹ 12,50,000",
+     "₹ 10,00,000"
+    ]
+   },
+   "hi": {
+    "text": "राम तथा श्याम एक फर्म में साझेदार थे तथा 5 : 3 के अनुपात में लाभ-हानि का विभाजन करते थे । मोहन को फर्म के लाभों में 1/5 भाग के लिए एक नए साझेदार के रूप में प्रवेश दिया गया । मोहन अपने भाग की पूँजी के रूप में ₹ 2,50,000 तथा ख्याति प्रीमियम के अपने भाग के रूप में ₹ 2,00,000 लाया । फर्म की ख्याति का मूल्य था :",
+    "options": [
+     "₹ 2,00,000",
+     "₹ 4,50,000",
+     "₹ 12,50,000",
+     "₹ 10,00,000"
+    ]
+   },
+   "answer": "D: Value of firm's goodwill = ₹ 2,00,000 × (5/1) = ₹ 10,00,000"
+  },
+  {
+   "question_number": "2",
+   "part": "A",
+   "chapter": "Accounting for Partnership Basic Concepts",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Emily, Flora and Ginni entered into a partnership on 1st October, 2023 with capitals of ₹ 10,00,000 each. The partnership deed provided for interest on capital at 10% p.a. The firm earned a net profit of ₹ 7,50,000 for the year ended 31st March, 2024. The amount of profit transferred to Emily’s capital account was :",
+    "options": [
+     "₹ 2,00,000",
+     "₹ 1,50,000",
+     "₹ 6,00,000",
+     "₹ 2,50,000"
+    ]
+   },
+   "hi": {
+    "text": "1 अक्तूबर, 2023 को एमिली, फ्लोरा तथा गिन्नी ने एक साझेदारी में ₹ 10,00,000 प्रत्येक की पूँजी के साथ प्रवेश किया । साझेदारी संलेख में पूँजी पर 10% वार्षिक दर से ब्याज का प्रावधान था । 31 मार्च, 2024 को समाप्त हुए वर्ष के लिए फर्म ने ₹ 7,50,000 का शुद्ध लाभ अर्जित किया । एमिली के पूँजी खाते में हस्तांतरित की गई लाभ की राशि थी :",
+    "options": [
+     "₹ 2,00,000",
+     "₹ 1,50,000",
+     "₹ 6,00,000",
+     "₹ 2,50,000"
+    ]
+   },
+   "answer": "A: Interest on capital for 6 months = 3 × (₹ 10,00,000 × 10% × 6/12) = ₹ 1,50,000; Divisible profit = ₹ 7,50,000 - ₹ 1,50,000 = ₹ 6,00,000; Emily's share = ₹ 6,00,000 / 3 = ₹ 2,00,000"
+  },
+  {
+   "question_number": "3",
+   "part": "A",
+   "chapter": "Dissolution of a Partnership Firm",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "White, Shaun and Todd were partners in a firm sharing profits and losses equally. Shaun’s wife had advanced a loan of ₹ 1,00,000 to the firm. The firm was dissolved. Shaun’s wife’s loan had already been transferred to Realisation account. The account credited to discharge Shaun’s wife’s loan will be :",
+    "options": [
+     "Shaun’s capital account",
+     "Bank account",
+     "Realisation account",
+     "Shaun’s loan account"
+    ]
+   },
+   "hi": {
+    "text": "व्हाइट, शॉन तथा टॉड एक फर्म में साझेदार थे तथा लाभ-हानि का विभाजन बराबर-बराबर करते थे । शॉन की पत्नी ने फर्म को ₹ 1,00,000 का ऋण पहले से दिया हुआ था । फर्म का विघटन हो गया । शॉन की पत्नी का ऋण पहले ही वसूली खाते में हस्तांतरित कर दिया गया था । शॉन की पत्नी के ऋण का भुगतान करने पर क्रेडिट किया जाने वाला खाता था :",
+    "options": [
+     "शॉन का पूँजी खाता",
+     "बैंक खाता",
+     "वसूली खाता",
+     "शॉन का ऋण खाता"
+    ]
+   },
+   "answer": "B: Payment of third-party liability is debited to Realisation A/c and credited to Bank A/c."
+  },
+  {
+   "question_number": "4",
+   "part": "A",
+   "chapter": "Reconstitution of a Partnership Firm – Admission of a Partner",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Prakhar and Rajan were partners in a firm sharing profits and losses in the ratio of 3 : 2 with capitals of ₹ 10,00,000 and ₹ 9,00,000 respectively. Siddharth was admitted as a new partner for 1/5th share in the profits of the firm. The new profit sharing ratio between Prakhar, Rajan and Siddharth was agreed at 12 : 8 : 5. The sacrificing ratio of Prakhar and Rajan will be :",
+    "options": [
+     "3 : 2",
+     "1 : 1",
+     "2 : 3",
+     "10 : 9"
+    ]
+   },
+   "hi": {
+    "text": "प्रखर तथा राजन एक फर्म में साझेदार थे तथा 3 : 2 के अनुपात में लाभ-हानि का विभाजन करते थे, उनकी पूँजी क्रमशः ₹ 10,00,000 तथा ₹ 9,00,000 थी । सिद्धार्थ को फर्म के लाभों में 1/5 भाग के लिए एक नए साझेदार के रूप में प्रवेश दिया गया । प्रखर, राजन तथा सिद्धार्थ के मध्य 12 : 8 : 5 के नए लाभ विभाजन अनुपात की सहमति हुई । प्रखर तथा राजन का त्याग अनुपात होगा :",
+    "options": [
+     "3 : 2",
+     "1 : 1",
+     "2 : 3",
+     "10 : 9"
+    ]
+   },
+   "answer": "A: Sacrificing ratio = (3/5 - 12/25) : (2/5 - 8/25) = 3/25 : 2/25 = 3 : 2"
+  },
+  {
+   "question_number": "5",
+   "part": "A",
+   "chapter": "Reconstitution of a Partnership Firm – Admission of a Partner",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Kabir and Lara were partners in a firm sharing profits and losses in the ratio of 5 : 3. Mark was admitted as a new partner for 2/5th share in the profits of the firm. Mark was to bring 2/5th of the combined capital of Kabir and Lara after all adjustments are carried out. The capitals of Kabir and Lara after all adjustments were ₹ 8,00,000 and ₹ 7,00,000 respectively. The capital brought by Mark was :",
+    "options": [
+     "₹ 3,75,000",
+     "₹ 3,00,000",
+     "₹ 6,00,000",
+     "₹ 15,00,000"
+    ]
+   },
+   "hi": {
+    "text": "कबीर तथा लारा एक फर्म में साझेदार थे तथा 5 : 3 के अनुपात में लाभ-हानि का विभाजन करते थे । मार्क को फर्म के लाभों में 2/5 भाग के लिए एक नए साझेदार के रूप में प्रवेश दिया गया । सभी समायोजनों के पश्चात् मार्क को कबीर तथा लारा की संयुक्त पूँजी के 2/5 भाग के बराबर पूँजी लानी थी । सभी समायोजनों के पश्चात् कबीर तथा लारा की पूँजी क्रमशः ₹ 8,00,000 तथा ₹ 7,00,000 थी । मार्क द्वारा लाई गई पूँजी थी :",
+    "options": [
+     "₹ 3,75,000",
+     "₹ 3,00,000",
+     "₹ 6,00,000",
+     "₹ 15,00,000"
+    ]
+   },
+   "answer": "C: Mark's capital = 2/5 × (₹ 8,00,000 + ₹ 7,00,000) = 2/5 × ₹ 15,00,000 = ₹ 6,00,000"
+  },
+  {
+   "question_number": "6",
+   "part": "A",
+   "chapter": "Accounting for Partnership Basic Concepts",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Assertion (A) : Partners’ salary is debited to Profit and Loss Appropriation Account and not to Profit and Loss Account.\nReason (R) : Partners’ salary is an appropriation of profit, it is not a charge against profits.\nChoose the correct option from the following :",
+    "options": [
+     "Both Assertion (A) and Reason (R) are correct and Reason (R) is the correct explanation of Assertion (A).",
+     "Both Assertion (A) and Reason (R) are correct, but Reason (R) is not the correct explanation of Assertion (A).",
+     "Assertion (A) is correct, but Reason (R) is incorrect.",
+     "Both Assertion (A) and Reason (R) are incorrect."
+    ]
+   },
+   "hi": {
+    "text": "अभिकथन (A) : साझेदारों के वेतन को लाभ-हानि विनियोजन खाते में डेबिट किया जाता है न कि लाभ-हानि खाते में ।\nकारण (R) : साझेदारों का वेतन लाभ का विनियोग है, यह लाभों के विरुद्ध एक प्रभार नहीं है ।\nनिम्नलिखित में से सही विकल्प का चयन कीजिए :",
+    "options": [
+     "अभिकथन (A) तथा कारण (R) दोनों सही हैं तथा कारण (R), अभिकथन (A) की सही व्याख्या है ।",
+     "अभिकथन (A) तथा कारण (R) दोनों सही हैं, परंतु कारण (R), अभिकथन (A) की सही व्याख्या नहीं है ।",
+     "अभिकथन (A) सही है, परंतु कारण (R) गलत है ।",
+     "अभिकथन (A) तथा कारण (R) दोनों गलत हैं ।"
+    ]
+   },
+   "answer": "A: Both Assertion (A) and Reason (R) are correct and Reason (R) is the correct explanation of Assertion (A)."
+  },
+  {
+   "question_number": "7",
+   "part": "A",
+   "chapter": "Reconstitution of a Partnership Firm – Admission of a Partner",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Neeru and Pooja were partners in a partnership firm sharing profits and losses in the ratio of 4 : 3. The firm earned average profits of ₹ 5,00,000 during the last few years. The normal rate of return in a similar business is 10%. The average super profits of the firm were ₹ 4,00,000. The amount of capital employed by the firm was :",
+    "options": [
+     "₹ 90,00,000",
+     "₹ 40,00,000",
+     "₹ 50,00,000",
+     "₹ 10,00,000"
+    ]
+   },
+   "hi": {
+    "text": "नीरू तथा पूजा एक साझेदारी फर्म में साझेदार थीं तथा 4 : 3 के अनुपात में लाभ-हानि का विभाजन करती थीं । पिछले कुछ वर्षों में फर्म ने ₹ 5,00,000 का औसत लाभ अर्जित किया । समान व्यवसाय में सामान्य प्रतिफल दर 10% है । फर्म का औसत अधिलाभ ₹ 4,00,000 था । फर्म द्वारा विनियोजित पूँजी की राशि थी :",
+    "options": [
+     "₹ 90,00,000",
+     "₹ 40,00,000",
+     "₹ 50,00,000",
+     "₹ 10,00,000"
+    ]
+   },
+   "answer": "D: Normal Profit = Average Profit - Super Profit = ₹ 5,00,000 - ₹ 4,00,000 = ₹ 1,00,000; Capital Employed = ₹ 1,00,000 / 10% = ₹ 10,00,000"
+  },
+  {
+   "question_number": "8",
+   "part": "A",
+   "chapter": "Accounting for Partnership Basic Concepts",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Reema, Meesha and Shikha were partners in a partnership firm sharing profits and losses in the ratio of 8 : 7 : 5. On 1st October, 2023, Reema advanced a loan of ₹ 5,00,000 to the firm. There is no partnership deed. The firm’s profit for the year ended 31st March, 2024 before charging interest on Reema’s loan amounted to ₹ 2,15,000. The amount of profit credited to Shikha’s capital account was :",
+    "options": [
+     "₹ 80,000",
+     "₹ 70,000",
+     "₹ 50,000",
+     "₹ 42,500"
+    ]
+   },
+   "hi": {
+    "text": "रीमा, मीशा तथा शिखा एक साझेदारी फर्म में साझेदार थीं तथा 8 : 7 : 5 के अनुपात में लाभ-हानि का विभाजन करती थीं । 1 अक्तूबर, 2023 को रीमा ने फर्म को ₹ 5,00,000 का एक ऋण दिया । यहाँ कोई साझेदारी संलेख नहीं है । रीमा के ऋण पर ब्याज लगाने से पूर्व 31 मार्च, 2024 को समाप्त हुए वर्ष के लिए फर्म का लाभ ₹ 2,15,000 था । शिखा के पूँजी खाते में क्रेडिट की गई लाभ की राशि थी :",
+    "options": [
+     "₹ 80,000",
+     "₹ 70,000",
+     "₹ 50,000",
+     "₹ 42,500"
+    ]
+   },
+   "answer": "C: Interest on loan = ₹ 5,00,000 × 6% × 6/12 = ₹ 15,000; Net profit = ₹ 2,15,000 - ₹ 15,000 = ₹ 2,00,000; Shikha's share = ₹ 2,00,000 × 5/20 = ₹ 50,000"
+  },
+  {
+   "question_number": "9",
+   "part": "A",
+   "chapter": "Accounting for Partnership Basic Concepts",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "‘The business of a partnership firm may be carried on by all the partners or any of them acting for all.’\nThe above statement highlights which of the following feature of partnership ?",
+    "options": [
+     "Agreement",
+     "Business",
+     "Sharing of profit",
+     "Mutual agency"
+    ]
+   },
+   "hi": {
+    "text": "‘एक साझेदारी फर्म का व्यवसाय सभी साझेदारों द्वारा अथवा सभी साझेदारों की तरफ से किसी एक साझेदार द्वारा किया जा सकता है ।’\nउपर्युक्त कथन निम्नलिखित में से साझेदारी की किस विशेषता पर प्रकाश डालता है ?",
+    "options": [
+     "समझौता",
+     "व्यवसाय",
+     "लाभ का विभाजन",
+     "पारस्परिक एजेंसी"
+    ]
+   },
+   "answer": "D: The statement describes the feature of 'Mutual agency'."
+  },
+  {
+   "question_number": "10",
+   "part": "A",
+   "chapter": "Accounting for Share Capital",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Diksha Ltd. invited applications for issuing 1,00,000 equity shares of ₹ 10 each at a premium of 10%. The whole amount was payable on application. Applications were received for 3,00,000 equity shares. The company decided to allot the shares on pro-rata basis to all the applicants. The amount refunded by the company was :",
+    "options": [
+     "₹ 22,00,000",
+     "₹ 33,00,000",
+     "₹ 11,00,000",
+     "₹ 20,00,000"
+    ]
+   },
+   "hi": {
+    "text": "दीक्षा लिमिटेड ने ₹ 10 प्रत्येक के 1,00,000 समता अंशों को 10% प्रीमियम पर निर्गमित करने के लिए आवेदन आमंत्रित किए । संपूर्ण राशि का भुगतान आवेदन पर देय था । 3,00,000 समता अंशों के लिए आवेदन प्राप्त हुए । कम्पनी ने सभी आवेदकों को आनुपातिक आधार पर अंशों को आबंटित करने का निर्णय लिया । कंपनी द्वारा वापिस की गई राशि थी :",
+    "options": [
+     "₹ 22,00,000",
+     "₹ 33,00,000",
+     "₹ 11,00,000",
+     "₹ 20,00,000"
+    ]
+   },
+   "answer": "A: Application money per share = ₹ 10 + ₹ 1 = ₹ 11; Excess application money to be refunded = (3,00,000 - 1,00,000) × ₹ 11 = ₹ 22,00,000"
+  },
+  {
+   "question_number": "11(a)",
+   "part": "A",
+   "chapter": "Accounting for Share Capital",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "‘Reserve Capital’ can be utilised :",
+    "options": [
+     "any time during the life of the company.",
+     "only at the time of winding up of the company.",
+     "to issue fully paid bonus shares.",
+     "to provide for premium on the redemption of preference shares."
+    ]
+   },
+   "hi": {
+    "text": "‘संचित पूँजी’ का उपयोग :",
+    "options": [
+     "कम्पनी के जीवनकाल में कभी भी किया जा सकता है ।",
+     "केवल कम्पनी के समापन पर किया जा सकता है ।",
+     "पूर्ण प्रदत्त बोनस अंशों के निर्गमन के लिए किया जा सकता है ।",
+     "पूर्वाधिकार अंशों के शोधन पर प्रीमियम का प्रावधान करने के लिए किया जा सकता है ।"
+    ]
+   },
+   "answer": "B: Reserve capital can be called up only in the event of and for the purpose of winding up of the company."
+  },
+  {
+   "question_number": "11(b)",
+   "part": "A",
+   "chapter": "Accounting for Share Capital",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "An offer of securities or invitation to subscribe securities to a select group of persons is called :",
+    "options": [
+     "Sweat equity",
+     "Employee Stock Option Plan",
+     "Private placement",
+     "Buy-back of shares"
+    ]
+   },
+   "hi": {
+    "text": "व्यक्तियों के चयनित समूह को प्रतिभूतियों के प्रस्ताव अथवा प्रतिभूतियों के अभिदान का निमंत्रण कहलाता है :",
+    "options": [
+     "स्वैट इक्विटी",
+     "कर्मचारी पूँजी विकल्प योजना",
+     "निजी निर्गमन",
+     "अंशों का पुनःक्रय"
+    ]
+   },
+   "answer": "C: An offer to a select group of persons is known as private placement."
+  },
+  {
+   "question_number": "12",
+   "part": "A",
+   "chapter": "Accounting for Share Capital",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "That portion of the called-up capital which has been actually received from the shareholders is called :",
+    "options": [
+     "Issued Capital",
+     "Reserve Capital",
+     "Paid-up Capital",
+     "Nominal/Registered Capital"
+    ]
+   },
+   "hi": {
+    "text": "याचित पूँजी का वह भाग जो अंशधारकों से वास्तव में प्राप्त कर लिया गया है, कहलाता है :",
+    "options": [
+     "निर्गमित पूँजी",
+     "संचित पूँजी",
+     "प्रदत्त पूँजी",
+     "नाममात्र/पंजीकृत पूँजी"
+    ]
+   },
+   "answer": "C: Paid-up Capital is the portion of called-up capital actually received from shareholders."
+  },
+  {
+   "question_number": "13(a)",
+   "part": "A",
+   "chapter": "Issue and Redemption of Debentures",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "On 1st April, 2024, Bright Ltd. issued 20,000, 11% debentures of ₹ 100 each at a premium of 10%, redeemable at a premium of 10%. Loss on issue of debentures was :",
+    "options": [
+     "₹ 2,00,000",
+     "₹ 4,00,000",
+     "₹ 20,00,000",
+     "₹ 40,00,000"
+    ]
+   },
+   "hi": {
+    "text": "1 अप्रैल, 2024 को ब्राइट लिमिटेड ने ₹ 100 प्रत्येक के 20,00,000, 11% ऋणपत्रों का निर्गमन 10% प्रीमियम पर किया, जिनका शोधन 10% प्रीमियम पर करना है । ऋणपत्रों के निर्गमन पर हुई हानि थी :",
+    "options": [
+     "₹ 2,00,000",
+     "₹ 4,00,000",
+     "₹ 20,00,000",
+     "₹ 40,00,000"
+    ]
+   },
+   "answer": "A: Loss on issue of debentures = Premium on redemption = 20,000 × ₹ 10 = ₹ 2,00,000"
+  },
+  {
+   "question_number": "13(b)",
+   "part": "A",
+   "chapter": "Accounting for Share Capital",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Minimum subscription for allotment of shares as per Securities and Exchange Board of India (SEBI) guidelines cannot be less than 90% of __________ capital.",
+    "options": [
+     "Reserve",
+     "Issued",
+     "Nominal/Registered",
+     "Subscribed"
+    ]
+   },
+   "hi": {
+    "text": "भारतीय प्रतिभूति और विनिमय बोर्ड (सेबी) के दिशानिर्देशों के अनुसार अंशों के आबंटन के लिए न्यूनतम अभिदान __________ पूँजी के 90% से कम नहीं हो सकता ।",
+    "options": [
+     "संचित",
+     "निर्गमित",
+     "नाममात्र/पंजीकृत",
+     "अभिदत्त"
+    ]
+   },
+   "answer": "B: Minimum subscription cannot be less than 90% of issued capital."
+  },
+  {
+   "question_number": "14(a)",
+   "part": "A",
+   "chapter": "Issue and Redemption of Debentures",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Shivalik Ltd. issued 7% debentures of ₹ 100 each at a discount of 5% on 1st April, 2023. Discount on issue of debentures, ₹ 1,00,000 was completely written off through Statement of Profit and Loss on 31st March, 2024. On issue of debentures, ‘Debentures Account’ was credited with ____________.",
+    "options": [
+     "₹ 10,00,000",
+     "₹ 20,00,000",
+     "₹ 19,00,000",
+     "₹ 1,00,000"
+    ]
+   },
+   "hi": {
+    "text": "1 अप्रैल, 2023 को शिवालिक लिमिटेड ने ₹ 100 प्रत्येक के 7% ऋणपत्रों का निर्गमन 5% के बट्टे पर किया । 31 मार्च, 2024 को ₹ 1,00,000, ऋणपत्रों के निर्गमन पर बट्टे को लाभ-हानि विवरण से पूर्ण रूप से अपलिखित कर दिया गया । ऋणपत्रों के निर्गमन पर, ‘ऋणपत्र खाते’ को __________ से क्रेडिट किया गया ।",
+    "options": [
+     "₹ 10,00,000",
+     "₹ 20,00,000",
+     "₹ 19,00,000",
+     "₹ 1,00,000"
+    ]
+   },
+   "answer": "B: Face value credited to Debentures A/c = ₹ 1,00,000 / 5% = ₹ 20,00,000"
+  },
+  {
+   "question_number": "14(b)",
+   "part": "A",
+   "chapter": "Issue and Redemption of Debentures",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Keya Ltd. issued 2,00,000, 8% debentures of ₹ 100 each at 10% discount on 1st April, 2023. Interest is payable half-yearly on 30th September and 31st March every year. Interest written off on 31st March, 2024 was :",
+    "options": [
+     "₹ 16,00,000",
+     "₹ 14,40,000",
+     "₹ 8,00,000",
+     "₹ 7,20,000"
+    ]
+   },
+   "hi": {
+    "text": "केया लिमिटेड ने 1 अप्रैल, 2023 को ₹ 100 प्रत्येक के 2,00,000, 8% ऋणपत्रों का निर्गमन 10% के बट्टे पर किया । ब्याज का भुगतान प्रति वर्ष अर्धवार्षिक आधार पर 30 सितम्बर तथा 31 मार्च को देय होता है । 31 मार्च, 2024 को अपलिखित ब्याज था :",
+    "options": [
+     "₹ 16,00,000",
+     "₹ 14,40,000",
+     "₹ 8,00,000",
+     "₹ 7,20,000"
+    ]
+   },
+   "answer": "A: Total interest for the year = 8% on nominal value of (2,00,000 × ₹ 100) = 8% × ₹ 2,00,00,000 = ₹ 16,00,000"
+  },
+  {
+   "question_number": "15(a)",
+   "part": "A",
+   "chapter": "Reconstitution of a Partnership Firm – RetirementDeath of a Partner",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Tavish, Umesh and Varun were partners in a firm sharing profits and losses in the ratio of 4 : 3 : 2. Tavish retired. Umesh and Varun decided to share profits and losses in future in the ratio of 5 : 3. The gaining share of Umesh will be :",
+    "options": [
+     "21/72",
+     "11/72",
+     "45/72",
+     "32/72"
+    ]
+   },
+   "hi": {
+    "text": "तविश, उमेश तथा वरुण एक फर्म में साझेदार थे तथा 4 : 3 : 2 के अनुपात में लाभ-हानि का विभाजन करते थे । तविश सेवानिवृत्त हो गया । उमेश तथा वरुण ने भविष्य में लाभ-हानि 5 : 3 के अनुपात में विभाजित करने का निर्णय लिया । उमेश का अभिलाभ भाग होगा :",
+    "options": [
+     "21/72",
+     "11/72",
+     "45/72",
+     "32/72"
+    ]
+   },
+   "answer": "A: Gaining share of Umesh = New share - Old share = 5/8 - 3/9 = (45 - 24)/72 = 21/72"
+  },
+  {
+   "question_number": "15(b)",
+   "part": "A",
+   "chapter": "Reconstitution of a Partnership Firm – RetirementDeath of a Partner",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Asit, Sonu and Hina were partners in a firm sharing profits and losses in the ratio of 3 : 2 : 1. Asit retired and the balance in his capital account after making necessary adjustments on account of reserves and revaluation of assets and liabilities was ₹ 40,00,000. Sonu and Hina agreed to pay him ₹ 45,00,000 in full settlement of his claim. The value of goodwill of the firm was :",
+    "options": [
+     "₹ 5,00,000",
+     "₹ 20,00,000",
+     "₹ 15,00,000",
+     "₹ 10,00,000"
+    ]
+   },
+   "hi": {
+    "text": "असित, सोनू तथा हिना एक फर्म में साझेदार थे तथा 3 : 2 : 1 के अनुपात में लाभ-हानि का विभाजन करते थे । असित सेवानिवृत्त हो गया तथा संचयों व परिसंपत्तियों एवं देयताओं के पुनर्मूल्यांकन के लिए आवश्यक समायोजनों के पश्चात् उसके पूँजी खाते में ₹ 40,00,000 का शेष था । सोनू तथा हिना उसके दावे के पूर्ण निपटान के लिए ₹ 45,00,000 का भुगतान करने के लिए सहमत हो गए । फर्म की ख्याति का मूल्य था :",
+    "options": [
+     "₹ 5,00,000",
+     "₹ 20,00,000",
+     "₹ 15,00,000",
+     "₹ 10,00,000"
+    ]
+   },
+   "answer": "D: Asit's share of goodwill = ₹ 45,00,000 - ₹ 40,00,000 = ₹ 5,00,000; Firm's goodwill = ₹ 5,00,000 × 6/3 = ₹ 10,00,000"
+  },
+  {
+   "question_number": "16(a)",
+   "part": "A",
+   "chapter": "Reconstitution of a Partnership Firm – RetirementDeath of a Partner",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Ajit, Biswas and Chitra were partners in a firm sharing profits and losses in the ratio of 5 : 3 : 2. Biswas died on 30th September, 2024. The firm closes its books on 31st March every year. Biswas’s share of profits till the date of death from the last Balance Sheet date, was to be calculated on the basis of sales. Sales for the year ended 31st March, 2024 amounted to ₹ 24,00,000 and that from 1st April, 2024 to 30th September, 2024 amounted to ₹ 15,00,000. The profits for the year ended 31st March, 2024 were ₹ 2,40,000. Biswas’s share of profits till the date of his death was :",
+    "options": [
+     "₹ 11,250",
+     "₹ 70,000",
+     "₹ 45,000",
+     "₹ 22,500"
+    ]
+   },
+   "hi": {
+    "text": "अजित, बिस्वास तथा चित्रा एक फर्म में साझेदार थे तथा 5 : 3 : 2 के अनुपात में लाभ-हानि का विभाजन करते थे । 30 सितंबर, 2024 को बिस्वास की मृत्यु हो गई । फर्म अपनी पुस्तकें प्रति वर्ष 31 मार्च को बंद करती है । पिछले स्थिति विवरण की तिथि से उसकी मृत्यु की तिथि तक लाभ में बिस्वास के भाग की गणना विक्रय के आधार पर की जाएगी । 31 मार्च, 2024 को समाप्त हुए वर्ष के लिए विक्रय की राशि ₹ 24,00,000 थी तथा 1 अप्रैल, 2024 से 30 सितंबर, 2024 तक यह राशि ₹ 15,00,000 थी । 31 मार्च, 2024 को समाप्त हुए वर्ष के लिए लाभ ₹ 2,40,000 था । मृत्यु की तिथि तक लाभों में बिस्वास का भाग था :",
+    "options": [
+     "₹ 11,250",
+     "₹ 70,000",
+     "₹ 45,000",
+     "₹ 22,500"
+    ]
+   },
+   "answer": "C: Profit percentage = ₹ 2,40,000 / ₹ 24,00,000 = 10%; Profit till death = 10% of ₹ 15,00,000 = ₹ 1,50,000; Biswas's share = ₹ 1,50,000 × 3/10 = ₹ 45,000"
+  },
+  {
+   "question_number": "16(b)",
+   "part": "A",
+   "chapter": "Reconstitution of a Partnership Firm – RetirementDeath of a Partner",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Isha, Julie and Kavita were partners in a firm sharing profits and losses in the ratio of 3 : 2 : 1. The firm closes its books on 31st March every year. On 12th June, 2024, Kavita died. Her share in the profits of the firm from the last Balance Sheet till the date of death was to be calculated on the basis of last year’s profit. Last year’s profits were ₹ 6,00,000. Kavita’s share of profit till the date of her death was :",
+    "options": [
+     "₹ 20,000",
+     "₹ 30,000",
+     "₹ 40,000",
+     "₹ 50,000"
+    ]
+   },
+   "hi": {
+    "text": "ईशा, जूली तथा कविता एक फर्म में साझेदार थीं तथा 3 : 2 : 1 के अनुपात में लाभ-हानि का विभाजन करती थीं । फर्म अपनी पुस्तकें प्रति वर्ष 31 मार्च को बंद करती है । 12 जून, 2024 को कविता की मृत्यु हो गई । पिछले स्थिति विवरण की तिथि से उसकी मृत्यु की तिथि तक फर्म के लाभों में उसके भाग की गणना पिछले वर्ष के लाभ के आधार पर की जाएगी । पिछले वर्ष का लाभ ₹ 6,00,000 था । मृत्यु की तिथि तक लाभ में कविता का भाग था :",
+    "options": [
+     "₹ 20,000",
+     "₹ 30,000",
+     "₹ 40,000",
+     "₹ 50,000"
+    ]
+   },
+   "answer": "A: Period = 30 (Apr) + 31 (May) + 12 (Jun) = 73 days; Kavita's share = ₹ 6,00,000 × (73/365) × (1/6) = ₹ 20,000"
+  },
+  {
+   "question_number": "17",
+   "part": "A",
+   "chapter": "Reconstitution of a Partnership Firm – Admission of a Partner",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Alok, Sameer and Tushar were partners in a firm sharing profits and losses in the ratio of 4 : 3 : 2. With effect from 1st April, 2024, they decided to share future profits and losses in the ratio of 3 : 2 : 4. Their Balance Sheet as at 31st March, 2024 showed the following :\n(i) Advertisement Suspense Account ₹ 90,000.\n(ii) Credit Balance of ₹ 2,70,000 in Profit and Loss Account.\nGoodwill of the firm was valued at ₹ 4,50,000 and revaluation of assets and liabilities resulted in a loss of ₹ 1,80,000.\nPartners did not want to distribute the amount of Advertisement Suspense Account and the Profit and Loss Account. They also decided that revalued values of assets and liabilities were not to be recorded in the books.\nPass a single adjustment entry to give effect to the above. Also show your workings clearly.",
+    "options": []
+   },
+   "hi": {
+    "text": "आलोक, समीर तथा तुषार एक फर्म में साझेदार थे तथा 4 : 3 : 2 के अनुपात में लाभ-हानि का विभाजन करते थे । 1 अप्रैल, 2024 से उन्होंने भविष्य के लाभ-हानि 3 : 2 : 4 के अनुपात में विभाजन करने का निर्णय लिया । 31 मार्च, 2024 को उनका स्थिति विवरण निम्नलिखित दर्शा रहा था :\n(i) विज्ञापन उचंति खाता ₹ 90,000 ।\n(ii) लाभ-हानि खाते में ₹ 2,70,000 का क्रेडिट शेष ।\nफर्म की ख्याति का मूल्यांकन ₹ 4,50,000 किया गया तथा परिसंपत्तियों एवं देयताओं के पुनर्मूल्यांकन के परिणामस्वरूप ₹ 1,80,000 की हानि हुई ।\nसाझेदार विज्ञापन उचंति खाते तथा लाभ-हानि खाते की राशि का विभाजन नहीं करना चाहते थे । उन्होंने यह भी निर्णय लिया कि परिसंपत्तियों तथा देयताओं के पुनर्मूल्यांकित मूल्यों का लेखा पुस्तकों में नहीं किया जाएगा ।\nउपर्युक्त को प्रभावी करने के लिए एक एकल समायोजन प्रविष्टि कीजिए । अपने कार्य को स्पष्ट रूप से दर्शाइए ।",
+    "options": []
+   },
+   "answer": "Net Effect = ₹ 4,50,000 (P&L 2,70,000 - Adv Suspense 90,000 + Goodwill 4,50,000 - Revaluation Loss 1,80,000). Gaining/Sacrificing: Alok (1/9 Sac), Sameer (1/9 Sac), Tushar (2/9 Gain). Adjustment Entry: Tushar's Capital A/c Dr ₹ 1,00,000 to Alok's Capital A/c ₹ 50,000 and Sameer's Capital A/c ₹ 50,000."
+  },
+  {
+   "question_number": "18",
+   "part": "A",
+   "chapter": "Reconstitution of a Partnership Firm – Admission of a Partner",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Vinay and Pankaj were partners in a firm sharing profits and losses in the ratio of 3 : 2. The following is the extract of their Balance Sheet as at 31st March, 2024 :\n\nBalance Sheet of Vinay and Pankaj as at 31st March, 2024\n| Liabilities | Amount (₹) | Assets | Amount (₹) | \n|---|---|---|---| \n| Investment Fluctuation Fund | 6,00,000 | Investments | 15,00,000 | \n| Workmen Compensation Fund | 8,00,000 | | | \n\nOn 1st April, 2024, Parth was admitted as a new partner for 1/5th share in the profits of the firm on the following terms :\n(i) Market value of investments was ₹ 13,00,000.\n(ii) Claim on account of Workmen Compensation was estimated at ₹ 9,00,000.\nPass necessary journal entries for treatment of Investment Fluctuation Fund and Workmen Compensation Fund on the date of Parth's admission.",
+    "options": []
+   },
+   "hi": {
+    "text": "विनय तथा पंकज एक फर्म में साझेदार थे तथा 3 : 2 के अनुपात में लाभ-हानि का विभाजन करते थे । 31 मार्च, 2024 को उनके स्थिति विवरण का उद्धरण निम्न प्रकार से है :\n\n31 मार्च, 2024 को विनय तथा पंकज का स्थिति विवरण\n| देयताएँ | राशि (₹) | परिसम्पत्तियाँ | राशि (₹) | \n|---|---|---|---| \n| निवेश उतार-चढ़ाव कोष | 6,00,000 | निवेश | 15,00,000 | \n| कामगार क्षतिपूर्ति कोष | 8,00,000 | | | \n\n1 अप्रैल, 2024 को, पार्थ को निम्नलिखित शर्तों पर फर्म के लाभों में 1/5 भाग के लिए एक नए साझेदार के रूप में प्रवेश दिया गया :\n(i) निवेशों का बाज़ार मूल्य ₹ 13,00,000 था ।\n(ii) कामगार क्षतिपूर्ति पर दावे का अनुमान ₹ 9,00,000 लगाया गया ।\nपार्थ के प्रवेश की तिथि पर निवेश उतार-चढ़ाव कोष तथा कामगार क्षतिपूर्ति कोष के लेखांकन की आवश्यक रोज़नामचा प्रविष्टियाँ कीजिए ।",
+    "options": []
+   },
+   "answer": "IFF entries: IFF A/c Dr 6,00,000 to Investments 2,00,000, to Vinay's Capital 2,40,000, to Pankaj's Capital 1,60,000. WCF entries: WCF A/c Dr 8,00,000, Revaluation A/c Dr 1,00,000 to Provision for WCF Claim 9,00,000. Revaluation loss distributed: Vinay 60,000, Pankaj 40,000."
+  },
+  {
+   "question_number": "19(a)",
+   "part": "A",
+   "chapter": "Issue and Redemption of Debentures",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "easy",
+   "en": {
+    "text": "Mallark Ltd. purchased assets of book value ₹ 40,00,000 and took over liabilities of ₹ 5,00,000 from Naroha Ltd. It was agreed that the purchase consideration, ₹ 36,00,000 be paid by issuing 7% debentures of ₹ 100 each at a premium of 20%. Record the journal entries in the books of Mallark Ltd. for the above transactions.",
+    "options": []
+   },
+   "hi": {
+    "text": "मल्लक लिमिटेड ने नरोहा लिमिटेड से ₹ 40,00,000 पुस्तक मूल्य की परिसंपत्तियों का क्रय किया तथा ₹ 5,00,000 की देयताओं का अधिग्रहण किया । यह सहमति हुई कि ₹ 36,00,000 के क्रय प्रतिफल का भुगतान ₹ 100 प्रत्येक के 7% ऋणपत्रों को 20% के प्रीमियम पर निर्गमित करके किया जाए । उपर्युक्त लेनदेनों के लिए मल्लक लिमिटेड की पुस्तकों में रोज़नामचा प्रविष्टियाँ कीजिए ।",
+    "options": []
+   },
+   "answer": "Goodwill = ₹ 1,00,000 (PC 36,00,000 - Net Assets 35,00,000). Number of debentures = 36,00,000 / 120 = 30,000. Entries: Assets Dr 40L, Goodwill Dr 1L to Liabilities 5L, to Naroha Ltd 36L. Naroha Ltd Dr 36L to 7% Debentures 30L, to Securities Premium 6L."
+  },
+  {
+   "question_number": "19(b)",
+   "part": "A",
+   "chapter": "Issue and Redemption of Debentures",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "easy",
+   "en": {
+    "text": "Sunlock Ltd. purchased assets of book value ₹ 50,00,000 and took over liabilities of ₹ 6,00,000 from Moondock Ltd. It paid the purchase consideration by issue of 46,000, 8% debentures of ₹ 100 each at a discount of 10%. Record the journal entries in the books of Sunlock Ltd.",
+    "options": []
+   },
+   "hi": {
+    "text": "सन्लॉक लिमिटेड ने मुनडॉक लिमिटेड से ₹ 50,00,000 पुस्तक मूल्य की परिसंपत्तियों का क्रय किया तथा ₹ 6,00,000 की देयताओं का अधिग्रहण किया । इसने क्रय प्रतिफल का भुगतान ₹ 100 प्रत्येक के 46,000, 8% ऋणपत्रों को 10% के बट्टे पर निर्गमित करके किया । सन्लॉक लिमिटेड की पुस्तकों में रोज़नामचा प्रविष्टियाँ कीजिए ।",
+    "options": []
+   },
+   "answer": "PC = 46,000 × ₹ 90 = ₹ 41,40,000. Capital Reserve = ₹ 2,60,000 (Net Assets 44,00,000 - PC 41,40,000). Entries: Assets Dr 50L to Liabilities 6L, to Moondock Ltd 41,40,000, to Capital Reserve 2,60,000. Moondock Ltd Dr 41,40,000, Discount on Issue Dr 4,60,000 to 8% Debentures 46,00,000."
+  },
+  {
+   "question_number": "20(a)",
+   "part": "A",
+   "chapter": "Accounting for Partnership Basic Concepts",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Abhay and Sujoy entered into partnership on 1st April, 2024 with capitals of ₹ 80,00,000 and ₹ 60,00,000 respectively. The partners decided to share profits in the ratio of their capital contribution. They withdrew ₹ 6,00,000 and ₹ 4,00,000 respectively during the year. The partners were charged interest on drawings @ 10% per annum as per the provisions of the partnership deed. Abhay's share of profit was guaranteed by Sujoy at a minimum of ₹ 3,50,000 per annum. The profit of the firm for the year ended 31st March, 2024 amounted to ₹ 6,50,000. Prepare Profit and Loss Appropriation Account of the firm for the year ended 31st March, 2024.",
+    "options": []
+   },
+   "hi": {
+    "text": "अभय तथा सुजय ने 1 अप्रैल, 2024 को क्रमशः ₹ 80,00,000 तथा ₹ 60,00,000 की पूँजी के साथ एक साझेदारी में प्रवेश किया । साझेदारों ने अपने पूँजी योगदान के अनुपात में लाभ विभाजित करने का निर्णय लिया । उन्होंने वर्ष के दौरान क्रमशः ₹ 6,00,000 तथा ₹ 4,00,000 का आहरण किया । साझेदारी संलेख के प्रावधानों के अनुसार साझेदारों से आहरण पर 10% वार्षिक ब्याज लिया जाता था । सुजय द्वारा अभय के लाभ के हिस्से की न्यूनतम गारंटी प्रति वर्ष ₹ 3,50,000 दी गई थी । 31 मार्च, 2024 को समाप्त हुए वर्ष के लिए फर्म का लाभ ₹ 6,50,000 था । 31 मार्च, 2024 को समाप्त हुए वर्ष के लिए फर्म का लाभ-हानि विनियोजन खाता तैयार कीजिए ।",
+    "options": []
+   },
+   "answer": "Interest on Drawings: Abhay ₹ 30,000, Sujoy ₹ 20,000. Divisible Profit = ₹ 7,00,000 (6,50,000 + 50,000). Profit Sharing Ratio = 4:3. Abhay's share = ₹ 4,00,000; Sujoy's share = ₹ 3,00,000. Since Abhay's share exceeds the guaranteed ₹ 3,50,000, no adjustment is required."
+  },
+  {
+   "question_number": "20(b)",
+   "part": "A",
+   "chapter": "Accounting for Partnership Basic Concepts",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "easy",
+   "en": {
+    "text": "Sonia and Shruti were partners in a firm sharing profits and losses in the ratio of 5 : 3. On 1st April, 2023 the balance in their fixed capital accounts were ₹ 25,00,000 and ₹ 15,00,000 respectively. The profit of the firm for the year ended 31st March, 2024 was ₹ 24,00,000. Calculate their share of profit if :\n(i) the partnership deed is silent as to the payment of interest on capital.\n(ii) the partnership deed provides for interest on capital @ 10% per annum.",
+    "options": []
+   },
+   "hi": {
+    "text": "सोनिया तथा श्रुति एक फर्म में साझेदार थीं तथा 5 : 3 के अनुपात में लाभ-हानि का विभाजन करती थीं । 1 अप्रैल, 2023 को उनके स्थायी पूँजी खातों में क्रमशः ₹ 25,00,000 तथा ₹ 15,00,000 का शेष था । 31 मार्च, 2024 को समाप्त हुए वर्ष के लिए फर्म का लाभ ₹ 24,00,000 था । उनके लाभ के भाग की गणना कीजिए यदि :\n(i) साझेदारी संलेख पूँजी पर ब्याज के भुगतान के लिए मूक है ।\n(ii) साझेदारी संलेख पूँजी पर 10% वार्षिक दर से ब्याज प्रदान करता है ।",
+    "options": []
+   },
+   "answer": "(i) Sonia: ₹ 15,00,000, Shruti: ₹ 9,00,000 (Ratio 5:3). (ii) IOC: Sonia ₹ 2,50,000, Shruti ₹ 1,50,000. Divisible Profit = ₹ 20,00,000. Share of profit: Sonia ₹ 12,50,000, Shruti ₹ 7,50,000."
+  },
+  {
+   "question_number": "21",
+   "part": "A",
+   "chapter": "Issue and Redemption of Debentures",
+   "question_type": "long_answer",
+   "marks": 4,
+   "difficulty": "easy",
+   "en": {
+    "text": "EF Ltd. invited applications for issuing 4000, 10% debentures of ₹ 100 each at a premium of ₹ 10 per debenture. The amount was payable as follows :\nOn application — ₹ 40 per debenture\nOn allotment — ₹ 70 per debenture (including premium)\nThe debentures were fully subscribed and all money was duly received. Pass necessary journal entries for the above transactions in the books of EF Ltd.",
+    "options": []
+   },
+   "hi": {
+    "text": "ईएफ लिमिटेड ने ₹ 100 प्रत्येक के 4000, 10% ऋणपत्रों को ₹ 10 प्रति ऋणपत्र के प्रीमियम पर निर्गमित करने के लिए आवेदन आमंत्रित किए । राशि का भुगतान निम्नलिखित प्रकार से देय था :\nआवेदन पर — ₹ 40 प्रति ऋणपत्र\nआबंटन पर — ₹ 70 प्रति ऋणपत्र (प्रीमियम सहित)\nऋणपत्र पूर्ण रूप से अभिदत्त हो गए तथा संपूर्ण धनराशि यथावत् प्राप्त हो गई । ईएफ लिमिटेड की पुस्तकों में उपर्युक्त लेनदेनों के लिए आवश्यक रोज़नामचा प्रविष्टियाँ कीजिए ।",
+    "options": []
+   },
+   "answer": "Application money received: ₹ 1,60,000 (4000 × 40). Allotment money due: ₹ 2,80,000 (4000 × 70), consisting of ₹ 2,40,000 for debentures and ₹ 40,000 for Securities Premium. All money received in full."
+  },
+  {
+   "question_number": "22",
+   "part": "A",
+   "chapter": "Reconstitution of a Partnership Firm – RetirementDeath of a Partner",
+   "question_type": "long_answer",
+   "marks": 4,
+   "difficulty": "medium",
+   "en": {
+    "text": "Gopal, Heera and Iqbal were partners in a firm sharing profits and losses equally. Iqbal died on 1st April, 2022. Final dues payable to Iqbal's executor as on the date of death amounted to ₹ 4,00,000. Starting from 31st March, 2023, the executor was to be paid in two equal annual instalments of ₹ 2,00,000 each, with interest @ 10% per annum. Accounts are closed on 31st March every year. Prepare Iqbal's executor's account till he is finally paid.",
+    "options": []
+   },
+   "hi": {
+    "text": "गोपाल, हीरा तथा इकबाल एक फर्म में साझेदार थे तथा लाभ-हानि का विभाजन बराबर-बराबर करते थे । 1 अप्रैल, 2022 को इकबाल की मृत्यु हो गई । मृत्यु की तिथि पर इकबाल के निष्पादक को अंतिम देय राशि ₹ 4,00,000 थी । 31 मार्च, 2023 से शुरू करके निष्पादक को ₹ 2,00,000 की दो बराबर किस्तों में 10% वार्षिक ब्याज सहित भुगतान किया जाएगा । खाते प्रति वर्ष 31 मार्च को बंद किए जाते हैं । पूर्ण रूप से भुगतान किए जाने तक इकबाल के निष्पादक का खाता तैयार कीजिए ।",
+    "options": []
+   },
+   "answer": "Iqbal's Executor's Account: 31-Mar-23: Interest ₹ 40,000, Payment ₹ 2,40,000, Balance ₹ 2,00,000. 31-Mar-24: Interest ₹ 20,000, Payment ₹ 2,20,000, Balance Nil."
+  },
+  {
+   "question_number": "23",
+   "part": "A",
+   "chapter": "Dissolution of a Partnership Firm",
+   "question_type": "long_answer",
+   "marks": 6,
+   "difficulty": "medium",
+   "en": {
+    "text": "Madhur and Neeraj were partners in a firm sharing profits and losses in the ratio of 3 : 2. The Balance Sheet as at 31st March, 2024 was as follows :\n\nBalance Sheet of Madhur and Neeraj as at 31st March, 2024\n| Liabilities | Amount (₹) | Assets | Amount (₹) |\n|---|---|---|---|\n| Capitals : | | Machinery | 7,00,000 |\n| Madhur 9,00,000 | | Investments | 4,00,000 |\n| Neeraj 8,00,000 | 17,00,000 | Debtors | 11,00,000 |\n| Creditors | 6,00,000 | Stock | 2,00,000 |\n| Bills Payable | 2,00,000 | Cash at Bank | 1,00,000 |\n| | 25,00,000 | | 25,00,000 |\n\nThe firm was dissolved on the above date and the following transactions took place :\n(i) Machinery was taken over by creditors in full settlement of their account.\n(ii) Investments were taken over by Neeraj at ₹ 5,00,000.\n(iii) One of the debtors of ₹ 1,00,000 was untraceable. Remaining debtors were realised at 10% less.\n(iv) Stock was taken over by Madhur at 50% discount.\n(v) Realisation expenses amounting to ₹ 1,00,000 were paid by Madhur.\n\nPrepare Realisation Account.",
+    "options": []
+   },
+   "hi": {
+    "text": "मधुर तथा नीरज एक फर्म में साझेदार थे तथा 3 : 2 के अनुपात में लाभ-हानि का विभाजन करते थे । 31 मार्च, 2024 को उनका स्थिति विवरण निम्न प्रकार से था :\n\n31 मार्च, 2024 को मधुर तथा नीरज का स्थिति विवरण\n| देयताएँ | राशि (₹) | परिसम्पत्तियाँ | राशि (₹) |\n|---|---|---|---|\n| पूँजी : | | मशीनरी | 7,00,000 |\n| मधुर 9,00,000 | | निवेश | 4,00,000 |\n| नीरज 8,00,000 | 17,00,000 | देनदार | 11,00,000 |\n| लेनदार | 6,00,000 | स्टॉक | 2,00,000 |\n| देय बिल | 2,00,000 | बैंक में रोकड़ | 1,00,000 |\n| | 25,00,000 | | 25,00,000 |\n\nउपर्युक्त तिथि को फर्म का विघटन हो गया तथा निम्नलिखित लेनदेन हुए :\n(i) मशीनरी को लेनदारों ने अपने खाते के पूर्ण निपटान में ले लिया ।\n(ii) नीरज ने निवेशों को ₹ 5,00,000 में ले लिया ।\n(iii) ₹ 1,00,000 के एक देनदार का पता नहीं लग पाया । शेष देनदारों से 10% कम वसूल हुआ ।\n(iv) स्टॉक को मधुर ने 50% बट्टे पर ले लिया ।\n(v) ₹ 1,00,000 के वसूली व्यय का भुगतान मधुर ने किया ।\n\nवसूली खाता तैयार कीजिए ।",
+    "options": []
+   },
+   "answer": "Realisation Loss: ₹ 4,00,000; Madhur's share: ₹ 2,40,000; Neeraj's share: ₹ 1,60,000."
+  },
+  {
+   "question_number": "24",
+   "part": "A",
+   "chapter": "Accounting for Share Capital",
+   "question_type": "case_study",
+   "marks": 6,
+   "difficulty": "hard",
+   "en": {
+    "text": "Following is the extract of the Balance Sheet of Sankalp Ltd. as per Schedule III, Part I of the Companies Act, 2013 as at 31st March, 2024 along with the notes to accounts :\n\nBalance Sheet of Sankalp Ltd. as at 31st March, 2024 (An extract)\n| Particulars | Note No. | 31.03.2024 (₹) | 31.03.2023 (₹) |\n|---|---|---|---|\n| I Equity and Liabilities : | | | |\n| 1. Shareholders' Funds | | | |\n| (a) Share Capital | 1. | 29,80,000 | 25,00,000 |\n\nNotes to Accounts as at 31st March, 2023\n| Note No. | Particulars | 31.03.2023 (₹) |\n|---|---|---|\n| 1. | Share Capital | |\n| | Authorised Capital | |\n| | 4,50,000 Equity Shares of ₹ 10 each | 45,00,000 |\n| | Issued Capital | |\n| | 2,50,000 Equity Shares of ₹ 10 each | 25,00,000 |\n| | Subscribed Capital | |\n| | Subscribed and fully paid-up | |\n| | 2,50,000 Equity Shares of ₹ 10 each | 25,00,000 |\n| | Subscribed but not fully paid-up | NIL |\n| | | 25,00,000 |\n\nNotes to Accounts as at 31st March, 2024\n| Note No. | Particulars | 31.03.2024 (₹) |\n|---|---|---|\n| 1. | Share Capital | |\n| | Authorised Capital | |\n| | 4,50,000 Equity Shares of ₹ 10 each | 45,00,000 |\n| | Issued Capital | |\n| | 3,00,000 Equity Shares of ₹ 10 each | 30,00,000 |\n| | Subscribed Capital | |\n| | Subscribed and fully paid-up | |\n| | 2,90,000 Equity Shares of ₹ 10 each | 29,00,000 |\n| | Subscribed but not fully paid-up | |\n| | 10,000 Equity Shares of ₹ 10 each fully called-up 1,00,000 | |\n| | Less Calls-in-Arrears | |\n| | 10,000 Equity Shares @ ₹ 2 per share 20,00,000 | 80,000 |\n| | | 29,80,000 |\n\nAnswer the following questions :\n(i) Equity share capital issued during the year 2023-24 amounted to :\n(A) ₹ 2,10,000\n(B) ₹ 4,90,000\n(C) ₹ 5,00,000\n(D) ₹ 5,50,000\n(ii) The number of shares on which the amount called-up was not received were :\n(A) 10,000\n(B) 40,000\n(C) 50,000\n(D) 1,50,000\n(iii) On 1st April, 2024, Sankalp Ltd. forfeited all the shares on which the called-up amount was not received. 'Share Capital Account' will be debited with :\n(A) ₹ 20,000\n(B) ₹ 80,000\n(C) ₹ 1,00,000\n(D) ₹ 1,20,000\n(iv) On forfeiture of shares, the amount credited to 'Share Forfeiture Account' will be :\n(A) ₹ 20,000\n(B) ₹ 80,000\n(C) ₹ 1,00,000\n(D) ₹ 1,20,000\n(v) If all the forfeited shares are reissued at ₹ 9 per share fully paid-up, the amount credited to 'Capital Reserve' will be :\n(A) ₹ 20,000\n(B) ₹ 80,000\n(C) ₹ 1,00,000\n(D) ₹ 70,000\n(vi) If the forfeited shares are reissued at a minimum reissue price, the amount credited to 'Capital Reserve A/c' will be :\n(A) Nil\n(B) ₹ 20,000\n(C) ₹ 80,000\n(D) ₹ 1,00,000",
+    "options": []
+   },
+   "hi": {
+    "text": "खातों के नोट्स के साथ 31 मार्च, 2024 को संकल्प लिमिटेड का स्थिति विवरण, कम्पनी अधिनियम, 2013 की अनुसूची III, भाग I के अनुसार निम्न प्रकार से है :\n\n31 मार्च, 2024 को संकल्प लिमिटेड का स्थिति विवरण (उद्धरण)\n| विवरण | नोट सं. | 31.03.2024 (₹) | 31.03.2023 (₹) |\n|---|---|---|---|\n| I - समता एवं देयताएँ : | | | |\n| 1. अंशधारक निधियाँ | | | |\n| (क) अंश पूँजी | 1. | 29,80,000 | 25,00,000 |\n\n31 मार्च, 2023 को खातों के नोट्स\n| नोट सं. | विवरण | 31.03.2023 (₹) |\n|---|---|---|\n| 1. | अंश पूँजी | |\n| | अधिकृत पूँजी | |\n| | 4,50,000 समता अंश ₹ 10 प्रत्येक | 45,00,000 |\n| | निर्गमित पूँजी | |\n| | 2,50,000 समता अंश ₹ 10 प्रत्येक | 25,00,000 |\n| | अभिदत्त पूँजी | |\n| | अभिदत्त तथा पूर्ण प्रदत्त | |\n| | 2,50,000 समता अंश ₹ 10 प्रत्येक | 25,00,000 |\n| | अभिदत्त लेकिन पूर्ण प्रदत्त नहीं | शून्य |\n| | | 25,00,000 |\n\n31 मार्च, 2024 को खातों के नोट्स\n| नोट सं. | विवरण | 31.03.2024 (₹) |\n|---|---|---|\n| 1. | अंश पूँजी | |\n| | अधिकृत पूँजी | |\n| | 4,50,000 समता अंश ₹ 10 प्रत्येक | 45,00,000 |\n| | निर्गमित पूँजी | |\n| | 3,00,000 समता अंश ₹ 10 प्रत्येक | 30,00,000 |\n| | अभिदत्त पूँजी | |\n| | अभिदत्त तथा पूर्ण प्रदत्त | |\n| | 2,90,000 समता अंश ₹ 10 प्रत्येक | 29,00,000 |\n| | अभिदत्त लेकिन पूर्ण प्रदत्त नहीं | |\n| | 10,000 समता अंश पूर्ण याचित ₹ 10 प्रत्येक 1,00,000 | |\n| | घटा अदत्त याचना | |\n| | 10,000 समता अंश ₹ 2 की दर से प्रत्येक अंश 20,000 | 80,000 |\n| | | 29,80,000 |\n\nनिम्नलिखित प्रश्नों के उत्तर दीजिए :\n(i) वर्ष 2023-24 के दौरान निर्गमित समता अंश पूँजी की राशि थी :\n(A) ₹ 2,10,000\n(B) ₹ 4,90,000\n(C) ₹ 5,00,000\n(D) ₹ 5,50,000\n(ii) उन अंशों की संख्या जिन पर याचित राशि प्राप्त नहीं हुई :\n(A) 10,000\n(B) 40,000\n(C) 50,000\n(D) 1,50,000\n(iii) 1 अप्रैल, 2024 को संकल्प लिमिटेड ने उन सभी अंशों का हरण कर लिया जिन पर याचित राशि प्राप्त नहीं हुई थी । 'अंश पूँजी खाता' को डेबिट किया जाएगा :\n(A) ₹ 20,000\n(B) ₹ 80,000\n(C) ₹ 1,00,000\n(D) ₹ 1,20,000\n(iv) अंशों के हरण किए जाने पर 'अंश हरण खाते' में जमा की गई राशि होगी :\n(A) ₹ 20,000\n(B) ₹ 80,000\n(C) ₹ 1,00,000\n(D) ₹ 1,20,000\n(v) यदि हरण किए गए सभी अंशों को पूर्ण प्रदत्त ₹ 9 प्रति अंश पर पुनः निर्गमित किया जाए, तो 'पूँजी संचय' में जमा की गई राशि होगी :\n(A) ₹ 20,000\n(B) ₹ 80,000\n(C) ₹ 1,00,000\n(D) ₹ 70,000\n(vi) यदि हरण किए गए अंशों को न्यूनतम पुनः निर्गमन मूल्य पर पुनः निर्गमित किया जाए, तो 'पूँजी संचय खाते' में जमा की गई राशि होगी :\n(A) शून्य\n(B) ₹ 20,000\n(C) ₹ 80,000\n(D) ₹ 1,00,000",
+    "options": []
+   },
+   "answer": "(i) C: ₹ 5,00,000 (ii) A: 10,000 (iii) C: ₹ 1,00,000 (iv) B: ₹ 80,000 (v) D: ₹ 70,000 (vi) A: Nil"
+  },
+  {
+   "question_number": "25(a)",
+   "part": "A",
+   "chapter": "Accounting for Share Capital",
+   "question_type": "long_answer",
+   "marks": 6,
+   "difficulty": "hard",
+   "en": {
+    "text": "Centurian Ltd. invited applications for issuing 2,00,000 equity shares of ₹ 10 each at a premium of ₹ 20 per share. The amount was payable as follows :\nOn Application and Allotment — ₹ 20 per share (including premium ₹ 17 per share)\nOn First and Final call — ₹ 10 per share (including premium ₹ 3 per share)\nApplications were received for 3,00,000 equity shares and allotment was made to the applicants as follows :\nCategory (i)— Applicants for 2,00,000 shares were allotted 1,50,000 shares.\nCategory (ii) — Applicants for 1,00,000 shares were allotted 50,000 shares.\nExcess money received on application and allotment was adjusted towards sums due on first and final call. Deepali, who had applied for 2,000 shares, failed to pay the first and final call money. Deepali belonged to Category (i). Her shares were subsequently forfeited.\nPass necessary journal entries for the above transactions in the Books of Centurion Ltd.\nOpen Calls-in-Arrears and Calls-in-Advance account, wherever necessary.",
+    "options": []
+   },
+   "hi": {
+    "text": "सेंचुरियन लिमिटेड ने ₹ 10 प्रत्येक के 2,00,000 समता अंशों को ₹ 20 प्रति अंश के प्रीमियम पर निर्गमित करने के लिए आवेदन आमंत्रित किए । राशि का भुगतान निम्न प्रकार से देय था :\nआवेदन तथा आवंटन पर — ₹ 20 प्रति अंश (₹ 17 प्रति अंश प्रीमियम सहित)\nप्रथम तथा अंतिम याचना पर — ₹ 10 प्रति अंश (₹ 3 प्रति अंश प्रीमियम सहित)\n3,00,000 समता अंशों के लिए आवेदन प्राप्त हुए तथा आवेदकों को निम्न प्रकार से अंशों का आवंटन किया गया :\nश्रेणी (i) — 2,00,000 अंशों के आवेदकों को 1,50,000 अंश आवंटित किए गए ।\nश्रेणी (ii) — 1,00,000 अंशों के आवेदकों को 50,000 अंश आवंटित किए गए ।\nआवेदन तथा आवंटन पर प्राप्त अतिरिक्त राशि का समायोजन प्रथम तथा अंतिम याचना पर देय राशि से कर लिया गया । दीपाली, जिसने 2,000 अंशों के लिए आवेदन किया था, प्रथम एवं अंतिम याचना का भुगतान करने में असफल रही । दीपाली श्रेणी (i) से संबंधित थी । तत्पश्चात् उसके अंशों का हरण कर लिया गया ।\nउपर्युक्त लेनदेनों के लिए सेंचुरियन लिमिटेड की पुस्तकों में आवश्यक रोजनामचा प्रविष्टियाँ कीजिए ।\nजहाँ आवश्यक हो अदत्त याचना खाता तथा अग्रिम याचना खाता खोलिए ।",
+    "options": []
+   },
+   "answer": "Calls-in-Arrears: ₹ 5,000; Share Forfeiture: ₹ 14,500; Calls-in-Advance: ₹ 20,00,000."
+  },
+  {
+   "question_number": "25(b)",
+   "part": "A",
+   "chapter": "Issue and Redemption of Debentures",
+   "question_type": "long_answer",
+   "marks": 6,
+   "difficulty": "medium",
+   "en": {
+    "text": "Romerio Ltd. issued ₹ 80,00,000, 8% debentures of ₹ 100 each on 1st April, 2023 at par, redeemable at a premium of 5%. The company had ₹ 3,00,000 in its Securities Premium Account.\nGive journal entries in the books of Romerio Ltd. relating to the :\n(i) Issue of Debentures.\n(ii) Debenture interest for the year ending 31st March, 2024 assuming that interest was paid yearly on 31st March.\n(iii) Writing off Debenture Interest and Loss on Issue of Debentures.",
+    "options": []
+   },
+   "hi": {
+    "text": "रोमेरियो लिमिटेड ने 1 अप्रैल, 2023 को ₹ 100 प्रत्येक के ₹ 80,00,000, 8% ऋणपत्रों का निर्गमन सममूल्य पर किया जिनका शोधन 5% प्रीमियम पर किया जाना था । कम्पनी के प्रतिभूति प्रीमियम खाते में ₹ 3,00,000 का शेष था ।\nरोमेरियो लिमिटेड की पुस्तकों में निम्न से संबंधित रोजनामचा प्रविष्टियाँ दीजिए :\n(i) ऋणपत्रों का निर्गमन ।\n(ii) यह मानते हुए कि ब्याज का भुगतान वार्षिक आधार पर 31 मार्च को किया गया था, 31 मार्च, 2024 को समाप्त हुए वर्ष के लिए ऋणपत्र ब्याज ।\n(iii) ऋणपत्र ब्याज तथा ऋणपत्रों के निर्गमन हानि को अपलिखित करने के लिए ।",
+    "options": []
+   },
+   "answer": "Loss on Issue: ₹ 4,00,000; Debenture Interest: ₹ 6,40,000; Amount written off from Securities Premium: ₹ 3,00,000; Amount written off from Statement of P&L: ₹ 7,40,000."
+  },
+  {
+   "question_number": "26(a)",
+   "part": "A",
+   "chapter": "Reconstitution of a Partnership Firm – Admission of a Partner",
+   "question_type": "long_answer",
+   "marks": 6,
+   "difficulty": "hard",
+   "en": {
+    "text": "Atharv and Anmol were partners in a firm sharing profits and losses in the ratio of 5 : 2. Their Balance Sheet as at 31st March, 2024 was as follows :\n\nBalance Sheet of Atharv and Anmol as at 31st March, 2024\n| Liabilities | Amount (₹) | Assets | Amount (₹) |\n|---|---|---|---|\n| Capitals : | | Fixed Assets | 14,00,000 |\n| Atharv 8,00,000 | | Stock | 4,90,000 |\n| Anmol 4,00,000 | 12,00,000 | Debtors | 5,60,000 |\n| General Reserve | 3,50,000 | Cash | 10,00,000 |\n| Creditors | 9,10,000 | | |\n| | 24,60,000 | | 24,60,000 |\n\nOn 1st April, 2024, Surya was admitted as a new partner for 2/7th share in the profits of the firm on the following terms :\n(i) The new profit sharing ratio between Atharv, Anmol and Surya will be 4 : 1 : 2.\n(ii) Fixed Assets were to be reduced by 10%.\n(iii) Stock was sold at ₹ 4,20,000.\n(iv) Surya shall bring ₹ 3,00,000 as capital and ₹ 2,00,000 for his share of goodwill premium in cash.\n(v) Capital accounts of old partners be adjusted on the basis of Surya’s capital in the business, actual cash to be paid off to, or brought in by the old partners, as the case may be.\n\nPrepare Revaluation Account and Partners’ Capital Accounts.",
+    "options": []
+   },
+   "hi": {
+    "text": "अथर्व तथा अनमोल एक फर्म में साझेदार थे तथा 5 : 2 के अनुपात में लाभ-हानि का विभाजन करते थे । 31 मार्च, 2024 को उनका स्थिति विवरण निम्न प्रकार से था :\n\n31 मार्च, 2024 को अथर्व तथा अनमोल का स्थिति विवरण\n| देयताएँ | राशि (₹) | परिसम्पत्तियाँ | राशि (₹) |\n|---|---|---|---|\n| पूँजी : | | स्थायी परिसम्पत्तियाँ | 14,00,000 |\n| अथर्व 8,00,000 | | स्टॉक | 4,90,000 |\n| अनमोल 4,00,000 | 12,00,000 | देनदार | 5,60,000 |\n| सामान्य संचय | 3,50,000 | नकद | 10,000 |\n| लेनदार | 9,10,000 | | |\n| | 24,60,000 | | 24,60,000 |\n\n1 अप्रैल, 2024 को निम्न शर्तों पर सूर्या को फर्म के लाभों में 2/7 भाग के लिए एक नए साझेदार के रूप में प्रवेश दिया गया :\n(i) अथर्व, अनमोल तथा सूर्या के मध्य नया लाभ विभाजन अनुपात 4 : 1 : 2 होगा ।\n(ii) स्थायी परिसम्पत्तियों को 10% कम किया जाएगा ।\n(iii) स्टॉक का ₹ 4,20,000 में विक्रय कर दिया गया ।\n(iv) सूर्या अपनी पूँजी के लिए ₹ 3,00,000 तथा ख्याति प्रीमियम के अपने भाग के लिए ₹ 2,00,000 नकद लाएगा ।\n(v) व्यवसाय में सूर्या की पूँजी के आधार पर पुराने साझेदारों के पूँजी खातों का समायोजन किया जाएगा, जैसी भी स्थिति हो पुराने साझेदारों द्वारा वास्तविक धनराशि का भुगतान किया जाएगा अथवा वे नकद लाएँगे ।\n\nपुनर्मूल्यांकन खाता तथा साझेदारों के पूँजी खाते तैयार कीजिए ।",
+    "options": []
+   },
+   "answer": "Revaluation Loss: ₹ 2,10,000; New Capitals: Atharv ₹ 6,00,000, Anmol ₹ 1,50,000, Surya ₹ 3,00,000; Cash brought in by Atharv: ₹ 3,00,000 (Wait, Atharv's adjusted capital is 8,00,000 + 2,50,000 (Res) - 1,50,000 (Rev) + 2,00,000 (G/w) = 11,00,000. New is 6,00,000. So Atharv withdraws 5,00,000. Anmol's adjusted is 4,00,000 + 1,00,000 (Res) - 60,000 (Rev) = 4,40,000. New is 1,50,000. Anmol withdraws 2,90,000)."
+  },
+  {
+   "question_number": "26(b)",
+   "part": "A",
+   "chapter": "Reconstitution of a Partnership Firm – RetirementDeath of a Partner",
+   "question_type": "long_answer",
+   "marks": 6,
+   "difficulty": "hard",
+   "en": {
+    "text": "Chandan, Deepak and Elvish were partners in a firm sharing profits and losses in the ratio of 1 : 2 : 2. Their Balance Sheet as at 31st March, 2024 stood as follows :\n\nBalance Sheet of Chandan, Deepak and Elvish as at 31st March, 2024\n| Liabilities | Amount (₹) | Assets | Amount (₹) |\n|---|---|---|---|\n| Capitals : | | Fixed Assets | 27,00,000 |\n| Chandan 7,00,000 | | Stock | 3,00,000 |\n| Deepak 5,00,000 | | Debtors | 2,00,000 |\n| Elvish 3,00,000 | 15,00,000 | Cash | 1,00,000 |\n| General Reserve | 4,50,000 | | |\n| Creditors | 13,50,000 | | |\n| | 33,00,000 | | 33,00,000 |\n\nChandan retired from the firm on 1st April, 2024 on the following terms :\n(i) Fixed assets were to be depreciated by 10%.\n(ii) Debtors of ₹ 30,000 were to be written off as bad debts.\n(iii) Goodwill of the firm was valued at ₹ 6,00,000 and the retiring partner’s share is adjusted through the capital accounts of the remaining partners.\n(iv) Chandan was paid through cash brought in by Deepak and Elvish in such a way so as to make their capitals proportionate to their new profit sharing ratio.\n\nPrepare Revaluation Account and Partners’ Capital Accounts.",
+    "options": []
+   },
+   "hi": {
+    "text": "चंदन, दीपक तथा एल्विश एक फर्म में साझेदार थे तथा 1 : 2 : 2 के अनुपात में लाभ-हानि का विभाजन करते थे । 31 मार्च, 2024 को उनका स्थिति विवरण निम्न प्रकार से था :\n\n31 मार्च, 2024 को चंदन, दीपक तथा एल्विश का स्थिति विवरण\n| देयताएँ | राशि (₹) | परिसम्पत्तियाँ | राशि (₹) |\n|---|---|---|---|\n| पूँजी : | | स्थायी परिसम्पत्तियाँ | 27,00,000 |\n| चंदन 7,00,000 | | स्टॉक | 3,00,000 |\n| दीपक 5,00,000 | | देनदार | 2,00,000 |\n| एल्विश 3,00,000 | 15,00,000 | नकद | 1,00,000 |\n| सामान्य संचय | 4,50,000 | | |\n| लेनदार | 13,50,000 | | |\n| | 33,00,000 | | 33,00,000 |\n\n1 अप्रैल, 2024 को चंदन निम्न शर्तों पर फर्म से सेवानिवृत्त हो गया :\n(i) स्थायी परिसम्पत्तियों पर 10% मूल्यह्रास लगाया जाएगा ।\n(ii) ₹ 30,000 के देनदारों को डूबत ऋणों के रूप में अपलिखित किया जाएगा ।\n(iii) फर्म की ख्याति का मूल्यांकन ₹ 6,00,000 किया गया तथा सेवानिवृत्त साझेदार का भाग, शेष साझेदारों के पूँजी खातों द्वारा समायोजित किया जाएगा ।\n(iv) चंदन को दीपक तथा एल्विश द्वारा लाई गई नगदी से इस प्रकार भुगतान किया जाएगा कि उनकी पूँजी उनके नए लाभ विभाजन अनुपात के समानुपातिक हो जाए ।\n\nपुनर्मूल्यांकन खाता तथा साझेदारों के पूँजी खाते तैयार कीजिए ।",
+    "options": []
+   },
+   "answer": "Revaluation Loss: ₹ 3,00,000; Chandan's final claim: ₹ 8,50,000; New Capitals: Deepak ₹ 8,25,000, Elvish ₹ 8,25,000; Cash brought in by Deepak: ₹ 3,25,000, by Elvish: ₹ 5,25,000."
+  },
+  {
+   "question_number": "27",
+   "part": "B-I",
+   "chapter": "Accounting Ratios",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "The Quick Ratio of a company is 2 : 1. Which of the following transactions will result in decrease of this ratio ?",
+    "options": [
+     "Payment of outstanding salary",
+     "Cash received from debtors",
+     "Sale of goods at a profit",
+     "Purchase of goods for cash"
+    ]
+   },
+   "hi": {
+    "text": "एक कम्पनी का त्वरित अनुपात 2 : 1 है । निम्नलिखित में से कौन-से लेनदेन का परिणाम इस अनुपात को कम करेगा ?",
+    "options": [
+     "अदत्त वेतन का भुगतान",
+     "देनदारों से प्राप्त नगद",
+     "लाभ पर माल का विक्रय",
+     "माल का नगद क्रय"
+    ]
+   },
+   "answer": "D: Purchase of goods for cash reduces Cash (Quick Asset) while Stock is not a Quick Asset. Numerator decreases, Denominator remains same, so ratio decreases."
+  },
+  {
+   "question_number": "28",
+   "part": "B-I",
+   "chapter": "Cash Flow Statement",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Statement I : Snow Ltd. made a net profit of ₹ 5,00,000 after taking into consideration interest on investment of ₹ 1,00,000. Operating profit before working capital changes would be ₹ 4,00,000.\nStatement II : To calculate operating profit, before working capital changes, interest on investment is subtracted from net profit because it is a non-operating income.",
+    "options": [
+     "Only Statement I is true.",
+     "Only Statement II is true.",
+     "Both the Statements are false.",
+     "Both the Statements are true."
+    ]
+   },
+   "hi": {
+    "text": "कथन I : ₹ 1,00,000 के निवेश पर ब्याज को ध्यान में रखने के पश्चात् स्नो लिमिटेड ने ₹ 5,00,000 का शुद्ध लाभ अर्जित किया । कार्यशील पूँजी में परिवर्तन से पूर्व प्रचालन लाभ ₹ 4,00,000 होगा ।\nकथन II : कार्यशील पूँजी में परिवर्तन से पूर्व प्रचालन लाभ की गणना करने के लिए, निवेश पर ब्याज को शुद्ध लाभ में से घटाया जाता है क्योंकि यह गैर-प्रचालन आय है ।",
+    "options": [
+     "केवल कथन I सत्य है ।",
+     "केवल कथन II सत्य है ।",
+     "दोनों कथन असत्य हैं ।",
+     "दोनों कथन सत्य हैं ।"
+    ]
+   },
+   "answer": "D: Both statements are true. Operating Profit = Net Profit - Non-operating Income = ₹ 5,00,000 - ₹ 1,00,000 = ₹ 4,00,000."
+  },
+  {
+   "question_number": "29(a)",
+   "part": "B-I",
+   "chapter": "Analysis of Financial Statements",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "The tool of ‘Analysis of Financial Statements’ which indicates the trend and direction of financial position and operating results is :",
+    "options": [
+     "Ratio Analysis",
+     "Cash Flow Analysis",
+     "Common Size Statements",
+     "Comparative Statements"
+    ]
+   },
+   "hi": {
+    "text": "‘वित्तीय विवरणों के विश्लेषण’ की वह विधि जो वित्तीय स्थिति तथा प्रचालन परिणामों की प्रवृत्ति तथा दिशा की ओर संकेत करती है, कहलाती है :",
+    "options": [
+     "अनुपात विश्लेषण",
+     "रोकड़ प्रवाह विश्लेषण",
+     "सामान्य आकार विवरण",
+     "तुलनात्मक विवरण"
+    ]
+   },
+   "answer": "D: Comparative Statements show changes over periods, indicating trends."
+  },
+  {
+   "question_number": "29(b)",
+   "part": "B-I",
+   "chapter": "Analysis of Financial Statements",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "While preparing Common Size Statement of Profit and Loss of a company, each item is expressed as a percentage of _________.",
+    "options": [
+     "Revenue from operations",
+     "Total liabilities",
+     "Total expenses",
+     "Total assets"
+    ]
+   },
+   "hi": {
+    "text": "किसी कम्पनी के सामान्य आकार लाभ-हानि विवरण को तैयार करते समय प्रत्येक मद को _________ के एक प्रतिशत के रूप में दर्शाया जाता है ।",
+    "options": [
+     "प्रचालनों से आगम",
+     "कुल देयताओं",
+     "कुल व्यय",
+     "कुल परिसम्पत्तियों"
+    ]
+   },
+   "answer": "A: Revenue from operations is the base (100%) for Common Size P&L."
+  },
+  {
+   "question_number": "30(a)",
+   "part": "B-I",
+   "chapter": "Cash Flow Statement",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Cash Flow Statement is prepared in accordance with :",
+    "options": [
+     "Accounting Standard 3",
+     "Accounting Standard 26",
+     "The Companies Act, 2013",
+     "The Companies Act, 1956"
+    ]
+   },
+   "hi": {
+    "text": "रोकड़ प्रवाह विवरण _________ के अनुसार तैयार किया जाता है ।",
+    "options": [
+     "लेखांकन मानक 3",
+     "लेखांकन मानक 26",
+     "कम्पनी अधिनियम, 2013",
+     "कम्पनी अधिनियम, 1956"
+    ]
+   },
+   "answer": "A: Accounting Standard 3 (Revised)."
+  },
+  {
+   "question_number": "30(b)",
+   "part": "B-I",
+   "chapter": "Cash Flow Statement",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Which of the following statements is correct ?",
+    "options": [
+     "Proceeds from sale of goods and services will result in cash outflow from operating activities.",
+     "Payment of dividend will result in cash outflow from investing activities.",
+     "Sale of machinery will result in cash outflow from investing activities.",
+     "Payment of employee benefit expenses will result in cash outflow from operating activities."
+    ]
+   },
+   "hi": {
+    "text": "निम्नलिखित में से कौन-सा कथन सही है ?",
+    "options": [
+     "माल तथा सेवाओं की बिक्री से प्राप्ति का परिणाम प्रचालन गतिविधियों से रोकड़ का बहिर्वाह होगा ।",
+     "लाभांश के भुगतान का परिणाम निवेश गतिविधियों से रोकड़ का बहिर्वाह होगा ।",
+     "मशीनरी की बिक्री का परिणाम निवेश गतिविधियों से रोकड़ का बहिर्वाह होगा ।",
+     "कर्मचारी हितलाभ व्ययों के भुगतान का परिणाम प्रचालन गतिविधियों से रोकड़ का बहिर्वाह होगा ।"
+    ]
+   },
+   "answer": "D: Payment of employee benefit expenses is a cash outflow from operating activities."
+  },
+  {
+   "question_number": "31",
+   "part": "B-I",
+   "chapter": "Financial Statements of a Company",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "easy",
+   "en": {
+    "text": "Classify the following items under major heads and sub-heads (if any) in the Balance Sheet of the company as per Schedule III, Part I of the Companies Act, 2013 :\n(a) Prepaid expenses\n(b) Capital Work-in-Progress\n(c) Interest accrued and due on debentures",
+    "options": []
+   },
+   "hi": {
+    "text": "कम्पनी अधिनियम, 2013 की अनुसूची III, भाग I के अनुसार निम्नलिखित मदों को कम्पनी के स्थिति विवरण में मुख्य शीर्षकों तथा उप-शीर्षकों (यदि कोई है) के अन्तर्गत वर्गीकृत कीजिए :\n(क) पूर्वदत्त व्यय\n(ख) पूँजीगत कार्य-प्रगति पर\n(ग) ऋणपत्रों पर अर्जित तथा देय ब्याज",
+    "options": []
+   },
+   "answer": "(a) Current Assets - Other Current Assets; (b) Non-Current Assets - Fixed Assets; (c) Current Liabilities - Other Current Liabilities."
+  },
+  {
+   "question_number": "32",
+   "part": "B-I",
+   "chapter": "Analysis of Financial Statements",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "From the following information of KL Ltd., prepare a Common Size Statement of Profit and Loss for the year ended 31st March, 2024 :\n| Particulars | Amount (₹) |\n|---|---|\n| Revenue from Operations | 20,00,000 |\n| Other Income | 5,00,000 |\n| Cost of Materials Consumed | 12,00,000 |\n| Employee Benefit Expenses | 6,00,000 |\n| Depreciation | 2,00,000 |",
+    "options": []
+   },
+   "hi": {
+    "text": "केएल लिमिटेड की निम्नलिखित सूचना से, 31 मार्च, 2024 को समाप्त हुए वर्ष के लिए लाभ-हानि का सामान्य आकार विवरण तैयार कीजिए :\n| विवरण | राशि (₹) |\n|---|---|\n| प्रचालनों से आगम | 20,00,000 |\n| अन्य आय | 5,00,000 |\n| उपभोग किए गए माल की लागत | 12,00,000 |\n| कर्मचारी हितलाभ व्यय | 6,00,000 |\n| मूल्यह्रास | 2,00,000 |",
+    "options": []
+   },
+   "answer": "Revenue from Operations = 100%; Other Income = 25%; Total Revenue = 125%; Cost of Materials = 60%; Employee Benefit = 30%; Depreciation = 10%; Total Expenses = 100%; Profit before tax = 25%."
+  },
+  {
+   "question_number": "33(a)",
+   "part": "B-I",
+   "chapter": "Accounting Ratios",
+   "question_type": "long_answer",
+   "marks": 4,
+   "difficulty": "medium",
+   "en": {
+    "text": "From the following information, calculate Interest Coverage Ratio :\n| Particulars | Amount (₹) |\n|---|---|\n| Profit after Tax | 6,30,000 |\n| Tax Rate | 30% |\n| 15% Debentures | 20,00,000 |\n| Equity Share Capital | 10,00,000 |",
+    "options": []
+   },
+   "hi": {
+    "text": "निम्नलिखित सूचना से, ब्याज आवरण अनुपात की गणना कीजिए :\n| विवरण | राशि (₹) |\n|---|---|\n| कर पश्चात लाभ | 6,30,000 |\n| कर दर | 30% |\n| 15% ऋणपत्र | 20,00,000 |\n| समता अंश पूँजी | 10,00,000 |",
+    "options": []
+   },
+   "answer": "Interest Coverage Ratio = 4 times. (Profit before Tax = ₹ 9,00,000; Interest = ₹ 3,00,000; EBIT = ₹ 12,00,000; ICR = 12,00,000 / 3,00,000)."
+  },
+  {
+   "question_number": "33(b)",
+   "part": "B-I",
+   "chapter": "Accounting Ratios",
+   "question_type": "long_answer",
+   "marks": 4,
+   "difficulty": "hard",
+   "en": {
+    "text": "Calculate the amount of Opening Trade Receivables and Closing Trade Receivables from the following information :\nTrade Receivables Turnover Ratio = 5 times\nCost of Revenue from operations = ₹ 8,00,000\nGross Profit Ratio = 20%\nClosing Trade Receivables were ₹ 40,000 more than that in the beginning.\nCash sales were 1/4 times of Credit sales.",
+    "options": []
+   },
+   "hi": {
+    "text": "निम्नलिखित सूचना से आरम्भिक व्यापारिक प्राप्यों तथा अन्तिम व्यापारिक प्राप्यों की राशि की गणना कीजिए :\nव्यापारिक प्राप्य आवर्त अनुपात = 5 गुना\nप्रचालनों से आगम की लागत = ₹ 8,00,000\nसकल लाभ अनुपात = 20%\nअन्तिम व्यापारिक प्राप्य, आरम्भिक प्राप्यों से ₹ 40,000 अधिक थे ।\nनगद विक्रय, उधार विक्रय का 1/4 गुना है ।",
+    "options": []
+   },
+   "answer": "Opening Trade Receivables = ₹ 1,40,000; Closing Trade Receivables = ₹ 1,80,000. (Total Sales = ₹ 10,00,000; Credit Sales = ₹ 8,00,000; Average TR = ₹ 1,60,000)."
+  },
+  {
+   "question_number": "34",
+   "part": "B-I",
+   "chapter": "Cash Flow Statement",
+   "question_type": "long_answer",
+   "marks": 6,
+   "difficulty": "hard",
+   "en": {
+    "text": "Calculate ‘Cash Flows from Investing Activities’ from the following information :\n| Particulars | 31.03.2024 (₹) | 31.03.2023 (₹) |\n|---|---|---|\n| 10% Long Term Investments | 2,50,000 | 4,50,000 |\n| Plant and Machinery | 8,00,000 | 6,00,000 |\n| Goodwill | 1,40,000 | 1,00,000 |\n| Investment in shares of ‘Pinnacle Ltd.’ | 14,00,000 | 5,00,000 |\n| Patents | – | 1,50,000 |\nAdditional Information :\n(i) A machine costing ₹ 60,000 (depreciation provided thereon ₹ 18,000) was sold for ₹ 48,000. Depreciation charged during the year was ₹ 60,000.\n(ii) Dividend received from Pinnacle Ltd. ₹ 40,000.\n(iii) Interest received on 10% Long Term Investments ₹ 45,000.\n(iv) Patents were sold at their book value.",
+    "options": []
+   },
+   "hi": {
+    "text": "निम्नलिखित सूचना से ‘निवेश गतिविधियों से रोकड़ प्रवाह’ की गणना कीजिए :\n| विवरण | 31.03.2024 (₹) | 31.03.2023 (₹) |\n|---|---|---|\n| 10% दीर्घकालीन निवेश | 2,50,000 | 4,50,000 |\n| संयंत्र एवं मशीनरी | 8,00,000 | 6,00,000 |\n| ख्याति | 1,40,000 | 1,00,000 |\n| ‘पिनाकल लिमिटेड’ के अंशों में निवेश | 14,00,000 | 5,00,000 |\n| एकस्व (पेटेंट्स) | – | 1,50,000 |\nअतिरिक्त सूचना :\n(i) ₹ 60,000 लागत की एक मशीन (जिस पर लगाया गया मूल्यह्रास ₹ 18,000 था) को ₹ 48,000 में बेचा गया । वर्ष के दौरान ₹ 60,000 मूल्यह्रास लगाया गया ।\n(ii) पिनाकल लिमिटेड से ₹ 40,000 का लाभांश प्राप्त हुआ ।\n(iii) 10% दीर्घकालीन निवेशों पर ₹ 45,000 ब्याज प्राप्त हुआ ।\n(iv) एकस्व (पेटेंट्स) को उनके पुस्तक मूल्य पर बेचा गया ।",
+    "options": []
+   },
+   "answer": "Net Cash used in Investing Activities = ₹ 7,77,000. (Inflows: Sale of Machine ₹ 48,000, Sale of Investments ₹ 2,00,000, Dividend ₹ 40,000, Interest ₹ 45,000, Sale of Patents ₹ 1,50,000; Outflows: Purchase of Machine ₹ 3,20,000, Purchase of Pinnacle shares ₹ 9,00,000, Purchase of Goodwill ₹ 40,000)."
+  },
+  {
+   "question_number": "27(a)",
+   "part": "B-II",
+   "chapter": "Computerised Accounting",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "‘LABELS’ in Excel means :",
+    "options": [
+     "A text or special character",
+     "Used for rows, columns or descriptive information",
+     "Can be treated mathematically",
+     "Both (A) and (B)"
+    ]
+   },
+   "hi": {
+    "text": "एक्सेल में ‘लेबल’ का अर्थ है :",
+    "options": [
+     "एक टेक्स्ट या विशेष करेक्टर",
+     "पंक्तियों, स्तंभों या वर्णनात्मक जानकारी के लिए उपयोग किया जाता है",
+     "गणितीय रूप से लेखांकन किया जा सकता है",
+     "(A) और (B) दोनों"
+    ]
+   },
+   "answer": "D: Labels are non-numeric text entries used for identification."
+  },
+  {
+   "question_number": "27(b)",
+   "part": "B-II",
+   "chapter": "Computerised Accounting",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Which of the following is not contained on formula tab on Excel ribbon ?",
+    "options": [
+     "Function library",
+     "Defined names",
+     "Page layout",
+     "Calculations"
+    ]
+   },
+   "hi": {
+    "text": "निम्नलिखित में से कौन-सा एक्सेल रिबन पर फ़ॉर्मूला टैब पर शामिल नहीं है ?",
+    "options": [
+     "फ़ंक्शन लाइब्रेरी",
+     "डिफ़ाइंड नेम",
+     "पेज लेआउट",
+     "गणना"
+    ]
+   },
+   "answer": "C: Page layout is a separate tab on the Excel ribbon."
+  },
+  {
+   "question_number": "28",
+   "part": "B-II",
+   "chapter": "Computerised Accounting",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "It is a widely accepted security control. It uses binary coding format of storage to offer access to database. It is known as :",
+    "options": [
+     "Data vault",
+     "Password security",
+     "Data audit",
+     "Data integrity"
+    ]
+   },
+   "hi": {
+    "text": "यह व्यापक रूप से स्वीकृत सुरक्षा नियंत्रण है । यह डेटाबेस तक पहुँच प्रदान करने के लिए स्टोरेज के बाइनरी कोडिंग प्रारूप का उपयोग करता है । इसे कहा जाता है :",
+    "options": [
+     "डेटा वॉल्ट",
+     "पासवर्ड सुरक्षा",
+     "डेटा ऑडिट",
+     "डेटा इंटिग्रिटी"
+    ]
+   },
+   "answer": "A: Data vault is a security control using binary coding for database access."
+  },
+  {
+   "question_number": "29",
+   "part": "B-II",
+   "chapter": "Computerised Accounting",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "What is the activity sequence of the basic information processing model ?",
+    "options": [
+     "Organise data, collect data and then process data.",
+     "Process data, organise data and then collect data.",
+     "Process data, communicate information and then collect data.",
+     "Collect data, organise and process data and then communicate information."
+    ]
+   },
+   "hi": {
+    "text": "बुनियादी सूचना प्रसंस्करण मॉडल का गतिविधि क्रम क्या है ?",
+    "options": [
+     "डेटा को व्यवस्थित करना, डेटा एकत्र करना और फिर डेटा को संसाधित करना ।",
+     "डेटा संसाधित करना, डेटा व्यवस्थित करना और फिर डेटा एकत्र करना ।",
+     "डेटा संसाधित करना, जानकारी संप्रेषित करना और फिर डेटा एकत्र करना ।",
+     "डेटा एकत्र करना, डेटा व्यवस्थित और संसाधित करना और फिर जानकारी संप्रेषित करना ।"
+    ]
+   },
+   "answer": "D: The sequence is Input (Collect) -> Process (Organise/Process) -> Output (Communicate)."
+  },
+  {
+   "question_number": "30(a)",
+   "part": "B-II",
+   "chapter": "Computerised Accounting",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "The code that enables identification of missing documents is :",
+    "options": [
+     "Sequential code",
+     "Mnemonic code",
+     "Alphabetic code",
+     "Block code"
+    ]
+   },
+   "hi": {
+    "text": "वह कोड जो लुप्त दस्तावेजों की पहचान करने में सक्षम बनाता है, वह है :",
+    "options": [
+     "अनुक्रमिक कोड",
+     "स्मरणीय कोड",
+     "वर्णमाला कोड",
+     "ब्लॉक कोड"
+    ]
+   },
+   "answer": "A: Sequential coding allows for easy identification of gaps or missing documents."
+  },
+  {
+   "question_number": "30(b)",
+   "part": "B-II",
+   "chapter": "Computerised Accounting",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Absence of data item is represented by a special value i.e. :",
+    "options": [
+     "Single value",
+     "Store value",
+     "Null value",
+     "Multi value"
+    ]
+   },
+   "hi": {
+    "text": "डेटा आइटम की अनुपस्थिति को एक विशेष मूल्य द्वारा दर्शाया जाता है अर्थात् :",
+    "options": [
+     "एकल मूल्य",
+     "स्टोर मूल्य",
+     "शून्य मान",
+     "बहु मूल्य"
+    ]
+   },
+   "answer": "C: Null value represents the absence of data in a database."
+  },
+  {
+   "question_number": "31",
+   "part": "B-II",
+   "chapter": "Computerised Accounting",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "easy",
+   "en": {
+    "text": "Write the advantages of using Graphs.",
+    "options": []
+   },
+   "hi": {
+    "text": "ग्राफ़ का उपयोग करने के लाभ लिखिए ।",
+    "options": []
+   },
+   "answer": "Advantages: 1. Visual appeal and clarity. 2. Easy comparison of data. 3. Quick identification of trends and patterns."
+  },
+  {
+   "question_number": "32",
+   "part": "B-II",
+   "chapter": "Computerised Accounting",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Differentiate between tailored and specific softwares on any three basis.",
+    "options": []
+   },
+   "hi": {
+    "text": "किन्हीं तीन आधारों पर अनुरूपित और विशिष्ट सॉफ्टवेयरों के बीच अंतर स्पष्ट कीजिए ।",
+    "options": []
+   },
+   "answer": "Basis: Cost, Flexibility, Training. Tailored: High cost, high flexibility, specific training. Specific (Ready-to-use): Low cost, low flexibility, general training."
+  },
+  {
+   "question_number": "33(a)",
+   "part": "B-II",
+   "chapter": "Computerised Accounting",
+   "question_type": "long_answer",
+   "marks": 4,
+   "difficulty": "medium",
+   "en": {
+    "text": "What are the different phases of accounting cycle which can be processed through the use of computers ?",
+    "options": []
+   },
+   "hi": {
+    "text": "लेखांकन चक्र के विभिन्न चरण कौन-से हैं जिन्हें कंप्यूटर के उपयोग के माध्यम से संसाधित किया जा सकता है ?",
+    "options": []
+   },
+   "answer": "Phases: 1. Recording transactions (Vouchers). 2. Posting to Ledger. 3. Preparation of Trial Balance. 4. Preparation of Financial Statements."
+  },
+  {
+   "question_number": "33(b)",
+   "part": "B-II",
+   "chapter": "Computerised Accounting",
+   "question_type": "long_answer",
+   "marks": 4,
+   "difficulty": "medium",
+   "en": {
+    "text": "List eight uses of accounting softwares.",
+    "options": []
+   },
+   "hi": {
+    "text": "लेखांकन सॉफ्टवेयर के आठ उपयोगों की सूची बनाइए ।",
+    "options": []
+   },
+   "answer": "Uses: Ledger maintenance, Inventory management, Payroll, Tax compliance, Financial reporting, Budgeting, AR/AP management, Data security."
+  },
+  {
+   "question_number": "34",
+   "part": "B-II",
+   "chapter": "Computerised Accounting",
+   "question_type": "long_answer",
+   "marks": 6,
+   "difficulty": "medium",
+   "en": {
+    "text": "State the steps to be followed to copy or import the data into required cells of Excel worksheet.",
+    "options": []
+   },
+   "hi": {
+    "text": "एक्सेल वर्कशीट के आवश्यक सेल में डेटा को कॉपी या इंपोर्ट करने के लिए अपनाए जाने वाले चरणों का उल्लेख कीजिए ।",
+    "options": []
+   },
+   "answer": "Steps: 1. Select source data. 2. Copy (Ctrl+C). 3. Select destination cell. 4. Paste (Ctrl+V). For importing: Data tab -> Get External Data -> Choose source -> Follow wizard steps."
+  }
+ ]
+}

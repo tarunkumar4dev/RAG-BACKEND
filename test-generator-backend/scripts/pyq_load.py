@@ -74,6 +74,8 @@ def labelled(options: list) -> str:
 def load_papers(folder: Path) -> list:
     papers = []
     for f in sorted(folder.glob("*.json")):
+        if f.name.endswith(".partial.json"):  # an extraction that has not finished
+            continue
         data = json.loads(f.read_text())
         data["_file"] = f.name
         papers.append(data)
