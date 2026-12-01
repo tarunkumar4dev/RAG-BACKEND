@@ -41,6 +41,61 @@ from urllib.error import URLError, HTTPError
 from app.services.accountancy_parser import build_question_segments, infer_table_meta
 
 
+# ═══════════════════════════════════════════════════════════════════════
+# Devanagari (Hindi) Font Support
+# ═══════════════════════════════════════════════════════════════════════
+
+_DEVANAGARI_FONT_REGISTERED = False
+_DEVANAGARI_FONT = "NotoSansDevanagari"
+_DEVANAGARI_FONT_BOLD = "NotoSansDevanagari-Bold"
+
+_DEVANAGARI_RE = re.compile(
+    r"[ऀ-ॿ꣠-ꣿ᳐-᳿]"
+    r"[ऀ-ॿ꣠-ꣿ᳐-᳿\s.,;:!?।\-()]*"
+    r"[ऀ-ॿ꣠-ꣿ᳐-᳿।]"
+    r"|[ऀ-ॿ꣠-ꣿ᳐-᳿]"
+)
+
+
+def _register_devanagari_fonts():
+    global _DEVANAGARI_FONT_REGISTERED
+    if _DEVANAGARI_FONT_REGISTERED:
+        return
+    _DEVANAGARI_FONT_REGISTERED = True
+    try:
+        from reportlab.pdfbase import pdfmetrics
+        from reportlab.pdfbase.ttfonts import TTFont
+        fonts_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "fonts")
+        reg = os.path.join(fonts_dir, "NotoSansDevanagari-Regular.ttf")
+        bold = os.path.join(fonts_dir, "NotoSansDevanagari-Bold.ttf")
+        if os.path.exists(reg):
+            pdfmetrics.registerFont(TTFont(_DEVANAGARI_FONT, reg))
+        if os.path.exists(bold):
+            pdfmetrics.registerFont(TTFont(_DEVANAGARI_FONT_BOLD, bold))
+    except Exception as e:
+        logging.getLogger(__name__).warning(f"Could not register Devanagari fonts: {e}")
+
+
+def _wrap_devanagari(text: str) -> str:
+    """Wrap Devanagari character runs in <font> tags so ReportLab renders them
+    with the registered NotoSansDevanagari font instead of Helvetica."""
+    if not _DEVANAGARI_RE.search(text):
+        return text
+    _register_devanagari_fonts()
+    parts, last = [], 0
+    for m in _DEVANAGARI_RE.finditer(text):
+        s, e = m.start(), m.end()
+        if s > last:
+            parts.append(text[last:s])
+        # extend to include surrounding combining marks and spaces that belong to the Hindi run
+        chunk = text[s:e]
+        parts.append(f'<font name="{_DEVANAGARI_FONT}">{chunk}</font>')
+        last = e
+    if last < len(text):
+        parts.append(text[last:])
+    return "".join(parts)
+
+
 def _is_or_q(q) -> bool:
     """CBSE internal-choice (OR) alternative. Frontend sends isOr; older payloads is_or / _is_or."""
     return bool(q.get("_is_or") or q.get("isOr") or q.get("is_or"))
@@ -763,6 +818,7 @@ def _latex_to_paragraph(text: str) -> str:
     result = result.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
     for ph, tag in tags.items():
         result = result.replace(ph, tag)
+    result = _wrap_devanagari(result)
     return result
 
 
@@ -2084,6 +2140,7 @@ def generate_docx(
             rFonts = rpr.makeelement(qn('w:rFonts'), {})
             rpr.append(rFonts)
         rFonts.set(qn('w:eastAsia'), tpl['docx_font'])
+        rFonts.set(qn('w:cs'), 'Nirmala UI')
     except Exception as e:
         logger.warning(f"Could not set default docx font: {e}")
 
@@ -2901,6 +2958,7 @@ def _generate_docx_institute(
             rFonts = rpr.makeelement(qn('w:rFonts'), {})
             rpr.append(rFonts)
         rFonts.set(qn('w:eastAsia'), font_name)
+        rFonts.set(qn('w:cs'), 'Nirmala UI')
     except Exception as e:
         logger.warning(f"Institute docx font set failed: {e}")
 
@@ -4821,6 +4879,12 @@ def _generate_docx_cbse_exam(
         ns = doc.styles["Normal"]
         ns.font.name = font_name
         ns.font.size = Pt(10)
+        rpr = ns.element.get_or_add_rPr()
+        rFonts = rpr.find(qn('w:rFonts'))
+        if rFonts is None:
+            rFonts = rpr.makeelement(qn('w:rFonts'), {})
+            rpr.append(rFonts)
+        rFonts.set(qn('w:cs'), 'Nirmala UI')
     except Exception:
         pass
 
