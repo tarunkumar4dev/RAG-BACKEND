@@ -23,6 +23,7 @@ Key rules enforced SERVER-SIDE (not trusted from the LLM):
   - low confidence / illegible / estimated scheme / answer not found → needs_review
 """
 
+import base64
 import contextlib
 import contextvars
 import json
@@ -37,6 +38,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from typing import Optional
 
+import httpx
 from google import genai
 from google.genai import errors as genai_errors
 from google.genai import types as genai_types
@@ -44,6 +46,8 @@ from app.core.config import settings
 from app.services.answer_checker import crosscheck
 
 logger = logging.getLogger(__name__)
+
+_USE_DEEPSEEK = settings.LLM_PROVIDER == "deepseek" and bool(settings.DEEPSEEK_API_KEY)
 
 CHECKER_API_KEY = os.getenv("CHECKER_GEMINI_API_KEY")
 # Model ids live in app/core/config.py: settings.CHECKER_GEMINI_MODEL and CHECKER_GEMINI_FALLBACK_MODELS.
@@ -108,9 +112,9 @@ def _tag_prefix() -> str:
     return f"{t} " if t else ""
 
 
-def _get_client(timeout_s: Optional[float] = None) -> genai.Client:
-    if GEMINI_MOCK:
-        return None  # _generate never touches the client in mock mode
+def _get_client(timeout_s: Optional[float] = None):
+    if _USE_DEEPSEEK or GEMINI_MOCK:
+        return None
     timeout = timeout_s or _call_timeout.get() or CHECKER_TIMEOUT_S
     if timeout not in _clients:
         key = CHECKER_API_KEY or settings.GEMINI_API_KEY
@@ -118,6 +122,83 @@ def _get_client(timeout_s: Optional[float] = None) -> genai.Client:
             raise ValueError("No Gemini API key. Set CHECKER_GEMINI_API_KEY in .env")
         _clients[timeout] = genai.Client(api_key=key, http_options={"timeout": int(timeout * 1000)})
     return _clients[timeout]
+
+
+class _DeepSeekAPIError(Exception):
+    """Mirrors genai_errors.APIError interface so _generate's retry logic works for both providers."""
+    def __init__(self, code: int, message: str = ""):
+        self.code = code
+        super().__init__(message or f"DeepSeek API error ({code})")
+
+
+_DEEPSEEK_RETRYABLE = {429, 500, 502, 503, 504}
+
+
+def _contents_to_deepseek_messages(contents: list) -> list:
+    """Convert a genai-style contents list (strings, Part objects, file refs) to OpenAI message format."""
+    parts = []
+    for item in contents:
+        if isinstance(item, str):
+            parts.append({"type": "text", "text": item})
+        elif isinstance(item, genai_types.Part) and getattr(item, "inline_data", None) is not None:
+            blob = item.inline_data
+            b64 = base64.b64encode(blob.data).decode()
+            parts.append({"type": "image_url", "image_url": {"url": f"data:{blob.mime_type};base64,{b64}"}})
+        else:
+            parts.append({"type": "text", "text": str(item)})
+    return [
+        {"role": "system", "content": "You are an expert exam grader. Always respond with valid JSON."},
+        {"role": "user", "content": parts},
+    ]
+
+
+def _call_deepseek_checker(contents: list, tag: str):
+    """DeepSeek vision call with the same response contract as genai generate_content."""
+    messages = _contents_to_deepseek_messages(contents)
+    timeout = _call_timeout.get() or CHECKER_TIMEOUT_S
+    _count_call(tag)
+    t0 = time.time()
+    try:
+        resp = httpx.post(
+            "https://api.deepseek.com/chat/completions",
+            headers={"Authorization": f"Bearer {settings.DEEPSEEK_API_KEY}"},
+            json={
+                "model": "deepseek-chat",
+                "messages": messages,
+                "temperature": 0,
+                "response_format": {"type": "json_object"},
+                "max_tokens": 16384,
+            },
+            timeout=timeout,
+        )
+    except httpx.TimeoutException as e:
+        logger.warning(f"[checker] {_tag_prefix()}{tag.lower()} DeepSeek timeout after {time.time() - t0:.1f}s")
+        raise TimeoutError(str(e)) from e
+    except httpx.HTTPError as e:
+        logger.warning(f"[checker] {_tag_prefix()}{tag.lower()} DeepSeek network error: {type(e).__name__}")
+        raise
+
+    elapsed = time.time() - t0
+    if resp.status_code != 200:
+        detail = resp.text[:200]
+        logger.warning(f"[checker] {_tag_prefix()}{tag.lower()} DeepSeek {resp.status_code} after {elapsed:.1f}s: {detail}")
+        raise _DeepSeekAPIError(resp.status_code, detail)
+
+    data = resp.json()
+    raw = ((data.get("choices") or [{}])[0].get("message") or {}).get("content") or ""
+    usage = data.get("usage", {})
+    response = SimpleNamespace(
+        text=raw.strip(),
+        usage_metadata=SimpleNamespace(
+            prompt_token_count=usage.get("prompt_tokens", 0),
+            candidates_token_count=usage.get("completion_tokens", 0),
+            total_token_count=usage.get("total_tokens", 0),
+            thoughts_token_count=usage.get("completion_tokens_details", {}).get("reasoning_tokens", 0),
+        ),
+        candidates=[SimpleNamespace(finish_reason=data.get("choices", [{}])[0].get("finish_reason", "STOP"))],
+    )
+    _log_usage(tag, "deepseek-chat", response, elapsed)
+    return response
 
 
 # 24 Oct (prod): 10 of 23 copies of one class were marked by gemini-3-flash-preview after the primary failed, and
@@ -132,7 +213,7 @@ CHECKER_FALLBACK_MODELS = [
 # Calls to the primary model for one request: the first + retries on 429 / 5xx / timeout, while the deadline allows
 CHECKER_PRIMARY_ATTEMPTS = max(1, int(os.getenv("CHECKER_PRIMARY_ATTEMPTS", "3")))
 _PRIMARY_BACKOFF_S = (2.0, 5.0)          # wait before the 2nd / 3rd attempt (429: what Gemini asks, capped)
-_FALLBACK_CODES = {404, 503}
+_FALLBACK_CODES = {402, 404, 503}
 _TRANSIENT_CODES = {500, 503, 504}
 # Not the copy's fault and not fixed by retrying in the same minute: bad / revoked key, no permission, model gone
 _CONFIG_CODES = {400, 401, 403, 404}
@@ -174,8 +255,8 @@ class UnreadableReply(ValueError):
 
 
 class GeminiBusy(RuntimeError):
-    """Quota (429) or overload: retry later (re-queue), never in a hot loop. retry_after = seconds Gemini asked
-    us to wait (Retry-After header or RetryInfo.retryDelay), None if it didn't say."""
+    """Quota (429 / 402 RESOURCE_EXHAUSTED) or overload: retry later (re-queue), never in a hot loop.
+    retry_after = seconds Gemini asked us to wait (Retry-After header or RetryInfo.retryDelay), None if it didn't say."""
 
     def __init__(self, code: int, message: str = "", retry_after: Optional[float] = None):
         super().__init__(message or f"Gemini busy ({code})")
@@ -352,12 +433,16 @@ def _take_attempt(tag: str) -> bool:
     return True
 
 
-def _call(client: genai.Client, model: str, contents: list, tag: str):
+def _call(client, model: str, contents: list, tag: str):
     global _preferred_model
+    if _USE_DEEPSEEK:
+        response = _call_deepseek_checker(contents, tag)
+        _preferred_model = settings.DEEPSEEK_MODEL
+        return response
     left = _seconds_left()
     if left is not None and isinstance(client, genai.Client):
         timeout = _call_timeout.get() or CHECKER_TIMEOUT_S
-        if left - 2 < timeout:   # a whole call would end past the deadline: this one gets only what is left
+        if left - 2 < timeout:
             client = _get_client(timeout_s=max(5.0, 5 * ((left - 2) // 5)))
     _count_call(tag)
     t_call = time.time()
@@ -365,7 +450,6 @@ def _call(client: genai.Client, model: str, contents: list, tag: str):
         response = client.models.generate_content(
             model=model,
             contents=contents,
-            # temperature 0 + fixed seed: the same sheet should get the same marks every time
             config={"response_mime_type": "application/json", "temperature": 0, "seed": 7},
         )
     except Exception as e:
@@ -393,9 +477,10 @@ def _generate(client: genai.Client, contents: list, tag: str):
     The primary model, up to CHECKER_PRIMARY_ATTEMPTS calls:
       429 / 500 / 503 / 504 / timeout → wait (2 s, 5 s; 429: Retry-After capped at CHECKER_MAX_RETRY_WAIT_S) and call
                                         again while a whole call still fits before the deadline
+      402 (RESOURCE_EXHAUSTED)        → skip to fallback at once (billing quota, retrying the same model won't help)
       400 / 401 / 403 / 404           → GeminiConfigError at once (key or model problem, not the copy's)
     Primary still failing:
-      fallback models, once each, ONLY with CHECKER_ALLOW_FALLBACK=true and only on 404 / 503 (the meter then says
+      fallback models, once each, ONLY with CHECKER_ALLOW_FALLBACK=true and only on 402 / 404 / 503 (the meter then says
       fallback_used); otherwise GeminiBusy / the timeout is raised and the job worker retries later.
     Every call counts against the sheet's call cap, and before every call (_take_attempt) the run's attempt budget
     (run_attempt_budget), the copy's billed calls (MAX_BILLED_PER_COPY) and the deadline are checked.
@@ -414,14 +499,17 @@ def _generate(client: genai.Client, contents: list, tag: str):
         try:
             return _call(client, CHECKER_MODEL, contents, tag)
         except Exception as e:
-            if isinstance(e, genai_errors.APIError):
+            if isinstance(e, (genai_errors.APIError, _DeepSeekAPIError)):
                 if e.code in _CONFIG_CODES:
                     if e.code == 404 and CHECKER_ALLOW_FALLBACK:
                         last_error = e
                         break
                     raise GeminiConfigError(e.code, CHECKER_MODEL) from e
-                if e.code != 429 and e.code not in _TRANSIENT_CODES:
+                if e.code not in (429, 402) and e.code not in _TRANSIENT_CODES and e.code not in _DEEPSEEK_RETRYABLE:
                     raise
+                if e.code == 402:
+                    last_error = e
+                    break
             elif not is_timeout(e):
                 raise
             last_error = e
@@ -432,16 +520,16 @@ def _generate(client: genai.Client, contents: list, tag: str):
             ra = _retry_after_s(last_error)
             wait = min(ra if ra is not None else 5.0, CHECKER_MAX_RETRY_WAIT_S)
         if not _retry_fits(wait):
-            logger.warning(f"[{tag}] no time left for another {CHECKER_MODEL} call (attempt {attempt})")
+            logger.warning(f"[{tag}] no time left for another call (attempt {attempt})")
             break
-        logger.warning(f"[{tag}] {CHECKER_MODEL} attempt {attempt} failed "
+        logger.warning(f"[{tag}] attempt {attempt} failed "
                        f"({getattr(last_error, 'code', None) or type(last_error).__name__}), again in {wait:g}s")
         time.sleep(wait)
 
-    if last_error is None:      # the run's budget was spent before this call (earlier re-asks)
-        raise CallCapExceeded(f"[{tag}] {run_attempt_budget()} Gemini calls already made in this run")
+    if last_error is None:
+        raise CallCapExceeded(f"[{tag}] {run_attempt_budget()} LLM calls already made in this run")
     code = getattr(last_error, "code", None)
-    if CHECKER_ALLOW_FALLBACK and code in _FALLBACK_CODES:
+    if CHECKER_ALLOW_FALLBACK and code in _FALLBACK_CODES and not _USE_DEEPSEEK:
         for model in CHECKER_FALLBACK_MODELS:
             if not _take_attempt(tag):
                 break
@@ -453,7 +541,7 @@ def _generate(client: genai.Client, contents: list, tag: str):
                 if e.code not in _FALLBACK_CODES:
                     break
         code = getattr(last_error, "code", None)
-    if isinstance(last_error, genai_errors.APIError):
+    if isinstance(last_error, (genai_errors.APIError, _DeepSeekAPIError)):
         if code == 404:
             raise GeminiConfigError(404, CHECKER_MODEL) from last_error
         raise GeminiBusy(code, retry_after=_retry_after_s(last_error)) from last_error
@@ -513,13 +601,31 @@ _MIME = {".pdf": "application/pdf", ".png": "image/png", ".jpg": "image/jpeg", "
          ".webp": "image/webp", ".txt": "text/plain"}   # .txt = typed portal answers
 
 
+def _pdf_to_png_parts(path: str) -> list:
+    """Convert each page of a PDF to a PNG Part (DeepSeek doesn't accept PDF in vision)."""
+    import pymupdf
+    parts = []
+    with pymupdf.open(path, filetype="pdf") as doc:
+        for page in doc:
+            pix = page.get_pixmap(dpi=200, colorspace=pymupdf.csRGB, alpha=False)
+            parts.append(genai_types.Part.from_bytes(data=pix.tobytes("png"), mime_type="image/png"))
+    return parts
+
+
 def upload_files(paths: list) -> list:
     """Request parts for these files: inline bytes when they fit the encoded budget, else Gemini Files API uploads
     (answer sheets never get here oversized: copy_check.grade_copy downscales or refuses first)."""
-    if GEMINI_MOCK or sum(b64_size(os.path.getsize(p)) for p in paths) <= INLINE_FILES_BUDGET:
-        return [genai_types.Part.from_bytes(data=Path(p).read_bytes(),
-                                            mime_type=_MIME.get(Path(p).suffix.lower(), "application/octet-stream"))
-                for p in paths]
+    if _USE_DEEPSEEK or GEMINI_MOCK or sum(b64_size(os.path.getsize(p)) for p in paths) <= INLINE_FILES_BUDGET:
+        parts = []
+        for p in paths:
+            ext = Path(p).suffix.lower()
+            if _USE_DEEPSEEK and ext == ".pdf":
+                parts.extend(_pdf_to_png_parts(p))
+            else:
+                parts.append(genai_types.Part.from_bytes(
+                    data=Path(p).read_bytes(),
+                    mime_type=_MIME.get(ext, "application/octet-stream")))
+        return parts
     client = _get_client()
     with ThreadPoolExecutor(max_workers=min(4, max(1, len(paths)))) as pool:
         futures = [pool.submit(client.files.upload, file=p) for p in paths]
