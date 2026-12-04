@@ -106,6 +106,9 @@ def check_question(q: dict, where: str, chapters: set) -> list:
         errors.append(f"{where}: mcq answer should start with A–D: {q.get('answer')!r}")
     if "hi" in q and q["hi"].get("text") and not re.search(r"[ऀ-ॿ]", q["hi"]["text"]):
         errors.append(f"{where}: hi text has no Devanagari")
+    texts = [q.get("answer") or ""] + [(q.get(lang) or {}).get("text") or "" for lang in ("en", "hi")]
+    if any("\\n" in t for t in texts):  # the model escaped its line breaks: tables would not render
+        errors.append(f"{where}: literal \\n in the text — replace it with a real line break")
     return errors
 
 

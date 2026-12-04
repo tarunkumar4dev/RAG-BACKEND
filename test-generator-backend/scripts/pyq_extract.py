@@ -124,7 +124,8 @@ Return every question numbered {first} to {last}, in paper order.
 
 Rules:
 - A question with an internal choice ("(a) … OR (b) …") is TWO questions: question_number "7(a)" and "7(b)".
-  A question without a choice keeps its plain number, e.g. "13".
+  A question without a choice keeps its plain number, e.g. "13". Parts (a) and (b) printed WITHOUT "OR" and
+  marked like "3+3=6" are both compulsory: that is ONE question ("26", marks 6) with both parts in its text.
 - Part B has two options (Option I and Option II) that reuse the numbers 27–34: return both, part "B-I" for
   Option I and "B-II" for Option II. Part A questions have part "A".
 - A case-based question with sub-questions (i)…(vi) is ONE question of type case_study with all sub-questions and
@@ -183,6 +184,8 @@ def call_gemini(pdf_b64: str, text: str, body_schema: dict, models: list, keys: 
     }
     last_error = None
     for attempt in range(8):
+        # temperature 0 + a fixed seed repeats the same reply: a RECITATION block would never clear on retry
+        body["generationConfig"]["seed"] = 7 + attempt
         # best model on every key before the fallback model, so one paper is read by one model where possible
         live = [(k, m) for m in models for k in range(len(keys)) if (k, m) not in _SPENT]
         if not live:
@@ -246,6 +249,8 @@ def main() -> None:
     ap.add_argument("--year", type=int, required=True)
     ap.add_argument("--exam", default="CBSE")
     ap.add_argument("--force", action="store_true", help="overwrite an existing JSON")
+    ap.add_argument("--ranges", help="question ranges per call, e.g. 1-8,9-16,17-22,23-26,27-34 (smaller ranges "
+                                     "help when Gemini keeps blocking a reply with finishReason RECITATION)")
     args = ap.parse_args()
 
     chapters = CHAPTERS.get((args.subject.lower(), args.class_grade))
@@ -259,6 +264,7 @@ def main() -> None:
     out_dir = DATA_DIR / f"{args.subject.lower()}_{args.class_grade}_{args.year}"
     out_dir.mkdir(parents=True, exist_ok=True)
     body_schema = schema(list(chapters))
+    ranges = [tuple(int(n) for n in r.split("-")) for r in args.ranges.split(",")] if args.ranges else RANGES
 
     for pdf in args.pdfs:
         code = paper_code(pdf)
@@ -271,7 +277,7 @@ def main() -> None:
         partial = out.with_suffix(".partial.json")
         done = json.loads(partial.read_text()) if partial.exists() else {}
         questions, seen = [], set()
-        for first, last in RANGES:
+        for first, last in ranges:
             if f"{first}-{last}" in done:
                 questions.extend(in_range(done[f"{first}-{last}"], first, last, seen))
                 print(f"{code} Q{first}-{last}: kept from an earlier run")

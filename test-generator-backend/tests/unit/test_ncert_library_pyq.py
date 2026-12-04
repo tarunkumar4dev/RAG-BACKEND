@@ -188,6 +188,15 @@ def test_loader_reports_bad_questions():
     assert "hi mcq has 0 options" in text and "no Devanagari" in text
 
 
+def test_loader_rejects_escaped_line_breaks():
+    # 2023 67/5/2 Q17–22 came back with "\\n" as two characters: the balance-sheet tables would not render
+    _, errors = pyq_load.build_rows([_paper("67/1/1", [_q("22", "A table:\\n| a | b |", question_type="long_answer",
+                                                          marks=4, answer="₹ 3,42,500")])])
+    assert any("literal \\n" in e for e in errors)
+    _, errors = pyq_load.build_rows([_paper("67/1/1", [_q("1", "Fine\n| a | b |")])])
+    assert errors == []
+
+
 def test_loader_rejects_a_number_twice_in_one_paper():
     _, errors = pyq_load.build_rows([_paper("67/1/1", [_q("27", "First one?", part="B-I"),
                                                        _q("27", "Second one?", part="B-I"),
