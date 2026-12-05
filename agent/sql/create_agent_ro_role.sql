@@ -23,7 +23,7 @@ begin
   if not exists (select 1 from pg_roles where rolname = 'agent_ro') then
     execute format('create role agent_ro login password %L nosuperuser nocreatedb nocreaterole noinherit nobypassrls noreplication connection limit 10', pw);
   else
-    execute format('alter role agent_ro login password %L nosuperuser nocreatedb nocreaterole noinherit nobypassrls noreplication connection limit 10', pw);
+    execute format('alter role agent_ro login password %L connection limit 10', pw);
   end if;
 end $$;
 
