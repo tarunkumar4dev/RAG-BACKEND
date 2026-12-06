@@ -1,0 +1,975 @@
+{
+ "exam": "CBSE",
+ "year": 2026,
+ "subject": "Social Science",
+ "class_grade": "10",
+ "paper": "32/4/2",
+ "source_pdf": "32_4_2_SST.pdf",
+ "questions": [
+  {
+   "question_number": "1(VI)",
+   "part": "A",
+   "chapter": "EVERYDAY LIFE, CULTURE AND POLITICS",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Which one of the following areas in Calcutta was devoted to the printing of popular books in the 19th century ?",
+    "options": [
+     "Baranagar",
+     "Jadavpur",
+     "Alipore",
+     "Batala"
+    ]
+   },
+   "hi": {
+    "text": "19वीं शताब्दी में कलकत्ता का निम्नलिखित में से कौन सा क्षेत्र लोकप्रिय पुस्तकों के मुद्रण के लिए समर्पित था ?",
+    "options": [
+     "बारानगर",
+     "जादवपुर",
+     "अलीपुर",
+     "बाटला"
+    ]
+   },
+   "answer": "D: Batala was a famous printing hub in 19th century Calcutta, known for producing popular religious and fictional literature."
+  },
+  {
+   "question_number": "2",
+   "part": "A",
+   "chapter": "EVERYDAY LIFE, CULTURE AND POLITICS",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Which one of the following pairs is correctly matched ?",
+    "options": [
+     "Ram Chaddha – Bengal Gazette",
+     "Gangadhar Bhattacharya – Kesari",
+     "Jyotiba Phule – Gulamgiri",
+     "Rashsundari Devi – Padmarg"
+    ]
+   },
+   "hi": {
+    "text": "निम्नलिखित में से कौन सा जोड़ा सही सुमेलित है ?",
+    "options": [
+     "राम चड्ढा – बंगाल गज़ट",
+     "गंगाधर भट्टाचार्य – केसरी",
+     "ज्योतिबा फुले – गुलामगिरी",
+     "रससुन्दरी देवी – पदमार्ग"
+    ]
+   },
+   "answer": "C: Jyotiba Phule wrote Gulamgiri in 1871."
+  },
+  {
+   "question_number": "3",
+   "part": "A",
+   "chapter": "LIVELIHOODS, ECONOMIES AND SOCIETIES",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Two statements are given below. They are Assertion (A) and Reason (R). Read both the statements and choose the correct option.\nAssertion (A) : Silver from Peru and Mexico enhanced Europe’s wealth in the sixteenth century.\nReason (R) : Europe used this silver to finance its trade with Asia.",
+    "options": [
+     "Both (A) and (R) are true and (R) is the correct explanation of (A).",
+     "Both (A) and (R) are true, but (R) is not the correct explanation of (A).",
+     "(A) is true, but (R) is false.",
+     "(A) is false, but (R) is true."
+    ]
+   },
+   "hi": {
+    "text": "नीचे दो कथन दिए गए हैं । ये अभिकथन (A) और कारण (R) हैं । दोनों कथनों को पढ़िए और सही विकल्प का चयन कीजिए ।\nअभिकथन (A) : सोलहवीं शताब्दी में पेरू और मेक्सिको से प्राप्त चाँदी ने यूरोप की संपत्ति में वृद्धि की ।\nकारण (R) : यूरोप ने इस चाँदी का उपयोग एशिया के साथ अपने व्यापार के वित्तपोषण के लिए किया ।",
+    "options": [
+     "(A) और (R) दोनों सही हैं और (R), (A) की सही व्याख्या है ।",
+     "(A) और (R) दोनों सही हैं, परन्तु (R), (A) की सही व्याख्या नहीं है ।",
+     "(A) सही है, परन्तु (R) गलत है ।",
+     "(A) गलत है, परन्तु (R) सही है ।"
+    ]
+   },
+   "answer": "A: Both statements are factually correct; the influx of precious metals from the Americas significantly boosted European wealth and was subsequently used to settle trade deficits with Asian nations."
+  },
+  {
+   "question_number": "4",
+   "part": "A",
+   "chapter": "Nationalism in India",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Arrange the following events in chronological order and choose the correct option :\nI. Second Round Table Conference\nII. Formation of Depressed Class Association\nIII. Lahore Session of Indian National Congress\nIV. Formation of Awadh Kissan Sabha",
+    "options": [
+     "I, II, IV, III",
+     "I, II, III, IV",
+     "IV, III, II, I",
+     "IV, III, I, II"
+    ]
+   },
+   "hi": {
+    "text": "निम्नलिखित घटनाओं को कालक्रमानुसार व्यवस्थित कीजिए और सही विकल्प का चयन कीजिए :\nI. दूसरा गोलमेज सम्मेलन\nII. दमित वर्ग एसोसिएशन का गठन\nIII. भारतीय राष्ट्रीय कांग्रेस का लाहौर अधिवेशन\nIV. अवध किसान सभा का गठन",
+    "options": [
+     "I, II, IV, III",
+     "I, II, III, IV",
+     "IV, III, II, I",
+     "IV, III, I, II"
+    ]
+   },
+   "answer": "C: The events occurred in the following order: Formation of Awadh Kissan Sabha (1920), Lahore Session of Indian National Congress (1929), Formation of Depressed Class Association (1930), and Second Round Table Conference (1931)."
+  },
+  {
+   "question_number": "5(a)",
+   "part": "A",
+   "chapter": "LIVELIHOODS, ECONOMIES AND SOCIETIES",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "easy",
+   "en": {
+    "text": "“Food offered many examples of long distance cultural exchange during pre-modern times.” Explain the statement with any two examples.",
+    "options": []
+   },
+   "hi": {
+    "text": "‘पूर्व-आधुनिक समय में खाद्य पदार्थ दूर देशों के बीच सांस्कृतिक आदान-प्रदान के कई उदाहरण पेश करते थे ।’ इस कथन की व्याख्या किन्हीं दो उदाहरणों के साथ कीजिए ।",
+    "options": []
+   },
+   "answer": "1. Noodles traveled from China to become spaghetti. 2. Common foods like potatoes, soya, groundnuts, maize, tomatoes, chillies, and sweet potatoes were only introduced in Europe and Asia after Christopher Columbus accidentally discovered the Americas."
+  },
+  {
+   "question_number": "5(b)",
+   "part": "A",
+   "chapter": "LIVELIHOODS, ECONOMIES AND SOCIETIES",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "easy",
+   "en": {
+    "text": "“Trade and cultural exchange went hand-in-hand during pre-modern times.” Explain the statement with any two examples.",
+    "options": []
+   },
+   "hi": {
+    "text": "‘पूर्व-आधुनिक समय में व्यापार और सांस्कृतिक आदान-प्रदान दोनों क्रियाएँ साथ चलती थीं ।’ इस कथन की व्याख्या किन्हीं दो उदाहरणों के साथ कीजिए ।",
+    "options": []
+   },
+   "answer": "1. Silk routes linked the world through trade and also helped in the spread of religions like Buddhism, Christianity, and Islam. 2. Early Christian missionaries and Muslim preachers traveled these routes, and much earlier, Buddhism emerged from eastern India and spread in several directions through intersecting points on the silk routes."
+  },
+  {
+   "question_number": "6(a)",
+   "part": "A",
+   "chapter": "EVERYDAY LIFE, CULTURE AND POLITICS",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Evaluate the role of print in the French Revolution.",
+    "options": []
+   },
+   "hi": {
+    "text": "फ्रांसीसी क्रांति में मुद्रण की भूमिका का मूल्यांकन कीजिए ।",
+    "options": []
+   },
+   "answer": "1. Print popularized the ideas of Enlightenment thinkers like Voltaire and Rousseau who argued for the rule of reason rather than custom. 2. Print created a new culture of dialogue and debate, where all values, norms, and institutions were re-evaluated. 3. By the 1780s, there was an outpouring of literature that mocked the royalty and criticized their morality, leading to hostile sentiments against the monarchy."
+  },
+  {
+   "question_number": "6(b)",
+   "part": "A",
+   "chapter": "EVERYDAY LIFE, CULTURE AND POLITICS",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Evaluate the role of Buddhist Missionaries in printing culture.",
+    "options": []
+   },
+   "hi": {
+    "text": "मुद्रण संस्कृति में बौद्ध प्रचारकों की भूमिका का मूल्यांकन कीजिए ।",
+    "options": []
+   },
+   "answer": "1. Buddhist missionaries from China introduced hand-printing technology into Japan around AD 768-770. 2. The oldest Japanese book, printed in AD 868, is the Buddhist Diamond Sutra, containing six sheets of text and woodcut illustrations. 3. Libraries and bookstores were packed with hand-printed material of various types, including books on women, musical instruments, calculations, tea ceremony, flower arrangements, proper etiquette, cooking, and famous places."
+  },
+  {
+   "question_number": "7(a)",
+   "part": "A",
+   "chapter": "The Rise of Nationalism in Europe",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "Describe the role of Balkans in the outbreak of World War – I.",
+    "options": []
+   },
+   "hi": {
+    "text": "प्रथम विश्व युद्ध के छिड़ने में बाल्कन की भूमिका का वर्णन कीजिए ।",
+    "options": []
+   },
+   "answer": "The Balkans was a region of geographical and ethnic variation comprising modern-day Romania, Bulgaria, Albania, Greece, Macedonia, Croatia, Bosnia-Herzegovina, Slovenia, Serbia, and Montenegro.\nA large part of the Balkans was under the control of the Ottoman Empire, and the spread of romantic nationalism along with Ottoman disintegration made the area explosive.\nAs different Slavic nationalities struggled to define their identity and independence, the Balkan area became an arena of intense conflict.\nThe Balkan states were fiercely jealous of each other and sought to expand their territory at the expense of others.\nBig European powers (Russia, Germany, Britain, Austro-Hungary) rivalled each other over trade, colonies, and naval supremacy, manipulating Balkan tensions, which ultimately sparked World War I."
+  },
+  {
+   "question_number": "7(b)",
+   "part": "A",
+   "chapter": "The Rise of Nationalism in Europe",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "Describe the role of European artists in promoting nationalism during nineteenth century.",
+    "options": []
+   },
+   "hi": {
+    "text": "उन्नीसवीं शताब्दी में राष्ट्रवाद को बढ़ावा देने में यूरोपीय कलाकारों की भूमिका का वर्णन कीजिए ।",
+    "options": []
+   },
+   "answer": "Nineteenth-century artists personified nations as female figures (allegories) to give abstract national ideas a concrete form.\nIn France, Marianne was created as a female allegory representing liberty and the republic, adorned with symbols like the red cap, tricolour, and cockade.\nIn Germany, Germania became the allegory of the nation, visually depicted wearing a crown of oak leaves, symbolizing heroism.\nArtists made extensive use of visual attributes and symbols such as broken chains for freedom, sword for readiness to fight, and rays of the rising sun for a new dawn.\nRomantic painters and artists appealed to collective heritage, emotions, and folklore to build a sense of shared national identity."
+  },
+  {
+   "question_number": "8",
+   "part": "A",
+   "chapter": "Nationalism in India",
+   "question_type": "case_study",
+   "marks": 4,
+   "difficulty": "medium",
+   "en": {
+    "text": "Read the given source carefully and answer the questions that follow :\n\nQuit India Movement\nThe failure of the Cripps Mission and the effects of World War II created widespread discontentment in India. This led Gandhiji to launch a movement calling for complete withdrawal of the British from India. The Congress Working Committee, in its meeting in Wardha on 14 July 1942, passed the historic ‘Quit India’ resolution demanding the immediate transfer of power to Indians and quit India. On 8th August 1942 in Bombay, the All India Congress Committee endorsed the resolution which called for a non-violent mass struggle on the widest possible scale throughout the country. It was on this occasion that Gandhiji delivered the famous ‘Do or Die’ speech. The call for ‘Quit India’ almost brought the state machinery to a standstill in large parts of the country as people voluntarily threw themselves into the thick of the movement. People observed hartals, and demonstrations and processions were accompanied by national songs and slogans. The movement was truly a mass movement which brought into its ambit thousands of ordinary people, namely students, workers and peasants. It also saw the active participation of leaders, namely, Jayprakash Narayan, Aruna Asaf Ali and Ram Manohar Lohia and many women such as Matangini Hazra in Bengal, Kanaklata Barua in Assam and Rama Devi in Orissa. The British responded with much force, yet it took more than a year to suppress the movement.\n\n(8.1) How did the failure of the Cripps Mission contribute to the launch of the Quit India Movement ? (1)\n(8.2) Why was Gandhiji’s call for the ‘Quit India’ considered historic ? (1)\n(8.3) Explain the role of women in making the Quit India Movement more inclusive. (2)",
+    "options": []
+   },
+   "hi": {
+    "text": "दिए गए स्रोत को ध्यान से पढ़िए और उसके नीचे दिए गए प्रश्नों के उत्तर लिखिए :\n\nभारत छोड़ो आंदोलन\nक्रिप्स मिशन की असफलता एवं द्वितीय विश्व युद्ध के प्रभावों ने भारत में व्यापक असंतोष को जन्म दिया । इसके फलस्वरूप गांधीजी ने एक आंदोलन शुरू किया, जिसमें उन्होंने अंग्रेजों के पूरी तरह से भारत छोड़ने पर जोर दिया । वर्धा में 14 जुलाई, 1942 को अपनी कार्यकारिणी में कांग्रेस कार्य समिति ने ऐतिहासिक ‘भारत छोड़ो’ प्रस्ताव पारित किया, जिसमें सत्ता का भारतीयों को तत्काल हस्तांतरण एवं भारत छोड़ने की माँग की गई । 8 अगस्त, 1942 को बंबई में अखिल भारतीय कांग्रेस समिति ने इस प्रस्ताव का समर्थन किया, जिसमें पूरे देश में व्यापक पैमाने पर एक अहिंसक जन संघर्ष का आह्वान किया गया । इसी अवसर पर गांधीजी ने प्रसिद्ध ‘करो या मरो’ भाषण दिया था । ‘भारत छोड़ो’ के इस आह्वान ने देश के अधिकतर हिस्सों में राज्य-व्यवस्था को ठप्प कर दिया, लोग स्वतः ही आन्दोलन में कूद पड़े । लोगों ने हड़तालें की और राष्ट्रीय गीतों एवं नारों के साथ प्रदर्शन किए एवं जुलूस निकाले । यह आंदोलन वास्तव में एक जन आन्दोलन था जिसमें छात्र, मजदूर और किसान जैसे हजारों साधारण लोगों ने हिस्सा लिया । इसमें नेताओं की सक्रिय भागीदारी भी देखी गई जिनमें जयप्रकाश नारायण, अरुणा आसफ अली एवं राम मनोहर लोहिया और बहुत सारी महिलाएँ जैसे बंगाल से मातांगिनी हाजरा, असम से कनकलता बरुआ और उड़ीसा से रमा देवी थीं । अंग्रेजों द्वारा अत्यधिक बल प्रयोग के बावजूद इसे दबाने में एक वर्ष से अधिक समय लग गया ।\n(8.1) क्रिप्स मिशन की विफलता ने किस प्रकार भारत छोड़ो आंदोलन को प्रारंभ करने में योगदान दिया ? (1)\n(8.2) गांधीजी का ‘भारत छोड़ो’ का आह्वान ऐतिहासिक क्यों माना गया ? (1)\n(8.3) भारत छोड़ो आंदोलन को अधिक समावेशी बनाने में महिलाओं की भूमिका की व्याख्या कीजिए । (2)",
+    "options": []
+   },
+   "answer": "(8.1) The failure of the Cripps Mission and the negative effects of World War II created widespread discontentment among Indians, leading Gandhiji to demand complete British withdrawal.\n(8.2) It was historic because it demanded the immediate transfer of power to Indians and involved the famous 'Do or Die' call for a non-violent mass struggle on the widest possible scale.\n(8.3) Women like Matangini Hazra in Bengal, Kanaklata Barua in Assam, and Rama Devi in Orissa actively participated, making the movement a true mass struggle that included diverse sections of society."
+  },
+  {
+   "question_number": "9(VI)",
+   "part": "A",
+   "chapter": "Nationalism in India",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "easy",
+   "en": {
+    "text": "(9.1) Name the place where Gandhiji broke the Salt Law.\n(9.2) Name the place where the session of Indian National Congress was held in 1920 in Eastern India.",
+    "options": []
+   },
+   "hi": {
+    "text": "(9.1) उस स्थान का नाम लिखिए जहाँ गाँधीजी ने नमक कानून को तोड़ा था ।\n(9.2) उस स्थान का नाम लिखिए जहाँ 1920 में पूर्वी भारत में भारतीय राष्ट्रीय कांग्रेस का अधिवेशन हुआ था ।",
+    "options": []
+   },
+   "answer": "(9.1) Dandi (Gujarat)\n(9.2) Calcutta (Kolkata, West Bengal)"
+  },
+  {
+   "question_number": "10",
+   "part": "B",
+   "chapter": "Agriculture",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Which one of the following crops grows well in hot and humid climate ?",
+    "options": [
+     "Sugarcane",
+     "Peas",
+     "Wheat",
+     "Gram"
+    ]
+   },
+   "hi": {
+    "text": "निम्नलिखित में से कौन सी फसल उष्ण और आर्द्र जलवायु में बोई जाती है ?",
+    "options": [
+     "गन्ना",
+     "मटर",
+     "गेहूँ",
+     "चना"
+    ]
+   },
+   "answer": "A: Sugarcane requires a hot and humid climate with a temperature of 21°C to 27°C and an annual rainfall between 75cm and 100cm."
+  },
+  {
+   "question_number": "11",
+   "part": "B",
+   "chapter": "Resources and Development",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "In which of the following categories of ‘land-use’ has India registered an increase ?",
+    "options": [
+     "Permanent pasture",
+     "Unsuitable for agriculture",
+     "Barren",
+     "Forest"
+    ]
+   },
+   "hi": {
+    "text": "भारत में ‘भू-उपयोग’ के निम्नलिखित किस संवर्ग में वृद्धि दर्ज हुई है ?",
+    "options": [
+     "स्थायी चरागाह",
+     "कृषि हेतु अयोग्य",
+     "बंजर",
+     "वन"
+    ]
+   },
+   "answer": "D: Among the land-use categories, the area under forest has recorded an increase from 18.11% in 1960-61 to around 23% in recent years."
+  },
+  {
+   "question_number": "12",
+   "part": "B",
+   "chapter": "Minerals and Energy Resources",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Choose the correct option to fill in the blank :\n\nMinerals\n- Ferrous ⟶ Cobalt\n- Non-Ferrous ⟶ Lead\n- ---?--- ⟶ Sulphur",
+    "options": [
+     "Non-metallic",
+     "Metallic",
+     "Precious",
+     "Energy"
+    ]
+   },
+   "hi": {
+    "text": "रिक्त स्थान की पूर्ति के लिए सही विकल्प का चयन कीजिए :\n\nखनिज\n- लौह ⟶ कोबाल्ट\n- अलौह ⟶ सीसा\n- ---?--- ⟶ सल्फर",
+    "options": [
+     "अधात्विक",
+     "धात्विक",
+     "बहुमूल्य",
+     "ऊर्जा"
+    ]
+   },
+   "answer": "A: Sulphur is a non-metallic mineral."
+  },
+  {
+   "question_number": "13",
+   "part": "B",
+   "chapter": "Forest and Wildlife Resources",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Match Column – I with Column – II and choose the correct option :\n\n| Column – I (National Park) | Column – II (States) |\n|---|---|\n| a. Corbett | i. Rajasthan |\n| b. Sunderban | ii. Uttarakhand |\n| c. Sariska | iii. Kerala |\n| d. Periyar | iv. West Bengal |",
+    "options": [
+     "a - ii, b - i, c - iv, d - iii",
+     "a - i, b - iii, c - ii, d - iv",
+     "a - iv, b - ii, c - iii, d - i",
+     "a - ii, b - iv, c - i, d - iii"
+    ]
+   },
+   "hi": {
+    "text": "स्तंभ-I का मिलान स्तंभ-II से कीजिए और सही विकल्प का चयन कीजिए :\n\n| स्तंभ-I (राष्ट्रीय उद्यान) | स्तंभ-II (राज्य) |\n|---|---|\n| a. कॉर्बेट | i. राजस्थान |\n| b. सुन्दरबन | ii. उत्तराखण्ड |\n| c. सरिस्का | iii. केरल |\n| d. पेरियार | iv. पश्चिम बंगाल |",
+    "options": [
+     "a - ii, b - i, c - iv, d - iii",
+     "a - i, b - iii, c - ii, d - iv",
+     "a - iv, b - ii, c - iii, d - i",
+     "a - ii, b - iv, c - i, d - iii"
+    ]
+   },
+   "answer": "D: Corbett is in Uttarakhand (ii), Sunderban is in West Bengal (iv), Sariska is in Rajasthan (i), and Periyar is in Kerala (iii)."
+  },
+  {
+   "question_number": "14",
+   "part": "B",
+   "chapter": "Forest and Wildlife Resources",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "In which of the following regions did the “Beej-Bachao Andolan” of farmers begin ?",
+    "options": [
+     "Kumaon",
+     "Tehri",
+     "Almora",
+     "Chamoli"
+    ]
+   },
+   "hi": {
+    "text": "निम्नलिखित में से किस क्षेत्र में किसानों के ‘बीज-बचाओ आंदोलन’ की शुरुआत हुई ?",
+    "options": [
+     "कुमाऊँ",
+     "टिहरी",
+     "अल्मोड़ा",
+     "चमोली"
+    ]
+   },
+   "answer": "B: The Beej Bachao Andolan was initiated by farmers in the Tehri region of Uttarakhand to revive traditional and indigenous cropping systems."
+  },
+  {
+   "question_number": "15",
+   "part": "B",
+   "chapter": "Resources and Development",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Read the given infographics carefully and choose the correct option that identifies the soil described.\n\n(1) Sandy in texture ⟶ (2) Red to brown in colour ⟶ (3) Soil lacks humus due to dry climate",
+    "options": [
+     "Laterite soil",
+     "Forest soil",
+     "Arid soil",
+     "Black soil"
+    ]
+   },
+   "hi": {
+    "text": "दिए गए इंफोग्राफिक को ध्यानपूर्वक पढ़िए और वर्णित मृदा की पहचान करने वाले सही विकल्प का चयन कीजिए ।\n\n(1) रेतीली बनावट ⟶ (2) रंग लाल और भूरा ⟶ (3) शुष्क जलवायु के कारण मृदा में ह्यूमूस की कमी",
+    "options": [
+     "लैटराइट मृदा",
+     "वन मृदा",
+     "मरुस्थली मृदा",
+     "काली मृदा"
+    ]
+   },
+   "answer": "C: Arid soil is generally sandy in texture, red to brown in colour, and lacks humus and moisture due to the dry climate."
+  },
+  {
+   "question_number": "16",
+   "part": "B",
+   "chapter": "Agriculture",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "If every farmer in India follows modern farming practices, explain any two positive changes this could bring to villages.",
+    "options": []
+   },
+   "hi": {
+    "text": "यदि भारत का प्रत्येक किसान आधुनिक कृषि पद्धतियों को अपनाए तो गाँवों में इससे आने वाले किन्हीं दो सकारात्मक परिवर्तनों की व्याख्या कीजिए ।",
+    "options": []
+   },
+   "answer": "1. Increased agricultural productivity and crop yields leading to higher income for farmers. 2. Improved food security and potential for surplus production for markets."
+  },
+  {
+   "question_number": "17(a)",
+   "part": "B",
+   "chapter": "Minerals and Energy Resources",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "Examine the importance of Bio-gas energy in rural areas.",
+    "options": []
+   },
+   "hi": {
+    "text": "ग्रामीण क्षेत्रों में बायोगैस ऊर्जा के महत्त्व की परख कीजिए ।",
+    "options": []
+   },
+   "answer": "1. Efficient energy source: Biogas provides clean, efficient, and smokeless energy for cooking and lighting in rural households.\n2. Higher thermal efficiency: It has higher thermal efficiency compared to traditional fuels like kerosene, dung cakes, and firewood.\n3. Prevents deforestation: By reducing dependence on firewood and cattle dung cakes, it helps conserve trees and prevents environmental degradation.\n4. Nutrient-rich manure: The residual slurry left after gas production serves as high-quality organic manure, enriching soil fertility.\n5. Twin benefit: 'Gobar gas plants' provide a twin benefit to farmers by supplying clean energy and improving the quality of farm manure."
+  },
+  {
+   "question_number": "17(b)",
+   "part": "B",
+   "chapter": "Minerals and Energy Resources",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "Examine the significance of natural gas for industrial usage.",
+    "options": []
+   },
+   "hi": {
+    "text": "औद्योगिक उपयोग के लिए प्राकृतिक गैस के महत्त्व की परख कीजिए ।",
+    "options": []
+   },
+   "answer": "1. Clean and eco-friendly fuel: Natural gas emits significantly lower carbon dioxide and other harmful pollutants compared to coal and oil, making it an environment-friendly fuel.\n2. Feedstock for petrochemicals: It serves as an essential raw material (feedstock) for the petrochemical industry.\n3. Critical for fertilizer production: It is widely used as a primary input in the manufacture of chemical fertilizers, supporting the agricultural economy.\n4. Power generation: Natural gas is used extensively in thermal power plants to generate electricity efficiently.\n5. Easy and cost-effective transport: It can be transported easily and directly through pipelines to industrial clusters, reducing logistical bottlenecks."
+  },
+  {
+   "question_number": "18",
+   "part": "B",
+   "chapter": "Water Resources",
+   "question_type": "case_study",
+   "marks": 4,
+   "difficulty": "medium",
+   "en": {
+    "text": "Read the given source and answer the questions that follow :\nSardar Sarovar Project\nSardar Sarovar Dam has been built over the Narmada river in Gujarat. This is one of the largest water resources projects of India covering four states – Maharashtra, Madhya Pradesh, Gujarat and Rajasthan. The Sardar Sarovar Project would meet the requirement of water in drought prone and desert areas. Sardar Sarovar Project will provide irrigation facilities to 18.45 lakh hectare of land, covering 3112 villages in 15 districts of Gujarat. It will also irrigate 2,46,000 hectare of land in the strategic desert districts of Barmer and Jalore in Rajasthan and 37,500 hectare in the tribal hilly tract of Maharashtra through lift. About 75% of the command area in Gujarat is drought prone while entire command in Rajasthan is drought prone. Assured water supply will soon make this area drought proof.\n\n(18.1) Why is Sardar Sarovar Project considered important for Gujarat ? (1)\n(18.2) Why is Sardar Sarovar Project designed to cover four states ? (1)\n(18.3) In what ways does this project promote sustainability ? (2)",
+    "options": []
+   },
+   "hi": {
+    "text": "दिए गए स्रोत को पढ़िए और उसके नीचे दिए गए प्रश्नों के उत्तर लिखिए :\n\nसरदार सरोवर परियोजना\nसरदार सरोवर बाँध गुजरात में नर्मदा नदी पर बनाया गया है । यह भारत की एक बड़ी जल संसाधन परियोजना है जिसमें चार राज्य – महाराष्ट्र, मध्य प्रदेश, गुजरात तथा राजस्थान सम्मिलित हैं । सरदार सरोवर परियोजना सूखाग्रस्त तथा मरुस्थलीय भागों की जल की आवश्यकता को पूरा करेगी । सरदार सरोवर परियोजना गुजरात के 15 जिलों के 3112 गाँवों के 18.45 लाख हेक्टेयर क्षेत्र को सिंचाई सुविधा प्रदान करेगी । इससे राजस्थान के सामरिक महत्त्व के रेगिस्तानी जिलों बाड़मेर और जालौर के 2,46,000 हेक्टेयर की सिंचाई भी होगी तथा महाराष्ट्र के आदिवासी पहाड़ी इलाके में लिफ्ट के माध्यम से 37,500 हेक्टेयर भूमि की सिंचाई होगी । गुजरात में लगभग 75 प्रतिशत कमांड क्षेत्र सूखा प्रवण है जबकि राजस्थान में संपूर्ण कमांड क्षेत्र सूखा प्रवण है । सुनिश्चित जल की उपलब्धता जल्द ही इस क्षेत्र को सूखारोधी बना देगी ।\n(18.1) सरदार सरोवर परियोजना को गुजरात के लिए महत्त्वपूर्ण क्यों माना जाता है ? (1)\n(18.2) सरदार सरोवर परियोजना में चार राज्यों को क्यों शामिल किया गया ? (1)\n(18.3) यह परियोजना सतत विकास को कैसे बढ़ावा देती है ? (2)",
+    "options": []
+   },
+   "answer": "(18.1) It meets the water requirements of drought-prone and desert areas, providing irrigation to 15 districts and 3112 villages.\n(18.2) The Narmada river basin spans across these states, and the project aims to distribute water resources and benefits like power and irrigation across the region.\n(18.3) By providing an assured water supply to drought-prone areas, it makes them drought-proof and supports long-term agricultural and economic stability."
+  },
+  {
+   "question_number": "19",
+   "part": "B",
+   "chapter": "Lifelines of National Economy",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "On the same outline map of India given for Q. No. 9, locate and label any three of the following with suitable symbols : (i) The major dam constructed on the Chenab river (ii) Nuclear power plant in Maharashtra (iii) Software Technology Park in Tamil Nadu (iv) International Airport in Punjab",
+    "options": []
+   },
+   "hi": {
+    "text": "प्रश्न संख्या 9 के लिए दिए गए भारत के रेखा-मानचित्र में निम्नलिखित में से किन्हीं तीन को उपयुक्त चिह्नों द्वारा अंकित कीजिए और उनके नाम लिखिए : (i) चिनाब नदी पर बनाया गया बाँध (ii) महाराष्ट्र में स्थित आण्विक ऊर्जा संयंत्र (iii) तमिलनाडु में स्थित सॉफ्टवेयर प्रौद्योगिकी पार्क (iv) पंजाब में स्थित अंतर्राष्ट्रीय वायु पत्तन",
+    "options": []
+   },
+   "answer": "(i) Salal Dam (ii) Tarapur (iii) Chennai (iv) Raja Sansi (Sri Guru Ram Dass Jee International Airport, Amritsar)"
+  },
+  {
+   "question_number": "19(VI)",
+   "part": "B",
+   "chapter": "Lifelines of National Economy",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "easy",
+   "en": {
+    "text": "Note : The following questions are for Visually Impaired Candidates only in lieu of Question No. 19. Attempt any three : (i) Name the dam built on River Chenab in India. (ii) Name the place where nuclear power plant is located in Maharashtra. (iii) Name the place where software technology park is located in Tamil Nadu. (iv) Name the place where international airport is located in Punjab.",
+    "options": []
+   },
+   "hi": {
+    "text": "नोट : निम्नलिखित प्रश्न केवल दृष्टिबाधित परीक्षार्थियों के लिए प्रश्न संख्या 19 के स्थान पर हैं । किन्हीं तीन का उत्तर लिखिए : (i) उस बाँध का नाम लिखिए जो भारत में चिनाब नदी पर बनाया गया है । (ii) उस स्थान का नाम लिखिए जहाँ महाराष्ट्र में आण्विक ऊर्जा संयंत्र स्थित है । (iii) उस स्थान का नाम लिखिए जहाँ तमिलनाडु में सॉफ्टवेयर प्रौद्योगिकी पार्क स्थित है । (iv) उस स्थान का नाम लिखिए जहाँ पंजाब में अंतर्राष्ट्रीय वायु पत्तन स्थित है ।",
+    "options": []
+   },
+   "answer": "(i) Salal Dam (ii) Tarapur (iii) Chennai (iv) Amritsar"
+  },
+  {
+   "question_number": "20(VI)",
+   "part": "C",
+   "chapter": "Outcomes of Democracy",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "In a democracy, the government is responsible :",
+    "options": [
+     "Towards prosperous societies",
+     "Towards deprived societies",
+     "Towards communities",
+     "Towards citizens"
+    ]
+   },
+   "hi": {
+    "text": "लोकतंत्र में सरकार किसके प्रति उत्तरदायी होती है ?",
+    "options": [
+     "संपन्न समाजों के प्रति",
+     "वंचित समाजों के प्रति",
+     "समुदायों के प्रति",
+     "नागरिकों के प्रति"
+    ]
+   },
+   "answer": "D: Democracy is a form of government that is accountable, responsive, and legitimate, primarily responsible to the citizens who elect it."
+  },
+  {
+   "question_number": "21",
+   "part": "C",
+   "chapter": "Federalism",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Read the given statements regarding decentralisation in India and choose the correct option :\ni. Rural local government is known as Panchayati Raj.\nii. Each village or group of villages have Gram Panchayat.\niii. Panch and Sarpanch of villages are selected by Election Commission.\niv. Panchayat works under the supervision of Gram Sabha.",
+    "options": [
+     "only i, iii and iv are correct.",
+     "only i, ii and iv are correct.",
+     "only ii, iii and iv are correct.",
+     "only i, ii and iii are correct."
+    ]
+   },
+   "hi": {
+    "text": "भारत के विकेंद्रीकरण के संबंध में दिए गए कथनों को पढ़िए और सही विकल्प का चयन कीजिए ।\ni. ग्रामीण स्थानीय सरकार को पंचायती राज के रूप में जाना जाता है ।\nii. प्रत्येक गाँव या गाँवों के समूह में ग्राम पंचायत होती है ।\niii. गाँवों के पंच और सरपंच का चयन चुनाव आयोग द्वारा किया जाता है ।\niv. पंचायत ग्राम सभा की देख-रेख में काम करती है ।",
+    "options": [
+     "केवल i, iii और iv सही हैं ।",
+     "केवल i, ii और iv सही हैं ।",
+     "केवल ii, iii और iv सही हैं ।",
+     "केवल i, ii और iii सही हैं ।"
+    ]
+   },
+   "answer": "B: Statements i, ii, and iv are correct; statement iii is incorrect because Panch and Sarpanch are directly elected by the adult population of the village/ward, not 'selected' by the Election Commission."
+  },
+  {
+   "question_number": "22",
+   "part": "C",
+   "chapter": "Political Parties",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Find the odd one out from the following :",
+    "options": [
+     "Communist Party of India (M) & Bharatiya Janata Party",
+     "Rashtriya Janata Dal & Janata Dal",
+     "Nationalist Congress Party & Shiv Sena",
+     "United Democratic Party & National People’s Party"
+    ]
+   },
+   "hi": {
+    "text": "निम्नलिखित में से विषम की पहचान कीजिए :",
+    "options": [
+     "भारतीय कम्युनिस्ट पार्टी (मार्क्सवादी) और भारतीय जनता पार्टी",
+     "राष्ट्रीय जनता दल और जनता दल",
+     "राष्ट्रवादी कांग्रेस पार्टी और शिवसेना",
+     "यूनाइटेड डेमोक्रेटिक पार्टी और नेशनल पीपुल्स पार्टी"
+    ]
+   },
+   "answer": "A: This is the only pair consisting of two National Parties; the other options represent pairs of regional/state parties or a mix of state and national parties from a specific region."
+  },
+  {
+   "question_number": "23",
+   "part": "C",
+   "chapter": "Power Sharing",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Two statements are given below. They are Assertion (A) and Reason (R). Read both the statements carefully and choose the correct option :\nAssertion (A) : The civil war in Sri Lanka resulted due to failure of political accommodation of ethnicity.\nReason (R) : The distrust between the Sinhala and Tamil communities turned into widespread conflict in Sri Lanka.",
+    "options": [
+     "Both (A) and (R) are correct and (R) is the correct explanation of (A).",
+     "Both (A) and (R) are correct, but (R) is not the correct explanation of (A).",
+     "(A) is true, but (R) is false.",
+     "(A) is false, but (R) is true."
+    ]
+   },
+   "hi": {
+    "text": "नीचे दो कथन दिए गए हैं । ये अभिकथन (A) और कारण (R) हैं । दोनों कथनों को ध्यानपूर्वक पढ़िए और सही विकल्प का चयन कीजिए :\nअभिकथन (A) : श्रीलंका में गृहयुद्ध जातीयता के राजनीतिक समायोजन की विफलता का परिणाम था ।\nकारण (R) : श्रीलंका में सिंहली और तमिल समुदायों के बीच पारस्परिक अविश्वास ने बड़े टकराव का रूप ले लिया ।",
+    "options": [
+     "(A) और (R) दोनों सही हैं और (R), (A) की सही व्याख्या है ।",
+     "(A) और (R) दोनों सही हैं, परन्तु (R), (A) की सही व्याख्या नहीं है ।",
+     "(A) सही है, परन्तु (R) गलत है ।",
+     "(A) गलत है, परन्तु (R) सही है ।"
+    ]
+   },
+   "answer": "A: The failure of the Sri Lankan government to accommodate the political aspirations of the Tamil minority led to deep-seated distrust, which eventually escalated into a full-scale civil war."
+  },
+  {
+   "question_number": "24",
+   "part": "C",
+   "chapter": "Gender, Religion and Caste",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "Suggest two measures to ensure equal opportunities for women in all professions.",
+    "options": []
+   },
+   "hi": {
+    "text": "सभी व्यवसायों में महिलाओं के लिए समान अवसर सुनिश्चित करने के लिए कोई दो उपाय सुझाइए ।",
+    "options": []
+   },
+   "answer": "Ensuring safe working environments, including provision of maternity benefits, crèche facilities, and strict anti-harassment laws.\nStrict implementation of equal remuneration for equal work and expanding female access to higher education and skill training."
+  },
+  {
+   "question_number": "25",
+   "part": "C",
+   "chapter": "Outcomes of Democracy",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "easy",
+   "en": {
+    "text": "Differentiate between democracy and dictatorship.",
+    "options": []
+   },
+   "hi": {
+    "text": "लोकतंत्र और तानाशाही में अंतर स्पष्ट कीजिए ।",
+    "options": []
+   },
+   "answer": "1. Democracy is a form of government chosen by the people with rule of law and accountability, whereas a dictatorship is rule by an individual or a small group without the consent of the people.\n2. In a democracy, citizens are guaranteed basic rights and political equality, whereas in a dictatorship, rights and freedoms are denied or suppressed."
+  },
+  {
+   "question_number": "26",
+   "part": "C",
+   "chapter": "Federalism",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "How does the Indian Constitution define the distribution of powers between the centre and the states ? Explain with examples.",
+    "options": []
+   },
+   "hi": {
+    "text": "भारतीय संविधान केन्द्र और राज्यों के बीच शक्तियों के वितरण को कैसे परिभाषित करता है ? उदाहरणों सहित स्पष्ट कीजिए ।",
+    "options": []
+   },
+   "answer": "The Indian Constitution provides a three-fold distribution of legislative powers between the Union Government and State Governments:\n1. Union List: Includes subjects of national importance like defence, foreign affairs, banking, and communications. The Union government alone can make laws on these.\n2. State List: Contains subjects of state and local importance such as police, trade, commerce, agriculture, and irrigation. State governments alone can make laws on these.\n3. Concurrent List: Includes subjects of common interest to both such as education, forests, trade unions, and marriage. Both can make laws, but the Union law prevails in case of conflict."
+  },
+  {
+   "question_number": "27(a)",
+   "part": "C",
+   "chapter": "Political Parties",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "“Political parties are one of the most visible institutions in a democracy.” Examine the statement.",
+    "options": []
+   },
+   "hi": {
+    "text": "‘किसी भी लोकतांत्रिक व्यवस्था की संस्थाओं में राजनीतिक दल अलग दिखाई देते हैं ।’ इस कथन की परख कीजिए ।",
+    "options": []
+   },
+   "answer": "For ordinary citizens, democracy is often identified with political parties rather than constitutional provisions or institutions.\nParties contest elections by putting forward candidates to represent different sections of society.\nThey put forward distinct policies and programmes for voters to choose from.\nThey play a decisive role in legislating and making laws for the country.\nThey form and run governments, or act as the opposition to hold the government accountable."
+  },
+  {
+   "question_number": "27(b)",
+   "part": "C",
+   "chapter": "Political Parties",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "“There are many challenges before the political parties.” Examine the statement.",
+    "options": []
+   },
+   "hi": {
+    "text": "“वर्तमान में राजनीतिक दलों के सामने अनेक चुनौतियाँ हैं” । इस कथन की परख कीजिए ।",
+    "options": []
+   },
+   "answer": "Lack of internal democracy, leading to power being concentrated in the hands of a few top leaders.\nDynastic succession, which prevents ordinary party workers from rising to leadership positions.\nGrowing influence of money and muscle power during elections.\nLack of meaningful choices for voters because major parties share similar fundamental policies.\nFrequent defections and lack of strong ideological commitment among politicians."
+  },
+  {
+   "question_number": "28",
+   "part": "C",
+   "chapter": "Power Sharing",
+   "question_type": "case_study",
+   "marks": 4,
+   "difficulty": "medium",
+   "en": {
+    "text": "Read the given source carefully and answer the questions that follow :\n\nPower Sharing\nPower is shared among different organs of government, such as the legislature, executive and judiciary. Let us call this horizontal distribution of power because it allows different organs of government placed at the same level to exercise different powers. Such a separation ensures that none of the organs can exercise unlimited power. Each organ checks the others. This results in a balance of power among various institutions. Last year, we studied that in a democracy, even though ministers and government officials exercise power, they are responsible to the Parliament or State Assemblies. Similarly, although judges are appointed by the executive, they can check the functioning of executive or laws made by the legislatures. This arrangement is called a system of checks and balances.\n\n(28.1) Explain the term ‘Balance of Power’. (1)\n(28.2) Why is the judiciary considered independent in a democracy ? (1)\n(28.3) How is power shared among different organs of government ? (2)",
+    "options": []
+   },
+   "hi": {
+    "text": "दिए गए स्रोत को ध्यानपूर्वक पढ़िए और उनके नीचे दिए गए प्रश्नों के उत्तर लिखिए :\n\nसत्ता विभाजन\nशासन के विभिन्न अंग, जैसे विधायिका, कार्यपालिका और न्यायपालिका के बीच सत्ता का बँटवारा रहता है । इसे हम सत्ता का क्षैतिज वितरण कहेंगे, क्योंकि इसमें सरकार के विभिन्न अंग एक ही स्तर पर रहकर अपनी-अपनी शक्ति का उपयोग करते हैं । ऐसे बँटवारे से यह सुनिश्चित हो जाता है कि कोई भी एक अंग सत्ता का असीमित उपयोग नहीं कर सकता । हर अंग दूसरे पर अंकुश रखता है । इससे विभिन्न संस्थाओं के बीच सत्ता का संतुलन बनता है । लोकतांत्रिक संस्थाओं के बारे में 9वीं कक्षा में पढ़ते हुए हमने देखा था कि हमारे देश में कार्यपालिका सत्ता का उपयोग करती जरूर है पर यह संसद के अधीन कार्य करती है; न्यायपालिका की नियुक्ति कार्यपालिका करती है पर न्यायपालिका ही कार्यपालिका पर और विधायिका द्वारा बनाए कानूनों पर अंकुश रखती है । इस व्यवस्था को ‘नियंत्रण और संतुलन की व्यवस्था’ भी कहते हैं ।\n\n(28.1) ‘शक्ति का संतुलन’ शब्द की व्याख्या कीजिए । (1)\n(28.2) लोकतंत्र में न्यायपालिका को स्वतंत्र क्यों माना जाता है ? (1)\n(28.3) सरकार के विभिन्न अंगों के बीच शक्ति का आबंटन किस प्रकार होता है ? (2)",
+    "options": []
+   },
+   "answer": "(28.1) 'Balance of Power' means a system where power is distributed among different organs of government such that no single organ can exercise unlimited power, ensuring that all institutions keep checks on each other.\n(28.2) The judiciary is considered independent because, although appointed by the executive, it can check the functioning of the executive and scrutinise laws enacted by the legislature.\n(28.3) Power is distributed horizontally among the legislature, executive, and judiciary placed at the same level, allowing each organ to exercise different powers while checking the other organs through a system of checks and balances."
+  },
+  {
+   "question_number": "29",
+   "part": "D",
+   "chapter": "DEVELOPMENT",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Which of the following reports compare countries using health, education and per capita income ?",
+    "options": [
+     "Human Development Report",
+     "Global Trade Report",
+     "World Development Report",
+     "Economic Survey Report"
+    ]
+   },
+   "hi": {
+    "text": "निम्नलिखित में से कौन सी रिपोर्ट स्वास्थ्य, शिक्षा और प्रति व्यक्ति आय के संदर्भ में देशों की तुलना करती है ?",
+    "options": [
+     "मानव विकास रिपोर्ट",
+     "वैश्विक व्यापार रिपोर्ट",
+     "विश्व विकास रिपोर्ट",
+     "आर्थिक सर्वेक्षण रिपोर्ट"
+    ]
+   },
+   "answer": "A: The Human Development Report published by UNDP compares countries based on educational levels, health status, and per capita income."
+  },
+  {
+   "question_number": "30",
+   "part": "D",
+   "chapter": "GLOBALISATION AND THE INDIAN ECONOMY",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "The removal of barriers on foreign trade and investment by the Indian government has been called as :",
+    "options": [
+     "Industrialisation",
+     "Nationalisation",
+     "Privatisation",
+     "Liberalisation"
+    ]
+   },
+   "hi": {
+    "text": "भारत सरकार द्वारा विदेशी व्यापार और निवेश पर लगे अवरोधों को हटाने को क्या कहा गया है ?",
+    "options": [
+     "औद्योगीकरण",
+     "राष्ट्रीयकरण",
+     "निजीकरण",
+     "उदारीकरण"
+    ]
+   },
+   "answer": "D: Removing barriers or restrictions set by the government on foreign trade and investment is known as liberalisation."
+  },
+  {
+   "question_number": "31",
+   "part": "D",
+   "chapter": "MONEY AND CREDIT",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Read the given case and choose the correct option :\n\nSwapna, a small farmer grows groundnut on her three acres of land. She takes a loan from the moneylender to meet the expenses of cultivation but midway due to flood, crop fails and her debt increased. Again she has to take loan to manage crops.\n\nSuggest Swapna, which of the following sources of loan would be suitable for her.",
+    "options": [
+     "Friends",
+     "Relatives",
+     "Moneylenders",
+     "Banks"
+    ]
+   },
+   "hi": {
+    "text": "दिए गए केस को पढ़िए और सही विकल्प का चयन कीजिए :\n\nस्वप्ना, एक छोटी किसान अपनी तीन एकड़ जमीन पर मूँगफली उगाती है । खेती के खर्चों के लिए वह साहूकार से ऋण लेती है पर बीच में ही बाढ़ आ जाने से उसकी फसल खराब हो जाती है और उस पर कर्ज़ा बढ़ जाता है । फसल का प्रबंधन करने के लिए उसे फिर से ऋण की आवश्यकता है ।\n\nस्वप्ना को सुझाव दीजिए कि निम्नलिखित में से किस स्रोत से ऋण लेना उसके लिए उचित होगा ।",
+    "options": [
+     "मित्रों से",
+     "रिश्तेदारों से",
+     "साहूकार से",
+     "बैंक से"
+    ]
+   },
+   "answer": "D: Banks provide formal loans at reasonable interest rates and fair terms, preventing the borrower from falling into a debt trap."
+  },
+  {
+   "question_number": "32",
+   "part": "D",
+   "chapter": "SECTORS OF THE INDIAN ECONOMY",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Identify the sector of the economy on the basis of ownership with the help of following information :\n• The government owns most of the assets.\n• Delivery of services in the hands of government.\n• Fair price shops is an example of it.",
+    "options": [
+     "Private Sector",
+     "Public Sector",
+     "Joint Sector",
+     "Cooperative Sector"
+    ]
+   },
+   "hi": {
+    "text": "निम्नलिखित जानकारी की सहायता से स्वामित्व के आधार पर अर्थव्यवस्था के क्षेत्रक की पहचान कीजिए :\n• अधिकांश परिसंपत्तियों पर सरकार का स्वामित्व होता है ।\n• सेवाएँ उपलब्ध कराना सरकार के हाथों में होता है ।\n• उचित मूल्य दुकानें इनका एक उदाहरण है ।",
+    "options": [
+     "निजी क्षेत्रक",
+     "सार्वजनिक क्षेत्रक",
+     "संयुक्त क्षेत्रक",
+     "सहकारी क्षेत्रक"
+    ]
+   },
+   "answer": "B: In the public sector, the government owns most of the assets and is responsible for delivering services to the public."
+  },
+  {
+   "question_number": "33",
+   "part": "D",
+   "chapter": "DEVELOPMENT",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Study the given data carefully and answer the question that follows :\n\nMonthly income of citizens in ₹\n| Country | I | II | III | IV | V | AY |\n|---|---|---|---|---|---|---|\n| A | 9,500 | 10,500 | 9,800 | 1,000 | 10,200 | |\n| B | 500 | 500 | 500 | 500 | 4,800 | |\n\nIdentify the average monthly income of citizens in ‘country A’.",
+    "options": [
+     "8,200",
+     "9,000",
+     "1,000",
+     "9,020"
+    ]
+   },
+   "hi": {
+    "text": "दिए गए आँकड़ों का ध्यानपूर्वक अध्ययन कीजिए और उनके नीचे दिए प्रश्न का उत्तर लिखिए ।\n\nनागरिकों की मासिक आय (₹ में)\n| देश | I | II | III | IV | V | AY |\n|---|---|---|---|---|---|---|\n| A | 9,500 | 10,500 | 9,800 | 1,000 | 10,200 | |\n| B | 500 | 500 | 500 | 500 | 4,800 | |\n\n‘देश A’ के नागरिकों की औसत मासिक आय की पहचान कीजिए ।",
+    "options": [
+     "8,200",
+     "9,000",
+     "1,000",
+     "9,020"
+    ]
+   },
+   "answer": "A: Average monthly income of Country A = (9,500 + 10,500 + 9,800 + 1,000 + 10,200) / 5 = 41,000 / 5 = ₹ 8,200."
+  },
+  {
+   "question_number": "34",
+   "part": "D",
+   "chapter": "DEVELOPMENT",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Choose the correct option to fill in the blank :\n\nNet attendance ratio is expressed as a ________ of total children in the age group of 6 – 10 years attending school.",
+    "options": [
+     "Ratio",
+     "Percentage",
+     "Fraction",
+     "Index"
+    ]
+   },
+   "hi": {
+    "text": "सही विकल्प का चयन कर रिक्त स्थान की पूर्ति कीजिए :\n\nनिवल उपस्थिति अनुपात को स्कूल जाने वाले 6-10 वर्ष के आयु वर्ग के बच्चों की कुल संख्या के _______ के रूप में व्यक्त किया जाता है ।",
+    "options": [
+     "अनुपात",
+     "प्रतिशत",
+     "अंश",
+     "सूचकांक"
+    ]
+   },
+   "answer": "B: Net attendance ratio is defined as the percentage of total children in the specified age group attending school."
+  },
+  {
+   "question_number": "35",
+   "part": "D",
+   "chapter": "GLOBALISATION AND THE INDIAN ECONOMY",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "“New technology has helped to connect the world.” Justify the statement with suitable arguments.",
+    "options": []
+   },
+   "hi": {
+    "text": "‘नई प्रौद्योगिकी ने विश्व को आपस में जोड़ने में मदद की है ।’ उपयुक्त तर्कों के साथ इस कथन को न्यायसंगत ठहराइये ।",
+    "options": []
+   },
+   "answer": "- Rapid improvements in transportation technology have enabled much faster delivery of goods across long distances at lower costs.\n- Developments in Information and Communication Technology (ICT) such as computers, internet, and mobile phones allow people to contact each other instantly around the globe and access information from remote areas.\n- Telecommunications and satellite communication facilities have facilitated the globalization of services, financial transactions, and e-commerce across international borders."
+  },
+  {
+   "question_number": "36",
+   "part": "D",
+   "chapter": "MONEY AND CREDIT",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Why is credit important for economic development ? Explain.",
+    "options": []
+   },
+   "hi": {
+    "text": "आर्थिक विकास के लिए ऋण क्यों महत्त्वपूर्ण है ? स्पष्ट कीजिए ।",
+    "options": []
+   },
+   "answer": "Credit allows farmers to purchase quality seeds, fertilisers, and machinery, leading to increased agricultural productivity.\nIt enables entrepreneurs and businesses to set up new enterprises or expand existing ones, creating jobs and boosting output.\nCheap and affordable credit protects people from informal moneylenders and debt traps, raising living standards and encouraging investment."
+  },
+  {
+   "question_number": "37",
+   "part": "D",
+   "chapter": "DEVELOPMENT",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Analyse the issues that necessitate sustainable development for the future.",
+    "options": []
+   },
+   "hi": {
+    "text": "भविष्य के लिए विकास की धारणीयता को आवश्यक बनाने वाले मुद्दों का विश्लेषण कीजिए ।",
+    "options": []
+   },
+   "answer": "- Rapid depletion and exhaustion of non-renewable natural resources, such as crude oil and minerals, threaten future economic activities.\n- Overuse of renewable resources, such as groundwater depletion in many parts of the country, endangers agricultural and drinking water needs.\n- Environmental degradation, including pollution and global warming resulting from unchecked industrial growth, affects human health and ecological balance."
+  },
+  {
+   "question_number": "38(a)",
+   "part": "D",
+   "chapter": "SECTORS OF THE INDIAN ECONOMY",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "easy",
+   "en": {
+    "text": "Explain the role of secondary sector in an economy.",
+    "options": []
+   },
+   "hi": {
+    "text": "अर्थव्यवस्था में द्वितीयक क्षेत्रक की भूमिका को स्पष्ट कीजिए ।",
+    "options": []
+   },
+   "answer": "1. Manufacturing natural products into other forms through industrial activity.\n2. It is the next step after the primary sector where products are made rather than harvested.\n3. Essential manufacturing processes take place in factories, workshops, or at home.\n4. It is also called the industrial sector as it becomes associated with various industries.\n5. Examples include converting cotton fibre into yarn/cloth or sugarcane into sugar/gur."
+  },
+  {
+   "question_number": "38(b)",
+   "part": "D",
+   "chapter": "SECTORS OF THE INDIAN ECONOMY",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "easy",
+   "en": {
+    "text": "Explain the role of tertiary sector in an economy.",
+    "options": []
+   },
+   "hi": {
+    "text": "अर्थव्यवस्था में तृतीयक क्षेत्रक की भूमिका को स्पष्ट कीजिए ।",
+    "options": []
+   },
+   "answer": "1. Provides activities that aid the development of the primary and secondary sectors.\n2. Does not produce goods directly but acts as a support for the production process.\n3. Facilitates the transport, storage, and sale of goods produced in other sectors.\n4. Includes essential services like banking, communication, and trade.\n5. Also known as the service sector, it includes professionals like teachers, doctors, and IT experts."
+  }
+ ]
+}

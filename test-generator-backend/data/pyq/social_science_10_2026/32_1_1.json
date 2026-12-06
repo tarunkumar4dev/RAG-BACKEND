@@ -1,0 +1,975 @@
+{
+ "exam": "CBSE",
+ "year": 2026,
+ "subject": "Social Science",
+ "class_grade": "10",
+ "paper": "32/1/1",
+ "source_pdf": "32_1_1_SST.pdf",
+ "questions": [
+  {
+   "question_number": "1",
+   "part": "A",
+   "chapter": "Nationalism in India",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Arrange the following in chronological order and choose the correct option :\nI. Gandhi-Irwin Pact\nII. Rowlatt Act\nIII. Poona Pact\nIV. Khilafat Movement",
+    "options": [
+     "I, III, IV and II",
+     "II, IV, III and I",
+     "II, IV, I and III",
+     "I, III, II and IV"
+    ]
+   },
+   "hi": {
+    "text": "निम्नलिखित को कालक्रमानुसार व्यवस्थित कीजिए और सही विकल्प का चयन कीजिए :\nI. गाँधी-इरविन समझौता\nII. रॉलेट ऐक्ट\nIII. पूना पैक्ट\nIV. खिलाफ़त आंदोलन",
+    "options": [
+     "I, III, IV और II",
+     "II, IV, III और I",
+     "II, IV, I और III",
+     "I, III, II और IV"
+    ]
+   },
+   "answer": "C: Rowlatt Act occurred in 1919, Khilafat Movement began in 1919–1920, Gandhi-Irwin Pact was signed in March 1931, and Poona Pact was signed in September 1932."
+  },
+  {
+   "question_number": "2",
+   "part": "A",
+   "chapter": "LIVELIHOODS, ECONOMIES AND SOCIETIES",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Two statements are given below. They are Assertion (A) and Reason (R). Read both the statements and choose the correct option :\nAssertion (A) : The Indian subcontinent was a crucial point in 'Indian Ocean trade flows' during sixteenth century.\nReason (R) : Its geographical location connected East-West Asia and Europe.",
+    "options": [
+     "Both, (A) and (R) are true and (R) is the correct explanation of (A).",
+     "Both, (A) and (R) are true, but (R) is not the correct explanation of (A).",
+     "(A) is true, but (R) is false.",
+     "(A) is false, but (R) is true."
+    ]
+   },
+   "hi": {
+    "text": "नीचे दो कथन दिए गए हैं। ये अभिकथन (A) और कारण (R) हैं। दोनों कथनों को पढ़िए और सही विकल्प का चयन कीजिए :\nअभिकथन (A) : सोलहवीं शताब्दी के दौरान 'हिंद महासागर व्यापार प्रवाह' में भारतीय उप-महाद्वीप एक महत्त्वपूर्ण बिंदु था।\nकारण (R) : इसकी भौतिक स्थिति पूर्वी-पश्चिमी एशिया और यूरोप को जोड़ती थी।",
+    "options": [
+     "दोनों, (A) और (R) सही हैं और (R), (A) की सही व्याख्या करता है।",
+     "दोनों, (A) और (R) सही हैं परन्तु (R), (A) की सही व्याख्या नहीं करता है।",
+     "(A) सही है, परन्तु (R) गलत है।",
+     "(A) गलत है, परन्तु (R) सही है।"
+    ]
+   },
+   "answer": "A: The Indian subcontinent's central geographical position connecting eastern and western trade networks made it a vital hub in Indian Ocean trade."
+  },
+  {
+   "question_number": "3(VI)",
+   "part": "A",
+   "chapter": "EVERYDAY LIFE, CULTURE AND POLITICS",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "From which of the following regions did the 'Khalsa Tract Society' primarily operate ?",
+    "options": [
+     "Gujarat",
+     "Bengal",
+     "Maharashtra",
+     "Punjab"
+    ]
+   },
+   "hi": {
+    "text": "'खालसा ट्रैक्ट सोसायटी' मुख्य रूप से निम्नलिखित में से किस क्षेत्र से संचालित होती थी ?",
+    "options": [
+     "गुजरात",
+     "बंगाल",
+     "महाराष्ट्र",
+     "पंजाब"
+    ]
+   },
+   "answer": "D: The Khalsa Tract Society was established in Punjab to promote religious literature in Punjabi."
+  },
+  {
+   "question_number": "4",
+   "part": "A",
+   "chapter": "EVERYDAY LIFE, CULTURE AND POLITICS",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Which one of the following pairs is correctly matched ?",
+    "options": [
+     "Sudarshan Chakra – Anandmath",
+     "Kashi Baba – Sacchi Kavitayen",
+     "Bal Gangadhar Tilak – Kesari",
+     "Pandita Ramabai – Amar Jiban"
+    ]
+   },
+   "hi": {
+    "text": "निम्नलिखित में से कौन-सा जोड़ा सही सुमेलित है ?",
+    "options": [
+     "सुदर्शन चक्र – आनंदमठ",
+     "काशी बाबा – सच्ची कविताएँ",
+     "बाल गंगाधर तिलक – केसरी",
+     "पंडिता रमाबाई – अमर जीवन"
+    ]
+   },
+   "answer": "C: Bal Gangadhar Tilak edited and published the Marathi newspaper Kesari."
+  },
+  {
+   "question_number": "5(a)",
+   "part": "A",
+   "chapter": "LIVELIHOODS, ECONOMIES AND SOCIETIES",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "How had globalization begun long before sixteenth century ? Explain.",
+    "options": []
+   },
+   "hi": {
+    "text": "सोलहवीं शताब्दी से पहले भूमंडलीकरण किस प्रकार शुरू हुआ था ? स्पष्ट कीजिए।",
+    "options": []
+   },
+   "answer": "- Silk routes linked distant parts of Asia, Europe, and northern Africa, facilitating the movement of Chinese silk, Indian spices, and precious metals.\n- Travellers, traders, and religious preachers traveled vast distances, carrying goods, money, ideas, inventions, culture, and religions across continents."
+  },
+  {
+   "question_number": "5(b)",
+   "part": "A",
+   "chapter": "LIVELIHOODS, ECONOMIES AND SOCIETIES",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "How did trade help to spread diseases during the pre-modern world ? Explain.",
+    "options": []
+   },
+   "hi": {
+    "text": "पूर्व-आधुनिक विश्व में व्यापार ने बीमारियों को फैलाने में किस प्रकार मदद की ? स्पष्ट कीजिए।",
+    "options": []
+   },
+   "answer": "- Movement of merchants and travellers carried disease-causing pathogens and germs from endemic regions to isolated populations.\n- For example, European explorers carried smallpox to the Americas, which decimated indigenous populations who had no biological immunity against the disease."
+  },
+  {
+   "question_number": "6(a)",
+   "part": "A",
+   "chapter": "EVERYDAY LIFE, CULTURE AND POLITICS",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Explain the role of Johann Gutenberg in the spread of print culture in Europe.",
+    "options": []
+   },
+   "hi": {
+    "text": "यूरोप में मुद्रण संस्कृति के प्रसार में योहान गुटेनबर्ग की भूमिका की व्याख्या कीजिए।",
+    "options": []
+   },
+   "answer": "- Gutenberg developed the first known mechanical printing press at Strasbourg, Germany in the 1430s.\n- Drawing on his knowledge of olive and wine presses and goldsmithing, he created metal types for letters of the alphabet (movable type printing).\n- The first book printed by him was the Bible; about 180 copies were printed in three years, which dramatically increased the speed and efficiency of book production across Europe."
+  },
+  {
+   "question_number": "6(b)",
+   "part": "A",
+   "chapter": "EVERYDAY LIFE, CULTURE AND POLITICS",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Explain the role of print in the expansion of protestant reformation.",
+    "options": []
+   },
+   "hi": {
+    "text": "प्रोटेस्टेंट धर्म-सुधार आंदोलन के विस्तार में मुद्रण की भूमिका की व्याख्या कीजिए।",
+    "options": []
+   },
+   "answer": "- In 1517, the religious reformer Martin Luther wrote the 'Ninety-Five Theses' criticizing many of the practices and rituals of the Roman Catholic Church.\n- A printed copy of this was posted on the church door at Wittenberg; it was immediately printed in large numbers and read widely.\n- This led to a division within the Church and marked the beginning of the Protestant Reformation; Luther remarked that 'Printing is the ultimate gift of God and the greatest one.'"
+  },
+  {
+   "question_number": "7(a)",
+   "part": "A",
+   "chapter": "The Rise of Nationalism in Europe",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "\"The formation of the British Nation-State was different from the rest of Europe.\" Justify the statement with suitable arguments.",
+    "options": []
+   },
+   "hi": {
+    "text": "“ब्रिटिश राष्ट्र-राज्य का गठन शेष यूरोप से अलग था।” उपयुक्त तर्कों सहित इस कथन को न्यायसंगत ठहराइये।",
+    "options": []
+   },
+   "answer": "- In Britain, the formation of the nation-state was not the result of a sudden revolution or upheaval, but of a long-drawn-out parliamentary process.\n- Prior to the eighteenth century, there was no British nation; the identities of the people inhabiting the British Isles were primarily ethnic ones (English, Welsh, Scot, or Irish).\n- As the English nation grew in wealth, importance, and power, it was able to extend its influence over the other nations of the islands.\n- The English Parliament seized power from the monarchy in 1688, forming the instrument through which a nation-state was forged.\n- The Act of Union (1707) between England and Scotland formed the 'United Kingdom of Great Britain', suppressing Scottish identity, and Ireland was forcibly incorporated into the United Kingdom in 1801."
+  },
+  {
+   "question_number": "7(b)",
+   "part": "A",
+   "chapter": "The Rise of Nationalism in Europe",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "\"Ideas of national unity in the early nineteenth century Europe were closely allied to the ideology of liberalism.\" Justify the statement with suitable arguments.",
+    "options": []
+   },
+   "hi": {
+    "text": "“यूरोप में उन्नीसवीं सदी के शुरुआती दशकों में राष्ट्रीय एकता से संबंधित विचार उदारवाद से करीब से जुड़े थे।” उपयुक्त तर्कों सहित इस कथन को न्यायसंगत ठहराइये।",
+    "options": []
+   },
+   "answer": "- For the emerging middle classes, liberalism stood for individual freedom and equality of all before the law.\n- Politically, it emphasized the concept of government based on consent and demanded an end to autocracy and clerical privileges.\n- It advocated for a written constitution and representative government through a parliament.\n- Economically, liberalism demanded the freedom of markets and the abolition of state-imposed restrictions on the movement of goods and capital.\n- The formation of the customs union (Zollverein) in 1834 abolished tariff barriers and reduced the number of currencies, fostering economic nationalism that strengthened wider nationalist sentiments."
+  },
+  {
+   "question_number": "8",
+   "part": "A",
+   "chapter": "Nationalism in India",
+   "question_type": "case_study",
+   "marks": 4,
+   "difficulty": "medium",
+   "en": {
+    "text": "Read the given source carefully and answer the questions that follow :\n‘To the altar of this revolution we have brought our youth as incense’\nMany nationalists thought that the struggle against the British could not be won through non-violence. In the year 1928, the Hindustan Socialist Republican Army (HSRA) was founded at a meeting in Ferozeshah Kotla ground in Delhi. Amongst its leaders were Bhagat Singh, Jatin Das and Ajoy Ghosh. In a series of dramatic actions in different parts of India, the HSRA targeted some of the symbols of British power. In April 1929, Bhagat Singh and Batukeshwar Dutta threw a bomb in the Legislative Assembly. In the same year there was an attempt to blow up the train that Lord Irwin was travelling in. Bhagat Singh was 23 when he was tried and executed by the colonial government. During his trial, Bhagat Singh stated that he did not wish to glorify ‘the cult of the bomb and pistol’ but wanted a revolution in society –\n‘Revolution is the inalienable right of mankind. Freedom is the imprescriptible birthright of all. The labourer is the real sustainer of society. To the altar of this revolution we have brought our youth as incense, for no sacrifice is too great for so magnificent a cause. We are content. We await the advent of revolution. Inquilab Zindabad!’\n(8.1) Why is the formation of ‘Hindustan Socialist Republican Army (HSRA)’ considered as a turning point in the freedom struggle of India ? (1)\n(8.2) How did Bhagat Singh's trial speeches transform him from a revolutionary to a philosopher of freedom ? (1)\n(8.3) In what way did Bhagat Singh redefine the meaning of ‘revolution’ for his generation ? Explain. (2)",
+    "options": []
+   },
+   "hi": {
+    "text": "दिए गए स्रोत को ध्यानपूर्वक पढ़िए और दिए गए प्रश्नों के उत्तर लिखिए :\n‘क्रांति की इस पूजा-वेदी पर हम अपना यौवन नैवेद्य के रूप में लाए हैं’\nबहुत सारे राष्ट्रवादियों को लगता था कि अंग्रेजों के खिलाफ़ संघर्ष अहिंसा के जरिए पूरा नहीं हो सकता। सन् 1928 में दिल्ली स्थित फ़िरोज़शाह कोटला मैदान में हुई बैठक में हिंदुस्तान सोशलिस्ट रिपब्लिकन आर्मी (एच.एस.आर.ए.) की स्थापना की गई। इसके नेताओं में भगत सिंह, जतिन दास और अजॉय घोष शामिल थे। देश के विभिन्न भागों में कार्रवाइयाँ करते हुए एच.एस.आर.ए. ने ब्रिटिश सत्ता के कई प्रतीकों को निशाना बनाया। अप्रैल 1929 में भगत सिंह और बटुकेश्वर दत्त ने लेजिस्लेटिव असेंबली में बम फेंका। उसी साल उस ट्रेन को उड़ाने का प्रयास किया गया जिसमें लॉर्ड इरविन यात्रा कर रहे थे। जिस समय भगत सिंह पर मुकदमा चला और उन्हें फाँसी दी गई उस समय उनकी उम्र केवल 23 साल थी। अपने मुक़दमे के दौरान भगत सिंह ने कहा था कि वे ‘बम और पिस्तौल की उपासना नहीं करते’ बल्कि समाज में क्रांति चाहते हैं-\n‘क्रांति मानवजाति का जन्मजात अधिकार है जिसका अपहरण नहीं किया जा सकता। स्वतंत्रता प्रत्येक मनुष्य का जन्मसिद्ध अधिकार है। श्रमिक वर्ग ही समाज का वास्तविक पोषक है, जनता की सर्वोपरि सत्ता की स्थापना श्रमिक वर्ग का अंतिम लक्ष्य है। इन आदर्शों के लिए और इस विश्वास के लिए हमें जो भी दंड दिया जाएगा, हम उसका सहर्ष स्वागत करेंगे। क्रांति की इस पूजा-वेदी पर हम अपना यौवन नैवेद्य के रूप में लाए हैं, क्योंकि ऐसे महान् आदर्श के लिए बड़े-से-बड़ा त्याग भी कम है। हम संतुष्ट हैं और क्रांति के आगमन की उत्सुकतापूर्वक प्रतीक्षा कर रहे हैं। इंक़लाब ज़िंदाबाद!’\n(8.1) ‘हिंदुस्तान सोशलिस्ट रिपब्लिकन आर्मी’ का गठन भारत के स्वतंत्रता संग्राम में एक महत्वपूर्ण मोड़ क्यों माना जाता है ? (1)\n(8.2) भगत सिंह के मुक़दमे के भाषणों ने उन्हें एक क्रांतिकारी से स्वतंत्रता के दार्शनिक में कैसे बदल दिया ? (1)\n(8.3) भगत सिंह ने अपनी पीढ़ी के लिए ‘क्रांति’ के अर्थ को किस प्रकार पुनर्परिभाषित किया ? स्पष्ट कीजिए। (2)",
+    "options": []
+   },
+   "answer": "(8.1) It represented a shift towards an organized socialist ideology that openly challenged colonial symbols and mobilized youth who believed non-violence alone could not achieve independence.\n(8.2) Through his trial speeches, he articulated a comprehensive philosophy of universal human freedom, social justice, and equality rather than merely advocating violent acts.\n(8.3) He clarified that revolution was not about the cult of the bomb and pistol, but about transforming society to end exploitation, establishing the supreme authority of the working class, and recognizing freedom as an inalienable human birthright."
+  },
+  {
+   "question_number": "9(VI)",
+   "part": "A",
+   "chapter": "Nationalism in India",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "easy",
+   "en": {
+    "text": "Note : The following questions are for the Visually Impaired Candidates only in lieu of question number 9 :\n(A) Name the place where General Dyer ordered firing upon a peaceful gathering on 13 April, 1919.\n(B) Name the place where the Session of Indian National Congress was held in the year 1927.",
+    "options": []
+   },
+   "hi": {
+    "text": "नोट : निम्नलिखित प्रश्न केवल दृष्टिबाधित परीक्षार्थियों के लिए प्रश्न संख्या 9 के स्थान पर है :\n(A) उस स्थान का नाम लिखिए जहाँ 13 अप्रैल, 1919 को जनरल डायर ने एक शांतिपूर्ण सभा पर गोली चलाने के आदेश दिए थे।\n(B) उस स्थान का नाम लिखिए जहाँ सन् 1927 में भारतीय राष्ट्रीय काँग्रेस का अधिवेशन हुआ था।",
+    "options": []
+   },
+   "answer": "(A) Amritsar (Jallianwala Bagh), Punjab\n(B) Madras (Chennai)"
+  },
+  {
+   "question_number": "10",
+   "part": "B",
+   "chapter": "Resources and Development",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Identify the correct soil from the given options to complete the flow chart :\nHeavy Rainfall + High Leaching → ? → Useful for growing Coffee and Tea\nOptions :",
+    "options": [
+     "Alluvial soil",
+     "Laterite soil",
+     "Red soil",
+     "Black soil"
+    ]
+   },
+   "hi": {
+    "text": "प्रवाह चार्ट को पूरा करने के लिए दिए गए विकल्पों में से सही मृदा की पहचान कीजिए :\nभारी वर्षा + उच्च निक्षालन → ? → चाय और कॉफ़ी उगाने के लिए उपयोगी\nविकल्प :",
+    "options": [
+     "जलोढ़ मृदा",
+     "लैटराइट मृदा",
+     "लाल मृदा",
+     "काली मृदा"
+    ]
+   },
+   "answer": "B: Laterite soil is formed in areas with high temperature and heavy rainfall as a result of intense leaching, and it is very useful for growing tea and coffee."
+  },
+  {
+   "question_number": "11",
+   "part": "B",
+   "chapter": "Forest and Wildlife Resources",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Identify the state related with the Chipko Movement :",
+    "options": [
+     "Arunachal Pradesh",
+     "Madhya Pradesh",
+     "Uttarakhand",
+     "Bihar"
+    ]
+   },
+   "hi": {
+    "text": "चिपको आंदोलन से संबंधित राज्य की पहचान कीजिए :",
+    "options": [
+     "अरुणाचल प्रदेश",
+     "मध्य प्रदेश",
+     "उत्तराखंड",
+     "बिहार"
+    ]
+   },
+   "answer": "C: The Chipko Movement originated in the Chamoli district of Uttarakhand."
+  },
+  {
+   "question_number": "12",
+   "part": "B",
+   "chapter": "Agriculture",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Match Column - I with Column - II and choose the correct option :\n\n| Column - I (Types of Farming) | Column - II (Features) |\n|---|---|\n| I. Primitive subsistence farming | (a) Use of modern inputs with less labour |\n| II. Intensive subsistence farming | (b) Single crop cultivation on large scale |\n| III. Commercial farming | (c) Slash and burn cultivation |\n| IV. Plantation farming | (d) Labour intensive cultivation |",
+    "options": [
+     "I-(c), II-(a), III-(d), IV-(b)",
+     "I-(a), II-(b), III-(d), IV-(c)",
+     "I-(c), II-(d), III-(a), IV-(b)",
+     "I-(d), II-(c), III-(b), IV-(a)"
+    ]
+   },
+   "hi": {
+    "text": "स्तंभ – I का मिलान स्तंभ – II से कीजिए और सही विकल्प का चयन कीजिए :\n\n| स्तंभ – I (कृषि के प्रकार) | स्तंभ – II (विशेषताएँ) |\n|---|---|\n| I. प्रारंभिक जीविका निर्वाह कृषि | (a) आधुनिक निवेशों के साथ कम श्रमिकों का उपयोग |\n| II. गहन जीविका कृषि | (b) बड़े पैमाने पर एकल फसल की खेती |\n| III. वाणिज्यिक कृषि | (c) कर्तन-दहन प्रणाली कृषि |\n| IV. रोपण कृषि | (d) अधिक उत्पादन के लिए श्रम प्रधान कृषि |",
+    "options": [
+     "I-(c), II-(a), III-(d), IV-(b)",
+     "I-(a), II-(b), III-(d), IV-(c)",
+     "I-(c), II-(d), III-(a), IV-(b)",
+     "I-(d), II-(c), III-(b), IV-(a)"
+    ]
+   },
+   "answer": "C: Primitive subsistence farming is slash and burn cultivation (I-c), intensive subsistence is labour intensive (II-d), commercial farming uses modern inputs (III-a), and plantation is single crop on large scale (IV-b)."
+  },
+  {
+   "question_number": "13",
+   "part": "B",
+   "chapter": "Minerals and Energy Resources",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Choose the appropriate option to fill in the blank :\n\n| Minerals | | |\n|---|---|---|\n| Ferrous | ? | Precious |\n| Nickel | Bauxite | Gold |",
+    "options": [
+     "Energy Minerals",
+     "Non-Metallic Minerals",
+     "Non-Ferrous Minerals",
+     "Precious Minerals"
+    ]
+   },
+   "hi": {
+    "text": "रिक्त स्थान की पूर्ति के लिए उपयुक्त विकल्प का चयन कीजिए :\n\n| खनिज | | |\n|---|---|---|\n| लौह धातु | ? | बहुमूल्य खनिज |\n| निकेल | बॉक्साइट | सोना |",
+    "options": [
+     "ऊर्जा खनिज",
+     "अधात्विक खनिज",
+     "अलौह खनिज",
+     "बहुमूल्य खनिज"
+    ]
+   },
+   "answer": "C: Bauxite is a metallic mineral that does not contain iron, classifying it as a Non-Ferrous mineral."
+  },
+  {
+   "question_number": "14",
+   "part": "B",
+   "chapter": "Resources and Development",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Choose the correct option related to the factors that determined the land use pattern in India :",
+    "options": [
+     "Political and Religious factors",
+     "Cultural and Geological factors",
+     "Economical and Historical factors",
+     "Physical and Human factors"
+    ]
+   },
+   "hi": {
+    "text": "भारत में भू-उपयोग को निर्धारित करने वाले तत्वों से संबंधित सही विकल्प का चयन कीजिए :",
+    "options": [
+     "राजनीतिक और धार्मिक कारक",
+     "सांस्कृतिक और भूगर्भिक कारक",
+     "आर्थिक और ऐतिहासिक कारक",
+     "भौतिक और मानवीय कारक"
+    ]
+   },
+   "answer": "D: The use of land is determined both by physical factors such as topography, climate, soil types as well as human factors such as population density, technological capability and culture."
+  },
+  {
+   "question_number": "15",
+   "part": "B",
+   "chapter": "Forest and Wildlife Resources",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Which one of the following pairs is correctly matched ?",
+    "options": [
+     "Periyar – Madhya Pradesh",
+     "Manas – Assam",
+     "Bandhavgarh – Rajasthan",
+     "Corbett – Uttar Pradesh"
+    ]
+   },
+   "hi": {
+    "text": "निम्नलिखित में से कौन-सा जोड़ा सही सुमेलित है ?",
+    "options": [
+     "पेरियार – मध्य प्रदेश",
+     "मानस – असम",
+     "बांधवगढ़ – राजस्थान",
+     "कॉर्बेट – उत्तर प्रदेश"
+    ]
+   },
+   "answer": "B: Manas National Park (and tiger reserve) is located in Assam."
+  },
+  {
+   "question_number": "16",
+   "part": "B",
+   "chapter": "Agriculture",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "Suggest any two measures for better productivity and organic farming.",
+    "options": []
+   },
+   "hi": {
+    "text": "बेहतर उत्पादकता और जैविक खेती के लिए कोई दो उपाय सुझाइये।",
+    "options": []
+   },
+   "answer": "Measures for better productivity and organic farming:\n- Use of bio-fertilizers, green manures, and vermicompost instead of synthetic chemical fertilizers.\n- Adoption of biological pest control methods and crop rotation to maintain soil fertility and health naturally."
+  },
+  {
+   "question_number": "17(a)",
+   "part": "B",
+   "chapter": "Minerals and Energy Resources",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "\"Energy saved is energy produced.\" Justify the statement with suitable arguments.",
+    "options": []
+   },
+   "hi": {
+    "text": "\"ऊर्जा की बचत ही ऊर्जा उत्पादन है।\" इस कथन को उपयुक्त तर्कों के साथ न्यायसंगत ठहराइये।",
+    "options": []
+   },
+   "answer": "Arguments to justify the statement:\n- Energy is a basic requirement for economic development, but fossil fuel resources are limited and depleting rapidly.\n- Conserving energy directly reduces the need to set up expensive new power generation plants, saving capital and resources.\n- Using public transport systems instead of individual vehicles saves massive amounts of petroleum.\n- Switching off electrical devices when not in use and using power-saving devices like LED lights prevents unnecessary wastage.\n- Promoting non-conventional energy sources and energy-efficient equipment helps protect the environment and promotes sustainable development."
+  },
+  {
+   "question_number": "17(b)",
+   "part": "B",
+   "chapter": "Minerals and Energy Resources",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "\"Electricity has a wide range of applications in today's world that its per capita consumption is considered as an index of development.\" Justify the statement with suitable arguments.",
+    "options": []
+   },
+   "hi": {
+    "text": "\"आधुनिक विश्व में विद्युत के अनुप्रयोग इतने ज्यादा विस्तृत हैं कि इसके प्रति व्यक्ति उपयोग को विकास का सूचकांक माना जाता है।\" इस कथन को उपयुक्त तर्कों के साथ न्यायसंगत ठहराइये।",
+    "options": []
+   },
+   "answer": "Arguments justifying electricity consumption as an index of development:\n- Electricity is essential for running industries and manufacturing units, which drive economic growth and employment.\n- In agriculture, it powers tubewells, pump sets, and machinery, enhancing crop productivity and food security.\n- Modern transportation, telecommunications, and information technology rely heavily on an uninterrupted electric supply.\n- In domestic life, electricity powers lighting, cooling, heating, and appliances, ensuring higher living standards and well-being.\n- Higher per capita consumption reflects advanced industrialisation, widespread modernization, and better access to public amenities."
+  },
+  {
+   "question_number": "18",
+   "part": "B",
+   "chapter": "Water Resources",
+   "question_type": "case_study",
+   "marks": 4,
+   "difficulty": "easy",
+   "en": {
+    "text": "Read the given source carefully and answer the questions that follow :\n\nFLOODS\nBasic safety precautions to be taken :\n• Listen to radio/TV for the latest weather bulletins and flood warnings. Pass on the information to others.\n• Make a family emergency kit which should include, a portable radio/transistor, torch, spare batteries, a first aid box along with essential medicines, ORS, dry food items, drinking water, matchboxes, candles and other essential items.\n• Keep hurricane lamp, ropes, rubber tubes, umbrella and bamboo stick in your house. These could be useful.\n• Keep your cash, jewellery, valuables, important documents etc. in a safe place.\n• If there is a flood, move along with your family members and cattle to safe areas like relief camps, evacuation centers, elevated grounds where you can take shelter.\n• Turn off power and gas connections before leaving your house.\nDuring Floods\n• Don't enter into flood waters; it could be dangerous.\n• Don't allow children to play in or near flood waters.\n• Stay away from sewerage line, gutters, drains, culverts etc.\n• Be careful of snakes; snakebites are common during floods.\n• Stay away from electric poles and fallen power-lines to avoid electrocution.\n• Don't use wet electrical appliances, get them checked before use.\n• Eat freshly cooked and dry food. Always keep your food covered.\n• Use boiled and filtered drinking water.\n• Keep all drains, gutters near your house clean.\n• Stagnation of water can breed vector/water-borne diseases. In case of sickness, seek medical assistance.\n• Use bleaching powder and lime to disinfect the surroundings.\n\n(18.1) Suggest one precaution before using water after floods. (1)\n(18.2) Mention any two measures related to protection of food items during floods. (1/2+1/2=1)\n(18.3) Suggest two actions to be taken before leaving the house during a flood warning. (2)",
+    "options": []
+   },
+   "hi": {
+    "text": "दिए गए स्रोत को ध्यानपूर्वक पढ़िए और उसके नीचे दिए गए प्रश्नों के उत्तर लिखिए :\n\nबाढ़\nबाढ़ के समय लिए जाने वाले मूलभूत सुरक्षा उपाय :\n• मौसम के ताज़ा बुलेटिन और बाढ़ की चेतावनियों के लिए रेडियो/टीवी सुनें। यह जानकारी दूसरों तक भी पहुँचाएँ।\n• एक पारिवारिक आपातकालीन किट तैयार रखें, जिसमें पोर्टेबल रेडियो/ट्रांजिस्टर, टॉर्च, अतिरिक्त बैटरियाँ, प्राथमिक उपचार बॉक्स व आवश्यक दवाइयाँ, ओआरएस, सूखा भोजन, पीने का पानी, माचिस, मोमबत्तियाँ और अन्य ज़रूरी सामान शामिल हों।\n• अपने घर में हरिकेन लैम्प, रस्सियाँ, रबड़ ट्यूब, छाता और बाँस की छड़ी रखें। ये उपयोगी हो सकते हैं।\n• नकद धनराशि, गहने, कीमती सामान और महत्त्वपूर्ण दस्तावेज़ सुरक्षित स्थान पर रखें।\n• बाढ़ आने की स्थिति में परिवार के सदस्यों और पशुओं के साथ सुरक्षित स्थान जैसे राहत शिविर, निकासी केन्द्र या ऊँचे मैदानों पर चले जाएँ और वहाँ शरण लें।\n• घर छोड़ने से पहले बिजली और गैस कनेक्शन बंद कर दें।\nबाढ़ के दौरान\n• बाढ़ के पानी में प्रवेश न करें, यह खतरनाक हो सकता है।\n• बच्चों को बाढ़ के पानी में या उसके आसपास न खेलने दें।\n• सीवर लाइन, नालियों, ड्रेनों और कलवर्ट्स से दूर रहें।\n• साँपों से सावधान रहें, बाढ़ के समय साँप के काटने की घटनाएँ आम होती हैं।\n• बिजली के खंभों और गिरी हुई तारों से दूर रहें ताकि करंट से बचा जा सके।\n• गीले विद्युत उपकरण का उपयोग न करें, उपयोग से पहले उनकी जाँच कराएँ।\n• ताज़ा पका हुआ और सूखा भोजन खाएँ। भोजन को हमेशा ढककर रखें।\n• उबला और छना हुआ पानी ही पिएँ।\n• घर के आसपास की नालियाँ और गटर साफ रखें।\n• पानी का जमाव मच्छरों और जल-जनित बीमारियों को जन्म दे सकता है। बीमार पड़ने पर तुरंत चिकित्सीय सहायता लें।\n• आसपास की सफाई और कीटाणुनाशन के लिए ब्लीचिंग पाउडर और चूने का उपयोग करें।\n\n(18.1) बाढ़ के बाद पानी का उपयोग करने से पहले कोई एक सावधानी सुझाइए। (1)\n(18.2) बाढ़ के दौरान खाद्य सामग्री सुरक्षा संबंधित किन्हीं दो उपायों का उल्लेख कीजिए। (1/2+1/2=1)\n(18.3) बाढ़ की चेतावनी के दौरान घर से निकलने से पहले के कोई दो उपाय सुझाइए। (2)",
+    "options": []
+   },
+   "answer": "18.1 Use boiled and filtered drinking water before using it.\n18.2 Two measures for food protection: Eat freshly cooked and dry food; always keep food covered.\n18.3 Two actions before leaving the house: Turn off electrical power and gas connections; keep cash, jewellery, valuables, and important documents in a safe place (or take an emergency kit and move to safe elevated shelter)."
+  },
+  {
+   "question_number": "19",
+   "part": "B",
+   "chapter": "Lifelines of National Economy",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "On the same outline map of India, given for Q. No. 9, locate and label any three of the following with suitable symbols :\n19.1 The dam built on Mahanadi river.\n19.2 Nuclear power plant located in Uttar Pradesh.\n19.3 Software technology park located in Maharashtra.\n19.4 Major sea port located in Gujarat.",
+    "options": []
+   },
+   "hi": {
+    "text": "प्रश्न संख्या 9 के लिए दिए गए भारत के उसी रेखा-मानचित्र पर निम्नलिखित में से किन्हीं तीन को उपयुक्त चिह्नों से दर्शाइए और उनके नाम लिखिए :\n19.1 महानदी पर निर्मित बांध।\n19.2 उत्तर प्रदेश में स्थित परमाणु ऊर्जा संयंत्र।\n19.3 महाराष्ट्र में स्थित सॉफ्टवेयर टेक्नोलॉजी पार्क।\n19.4 गुजरात में स्थित प्रमुख समुद्री पत्तन।",
+    "options": []
+   },
+   "answer": "Any three of the following correctly located and labeled:\n19.1 Hirakud Dam (in Odisha on the Mahanadi river)\n19.2 Narora Nuclear Power Plant (Uttar Pradesh)\n19.3 Pune or Mumbai Software Technology Park (Maharashtra)\n19.4 Kandla (Deendayal Port) (Gujarat)"
+  },
+  {
+   "question_number": "19(VI)",
+   "part": "B",
+   "chapter": "Lifelines of National Economy",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "easy",
+   "en": {
+    "text": "Note : The following questions are for the Visually Impaired Candidates only in lieu of question number 19.\nAttempt any three questions :\n19.1 Name the dam which is located on Mahanadi river.\n19.2 Name the place where nuclear power plant is located in Uttar Pradesh.\n19.3 Name the place where the software technology park is located in Maharashtra.\n19.4 Name the place where major sea port is located in Gujarat.",
+    "options": []
+   },
+   "hi": {
+    "text": "नोट : निम्नलिखित प्रश्न केवल दृष्टिबाधित परीक्षार्थियों के लिए प्रश्न संख्या 19 के स्थान पर है।\nकिन्हीं तीन प्रश्नों के उत्तर लिखिए :\n19.1 उस बांध का नाम लिखिए जो महानदी पर स्थित है।\n19.2 उस स्थान का नाम लिखिए जहाँ उत्तर प्रदेश में परमाणु ऊर्जा संयंत्र स्थित है।\n19.3 उस स्थान का नाम लिखिए जहाँ महाराष्ट्र में सॉफ्टवेयर टेक्नोलॉजी पार्क स्थित है।\n19.4 उस स्थान का नाम लिखिए जहाँ गुजरात में प्रमुख समुद्री पत्तन अवस्थित है।",
+    "options": []
+   },
+   "answer": "Any three of the following:\n19.1 Hirakud Dam\n19.2 Narora\n19.3 Pune / Mumbai\n19.4 Kandla (Deendayal Port)"
+  },
+  {
+   "question_number": "20",
+   "part": "C",
+   "chapter": "Power Sharing",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Two statements are given below. They are Assertion (A) and Reason (R). Read both the statements carefully and choose the correct option :\nAssertion (A) : Both, Sri Lanka and Belgium faced challenges of ethnic and linguistic diversity.\nReason (R) : Sri Lanka had majority of Tamils whereas Belgium had majority of French speaking people.",
+    "options": [
+     "Both, (A) and (R) are true, and (R) is the correct explanation of (A).",
+     "Both, (A) and (R) are true, but (R) is not the correct explanation of (A).",
+     "(A) is true, but (R) is false.",
+     "(A) is false, but (R) is true."
+    ]
+   },
+   "hi": {
+    "text": "नीचे दो कथन दिए गए हैं। ये अभिकथन (A) और कारण (R) हैं। दोनों कथनों को ध्यानपूर्वक पढ़िए और सही विकल्प का चयन कीजिए :\nअभिकथन (A) : श्रीलंका और बेल्जियम दोनों को जातीय और भाषायी विविधता से उत्पन्न चुनौतियों का सामना करना पड़ा।\nकारण (R) : श्रीलंका में तमिल बहुसंख्यक थे जबकि बेल्जियम में फ्रेंच भाषी बहुसंख्यक थे।",
+    "options": [
+     "दोनों, (A) और (R) सही हैं और (R), (A) की सही व्याख्या करता है।",
+     "दोनों, (A) और (R) सही हैं परन्तु (R), (A) की सही व्याख्या नहीं करता है।",
+     "(A) सही है, परन्तु (R) गलत है।",
+     "(A) गलत है, परन्तु (R) सही है।"
+    ]
+   },
+   "answer": "C : Sinhala speakers form the majority in Sri Lanka, and Dutch speakers form the majority in Belgium, making (R) false."
+  },
+  {
+   "question_number": "21(VI)",
+   "part": "C",
+   "chapter": "Gender, Religion and Caste",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "The movement that advocates equal rights and opportunities for women and men is called :",
+    "options": [
+     "Liberalism",
+     "Romanticism",
+     "Feminism",
+     "Socialism"
+    ]
+   },
+   "hi": {
+    "text": "महिलाओं और पुरुषों के लिए समान अधिकारों और अवसरों की वकालत करने वाले आंदोलन को क्या कहते हैं ?",
+    "options": [
+     "उदारवाद",
+     "रूमानीवाद",
+     "नारीवाद",
+     "समाजवाद"
+    ]
+   },
+   "answer": "C: Feminism is a movement that believes in and advocates equal rights and opportunities for women and men."
+  },
+  {
+   "question_number": "22",
+   "part": "C",
+   "chapter": "Political Parties",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Find the odd one out regarding the Political Parties of India :",
+    "options": [
+     "Indian National Congress and Communist Party of India (M)",
+     "Rashtriya Janta Dal and Lok Jan Shakti Party",
+     "Indian National Lok Dal and Jan Nayak Janta Party",
+     "Rashtriya Lok Dal and Jan Satta Dal"
+    ]
+   },
+   "hi": {
+    "text": "राजनीतिक दलों से संबंधित विषम की पहचान कीजिए :",
+    "options": [
+     "भारतीय राष्ट्रीय काँग्रेस और भारतीय कम्युनिस्ट पार्टी (मार्क्सवादी)",
+     "राष्ट्रीय जनता दल और लोक जनशक्ति पार्टी",
+     "भारतीय राष्ट्रीय लोकदल और जननायक जनता पार्टी",
+     "राष्ट्रीय लोकदल और जनसत्ता दल"
+    ]
+   },
+   "answer": "A: Indian National Congress and Communist Party of India (M) are recognized National Parties, whereas all the other options consist of State/Regional parties."
+  },
+  {
+   "question_number": "23",
+   "part": "C",
+   "chapter": "Federalism",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Read the following statements regarding decentralization step India took in the year 1992 and choose the correct option :\nI. Mandatory regular elections for local bodies\nII. Two-third seats reserved for women\nIII. Formation of the State Election Commission\nIV. Seats reserved for Schedule Castes and Schedule Tribes\nOptions :",
+    "options": [
+     "I, II and III are correct.",
+     "I, III and IV are correct.",
+     "II, III and IV are correct.",
+     "I, II and IV are correct."
+    ]
+   },
+   "hi": {
+    "text": "वर्ष 1992 में भारत द्वारा उठाए गए विकेंद्रीकरण के कदमों के संदर्भ में दिए गए कथनों को पढ़िए और सही विकल्प का चयन कीजिए :\nI. स्थानीय स्वशासी निकायों के लिए अनिवार्य नियमित चुनाव\nII. दो-तिहाई पदों पर महिलाओं के लिए आरक्षण\nIII. राज्य चुनाव आयोग का गठन\nIV. अनुसूचित जातियों और अनुसूचित जनजातियों के लिए पदों पर आरक्षण\nविकल्प :",
+    "options": [
+     "I, II और III सही हैं।",
+     "I, III और IV सही हैं।",
+     "II, III और IV सही हैं।",
+     "I, II और IV सही हैं।"
+    ]
+   },
+   "answer": "B: At least one-third (not two-thirds) of all positions are reserved for women, making statement II incorrect while I, III, and IV are correct."
+  },
+  {
+   "question_number": "24",
+   "part": "C",
+   "chapter": "Federalism",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "easy",
+   "en": {
+    "text": "Explain any two features of federalism.",
+    "options": []
+   },
+   "hi": {
+    "text": "संघवाद की किन्हीं दो विशेषताओं की व्याख्या कीजिए।",
+    "options": []
+   },
+   "answer": "1. There are two or more levels (or tiers) of government.\n2. Different tiers of government govern the same citizens, but each tier has its own jurisdiction in specific matters of legislation, taxation and administration."
+  },
+  {
+   "question_number": "25",
+   "part": "C",
+   "chapter": "Gender, Religion and Caste",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "Explain any two Constitutional provisions that make India a secular nation.",
+    "options": []
+   },
+   "hi": {
+    "text": "भारत को पंथनिरपेक्ष राष्ट्र बनाने वाले किन्हीं दो संवैधानिक प्रावधानों की व्याख्या कीजिए।",
+    "options": []
+   },
+   "answer": "1. There is no official religion for the Indian state, unlike Sri Lanka (Buddhism) or Pakistan (Islam).\n2. The Constitution provides to all individuals and communities freedom to profess, practise and propagate any religion, or not to follow any."
+  },
+  {
+   "question_number": "26",
+   "part": "C",
+   "chapter": "Political Parties",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "\"Political parties perform a series of functions in the democracy.\" Explain the statement with examples.",
+    "options": []
+   },
+   "hi": {
+    "text": "\"लोकतंत्र में राजनीतिक दल अनेक कार्य करते हैं।\" इस कथन की व्याख्या उदाहरणों सहित कीजिए।",
+    "options": []
+   },
+   "answer": "Political parties perform several key functions:\n- Contest elections: Parties put forward candidates who contest elections.\n- Put forward policies and programmes: They present different policies and programmes for voters to choose from.\n- Making laws: Parties play a decisive role in making laws for a country.\n- Form and run governments: Parties recruit leaders, train them, and make them ministers to run the government.\n- Role of opposition: Parties that lose elections act as opposition, voicing different views and criticising government policies.\n- Shape public opinion: They raise and highlight issues and launch movements for resolving people's problems."
+  },
+  {
+   "question_number": "27(a)",
+   "part": "C",
+   "chapter": "Outcomes of Democracy",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "hard",
+   "en": {
+    "text": "\"The blend of accountability, responsiveness and legitimacy forms the foundation of a democratic government.\" Examine the statement.",
+    "options": []
+   },
+   "hi": {
+    "text": "\"जवाबदेही, जिम्मेदारी और वैधता का मेल लोकतांत्रिक सरकार की नींव बनाता है।\" इस कथन की परख कीजिए।",
+    "options": []
+   },
+   "answer": "- Accountable Government: Democracy produces a government that is accountable to the citizens. Citizens have the right to choose their rulers and have control over them. Whenever possible and necessary, citizens should be able to participate in decision-making.\n- Transparent Procedures: A citizen has the right and the means to examine the process of decision-making, which is known as transparency.\n- Responsive Government: Democratic governments are expected to be attentive to the needs and demands of the people and largely free of corruption, responding to public grievances.\n- Legitimate Government: A democratic government is legitimate because it is the people's own government. Free, fair, and regular elections ensure legitimacy.\n- Public Support: People wish to be ruled by representatives elected by them; democracy’s ability to generate its own support is itself an outcome that cannot be ignored."
+  },
+  {
+   "question_number": "27(b)",
+   "part": "C",
+   "chapter": "Outcomes of Democracy",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "hard",
+   "en": {
+    "text": "\"Dignity and freedom of the citizens are the essence of democracy.\" Examine the statement.",
+    "options": []
+   },
+   "hi": {
+    "text": "\"नागरिकों की गरिमा और स्वतंत्रता लोकतंत्र का सार है।\" इस कथन की परख कीजिए।",
+    "options": []
+   },
+   "answer": "- Democracy stands much superior to any other form of government in promoting dignity and freedom of the individual.\n- Dignity of Women: Long struggles by women have created some sensitivity today that respect to and equal treatment of women are necessary ingredients of a democratic society.\n- Caste Inequalities: Democracy in India has strengthened the claims of the disadvantaged and discriminated castes for equal status and equal opportunity.\n- Legal and Moral Force: The principle of individual freedom and dignity has legal and moral force in a democracy, making it easier for citizens to wage a struggle against unacceptable practices.\n- Awareness and Critical Examination: Democracy transforms people from the status of a subject into that of a citizen, enabling them to critically examine the performance of rulers."
+  },
+  {
+   "question_number": "28",
+   "part": "C",
+   "chapter": "Power Sharing",
+   "question_type": "case_study",
+   "marks": 4,
+   "difficulty": "medium",
+   "en": {
+    "text": "Read the given source carefully and answer the questions that follow :\n\nPOWER SHARING\nPower sharing arrangements can also be seen in the way political parties, pressure groups and movements control or influence those in power. In a democracy, the citizens must have freedom to choose among various contenders for power. In contemporary democracies, this takes the form of competition among different parties. Such competition ensures that power does not remain in one hand. In the long run, power is shared among different political parties that represent different ideologies and social groups. Sometimes this kind of sharing can be direct, when two or more parties form an alliance to contest elections. If their alliance is elected, they form a coalition government and thus share power. In a democracy, we find interest groups, such as those of traders, businessmen, industrialists, farmers and industrial workers. They also will have a share in governmental power, either through participation in governmental committees or bringing influence on the decision-making process.\n\n(28.1) How do pressure groups influence the government ? (1)\n(28.2) How do social groups benefit from power sharing ? (1)\n(28.3) Explain the contributions of citizens in the power sharing process. (2)",
+    "options": []
+   },
+   "hi": {
+    "text": "दिए गए स्रोत को ध्यानपूर्वक पढ़िए और दिए गए प्रश्नों के उत्तर दीजिए :\n\nसत्ता की भागीदारी\nसत्ता के बँटवारे का एक रूप हम विभिन्न प्रकार के दबाव-समूह और आंदोलनों द्वारा शासन को प्रभावित और नियंत्रित करने के तरीके में भी लक्ष्य कर सकते हैं। लोकतंत्र में लोगों के सामने सत्ता के दावेदारों के बीच चुनाव का विकल्प ज़रूर रहना चाहिए। समकालीन लोकतांत्रिक व्यवस्थाओं में यह विकल्प विभिन्न पार्टियों के रूप में उपलब्ध होता है। पार्टियाँ सत्ता के लिए आपस में प्रतिस्पर्धा करती हैं। पार्टियों की यह आपसी प्रतिद्वंद्विता ही इस बात को सुनिश्चित कर देती है कि सत्ता एक व्यक्ति या समूह के हाथ में न रहे। एक बड़ी समयावधि पर गौर करें तो पाएँगे कि सत्ता बारी-बारी से अलग-अलग विचारधारा और सामाजिक समूहों वाली पार्टियों के हाथ आती-जाती रहती है। कई बार सत्ता की यह भागीदारी एकदम प्रत्यक्ष दिखती है क्योंकि दो या अधिक पार्टियाँ मिलकर चुनाव लड़ती हैं या सरकार का गठन करती हैं। लोकतंत्र में हम व्यापारी, उद्योगपति, किसान और औद्योगिक मजदूर जैसे कई संगठित हित-समूहों को भी सक्रिय देखते हैं। सरकार की विभिन्न समितियों में सीधी भागीदारी करके या नीतियों पर अपने सदस्य-वर्ग के लाभ के लिए दबाव बनाकर ये समूह भी सत्ता में भागीदारी करते हैं।\n\n(28.1) दबाव समूह सरकार को किस प्रकार प्रभावित करते हैं ? (1)\n(28.2) सत्ता की साझेदारी में सामाजिक समूह किस प्रकार लाभान्वित होते हैं ? (1)\n(28.3) सत्ता की साझेदारी में नागरिकों के योगदान की व्याख्या कीजिए। (2)",
+    "options": []
+   },
+   "answer": "(28.1) Pressure groups influence the government either through participation in governmental committees or by bringing influence/pressure on the decision-making process to benefit their members.\n(28.2) Social groups benefit because power does not remain concentrated in one hand; different ideologies and social groups get representation and a share in governmental power.\n(28.3) Citizens contribute to power sharing by freely exercising their right to vote and choosing among various contenders for power, thereby ensuring competition among parties and preventing monopolisation of power by any single group or individual."
+  },
+  {
+   "question_number": "29",
+   "part": "D",
+   "chapter": "DEVELOPMENT",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Study the data of a State given below and answer the question that follow :\n\nEducational achievement of rural population of State\n| Category | Males | Females |\n|---|---|---|\n| I. Literacy rate of rural population | 76% | 54% |\n| II. Literacy rate of rural children in age group of 10-14 years | 90% | 87% |\n| III. Percentage of rural children aged 10-14 years attending school | 85% | 82% |\n\nIf rural children aged 10-14 years are considered, then how many female children are attending school ?",
+    "options": [
+     "90",
+     "85",
+     "82",
+     "83"
+    ]
+   },
+   "hi": {
+    "text": "नीचे दी गई तालिका का अध्ययन कीजिए और दिए गए प्रश्न का उत्तर लिखिए :\n\nराज्य की ग्रामीण जनसंख्या की शैक्षिक उपलब्धि\n| श्रेणी | पुरुष | महिला |\n|---|---|---|\n| I. ग्रामीण जनसंख्या की साक्षरता दर | 76% | 54% |\n| II. 10-14 वर्ष आयु-वर्ग के ग्रामीण बच्चों की साक्षरता दर | 90% | 87% |\n| III. 10-14 वर्ष आयु-वर्ग के स्कूल जाने वाले ग्रामीण बच्चों की प्रतिशतता | 85% | 82% |\n\nयदि 10-14 वर्ष आयु-वर्ग के ग्रामीण बच्चों को देखा जाए, तो दिए गए प्रतिशत के आधार पर कितनी लड़कियाँ स्कूल जा रही हैं ?",
+    "options": [
+     "90",
+     "85",
+     "82",
+     "83"
+    ]
+   },
+   "answer": "C: The percentage of rural female children aged 10-14 years attending school is given as 82% in the table."
+  },
+  {
+   "question_number": "30",
+   "part": "D",
+   "chapter": "SECTORS OF THE INDIAN ECONOMY",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Match Column - I with Column - II and choose the correct option :\n\n| Column - I<br>(Sectors on the basis of ownership) | Column - II<br>(Examples) |\n|---|---|\n| a. Public Sector | (i) Amul Dairy |\n| b. Private Sector | (ii) Maruti Suzuki |\n| c. Joint Sector | (iii) Oil and Natural Gas Corporation |\n| d. Cooperative Sector | (iv) Airtel Limited |\n\nOptions :",
+    "options": [
+     "(a) - (ii), (b) - (iv), (c) - (iii), (d) - (i)",
+     "(a) - (iii), (b) - (ii), (c) - (i), (d) - (iv)",
+     "(a) - (iii), (b) - (iv), (c) - (ii), (d) - (i)",
+     "(a) - (i), (b) - (iii), (c) - (iv), (d) - (ii)"
+    ]
+   },
+   "hi": {
+    "text": "स्तंभ - I का मिलान स्तंभ - II से कीजिए और सही विकल्प का चयन कीजिए :\n\n| स्तंभ - I<br>(स्वामित्व के आधार पर क्षेत्रक) | स्तंभ - II<br>(उदाहरण) |\n|---|---|\n| a. सार्वजनिक क्षेत्रक | (i) अमूल डेयरी |\n| b. निजी क्षेत्रक | (ii) मारुति सुजुकी |\n| c. संयुक्त क्षेत्रक | (iii) तेल एवं प्राकृतिक गैस निगम |\n| d. सहकारी क्षेत्रक | (iv) एयरटेल लिमिटेड |\n\nविकल्प :",
+    "options": [
+     "(a) - (ii), (b) - (iv), (c) - (iii), (d) - (i)",
+     "(a) - (iii), (b) - (ii), (c) - (i), (d) - (iv)",
+     "(a) - (iii), (b) - (iv), (c) - (ii), (d) - (i)",
+     "(a) - (i), (b) - (iii), (c) - (iv), (d) - (ii)"
+    ]
+   },
+   "answer": "C: Public Sector is ONGC (iii), Private Sector is Airtel Limited (iv), Joint Sector is Maruti Suzuki (ii), and Cooperative Sector is Amul Dairy (i)."
+  },
+  {
+   "question_number": "31",
+   "part": "D",
+   "chapter": "MONEY AND CREDIT",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Read the following case and choose the correct option :\nSwapna owns a small farm in her village. She wants to take loan to meet the expense of cultivation.\nFrom which of the following sources should Swapna take the loan ?",
+    "options": [
+     "Reserve Bank of India",
+     "Nearest nationalised bank",
+     "Moneylender of the village",
+     "Agricultural trader"
+    ]
+   },
+   "hi": {
+    "text": "निम्नलिखित केस को ध्यानपूर्वक पढ़िए और सही विकल्प का चयन कीजिए :\nस्वप्ना का गाँव में अपना एक खेत है। खेती के खर्चों को पूरा करने के लिए वह ऋण लेना चाहती है।\nनिम्नलिखित में से किस स्रोत से स्वप्ना को ऋण लेना चाहिए ?",
+    "options": [
+     "भारतीय रिज़र्व बैंक",
+     "नजदीकी राष्ट्रीयकृत बैंक",
+     "गाँव के साहूकार",
+     "कृषि व्यापारी"
+    ]
+   },
+   "answer": "B: Nationalised banks are formal sources that offer credit at reasonable interest rates without unfair exploitation, whereas RBI does not lend directly to individuals."
+  },
+  {
+   "question_number": "32",
+   "part": "D",
+   "chapter": "GLOBALISATION AND THE INDIAN ECONOMY",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Which one of the following best describes liberalisation ?",
+    "options": [
+     "Protecting domestic industries",
+     "Banning foreign companies",
+     "Removal of restrictions on trade",
+     "Restricting foreign investment"
+    ]
+   },
+   "hi": {
+    "text": "निम्नलिखित में से उदारीकरण का सबसे अच्छा वर्णन कौन-सा है ?",
+    "options": [
+     "घरेलू उद्योगों की सुरक्षा",
+     "विदेशी कंपनियों पर प्रतिबंध",
+     "व्यापार पर से प्रतिबंध हटाना",
+     "विदेशी निवेश पर प्रतिबंध"
+    ]
+   },
+   "answer": "C: Liberalisation refers to removing barriers or restrictions previously set by the government on trade and investment."
+  },
+  {
+   "question_number": "33",
+   "part": "D",
+   "chapter": "DEVELOPMENT",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Which of the following organisations publishes the ‘Human Development Report’ ?",
+    "options": [
+     "World Trade Organisation",
+     "World Health Organisation",
+     "United Nations Environmental Program",
+     "United Nations Development Program"
+    ]
+   },
+   "hi": {
+    "text": "निम्नलिखित में से कौन-सा संगठन ‘मानव विकास रिपोर्ट’ प्रकाशित करता है ?",
+    "options": [
+     "विश्व व्यापार संगठन",
+     "विश्व स्वास्थ्य संगठन",
+     "संयुक्त राष्ट्र पर्यावरण कार्यक्रम",
+     "संयुक्त राष्ट्र विकास कार्यक्रम"
+    ]
+   },
+   "answer": "D: United Nations Development Programme (UNDP) publishes the Human Development Report."
+  },
+  {
+   "question_number": "34",
+   "part": "D",
+   "chapter": "DEVELOPMENT",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Choose the correct option to fill the blank :\nLiteracy Rate is expressed as a proportion of the literate population in the age group _____ and above.",
+    "options": [
+     "7 years",
+     "8 years",
+     "9 years",
+     "10 years"
+    ]
+   },
+   "hi": {
+    "text": "रिक्त स्थान की पूर्ति के लिए उपयुक्त विकल्प का चयन कीजिए :\nसाक्षरता दर _____ और उससे अधिक आयु के लोगों में, साक्षर जनसंख्या का अनुपात है।",
+    "options": [
+     "7 वर्ष",
+     "8 वर्ष",
+     "9 वर्ष",
+     "10 वर्ष"
+    ]
+   },
+   "answer": "A: Literacy rate measures the proportion of literate population in the 7-and-above age group."
+  },
+  {
+   "question_number": "35",
+   "part": "D",
+   "chapter": "GLOBALISATION AND THE INDIAN ECONOMY",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "“New technology has helped the world to become connected.” Justify the statement with suitable arguments.",
+    "options": []
+   },
+   "hi": {
+    "text": "‘‘नई प्रौद्योगिकी ने दुनिया को आपस में जुड़ने में सहायता की है।’’ इस कथन को उपयुक्त तर्कों द्वारा न्यायसंगत ठहराइये।",
+    "options": []
+   },
+   "answer": "Improvements in transportation technology have enabled faster, safer, and cheaper movement of goods and people across long distances.\nRevolutionary advances in Information and Communication Technology (ICT) like computers, internet, and mobile telephony facilitate instant global communication.\nOnline facilities, e-mail, and digital communication enable businesses and individuals to interact and conduct transactions worldwide in real time."
+  },
+  {
+   "question_number": "36",
+   "part": "D",
+   "chapter": "MONEY AND CREDIT",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "easy",
+   "en": {
+    "text": "Differentiate between formal and informal sources of credit.",
+    "options": []
+   },
+   "hi": {
+    "text": "ऋण की औपचारिक और अनौपचारिक साखों में अंतर स्पष्ट कीजिए।",
+    "options": []
+   },
+   "answer": "Formal sources are supervised by RBI while informal are not.\nFormal sources charge lower interest rates compared to informal sources.\nFormal sources usually require collateral while informal sources may not."
+  },
+  {
+   "question_number": "37",
+   "part": "D",
+   "chapter": "DEVELOPMENT",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Why is sustainable development essential ? Explain with examples.",
+    "options": []
+   },
+   "hi": {
+    "text": "विकास की धारणीयता क्यों आवश्यक है ? उदाहरणों सहित स्पष्ट कीजिए।",
+    "options": []
+   },
+   "answer": "Sustainable development ensures resources are available for future generations.\nIt prevents environmental degradation and ecological imbalance.\nExample: Groundwater depletion due to over-extraction in agriculture."
+  },
+  {
+   "question_number": "38(a)",
+   "part": "D",
+   "chapter": "SECTORS OF THE INDIAN ECONOMY",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "Describe the efforts done by the Indian government to increase employment in rural areas.",
+    "options": []
+   },
+   "hi": {
+    "text": "ग्रामीण क्षेत्रों में रोज़गार बढ़ाने के लिए भारत सरकार द्वारा किए गए प्रयासों का वर्णन कीजिए।",
+    "options": []
+   },
+   "answer": "Implementation of MGNREGA 2005 providing 100 days of guaranteed work.\nInvestment in rural infrastructure like roads and irrigation systems.\nPromotion of small-scale and agro-based industries in rural areas.\nImproving credit facilities through banks and cooperatives.\nProviding vocational training and skill development programs."
+  },
+  {
+   "question_number": "38(b)",
+   "part": "D",
+   "chapter": "SECTORS OF THE INDIAN ECONOMY",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "Describe the rising importance of Tertiary Sector in India.",
+    "options": []
+   },
+   "hi": {
+    "text": "भारत में तृतीयक क्षेत्रक के बढ़ते महत्त्व का वर्णन कीजिए।",
+    "options": []
+   },
+   "answer": "Basic services like hospitals, schools, and banks are essential for development.\nGrowth in agriculture and industry leads to demand for transport and trade.\nRising income levels increase demand for tourism, shopping, and private services.\nNew services based on IT and communication have become vital.\nLarge-scale employment generation in the service sector."
+  }
+ ]
+}

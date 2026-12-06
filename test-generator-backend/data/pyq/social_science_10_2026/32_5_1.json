@@ -1,0 +1,975 @@
+{
+ "exam": "CBSE",
+ "year": 2026,
+ "subject": "Social Science",
+ "class_grade": "10",
+ "paper": "32/5/1",
+ "source_pdf": "32_5_1_SST.pdf",
+ "questions": [
+  {
+   "question_number": "1",
+   "part": "A",
+   "chapter": "Nationalism in India",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Arrange the following events in chronological order and choose the correct option :\nI. Salt Satyagraha\nII. Kheda Satyagraha\nIII. Rowlatt Satyagraha\nIV. Ahmedabad Mill Workers Satyagraha",
+    "options": [
+     "II, I, III, IV",
+     "II, IV, III, I",
+     "III, II, IV, I",
+     "II, I, IV, III"
+    ]
+   },
+   "hi": {
+    "text": "निम्नलिखित घटनाओं को कालक्रमानुसार व्यवस्थित कीजिए और सही विकल्प का चयन कीजिए :\nI. नमक सत्याग्रह\nII. खेड़ा सत्याग्रह\nIII. रॉलेट सत्याग्रह\nIV. अहमदाबाद मिल मजदूर सत्याग्रह",
+    "options": [
+     "II, I, III, IV",
+     "II, IV, III, I",
+     "III, II, IV, I",
+     "II, I, IV, III"
+    ]
+   },
+   "answer": "B: The correct chronological order according to NCERT is Kheda Satyagraha (1917), Ahmedabad Mill Workers Satyagraha (1918), Rowlatt Satyagraha (1919), and Salt Satyagraha (1930)."
+  },
+  {
+   "question_number": "2",
+   "part": "A",
+   "chapter": "LIVELIHOODS, ECONOMIES AND SOCIETIES",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Two statements are given below. They are Assertion (A) and Reason (R). Read both the statements carefully and choose the correct option :\nAssertion (A) : The discovery of sea routes to Asia and America shrank the pre-modern world in the sixteenth century.\nReason (R) : During this period European entry into Indian ocean expanded trade.",
+    "options": [
+     "Both (A) and (R) are true and (R) is the correct explanation of (A).",
+     "Both (A) and (R) are true, but (R) is not the correct explanation of (A).",
+     "(A) is true, but (R) is false.",
+     "(A) is false, but (R) is true."
+    ]
+   },
+   "hi": {
+    "text": "नीचे दो कथन दिए गए हैं । ये अभिकथन (A) और कारण (R) हैं । दोनों कथनों को ध्यानपूर्वक पढ़िए और सही विकल्प का चयन कीजिए :\nअभिकथन (A) : सोलहवीं सदी में एशिया और अमेरिका के लिए समुद्री मार्गों की खोज ने पूर्व-आधुनिक विश्व को छोटा कर दिया ।\nकारण (R) : इस काल के दौरान हिंद महासागर में यूरोपीय प्रवेश ने व्यापार का विस्तार किया ।",
+    "options": [
+     "दोनों (A) और (R) सही हैं और (R), (A) की सही व्याख्या है ।",
+     "दोनों (A) और (R) सही हैं, परन्तु (R), (A) की सही व्याख्या नहीं है ।",
+     "(A) सही है, परन्तु (R) गलत है ।",
+     "(A) गलत है, परन्तु (R) सही है ।"
+    ]
+   },
+   "answer": "A: Both statements are true. The expansion of trade and movement of people through newly discovered sea routes increased global connectivity, which is described as the 'shrinking' of the pre-modern world."
+  },
+  {
+   "question_number": "3(VI)",
+   "part": "A",
+   "chapter": "The Rise of Nationalism in Europe",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Who amongst the following gave the Civil Code of 1804 in France ?",
+    "options": [
+     "Alexender Charlemont",
+     "Maxmilan Lafayette",
+     "Ferdinand Archduke",
+     "Napoleon Bonaparte"
+    ]
+   },
+   "hi": {
+    "text": "फ्रांस में निम्नलिखित में से किसने 1804 की नागरिक संहिता दी थी ?",
+    "options": [
+     "एलेक्जेंडर चार्लमांट",
+     "मैक्समिलन लफाते",
+     "फर्डिनेंड आर्कड्यूक",
+     "नेपोलियन बोनापार्ट"
+    ]
+   },
+   "answer": "D: Napoleon Bonaparte introduced the Civil Code of 1804, also known as the Napoleonic Code, which abolished privileges based on birth and established equality before the law."
+  },
+  {
+   "question_number": "4",
+   "part": "A",
+   "chapter": "EVERYDAY LIFE, CULTURE AND POLITICS",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Which one of the following pairs is correctly matched ?",
+    "options": [
+     "Bal Gangadhar Tilak – Gulamgiri",
+     "Jyotiba Phule – Amar Jiban",
+     "Raja Rammohan Roy – Sambad Kaumudi",
+     "Tarabai Shinde – Istri Dharam Vichar"
+    ]
+   },
+   "hi": {
+    "text": "निम्नलिखित में से कौन सा जोड़ा सही सुमेलित है ?",
+    "options": [
+     "बाल गंगाधर तिलक – गुलामगिरी",
+     "ज्योतिबा फुले – आमार जीबन",
+     "राजा राममोहन राय – संवाद कौमुदी",
+     "ताराबाई शिंदे – स्त्री धर्म-विचार"
+    ]
+   },
+   "answer": "C: Raja Rammohan Roy published 'Sambad Kaumudi' from 1821 to propagate his social reform ideas. Gulamgiri was written by Jyotiba Phule, Amar Jiban by Rashsundari Devi, and Istri Dharam Vichar by Ram Chaddha."
+  },
+  {
+   "question_number": "5(a)",
+   "part": "A",
+   "chapter": "LIVELIHOODS, ECONOMIES AND SOCIETIES",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "Why did many Europeans migrate to America after sixteenth century ? Explain.",
+    "options": []
+   },
+   "hi": {
+    "text": "सोलहवीं सदी के बाद बहुत से यूरोपीय लोग अमेरिका क्यों गए ? स्पष्ट कीजिए ।",
+    "options": []
+   },
+   "answer": "1. Poverty and hunger were widespread in Europe, and cities were crowded with deadly diseases. 2. Religious dissenters were persecuted in Europe and fled to America to escape religious intolerance and seek new opportunities."
+  },
+  {
+   "question_number": "5(b)",
+   "part": "A",
+   "chapter": "LIVELIHOODS, ECONOMIES AND SOCIETIES",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "How did trade and long distance travel contribute to the spread of diseases during ancient period ? Explain.",
+    "options": []
+   },
+   "hi": {
+    "text": "प्राचीन काल के दौरान व्यापार और लंबी दूरी की यात्राओं ने बीमारियों के प्रसार में किस प्रकार योगदान दिया ? स्पष्ट कीजिए ।",
+    "options": []
+   },
+   "answer": "1. Travelers and traders acted as carriers of germs and viruses across long distances. 2. For example, smallpox was spread through trade routes as early as the 7th century, devastating populations that had no previous exposure or immunity."
+  },
+  {
+   "question_number": "6(a)",
+   "part": "A",
+   "chapter": "EVERYDAY LIFE, CULTURE AND POLITICS",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "“Print culture created the favourable conditions for the French Revolution.” Explain the statement with examples.",
+    "options": []
+   },
+   "hi": {
+    "text": "“मुद्रण संस्कृति ने फ्रांसीसी क्रांति के लिए अनुकूल परिस्थितियाँ रचीं ।” उदाहरणों सहित इस कथन की व्याख्या कीजिए ।",
+    "options": []
+   },
+   "answer": "• Print popularised the ideas of the Enlightenment thinkers like Voltaire and Rousseau, who attacked the sacred authority of the Church and despotic power of the monarchy.\n• Print created a new culture of dialogue and debate where public norms, values, and institutions were critically re-evaluated.\n• Literature mocking the royalty, criticizing their morality, and cartoons/caricatures showing monarchs indulging in pleasures while common people suffered circulated widely, creating hostility towards the monarchy."
+  },
+  {
+   "question_number": "6(b)",
+   "part": "A",
+   "chapter": "EVERYDAY LIFE, CULTURE AND POLITICS",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "“Throughout the nineteenth century, there were a series of innovations in printing technology.” Explain the statement with examples.",
+    "options": []
+   },
+   "hi": {
+    "text": "“उन्नीसवीं सदी के दौरान यूरोप में छापेखाने की तकनीक में अनेक नवाचार हुए ।” उदाहरणों सहित इस कथन की व्याख्या कीजिए ।",
+    "options": []
+   },
+   "answer": "• Richard M. Hoe of New York perfected the power-driven cylindrical press capable of printing 8,000 sheets per hour, which was particularly useful for printing newspapers.\n• In the late nineteenth century, the offset press was developed, which could print up to six colours at a time.\n• Electrically operated presses were introduced from the turn of the twentieth century, accelerating printing operations, alongside improved paper feeding and better printing plates."
+  },
+  {
+   "question_number": "7(a)",
+   "part": "A",
+   "chapter": "The Rise of Nationalism in Europe",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "Examine the nationalist tensions emerged in the Balkan region by the end of nineteenth century.",
+    "options": []
+   },
+   "hi": {
+    "text": "उन्नीसवीं सदी के अंत में बाल्कन क्षेत्र में हुए राष्ट्रवादी तनावों की परख कीजिए ।",
+    "options": []
+   },
+   "answer": "• The Balkans was a region of geographical and ethnic variation comprising modern-day Romania, Bulgaria, Albania, Greece, Macedonia, Croatia, Bosnia-Herzegovina, Slovenia, Serbia, and Montenegro, whose inhabitants were broadly known as the Slavs.\n• A large part of the Balkans was under the control of the Ottoman Empire, and the spread of romantic nationalism alongside the disintegration of the Ottoman Empire made this region very explosive.\n• The Balkan peoples based their claims for independence or political rights on nationality and used history to prove that they had once been independent but were subsequently subjugated.\n• As different Slavic nationalities struggled to define their identity and independence, the Balkan area became an area of intense conflict; each state hoped to gain more territory at the expense of the others.\n• The region also became the scene of big power rivalry among European powers (Russia, Germany, England, Austro-Hungary) over trade, colonies, and naval and military might, which eventually led to the First World War."
+  },
+  {
+   "question_number": "7(b)",
+   "part": "A",
+   "chapter": "The Rise of Nationalism in Europe",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "Examine the role of Giuseppe Mazzini in the unification of Italy during the nineteenth century.",
+    "options": []
+   },
+   "hi": {
+    "text": "उन्नीसवीं सदी के दौरान इटली के एकीकरण में ज्युसेपे मेत्सिनी की भूमिका की परख कीजिए ।",
+    "options": []
+   },
+   "answer": "• Giuseppe Mazzini was an Italian revolutionary who sought to put together a coherent programme for a unitary Italian Republic during the 1830s.\n• He became a member of the secret society of the Carbonari and was sent into exile in 1831 for attempting a revolution in Liguria.\n• He subsequently founded two underground societies: 'Young Italy' in Marseilles and 'Young Europe' in Berne, whose members were like-minded young men from Poland, France, Italy, and the German states.\n• Mazzini believed that God had intended nations to be the natural units of mankind, and therefore Italy could not continue to be a patchwork of small states and kingdoms; it had to be forged into a single unified republic.\n• His relentless opposition to monarchy and his vision of democratic republics frightened conservatives, inspiring nationalist movements across Europe, with Metternich describing him as 'the most dangerous enemy of our social order'."
+  },
+  {
+   "question_number": "8",
+   "part": "A",
+   "chapter": "Nationalism in India",
+   "question_type": "case_study",
+   "marks": 4,
+   "difficulty": "easy",
+   "en": {
+    "text": "Read the given source carefully and answer the questions that follow :\n\nThe sense of collective belonging\n\nAs the national movement developed, nationalist leaders became more and more aware of such icons and symbols in unifying people and inspiring in them a feeling of nationalism. Another means of creating a feeling of nationalism was through reinterpretation of history. By the end of the nineteenth century many Indians began feeling that to instill a sense of pride in the nation, Indian history had to be thought about differently. The British saw Indians as backward and primitive, incapable of governing themselves. In response, Indians began looking into the past to discover India’s great achievements. They wrote about the glorious developments in ancient times when art and architecture, science and mathematics, religion and culture, law and philosophy, crafts and trade had flourished. This glorious time, in their view, was followed by a history of decline, when India was colonised. These nationalist histories urged the readers to take pride in India’s great achievements in the past and struggle to change the miserable conditions of life under British rule.\n\n(8.1) How did icons help to unite Indians during the freedom struggle ? (1)\n(8.2) Why did nationalists feel the need to rewrite Indian history ? (1)\n(8.3) How did nationalist histories portray India’s past and present ? (2)",
+    "options": []
+   },
+   "hi": {
+    "text": "दिए गए स्रोत को ध्यानपूर्वक पढ़िए और उसके नीचे दिए गए प्रश्नों के उत्तर लिखिए :\n\nसामूहिक अपनेपन का भाव\n\nजैसे-जैसे राष्ट्रीय आंदोलन आगे बढ़ा, राष्ट्रवादी नेता लोगों को एकजुट करने और उनमें राष्ट्रवाद की भावना भरने के लिए इस तरह के चिह्नों और प्रतीकों के बारे में और ज़्यादा जागरूक होते गए । इतिहास की पुनर्व्याख्या राष्ट्रवाद की भावना पैदा करने का एक और साधन थी । उन्नीसवीं सदी के अंत तक आते-आते बहुत सारे भारतीय यह महसूस करने लगे थे कि राष्ट्र के प्रति गर्व का भाव जगाने के लिए भारतीय इतिहास को अलग ढंग से पढ़ाया जाना चाहिए । अंग्रेजों की नज़र में भारतीय पिछड़े हुए और आदिम लोग थे जो अपना शासन खुद नहीं संभाल सकते । इसके जवाब में भारत के लोग अपनी महान उपलब्धियों की खोज में अतीत की ओर देखने लगे । उन्होंने उस गौरवमयी प्राचीन युग के बारे में लिखना शुरू कर दिया जब कला और वास्तुशिल्प, विज्ञान और गणित, धर्म और संस्कृति, कानून और दर्शन, हस्तकला और व्यापार फल-फूल रहे थे । उनका कहना था कि इस महान युग के बाद पतन का समय आया और भारत को गुलाम बना लिया गया । इस राष्ट्रवादी इतिहास में पाठकों को अतीत में भारत की महानता व उपलब्धियों पर गर्व करने और ब्रिटिश शासन के तहत दुर्दशा से मुक्ति के लिए संघर्ष का मार्ग अपनाने का आह्वान किया जाता था ।\n\n(8.1) स्वतंत्रता संग्राम के दौरान प्रतीकों ने भारतीयों को एकजुट करने में कैसे मदद की ? (1)\n(8.2) राष्ट्रवादियों को भारतीय इतिहास के पुनर्लेखन की आवश्यकता क्यों महसूस हुई ? (1)\n(8.3) राष्ट्रवादी इतिहास में भारत के अतीत और वर्तमान को कैसे चित्रित किया गया था ? (2)",
+    "options": []
+   },
+   "answer": "(8.1) Icons and symbols helped by unifying people and inspiring in them a feeling of nationalism and collective belonging.\n(8.2) Nationalists felt the need to rewrite Indian history to instill a sense of pride in the nation and to counter the British perception of Indians as backward, primitive, and incapable of governing themselves.\n(8.3) India's past was portrayed as a glorious ancient era when art, architecture, science, mathematics, religion, philosophy, and trade flourished, whereas the present was portrayed as a period of decline and miserable conditions of life under colonial British rule."
+  },
+  {
+   "question_number": "9(VI)",
+   "part": "A",
+   "chapter": "Nationalism in India",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "easy",
+   "en": {
+    "text": "(9.1) Name the place where Gandhiji launched satyagraha for the Indigo planters.\n(9.2) Name the place where the session of Indian National Congress was held in 1920 in the Maharashtra.",
+    "options": []
+   },
+   "hi": {
+    "text": "(9.1) उस स्थान का नाम लिखिए जहाँ से गाँधीजी ने नील की खेती करने वाले किसानों के लिए सत्याग्रह शुरू किया ।\n(9.2) महाराष्ट्र में उस स्थान का नाम लिखिए जहाँ 1920 में भारतीय राष्ट्रीय कांग्रेस का अधिवेशन हुआ ।",
+    "options": []
+   },
+   "answer": "(9.1) Champaran (Bihar)\n(9.2) Nagpur"
+  },
+  {
+   "question_number": "10",
+   "part": "B",
+   "chapter": "Resources and Development",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Identify the soil with the help of the following informations given in the box and choose the correct option :\n• It is made up of extremely fine material.\n• It is rich in soil nutrients.\n• It is ideal for growing cotton.",
+    "options": [
+     "Alluvial Soil",
+     "Black Soil",
+     "Laterite Soil",
+     "Arid Soil"
+    ]
+   },
+   "hi": {
+    "text": "बॉक्स में दी गई निम्नलिखित जानकारी की सहायता से मृदा की पहचान कीजिए और सही विकल्प का चयन कीजिए :\n• ये बहुत महीन कणों से बनी है ।\n• ये मृदा पौष्टिक तत्वों से परिपूर्ण है ।\n• ये कपास की खेती के लिए आदर्श है ।",
+    "options": [
+     "जलोढ़ मृदा",
+     "काली मृदा",
+     "लैटेराइट मृदा",
+     "शुष्क मृदा"
+    ]
+   },
+   "answer": "B: Black soil is clayey in nature, composed of extremely fine material, rich in nutrients such as calcium carbonate, magnesium, potash, and lime, and is ideal for growing cotton."
+  },
+  {
+   "question_number": "11",
+   "part": "B",
+   "chapter": "Forest and Wildlife Resources",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "In which of the following States of India, has the largest area under permanent forests ?",
+    "options": [
+     "Uttar Pradesh",
+     "Madhya Pradesh",
+     "Gujarat",
+     "Maharashtra"
+    ]
+   },
+   "hi": {
+    "text": "निम्नलिखित में से भारत के किस राज्य में स्थायी वनों के अंतर्गत सर्वाधिक क्षेत्र है ?",
+    "options": [
+     "उत्तर प्रदेश",
+     "मध्य प्रदेश",
+     "गुजरात",
+     "महाराष्ट्र"
+    ]
+   },
+   "answer": "B: Madhya Pradesh has the largest area under permanent forests, constituting about 75 percent of its total forest area."
+  },
+  {
+   "question_number": "12",
+   "part": "B",
+   "chapter": "Agriculture",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Identify the correct option related to major crops grown in the ‘Kharif’ cropping season in India :",
+    "options": [
+     "Paddy, Peas, Mustard",
+     "Paddy, Mustard, Gram",
+     "Paddy, Jowar, Maize",
+     "Paddy, Maize, Gram"
+    ]
+   },
+   "hi": {
+    "text": "भारत में ‘खरीफ़’ कृषि ऋतु में उगाई जाने वाली प्रमुख फसलों के संदर्भ में सही विकल्प की पहचान कीजिए :",
+    "options": [
+     "चावल, मटर, सरसों",
+     "चावल, सरसों, चना",
+     "चावल, ज्वार, मक्का",
+     "चावल, मक्का, चना"
+    ]
+   },
+   "answer": "C: Paddy, jowar, and maize are kharif crops grown with the onset of monsoon, whereas peas, mustard, and gram are rabi crops."
+  },
+  {
+   "question_number": "13",
+   "part": "B",
+   "chapter": "Minerals and Energy Resources",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Choose the appropriate option to fill in the blank :\n\n| Minerals | |\n|---|---|\n| Metallic Minerals | Iron ore |\n| Non-Metallic Minerals | Mica |\n| ? | Coal |",
+    "options": [
+     "Non-Ferrous minerals",
+     "Igneous minerals",
+     "Energy minerals",
+     "Ferrous minerals"
+    ]
+   },
+   "hi": {
+    "text": "रिक्त स्थान की पूर्ति के लिए उपयुक्त विकल्प का चयन कीजिए :\n\n| खनिज | |\n|---|---|\n| धात्विक खनिज | लौह अयस्क |\n| अधात्विक खनिज | अभ्रक |\n| ? | कोयला |",
+    "options": [
+     "अलौह खनिज",
+     "आग्नेय खनिज",
+     "ऊर्जा खनिज",
+     "लौह खनिज"
+    ]
+   },
+   "answer": "C: Coal is classified as an energy mineral."
+  },
+  {
+   "question_number": "14",
+   "part": "B",
+   "chapter": "Resources and Development",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Which of the following is an example of ‘current fallow land’ ?",
+    "options": [
+     "Land left without cultivation for five agricultural years.",
+     "Land left without cultivation for three agricultural years.",
+     "Land left without cultivation for two agricultural years.",
+     "Land left without cultivation for one agricultural year."
+    ]
+   },
+   "hi": {
+    "text": "निम्नलिखित में से कौन सा ‘वर्तमान परती भूमि’ का उदाहरण है ?",
+    "options": [
+     "भूमि जहाँ पाँच कृषि वर्षों से खेती न की गई हो ।",
+     "भूमि जहाँ तीन कृषि वर्षों से खेती न की गई हो ।",
+     "भूमि जहाँ दो कृषि वर्षों से खेती न की गई हो ।",
+     "भूमि जहाँ एक कृषि वर्ष से खेती न की गई हो ।"
+    ]
+   },
+   "answer": "D: Current fallow land is defined as land left uncultivated for one or less than one agricultural year."
+  },
+  {
+   "question_number": "15",
+   "part": "B",
+   "chapter": "Forest and Wildlife Resources",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Match Column-I with Column-II and choose the correct option :\n\n| Column-I (National Parks) | Column-II (States) |\n|---|---|\n| a. Sariska | i. Madhya Pradesh |\n| b. Sunderban | ii. Uttarakhand |\n| c. Corbett | iii. West Bengal |\n| d. Bandhavgarh | iv. Rajasthan |",
+    "options": [
+     "a - iii, b - ii, c - i, d - iv",
+     "a - iv, b - ii, c - iii, d - i",
+     "a - iv, b - iii, c - ii, d - i",
+     "a - ii, b - iv, c - iii, d - i"
+    ]
+   },
+   "hi": {
+    "text": "स्तंभ-I का मिलान स्तंभ-II से कीजिए और सही विकल्प का चयन कीजिए :\n\n| स्तंभ-I (राष्ट्रीय उद्यान) | स्तंभ-II (राज्य) |\n|---|---|\n| a. सरिस्का | i. मध्य प्रदेश |\n| b. सुन्दरबन | ii. उत्तराखंड |\n| c. कॉर्बेट | iii. पश्चिमी बंगाल |\n| d. बाँधवगढ़ | iv. राजस्थान |",
+    "options": [
+     "a - iii, b - ii, c - i, d - iv",
+     "a - iv, b - ii, c - iii, d - i",
+     "a - iv, b - iii, c - ii, d - i",
+     "a - ii, b - iv, c - iii, d - i"
+    ]
+   },
+   "answer": "C: Sariska is in Rajasthan, Sunderban is in West Bengal, Corbett is in Uttarakhand, and Bandhavgarh is in Madhya Pradesh."
+  },
+  {
+   "question_number": "16",
+   "part": "B",
+   "chapter": "Agriculture",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "Explain the measures made by government to improve Indian agriculture.",
+    "options": []
+   },
+   "hi": {
+    "text": "भारतीय कृषि में सुधार के लिए सरकार द्वारा किए गए उपायों को स्पष्ट कीजिए ।",
+    "options": []
+   },
+   "answer": "Measures taken by the government to improve agriculture:\n- Institutional reforms: Land reforms such as abolition of zamindari, consolidation of holdings (chakbandi).\n- Technological reforms: Introduction of Green Revolution based on HYV seeds, fertilizers, and White Revolution (Operation Flood).\n- Financial support: Provision of crop insurance against drought, flood, cyclone, etc., establishment of Grameen Banks and cooperative societies to provide credit at low interest rates.\n- Schemes like Kissan Credit Card (KCC) and Personal Accident Insurance Scheme (PAIS).\n- Announcement of Minimum Support Price (MSP) to protect farmers from exploitation."
+  },
+  {
+   "question_number": "17(a)",
+   "part": "B",
+   "chapter": "Minerals and Energy Resources",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "“Conserving energy is essential for sustainable development.” Support the statement with suitable arguments.",
+    "options": []
+   },
+   "hi": {
+    "text": "“सतत पोषणीय विकास के लिए ऊर्जा संरक्षण आवश्यक है ।” उपयुक्त तर्कों के साथ इस कथन की पुष्टि कीजिए ।",
+    "options": []
+   },
+   "answer": "Arguments supporting energy conservation for sustainable development:\n- Energy is a basic input for economic development in agriculture, industry, transport, and domestic sectors.\n- Excessive consumption of conventional energy sources (coal, petroleum, natural gas) leads to rapid depletion as they are finite and non-renewable.\n- Burning fossil fuels causes serious environmental problems like air pollution, acid rain, and global warming.\n- Heavy reliance on imported energy sources drains foreign exchange and threatens national energy security.\n- Sustainable energy requires promotion of energy conservation practices (e.g., using public transport, power-saving electrical appliances, switching off electricity when not in use) and adopting non-conventional energy resources like solar, wind, and biogas."
+  },
+  {
+   "question_number": "17(b)",
+   "part": "B",
+   "chapter": "Minerals and Energy Resources",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "“Minerals are found in various forms and types, each having distinct properties.” Support the statement with suitable arguments.",
+    "options": []
+   },
+   "hi": {
+    "text": "“खनिज विभिन्न रूपों और प्रकारों में पाए जाते हैं और प्रत्येक के अलग-अलग गुण होते हैं ।” उपयुक्त तर्कों के साथ इस कथन की पुष्टि कीजिए ।",
+    "options": []
+   },
+   "answer": "Arguments:\n- Diverse occurrences: Minerals occur in igneous and metamorphic rocks as veins and lodes (e.g., copper, zinc, lead, tin).\n- Sedimentary formations: Minerals occur in beds or layers formed as a result of deposition and accumulation (e.g., coal, iron ore, gypsum, potash).\n- Other forms: Residual mass of weathered material (e.g., bauxite), alluvial/placer deposits in valley sands (e.g., gold, silver, platinum), and ocean waters/beds (e.g., common salt, magnesium, manganese nodules).\n- Distinct physical properties: Minerals differ greatly in colour, hardness, streak, lustre, crystal structure, and specific gravity.\n- Diverse classification and uses: Minerals are classified broadly into metallic (ferrous, non-ferrous, precious), non-metallic (mica, limestone), and energy minerals (coal, petroleum), each serving specific industrial and economic needs."
+  },
+  {
+   "question_number": "18",
+   "part": "B",
+   "chapter": "Water Resources",
+   "question_type": "case_study",
+   "marks": 4,
+   "difficulty": "medium",
+   "en": {
+    "text": "Read the given source carefully and answer the questions that follow :\n\nPradhan Mantri Krishi Sinchayee Yojana\nFloods have not only devastated life and property but also caused extensive soil erosion. Sedimentation also meant that the flood plains were deprived of silt, a natural fertilizer, further adding on to the problem of land degradation. It was also observed that the multipurpose projects induced earthquakes, caused water-borne diseases and pests and pollution resulting from excessive use of water.\nIrrigation has also changed the cropping pattern of many regions with farmers shifting to water intensive and commercial crops. This has great ecological consequences like salinisation of the soil.\nPradhan Mantri Krishi Sinchayee Yojana has been started which ensures access to some means to protective irrigation for all agricultural farms in the country, thus bringing much desired rural prosperity. Some of the broad objectives of this programme are to enhance the physical access of water on the farm and expand cultivable area under assured irrigation (har khet ko pani), improve on farm water, use efficiency to reduce wastage and increase availability both in duration and extent, irrigation and other water saving technologies (per drop more crop) and introduce sustainable water conservation practices, etc.\n\n(18.1) Explain the role of floods in land degradation. (1)\n(18.2) How has irrigation changed cropping pattern ? (1)\n(18.3) Explain any two objectives of the ‘Pradhan Mantri Krishi Sinchayee Yojana’. (2)",
+    "options": []
+   },
+   "hi": {
+    "text": "दिए गए स्रोत को ध्यानपूर्वक पढ़िए और उसके नीचे दिए गए प्रश्नों के उत्तर लिखिए :\n\nप्रधानमंत्री कृषि सिंचाई योजना\nबाढ़ों से न केवल जान और माल का नुकसान हुआ अपितु बृहत् स्तर पर मृदा अपरदन भी हुआ । बाँध के जलाशय पर तलछट जमा होने का अर्थ यह भी है कि यह तलछट जो कि एक प्राकृतिक उर्वरक है बाढ़ के मैदानों तक नहीं पहुँचती जिसके कारण भूमि निम्नीकरण की समस्याएँ बढ़ती हैं । यह भी माना जाता है कि बहुउद्देशीय योजनाओं के कारण भूकंप आने की संभावना भी बढ़ जाती है और अत्यधिक जल के उपयोग से जल-जनित बीमारियाँ, फसलों में कीटाणु-जनित बीमारियाँ और प्रदूषण फैलते हैं ।\nसिंचाई ने कई क्षेत्रों में फसल प्रारूप परिवर्तित कर दिया है जहाँ किसान जलगहन और वाणिज्य फसलों की ओर आकर्षित हो रहे हैं । इससे मृदाओं के लवणीकरण जैसे गंभीर पारिस्थितिकीय परिणाम हो सकते हैं ।\nप्रधानमंत्री कृषि सिंचाई योजना देश के सभी कृषि खेतों के लिए सुरक्षात्मक सिंचाई के कुछ साधनों तक पहुँच सुनिश्चित करती है, जिससे वांछित ग्रामीण समृद्धि आती है । इस कार्यक्रम के कुछ व्यापक उद्देश्य हैं, जैसे खेत में पानी की वास्तविक उपलब्धता को बढ़ाना और सुनिश्चित सिंचाई (हर खेत को पानी) के तहत बुवाई योग्य क्षेत्र का विस्तार करना, अपव्यय को कम करने और अवधि और सीमा दोनों में उपलब्धता बढ़ाने के लिए खेत में पानी के उपयोग की दक्षता में सुधार करना, सिंचाई और अन्य जल बचत प्रौद्योगिकियाँ (प्रति बूँद अधिक फसल) और सतत जल संरक्षण प्रणालियों का अपनाना आदि ।\n\n(18.1) भूमि निम्नीकरण में बाढ़ की भूमिका को स्पष्ट कीजिए । (1)\n(18.2) सिंचाई ने फसल प्रारूप को कैसे बदल दिया है ? (1)\n(18.3) ‘प्रधानमंत्री कृषि सिंचाई योजना’ के किन्हीं दो उद्देश्यों को स्पष्ट कीजिए । (2)",
+    "options": []
+   },
+   "answer": "(18.1) Floods cause extensive soil erosion, and the trapping of silt by dams deprives floodplains of natural fertilising silt, thus accelerating land degradation.\n(18.2) Irrigation enables farmers to shift from traditional crops to water-intensive and commercial cash crops, which can result in soil salinisation.\n(18.3) Any two objectives:\n1. To enhance physical access to water on farms and expand cultivable area under assured irrigation ('har khet ko pani').\n2. To improve on-farm water use efficiency to reduce wastage.\n3. To introduce water-saving technologies ('per drop more crop') and sustainable water conservation practices."
+  },
+  {
+   "question_number": "19",
+   "part": "B",
+   "chapter": "Lifelines of National Economy",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "On the same outline map of India given for Q. No. 9, locate and label any three of the following with suitable symbols :\n(i) The dam constructed on Satluj river\n(ii) A nuclear power plant located in Gujarat\n(iii) A software technology park located in Uttar Pradesh\n(iv) An International Airport located in Maharashtra",
+    "options": []
+   },
+   "hi": {
+    "text": "प्रश्न संख्या 9 के लिए दिए गए भारत के उसी रेखा-मानचित्र पर निम्नलिखित में से किन्हीं तीन को उपयुक्त चिह्नों द्वारा अंकित कीजिए और उनके नाम लिखिए :\n(i) सतलुज नदी पर बना बाँध\n(ii) गुजरात में स्थित एक आण्विक ऊर्जा संयंत्र\n(iii) उत्तर प्रदेश में स्थित एक सॉफ़्टवेयर प्रौद्योगिकी पार्क\n(iv) महाराष्ट्र में स्थित एक अन्तर्राष्ट्रीय वायु पत्तन",
+    "options": []
+   },
+   "answer": "Any three correctly located and labelled on the map:\n(i) Bhakra Nangal Dam (Himachal Pradesh / Punjab border on Satluj river)\n(ii) Kakrapar Nuclear Power Plant (Gujarat)\n(iii) Noida Software Technology Park (Uttar Pradesh)\n(iv) Chhatrapati Shivaji Maharaj International Airport (Mumbai, Maharashtra)"
+  },
+  {
+   "question_number": "19(VI)",
+   "part": "B",
+   "chapter": "Lifelines of National Economy",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "easy",
+   "en": {
+    "text": "Attempt any three :\n(i) Name the dam constructed on Satluj river.\n(ii) Name the place where nuclear power plant is located in Gujarat.\n(iii) Name the place where software technology park is located in Uttar Pradesh.\n(iv) Name the place where an International Airport is located in Maharashtra.",
+    "options": []
+   },
+   "hi": {
+    "text": "किन्हीं तीन का उत्तर लिखिए :\n(i) सतलुज नदी पर बने बाँध का नाम लिखिए ।\n(ii) उस स्थान का नाम लिखिए जहाँ गुजरात में आण्विक ऊर्जा संयंत्र स्थित है ।\n(iii) उस स्थान का नाम लिखिए जहाँ उत्तर प्रदेश में सॉफ़्टवेयर प्रौद्योगिकी पार्क स्थित है ।\n(iv) उस स्थान का नाम लिखिए जहाँ महाराष्ट्र में अन्तर्राष्ट्रीय वायु पत्तन स्थित है ।",
+    "options": []
+   },
+   "answer": "Any three of the following:\n(i) Bhakra Nangal Dam\n(ii) Kakrapar\n(iii) Noida\n(iv) Mumbai (Chhatrapati Shivaji Maharaj International Airport)"
+  },
+  {
+   "question_number": "20",
+   "part": "C",
+   "chapter": "Power Sharing",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Two statements are given below. They are Assertion (A) and Reason (R).\nRead both the statements carefully and choose the correct option :\nAssertion (A) : Belgium’s power sharing arrangements were designed to accommodate its linguistic and cultural divisions.\nReason (R) : Belgian leaders recognized the existence of regional differences and cultural diversities.",
+    "options": [
+     "Both (A) and (R) are true and (R) is the correct explanation of (A).",
+     "Both (A) and (R) are true, but (R) is not the correct explanation of (A).",
+     "(A) is true, but (R) is false.",
+     "(A) is false, but (R) is true."
+    ]
+   },
+   "hi": {
+    "text": "नीचे दो कथन दिए गए हैं । ये अभिकथन (A) और कारण (R) हैं । दोनों कथनों को ध्यानपूर्वक पढ़िए और सही विकल्प का चयन कीजिए :\nअभिकथन (A) : बेल्जियम की सत्ता-साझाकरण व्यवस्था, उसके भाषाई और सांस्कृतिक विभाजनों को समायोजित करने के लिए तैयार की गई थी ।\nकारण (R) : बेल्जियम के नेताओं ने अपने क्षेत्रीय अंतरों और सांस्कृतिक विविधताओं को स्वीकार किया ।",
+    "options": [
+     "दोनों (A) और (R) सही हैं और (R), (A) की सही व्याख्या है ।",
+     "दोनों (A) और (R) सही हैं, परन्तु (R), (A) की सही व्याख्या नहीं है ।",
+     "(A) सही है, परन्तु (R) गलत है ।",
+     "(A) गलत है, परन्तु (R) सही है ।"
+    ]
+   },
+   "answer": "A: Belgian leaders acknowledged regional and cultural differences between communities and therefore devised unique power-sharing arrangements to accommodate everyone."
+  },
+  {
+   "question_number": "21(VI)",
+   "part": "C",
+   "chapter": "Outcomes of Democracy",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Which of the following countries has a democratic government since independence ?",
+    "options": [
+     "Syria",
+     "Cuba",
+     "India",
+     "Afghanistan"
+    ]
+   },
+   "hi": {
+    "text": "निम्नलिखित में से किस देश में स्वतंत्रता के बाद से लोकतांत्रिक सरकार है?",
+    "options": [
+     "सीरिया",
+     "क्यूबा",
+     "भारत",
+     "अफगानिस्तान"
+    ]
+   },
+   "answer": "C: India has maintained an uninterrupted democratic form of government since gaining independence in 1947."
+  },
+  {
+   "question_number": "22",
+   "part": "C",
+   "chapter": "Political Parties",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Find the odd one out regarding the Political Parties of India :",
+    "options": [
+     "Bharatiya Janata Party & Aam Aadmi Party",
+     "Indian National Lok Dal & Jananayak Janata Party",
+     "National’s People’s Party & United Democratic Party",
+     "Rashtriya Janata Dal & Loktantrik Samajwadi Party"
+    ]
+   },
+   "hi": {
+    "text": "भारत के राजनीतिक दलों के संदर्भ में निम्नलिखित में से विषम की पहचान कीजिए :",
+    "options": [
+     "भारतीय जनता पार्टी और आम आदमी पार्टी",
+     "भारतीय राष्ट्रीय लोक दल और जननायक जनता पार्टी",
+     "राष्ट्रीय जनतांत्रिक पार्टी और संयुक्त लोकतांत्रिक पार्टी",
+     "राष्ट्रीय जनता दल और लोकतांत्रिक समाजवादी पार्टी"
+    ]
+   },
+   "answer": "A: Both Bharatiya Janata Party and Aam Aadmi Party are recognized as National Parties, whereas the other pairs consist of State parties."
+  },
+  {
+   "question_number": "23",
+   "part": "C",
+   "chapter": "Federalism",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Read the given statements regarding urban local government and choose the correct option :\nI. Municipalities are setup in towns.\nII. Big cities have Municipal Corporation.\nIII. Municipal chairperson is the head of Block Samiti.\nIV. The officer in Municipal Corporation is called as Mayor.",
+    "options": [
+     "Only I, II and III are correct.",
+     "Only I, II and IV are correct.",
+     "Only I, III and IV are correct.",
+     "Only II, III and IV are correct."
+    ]
+   },
+   "hi": {
+    "text": "शहरी स्थानीय सरकार के संदर्भ में दिए गए कथनों को पढ़िए और सही विकल्प का चयन कीजिए :\nI. शहरों में नगरपालिका का गठन होता है ।\nII. बड़े शहरों में नगर-निगम होता है ।\nIII. नगर-निगम अध्यक्ष ब्लॉक समिति का प्रधान होता है ।\nIV. नगर-निगम के पदाधिकारी को मेयर कहते हैं ।",
+    "options": [
+     "केवल I, II और III सही हैं ।",
+     "केवल I, II और IV सही हैं ।",
+     "केवल I, III और IV सही हैं ।",
+     "केवल II, III और IV सही हैं ।"
+    ]
+   },
+   "answer": "B: Statements I, II, and IV are correct, while Block Samiti is an institution of rural local self-government, not urban."
+  },
+  {
+   "question_number": "24",
+   "part": "C",
+   "chapter": "Gender, Religion and Caste",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "Suggest two ways to improve womens’ participation in sports leadership roles.",
+    "options": []
+   },
+   "hi": {
+    "text": "खेलों में नेतृत्वकारी भूमिकाओं में महिलाओं की भागीदारी बढ़ाने के कोई दो उपाय सुझाइये ।",
+    "options": []
+   },
+   "answer": "- Providing specialized leadership training, mentorship, and certification programs for women coaches and sports administrators.\n- Implementing quotas or reservation policies to ensure adequate representation of women in sports governing boards and decision-making committees."
+  },
+  {
+   "question_number": "25",
+   "part": "C",
+   "chapter": "Outcomes of Democracy",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "easy",
+   "en": {
+    "text": "“Democracy is a better form of government compared with any other alternative.” Examine the statement.",
+    "options": []
+   },
+   "hi": {
+    "text": "“किसी अन्य विकल्प की तुलना में लोकतंत्र शासन का बेहतर रूप है ।” इस कथन की परख कीजिए ।",
+    "options": []
+   },
+   "answer": "- It promotes equality among citizens and enhances the dignity of the individual.\n- It improves the quality of decision-making, provides a method to resolve conflicts, and allows room to correct mistakes."
+  },
+  {
+   "question_number": "26",
+   "part": "C",
+   "chapter": "Federalism",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "How does the ‘system of three lists’ function in Indian federalism ? Explain with examples.",
+    "options": []
+   },
+   "hi": {
+    "text": "भारतीय संघवाद में ‘त्रि-सूचियों की प्रणाली’ कैसे कार्य करती है ? उदाहरणों सहित स्पष्ट कीजिए ।",
+    "options": []
+   },
+   "answer": "1. Union List: Contains subjects of national importance like defence, foreign affairs, banking, and currency; only the Central Government can make laws on these.\n2. State List: Contains subjects of State and local importance such as police, trade, commerce, agriculture, and irrigation; State Governments alone can make laws on these.\n3. Concurrent List: Includes subjects of common interest to both Union and States like education, forests, trade unions, marriage; both can legislate, but Union law prevails in case of a conflict."
+  },
+  {
+   "question_number": "27(a)",
+   "part": "C",
+   "chapter": "Political Parties",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "Explain the importance of political parties in Indian democracy.",
+    "options": []
+   },
+   "hi": {
+    "text": "भारतीय लोकतंत्र में राजनीतिक दलों के महत्व की व्याख्या कीजिए ।",
+    "options": []
+   },
+   "answer": "1. Contest elections: Parties nominate candidates and compete to win governmental power.\n2. Formulate policies and programmes: They put forward policies and programmes, giving citizens clear choices.\n3. Making laws: Parties play a decisive role in debating and passing laws in the legislature.\n4. Form and run governments: Parties recruit leaders, train them, and form ministries to run the administration.\n5. Role of opposition and shaping opinion: Defeated parties hold the ruling party accountable and shape public opinion by raising issues."
+  },
+  {
+   "question_number": "27(b)",
+   "part": "C",
+   "chapter": "Political Parties",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "Explain the challenges faced by the political parties in India.",
+    "options": []
+   },
+   "hi": {
+    "text": "भारत में राजनीतिक दलों के सम्मुख चुनौतियों की व्याख्या कीजिए ।",
+    "options": []
+   },
+   "answer": "1. Lack of internal democracy: Power tends to concentrate in the hands of one or a few top leaders; organizational elections are rarely held.\n2. Dynastic succession: Top positions are frequently controlled by members of a single family, denying opportunities to ordinary workers.\n3. Role of money and muscle power: Parties increasingly use wealth and nominate candidates with criminal connections to win elections.\n4. Lack of meaningful choice: Ideological differences between parties have narrowed, limiting genuine policy choices for voters.\n5. Defections and opportunism: Shifting loyalties for personal gain undermine stable governance."
+  },
+  {
+   "question_number": "28",
+   "part": "C",
+   "chapter": "Power Sharing",
+   "question_type": "case_study",
+   "marks": 4,
+   "difficulty": "medium",
+   "en": {
+    "text": "Read the given source carefully and answer the questions that follow :\n\nForms of Power-sharing\n\nThe idea of power-sharing has emerged in opposition to the notions of undivided political power. For a long time, it was believed that all power of a government must reside in one person or group of persons located at one place. It was felt that if the power to decide is dispersed, it would not be possible to take quick decisions and to enforce them. But these notions have changed with the emergence of democracy. One basic principle of democracy is that people are the source of all political power. In a democracy, people rule themselves through institutions of self-government. In a good democratic government, due respect is given to diverse groups and views that exist in a society. Everyone has a voice in the shaping of public policies. Therefore, it follows that in a democracy, political power should be distributed among as many citizens as possible.\n\n(28.1) How does power sharing promote stability of political order ? (1)\n(28.2) How are pressure groups part of the power sharing mechanism ? (1)\n(28.3) How does power sharing contribute to the spirit of democracy ? (2)",
+    "options": []
+   },
+   "hi": {
+    "text": "दिए गए स्रोत को ध्यानपूर्वक पढ़िए और उसके नीचे दिए गए प्रश्नों के उत्तर लिखिए :\n\nसत्ता की साझेदारी के रूप\n\nराजनीतिक सत्ता का बँटवारा नहीं किया जा सकता - इसी धारणा के विरुद्ध सत्ता की साझेदारी का विचार सामने आया था । लंबे समय से यही मान्यता चली आ रही थी कि सरकार की सारी शक्तियाँ एक व्यक्ति या किसी खास स्थान पर रहने वाले व्यक्ति-समूह के हाथ में रहनी चाहिए । अगर फ़ैसले लेने की शक्ति बिखर गई तो तुरंत फ़ैसले लेना और उन्हें लागू करना संभव नहीं होगा । लेकिन, लोकतंत्र के प्रादुर्भाव के साथ यह धारणा बदल गई । लोकतंत्र का एक बुनियादी सिद्धांत है कि जनता ही सारी राजनैतिक शक्ति का स्रोत है । इसमें लोग स्व-शासन की संस्थाओं के माध्यम से अपना शासन चलाते हैं । एक अच्छे लोकतांत्रिक शासन में समाज के विभिन्न समूहों और उनके विचारों को उचित सम्मान दिया जाता है और सार्वजनिक नीतियाँ तय करने में सबकी बातें शामिल होती हैं । इसलिए उसी लोकतांत्रिक शासन को अच्छा माना जाता है जिसमें ज़्यादा से ज़्यादा नागरिकों को राजनीतिक सत्ता में हिस्सेदार बनाया जाए ।\n\n(28.1) सत्ता की साझेदारी राजनीतिक स्थिरता को कैसे बढ़ावा देती है ? (1)\n(28.2) दबाव समूह किस प्रकार सत्ता की साझेदारी व्यवस्था का हिस्सा हैं ? (1)\n(28.3) सत्ता की साझेदारी लोकतंत्र की भावना में कैसे योगदान करती है ? (2)",
+    "options": []
+   },
+   "answer": "(28.1) Power sharing reduces the possibility of conflict between different social groups, preventing instability and social violence.\n(28.2) Pressure groups share power indirectly by influencing government policies, decision-making, and participating in governmental committees.\n(28.3) Power sharing upholds the fundamental democratic principle that people are the source of all political power and have the right to be consulted on how they are governed, giving every citizen a stake in the system."
+  },
+  {
+   "question_number": "29",
+   "part": "D",
+   "chapter": "DEVELOPMENT",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Study the given data and answer the question that follow :\n\nComparative Data of few States\n| | Infant Mortality Rate (2020) | Literacy Rate (2017-18) | Net Attendance Rate (Class 1 to 5) |\n|---|---|---|---|\n| State A | 28 | 82 | 73 |\n| State B | 6 | 94 | 94 |\n| State C | 27 | 62 | 69 |\n\nBy how many of the following points does State B’s literacy rate exceeds from State A in 2017-18 ?",
+    "options": [
+     "12",
+     "10",
+     "16",
+     "14"
+    ]
+   },
+   "hi": {
+    "text": "दिए गए आँकड़ों का अध्ययन कीजिए और उनके नीचे दिए गए प्रश्न का उत्तर लिखिए :\n\nकुछ राज्यों के तुलनात्मक आँकड़े\n| | शिशु मृत्युदर (2020) | साक्षरता दर (2017-18) | कक्षा 1 से 5 की निवल उपस्थिति दर |\n|---|---|---|---|\n| राज्य A | 28 | 82 | 73 |\n| राज्य B | 6 | 94 | 94 |\n| राज्य C | 27 | 62 | 69 |\n\n2017-18 में ‘राज्य B’ की साक्षरता दर ‘राज्य A’ से कितने अंक अधिक बढ़ गई ?",
+    "options": [
+     "12",
+     "10",
+     "16",
+     "14"
+    ]
+   },
+   "answer": "A: State B's literacy rate is 94 and State A's literacy rate is 82; the difference is 94 - 82 = 12."
+  },
+  {
+   "question_number": "30",
+   "part": "D",
+   "chapter": "SECTORS OF THE INDIAN ECONOMY",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Identify the sector of economy with the help of information given in the box :\n• Ownership of assets and delivery of services in the hands of private individuals\n• Activities are guided by the motive to earn profits",
+    "options": [
+     "Private Sector",
+     "Public Sector",
+     "Joint Sector",
+     "Cooperative Sector"
+    ]
+   },
+   "hi": {
+    "text": "बॉक्स में दी गई जानकारी की सहायता से अर्थव्यवस्था के क्षेत्रक की पहचान कीजिए :\n• परिसंपत्तियों पर स्वामित्व और सेवाओं के वितरण की जिम्मेदारी एकल व्यक्ति के हाथों में होती है ।\n• गतिविधियों का ध्येय लाभ अर्जित करना होता है ।",
+    "options": [
+     "निजी क्षेत्रक",
+     "सार्वजनिक क्षेत्रक",
+     "संयुक्त क्षेत्रक",
+     "सहकारी क्षेत्रक"
+    ]
+   },
+   "answer": "A: In the private sector, ownership of assets and delivery of services are controlled by private individuals guided by profit motive."
+  },
+  {
+   "question_number": "31",
+   "part": "D",
+   "chapter": "MONEY AND CREDIT",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Read the following case and choose the correct option :\n\nMegha has taken a loan of ₹ 5 lakhs from bank to purchase a house. The annual rate on the loan is 12% and loan is to be repaid in 5 years in monthly instalments.\n\nThe 12% interest charged by the bank to Megha is related to which of the following ?",
+    "options": [
+     "Collateral",
+     "Cost of Credit",
+     "Duration of Loan",
+     "Documentation"
+    ]
+   },
+   "hi": {
+    "text": "निम्नलिखित केस को पढ़िए और सही विकल्प का चयन कीजिए :\n\nमेघा ने घर खरीदने के लिए बैंक से ₹ 5 लाख का कर्ज़ लिया । इस कर्ज़ पर ब्याज की वार्षिक दर, 12 प्रतिशत है और इस कर्ज़ को 5 साल में मासिक किस्तों में लौटाया जाना है ।\n\nबैंक द्वारा मेघा से लिया गया 12% ब्याज का संबंध निम्नलिखित में से किससे है ?",
+    "options": [
+     "समर्थक ऋणाधार",
+     "ऋण की लागत",
+     "ऋण-अवधि",
+     "कागज़ी कार्यवाही"
+    ]
+   },
+   "answer": "B: The interest rate charged by a lender represents the cost of credit (borrowing)."
+  },
+  {
+   "question_number": "32",
+   "part": "D",
+   "chapter": "GLOBALISATION AND THE INDIAN ECONOMY",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Which of the following is the main purpose of a trade barrier in global trade ? Choose the correct option.",
+    "options": [
+     "To promote the growth of foreign companies in a country",
+     "To control the production of domestic industries",
+     "To regulate foreign trade into the country",
+     "To stop foreign trade between countries"
+    ]
+   },
+   "hi": {
+    "text": "निम्नलिखित में से वैश्विक व्यापार में व्यापार-अवरोध का मुख्य उद्देश्य कौन सा है ? सही विकल्प का चयन कीजिए ।",
+    "options": [
+     "देश में विदेशी कंपनियों की वृद्धि को बढ़ावा देना ।",
+     "घरेलू उद्योगों में उत्पादन को नियंत्रित करना ।",
+     "देश में विदेशी व्यापार को विनियमित करना ।",
+     "देशों के बीच विदेशी व्यापार को रोकना ।"
+    ]
+   },
+   "answer": "C: Governments use trade barriers to regulate foreign trade and decide what kinds of goods and how much of each should enter the country."
+  },
+  {
+   "question_number": "33",
+   "part": "D",
+   "chapter": "DEVELOPMENT",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Which of the following is an example of a renewable resource ?",
+    "options": [
+     "Natural Gas",
+     "Crude Oil",
+     "Coal",
+     "Ground Water"
+    ]
+   },
+   "hi": {
+    "text": "निम्नलिखित में से कौन सा नवीकरणीय संसाधन का उदाहरण है ?",
+    "options": [
+     "प्राकृतिक गैस",
+     "कच्चा तेल",
+     "कोयला",
+     "भूमिगत जल"
+    ]
+   },
+   "answer": "D: Groundwater is a renewable resource replenished naturally by rainfall."
+  },
+  {
+   "question_number": "34",
+   "part": "D",
+   "chapter": "DEVELOPMENT",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Choose the correct option to fill in the blank :\n\nInfant Mortality Rate indicates the number of children that die before the age of _____ year(s) per 1000 live births in that particular year.",
+    "options": [
+     "One",
+     "Two",
+     "Three",
+     "Four"
+    ]
+   },
+   "hi": {
+    "text": "रिक्त स्थान की पूर्ति के लिए सही विकल्प का चयन कीजिए :\n\nशिशु-मृत्युदर किसी वर्ष में पैदा हुए 1000 जीवित बच्चों में से _______ वर्ष की आयु से पहले मरने वाले बच्चों की संख्या है ।",
+    "options": [
+     "एक",
+     "दो",
+     "तीन",
+     "चार"
+    ]
+   },
+   "answer": "A: Infant Mortality Rate measures the deaths of children under one year of age per 1,000 live births in a given year."
+  },
+  {
+   "question_number": "35",
+   "part": "D",
+   "chapter": "GLOBALISATION AND THE INDIAN ECONOMY",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "“Advancement in technology has stimulated the globalization process.” Justify the statement with suitable arguments.",
+    "options": []
+   },
+   "hi": {
+    "text": "“तकनीक में प्रगति ने वैश्वीकरण की प्रक्रिया को उत्प्रेरित किया है ।” उपयुक्त तर्कों द्वारा इस कथन को न्यायसंगत ठहराइये ।",
+    "options": []
+   },
+   "answer": "- Rapid improvements in transportation technology have enabled much faster delivery of goods across long distances at lower costs (e.g., containers for cargo transport).\n- Telecommunication facilities like telegraph, mobile phones, and satellite devices allow instant communication across the globe from remote locations.\n- Information and Communication Technology (ICT), such as computers and the internet, facilitates instant sharing of information, e-banking, and global coordination of business operations."
+  },
+  {
+   "question_number": "36",
+   "part": "D",
+   "chapter": "MONEY AND CREDIT",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Explain the role of Reserve Bank in Indian economy.",
+    "options": []
+   },
+   "hi": {
+    "text": "भारतीय अर्थव्यवस्था में रिज़र्व बैंक की भूमिका को स्पष्ट कीजिए ।",
+    "options": []
+   },
+   "answer": "Issues currency notes on behalf of the Central Government. Supervises the functioning of formal sources of loans. Monitors that banks maintain a minimum cash balance. Ensures banks lend to small cultivators and small-scale industries."
+  },
+  {
+   "question_number": "37",
+   "part": "D",
+   "chapter": "DEVELOPMENT",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "easy",
+   "en": {
+    "text": "“Different persons can have different developmental goals.” Explain the statement with examples.",
+    "options": []
+   },
+   "hi": {
+    "text": "“अलग-अलग लोगों के विकास के लक्ष्य भिन्न हो सकते हैं ।” उदाहरणों सहित इस कथन की व्याख्या कीजिए ।",
+    "options": []
+   },
+   "answer": "People seek things that are most important for them and fulfill their aspirations. Life situations of persons are different. Example: A landless labourer wants more days of work, while a rich farmer wants high support prices. Example: Industrialists want dams for power, but tribals lose their land."
+  },
+  {
+   "question_number": "38(a)",
+   "part": "D",
+   "chapter": "SECTORS OF THE INDIAN ECONOMY",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "Describe the importance of tertiary sector in the economy.",
+    "options": []
+   },
+   "hi": {
+    "text": "अर्थव्यवस्था में तृतीयक क्षेत्रक के महत्व का वर्णन कीजिए ।",
+    "options": []
+   },
+   "answer": "Provision of basic services like health, education, and administration. Support to the development of primary and secondary sectors (transport, trade). Increase in demand for services like tourism and private hospitals as income rises. Importance of new services based on IT and communication. High contribution to the country's GDP and urban employment."
+  },
+  {
+   "question_number": "38(b)",
+   "part": "D",
+   "chapter": "SECTORS OF THE INDIAN ECONOMY",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "easy",
+   "en": {
+    "text": "Describe the features of organized sector of the economy.",
+    "options": []
+   },
+   "hi": {
+    "text": "अर्थव्यवस्था के संगठित क्षेत्रक की विशेषताओं का वर्णन कीजिए ।",
+    "options": []
+   },
+   "answer": "Regular and assured terms of employment. Registration with the government and adherence to laws like the Factories Act. Job security for employees. Fixed working hours with overtime pay. Benefits such as paid leave, provident fund, and medical facilities."
+  }
+ ]
+}
