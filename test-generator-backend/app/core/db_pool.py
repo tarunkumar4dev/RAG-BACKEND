@@ -39,8 +39,11 @@ def _parse_db_url(db_url: str) -> dict:
     kwargs: dict = {"sslmode": "require", "connect_timeout": 10}
     if parsed.hostname:
         kwargs["host"] = parsed.hostname
-    if parsed.port:
-        kwargs["port"] = parsed.port
+    try:
+        if parsed.port:
+            kwargs["port"] = parsed.port
+    except ValueError:
+        pass
     if parsed.username:
         kwargs["user"] = unquote(parsed.username)
     if parsed.password:
@@ -51,6 +54,9 @@ def _parse_db_url(db_url: str) -> dict:
     for k, v in parse_qs(parsed.query).items():
         if k not in kwargs:
             kwargs[k] = v[0]
+    logger.info("DB URI parsed: host=%s port=%s user=%s dbname=%s",
+                kwargs.get("host", "?"), kwargs.get("port", "default"),
+                kwargs.get("user", "?"), kwargs.get("dbname", "?"))
     return kwargs
 
 
@@ -58,7 +64,10 @@ def _connect_kwargs() -> dict:
     db_url = os.getenv("DATABASE_URL")
     if db_url:
         if db_url.startswith(("postgres://", "postgresql://")):
-            return _parse_db_url(db_url)
+            try:
+                return _parse_db_url(db_url)
+            except Exception as e:
+                logger.error("Failed to parse DATABASE_URL as URI: %s", e)
         return {"dsn": db_url, "sslmode": "require", "connect_timeout": 10}
     password = os.getenv("DB_PASSWORD")
     if not password:
