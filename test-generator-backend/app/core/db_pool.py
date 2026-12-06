@@ -3,6 +3,7 @@ app/core/db_pool.py — Thread-safe PostgreSQL connection pooling with proxy clo
 """
 import os
 import logging
+from urllib.parse import urlparse, unquote, parse_qs
 import psycopg2
 from psycopg2.pool import ThreadedConnectionPool
 from dotenv import load_dotenv
@@ -26,9 +27,38 @@ def config_error():
     return MISSING_CONFIG_MSG
 
 
+def _parse_db_url(db_url: str) -> dict:
+    """Parse a postgres:// URI into keyword args for psycopg2.
+
+    Python's urlparse splits userinfo at the LAST '@', so passwords
+    containing '@' (common in Supabase-generated credentials) are
+    handled correctly — unlike libpq which splits at the FIRST '@'
+    and chokes on the corrupted hostname.
+    """
+    parsed = urlparse(db_url)
+    kwargs: dict = {"sslmode": "require", "connect_timeout": 10}
+    if parsed.hostname:
+        kwargs["host"] = parsed.hostname
+    if parsed.port:
+        kwargs["port"] = parsed.port
+    if parsed.username:
+        kwargs["user"] = unquote(parsed.username)
+    if parsed.password:
+        kwargs["password"] = unquote(parsed.password)
+    dbname = parsed.path.lstrip("/")
+    if dbname:
+        kwargs["dbname"] = dbname
+    for k, v in parse_qs(parsed.query).items():
+        if k not in kwargs:
+            kwargs[k] = v[0]
+    return kwargs
+
+
 def _connect_kwargs() -> dict:
     db_url = os.getenv("DATABASE_URL")
     if db_url:
+        if db_url.startswith(("postgres://", "postgresql://")):
+            return _parse_db_url(db_url)
         return {"dsn": db_url, "sslmode": "require", "connect_timeout": 10}
     password = os.getenv("DB_PASSWORD")
     if not password:
