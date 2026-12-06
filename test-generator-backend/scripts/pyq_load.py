@@ -32,7 +32,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from pyq_extract import CHAPTERS  # noqa: E402
+from pyq_extract import CHAPTERS, PAPERS, SUBJECT_OF_CHAPTER  # noqa: E402
 
 TYPES = {"mcq", "short_answer", "long_answer", "case_study"}
 DIFFICULTIES = {"easy", "medium", "hard"}
@@ -68,7 +68,7 @@ def clean_options(options) -> list:
 
 def labelled(options: list) -> str:
     """Stored like the textbook rows: a JSON list of "A. …" strings."""
-    return json.dumps([f"{'ABCD'[i]}. {o}" for i, o in enumerate(options)], ensure_ascii=False)
+    return json.dumps([f"{chr(65 + i)}. {o}" for i, o in enumerate(options)], ensure_ascii=False)
 
 
 def load_papers(folder: Path) -> list:
@@ -118,6 +118,9 @@ def build_rows(papers: list) -> tuple:
     exam, year = first["exam"], int(first["year"])
     subject, class_grade = first["subject"], str(first["class_grade"])
     chapters = set(CHAPTERS[(subject.lower(), class_grade)])
+    # a paper spanning several subjects (Class 10 Social Science) stores each question under its chapter's subject
+    stored_subject = SUBJECT_OF_CHAPTER.get((subject.lower(), class_grade), {})
+    part_subject = PAPERS.get((subject.lower(), class_grade), {}).get("part_subject")
     errors, merged = [], {}
 
     for p in papers:
@@ -129,6 +132,9 @@ def build_rows(papers: list) -> tuple:
         for q in p["questions"]:
             where = f"{p['paper']} Q{q.get('question_number')} ({q.get('part')})"
             errors.extend(check_question(q, where, chapters))
+            if part_subject and stored_subject.get(q.get("chapter")) != part_subject.get(q.get("part")):
+                errors.append(f"{where}: chapter {q.get('chapter')!r} is not a {part_subject.get(q.get('part'))} "
+                              f"chapter, but section {q.get('part')} is")
             key = question_key(q)
             if key in merged:
                 first_q, first_where = merged[key]["q"], merged[key]["where"]
@@ -151,7 +157,7 @@ def build_rows(papers: list) -> tuple:
             options = clean_options(v.get("options"))
             rows.append({
                 "class_grade": class_grade,
-                "subject": subject,
+                "subject": stored_subject.get(q["chapter"], subject),
                 "chapter": q["chapter"],
                 "section": f"{exam} {year}" + (" · Part B Option II" if q.get("part") == "B-II" else ""),
                 "question_number": str(q["question_number"]).replace(" ", ""),
@@ -192,9 +198,9 @@ def near_duplicates(papers: list, threshold: float = 0.9) -> list:
 def summary(rows: list) -> None:
     en = [r for r in rows if r["language"] == "en"]
     print(f"{len(en)} questions × 2 languages = {len(rows)} rows")
-    print("by chapter:")
-    for k, v in sorted(Counter(r["chapter"] for r in en).items()):
-        print(f"  {v:4}  {k}")
+    print("by subject / chapter:")
+    for (s, k), v in sorted(Counter((r["subject"], r["chapter"]) for r in en).items()):
+        print(f"  {v:4}  {s} / {k}")
     print("by marks:", dict(sorted(Counter(r["marks"] for r in en).items())))
     print("by type:", dict(Counter(r["question_type"] for r in en)))
     print("by difficulty:", dict(Counter(r["difficulty"] for r in en)))
@@ -225,7 +231,8 @@ def apply(rows: list) -> None:
     first = rows[0]
     loaded = set(pair_ids)
     current = sb.table("ncert_questions").select("id,pair_id,pyq_papers,quality_status").eq("source", "pyq") \
-        .eq("pyq_exam", first["pyq_exam"]).eq("pyq_year", first["pyq_year"]).eq("subject", first["subject"]) \
+        .eq("pyq_exam", first["pyq_exam"]).eq("pyq_year", first["pyq_year"]) \
+        .in_("subject", sorted({r["subject"] for r in rows})) \
         .eq("class_grade", first["class_grade"]).execute().data or []
     papers_in_load = {p for r in rows for p in r["pyq_papers"]}
     # only rows that came entirely from the papers being loaded: a paper left out of this folder is untouched

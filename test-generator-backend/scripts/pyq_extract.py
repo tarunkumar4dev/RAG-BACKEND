@@ -20,7 +20,9 @@ import base64
 import json
 import os
 import re
+import subprocess
 import sys
+import unicodedata
 import time
 from pathlib import Path
 
@@ -66,6 +68,73 @@ CHAPTERS = {
             "Part B Option II: computerised accounting system, accounting software, Excel functions, charts, "
             "errors, codes, vouchers, data vault/security",
     },
+    # Class 10 Social Science is stored as four subjects (SUBJECT_OF_CHAPTER); two History chapters carry the
+    # unit titles the textbook rows use.
+    ("social science", "10"): {
+        "The Rise of Nationalism in Europe":
+            "History: French Revolution and the nation, Napoleon, liberalism, 1848, unification of Germany and "
+            "Italy, Britain, Balkans, Frederic Sorrieu, Marianne/Germania, romanticism",
+        "Nationalism in India":
+            "History: First World War, Khilafat, Non-Cooperation, Rowlatt Act, Jallianwala Bagh, Satyagraha, "
+            "Civil Disobedience, Salt March, Simon Commission, Poona Pact, Bharat Mata, sense of belonging",
+        "LIVELIHOODS, ECONOMIES AND SOCIETIES":
+            "History: The Making of a Global World — silk routes, food travels, conquest/disease (rinderpest), "
+            "indentured labour, Corn Laws, Bretton Woods, Great Depression, G-77, post-war world economy",
+        "The Age of Industrialisation":
+            "History: proto-industrialisation, factories, hand labour vs steam, Indian weavers, jobbers, "
+            "gomasthas, industrial growth in India, market for goods, advertisements",
+        "EVERYDAY LIFE, CULTURE AND POLITICS":
+            "History: Print Culture and the Modern World — Gutenberg, print in China/Japan/Europe, reading mania, "
+            "print and the French Revolution, print in India, women and print, censorship, Vernacular Press Act",
+        "Resources and Development":
+            "Geography: resources, resource planning, land use, land degradation, soil types and erosion",
+        "Forest and Wildlife Resources":
+            "Geography: flora and fauna, conservation, Project Tiger, reserved/protected forests, Chipko, "
+            "Beej Bachao Andolan, community conservation",
+        "Water Resources":
+            "Geography: water scarcity, multipurpose river projects and dams, rainwater harvesting",
+        "Agriculture":
+            "Geography: types of farming, cropping seasons, major crops, technological and institutional reforms",
+        "Minerals and Energy Resources":
+            "Geography: minerals, ores, mining, conventional and non-conventional energy, petroleum, coal, "
+            "conservation of energy",
+        "Manufacturing Industries":
+            "Geography: industries (textile, iron and steel, IT, agro-based), location, industrial pollution",
+        "Lifelines of National Economy":
+            "Geography: roads, railways, pipelines, waterways, ports, airways, communication, trade, tourism",
+        "Power Sharing":
+            "Political Science: Belgium and Sri Lanka, majoritarianism, forms of power sharing, checks and balances",
+        "Federalism":
+            "Political Science: federal vs unitary, Indian federalism, lists, linguistic states, language policy, "
+            "decentralisation, panchayati raj, local government",
+        "Gender, Religion and Caste":
+            "Political Science: gender division, women's representation, communalism, secular state, caste in "
+            "politics",
+        "Political Parties":
+            "Political Science: functions of parties, party systems, national/state parties, challenges, reforms",
+        "Outcomes of Democracy":
+            "Political Science: accountable, responsive, legitimate government, economic growth, inequality, "
+            "dignity and freedom, democracy vs dictatorship",
+        "DEVELOPMENT":
+            "Economics: income and other goals, national development, per capita income, HDI/Human Development "
+            "Report, public facilities, sustainability of development",
+        "SECTORS OF THE INDIAN ECONOMY":
+            "Economics: primary/secondary/tertiary sectors, GDP, organised/unorganised, public/private sectors, "
+            "underemployment, MGNREGA",
+        "MONEY AND CREDIT":
+            "Economics: money as medium of exchange, double coincidence of wants, banks, RBI, terms of credit, "
+            "formal/informal credit, self-help groups",
+        "GLOBALISATION AND THE INDIAN ECONOMY":
+            "Economics: MNCs, foreign trade, liberalisation, WTO, SEZs, impact of globalisation, fair "
+            "globalisation",
+        "CONSUMER RIGHTS": "Economics: consumer rights, COPRA, consumer courts, ISI/Agmark",
+    },
+}
+
+# The subject a chapter is stored under, where a paper spans several subjects (Class 10 Social Science).
+SUBJECT_OF_CHAPTER = {
+    ("social science", "10"): {name: hint.split(":", 1)[0]
+                               for name, hint in CHAPTERS[("social science", "10")].items()},
 }
 
 RANGES = [(1, 16), (17, 22), (23, 26), (27, 34)]
@@ -80,7 +149,7 @@ TEXT_RULES = (
 )
 
 
-def schema(chapters: list) -> dict:
+def schema(chapters: list, parts: list = ("A", "B-I", "B-II")) -> dict:
     version = {
         "type": "OBJECT",
         "properties": {
@@ -98,7 +167,7 @@ def schema(chapters: list) -> dict:
                     "type": "OBJECT",
                     "properties": {
                         "question_number": {"type": "STRING"},
-                        "part": {"type": "STRING", "enum": ["A", "B-I", "B-II"]},
+                        "part": {"type": "STRING", "enum": list(parts)},
                         "chapter": {"type": "STRING", "enum": chapters},
                         "question_type": {"type": "STRING",
                                           "enum": ["mcq", "short_answer", "long_answer", "case_study"]},
@@ -117,17 +186,8 @@ def schema(chapters: list) -> dict:
     }
 
 
-def prompt(first: int, last: int, chapters: dict) -> str:
-    chapter_lines = "\n".join(f"- {name}: {hint}" for name, hint in chapters.items())
-    return f"""This PDF is a bilingual CBSE board question paper: each page is printed in Hindi and then in English.
-Return every question numbered {first} to {last}, in paper order.
-
-Rules:
-- A question with an internal choice ("(a) … OR (b) …") is TWO questions: question_number "7(a)" and "7(b)".
-  A question without a choice keeps its plain number, e.g. "13". Parts (a) and (b) printed WITHOUT "OR" and
-  marked like "3+3=6" are both compulsory: that is ONE question ("26", marks 6) with both parts in its text.
-- Part B has two options (Option I and Option II) that reuse the numbers 27–34: return both, part "B-I" for
-  Option I and "B-II" for Option II. Part A questions have part "A".
+ACCOUNTANCY_RULES = """- Part B has two options (Option I and Option II) that reuse the numbers 27–34: return both,
+  part "B-I" for Option I and "B-II" for Option II. Part A questions have part "A".
 - A case-based question with sub-questions (i)…(vi) is ONE question of type case_study with all sub-questions and
   their options inside the text; its marks are the total of the sub-questions.
 - A passage shared by separately numbered questions ("Read the following hypothetical situation and answer
@@ -136,17 +196,68 @@ Rules:
   numbers …" line), then a blank line, then the question itself — every question must stand alone. Same in hi.
 - question_type: mcq (one-mark choice questions, including assertion–reason and statement I/II questions),
   short_answer (3 marks), long_answer (4 or 6 marks), case_study.
+- answer: for mcq, the letter of the correct option, a colon, and one short line of working, e.g.
+  "C: 3,00,000 × 8% = 24,000 …". For every other type, a short answer key with the key figures (final balances,
+  ratios, amounts), not full journal entries. Work it out carefully; if the printed question is ambiguous say so."""
+
+SOCIAL_SCIENCE_RULES = """- The paper has four sections: Section A History, Section B Geography,
+  Section C Political Science, Section D Economics. part = the section letter the question is printed in
+  ("A", "B", "C" or "D").
+- A question printed for Visually Impaired candidates only ("Note: The following question is for the Visually
+  Impaired Candidates only in lieu of Q. No. 9") is its own question: question_number "9(VI)" (or "17(a)(VI)" if it
+  replaces one choice), same part and chapter rules as any other question.
+- Leave OUT a question that cannot be answered without seeing its picture, photograph, cartoon, poster or a map
+  with marked places to identify (its Visually Impaired alternative covers it). Keep a map question that only asks
+  to locate and label places on an outline map: its text is as printed. Keep data shown as a table or as numbers:
+  write it as a markdown table.
+- Items to arrange or compare (I., II., III., IV.; Statement I / Statement II; Column I / Column II as a markdown
+  table) go on their own lines, in en and in hi. A "which pair is correctly matched" question whose pairs are its
+  options has no table: the question line, then the pairs as options.
+- A source-based or case-based question (sub-questions like 8.1, 8.2, 8.3) is ONE question of type case_study: the
+  source passage, then each sub-question on its own line with its number and marks, e.g. "(8.1) … (1)". Its marks
+  are the total (4).
+- question_type: mcq (1-mark choice questions, including assertion–reason, match the columns, arrange in order,
+  odd one out), short_answer (2 or 3 marks, including map questions), long_answer (5 marks), case_study.
+- answer: for mcq, the letter of the correct option, a colon, and a one-line reason. For every other type, the
+  value points a CBSE marking scheme would accept, one point per mark as short lines (for a map question the place
+  names; for a case_study the answer to each sub-question). Be factually careful; if the printed question is
+  ambiguous say so."""
+
+PAPERS = {
+    ("accountancy", "12"): {"parts": ["A", "B-I", "B-II"], "ranges": RANGES, "rules": ACCOUNTANCY_RULES},
+    ("social science", "10"): {"parts": ["A", "B", "C", "D"],
+                               "ranges": [(1, 4), (5, 9), (10, 14), (15, 19), (20, 24), (25, 28), (29, 33), (34, 38)],
+                               "rules": SOCIAL_SCIENCE_RULES,
+                               # ~1.5k tokens a bilingual question: a longer reply is a repetition loop, retried
+                               "max_tokens": 16000,
+                               "part_subject": {"A": "History", "B": "Geography", "C": "Political Science",
+                                                "D": "Economics"}},
+}
+
+
+def prompt(first: int, last: int, chapters: dict, rules: str = ACCOUNTANCY_RULES, level: str = "Class 12",
+           only: list = None) -> str:
+    """only: ask for just these numbers (the others were copied from a sibling set, see reuse_from_siblings)."""
+    asked = (f"Return only the questions numbered {', '.join(map(str, only))} — each with all its internal "
+             f"choices and Visually Impaired alternatives — in paper order." if only
+             else f"Return every question numbered {first} to {last}, in paper order.")
+    chapter_lines = "\n".join(f"- {name}: {hint}" for name, hint in chapters.items())
+    return f"""This PDF is a bilingual CBSE board question paper, printed in Hindi and in English.
+{asked}
+
+Rules:
+- A question with an internal choice ("(a) … OR (b) …") is TWO questions: question_number "7(a)" and "7(b)".
+  A question without a choice keeps its plain number, e.g. "13". Parts (a) and (b) printed WITHOUT "OR" and
+  marked like "3+3=6" are both compulsory: that is ONE question ("26", marks 6) with both parts in its text.
+{rules}
 - marks: as printed on the right margin.
 - en: the English version; hi: the Hindi version (Devanagari, exactly as printed on the Hindi page).
   options: the four choices without the (A)/(B) labels, in order; [] when there are none (same for hi).
 - {TEXT_RULES}
 - chapter: the one chapter below that the question tests:
 {chapter_lines}
-- difficulty: easy (direct recall or one-step), medium (a few steps), hard (long multi-step working or a
-  common trap), judged for a Class 12 student.
-- answer: for mcq, the letter of the correct option, a colon, and one short line of working, e.g.
-  "C: 3,00,000 × 8% = 24,000 …". For every other type, a short answer key with the key figures (final balances,
-  ratios, amounts), not full journal entries. Work it out carefully; if the printed question is ambiguous say so.
+- difficulty: easy (direct recall or one-step), medium (a few steps or linking two ideas), hard (long multi-step
+  working, analysis, or a common trap), judged for a {level} student.
 """
 
 
@@ -172,13 +283,14 @@ def daily_quota_spent(r: httpx.Response) -> bool:
     return any("PerDay" in (v.get("quotaId") or "") for d in details for v in d.get("violations", []))
 
 
-def call_gemini(pdf_b64: str, text: str, body_schema: dict, models: list, keys: list) -> dict:
+def call_gemini(pdf_b64: str, text: str, body_schema: dict, models: list, keys: list,
+                max_tokens: int = 60000) -> dict:
     body = {
         "contents": [{"role": "user", "parts": [
             {"inlineData": {"mimeType": "application/pdf", "data": pdf_b64}}, {"text": text}]}],
         "generationConfig": {
             "responseMimeType": "application/json", "responseSchema": body_schema,
-            "temperature": 0, "seed": 7, "maxOutputTokens": 60000,
+            "temperature": 0, "seed": 7, "maxOutputTokens": max_tokens,
             "thinkingConfig": {"thinkingBudget": 8192},
         },
     }
@@ -197,6 +309,7 @@ def call_gemini(pdf_b64: str, text: str, body_schema: dict, models: list, keys: 
                                headers={"x-goog-api-key": keys[k]})
             except httpx.HTTPError as e:
                 last_error = f"key {k + 1} {model}: {type(e).__name__}"
+                print(f"  {last_error}", flush=True)
                 continue
             if r.status_code == 200:
                 data = r.json()
@@ -204,10 +317,12 @@ def call_gemini(pdf_b64: str, text: str, body_schema: dict, models: list, keys: 
                 parts = (cand.get("content") or {}).get("parts") or []
                 reply = "".join(p.get("text", "") for p in parts if not p.get("thought"))
                 if cand.get("finishReason") not in (None, "STOP"):
-                    last_error = f"{model}: finishReason {cand.get('finishReason')}"
+                    last_error = f"key {k + 1} {model}: finishReason {cand.get('finishReason')}"
+                    print(f"  {last_error}", flush=True)
                     continue
                 return json.loads(reply)
             last_error = f"key {k + 1} {model}: HTTP {r.status_code} {r.text[:200]}"
+            print(f"  {last_error[:160]!r}", flush=True)
             if daily_quota_spent(r):
                 _SPENT.add((k, model))
                 continue
@@ -222,13 +337,15 @@ def call_gemini(pdf_b64: str, text: str, body_schema: dict, models: list, keys: 
     raise RuntimeError(f"Gemini failed: {last_error}")
 
 
-def in_range(questions: list, first: int, last: int, seen: set) -> list:
-    """The model sometimes adds questions outside the asked range (Part B again): keep each number+part once."""
+def in_range(questions: list, first: int, last: int, seen: set, numbers: set = None) -> list:
+    """The model sometimes adds questions outside the asked range (Part B again): keep each number+part once.
+    numbers: keep only these question numbers (a call that asked for a list)."""
     kept = []
     for q in questions:
         m = re.match(r"\s*(\d+)", str(q.get("question_number", "")))
         key = (str(q.get("question_number", "")).replace(" ", ""), q.get("part"))
-        if m and first <= int(m.group(1)) <= last and key not in seen:
+        wanted = m and (int(m.group(1)) in numbers if numbers else first <= int(m.group(1)) <= last)
+        if wanted and key not in seen:
             seen.add(key)
             kept.append(q)
     return kept
@@ -241,6 +358,93 @@ def paper_code(pdf: Path) -> str:
     return "/".join(m.groups())
 
 
+_EN_START = re.compile(r"^\s*(\d{1,2})\.\s+(?:\([a-z]\)\s+)?[“‘\"(]?[A-Z][a-z]+", re.M)
+_PAGE_FURNITURE = re.compile(r"^.*(?:~\d+/\d+/\d+~|P\.T\.O\.).*$|^\s*\d*\s*$", re.M)
+_MARGIN_MARKS = re.compile(r"\s{3,}(?:\d{1,2}|\d\s*[+×x]\s*\d(?:\s*=\s*\d{1,2})?)\s*$", re.M)  # "   3", "  2×1=2"
+_REFERS_TO_A_NUMBER = re.compile(r"(?:Q(?:uestion)?\.?\s*No\.?|प्रश्न\s*संख्या)\s*\d+", re.I)
+
+
+def _norm(text: str) -> str:
+    return re.sub(r"[^0-9a-z]+", "", unicodedata.normalize("NFKC", text or "").lower())
+
+
+def english_segments(pdf: Path) -> dict:
+    """{question number: normalised English text up to the next English question}, from the PDF's text layer.
+    Hindi lines do not match _EN_START (their text layer has no Devanagari), so Hindi blocks only pad a segment.
+    Empty for a scanned paper."""
+    try:
+        text = subprocess.run(["pdftotext", "-layout", str(pdf), "-"], capture_output=True, text=True,
+                              timeout=120).stdout
+    except (OSError, subprocess.SubprocessError):
+        return {}
+    text = _MARGIN_MARKS.sub("", _PAGE_FURNITURE.sub("", text))
+    starts = list(_EN_START.finditer(text))
+    segments = {}
+    for i, m in enumerate(starts):
+        chunk = text[m.start():starts[i + 1].start() if i + 1 < len(starts) else len(text)]
+        segments.setdefault(int(m.group(1)), {"text": _norm(chunk), "or": bool(re.search(r"^\s*OR\s*$", chunk, re.M)),
+                                              "vi": "visually impaired" in chunk.lower()})
+    return segments
+
+
+def _printed_in(q: dict, segment: str) -> bool:
+    """The question's English text is in the segment, followed by its options in the same order (a set that
+    shuffles the options would make the copied answer letter wrong)."""
+    at = segment.find(_norm(q["en"]["text"]))
+    if at < 0:
+        return False
+    for option in q["en"].get("options") or []:
+        at = segment.find(_norm(option), at)
+        if at < 0:
+            return False
+    return True
+
+
+def reuse_from_siblings(pdf: Path, out_dir: Path, code: str) -> dict:
+    """{question number in this paper: questions copied from an already-read set of the same exam}.
+
+    A question group (a number with its choices and VI alternative) is copied only if every member's English text
+    and options appear in this paper's segment for one number, and that segment has an OR / a VI note exactly when
+    the group does. A question that names another question number (a VI note, "the map given for Q. No. 9") is
+    never copied: the number may differ in this set. Everything not copied is read by Gemini as usual."""
+    segments = english_segments(pdf)
+    if len(segments) < 10:
+        return {}
+    groups = {}
+    for f in sorted(out_dir.glob("*.json")):
+        if f.name.endswith(".partial.json") or f.stem == code.replace("/", "_"):
+            continue
+        for q in json.loads(f.read_text()).get("questions", []):
+            n = int(re.match(r"\s*(\d+)", q["question_number"]).group(1))
+            groups.setdefault((f.stem, n), []).append(q)
+    copied = {}
+    for (_, n_src), group in groups.items():
+        texts = [((q.get("en") or {}).get("text") or "") + " ".join((q.get("en") or {}).get("options") or [])
+                 for q in group]
+        if any(_REFERS_TO_A_NUMBER.search(t) or len(_norm(t)) < 20 for t in texts):
+            continue
+        has_or = any("(a)" in q["question_number"] for q in group)
+        has_vi = any("VI" in q["question_number"] for q in group)
+        for n, seg in segments.items():
+            if n in copied or seg["or"] != has_or or seg["vi"] != has_vi:
+                continue
+            if all(_printed_in(q, seg["text"]) for q in group):
+                copied[n] = [dict(q, question_number=re.sub(r"^\s*\d+", str(n), q["question_number"]))
+                             for q in group]
+                break
+    return copied
+
+
+def number_order(q: dict) -> tuple:
+    m = re.match(r"\s*(\d+)(.*)", str(q.get("question_number", "")))
+    return (int(m.group(1)), m.group(2)) if m else (999, "")
+
+
+def number_batches(numbers: list, size: int = 5) -> list:
+    """Questions still to read, a few per call."""
+    return [numbers[i:i + size] for i in range(0, len(numbers), size)]
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("pdfs", nargs="+", type=Path)
@@ -249,6 +453,9 @@ def main() -> None:
     ap.add_argument("--year", type=int, required=True)
     ap.add_argument("--exam", default="CBSE")
     ap.add_argument("--force", action="store_true", help="overwrite an existing JSON")
+    ap.add_argument("--reuse", action="store_true",
+                    help="copy questions already read from a sibling set (matched on the English text layer) and "
+                         "send only the rest to Gemini: far fewer calls when the daily quota is small")
     ap.add_argument("--ranges", help="question ranges per call, e.g. 1-8,9-16,17-22,23-26,27-34 (smaller ranges "
                                      "help when Gemini keeps blocking a reply with finishReason RECITATION)")
     args = ap.parse_args()
@@ -261,10 +468,13 @@ def main() -> None:
         raise SystemExit("Set PYQ_GEMINI_API_KEYS (or the rotation keys GEMINI_API_KEY_2…) in .env")
     models = [m.strip() for m in os.getenv("CONTEST_IMPORT_MODELS", "gemini-3-flash-preview,gemini-3.8-flash")
               .split(",") if m.strip()]
-    out_dir = DATA_DIR / f"{args.subject.lower()}_{args.class_grade}_{args.year}"
+    out_dir = DATA_DIR / f"{args.subject.lower().replace(' ', '_')}_{args.class_grade}_{args.year}"
     out_dir.mkdir(parents=True, exist_ok=True)
-    body_schema = schema(list(chapters))
-    ranges = [tuple(int(n) for n in r.split("-")) for r in args.ranges.split(",")] if args.ranges else RANGES
+    paper = PAPERS[(args.subject.lower(), args.class_grade)]
+    body_schema = schema(list(chapters), paper["parts"])
+    ranges = ([tuple(int(n) for n in r.split("-")) for r in args.ranges.split(",")] if args.ranges
+              else paper["ranges"])
+    level = f"Class {args.class_grade}"
 
     for pdf in args.pdfs:
         code = paper_code(pdf)
@@ -277,20 +487,35 @@ def main() -> None:
         partial = out.with_suffix(".partial.json")
         done = json.loads(partial.read_text()) if partial.exists() else {}
         questions, seen = [], set()
-        for first, last in ranges:
-            if f"{first}-{last}" in done:
-                questions.extend(in_range(done[f"{first}-{last}"], first, last, seen))
-                print(f"{code} Q{first}-{last}: kept from an earlier run")
+        calls = [(first, last, None) for first, last in ranges]
+        if args.reuse:
+            copied = reuse_from_siblings(pdf, out_dir, code)
+            for n in sorted(copied):
+                questions.extend(in_range(copied[n], n, n, seen))
+            last_number = max(last for _, last in ranges)
+            rest = [n for n in range(1, last_number + 1) if n not in copied]
+            calls = [(b[0], b[-1], b) for b in number_batches(rest)]
+            print(f"{code}: {len(copied)} of {last_number} numbers copied from sibling sets; "
+                  f"{len(rest)} left for Gemini in {len(calls)} calls", flush=True)
+        for first, last, only in calls:
+            label = ",".join(map(str, only)) if only else f"{first}-{last}"
+            if label in done:
+                questions.extend(in_range(done[label], first, last, seen, set(only or [])))
+                print(f"{code} Q{label}: kept from an earlier run")
                 continue
             t = time.time()
-            reply = call_gemini(pdf_b64, prompt(first, last, chapters), body_schema, models, keys)
+            text = prompt(first, last, chapters, paper["rules"], level, only)
+            reply = call_gemini(pdf_b64, text, body_schema, models, keys, paper.get("max_tokens", 60000))
             got = reply.get("questions") or []
-            kept = in_range(got, first, last, seen)
-            print(f"{code} Q{first}-{last}: {len(kept)} questions in {time.time() - t:.0f}s"
-                  + (f" ({len(got) - len(kept)} outside the range dropped)" if len(got) > len(kept) else ""))
+            kept = in_range(got, first, last, seen, set(only or []))
+            print(f"{code} Q{label}: {len(kept)} questions in {time.time() - t:.0f}s"
+                  + (f" ({len(got) - len(kept)} outside the range dropped)" if len(got) > len(kept) else ""),
+                  flush=True)
             questions.extend(kept)
-            done[f"{first}-{last}"] = kept
+            done[label] = kept
             partial.write_text(json.dumps(done, ensure_ascii=False))
+        if args.reuse:  # copied and read questions come in two batches: put them back in paper order
+            questions.sort(key=number_order)
         out.write_text(json.dumps({
             "exam": args.exam, "year": args.year, "subject": args.subject, "class_grade": args.class_grade,
             "paper": code, "source_pdf": pdf.name, "questions": questions,

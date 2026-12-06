@@ -197,6 +197,21 @@ def test_loader_rejects_escaped_line_breaks():
     assert errors == []
 
 
+def test_loader_stores_social_science_under_each_section_subject():
+    paper = dict(_paper("32/4/1", [_q("1", "Who unified Germany?", chapter="The Rise of Nationalism in Europe"),
+                                   _q("10", "Which soil?", part="B", chapter="Resources and Development"),
+                                   _q("20", "Federal?", part="C", chapter="Federalism"),
+                                   _q("29", "Which sector?", part="D", chapter="SECTORS OF THE INDIAN ECONOMY")]),
+                 subject="Social Science", class_grade="10")
+    rows, errors = pyq_load.build_rows([paper])
+    assert errors == []
+    assert [r["subject"] for r in rows if r["language"] == "en"] == ["History", "Geography", "Political Science",
+                                                                       "Economics"]
+    paper["questions"][1]["chapter"] = "Federalism"  # a Political Science chapter in the Geography section
+    _, errors = pyq_load.build_rows([paper])
+    assert errors == ["32/4/1 Q10 (B): chapter 'Federalism' is not a Geography chapter, but section B is"]
+
+
 def test_loader_rejects_a_number_twice_in_one_paper():
     _, errors = pyq_load.build_rows([_paper("67/1/1", [_q("27", "First one?", part="B-I"),
                                                        _q("27", "Second one?", part="B-I"),
@@ -396,3 +411,17 @@ def test_extractor_drops_a_key_without_prepaid_credit(monkeypatch):
     assert pyq_extract.call_gemini("pdf", "prompt", {}, ["m1", "m2"], ["k1", "k2"]) == {"questions": []}
     assert calls == [("k1", "m1"), ("k2", "m1")]
     assert pyq_extract._SPENT == {(0, "m1"), (0, "m2")}  # no model is tried on that key again
+
+
+def test_extractor_copies_a_sibling_question_only_with_its_options_in_printed_order():
+    import pyq_extract
+    q = {"question_number": "4", "en": {"text": "Which crop grows well in hot and humid climate ?",
+                                        "options": ["Sugarcane", "Peas", "Wheat", "Gram"]}}
+    printed = pyq_extract._norm("15. Which crop grows well in hot and humid climate ? (A) Sugarcane (B) Peas "
+                                "(C) Wheat (D) Gram")
+    shuffled = pyq_extract._norm("15. Which crop grows well in hot and humid climate ? (A) Peas (B) Sugarcane "
+                                 "(C) Wheat (D) Gram")
+    assert pyq_extract._printed_in(q, printed)
+    assert not pyq_extract._printed_in(q, shuffled)  # the copied answer letter would be wrong
+    assert pyq_extract.number_batches([3, 7, 8, 9, 12, 20, 21], 5) == [[3, 7, 8, 9, 12], [20, 21]]
+    assert pyq_extract.prompt(3, 21, {}, only=[3, 7, 21]).count("Return only the questions numbered 3, 7, 21") == 1
