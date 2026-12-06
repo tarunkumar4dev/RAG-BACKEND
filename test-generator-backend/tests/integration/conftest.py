@@ -33,8 +33,13 @@ FILES = [TESTS / "00_supabase_stub.sql", TESTS / "01_baseline_from_audit.sql",
                              "12_copy_checker.sql", "17_check_copies_student_scope.sql", "18_upload_flow.sql"))]
 # 19+ (retry_checks, link pages, 22 drops the baseline's legacy submissions_status_check …): every numbered
 # migration after 18, in order, like on live
+# Migrations for other features whose tables (ncert_questions, contests, coins, plans …) the stub doesn't have:
+# they don't touch the checker, so they are left out instead of failing the whole setup.
+UNRELATED = ("19_ncert_", "27_public_write_lockdown", "28_contest_", "29_contest_", "30_practice_", "31_practice_",
+             "32_quota_", "40_teaching_assignment_")
 FILES += sorted((f for f in MIG.glob("[0-9][0-9]_*.sql")
-                 if int(f.name[:2]) > 18 and "rollback" not in f.name.lower()), key=lambda f: f.name)
+                 if int(f.name[:2]) > 18 and "rollback" not in f.name.lower() and not f.name.startswith(UNRELATED)),
+                key=lambda f: f.name)
 PSQL = pathlib.Path(pgserver.__file__).parent / "pginstall" / "bin" / "psql"
 
 # fixtures of 18_upload_flow_test.sql (institute I1, teacher T1, batch B1, students S1/S2, assignments A1..A12)
