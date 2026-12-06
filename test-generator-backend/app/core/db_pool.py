@@ -3,7 +3,7 @@ app/core/db_pool.py — Thread-safe PostgreSQL connection pooling with proxy clo
 """
 import os
 import logging
-from urllib.parse import urlparse, unquote, parse_qs
+from urllib.parse import unquote, parse_qs
 import psycopg2
 from psycopg2.pool import ThreadedConnectionPool
 from dotenv import load_dotenv
@@ -30,28 +30,42 @@ def config_error():
 def _parse_db_url(db_url: str) -> dict:
     """Parse a postgres:// URI into keyword args for psycopg2.
 
-    Python's urlparse splits userinfo at the LAST '@', so passwords
-    containing '@' (common in Supabase-generated credentials) are
-    handled correctly — unlike libpq which splits at the FIRST '@'
-    and chokes on the corrupted hostname.
+    Parsed by hand, NOT with urlparse/libpq, because Supabase passwords
+    routinely contain URI-significant characters ('@', '/', ':') that are
+    not percent-encoded in the DATABASE_URL. urlparse treats a '/' in the
+    password as the start of the path and a stray '@' splits the host
+    wrong — so the username ('postgres.<ref>') ends up used as the host
+    and DNS fails. Here the userinfo is split from the host at the LAST
+    '@', and the password is everything after the first ':' in the
+    userinfo, so those characters survive verbatim. Percent-encoded
+    values still decode via unquote.
     """
-    parsed = urlparse(db_url)
+    rest = db_url.split("://", 1)[1]
+    query = ""
+    if "?" in rest:
+        rest, query = rest.split("?", 1)
+    if "@" not in rest:
+        raise ValueError("DATABASE_URL has no '@' separating credentials from host")
+    userinfo, hostinfo = rest.rsplit("@", 1)
+    user, _, password = userinfo.partition(":")
+    hostport, _, dbname = hostinfo.partition("/")
+    host, _, port = hostport.rpartition(":")
+    if not host:                       # no ':' in hostport → it was all host
+        host, port = port, ""
+
     kwargs: dict = {"sslmode": "require", "connect_timeout": 10}
-    if parsed.hostname:
-        kwargs["host"] = parsed.hostname
-    try:
-        if parsed.port:
-            kwargs["port"] = parsed.port
-    except ValueError:
-        pass
-    if parsed.username:
-        kwargs["user"] = unquote(parsed.username)
-    if parsed.password:
-        kwargs["password"] = unquote(parsed.password)
-    dbname = parsed.path.lstrip("/")
-    if dbname:
-        kwargs["dbname"] = dbname
-    for k, v in parse_qs(parsed.query).items():
+    if host:
+        kwargs["host"] = host
+    if port:
+        if not port.isdigit():
+            raise ValueError(f"DATABASE_URL port is not numeric: {port!r}")
+        kwargs["port"] = int(port)
+    if user:
+        kwargs["user"] = unquote(user)
+    if password:
+        kwargs["password"] = unquote(password)
+    kwargs["dbname"] = unquote(dbname) if dbname else "postgres"
+    for k, v in parse_qs(query).items():
         if k not in kwargs:
             kwargs[k] = v[0]
     logger.info("DB URI parsed: host=%s port=%s user=%s dbname=%s",
