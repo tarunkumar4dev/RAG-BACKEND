@@ -1,5 +1,6 @@
 """
-Checker job worker (checker-v4 G2) for copies students upload through an assignment link.
+Checker job worker (checker-v4 G2) for copies students upload through an assignment link, and (46) for the
+teacher's own "Check Copies" sessions.
 Contract: docs/upload-flow-api.md §4 · queue + triggers: 18_upload_flow.sql (applied on live).
 
 One kick (POST /internal/jobs/run, from pg_net on insert or the pg_cron sweep every minute) = one run():
@@ -15,6 +16,12 @@ Job kinds
                                More than CHUNK_MAX_PAGES pages → the pages are split into chunk jobs and this job
                                waits (queued, its retry given back) until they are all done, then merges them.
   check (checkpoint.parent)    one chunk of a long copy (submission_id null, so the state triggers ignore it).
+  check (stage 'rubric', no    the marking scheme of a Check Copies session (46_check_copies_background.sql,
+         assignment_id)        request_check_rubric): from the saved test (no AI) or the paper + key photos in
+                               answer-sheets. Copies of the session wait for it like assignment copies do.
+  check (sheet_id, no          one copy of a Check Copies session (enqueue_check_sheets): pages from answer-sheets
+         submission)           under <teacher>/<session>/, graded in one go (max MAX_PAGES pages), saved like the
+                               copy-checker route did. The teacher may close the page: nothing runs in the browser.
   retention                    hourly: unattached uploads → deleted through the Storage API.
 
 Rules
@@ -92,7 +99,20 @@ MSG = {
     "CALL_CAP": "AI call limit reached for this copy. Please check it manually.",
     "SCHEMA": "Copy data is incomplete; it cannot be checked.",
     "RUBRIC_FAILED": "Marking scheme could not be built ({why}). Attach the answer key again to retry.",
+    # Check Copies sessions (46)
+    "SCHEME_FAILED": "Marking scheme not ready: {why} Retry the marking scheme and this copy is checked again.",
+    "TEST_MISSING": "Test not found in your Test History.",
+    "TEST_NO_QUESTIONS": "This test's answers were not saved. Start a new check with a photo of the paper.",
+    "QP_MISSING": "Upload the question paper first.",
+    "PAPER_UNREADABLE": "Could not read the question paper. Check that the photos are clear and try again.",
+    "PAPER_FILE_MISSING": "A photo of the question paper or answer key is missing. Start a new check.",
+    "PAGE_MISSING": "A page photo of this copy is missing. Add it again.",
+    "NO_PAGES": "Add at least one page photo first.",
+    "TOO_MANY_PAGES": "Too many pages in one copy (max {max}).",
+    "FILE_TOO_LARGE": "A photo is too large (max 20 MB).",
 }
+SHEET_EXTENSIONS = {".pdf", ".png", ".jpg", ".jpeg", ".webp"}
+SHEET_FILE_MAX_BYTES = 20 * 1024 * 1024
 _WHY = {"GEMINI_429": "AI busy", "GEMINI_5XX": "AI down", "TIMEOUT": "time limit", "UNKNOWN": "error",
         "GEMINI_CONFIG": "AI not available",
         "KEY_MISSING": "key unreadable", "CALL_CAP": "AI call limit"}
@@ -164,7 +184,11 @@ class JobWorker:
         self._deadline = time.monotonic() + self.budget_s
         stats = {"jobs": 0, "paused_budget": False}
         self.alert_stale()
-        while self.budget_s - (self.clock() - start) > MIN_LEFT_TO_CLAIM_S:
+        out_of_time = False
+        while True:
+            if self.budget_s - (self.clock() - start) <= MIN_LEFT_TO_CLAIM_S:
+                out_of_time = True
+                break
             if self.over_budget():
                 stats["paused_budget"] = True
                 break
@@ -173,7 +197,20 @@ class JobWorker:
                 break
             stats["jobs"] += 1
             self.handle(job)
+        if out_of_time and stats["jobs"]:
+            self._chain()
         return stats
+
+    def _chain(self) -> None:
+        """This run is out of time but jobs may be due (a class of copies woken by its scheme): start the next run
+        now instead of waiting up to a minute for the sweep. The claim still caps how many run at once."""
+        kick = getattr(self.store, "kick_if_due", None)
+        if kick is None:
+            return
+        try:
+            kick()
+        except Exception as e:
+            logger.warning(f"[jobs] chain kick failed: {type(e).__name__}")
 
     def over_budget(self) -> bool:
         spent = self.store.spend_since(day_start_ist())
@@ -200,7 +237,8 @@ class JobWorker:
     def _job_kind(job: dict) -> str:
         cp = job.get("checkpoint") or {}
         return ("rubric" if cp.get("stage") == "rubric" else "chunk" if cp.get("parent")
-                else "copy" if job.get("submission_id") else job.get("kind") or "unknown")
+                else "copy" if job.get("submission_id") or (job.get("kind") == "check" and job.get("sheet_id"))
+                else job.get("kind") or "unknown")
 
     def _emit(self, job: dict, ok: bool, usage: Optional[dict] = None, error_code: Optional[str] = None) -> None:
         kind = self._job_kind(job)
@@ -232,10 +270,14 @@ class JobWorker:
                     self._retention(job)
                 elif job["kind"] == "check" and job.get("submission_id"):
                     self._copy(job)
-                elif job["kind"] == "check" and cp.get("stage") == "rubric":
+                elif job["kind"] == "check" and cp.get("stage") == "rubric" and cp.get("assignment_id"):
                     self._rubric_job(job)
+                elif job["kind"] == "check" and cp.get("stage") == "rubric":
+                    self._session_rubric_job(job)
                 elif job["kind"] == "check" and cp.get("parent"):
                     self._chunk(job)
+                elif job["kind"] == "check" and job.get("sheet_id"):
+                    self._direct_copy(job)
                 else:
                     raise JobError("SCHEMA", MSG["SCHEMA"])
         except Exception as e:
@@ -305,7 +347,7 @@ class JobWorker:
         self._emit(job, ok=False, usage=usage, error_code=code)
         if row.get("state") == "queued" and retry_after:
             self.store.not_before(job["id"], retry_after)
-        if row.get("state") == "failed" and job.get("sheet_id") and job.get("submission_id"):
+        if row.get("state") == "failed" and job.get("sheet_id") and self._job_kind(job) == "copy":
             self.store.mark_sheet_failed(job["sheet_id"], message)
         if (job.get("checkpoint") or {}).get("parent") and row.get("state") == "failed":
             self._wake_parent(job["checkpoint"]["parent"])
@@ -525,6 +567,204 @@ class JobWorker:
         if data is None:
             raise JobError("KEY_MISSING", MSG["KEY_UNREADABLE"], final=True)
         return _write_temp(data, ext, "rub_")
+
+    # ── Check Copies sessions (46): the teacher's own copies, no assignment ──
+    def _session_rubric_job(self, job: dict) -> None:
+        session = self.store.row("check_sessions", job["session_id"])
+        if not session or session.get("assignment_id") or str(session.get("teacher_id")) != str(job["teacher_id"]):
+            raise JobError("SCHEMA", MSG["SCHEMA"])
+        if session.get("rubric_status") == "ready" and session.get("rubric"):
+            self.store.finish(job["id"], True, usage=job.get("usage"))
+            self._wake_session(session["id"])
+            return
+        self.store.rubric_building(session["id"])
+        prior = session.get("rubric") or {}
+        temps, used_ai = [], False
+        try:
+            if session.get("source") == "test":
+                with self._stage("rubric_test"):
+                    test = self.store.teacher_test(session["test_id"], job["teacher_id"]) if session.get("test_id") else None
+                    if not test:
+                        raise JobError("KEY_MISSING", MSG["TEST_MISSING"], final=True)
+                    questions = self.store.test_questions(test["id"])
+                    if not questions:
+                        raise JobError("KEY_MISSING", MSG["TEST_NO_QUESTIONS"], final=True)
+                    rubric = svc.rubric_from_test_fast(test, questions)      # no AI call
+            else:
+                folder = f"{job['teacher_id']}/{session['id']}/"
+                with self._stage("rubric_download"):
+                    qp = [self._sheet_file(p, folder, "qp_", MSG["PAPER_FILE_MISSING"], temps)
+                          for p in (session.get("qp_paths") or [])[:preprocess.MAX_PAGES]]
+                    key = [self._sheet_file(p, folder, "key_", MSG["PAPER_FILE_MISSING"], temps)
+                           for p in (session.get("key_paths") or [])[:preprocess.MAX_PAGES]]
+                if not qp:
+                    raise JobError("KEY_MISSING", MSG["QP_MISSING"], final=True)
+                used_ai = True
+                with self._stage("rubric_gemini"), svc.call_settings(timeout_s=RUBRIC_CALL_TIMEOUT_S):
+                    with svc.usage_meter() as meter:
+                        try:
+                            rubric = svc.build_rubric(qp, key or None)
+                        finally:
+                            self._run_usage = add_usage(self._run_usage, meter.as_dict())
+        except JobError:
+            raise
+        except Exception as e:
+            if isinstance(e, ValueError):            # the paper itself could not be read: retrying won't help
+                logger.warning(f"[jobs] {self._job_tag} session scheme unreadable: {type(e).__name__}")
+                raise JobError("KEY_MISSING", MSG["PAPER_UNREADABLE"], final=True)
+            raise                                    # Gemini busy / down / timeout → retried by the queue
+        finally:
+            _cleanup(temps)
+        rubric = {k: v for k, v in rubric.items() if not k.startswith("_")}
+        usage = self._usage_with_stages(job)
+        if used_ai:
+            rubric["model"] = self._run_usage.get("model")
+            rubric["fallback_used"] = bool(self._run_usage.get("fallback_used"))
+            rubric["build"] = rubric_build_record(usage, prior.get("build"), "job")
+        elif prior.get("build"):                     # rebuilt from the saved test: keep what earlier builds cost
+            rubric["build"] = prior["build"]
+        self.store.save_rubric(session["id"], rubric)
+        self.store.finish(job["id"], True, usage=usage)
+        if used_ai:
+            self._emit(job, ok=True, usage=usage)
+        woken = self._wake_session(session["id"])
+        logger.info(f"[jobs] {self._job_tag} session scheme ready: {rubric.get('total_questions')} questions, "
+                    f"{rubric.get('total_marks')} marks; {woken} waiting copies woken")
+
+    def _wake_session(self, session_id: str) -> int:
+        woken = self.store.wake_copies(session_id)
+        if woken:
+            try:
+                self.store.kick(min(woken, MAX_RUNNING_JOBS))
+            except Exception as e:      # the sweep starts them within a minute anyway
+                logger.warning(f"[jobs] kick after scheme failed: {type(e).__name__}")
+        return woken
+
+    def _session_rubric_for_copy(self, job: dict, sheet: dict, session: dict) -> Optional[dict]:
+        """The session's ready scheme, or None after parking the copy (scheme job queued / running: no retry used)
+        or failing it with the scheme's reason (scheme job failed: the teacher's Retry on the scheme re-opens it)."""
+        if session.get("rubric_status") == "ready" and session.get("rubric"):
+            return session["rubric"]
+        rj = self.store.session_rubric_job(session["id"])
+        if rj and rj.get("state") in ("failed", "cancelled"):
+            why = (session.get("rubric_error") or rj.get("error") or "it could not be prepared.").strip()
+            message = MSG["SCHEME_FAILED"].format(why=why if why.endswith(".") else why + ".")
+            self.store.finish(job["id"], False, "KEY_MISSING", message)
+            self.store.mark_sheet_failed(sheet["id"], message)
+            logger.info(f"[jobs] {self._job_tag} session scheme failed → copy failed (KEY_MISSING)")
+            return None
+        if not rj or rj.get("state") == "done":     # no scheme job yet (older check) or its scheme is gone
+            rj = self.store.ensure_session_rubric_job(session)
+        self.store.requeue_unchanged(job["id"], RUBRIC_WAIT_S)
+        logger.info(f"[jobs] {self._job_tag} copy waits for session scheme ({(rj or {}).get('state')})")
+        return None
+
+    def _direct_copy(self, job: dict) -> None:
+        cp = job.get("checkpoint") or {}
+        if cp.get("graded"):           # marks already stored by an earlier run: never grade twice
+            self.store.finish(job["id"], True, usage=job.get("usage"))
+            return
+        sheet = self.store.row("check_sheets", job["sheet_id"])
+        session = self.store.row("check_sessions", job["session_id"])
+        if (not sheet or not session or sheet.get("submission_id") or session.get("assignment_id")
+                or str(sheet.get("session_id")) != str(session["id"])
+                or str(sheet.get("teacher_id")) != str(job["teacher_id"])):
+            raise JobError("SCHEMA", MSG["SCHEMA"])
+        if sheet.get("status") == "approved":       # approved meanwhile: the teacher's marks stay
+            self.store.finish(job["id"], True, usage=job.get("usage"))
+            return
+
+        used = self.store.checks_today(job["teacher_id"], day_start_ist(), job["id"])
+        if used >= self.daily_limit:
+            self.store.finish(job["id"], False, "QUOTA", MSG["QUOTA"].format(limit=self.daily_limit))
+            logger.info(f"[jobs] teacher {str(job['teacher_id'])[:8]} at daily limit ({used}/{self.daily_limit})")
+            return
+        rubric = self._session_rubric_for_copy(job, sheet, session)
+        if rubric is None:
+            return
+        pages = sheet.get("pages") or []
+        if not pages:
+            raise JobError("BAD_FILE", MSG["NO_PAGES"])
+        if len(pages) > preprocess.MAX_PAGES:
+            raise JobError("BAD_FILE", MSG["TOO_MANY_PAGES"].format(max=preprocess.MAX_PAGES))
+        self.store.mark_sheet_checking(sheet["id"])
+
+        folder = f"{job['teacher_id']}/{session['id']}/"
+        temps: list = []
+        try:
+            with self._stage("download"):
+                for i, path in enumerate(pages):
+                    self._sheet_file(path, folder, f"p{i}_", MSG["PAGE_MISSING"], temps)
+            t0 = time.time()
+            strictness = session.get("strictness") or "medium"
+            result, ordered, gusage = self._grade(temps, rubric, strictness)
+            with self._stage("save_pages"):
+                result["norm_pages"] = self._save_pages(job, ordered, "p", 0)
+            result["usage"] = gusage
+            meta = {"pages": gusage.get("pages"), "grade_time_s": round(time.time() - t0, 2), "chunks": 1}
+            with self._stage("save"):
+                self._save_direct(job, sheet, session, rubric, result, meta, strictness)
+        finally:
+            _cleanup(temps)
+
+    def _sheet_file(self, path: str, folder: str, prefix: str, missing_msg: str, temps: list) -> str:
+        """One file of a Check Copies session from the private answer-sheets bucket, only from the teacher's own
+        session folder (paths come from the row, never from a request) → temp file (added to `temps`)."""
+        path = str(path or "")
+        ext = os.path.splitext(path)[1].lower()
+        if not path.startswith(folder) or ".." in path.split("/") or ext not in SHEET_EXTENSIONS:
+            raise JobError("SCHEMA", MSG["SCHEMA"])
+        data = self.storage.download(SHEETS_BUCKET, path)
+        if data is None:
+            raise JobError("BAD_FILE", missing_msg)
+        if len(data) > SHEET_FILE_MAX_BYTES:
+            raise JobError("BAD_FILE", MSG["FILE_TOO_LARGE"])
+        tmp = _write_temp(data, ext, prefix)
+        temps.append(tmp)
+        return tmp
+
+    def _save_direct(self, job, sheet, session, rubric, result, meta, strictness) -> None:
+        grade_usage = result.get("usage") or {}
+        graded_by = sorted(set(grade_usage.get("models") or []) |
+                           ({grade_usage["model"]} if grade_usage.get("model") else set()))
+        fallback = [m for m in graded_by if m not in (svc.CHECKER_MODEL, "mock")]
+        if rubric.get("fallback_used") and rubric.get("model"):
+            fallback.append(f"{rubric['model']} (marking scheme)")
+        if grade_usage.get("fallback_used") or fallback:      # never silent: the teacher sees which model marked it
+            result["sheet_flags"] = (result.get("sheet_flags") or []) + [{
+                "code": "FALLBACK_MODEL", "page": None,
+                "message": f"Checked with a backup AI model ({', '.join(fallback) or 'unknown'}), "
+                           f"not {svc.CHECKER_MODEL}. Please check the marks."}]
+        reasons, confidence, by_q = portal_result.review(result, rubric)
+        model = (next((m for m in graded_by if m != svc.CHECKER_MODEL), None) or self._run_usage.get("model")
+                 or (job.get("usage") or {}).get("model") or svc.CHECKER_MODEL)
+        compact = _compact(result)
+        compact["review"] = {"reasons": reasons, "by_question": by_q}
+        compact["meta"] = {**meta, "model_version": model, "strictness": strictness,
+                           "models": {"rubric": rubric.get("model"), "grade": graded_by},
+                           "primary_model": svc.CHECKER_MODEL}
+        total = float(result.get("total_marks_awarded") or 0)
+        max_marks = float(result.get("max_marks") or 0)
+        fields = {"ai_result": compact, "ai_marks": total, "max_marks": max_marks, "needs_review_reasons": reasons,
+                  "confidence": confidence, "model_version": model}
+        audit = {     # = one check in the teacher's daily count, like the copy-checker route's row
+            "teacher_id": job["teacher_id"], "student_name": sheet.get("student_name"),
+            "student_class": session.get("class_grade"), "student_roll": sheet.get("roll_no"),
+            "subject": (session.get("subject") or session.get("title") or "")[:100] or None,
+            "class_grade": session.get("class_grade"), "qp_filename": (session.get("title") or "")[:255],
+            "ss_filename": f"{meta.get('pages')} page(s)", "is_valid": True, "total_obtained": total,
+            "max_marks": max_marks, "percentage": round(total / max_marks * 100, 1) if max_marks else 0,
+            "needs_review_count": int(result.get("needs_review_count") or 0), "strictness": strictness,
+            "overall_remarks": (result.get("overall_remarks") or "")[:2000], "result_json": compact,
+            "assignment_id": None, "submission_id": None, "check_sheet_id": sheet["id"],
+        }
+        usage = self._usage_with_stages(job)
+        self.store.save_result(job["id"], sheet["id"], fields, audit, {**(job.get("checkpoint") or {}), "graded": True})
+        self.store.finish(job["id"], True, usage=usage)
+        self._emit(job, ok=True, usage=usage)
+        logger.info(f"[jobs] check-copies copy {str(sheet['id'])[:8]} ({mask_name(sheet.get('student_name'))}) "
+                    f"checked: {total:g}/{max_marks:g}, review={reasons or 'none'}, model={model}, "
+                    f"est ₹{usage.get('est_cost_inr', 0):.2f}")
 
     # ── save ─────────────────────────────────────────────────────────
     def _save(self, job, sheet, sub, session, key, rubric, result, flags, meta) -> None:

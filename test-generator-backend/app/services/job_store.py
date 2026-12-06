@@ -18,6 +18,13 @@ from psycopg2.extras import Json
 from app.routers.smart_assignment_router import NOT_A_CHECK_TYPES
 
 
+# A job that checks one whole copy: an assignment-link attempt (submission_id set) or a Check Copies copy
+# (46_check_copies_background: sheet_id set, no submission). Not a marking-scheme job, not a chunk of a long copy.
+COPY_JOB_SQL = """(submission_id is not null
+                   or (sheet_id is not null and coalesce(checkpoint ->> 'stage', '') <> 'rubric'
+                       and not coalesce(checkpoint ? 'parent', false)))"""
+
+
 def _raw(conn):
     return getattr(conn, "_conn", conn)      # db_pool wraps connections in a proxy
 
@@ -192,9 +199,9 @@ class JobStore:
     def wake_copies(self, session_id: str) -> int:
         """Copies parked while their rubric was being built → due now (picked up by this run or the next sweep)."""
         with self._cur() as cur:
-            cur.execute("""update public.check_jobs set next_run_at = now(), updated_at = now()
-                            where session_id = %s and kind = 'check' and submission_id is not null and state = 'queued'
-                              and next_run_at > now()""", (session_id,))
+            cur.execute(f"""update public.check_jobs set next_run_at = now(), updated_at = now()
+                             where session_id = %s and kind = 'check' and {COPY_JOB_SQL} and state = 'queued'
+                               and next_run_at > now()""", (session_id,))
             return cur.rowcount
 
     def requeue_waiting_key(self, assignment_id: str) -> int:
@@ -232,6 +239,49 @@ class JobStore:
         with self._cur() as cur:
             cur.execute("update public.check_sessions set rubric_status = 'failed', rubric_error = %s, updated_at = now()"
                         " where id = %s", (message[:300], session_id))
+
+    # ── Check Copies sessions (46_check_copies_background.sql): scheme job key srubric:<session> ──
+    def session_rubric_job(self, session_id: str) -> Optional[dict]:
+        return self._one("select row_to_json(j) from public.check_jobs j where idempotency_key = %s",
+                         (f"srubric:{session_id}",))
+
+    def ensure_session_rubric_job(self, session: dict) -> Optional[dict]:
+        """The scheme job of a Check Copies session (same key as request_check_rubric): created when missing, a
+        'done' one opened again (its scheme is gone); a failed one stays failed (the teacher retries it)."""
+        with self._cur() as cur:
+            cur.execute("""insert into public.check_jobs (kind, teacher_id, session_id, idempotency_key, checkpoint)
+                           values ('check', %s, %s, %s, %s)
+                           on conflict (idempotency_key) do update
+                              set state = 'queued', retries = 0, next_run_at = now(), locked_at = null,
+                                  finished_at = null, last_error_code = null, error = null, updated_at = now()
+                            where check_jobs.state = 'done'""",
+                        (session["teacher_id"], session["id"], f"srubric:{session['id']}",
+                         Json({"stage": "rubric", "source": "session"})))
+            cur.execute("update public.check_sessions set rubric_status = 'building', rubric_error = null,"
+                        " updated_at = now() where id = %s and rubric_status <> 'ready'", (session["id"],))
+        return self.session_rubric_job(session["id"])
+
+    def teacher_test(self, test_id: str, teacher_id: str) -> Optional[dict]:
+        """A saved test of this teacher (Test History), the same row the copy-checker route reads."""
+        return self._one("select row_to_json(t) from public.tests t where id = %s and teacher_id = %s",
+                         (test_id, teacher_id))
+
+    def test_questions(self, test_id: str) -> list:
+        return self._all("select row_to_json(q) from public.questions q where test_id = %s order by q.position",
+                         (test_id,))
+
+    def kick(self, times: int = 1) -> None:
+        """More worker runs now (pg_net; a no-op without it): copies woken together start in parallel."""
+        if times <= 0:
+            return
+        with self._cur() as cur:
+            cur.execute("select count(*) from (select public.a4_checker_kick() from generate_series(1, %s)) k",
+                        (int(times),))
+
+    def kick_if_due(self) -> None:
+        with self._cur() as cur:
+            cur.execute("select public.a4_checker_kick() where exists (select 1 from public.check_jobs"
+                        " where state = 'queued' and next_run_at <= now())")
 
     # ── results ───────────────────────────────────────────────────────
     def save_result(self, job_id: str, sheet_id: str, fields: dict, audit: Optional[dict], checkpoint: dict) -> None:
@@ -281,12 +331,12 @@ class JobStore:
     def checks_today(self, teacher_id: str, since, exclude_job_id: str) -> int:
         """AI checks the teacher used today (audit rows; publish / unpublish / override / regrade rows are not
         checks) + copies of theirs being checked right now by other runs (not saved yet)."""
-        return int(self._one("""select (select count(*) from public.smart_assignment_checks
-                                         where teacher_id = %s and created_at >= %s
-                                           and (result_json ->> 'type' is null or result_json ->> 'type' <> all(%s)))
-                                     + (select count(*) from public.check_jobs
-                                         where teacher_id = %s and kind = 'check' and submission_id is not null
-                                           and state = 'running' and id <> %s
+        return int(self._one(f"""select (select count(*) from public.smart_assignment_checks
+                                          where teacher_id = %s and created_at >= %s
+                                            and (result_json ->> 'type' is null or result_json ->> 'type' <> all(%s)))
+                                      + (select count(*) from public.check_jobs
+                                          where teacher_id = %s and kind = 'check' and {COPY_JOB_SQL}
+                                            and state = 'running' and id <> %s
                                            and coalesce(checkpoint ->> 'graded', 'false') <> 'true')""",
                              (teacher_id, since, list(NOT_A_CHECK_TYPES), teacher_id, exclude_job_id)) or 0)
 
