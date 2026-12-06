@@ -33,6 +33,9 @@ from google.genai import types as genai_types
 
 from app.core.config import settings
 from app.services import dedup_gate
+from app.services.rag_service import (
+    ChapterContextMissing, chapters_without_context, chunks_for_chapter, normalize_chapter_key,
+)
 from app.models.test_generator import (
     TestGenerationRequest,
     GeneratedQuestion,
@@ -76,12 +79,43 @@ VALID_BLOOMS = frozenset({
 
 
 def _ch_match(chunk_ch: str, target: str) -> bool:
-    """Check if a chunk's chapter name matches the target chapter name."""
-    a = (chunk_ch or "").upper().strip()
-    b = (target or "").upper().strip()
-    if not a or not b:
-        return False
-    return a == b or (a in b) or (b in a)
+    """Same chapter = EQUAL names after normalisation (case, spaces, punctuation, a leading "Chapter 3:" prefix).
+    Never substring: "Circles" is not "Areas Related to Circles". Requests and chunks carry only the chapter NAME
+    (ncert_chunks has no chapter id; `chapter_order` is per book and is not sent by the frontend)."""
+    a = normalize_chapter_key(chunk_ch)
+    return bool(a) and a == normalize_chapter_key(target)
+
+
+# Chapters that have no NCERT source text by design (the endpoint skips retrieval for them too).
+_SOURCELESS_CHAPTERS = {"english": {"writing skills", "grammar"}}
+
+
+def _is_sourceless_chapter(subject: str, chapter_name: str) -> bool:
+    return (chapter_name or "").lower().strip() in _SOURCELESS_CHAPTERS.get((subject or "").lower(), ())
+
+
+def _own_chapter_chunks(chapter, request, context_chunks):
+    """Source chunks of this chapter ONLY. No chunk of its own -> ChapterContextMissing (never another chapter's text);
+    the one exception is a sourceless chapter (English Grammar / Writing Skills), which gets an empty context."""
+    chunks = chunks_for_chapter(context_chunks, chapter.chapter)
+    if not chunks and not _is_sourceless_chapter(getattr(request, "subject", ""), chapter.chapter):
+        logger.error(f"No source text for chapter '{chapter.chapter}' ({getattr(request, 'subject', '')} "
+                     f"class {getattr(request, 'class_grade', '')}); refusing to build a prompt")
+        raise ChapterContextMissing([chapter.chapter], getattr(request, "subject", ""), getattr(request, "class_grade", ""))
+    return chunks
+
+
+def assert_chapter_context(request, context_chunks, only_with_questions=True):
+    """Call BEFORE the first LLM call: every requested chapter must have at least one chunk of its own.
+    Raises ChapterContextMissing listing ALL chapters without source text."""
+    names = [c.chapter for c in request.chapters
+             if (not only_with_questions or getattr(c, "quantity", 1) > 0)
+             and not _is_sourceless_chapter(getattr(request, "subject", ""), c.chapter)]
+    missing = chapters_without_context(names, context_chunks)
+    if missing:
+        logger.error(f"Chapters without source text: {missing} ({getattr(request, 'subject', '')} "
+                     f"class {getattr(request, 'class_grade', '')}); no LLM call was made")
+        raise ChapterContextMissing(missing, getattr(request, "subject", ""), getattr(request, "class_grade", ""))
 
 
 ASSERTION_REASON_OPTIONS = [
@@ -752,12 +786,7 @@ DATA RULES:
 
 
 def _build_statistics_prompt(chapter, request, context_chunks, count, section_key=None, section_info=None):
-    ch_chunks = [c for c in context_chunks if _ch_match(c.get("chapter", ""), chapter.chapter)]
-    if not ch_chunks:
-        ch_name = chapter.chapter.upper()
-        ch_chunks = [c for c in context_chunks if c.get("chapter", "").upper() == ch_name]
-    if not ch_chunks:
-        ch_chunks = context_chunks[:settings.MAX_CONTEXT_CHUNKS]
+    ch_chunks = _own_chapter_chunks(chapter, request, context_chunks)
 
     ctx = ""
     for i, chunk in enumerate(ch_chunks[:settings.MAX_CONTEXT_CHUNKS], 1):
@@ -1111,12 +1140,7 @@ def _fix_modifier_letters(text: str) -> str:
 
 
 def _build_chapter_prompt(chapter, request, context_chunks, count, section_key=None, section_info=None):
-    ch_chunks = [c for c in context_chunks if _ch_match(c.get("chapter", ""), chapter.chapter)]
-    if not ch_chunks:
-        ch_name = chapter.chapter.upper()
-        ch_chunks = [c for c in context_chunks if c.get("chapter", "").upper() == ch_name]
-    if not ch_chunks:
-        ch_chunks = context_chunks[:settings.MAX_CONTEXT_CHUNKS]
+    ch_chunks = _own_chapter_chunks(chapter, request, context_chunks)
 
     ctx = ""
     for i, chunk in enumerate(ch_chunks[:settings.MAX_CONTEXT_CHUNKS], 1):
@@ -1225,10 +1249,7 @@ Generate EXACTLY {count} unique questions. Return ONLY valid JSON:
 
 
 def _build_accountancy_prompt(chapter, request, context_chunks, count, table_format, section_key=None, section_info=None):
-    ch_name = chapter.chapter.upper()
-    ch_chunks = [c for c in context_chunks if c.get("chapter", "").upper() == ch_name]
-    if not ch_chunks:
-        ch_chunks = context_chunks[:8]
+    ch_chunks = _own_chapter_chunks(chapter, request, context_chunks)
 
     ctx = ""
     for i, chunk in enumerate(ch_chunks[:8], 1):
@@ -1296,10 +1317,7 @@ ACCOUNTANCY_CBSE_TABLE_RULES = """ANSWER TABLE (required whenever the answer con
 
 
 def _build_accountancy_cbse_prompt(chapter, request, context_chunks, count, group_info, part_key, generate_or=False):
-    ch_name = chapter.chapter.upper()
-    ch_chunks = [c for c in context_chunks if c.get("chapter", "").upper() == ch_name]
-    if not ch_chunks:
-        ch_chunks = context_chunks[:settings.MAX_CONTEXT_CHUNKS]
+    ch_chunks = _own_chapter_chunks(chapter, request, context_chunks)
 
     ctx = ""
     for i, chunk in enumerate(ch_chunks[:settings.MAX_CONTEXT_CHUNKS], 1):
@@ -2700,6 +2718,7 @@ def _distribute_chapters_to_sections(chapters):
 
 @_with_paper_stats("cbse")
 def generate_cbse_paper(request, context_chunks, feedback=None):
+    assert_chapter_context(request, context_chunks, only_with_questions=False)
     if not context_chunks:
         raise GenerationError("No NCERT content found.", 404)
 
@@ -2819,6 +2838,7 @@ def _distribute_accountancy_chapters(chapters, pattern):
 
 @_with_paper_stats("cbse-accountancy")
 def generate_cbse_accountancy_paper(request, context_chunks, feedback=None):
+    assert_chapter_context(request, context_chunks, only_with_questions=False)
     if not context_chunks:
         raise GenerationError("No NCERT content for Accountancy.", 404)
 
@@ -2969,6 +2989,7 @@ def generate_questions(request, context_chunks, feedback=None, cbse_pattern: boo
     if cbse_pattern:
         return generate_cbse_paper(request, context_chunks, feedback)
 
+    assert_chapter_context(request, context_chunks)
     if not context_chunks:
         raise GenerationError("No NCERT content found.", 404)
 

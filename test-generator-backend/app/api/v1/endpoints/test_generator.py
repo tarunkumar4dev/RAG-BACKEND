@@ -12,7 +12,7 @@ v3.3 changes (SECURITY):
 """
 
 from fastapi import APIRouter, Depends, Header, HTTPException
-from fastapi.responses import Response
+from fastapi.responses import JSONResponse, Response
 from pydantic import BaseModel, ConfigDict, Field
 from typing import List, Optional
 import re
@@ -36,7 +36,7 @@ from app.services.test_generator_service import generate_test, handle_feedback, 
 from app.core.usage_log import log_usage
 from app.api.v1.endpoints.chat import _SlidingWindow
 from starlette.concurrency import run_in_threadpool
-from app.services.rag_service import retrieve_context
+from app.services.rag_service import retrieve_context, ChapterContextMissing
 from app.services.ncert_dedupe import dedupe_ncert_rows
 from app.services import ncert_library
 from app.services.ncert_options import decode_options, strip_option_labels
@@ -650,6 +650,13 @@ async def generate_from_frontend(req: FrontendGenerateRequest, user: AuthUser = 
             release(rsv)
         _log_failed_paper(stats, req, ai_usage)
         raise
+    except ChapterContextMissing as e:
+        # Raised before any LLM call: a requested chapter has no source text. Quota released, nothing was generated.
+        if rsv is not None:
+            release(rsv)
+        _log_failed_paper(stats, req, ai_usage)
+        logger.error(f"Frontend generate refused: no source text for {e.chapters} ({req.subject} {req.classGrade})")
+        return JSONResponse(status_code=422, content=e.to_body())
     except ValueError as e:
         if rsv is not None:
             release(rsv)
@@ -1307,6 +1314,11 @@ async def generate(request: TestGenerationRequest, user: AuthUser = Depends(requ
         if rsv is not None:
             release(rsv)
         raise
+    except ChapterContextMissing as e:
+        if rsv is not None:
+            release(rsv)
+        logger.error(f"Generate refused: no source text for {e.chapters}")
+        return JSONResponse(status_code=422, content=e.to_body())
     except ValueError as e:
         if rsv is not None:
             release(rsv)
