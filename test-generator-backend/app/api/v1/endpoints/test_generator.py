@@ -38,7 +38,7 @@ from app.api.v1.endpoints.chat import _SlidingWindow
 from starlette.concurrency import run_in_threadpool
 from app.services.rag_service import retrieve_context
 from app.services.ncert_dedupe import dedupe_ncert_rows
-from app.services import ncert_library
+from app.services import ncert_library, pyq_bilingual
 from app.services.ncert_options import decode_options, strip_option_labels
 from app.core.auth import AuthUser, require_user
 from app.core.database import get_supabase, get_supabase_admin
@@ -748,7 +748,8 @@ async def export_test(req: ExportRequest):
             raise HTTPException(status_code=422, detail="Invalid format. Use pdf or docx.")
 
         normalized_questions = []
-        for q in req.questions:
+        # "Both" papers: a question with en / hi blocks → one number, English then Hindi (pyq_bilingual)
+        for q in pyq_bilingual.flatten_paper(req.questions):
             if not isinstance(q, dict):
                 continue
             if 'section' not in q:
@@ -842,9 +843,9 @@ async def export_answer_key(req: AnswerKeyExportRequest):
         if export_format not in VALID_EXPORT_FORMATS:
             raise HTTPException(status_code=422, detail="Invalid format. Use pdf or docx.")
  
-        # Normalize questions (same shape as /export)
+        # Normalize questions (same shape as /export); "Both" papers: one entry per number (pyq_bilingual)
         normalized_questions = []
-        for q in req.questions:
+        for q in pyq_bilingual.flatten_paper(req.questions):
             if not isinstance(q, dict):
                 continue
             if 'section' not in q:
@@ -1131,6 +1132,19 @@ def _chapter_number(sections: dict) -> Optional[int]:
     return number if n * 2 > sum(votes.values()) else None
 
 
+def _fill_missing_languages(supabase, page: list) -> None:
+    """A pair on this page that came back with one language (a text search matched only one version, say): read
+    the other version by pair_id, visible rows only, no other filter — the filters already chose the question."""
+    missing = pyq_bilingual.missing_pair_ids(page)
+    for i in range(0, len(missing), 100):
+        try:
+            res = supabase.table("ncert_questions").select("*").eq("source", "pyq") \
+                .in_("pair_id", missing[i:i + 100]).or_(_NCERT_VISIBLE_OR).execute()
+            pyq_bilingual.add_counterparts(page, res.data or [])
+        except Exception as e:  # the item still shows its one language (single_language tells the UI)
+            logger.warning(f"PYQ counterpart read failed: {type(e).__name__}")
+
+
 async def _ncert_questions_impl(
     subject: str = "Science",
     class_grade: str = "10",
@@ -1196,6 +1210,23 @@ async def _ncert_questions_impl(
             if len(batch) < 1000:
                 break
         rows = ncert_library.sort_rows(dedupe_ncert_rows(rows), filters.sort)
+
+        if filters.language == "all" and _pyq_columns_ready():
+            # "Both": a question is an English + Hindi PAIR (app/services/pyq_bilingual.py). limit / offset /
+            # total count questions, not rows, and both versions come back under one item and one number.
+            pairs = pyq_bilingual.group_pairs(rows)
+            total_count = len(pairs)
+            page = pairs[offset:offset + limit]
+            _fill_missing_languages(supabase, page)
+            for item in page:
+                _prepare_ncert_rows(list(item["rows"].values()))
+            questions = [pyq_bilingual.pair_question(item, number=offset + i + 1) for i, item in enumerate(page)]
+            return {
+                "ok": True, "subject": subject, "classGrade": class_grade, "chapter": chapter,
+                "questions": questions, "total": total_count, "limit": limit, "offset": offset,
+                "hasMore": (offset + limit) < total_count, "bilingual": True,
+            }
+
         questions = rows[offset:offset + limit]
         total_count = len(rows)
 
@@ -1229,7 +1260,7 @@ async def _ncert_question_stats_impl(subject: str = "Science", class_grade: str 
     columns = ["id", "chapter", "section", "question_type", "question_number", "question_text", "options",
                "quality_rank", "difficulty", "marks"]
     if pyq_ready:
-        columns += ["source", "language", "pyq_year"]
+        columns += ["source", "language", "pyq_year", "pair_id"]  # pair_id: "Both" counts a pair once
 
     def respond(rows: list) -> dict:
         stats = ncert_library.build_stats(dedupe_ncert_rows(rows), filters, _chapter_number, with_facets=pyq_ready)
