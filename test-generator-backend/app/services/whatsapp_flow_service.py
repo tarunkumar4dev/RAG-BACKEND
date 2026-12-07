@@ -9,6 +9,20 @@ logger = logging.getLogger(__name__)
 # For the demo, we use an in-memory dictionary to hold state to avoid Supabase setup friction right now.
 _sessions: Dict[str, Dict[str, Any]] = {}
 
+
+def chapter_not_found_message(requested: str, subject: str, class_val: str, suggestions, numbered: bool) -> str:
+    """Friendly reply for a chapter name that matches no chapter (never the raw error). numbered=True: the user can
+    answer 1-3 in this conversation; False (the background worker): they type one of the names after *Hi*."""
+    head = f"I couldn't find a chapter called *{requested}* in Class {class_val} {subject}."
+    if not suggestions:
+        return head + ("\n\nPlease check the name and type it again." if numbered
+                       else "\n\nType *Hi* to start again and check the chapter name.")
+    lines = "\n".join(f"{i}. {s}" for i, s in enumerate(suggestions[:3], 1))
+    tail = ("Reply with the number (1-%d) or type the chapter name." % len(suggestions[:3]) if numbered
+            else "Type *Hi* to start again and type one of these names exactly.")
+    return f"{head}\n\nDid you mean:\n{lines}\n\n{tail}"
+
+
 async def process_whatsapp_message(phone: str, message: Any, message_id: str, host_url: str):
     """
     Main State Machine for WhatsApp Flow.
@@ -157,9 +171,28 @@ async def process_whatsapp_message(phone: str, message: Any, message_id: str, ho
         # Case 5: Plain text (Chapter Name)
         if message.type == "text":
             chapter_name = incoming_text.strip()
-            session["context"]["chapter"] = chapter_name
             subj_name = session["context"].get("subject", "Science")
             class_name = session["context"].get("class_grade", "10")
+            suggestions = session["context"].get("chapter_suggestions") or []
+            if chapter_name.isdigit() and 1 <= int(chapter_name) <= len(suggestions):
+                chapter_name = suggestions[int(chapter_name) - 1]     # "2" = the 2nd suggested chapter
+
+            # Resolve now (exact, or one unique match); otherwise suggest the closest 3 instead of failing later.
+            import asyncio
+            from app.services.rag_service import lookup_chapter
+            try:
+                found = await asyncio.to_thread(lookup_chapter, chapter_name, subj_name, class_name)
+            except Exception as e:
+                logger.error(f"Chapter lookup failed: {e}")
+                found = {"chapter": chapter_name, "suggestions": [], "how": "db_unavailable"}
+            if not found.get("chapter"):
+                session["context"]["chapter_suggestions"] = found.get("suggestions") or []
+                await send_text_message(phone, chapter_not_found_message(
+                    chapter_name, subj_name, class_name, found.get("suggestions") or [], numbered=True))
+                return
+            session["context"].pop("chapter_suggestions", None)
+            chapter_name = found["chapter"]
+            session["context"]["chapter"] = chapter_name
             
             await send_interactive_buttons(
                 phone,

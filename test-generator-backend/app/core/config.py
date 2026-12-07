@@ -123,6 +123,10 @@ class Settings:
     # ── Context Optimization ────────────────────────────────────────
     CONTEXT_CHARS_PER_CHUNK: int = int(os.getenv("CONTEXT_CHARS_PER_CHUNK", "750"))
     MAX_CONTEXT_CHUNKS: int = int(os.getenv("MAX_CONTEXT_CHUNKS", "8"))
+    # Source text per chunk in a chapter prompt (chars). Each chunk is cut at the last sentence end inside this
+    # budget; what a short chunk leaves unused goes to the chunks after it, so a chapter's text is <= chunks x budget.
+    # Experiment with it here (env CHUNK_CHAR_BUDGET).
+    CHUNK_CHAR_BUDGET: int = int(os.getenv("CHUNK_CHAR_BUDGET", "750"))
 
     # ── RAG ─────────────────────────────────────────────────────────
     MAX_CHUNKS: int = int(os.getenv("MAX_CHUNKS", "10"))

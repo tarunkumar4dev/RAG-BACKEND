@@ -159,7 +159,8 @@ async def generate_worker(
         import asyncio
         import uuid
         from app.models.test_generator import TestGenerationRequest, ChapterSection, DifficultyLevel, QuestionFormat
-        from app.services.rag_service import retrieve_context
+        from app.services.rag_service import retrieve_context, ChapterContextMissing
+        from app.services.whatsapp_flow_service import chapter_not_found_message
         from app.services.test_generator_service import generate_questions
         from app.services.export_service import generate_pdf
         from app.services.whatsapp_service import send_document_by_url, send_text_message
@@ -263,6 +264,12 @@ async def generate_worker(
                     quota_db.rpc("whatsapp_paper_quota", {"p_phone": payload.phone, "p_consume": True}).execute()
                 except Exception as e:
                     logger.error(f"WhatsApp quota consume failed: {e}")
+        except ChapterContextMissing as e:
+            # The name matches no chapter (or the chapter has no source text): a short reply with the closest
+            # chapter names, never the exception text. Nothing was generated and the quota was not consumed.
+            logger.warning(f"WhatsApp chapter not resolved: {e.chapters} ({subject} class {class_val})")
+            await send_text_message(payload.phone, chapter_not_found_message(
+                raw_chapter, subject, class_val, e.suggestions.get(raw_chapter) or [], numbered=False))
         except Exception as e:
             logger.error(f"Generation error in worker: {e}", exc_info=True)
             err_msg = str(e)

@@ -61,12 +61,24 @@ class FakeQuery:
         self.filters.append(lambda r: r.get(col) in set(vals))
         return self
 
+    def order(self, col, desc=False, nullsfirst=False):
+        self.orders = getattr(self, "orders", []) + [col]
+        return self
+
+    def range(self, start, end):
+        self.rng = (start, end)
+        return self
+
     def limit(self, n):
         self.n = n
         return self
 
     def execute(self):
         out = [dict(r) for r in self.rows if all(f(r) for f in self.filters)]
+        for col in reversed(getattr(self, "orders", [])):          # ascending, NULLs last (Postgres default)
+            out.sort(key=lambda r: (r.get(col) is None, r.get(col) if r.get(col) is not None else 0))
+        if getattr(self, "rng", None):
+            out = out[self.rng[0]: self.rng[1] + 1]
         return SimpleNamespace(data=out[: self.n] if self.n is not None else out)
 
 
@@ -216,8 +228,8 @@ def test_topic_in_another_chapter_is_not_pulled_in(gen):
 
 def test_chapter_without_chunks_fails_before_any_llm_call(gen):
     chapters = SCIENCE[:2] + ["Ghost Chapter", "Another Missing One"]
-    chunks = _context("Science", chapters)
-    with pytest.raises(rag.ChapterContextMissing) as err:
+    with pytest.raises(rag.ChapterContextMissing) as err:     # unknown names: retrieve_context refuses (Phase 2c)
+        chunks = _context("Science", chapters)
         g.generate_questions(_req("Science", chapters), chunks)
     assert gen.calls == []                                       # no LLM call at all
     assert err.value.chapters == ["Ghost Chapter", "Another Missing One"]
@@ -229,10 +241,18 @@ def test_chapter_without_chunks_fails_before_any_llm_call(gen):
 
 
 @pytest.mark.parametrize("cbse", [False, True])
+def test_resolved_chapter_without_chunks_fails_in_generate(gen, cbse):
+    chunks = [c for c in _context("Science", ["Electricity", "Heredity"]) if c["chapter"] != "Heredity"]
+    with pytest.raises(rag.ChapterContextMissing) as err:
+        g.generate_questions(_req("Science", ["Electricity", "Heredity"]), chunks, cbse_pattern=cbse)
+    assert gen.calls == [] and err.value.chapters == ["Heredity"]
+
+
+@pytest.mark.parametrize("cbse", [False, True])
 def test_missing_chapter_fails_before_any_llm_call_in_every_mode(gen, cbse):
     chapters = ["Electricity", "Ghost Chapter"]
-    chunks = _context("Science", chapters)
     with pytest.raises(rag.ChapterContextMissing):
+        chunks = _context("Science", chapters)
         g.generate_questions(_req("Science", chapters), chunks, cbse_pattern=cbse)
     assert gen.calls == []
 

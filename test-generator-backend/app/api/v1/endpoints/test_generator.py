@@ -579,6 +579,7 @@ async def generate_from_frontend(req: FrontendGenerateRequest, user: AuthUser = 
             context_chunks = retrieve_context(
                 real_chapters, topics,
                 backend_request.subject, backend_request.class_grade,
+                seed=test_id,   # one paper = one seed: reproducible; another paper sees other parts of the chapters
             )
         else:
             context_chunks = []
@@ -1306,7 +1307,7 @@ async def generate(request: TestGenerationRequest, user: AuthUser = Depends(requ
         topics = [ch.topic for ch in request.chapters if ch.topic]
         if not topics:
             topics = chapters
-        context_chunks = retrieve_context(chapters, topics, request.subject, request.class_grade)
+        context_chunks = retrieve_context(chapters, topics, request.subject, request.class_grade, seed=idempotency_key)
         result = generate_test(request, context_chunks)
         consume(rsv)
         return result

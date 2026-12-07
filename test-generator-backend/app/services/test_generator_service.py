@@ -34,7 +34,8 @@ from google.genai import types as genai_types
 from app.core.config import settings
 from app.services import dedup_gate
 from app.services.rag_service import (
-    ChapterContextMissing, chapters_without_context, chunks_for_chapter, normalize_chapter_key,
+    ChapterContextMissing, build_context_pieces, chapters_without_context, chunks_for_chapter, is_sourceless_chapter,
+    normalize_chapter_key,
 )
 from app.models.test_generator import (
     TestGenerationRequest,
@@ -87,11 +88,8 @@ def _ch_match(chunk_ch: str, target: str) -> bool:
 
 
 # Chapters that have no NCERT source text by design (the endpoint skips retrieval for them too).
-_SOURCELESS_CHAPTERS = {"english": {"writing skills", "grammar"}}
-
-
 def _is_sourceless_chapter(subject: str, chapter_name: str) -> bool:
-    return (chapter_name or "").lower().strip() in _SOURCELESS_CHAPTERS.get((subject or "").lower(), ())
+    return is_sourceless_chapter(subject, chapter_name)
 
 
 def _own_chapter_chunks(chapter, request, context_chunks):
@@ -789,10 +787,8 @@ def _build_statistics_prompt(chapter, request, context_chunks, count, section_ke
     ch_chunks = _own_chapter_chunks(chapter, request, context_chunks)
 
     ctx = ""
-    for i, chunk in enumerate(ch_chunks[:settings.MAX_CONTEXT_CHUNKS], 1):
-        content = (chunk.get("content") or "")[:settings.CONTEXT_CHARS_PER_CHUNK]
-        if content:
-            ctx += f"\n[{i}] {content}\n"
+    for i, content in enumerate(build_context_pieces(ch_chunks[:settings.MAX_CONTEXT_CHUNKS]), 1):
+        ctx += f"\n[{i}] {content}\n"
 
     diff_val = chapter.difficulty.value if hasattr(chapter.difficulty, 'value') else str(chapter.difficulty)
     fmt_val = chapter.format.value if hasattr(chapter.format, 'value') else str(chapter.format)
@@ -1143,10 +1139,8 @@ def _build_chapter_prompt(chapter, request, context_chunks, count, section_key=N
     ch_chunks = _own_chapter_chunks(chapter, request, context_chunks)
 
     ctx = ""
-    for i, chunk in enumerate(ch_chunks[:settings.MAX_CONTEXT_CHUNKS], 1):
-        content = (chunk.get("content") or "")[:settings.CONTEXT_CHARS_PER_CHUNK]
-        if content:
-            ctx += f"\n[{i}] {content}\n"
+    for i, content in enumerate(build_context_pieces(ch_chunks[:settings.MAX_CONTEXT_CHUNKS]), 1):
+        ctx += f"\n[{i}] {content}\n"
 
     diff_val = chapter.difficulty.value if hasattr(chapter.difficulty, 'value') else str(chapter.difficulty)
     fmt_val = chapter.format.value if hasattr(chapter.format, 'value') else str(chapter.format)
@@ -1252,10 +1246,9 @@ def _build_accountancy_prompt(chapter, request, context_chunks, count, table_for
     ch_chunks = _own_chapter_chunks(chapter, request, context_chunks)
 
     ctx = ""
-    for i, chunk in enumerate(ch_chunks[:8], 1):
-        content = (chunk.get("content") or "")[:2000]
-        if content:
-            ctx += f"\n[{i}] {content}\n"
+    # same per-chunk size as before (2000 chars), cut at sentence ends
+    for i, content in enumerate(build_context_pieces(ch_chunks[:8], per_chunk=2000), 1):
+        ctx += f"\n[{i}] {content}\n"
 
     diff_val = chapter.difficulty.value if hasattr(chapter.difficulty, 'value') else str(chapter.difficulty)
     section_ctx = ""
@@ -1320,10 +1313,8 @@ def _build_accountancy_cbse_prompt(chapter, request, context_chunks, count, grou
     ch_chunks = _own_chapter_chunks(chapter, request, context_chunks)
 
     ctx = ""
-    for i, chunk in enumerate(ch_chunks[:settings.MAX_CONTEXT_CHUNKS], 1):
-        content = (chunk.get("content") or "")[:settings.CONTEXT_CHARS_PER_CHUNK]
-        if content:
-            ctx += f"\n[{i}] {content}\n"
+    for i, content in enumerate(build_context_pieces(ch_chunks[:settings.MAX_CONTEXT_CHUNKS]), 1):
+        ctx += f"\n[{i}] {content}\n"
 
     diff_val = chapter.difficulty.value if hasattr(chapter.difficulty, 'value') else str(chapter.difficulty)
     fmt_val = chapter.format.value if hasattr(chapter.format, 'value') else str(chapter.format)

@@ -77,15 +77,33 @@ def blueprint_defaults(ctx, a: BlueprintArgs) -> dict:
 
 
 def ncert_retrieve(class_grade: int, subject: str, chapter: str) -> dict:
-    """Reuse existing RAG (rag_service.retrieve_context). Needs Supabase env; offline -> honest fallback."""
+    """Reuse existing RAG (rag_service.retrieve_context). Needs Supabase env; offline -> honest fallback.
+    A chapter name that matches no chapter of the class + subject -> source "no_match" with the closest 3 names
+    (never an empty context that would let a paper be written without NCERT text)."""
     try:
         import sys, os
         sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "test-generator-backend"))
-        from app.services.rag_service import retrieve_context  # type: ignore
-        chunks = retrieve_context([chapter], [], subject, str(class_grade), max_chunks=12)
-        return {"source": "rag_service.retrieve_context", "chunks": [str(c)[:600] for c in chunks][:12]}
+        from app.services.rag_service import retrieve_context, ChapterContextMissing  # type: ignore
     except Exception as e:
         return {"source": "offline_outline", "error": type(e).__name__, "chunks": []}
+    try:
+        chunks = retrieve_context([chapter], [], subject, str(class_grade), max_chunks=12)
+    except ChapterContextMissing as e:
+        return no_match(chapter, subject, class_grade, e.suggestions.get(chapter) or [])
+    except Exception as e:
+        return {"source": "offline_outline", "error": type(e).__name__, "chunks": []}
+    if not chunks:
+        return no_match(chapter, subject, class_grade, [])
+    return {"source": "rag_service.retrieve_context", "chunks": [str(c)[:600] for c in chunks][:12]}
+
+
+def no_match(chapter: str, subject: str, class_grade, suggestions: list) -> dict:
+    """Explicit tool result: the requested chapter has no NCERT text, so no paper is generated for it."""
+    return {"source": "no_match", "status": "chapter_not_found", "requested_chapter": chapter,
+            "subject": subject, "class_grade": class_grade, "suggestions": list(suggestions)[:3], "chunks": [],
+            "message": (f"No NCERT chapter matches '{chapter}' for class {class_grade} {subject}. "
+                        + (f"Closest chapters: {', '.join(list(suggestions)[:3])}. " if suggestions else "")
+                        + "Ask the user which chapter they mean; do not generate the paper.")}
 
 
 GEN_SYSTEM = (
@@ -187,6 +205,8 @@ def build_and_verify(provider: LLMProvider, bp: dict, on_status=None) -> dict:
     """generate (batch) -> verify -> regenerate only failed ids, max 3 rounds."""
     gen = QuestionGenerator(provider)
     rag = ncert_retrieve(bp["class_grade"], bp["subject"], bp["chapters"][0])
+    if rag.get("status") == "chapter_not_found":
+        return {**rag, "paper": None, "summary": None, "rag_source": "no_match", "usage": [0, 0]}
     slots = slots_from_blueprint(bp)
     if on_status: on_status("status.generating", {"n": len(slots)})
     qs = {q["id"]: q for q in gen.generate(bp, slots, rag["chunks"], [])}
