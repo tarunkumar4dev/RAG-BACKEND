@@ -89,6 +89,20 @@ _TRANSIENT = ("Server disconnected", "ConnectionReset", "Connection reset", "Rem
               "ReadError", "ReadTimeout", "ConnectError", "timed out")
 
 
+def _is_transient(e: BaseException) -> bool:
+    """True when the error, or any error it was raised while handling, is a dropped/timed-out connection.
+    storage3 (0.8.x) hides those: its _request reads `response` in `except HTTPError`, so a transport error
+    surfaces as UnboundLocalError with the real RemoteProtocolError only in __context__ (7 Dec load test:
+    13 of 20 copies lost a paid AI result to this while uploading page images)."""
+    seen = set()
+    while e is not None and id(e) not in seen:
+        seen.add(id(e))
+        if any(t in f"{type(e).__name__}: {e}" for t in _TRANSIENT):
+            return True
+        e = e.__cause__ or e.__context__
+    return False
+
+
 def with_retry(fn, attempts: int = 3):
     """Supabase calls through a pooled HTTP/2 connection fail with "Server disconnected" when the
     server closed it while idle (e.g. during a 20 s Gemini call). Retry those, nothing else."""
@@ -97,7 +111,7 @@ def with_retry(fn, attempts: int = 3):
             return fn()
         except Exception as e:
             text = f"{type(e).__name__}: {e}"
-            if i == attempts - 1 or not any(t in text for t in _TRANSIENT):
+            if i == attempts - 1 or not _is_transient(e):
                 raise
             logger.warning(f"Transient Supabase error, retrying ({i + 1}/{attempts - 1}): {text[:120]}")
             time.sleep(0.4 * (i + 1))
