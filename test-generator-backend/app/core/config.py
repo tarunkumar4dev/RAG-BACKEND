@@ -127,6 +127,9 @@ class Settings:
     # budget; what a short chunk leaves unused goes to the chunks after it, so a chapter's text is <= chunks x budget.
     # Experiment with it here (env CHUNK_CHAR_BUDGET).
     CHUNK_CHAR_BUDGET: int = int(os.getenv("CHUNK_CHAR_BUDGET", "750"))
+    # How long a (class, subject) chapter list stays in the in-process cache (seconds). Shared by the resolver and the
+    # /chapters picker. Chunks ingested by the standalone ncert-ingestion script show up after at most this long.
+    CHAPTER_LIST_TTL_S: int = int(os.getenv("CHAPTER_LIST_TTL_S", "600"))
 
     # ── RAG ─────────────────────────────────────────────────────────
     MAX_CHUNKS: int = int(os.getenv("MAX_CHUNKS", "10"))

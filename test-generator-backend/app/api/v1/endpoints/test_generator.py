@@ -36,7 +36,7 @@ from app.services.test_generator_service import generate_test, handle_feedback, 
 from app.core.usage_log import log_usage
 from app.api.v1.endpoints.chat import _SlidingWindow
 from starlette.concurrency import run_in_threadpool
-from app.services.rag_service import retrieve_context, ChapterContextMissing
+from app.services.rag_service import retrieve_context, ChapterContextMissing, chapter_choices
 from app.services.ncert_dedupe import dedupe_ncert_rows
 from app.services import ncert_library
 from app.services.ncert_options import decode_options, strip_option_labels
@@ -950,43 +950,20 @@ async def get_templates():
 
 @router.get("/chapters")
 async def get_chapters(subject: str = "Science", class_grade: str = "10"):
-    # SECURITY: Sanitize inputs
-    subject = sanitize_like(_resolve_subject(subject), max_length=50)
+    # Same subject string the generator passes to retrieve_context (ILIKE wildcards are escaped in rag_service;
+    # sanitize_like would drop the "_" of "Political_Science" and match nothing).
+    subject = (_resolve_subject(subject) or "").strip()[:50]
     class_grade = sanitize_like(class_grade, max_length=5)
 
     try:
-        supabase = get_supabase()
-        result = supabase.table("ncert_chunks") \
-            .select("chapter, book, chapter_type, chapter_order") \
-            .ilike("subject", f"%{subject}%") \
-            .eq("class_grade", class_grade) \
-            .execute()
-
-        rows = result.data or []
-        chapters = sorted({row["chapter"].strip() for row in rows if row.get("chapter") and not row["chapter"].strip().isupper()})
-
-        seen_chapters = {}
-        for row in rows:
-            chapter = row.get("chapter")
-            book = row.get("book")
-            ctype = row.get("chapter_type")
-            order = row.get("chapter_order")
-
-            if not chapter or not book or not ctype:
-                continue
-            if chapter.strip().isupper():
-                continue
-
-            key = (chapter, book, ctype)
-            if key not in seen_chapters:
-                seen_chapters[key] = {"name": chapter, "order": order}
+        # The resolver's own chapter list (paged, no 1000-row cap, cached), one name per chapter.
+        choices = await run_in_threadpool(chapter_choices, subject, class_grade)
+        chapters = sorted(c["name"] for c in choices)
 
         groups_dict = {}
-        for (chapter, book, ctype), data in seen_chapters.items():
-            gkey = (book, ctype)
-            if gkey not in groups_dict:
-                groups_dict[gkey] = []
-            groups_dict[gkey].append(data)
+        if any(c["book"] and c["chapter_type"] for c in choices):
+            for c in choices:   # every chapter is in a group, also one without a book (label "Other — …")
+                groups_dict.setdefault((c["book"], c["chapter_type"]), []).append({"name": c["name"], "order": c["order"]})
 
         groups = []
         for (book, ctype), chs in groups_dict.items():

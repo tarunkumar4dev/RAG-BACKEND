@@ -1,9 +1,21 @@
 import logging
 import os
+import traceback
 from typing import Dict, Any, Optional
 from app.services.whatsapp_service import send_text_message, send_interactive_buttons, send_interactive_list
 
 logger = logging.getLogger(__name__)
+
+# The only text a WhatsApp user gets for an unexpected error: never the exception text (it can name tables,
+# hosts, API providers or keys). The real error goes to the server log (log_exception).
+GENERIC_ERROR_MESSAGE = "Something went wrong. Please try again."
+
+
+def log_exception(log: logging.Logger, what: str, exc: BaseException) -> None:
+    """Log an unexpected error with its traceback INSIDE the message (not exc_info), so the log_scrub filter, which
+    scrubs the formatted message, also scrubs the traceback text."""
+    tb = "".join(traceback.format_exception(type(exc), exc, exc.__traceback__))
+    log.error("%s: %s: %s\n%s", what, type(exc).__name__, exc, tb)
 
 # Mock database for session state (In a real app, use the Supabase whatsapp_sessions table)
 # For the demo, we use an in-memory dictionary to hold state to avoid Supabase setup friction right now.
@@ -209,6 +221,6 @@ async def process_whatsapp_message(phone: str, message: Any, message_id: str, ho
         await send_text_message(phone, "Sorry, I didn't understand that. Type *Hi* to restart.")
 
     except Exception as e:
-        logger.error(f"Error in flow: {e}", exc_info=True)
-        await send_text_message(phone, "Oops! Something went wrong. Type *Hi* to restart.")
+        log_exception(logger, "WhatsApp flow failed", e)
+        await send_text_message(phone, f"{GENERIC_ERROR_MESSAGE} Type *Hi* to restart.")
 

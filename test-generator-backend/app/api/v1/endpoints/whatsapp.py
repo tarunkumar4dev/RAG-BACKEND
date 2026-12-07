@@ -160,7 +160,7 @@ async def generate_worker(
         import uuid
         from app.models.test_generator import TestGenerationRequest, ChapterSection, DifficultyLevel, QuestionFormat
         from app.services.rag_service import retrieve_context, ChapterContextMissing
-        from app.services.whatsapp_flow_service import chapter_not_found_message
+        from app.services.whatsapp_flow_service import GENERIC_ERROR_MESSAGE, chapter_not_found_message, log_exception
         from app.services.test_generator_service import generate_questions
         from app.services.export_service import generate_pdf
         from app.services.whatsapp_service import send_document_by_url, send_text_message
@@ -271,15 +271,15 @@ async def generate_worker(
             await send_text_message(payload.phone, chapter_not_found_message(
                 raw_chapter, subject, class_val, e.suggestions.get(raw_chapter) or [], numbered=False))
         except Exception as e:
-            logger.error(f"Generation error in worker: {e}", exc_info=True)
-            err_msg = str(e)
-            if "No NCERT content found" in err_msg:
-                friendly_msg = f"Sorry, could not find NCERT content for chapter '{raw_chapter}' in Class {class_val} {subject}. Please check the chapter name or try 'Light', 'Electricity', etc."
-            elif "402" in err_msg or "RESOURCE_EXHAUSTED" in err_msg:
-                friendly_msg = "Gemini API credits exhausted. Please recharge credits in Google AI Studio or update your API key in .env."
+            # Never the exception text (or provider / key details) to the user; the real error goes to the
+            # server log, traceback inside the message so log_scrub scrubs it too.
+            log_exception(logger, "WhatsApp worker: generation failed", e)
+            if "No NCERT content found" in str(e):   # fixed text + the user's own chapter name, no error detail
+                msg = (f"Sorry, could not find NCERT content for chapter '{raw_chapter}' in Class {class_val} {subject}. "
+                       "Please check the chapter name or try 'Light', 'Electricity', etc.")
             else:
-                friendly_msg = f"Sorry, an error occurred while generating the test: {err_msg}"
-            await send_text_message(payload.phone, friendly_msg)
+                msg = GENERIC_ERROR_MESSAGE
+            await send_text_message(payload.phone, msg)
             
     background_tasks.add_task(heavy_work)
     

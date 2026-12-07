@@ -17,6 +17,7 @@ import logging
 import os
 import random
 import re
+import threading
 import time
 from typing import List, Dict, Set, Tuple
 
@@ -25,9 +26,11 @@ from app.core.database import get_supabase
 
 logger = logging.getLogger(__name__)
 
-# In-memory chapter resolution cache to avoid repeated 1000-row Supabase queries
-_CHAPTERS_CACHE: Dict[Tuple[str, str], Tuple[float, List[str]]] = {}
-_CHAPTERS_CACHE_TTL = 3600  # 1 hour
+# In-process chapter-list cache: (subject, class) -> (loaded at, [chapter meta]). TTL = settings.CHAPTER_LIST_TTL_S.
+# Guarded by _CHAPTERS_LOCK; errors and empty lists are never stored. invalidate_chapter_list() empties it.
+_CHAPTERS_CACHE: Dict[Tuple[str, str], Tuple[float, List[dict]]] = {}
+_CHAPTERS_LOCK = threading.Lock()
+_now = time.monotonic   # patched in tests
 
 
 _STOPWORDS: Set[str] = {
@@ -107,45 +110,94 @@ def chapters_without_context(chapter_names, context_chunks):
 _CHAPTER_PAGE = 1000   # PostgREST's max page; the chapter list is read page by page, so there is no row cap
 
 
-def _chapter_list(subject, class_grade):
-    """Every distinct chapter name of the class + subject (subject ILIKE, as the chunk fetch), ordered by
-    chapter_order then name. PostgREST has no SELECT DISTINCT, so the chapter column is read page by page (all rows,
-    e.g. Class 11 Physics = 1,036 rows) and de-duplicated here. Cached for an hour. [] when the DB is unreachable."""
-    cache_key = ((subject or "").strip().lower(), str(class_grade).strip())
-    now = time.time()
-    cached = _CHAPTERS_CACHE.get(cache_key)
-    if cached and now - cached[0] < _CHAPTERS_CACHE_TTL and cached[1]:
-        return list(cached[1])
+# Only chapter-level columns: never the chunk text. id is the paging tie-break (ORDER BY only, not selected).
+_CHAPTER_COLUMNS = "chapter, chapter_order, book, chapter_type"
+
+
+def _cache_key(subject, class_grade):
+    return ((subject or "").strip().lower(), str(class_grade or "").strip())
+
+
+def invalidate_chapter_list(subject=None, class_grade=None):
+    """Drop cached chapter lists: all of them, or one (subject, class). Call after ncert_chunks rows are added or
+    deleted in this process. (The only ingest/delete code, ncert-ingestion/ingest_ncert.py, is a separate script:
+    its changes show up after settings.CHAPTER_LIST_TTL_S.)"""
+    with _CHAPTERS_LOCK:
+        if subject is None and class_grade is None:
+            _CHAPTERS_CACHE.clear()
+        else:
+            _CHAPTERS_CACHE.pop(_cache_key(subject, class_grade), None)
+
+
+def _load_chapter_meta(subject, class_grade):
+    """One dict per distinct chapter name {chapter, chapter_order, book, chapter_type} (first row of the name), ordered
+    by chapter_order (NULL last) then name. PostgREST has no SELECT DISTINCT, so the chapter columns are read page by
+    page (all rows, e.g. Class 11 Physics = 1,036) and de-duplicated here. Raises on a DB error."""
     rows, start = [], 0
-    try:
-        supabase = get_supabase()
-        while True:
-            page = (
-                supabase.table("ncert_chunks")
-                .select("chapter, chapter_order")
-                .ilike("subject", f"%{_escape_ilike(subject)}%")
-                .eq("class_grade", str(class_grade))
-                .order("chapter_order").order("chapter").order("id")
-                .range(start, start + _CHAPTER_PAGE - 1)
-                .execute()
-            ).data or []
-            rows += page
-            if len(page) < _CHAPTER_PAGE:
-                break
-            start += _CHAPTER_PAGE
-    except Exception as e:
-        logger.error(f"Chapter list query failed: {e}")
-        return []
-    order = {}
+    supabase = get_supabase()
+    while True:
+        page = (
+            supabase.table("ncert_chunks")
+            .select(_CHAPTER_COLUMNS)
+            .ilike("subject", f"%{_escape_ilike(subject)}%")
+            .eq("class_grade", str(class_grade))
+            .order("chapter_order").order("chapter").order("id")
+            .range(start, start + _CHAPTER_PAGE - 1)
+            .execute()
+        ).data or []
+        rows += page
+        if len(page) < _CHAPTER_PAGE:
+            break
+        start += _CHAPTER_PAGE
+    meta: Dict[str, dict] = {}
     for r in rows:
         ch = (r.get("chapter") or "").strip()
-        if ch and ch not in order:
-            order[ch] = r.get("chapter_order")
-    chapters = sorted(order, key=lambda c: (order[c] is None, order[c] if order[c] is not None else 0, c))
-    logger.info(f"DB has {len(chapters)} chapters for {subject} class {class_grade} ({len(rows)} rows read)")
-    if chapters:
-        _CHAPTERS_CACHE[cache_key] = (now, list(chapters))
-    return chapters
+        if ch and ch not in meta:
+            meta[ch] = {"chapter": ch, "chapter_order": r.get("chapter_order"), "book": r.get("book"),
+                        "chapter_type": r.get("chapter_type")}
+    out = sorted(meta.values(), key=lambda m: (m["chapter_order"] is None, m["chapter_order"] or 0, m["chapter"]))
+    logger.info(f"DB has {len(out)} chapters for {subject} class {class_grade} ({len(rows)} rows read)")
+    return out
+
+
+def _chapter_meta(subject, class_grade, raise_errors=False):
+    """Cached _load_chapter_meta. A DB error is logged and gives [] (or is raised with raise_errors); neither an
+    error nor an empty list is cached."""
+    key = _cache_key(subject, class_grade)
+    with _CHAPTERS_LOCK:
+        cached = _CHAPTERS_CACHE.get(key)
+        if cached and _now() - cached[0] < settings.CHAPTER_LIST_TTL_S:
+            return [dict(m) for m in cached[1]]
+    try:
+        meta = _load_chapter_meta(subject, class_grade)
+    except Exception as e:
+        logger.error(f"Chapter list query failed: {e}")
+        if raise_errors:
+            raise
+        return []
+    if meta:
+        with _CHAPTERS_LOCK:
+            _CHAPTERS_CACHE[key] = (_now(), [dict(m) for m in meta])
+    return meta
+
+
+def _chapter_list(subject, class_grade):
+    """Every distinct chapter name of the class + subject (subject ILIKE, as the chunk fetch), in chapter order. Every
+    spelling is kept ('Atoms' and 'ATOMS'): the resolver accepts each. [] when the DB is unreachable."""
+    return [m["chapter"] for m in _chapter_meta(subject, class_grade)]
+
+
+def chapter_choices(subject, class_grade):
+    """The /chapters picker list: the resolver's chapter list (same query, same cache) with ONE name per chapter
+    (same normalized key -> the non-upper-case spelling, _pick_one), in chapter order. Each item {name, order, book,
+    chapter_type}. Raises on a DB error so the endpoint can answer ok: false."""
+    meta = _chapter_meta(subject, class_grade, raise_errors=True)
+    by_name = {m["chapter"]: m for m in meta}
+    out = []
+    for names in _by_key([m["chapter"] for m in meta]).values():
+        m = by_name[_pick_one(names)]
+        out.append({"name": m["chapter"], "order": m["chapter_order"], "book": m["book"], "chapter_type": m["chapter_type"]})
+    return out
 
 
 def _stem(word):

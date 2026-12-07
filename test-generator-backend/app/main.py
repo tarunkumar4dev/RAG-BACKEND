@@ -31,6 +31,24 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
+
+def _install_log_scrub():
+    """Secret-scrubbing filter (agent/middleware/log_scrub.py, stdlib only) on the root handler, so every log line of
+    this app is scrubbed too, not only the agent's. Fails open: logging works without it."""
+    import sys
+    from pathlib import Path
+    root = str(Path(__file__).resolve().parents[2])   # repo root, where the agent package lives
+    if root not in sys.path:
+        sys.path.append(root)
+    try:
+        from agent.middleware.log_scrub import install
+        install()
+    except Exception as e:
+        logger.warning(f"log_scrub not installed: {type(e).__name__}")
+
+
+_install_log_scrub()
+
 from app.core import db_pool  # noqa: E402
 
 if db_pool.config_error():
