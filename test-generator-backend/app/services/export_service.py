@@ -4142,7 +4142,8 @@ _CLASS_ROMAN = {str(i + 1): r.upper() for i, r in enumerate(_ROMAN[:12])}
 
 # "A) Volt", "(b) Volt", "C. Volt", "d: Volt" — never "A ball ..." (needs a bracket, dot or colon)
 _OPT_PREFIX = re.compile(r'^\s*(?:\(\s*([A-Fa-f])\s*\)|([A-Fa-f])\s*[).:])\s*')
-_AR_LABELS = re.compile(r'(Assertion\s*\(\s*A\s*\)\s*:?|Reason\s*\(\s*R\s*\)\s*:?)', re.I)
+# English and Hindi (bilingual PYQs print "अभिकथन (A) :" / "कारण (R) :")
+_AR_LABELS = re.compile(r'((?:Assertion|अभिकथन)\s*\(\s*A\s*\)\s*:?|(?:Reason|कारण)\s*\(\s*R\s*\)\s*:?)', re.I)
 
 # (one question, several questions) — the wording CBSE uses in its general instructions
 _CBSE_SECTION_KIND = {
@@ -4214,16 +4215,18 @@ def _ak_option_answer(options, correct, to_text) -> str:
 
 def _is_assertion_reason(q) -> bool:
     return (str(q.get("format", "")).lower() == "assertion_reason"
-            or bool(re.search(r'Assertion\s*\(\s*A\s*\)', str(q.get("text", "")), re.I)))
+            or bool(re.search(r'(?:Assertion|अभिकथन)\s*\(\s*A\s*\)', str(q.get("text", "")), re.I)))
 
 
 def _ar_text(text: str) -> str:
-    """Reason (R) starts its own line, as on the board paper."""
-    return re.sub(r'\s*(Reason\s*\(\s*R\s*\))', r'\n\1', text, count=1, flags=re.I).strip()
+    """Reason (R) / कारण (R) starts its own line, as on the board paper."""
+    return re.sub(r'\s*((?:Reason|कारण)\s*\(\s*R\s*\))', r'\n\1', text, count=1, flags=re.I).strip()
 
 
-def _bold_ar_labels(markup: str) -> str:
-    return _AR_LABELS.sub(r'<b>\1</b>', markup)
+def _bold_ar_labels(text: str) -> str:
+    """Bolds the labels in raw question text (before _latex_to_paragraph, which keeps <b>): once the
+    text is markup, a Hindi label sits inside a Devanagari <font> tag and no longer matches."""
+    return _AR_LABELS.sub(r'<b>\1</b>', text)
 
 
 def _case_passage(text: str, sub_parts: list) -> str:
@@ -4770,9 +4773,8 @@ def _generate_pdf_cbse_exam(
         placed = False
         for seg in _split_text_and_tables(raw):
             if seg["type"] == "text":
-                markup = _latex_to_paragraph(seg["content"] or "")
-                if is_ar:
-                    markup = _bold_ar_labels(markup)
+                content = seg["content"] or ""
+                markup = _latex_to_paragraph(_bold_ar_labels(content) if is_ar else content)
                 if markup or lead:
                     out.append(P(lead + markup, "QText"))
                     lead = ""

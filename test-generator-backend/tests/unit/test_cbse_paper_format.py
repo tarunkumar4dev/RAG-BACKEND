@@ -120,6 +120,15 @@ def test_reason_starts_on_its_own_line():
     assert es._ar_text("Assertion (A): x. Reason (R): y.") == "Assertion (A): x.\nReason (R): y."
 
 
+def test_hindi_assertion_reason_from_bilingual_pyqs():
+    text = "अभिकथन (A) : फ़ीनॉल अम्लीय है । कारण (R) : फ़ीनॉक्साइड आयन अनुनाद द्वारा स्थायी है ।"
+    assert es._is_assertion_reason({"format": "mcq", "text": text})
+    assert es._ar_text(text) == "अभिकथन (A) : फ़ीनॉल अम्लीय है ।\nकारण (R) : फ़ीनॉक्साइड आयन अनुनाद द्वारा स्थायी है ।"
+    assert es._bold_ar_labels(text).startswith("<b>अभिकथन (A) :</b>")
+    markup = es._latex_to_paragraph(es._bold_ar_labels(es._ar_text(text)))
+    assert "<br/>" in markup and markup.count("<b>") == 2
+
+
 def test_case_passage_drops_the_copied_sub_parts_only():
     q = _case()
     assert es._case_passage(q["text"], q["subParts"]) == "A household uses a 1000 W heater for 2 hours daily."
