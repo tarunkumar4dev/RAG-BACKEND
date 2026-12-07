@@ -33,6 +33,7 @@ PYQs live in the same table as the textbook questions, so a PYQ id works everywh
 | backend | `scripts/pyq_extract.py` | PDF → JSON. Holds `CHAPTERS` (per subject/class), `RANGES`, the Gemini prompt |
 | backend | `scripts/pyq_load.py` | JSON → DB. All checks; `--apply` to write |
 | backend | `app/services/ncert_library.py` | filters, sort, stats facets for the endpoints |
+| backend | `app/services/pyq_bilingual.py` | "Both" (`language=all`): a question = the en + hi pair (`pair_id`) — one list item, one number; the export prints English then Hindi under that number |
 | backend | `app/api/v1/endpoints/test_generator.py` | endpoints; probes for the migration columns |
 | backend | `app/services/ncert_dedupe.py` | read-time dedupe never merges PYQ↔NCERT or en↔hi |
 | backend | `tests/unit/test_ncert_library_pyq.py` | 27 tests |
