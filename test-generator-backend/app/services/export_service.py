@@ -39,6 +39,7 @@ from urllib.request import urlopen, Request
 from urllib.error import URLError, HTTPError
 
 from app.services.accountancy_parser import build_question_segments, infer_table_meta
+from app.services.latex_to_text import latex_to_text, logs_unknown_commands
 
 
 # ═══════════════════════════════════════════════════════════════════════
@@ -74,6 +75,49 @@ def _register_devanagari_fonts():
             pdfmetrics.registerFont(TTFont(_DEVANAGARI_FONT_BOLD, bold))
     except Exception as e:
         logging.getLogger(__name__).warning(f"Could not register Devanagari fonts: {e}")
+
+
+_MATH_FONT = "A4MathSans"
+_MATH_FONT_STATE = {"ready": None}
+
+
+def _char_ranges(*pairs) -> str:
+    return "".join(f"{chr(a)}-{chr(b)}" for a, b in pairs)
+
+
+# Latin-1 + the rest of WinAnsi (– — … ’ “ € •: every body font draws them), Devanagari (own font,
+# _wrap_devanagari) and zero-width joiners stay as they are
+_WINANSI_EXTRA = re.escape(bytes(range(0x80, 0xA0)).decode("cp1252", errors="ignore"))
+_KEEP_RANGES = _char_ranges((0x00, 0xFF), (0x0900, 0x097F), (0xA8E0, 0xA8FF), (0x1CD0, 0x1CFF), (0x200B, 0x200F),
+                            (0x2060, 0x2060), (0xFEFF, 0xFEFF)) + _WINANSI_EXTRA
+_COMBINING = _char_ranges((0x0300, 0x036F), (0x20D0, 0x20FF))
+# a run of symbols, each with its combining marks (x̄, a⃗, k̂ keep the mark in the letter's font)
+_MATH_GLYPH_RE = re.compile(f"(?:[^{_KEEP_RANGES}][{_COMBINING}]*|[!-~{chr(0xA0)}-{chr(0xFF)}][{_COMBINING}]+)+")
+_NEEDS_MATH_FONT = re.compile(f"[^{_KEEP_RANGES}]|[{_COMBINING}]")
+
+
+def _register_math_font() -> bool:
+    """DejaVuSans (bundled in app/fonts) for symbols outside WinAnsi."""
+    if _MATH_FONT_STATE["ready"] is None:
+        try:
+            from reportlab.pdfbase import pdfmetrics
+            from reportlab.pdfbase.ttfonts import TTFont
+            path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "fonts", "DejaVuSans.ttf")
+            pdfmetrics.registerFont(TTFont(_MATH_FONT, path))
+            _MATH_FONT_STATE["ready"] = True
+        except Exception as e:
+            logging.getLogger(__name__).warning(f"Could not register the math fallback font: {e}")
+            _MATH_FONT_STATE["ready"] = False
+    return _MATH_FONT_STATE["ready"]
+
+
+def _wrap_math_glyphs(markup: str) -> str:
+    """Wrap symbols outside WinAnsi (△ ∠ √ ⇒ ℝ ⁿ ₁ …) in <font name="A4MathSans">, whatever the paragraph font:
+    Times / Helvetica fall back to the Symbol font for only some of them and a TrueType body font (Accountancy:
+    Arial or DejaVu) to none, so the rest printed as boxes. Tag attribute text is ASCII, so never matched."""
+    if not _NEEDS_MATH_FONT.search(markup) or not _register_math_font():
+        return markup
+    return _MATH_GLYPH_RE.sub(lambda m: f'<font name="{_MATH_FONT}">{m.group(0)}</font>', markup)
 
 
 def _wrap_devanagari(text: str) -> str:
@@ -692,43 +736,10 @@ def _convert_matrix_brackets(text: str, use_tags: bool = False) -> str:
 # LaTeX → Clean Text
 # ═══════════════════════════════════════════════════════════════════════
 
-SYMBOL_MAP = {
-    r'\times': '×', r'\div': '÷', r'\pm': '±', r'\mp': '∓', r'\cdot': '·',
-    r'\leq': '≤', r'\geq': '≥', r'\neq': '≠', r'\approx': '≈',
-    r'\equiv': '≡', r'\sim': '~', r'\propto': '∝',
-    r'\infty': '∞', r'\therefore': '∴', r'\because': '∵',
-    r'\cup': '∪', r'\cap': '∩', r'\subset': '⊂', r'\supset': '⊃',
-    r'\subseteq': '⊆', r'\supseteq': '⊇', r'\in': '∈', r'\notin': '∉',
-    r'\emptyset': '∅', r'\forall': '∀', r'\exists': '∃',
-    r'\rightarrow': '→', r'\leftarrow': '←', r'\Rightarrow': '⇒',
-    r'\Leftarrow': '⇐', r'\leftrightarrow': '↔', r'\to': '→',
-    r'\alpha': 'α', r'\beta': 'β', r'\gamma': 'γ', r'\delta': 'δ',
-    r'\epsilon': 'ε', r'\zeta': 'ζ', r'\eta': 'η', r'\theta': 'θ',
-    r'\iota': 'ι', r'\kappa': 'κ', r'\lambda': 'λ', r'\mu': 'μ',
-    r'\nu': 'ν', r'\xi': 'ξ', r'\pi': 'π', r'\rho': 'ρ',
-    r'\sigma': 'σ', r'\tau': 'τ', r'\phi': 'φ', r'\chi': 'χ',
-    r'\psi': 'ψ', r'\omega': 'ω',
-    r'\Gamma': 'Γ', r'\Delta': 'Δ', r'\Theta': 'Θ', r'\Lambda': 'Λ',
-    r'\Sigma': 'Σ', r'\Phi': 'Φ', r'\Psi': 'Ψ', r'\Omega': 'Ω',
-    r'\degree': '°', r'\circ': '°', r'\nabla': '∇',
-    r'\partial': '∂', r'\ell': 'ℓ',
-    r'\sum': 'Σ', r'\prod': 'Π', r'\int': '∫',
-    r'\left': '', r'\right': '',
-    r'\bigl': '', r'\bigr': '',
-    r'\langle': '⟨', r'\rangle': '⟩',
-    r'\lfloor': '⌊', r'\rfloor': '⌋', r'\lceil': '⌈', r'\rceil': '⌉',
-    r'\setminus': ' \\ ',
-}
-
-TRIG_FUNCS = {
-    r'\sin': 'sin', r'\cos': 'cos', r'\tan': 'tan',
-    r'\cot': 'cot', r'\sec': 'sec', r'\csc': 'csc',
-    r'\log': 'log', r'\ln': 'ln', r'\exp': 'exp',
-    r'\lim': 'lim', r'\max': 'max', r'\min': 'min',
-}
-
+# Commands, symbols, fractions, roots, scripts and environments: app/services/latex_to_text.py.
+# Here only words that reached us without their backslash ("mathrm{cm}", "overline AB").
 BARE_COMMANDS = {
-    'setminus': ' \\ ', 'mathbb': '', 'mathrm': '', 'mathbf': '',
+    'setminus': ' ∖ ', 'mathbb': '', 'mathrm': '', 'mathbf': '',
     'textbf': '', 'textit': '', 'overline': '', 'underline': '',
 }
 
@@ -748,49 +759,23 @@ def _process_latex(text: str, use_tags: bool = False) -> str:
         result = result.replace(mod, plain)
 
     result = _fix_chemical_formulas(result, use_tags)
-    result = re.sub(r'\$([^$]+)\$', r'\1', result)
+
+    # a command whose backslash was lost upstream ("frac{a}{b}", "sqrt{2}", "mathbb{R}") gets it back
+    result = re.sub(r'(?<![A-Za-z\\])(frac|dfrac|sqrt|mathbb)(?=\s*\{)', r'\\\1', result)
+    # every $…$ / \(…\) segment and every bare \command → text: latex_to_text.py is the one converter
+    result = latex_to_text(result, markup=use_tags)
 
     mathbb_map = {'R': 'ℝ', 'Z': 'ℤ', 'N': 'ℕ', 'Q': 'ℚ', 'C': 'ℂ'}
     for letter, symbol in mathbb_map.items():
-        result = result.replace(f'\\mathbb{{{letter}}}', symbol)
-        result = result.replace(f'mathbb{{{letter}}}', symbol)
         result = re.sub(rf'(?<![a-zA-Z])mathbb\s*{letter}(?![a-zA-Z])', symbol, result)
-
-    result = re.sub(r'\\(?:text|mathrm|mathbf|textbf|textit|mathit)\{([^}]*)\}', r'\1', result)
-    result = re.sub(r'\\(?:overline|underline|bar|hat|tilde|vec)\{([^}]*)\}', r'\1', result)
-
-    for _ in range(3):
-        result = re.sub(r'\\frac\{([^{}]*)\}\{([^{}]*)\}', r'(\1/\2)', result)
-    for _ in range(3):
-        result = re.sub(r'(?<![a-zA-Z])frac\{([^{}]*)\}\{([^{}]*)\}', r'(\1/\2)', result)
-
-    result = re.sub(r'\\sqrt\[([^]]*)\]\{([^}]*)\}', r'\1√(\2)', result)
-    result = re.sub(r'\\sqrt\{([^}]*)\}', r'√(\1)', result)
-
-    result = re.sub(r'\\binom\{([^}]*)\}\{([^}]*)\}', r'C(\1,\2)', result)
-
-    for latex, symbol in sorted(SYMBOL_MAP.items(), key=lambda x: -len(x[0])):
-        result = result.replace(latex, symbol)
-    for latex, func in sorted(TRIG_FUNCS.items(), key=lambda x: -len(x[0])):
-        result = result.replace(latex, func)
-
-    for cmd, replacement in BARE_COMMANDS.items():
+    for cmd, replacement in BARE_COMMANDS.items():   # words that lost their backslash upstream
         result = re.sub(rf'(?<![a-zA-Z\\]){cmd}\{{([^}}]*)\}}', r'\1', result)
         result = re.sub(rf'(?<![a-zA-Z\\]){cmd}(?![a-zA-Z])', replacement, result)
 
     if use_tags:
-        result = re.sub(r'\^\{([^}]*)\}', r'<super>\1</super>', result)
-        result = re.sub(r'\^([a-zA-Z0-9°])', r'<super>\1</super>', result)
-        result = re.sub(r'_\{([^}]*)\}', r'<sub>\1</sub>', result)
-        result = re.sub(r'_([a-zA-Z0-9])', r'<sub>\1</sub>', result)
-    else:
-        result = re.sub(r'\^\{([^}]*)\}', r'^\1', result)
-        result = re.sub(r'\^([a-zA-Z0-9°])', r'^\1', result)
-        result = re.sub(r'_\{([^}]*)\}', r'_\1', result)
-        result = re.sub(r'_([a-zA-Z0-9])', r'_\1', result)
-
-    result = result.replace('{', '').replace('}', '')
-    result = _fix_unicode_scripts(result, use_tags)
+        # Unicode ²/₂ from the source → <super>/<sub>: the PDF base fonts have no glyph for most of them.
+        # Plain text (DOCX) keeps them: flattening "x²" to "x2" changed the meaning.
+        result = _fix_unicode_scripts(result, use_tags)
     result = re.sub(r'[ \t]+', ' ', result)
     result = re.sub(r' *\n *', '\n', result)
     result = re.sub(r'\n{3,}', '\n\n', result)
@@ -813,6 +798,7 @@ def _latex_to_paragraph(text: str) -> str:
 
     result = result.replace(_PARA_MARK, '<br/><br/>')
     result = result.replace(_LINE_MARK, '<br/>')
+    result = result.replace('\n', '<br/>')   # rows of cases / aligned, "\n" written as text
 
     tags = {}
     for i, tag in enumerate(re.findall(r'</?(?:super|sub|b|i|font[^>]*)>|<br\s*/?>', result)):
@@ -823,6 +809,7 @@ def _latex_to_paragraph(text: str) -> str:
     for ph, tag in tags.items():
         result = result.replace(ph, tag)
     result = _wrap_devanagari(result)
+    result = _wrap_math_glyphs(result)
     return result
 
 
@@ -1669,6 +1656,7 @@ def _render_or_separator(styles, W, tpl: dict):
 # PDF Generation  (entry point — routes to card_based or institute_paper)
 # ═══════════════════════════════════════════════════════════════════════
 
+@logs_unknown_commands
 def generate_pdf(
     questions: List[dict],
     exam_title: str = "Test Paper",
@@ -2078,6 +2066,7 @@ def generate_pdf(
 # DOCX Generation  (entry point — routes to card_based or institute_paper)
 # ═══════════════════════════════════════════════════════════════════════
 
+@logs_unknown_commands
 def generate_docx(
     questions: List[dict],
     exam_title: str = "Test Paper",
@@ -3301,6 +3290,7 @@ def _generate_docx_institute(
 # ═══════════════════════════════════════════════════════════════════════
 
 
+@logs_unknown_commands
 def generate_answer_key_pdf(
     questions: List[dict],
     exam_title: str = "Test Paper",
@@ -3603,6 +3593,7 @@ def generate_answer_key_pdf(
     return buffer.getvalue()
 
 
+@logs_unknown_commands
 def generate_answer_key_docx(
     questions: List[dict],
     exam_title: str = "Test Paper",
@@ -3782,7 +3773,7 @@ def generate_answer_key_docx(
                 r = pe.add_run("Explanation: "); r.italic = True; r.font.size = Pt(9.5); r.font.color.rgb = _rgb(tpl["muted"])
                 r2 = pe.add_run(_latex_to_plain(str(explanation))); r2.font.size = Pt(9.5); r2.font.color.rgb = _rgb(tpl["muted"])
             if marking_scheme and include_explanations:
-                ms_text = _format_marking_scheme_text(marking_scheme)
+                ms_text = _latex_to_plain(_format_marking_scheme_text(marking_scheme))
                 if ms_text:
                     pms = doc.add_paragraph()
                     r = pms.add_run("Marking Scheme: "); r.bold = True; r.font.size = Pt(9.5); r.font.color.rgb = _rgb(tpl["primary"])
@@ -3816,7 +3807,7 @@ def generate_answer_key_docx(
                 r = pe.add_run("Explanation: "); r.italic = True; r.font.size = Pt(9.5); r.font.color.rgb = _rgb(tpl["muted"])
                 r2 = pe.add_run(_latex_to_plain(str(explanation))); r2.font.size = Pt(9.5); r2.font.color.rgb = _rgb(tpl["muted"])
             if marking_scheme and include_explanations:
-                ms_text = _format_marking_scheme_text(marking_scheme)
+                ms_text = _latex_to_plain(_format_marking_scheme_text(marking_scheme))
                 if ms_text:
                     pms = doc.add_paragraph()
                     r = pms.add_run("Marking Scheme: "); r.bold = True; r.font.size = Pt(9.5); r.font.color.rgb = _rgb(tpl["primary"])
@@ -3830,12 +3821,11 @@ def generate_answer_key_docx(
                 opt_text = ""
                 if letter_idx < len(options):
                     opt_text = re.sub(r'^[A-Fa-f][).\s]+\s*', '', str(options[letter_idx])).strip()
-                ans_str = f"({letter}) {opt_text}" if opt_text else f"({letter})"
                 ans_str = f"({letter}) {_latex_to_plain(opt_text)}" if opt_text else f"({letter})"
             else:
-                ans_str = str(correct) if correct else "—"
+                ans_str = _latex_to_plain(str(correct)) if correct else "—"
         else:
-            ans_str = str(correct) if correct else "—"
+            ans_str = _latex_to_plain(str(correct)) if correct else "—"
 
         p = doc.add_paragraph()
         p.paragraph_format.space_before = Pt(3)
@@ -3860,12 +3850,12 @@ def generate_answer_key_docx(
             r.italic = True
             r.font.size = Pt(9.5)
             r.font.color.rgb = _rgb(tpl["muted"])
-            r2 = pe.add_run(str(explanation))
+            r2 = pe.add_run(_latex_to_plain(str(explanation)))
             r2.font.size = Pt(9.5)
             r2.font.color.rgb = _rgb(tpl["muted"])
 
         if marking_scheme and include_explanations:
-            ms_text = _format_marking_scheme_text(marking_scheme)
+            ms_text = _latex_to_plain(_format_marking_scheme_text(marking_scheme))
             if ms_text:
                 pms = doc.add_paragraph()
                 r = pms.add_run("Marking Scheme: "); r.bold = True; r.font.size = Pt(9.5); r.font.color.rgb = _rgb(tpl["primary"])
@@ -5954,6 +5944,7 @@ def _add_docx_mcq_grid(container, options, correct_answer, include_answers, font
     cleaned_options = []
     for i, opt in enumerate(options):
         cleaned = re.sub(r'^[A-Fa-f0-9][).\s\-]+\s*', '', str(opt)).strip()
+        cleaned = _latex_to_plain(cleaned.replace("₹", "RUPEESIGNPH")).replace("RUPEESIGNPH", "₹")
         cleaned_options.append((labels[i] if i < len(labels) else str(i+1), cleaned))
 
     is_long = any(len(c[1]) > 38 for c in cleaned_options)
