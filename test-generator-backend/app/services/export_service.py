@@ -179,8 +179,9 @@ ACCOUNTANCY_SECTION_ORDER = ["A_1m", "A_3m", "A_4m", "A_6m", "B1_1m", "B1_3m", "
 TEMPLATE_PRESETS = {
     "modern": {
         "label": "Modern",
-        "description": "CBSE exam paper with signature coral-orange section bars and clean layout.",
+        "description": "CBSE board-exam paper — black & white, serif type, marks column, numbered instructions.",
         "layout_style": "cbse_exam_paper",
+        "heading_color": "#000000",   # the paper itself is monochrome like a board paper; accent stays for the answer key
         "font_body": "Helvetica",
         "font_bold": "Helvetica-Bold",
         "docx_font": "Calibri",
@@ -286,7 +287,7 @@ TEMPLATE_PRESETS = {
 
     "teal": {
         "label": "Teal",
-        "description": "CBSE exam paper with teal section bars and accents.",
+        "description": "CBSE board-exam paper with teal headings.",
         "layout_style": "cbse_exam_paper",
         "font_body": "Helvetica",
         "font_bold": "Helvetica-Bold",
@@ -315,7 +316,7 @@ TEMPLATE_PRESETS = {
     },
     "navy": {
         "label": "Navy Blue",
-        "description": "CBSE exam paper with navy blue section bars and accents.",
+        "description": "CBSE board-exam paper with navy blue headings.",
         "layout_style": "cbse_exam_paper",
         "font_body": "Helvetica",
         "font_bold": "Helvetica-Bold",
@@ -344,7 +345,7 @@ TEMPLATE_PRESETS = {
     },
     "dark_green": {
         "label": "Dark Green",
-        "description": "CBSE exam paper with dark green section bars and accents.",
+        "description": "CBSE board-exam paper with dark green headings.",
         "layout_style": "cbse_exam_paper",
         "font_body": "Helvetica",
         "font_bold": "Helvetica-Bold",
@@ -373,7 +374,7 @@ TEMPLATE_PRESETS = {
     },
     "orange": {
         "label": "Orange",
-        "description": "CBSE exam paper with warm coral-orange section bars and accents.",
+        "description": "CBSE board-exam paper with warm coral-orange headings.",
         "layout_style": "cbse_exam_paper",
         "font_body": "Helvetica",
         "font_bold": "Helvetica-Bold",
@@ -402,7 +403,7 @@ TEMPLATE_PRESETS = {
     },
     "teal_premium": {
         "label": "Teal (Premium)",
-        "description": "Clean CBSE exam paper with teal section bars and accents.",
+        "description": "Clean CBSE board-exam paper with teal headings.",
         "layout_style": "cbse_exam_paper",
         "font_body": "Helvetica",
         "font_bold": "Helvetica-Bold",
@@ -431,7 +432,7 @@ TEMPLATE_PRESETS = {
     },
     "navy_premium": {
         "label": "Navy Blue (Premium)",
-        "description": "Clean CBSE exam paper with navy section bars and accents.",
+        "description": "Clean CBSE board-exam paper with navy headings.",
         "layout_style": "cbse_exam_paper",
         "font_body": "Helvetica",
         "font_bold": "Helvetica-Bold",
@@ -460,7 +461,7 @@ TEMPLATE_PRESETS = {
     },
     "dark_green_premium": {
         "label": "Dark Green (Premium)",
-        "description": "Clean CBSE exam paper with green section bars and accents.",
+        "description": "Clean CBSE board-exam paper with green headings.",
         "layout_style": "cbse_exam_paper",
         "font_body": "Helvetica",
         "font_bold": "Helvetica-Bold",
@@ -489,7 +490,7 @@ TEMPLATE_PRESETS = {
     },
     "orange_premium": {
         "label": "Orange (Premium)",
-        "description": "Clean CBSE exam paper with orange section bars and accents.",
+        "description": "Clean CBSE board-exam paper with orange headings.",
         "layout_style": "cbse_exam_paper",
         "font_body": "Helvetica",
         "font_bold": "Helvetica-Bold",
@@ -800,15 +801,18 @@ def _process_latex(text: str, use_tags: bool = False) -> str:
     return result
 
 
+_PARA_MARK, _LINE_MARK = "\ue000", "\ue001"   # private-use chars: no LaTeX/subscript/formula rule can touch them
+
+
 def _latex_to_paragraph(text: str) -> str:
     text = text.replace('\r\n', '\n').replace('\r', '\n')
-    text = re.sub(r'\n\s*\n', '__PARABREAK__', text)
-    text = text.replace('\n', '__LINEBREAK__')
+    text = re.sub(r'\n\s*\n', _PARA_MARK, text)
+    text = text.replace('\n', _LINE_MARK)
 
     result = _process_latex(text, use_tags=True)
 
-    result = result.replace('__PARABREAK__', '<br/><br/>')
-    result = result.replace('__LINEBREAK__', '<br/>')
+    result = result.replace(_PARA_MARK, '<br/><br/>')
+    result = result.replace(_LINE_MARK, '<br/>')
 
     tags = {}
     for i, tag in enumerate(re.findall(r'</?(?:super|sub|b|i|font[^>]*)>|<br\s*/?>', result)):
@@ -1034,7 +1038,8 @@ def _split_text_and_tables(text: str) -> List[dict]:
 
             if has_pipes and next_is_sep:
                 if current_text:
-                    segments.append({'type': 'text', 'content': ' '.join(current_text).strip()})
+                    # keep the line breaks: "Assertion (A): ..." / "Reason (R): ..." and listed parts each start a line
+                    segments.append({'type': 'text', 'content': '\n'.join(current_text).strip()})
                     current_text = []
                 table_lines = []
                 while i < len(lines):
@@ -1053,7 +1058,7 @@ def _split_text_and_tables(text: str) -> List[dict]:
                 i += 1
 
         if current_text:
-            segments.append({'type': 'text', 'content': ' '.join(current_text).strip()})
+            segments.append({'type': 'text', 'content': '\n'.join(current_text).strip()})
 
     else:
         sep_re = re.compile(r'\s*\|?\s*-{3,}(?:[\|\-\s:]*-{3,})+\s*\|?\s*')
@@ -3970,7 +3975,7 @@ def _build_cbse_answer_key_elements(
       - Sub-part answers (i), (ii), etc. for case studies
       - Sub-footer: Generated with a4ai • a4ai.in
     """
-    from reportlab.lib.colors import HexColor, white
+    from reportlab.lib.colors import HexColor
     from reportlab.platypus import Paragraph, Spacer, Table, TableStyle, HRFlowable
 
     accent = tpl.get("accent", "#FF7043")
@@ -3989,8 +3994,7 @@ def _build_cbse_answer_key_elements(
     elements.append(Spacer(1, 3))
     elements.append(HRFlowable(width="100%", thickness=1.0, color=HexColor(accent), spaceAfter=4))
 
-    sec_order, sec_meta_dict = _get_section_order(questions)
-    has_sec = sec_order is not None
+    _, sec_meta_dict = _get_section_order(questions)
 
     def _ak_bar(title):
         bar_tbl = Table(
@@ -4008,7 +4012,6 @@ def _build_cbse_answer_key_elements(
         ]))
         return bar_tbl
 
-    labels_lower = ["a", "b", "c", "d", "e", "f"]
     labels_roman = ["i", "ii", "iii", "iv", "v", "vi", "vii", "viii"]
 
     def _render_ak_item(q, q_label):
@@ -4028,23 +4031,7 @@ def _build_cbse_answer_key_elements(
             ans_full = " &nbsp;&nbsp; ".join(sp_texts)
             return Paragraph(f'<b><font color="{accent}">Q{q_label}.</font></b> &nbsp; {ans_full}', styles["AkItem"])
         elif options:
-            ca = str(correct_answer).strip()
-            letter = ""
-            opt_text = ca
-            for o_idx, opt in enumerate(options):
-                lbl = labels_lower[o_idx] if o_idx < len(labels_lower) else str(o_idx + 1)
-                opt_c = re.sub(r'^[A-Fa-f][).\s]+\s*', '', _latex_to_paragraph(opt)).strip()
-                if ca.upper().startswith(lbl.upper()) or opt.strip() == ca:
-                    letter = lbl
-                    opt_text = opt_c
-                    break
-            if not letter and ca and len(ca) <= 2 and ca.lower() in labels_lower:
-                letter = ca.lower()
-                idx_found = labels_lower.index(letter)
-                if idx_found < len(options):
-                    opt_text = re.sub(r'^[A-Fa-f][).\s]+\s*', '', _latex_to_paragraph(options[idx_found])).strip()
-
-            prefix = f"({letter}) {opt_text}" if letter else opt_text
+            prefix = _ak_option_answer(options, correct_answer, _latex_to_paragraph)
             clean_exp = _latex_to_paragraph(explanation).strip() if explanation else ""
             if clean_exp and not clean_exp.startswith("(") and len(clean_exp) < 130:
                 ans_full = f"{prefix} &nbsp;—&nbsp; {clean_exp}"
@@ -4060,47 +4047,19 @@ def _build_cbse_answer_key_elements(
                 ans_full = main_ans
             return Paragraph(f'<b><font color="{accent}">Q{q_label}.</font></b> &nbsp; {ans_full}', styles["AkItem"])
 
-    q_num = 0
-    if has_sec:
-        grouped = _group_by_section(questions)
-        for sec_key in sec_order:
-            sec_qs = grouped.get(sec_key, [])
-            if not sec_qs:
-                continue
-            meta = sec_meta_dict.get(sec_key, {})
-            title = meta.get("title", f"Section {sec_key}")
-            if elements and len(elements) > 4:
+    # numbered from the same plan as the paper, so "Q21 (OR)" here is the paper's 21 (b)
+    for block in _cbse_paper_plan(questions):
+        key = block["key"]
+        if key:
+            title = "Additional Questions" if key == "NONE" else sec_meta_dict.get(key, {}).get("title", f"Section {key}")
+            if len(elements) > 4:
                 elements.append(Spacer(1, 3))
             elements.append(_ak_bar(title))
             elements.append(Spacer(1, 2))
-
-            main_qs = [q for q in sec_qs if not _is_or_q(q)]
-            or_qs = [q for q in sec_qs if _is_or_q(q)]
-            or_queue = list(or_qs)
-
-            for q in main_qs:
-                q_num += 1
-                elements.append(_render_ak_item(q, str(q_num)))
-                if or_queue:
-                    or_q = or_queue.pop(0)
-                    elements.append(_render_ak_item(or_q, f"{q_num} (OR)"))
-
-            for or_q in or_queue:
-                q_num += 1
-                elements.append(_render_ak_item(or_q, f"{q_num} (OR)"))
-
-        unsectioned = grouped.get("NONE", [])
-        if unsectioned:
-            elements.append(Spacer(1, 3))
-            elements.append(_ak_bar("Additional Questions"))
-            elements.append(Spacer(1, 2))
-            for q in unsectioned:
-                q_num += 1
-                elements.append(_render_ak_item(q, str(q_num)))
-    else:
-        for q in questions:
-            q_num += 1
-            elements.append(_render_ak_item(q, str(q_num)))
+        for number, q, alt in block["items"]:
+            elements.append(_render_ak_item(q, str(number)))
+            if alt:
+                elements.append(_render_ak_item(alt, f"{number} (OR)"))
 
     elements.append(Spacer(1, 6))
     elements.append(Paragraph("<i>Generated with a4ai &nbsp;•&nbsp; a4ai.in</i>", styles["Footer"]))
@@ -4158,34 +4117,312 @@ def _generate_pdf_cbse_answer_key(
     return buffer.getvalue()
 
 
-def _generate_docx_cbse_answer_key(
-    questions, exam_title, board, class_grade, subject,
-    include_explanations, logo_base64, paper_date, tpl,
-    teacher_name=None, institute_name=None, duration=None, topic=None,
-) -> bytes:
-    """Standalone CBSE Exam Answer Key DOCX."""
-    from docx import Document
-    from docx.shared import Pt, Cm
+# ═══════════════════════════════════════════════════════════════════════
+# CBSE BOARD-PAPER LAYOUT — shared helpers
+# ═══════════════════════════════════════════════════════════════════════
+#
+# Modelled on CBSE board / sample question papers: serif type in black ink, a
+# right-hand marks column, numbered "(i), (ii) ..." general instructions, centred
+# "SECTION A" headings, (A)-(D) options laid out by their length, Assertion and
+# Reason on separate lines, internal choice as "(a) ... OR ... (b)", case-based
+# units numbered like any other question, and "Page x of n" / "P.T.O." footers.
+# The paper, its DOCX twin and both answer keys number questions from one plan
+# (_cbse_paper_plan), so the numbers always agree.
+
+from xml.sax.saxutils import escape as _xml_escape
+from reportlab.pdfgen import canvas as _rl_canvas
+from reportlab.platypus import Flowable as _RLFlowable
+
+_CBSE_FONT = "Times-Roman"
+_CBSE_FONT_BOLD = "Times-Bold"
+_CBSE_FONT_ITALIC = "Times-Italic"
+
+_ROMAN = ["i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x", "xi", "xii", "xiii", "xiv", "xv"]
+_CLASS_ROMAN = {str(i + 1): r.upper() for i, r in enumerate(_ROMAN[:12])}
+
+# "A) Volt", "(b) Volt", "C. Volt", "d: Volt" — never "A ball ..." (needs a bracket, dot or colon)
+_OPT_PREFIX = re.compile(r'^\s*(?:\(\s*([A-Fa-f])\s*\)|([A-Fa-f])\s*[).:])\s*')
+_AR_LABELS = re.compile(r'(Assertion\s*\(\s*A\s*\)\s*:?|Reason\s*\(\s*R\s*\)\s*:?)', re.I)
+
+# (one question, several questions) — the wording CBSE uses in its general instructions
+_CBSE_SECTION_KIND = {
+    "A": ("a multiple choice question (MCQ)",
+          "multiple choice questions (MCQs) / assertion-reason based questions"),
+    "B": ("a very short answer (VSA) type question", "very short answer (VSA) type questions"),
+    "C": ("a short answer (SA) type question", "short answer (SA) type questions"),
+    "D": ("a long answer (LA) type question", "long answer (LA) type questions"),
+    "E": ("a case-based / source-based unit of assessment", "case-based / source-based units of assessment"),
+}
+_NUM_WORDS = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six"}
+
+
+def _esc(text) -> str:
+    """Plain text (institute name, title, ...) made safe for ReportLab paragraph markup."""
+    return _wrap_devanagari(_xml_escape(str(text or "")))
+
+
+def _class_roman(class_grade) -> str:
+    num = re.sub(r'[^0-9]', '', str(class_grade))
+    return _CLASS_ROMAN.get(num, str(class_grade).strip())
+
+
+def _q_marks(q):
+    try:
+        m = float(q.get("marks", 1) or 0)
+    except (TypeError, ValueError):
+        return 1
+    return int(m) if m == int(m) else m
+
+
+def _marks_label(m) -> str:
+    return f"{m} mark" if m == 1 else f"{m} marks"
+
+
+def _strip_option_prefix(opt) -> str:
+    return _OPT_PREFIX.sub('', str(opt or ''), count=1).strip()
+
+
+def _correct_option_index(options, correct) -> Optional[int]:
+    """Index of the correct option. Text is matched before letters, so an answer such as
+    "Ampere" is never read as option A."""
+    ca = str(correct or "").strip()
+    if not ca or not options:
+        return None
+
+    def norm(s):
+        return re.sub(r'\s+', ' ', s).strip().rstrip('.').lower()
+
+    target = norm(_strip_option_prefix(ca))
+    texts = [norm(_strip_option_prefix(o)) for o in options]
+    if target and target in texts:
+        return texts.index(target)
+    m = re.match(r'^(?:option\s+)?\(?\s*([A-Fa-f])\s*(?:[).:]|$)', ca, re.I)
+    if m:
+        idx = ord(m.group(1).upper()) - ord("A")
+        if idx < len(options):
+            return idx
+    return None
+
+
+def _ak_option_answer(options, correct, to_text) -> str:
+    """'(B) Ampere' for an answer key; the raw answer when it matches no option."""
+    idx = _correct_option_index(options, correct)
+    if idx is None:
+        return to_text(str(correct or "").strip())
+    return f"({chr(65 + idx)}) {to_text(_strip_option_prefix(options[idx]))}"
+
+
+def _is_assertion_reason(q) -> bool:
+    return (str(q.get("format", "")).lower() == "assertion_reason"
+            or bool(re.search(r'Assertion\s*\(\s*A\s*\)', str(q.get("text", "")), re.I)))
+
+
+def _ar_text(text: str) -> str:
+    """Reason (R) starts its own line, as on the board paper."""
+    return re.sub(r'\s*(Reason\s*\(\s*R\s*\))', r'\n\1', text, count=1, flags=re.I).strip()
+
+
+def _bold_ar_labels(markup: str) -> str:
+    return _AR_LABELS.sub(r'<b>\1</b>', markup)
+
+
+def _case_passage(text: str, sub_parts: list) -> str:
+    """The generator is told to copy the sub-parts into the passage as well ("... (i) ... (ii) ...").
+    The paper prints them once, from sub_parts, so that trailing copy is cut off. A passage that
+    merely contains an (i)/(ii) list is kept: the tail must be about as long as the sub-parts."""
+    if not text or not sub_parts:
+        return text or ""
+    sub_len = sum(len(str(sp.get("text", "") or "")) for sp in sub_parts)
+    for m in re.finditer(r'(?:^|(?<=\s))\(\s*(?:i|1|a)\s*\)', text):
+        tail = text[m.start():]
+        if re.search(r'\(\s*(?:ii|2|b)\s*\)', tail) and len(tail) <= sub_len * 1.6 + 80:
+            return text[:m.start()].rstrip()
+    return text
+
+
+def _cbse_paper_plan(questions) -> list:
+    """The paper in print order: [{"key": "A".."E" | "NONE" | None, "items": [(number, question, or_alternative)]}].
+
+    An OR alternative shares its main question's number (CBSE internal choice) and is paired with
+    the nearest earlier question of the same marks and format; one that matches none is offered
+    as the choice for the last open question of its section.
+    """
+    sec_order, _ = _get_section_order(questions)
+    if sec_order is None:
+        blocks = [(None, list(questions))]
+    else:
+        grouped = _group_by_section(questions)
+        blocks = [(k, grouped[k]) for k in sec_order if grouped.get(k)]
+        if grouped.get("NONE"):
+            blocks.append(("NONE", grouped["NONE"]))
+
+    plan, num = [], 0
+    for key, qs in blocks:
+        pairs, unpaired = _pair_or_questions(qs)
+        mains = [i for i, q in enumerate(qs) if not _is_or_q(q)]
+        loose = []
+        for or_q in unpaired:
+            free = next((i for i in reversed(mains) if i not in pairs), None)
+            if free is None:
+                loose.append(or_q)
+            else:
+                pairs[free] = or_q
+        items = []
+        for i in mains:
+            num += 1
+            items.append((num, qs[i], pairs.get(i)))
+        for or_q in loose:
+            num += 1
+            items.append((num, or_q, None))
+        if items:
+            plan.append({"key": key, "items": items})
+    return plan
+
+
+def _plan_marks(plan) -> int:
+    return sum(_q_marks(q) for b in plan for _, q, _ in b["items"])
+
+
+def _cbse_duration(total_marks, duration) -> str:
+    if duration and str(duration).strip().lower() not in ("none", "as per schedule", ""):
+        return str(duration).strip()
+    if total_marks <= 25:
+        return "1 hour"
+    if total_marks <= 40:
+        return "1½ hours"
+    if total_marks <= 60:
+        return "2 hours"
+    return "3 hours"
+
+
+def _cbse_general_instructions(plan) -> List[str]:
+    n_q = sum(len(b["items"]) for b in plan)
+    lines = [f"This question paper contains {n_q} question{'s' if n_q != 1 else ''}. All questions are compulsory."]
+    sections = [b for b in plan if b["key"] in CBSE_SECTIONS_META]
+    if len(sections) > 1:
+        keys = [b["key"] for b in sections]
+        lines.append(f"This question paper is divided into {_NUM_WORDS.get(len(keys), len(keys))} sections – "
+                     f"{', '.join(keys[:-1])} and {keys[-1]}.")
+    for b in sections:
+        items = b["items"]
+        first, last = items[0][0], items[-1][0]
+        marks = sorted({_q_marks(q) for _, q, _ in items})
+        one, many = _CBSE_SECTION_KIND[b["key"]]
+        if len(items) == 1:
+            lines.append(f"In Section {b['key']}, question number {first} is {one} of {_marks_label(marks[0])}.")
+        else:
+            carry = (f"{_marks_label(marks[0])} each" if len(marks) == 1
+                     else f"{marks[0]} to {_marks_label(marks[-1])} each")
+            lines.append(f"In Section {b['key']}, questions number {first} to {last} are {many}, carrying {carry}.")
+    if any(alt for b in plan for _, _, alt in b["items"]):
+        lines.append("There is no overall choice. However, an internal choice has been provided in some "
+                     "questions. Attempt only one of the alternatives in such questions.")
+    lines.append("Use of calculators is not allowed.")
+    return lines
+
+
+def _cbse_section_note(block) -> Optional[str]:
+    """The one-line direction CBSE prints under SECTION A."""
+    if block["key"] != "A" or not any(q.get("options") for _, q, _ in block["items"]):
+        return None
+    first, last = block["items"][0][0], block["items"][-1][0]
+    which = f"question {first}" if first == last else f"each of the questions {first} – {last}"
+    return f"Select and write the most appropriate option out of the four options given for {which}."
+
+
+def _ar_direction(block) -> Optional[tuple]:
+    """(number of the first Assertion-Reason question, direction text), printed just above it."""
+    nums = [n for n, q, _ in block["items"] if _is_assertion_reason(q)]
+    if not nums:
+        return None
+    if len(nums) == 1:
+        which = f"question number {nums[0]}"
+    elif nums == list(range(nums[0], nums[-1] + 1)):
+        which = f"questions number {nums[0]} to {nums[-1]}"
+    else:
+        which = "the Assertion-Reason questions"
+    return nums[0], (f"For {which}, two statements are given – one labelled Assertion (A) and the other "
+                     f"labelled Reason (R). Select the correct answer from the codes (A), (B), (C) and (D) "
+                     f"as given below.")
+
+
+def _option_columns(plain_options, avail_w: float, font: str, size: float) -> int:
+    """4 options on one line when they are short, 2 per line when they fit, else one per line."""
+    from reportlab.pdfbase.pdfmetrics import stringWidth
+    if not plain_options:
+        return 1
+    try:
+        widest = max(stringWidth(f"(A)  {o}", font, size) for o in plain_options)
+    except Exception:
+        return 1
+    if len(plain_options) == 4 and widest <= avail_w / 4 - 10:
+        return 4
+    if widest <= avail_w / 2 - 10:
+        return 2
+    return 1
+
+
+class _CBSEPaperCanvas(_rl_canvas.Canvas):
+    """Two-pass canvas: 'Page x of y' centred and 'P.T.O.' on every question-paper page but its last."""
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self._page_states = []
+        self._a4_paper_last_page = None
+
+    def showPage(self):
+        self._page_states.append(dict(self.__dict__))
+        self._startPage()
+
+    def save(self):
+        from reportlab.lib.units import cm
+        total = len(self._page_states)
+        paper_last = self._a4_paper_last_page or total
+        for state in self._page_states:
+            self.__dict__.update(state)
+            page, width = self._pageNumber, self._pagesize[0]
+            self.saveState()
+            self.setFillGray(0.15)
+            self.setFont(_CBSE_FONT, 9)
+            self.drawCentredString(width / 2, 0.9 * cm, f"Page {page} of {total}")
+            if page < paper_last:
+                self.setFont(_CBSE_FONT_BOLD, 9)
+                self.drawRightString(width - 1.6 * cm, 0.9 * cm, "P.T.O.")
+            self.setFillGray(0.55)
+            self.setFont(_CBSE_FONT_ITALIC, 7)
+            self.drawString(1.6 * cm, 0.9 * cm, "a4ai.in")
+            self.restoreState()
+            _rl_canvas.Canvas.showPage(self)
+        _rl_canvas.Canvas.save(self)
+
+
+class _PaperEndMarker(_RLFlowable):
+    """Zero-size flowable that records the page the question paper ends on (no P.T.O. there)."""
+
+    def wrap(self, *args):
+        return 0, 0
+
+    def draw(self):
+        self.canv._a4_paper_last_page = self.canv.getPageNumber()
+
+
+# ═══════════════════════════════════════════════════════════════════════
+# CBSE answer key — DOCX (standalone, or appended to the DOCX paper)
+# ═══════════════════════════════════════════════════════════════════════
+
+def _docx_cbse_answer_key(doc, questions, exam_title, class_grade, subject, tpl,
+                          include_explanations=False, font_name="Calibri"):
+    """Writes the answer key / marking scheme into `doc`."""
+    from docx.shared import Pt
     from docx.enum.text import WD_ALIGN_PARAGRAPH
     from docx.enum.table import WD_TABLE_ALIGNMENT
     from docx.oxml.ns import qn
 
-    doc = Document()
-    font_name = tpl.get("docx_font", "Calibri")
     accent = tpl.get("accent", "#FF7043")
     primary = tpl.get("primary", "#1F2937")
     muted = tpl.get("muted", "#6B7280")
-
-    top_m, bottom_m, left_m, right_m = tpl.get("margins_cm", (1.0, 1.0, 1.58, 1.58))
-    for section in doc.sections:
-        section.top_margin = Cm(top_m)
-        section.bottom_margin = Cm(bottom_m)
-        section.left_margin = Cm(left_m)
-        section.right_margin = Cm(right_m)
-
     class_num = re.sub(r'[^0-9]', '', str(class_grade)) or class_grade
 
-    # Header
     p = doc.add_paragraph()
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p.paragraph_format.space_after = Pt(1)
@@ -4196,19 +4433,17 @@ def _generate_docx_cbse_answer_key(
     p2.alignment = WD_ALIGN_PARAGRAPH.CENTER
     p2.paragraph_format.space_after = Pt(2)
     r2 = p2.add_run(f"Class {class_num} {subject.title()} — Test Paper: {exam_title}")
-    r2.font.size = Pt(8.5); r2.font.name = font_name; r2.font.color.rgb = _rgb(muted)
+    r2.font.size = Pt(9); r2.font.name = font_name; r2.font.color.rgb = _rgb(muted)
 
     p_hr = doc.add_paragraph()
     p_hr.paragraph_format.space_after = Pt(3)
     r_hr = p_hr.add_run("━" * 55)
     r_hr.font.size = Pt(6); r_hr.font.color.rgb = _rgb(accent)
 
-    sec_order, sec_meta_dict = _get_section_order(questions)
-    has_sec = sec_order is not None
-    labels_lower = ["a", "b", "c", "d", "e", "f"]
-    labels_roman = ["i", "ii", "iii", "iv", "v", "vi", "vii", "viii"]
+    _, meta_dict = _get_section_order(questions)
+    labels_roman = _ROMAN
 
-    def _add_ak_bar(title):
+    def _bar(title):
         tbl = doc.add_table(rows=1, cols=1)
         tbl.alignment = WD_TABLE_ALIGNMENT.LEFT
         cell = tbl.rows[0].cells[0]
@@ -4218,93 +4453,82 @@ def _generate_docx_cbse_answer_key(
         cp.paragraph_format.space_after = Pt(1.5)
         cp.paragraph_format.left_indent = Pt(6)
         cr = cp.add_run(title)
-        cr.bold = True; cr.font.size = Pt(9.0); cr.font.name = font_name
+        cr.bold = True; cr.font.size = Pt(9.5); cr.font.name = font_name
         cr.font.color.rgb = _rgb("#FFFFFF")
         tcPr = cell._element.get_or_add_tcPr()
-        shd = tcPr.makeelement(qn('w:shd'), {
-            qn('w:fill'): _hexnc(accent),
-            qn('w:val'): 'clear',
-        })
-        tcPr.append(shd)
+        tcPr.append(tcPr.makeelement(qn('w:shd'), {qn('w:fill'): _hexnc(accent), qn('w:val'): 'clear'}))
 
-    def _add_ak_row(q, q_lbl):
+    def _row(q, q_lbl):
         sub_parts = _get_sub_parts(q)
         correct_answer = q.get("correctAnswer", q.get("correct_answer", ""))
         explanation = q.get("explanation", "")
-        model_ans = _get_model_answer(q)
-        options = q.get("options", [])
+        options = q.get("options") or []
 
         p = doc.add_paragraph()
         p.paragraph_format.space_before = Pt(1)
         p.paragraph_format.space_after = Pt(1)
         r_num = p.add_run(f"Q{q_lbl}.  ")
-        r_num.bold = True; r_num.font.size = Pt(8.0); r_num.font.name = font_name
+        r_num.bold = True; r_num.font.size = Pt(9.5); r_num.font.name = font_name
         r_num.font.color.rgb = _rgb(accent)
 
         if sub_parts:
-            sp_texts = []
+            parts = []
             for sp_idx, sp in enumerate(sub_parts):
                 sp_label = sp.get("label") or (labels_roman[sp_idx] if sp_idx < len(labels_roman) else str(sp_idx + 1))
                 sp_ans = sp.get("correctAnswer", sp.get("correct_answer", "")) or sp.get("answer", "") or "—"
-                sp_texts.append(f"({sp_label}) {_latex_to_plain(str(sp_ans).strip())}")
-            r_ans = p.add_run("   ".join(sp_texts))
-            r_ans.font.size = Pt(8.0); r_ans.font.name = font_name; r_ans.font.color.rgb = _rgb(primary)
+                parts.append(f"({sp_label}) {_latex_to_plain(str(sp_ans).strip())}")
+            text = "   ".join(parts)
         elif options:
-            ca = str(correct_answer).strip()
-            letter = ""
-            opt_text = ca
-            for o_idx, opt in enumerate(options):
-                lbl = labels_lower[o_idx] if o_idx < len(labels_lower) else str(o_idx + 1)
-                opt_c = re.sub(r'^[A-Fa-f][).\s]+\s*', '', _latex_to_plain(opt)).strip()
-                if ca.upper().startswith(lbl.upper()) or opt.strip() == ca:
-                    letter = lbl
-                    opt_text = opt_c
-                    break
-            prefix = f"({letter}) {opt_text}" if letter else opt_text
+            prefix = _ak_option_answer(options, correct_answer, _latex_to_plain)
             clean_exp = _latex_to_plain(explanation).strip() if explanation else ""
-            full_txt = f"{prefix}  —  {clean_exp}" if (clean_exp and len(clean_exp) < 130) else prefix
-            r_ans = p.add_run(full_txt)
-            r_ans.font.size = Pt(8.0); r_ans.font.name = font_name; r_ans.font.color.rgb = _rgb(primary)
+            text = f"{prefix}  —  {clean_exp}" if (clean_exp and len(clean_exp) < 130) else prefix
         else:
-            main_ans = _latex_to_plain(model_ans or correct_answer or "")
+            main_ans = _latex_to_plain(_get_model_answer(q) or correct_answer or "")
             clean_exp = _latex_to_plain(explanation).strip() if (include_explanations and explanation) else ""
-            full_txt = f"{main_ans}  —  {clean_exp}" if (clean_exp and clean_exp != main_ans and len(clean_exp) < 140) else main_ans
-            r_ans = p.add_run(full_txt)
-            r_ans.font.size = Pt(8.0); r_ans.font.name = font_name; r_ans.font.color.rgb = _rgb(primary)
+            text = (f"{main_ans}  —  {clean_exp}"
+                    if (clean_exp and clean_exp != main_ans and len(clean_exp) < 140) else main_ans)
+        r_ans = p.add_run(text)
+        r_ans.font.size = Pt(9.5); r_ans.font.name = font_name; r_ans.font.color.rgb = _rgb(primary)
 
-    q_num = 0
-    if has_sec:
-        grouped = _group_by_section(questions)
-        for sec_key in sec_order:
-            sec_qs = grouped.get(sec_key, [])
-            if not sec_qs:
-                continue
-            meta = sec_meta_dict.get(sec_key, {})
-            title = meta.get("title", f"Section {sec_key}")
-            _add_ak_bar(title)
-            main_qs = [q for q in sec_qs if not _is_or_q(q)]
-            or_qs = [q for q in sec_qs if _is_or_q(q)]
-            or_queue = list(or_qs)
-            for q in main_qs:
-                q_num += 1
-                _add_ak_row(q, str(q_num))
-                if or_queue:
-                    or_q = or_queue.pop(0)
-                    _add_ak_row(or_q, f"{q_num} (OR)")
-            for or_q in or_queue:
-                q_num += 1
-                _add_ak_row(or_q, f"{q_num} (OR)")
-    else:
-        for q in questions:
-            q_num += 1
-            _add_ak_row(q, str(q_num))
+    for block in _cbse_paper_plan(questions):
+        key = block["key"]
+        if key == "NONE":
+            _bar("Additional Questions")
+        elif key:
+            _bar((meta_dict or {}).get(key, {}).get("title", f"Section {key}"))
+        for number, q, alt in block["items"]:
+            _row(q, str(number))
+            if alt:
+                _row(alt, f"{number} (OR)")
 
     pf = doc.add_paragraph()
     pf.alignment = WD_ALIGN_PARAGRAPH.CENTER
     pf.paragraph_format.space_before = Pt(8)
     rf = pf.add_run("Generated with a4ai • a4ai.in")
-    rf.italic = True; rf.font.size = Pt(6.5); rf.font.name = font_name; rf.font.color.rgb = _rgb(muted)
+    rf.italic = True; rf.font.size = Pt(7); rf.font.name = font_name; rf.font.color.rgb = _rgb(muted)
 
+
+def _generate_docx_cbse_answer_key(
+    questions, exam_title, board, class_grade, subject,
+    include_explanations, logo_base64, paper_date, tpl,
+    teacher_name=None, institute_name=None, duration=None, topic=None,
+) -> bytes:
+    """Standalone CBSE Exam Answer Key DOCX."""
+    from docx import Document
+    from docx.shared import Cm
+
+    doc = Document()
+    top_m, bottom_m, left_m, right_m = tpl.get("margins_cm", (1.0, 1.0, 1.58, 1.58))
+    for section in doc.sections:
+        section.page_width, section.page_height = Cm(21.0), Cm(29.7)
+        section.top_margin = Cm(top_m)
+        section.bottom_margin = Cm(bottom_m)
+        section.left_margin = Cm(left_m)
+        section.right_margin = Cm(right_m)
+
+    _docx_cbse_answer_key(doc, questions, exam_title, class_grade, subject, tpl,
+                          include_explanations=include_explanations,
+                          font_name=tpl.get("docx_font", "Calibri"))
     buf = io.BytesIO()
     doc.save(buf)
     buf.seek(0)
@@ -4312,7 +4536,7 @@ def _generate_docx_cbse_answer_key(
 
 
 # ═══════════════════════════════════════════════════════════════════════
-# CBSE EXAM PAPER LAYOUT — Matches reference Class 12 Physics format
+# CBSE BOARD-PAPER LAYOUT — PDF
 # ═══════════════════════════════════════════════════════════════════════
 
 def _generate_pdf_cbse_exam(
@@ -4320,1029 +4544,682 @@ def _generate_pdf_cbse_exam(
     include_answers, include_explanations, logo_base64, paper_date, tpl,
     teacher_name=None, institute_name=None, duration=None, topic=None,
 ) -> bytes:
-    """
-    CBSE Exam Paper layout — matches Class 12 Physics reference format.
-    Features:
-      - a4ai branding (clean, bold accent color, no extra slogans)
-      - CLASS X — SUBJECT (large bold)
-      - Test Paper: Title (accent color)
-      - Topic/chapter subtitle & CBSE pattern
-      - Name / Class / Roll No blanks
-      - Time / Maximum Marks row (auto-formatted duration)
-      - Bulleted General Instructions
-      - Solid colored SECTION bars with bold white text
-      - Inline [marks M] in accent color
-      - 2-column MCQ options with accent-colored (a)/(b) labels
-      - Case-study passage in shaded rounded box with (i)-(iv) sub-parts
-      - "— End of Question Paper —" footer
-      - Appended Answer Key matching Page 3 of reference format
+    """CBSE board-paper layout (see the helpers block above). The template only tints the
+    headings and rules (`heading_color`, else `accent`); "modern" keeps them black.
+
+    include_answers + include_explanations → answer, explanation and marking scheme under each
+    question; include_answers alone → correct options marked, answer key appended on a new page.
     """
     from reportlab.lib.pagesizes import A4
     from reportlab.lib.units import cm
     from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
-    from reportlab.lib.enums import TA_CENTER, TA_LEFT, TA_RIGHT
+    from reportlab.lib.enums import TA_CENTER, TA_LEFT, TA_RIGHT, TA_JUSTIFY
     from reportlab.lib.colors import HexColor, white
     from reportlab.platypus import (
         SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle,
-        PageBreak, HRFlowable, KeepTogether, Image as RLImage,
+        PageBreak, HRFlowable, KeepTogether,
     )
 
+    left_m = right_m = 1.6
+    top_m, bottom_m = 1.4, 1.7
     buffer = io.BytesIO()
-    top_m, bottom_m, left_m, right_m = tpl.get("margins_cm", (1.0, 1.0, 1.58, 1.58))
     doc = SimpleDocTemplate(
         buffer, pagesize=A4,
         topMargin=top_m * cm, bottomMargin=bottom_m * cm,
         leftMargin=left_m * cm, rightMargin=right_m * cm,
+        title=str(exam_title or "Question Paper"), author="a4ai",
     )
+    W = A4[0] - (left_m + right_m) * cm
+    NUM_W, MK_W = 0.95 * cm, 0.85 * cm
+    CW = W - NUM_W - MK_W            # question column
+    INNER = CW - 8                   # ... minus its cell padding
+
+    ink = HexColor("#000000")
+    head = HexColor(tpl.get("heading_color") or tpl.get("accent") or "#000000")
+    correct = HexColor(tpl.get("correct", "#047857"))
+    grey = HexColor("#4B5563")
+    accent = tpl.get("accent", "#FF7043")
+    F, FB, FI = _CBSE_FONT, _CBSE_FONT_BOLD, _CBSE_FONT_ITALIC
 
     styles = getSampleStyleSheet()
-    W = A4[0] - (left_m + right_m) * cm
-    fb = tpl["font_body"]
-    fbd = tpl["font_bold"]
-    accent = tpl.get("accent", "#FF7043")
-    primary = tpl.get("primary", "#1F2937")
-    muted = tpl.get("muted", "#6B7280")
-    secondary = tpl.get("secondary", "#374151")
+    bullet = dict(bulletIndent=0, bulletFontName=F, bulletFontSize=10.5)
+    for name, props in {
+        "PInst":      dict(fontName=FB, fontSize=14, leading=17, alignment=TA_CENTER, textColor=ink),
+        "PExam":      dict(fontName=FB, fontSize=11.5, leading=14, alignment=TA_CENTER, textColor=ink, spaceBefore=1),
+        "PTopic":     dict(fontName=FI, fontSize=9.5, leading=12, alignment=TA_CENTER, textColor=grey),
+        "PSubject":   dict(fontName=FB, fontSize=15, leading=19, alignment=TA_CENTER, textColor=head, spaceBefore=5),
+        "PClass":     dict(fontName=FB, fontSize=11, leading=14, alignment=TA_CENTER, textColor=ink),
+        "PMeta":      dict(fontName=F, fontSize=10.5, leading=13, alignment=TA_LEFT, textColor=ink),
+        "PMetaR":     dict(fontName=F, fontSize=10.5, leading=13, alignment=TA_RIGHT, textColor=ink),
+        "PInstrHead": dict(fontName=FB, fontSize=11, leading=14, textColor=ink, spaceBefore=2),
+        "PInstrSub":  dict(fontName=FI, fontSize=10, leading=13, textColor=ink, spaceAfter=2),
+        "PInstr":     dict(fontName=F, fontSize=10, leading=13, alignment=TA_JUSTIFY, textColor=ink, leftIndent=24,
+                           spaceAfter=1, bulletIndent=2, bulletFontName=F, bulletFontSize=10),
+        "PSection":   dict(fontName=FB, fontSize=12, leading=15, alignment=TA_CENTER, textColor=head,
+                           spaceBefore=9, spaceAfter=3),
+        "PNote":      dict(fontName=FI, fontSize=10, leading=13, alignment=TA_JUSTIFY, textColor=ink,
+                           spaceBefore=1, spaceAfter=3),
+        "PNum":       dict(fontName=FB, fontSize=10.5, leading=13.5, textColor=ink),
+        "PMarks":     dict(fontName=F, fontSize=10.5, leading=13.5, alignment=TA_RIGHT, textColor=ink),
+        "QText":      dict(fontName=F, fontSize=10.5, leading=13.5, alignment=TA_JUSTIFY, textColor=ink),
+        "PSub":       dict(fontName=F, fontSize=10.5, leading=13.5, alignment=TA_JUSTIFY, textColor=ink,
+                           leftIndent=22, **bullet),
+        "Option":     dict(fontName=F, fontSize=10.5, leading=13.5, textColor=ink, leftIndent=22, **bullet),
+        "OptCorrect": dict(fontName=FB, fontSize=10.5, leading=13.5, textColor=correct, leftIndent=22,
+                           bulletIndent=0, bulletFontName=FB, bulletFontSize=10.5),
+        "POr":        dict(fontName=FB, fontSize=11, leading=14, alignment=TA_CENTER, textColor=ink,
+                           spaceBefore=1, spaceAfter=1),
+        "AnswerLine": dict(fontName=FB, fontSize=10, leading=13, textColor=correct, spaceBefore=2),
+        "PExpl":      dict(fontName=F, fontSize=9.5, leading=12, textColor=grey, spaceBefore=1),
+        "PEnd":       dict(fontName=FB, fontSize=10, leading=13, alignment=TA_CENTER, textColor=ink, spaceBefore=12),
+        # appended answer key (_build_cbse_answer_key_elements)
+        "AkTitle":      dict(fontName=FB, fontSize=13, leading=16, spaceAfter=2, alignment=TA_CENTER,
+                             textColor=HexColor(accent)),
+        "AkSubTitle":   dict(fontName=F, fontSize=9.5, leading=12, spaceAfter=3, alignment=TA_CENTER,
+                             textColor=HexColor(tpl.get("muted", "#6B7280"))),
+        "AkSecBarText": dict(fontName=FB, fontSize=9.5, leading=11, alignment=TA_LEFT, textColor=white),
+        "AkItem":       dict(fontName=F, fontSize=10, leading=13, spaceBefore=1.5, spaceAfter=1.5,
+                             alignment=TA_LEFT, textColor=HexColor(tpl.get("primary", "#1F2937"))),
+        "Footer":       dict(fontName=FI, fontSize=7.5, alignment=TA_CENTER,
+                             textColor=HexColor(tpl.get("muted", "#6B7280"))),
+    }.items():
+        styles.add(ParagraphStyle(name=name, parent=styles["Normal"], **props))
 
-    # ── Styles ──────────────────────────────────────────────────────
-    cst = {
-        "Tagline":        dict(parent=styles["Normal"], fontSize=12, leading=15, spaceAfter=2, alignment=TA_CENTER, textColor=HexColor(accent), fontName=fbd),
-        "BigClass":       dict(parent=styles["Title"], fontSize=14, leading=17, spaceAfter=1, alignment=TA_CENTER, textColor=HexColor(primary), fontName=fbd),
-        "TestTitle":      dict(parent=styles["Normal"], fontSize=11, leading=14, spaceAfter=2, alignment=TA_CENTER, textColor=HexColor(accent), fontName=fbd),
-        "TopicLine":      dict(parent=styles["Normal"], fontSize=8.5, leading=11, spaceAfter=3, alignment=TA_CENTER, textColor=HexColor(muted), fontName=fb),
-        "MetaLabel":      dict(parent=styles["Normal"], fontSize=8, leading=11, alignment=TA_LEFT, textColor=HexColor(primary), fontName=fbd),
-        "MetaValue":      dict(parent=styles["Normal"], fontSize=8, leading=11, alignment=TA_LEFT, textColor=HexColor(primary), fontName=fb),
-        "MetaRight":      dict(parent=styles["Normal"], fontSize=8, leading=11, alignment=TA_RIGHT, textColor=HexColor(primary), fontName=fbd),
-        "InstHead":       dict(parent=styles["Normal"], fontSize=8, leading=11, spaceBefore=3, spaceAfter=1.5, alignment=TA_LEFT, textColor=HexColor(primary), fontName=fbd),
-        "InstBullet":     dict(parent=styles["Normal"], fontSize=7.5, leading=9.5, leftIndent=10, spaceBefore=0.5, spaceAfter=0.5, textColor=HexColor(primary), fontName=fb),
-        "InstName":       dict(parent=styles["Title"], fontSize=15, leading=18, spaceAfter=2, alignment=TA_CENTER, textColor=HexColor(primary), fontName=fbd),
-        "SecBarText":     dict(parent=styles["Normal"], fontSize=9.0, leading=11, alignment=TA_LEFT, textColor=white, fontName=fbd),
-        "SecSub":         dict(parent=styles["Normal"], fontSize=7.0, leading=9, spaceBefore=1, spaceAfter=2, alignment=TA_LEFT, textColor=HexColor(muted), fontName="Helvetica-Oblique"),
-        "QText":          dict(parent=styles["Normal"], fontSize=8.0, leading=10.5, spaceBefore=2.5, spaceAfter=1, alignment=TA_LEFT, textColor=HexColor(primary), fontName=fb),
-        "PassagePrompt":  dict(parent=styles["Normal"], fontSize=8.0, leading=11, spaceBefore=2, spaceAfter=2, alignment=TA_LEFT, textColor=HexColor(primary), fontName=fbd),
-        "PassageText":    dict(parent=styles["Normal"], fontSize=8.0, leading=10.5, alignment=TA_LEFT, textColor=HexColor(primary), fontName=fb),
-        "SubQText":       dict(parent=styles["Normal"], fontSize=8.0, leading=10.5, leftIndent=10, spaceBefore=2, spaceAfter=1, alignment=TA_LEFT, textColor=HexColor(primary), fontName=fb),
-        "QBold":          dict(parent=styles["Normal"], fontSize=8.5, leading=12, alignment=TA_LEFT, textColor=HexColor(primary), fontName=fbd),
-        "Opt":            dict(parent=styles["Normal"], fontSize=7.5, leading=9.5, alignment=TA_LEFT, textColor=HexColor(primary), fontName=fb),
-        "OptCorrect":     dict(parent=styles["Normal"], fontSize=7.5, leading=9.5, alignment=TA_LEFT, textColor=HexColor(tpl["correct"]), fontName=fbd),
-        "Ans":            dict(parent=styles["Normal"], fontSize=8.0, leading=11, textColor=HexColor(tpl["correct"]), fontName=fbd),
-        "Expl":           dict(parent=styles["Normal"], fontSize=7.5, leading=10, textColor=HexColor(muted), fontName=fb),
-        "OrText":         dict(parent=styles["Normal"], fontSize=9.0, leading=11, alignment=TA_CENTER, textColor=HexColor(secondary), fontName=fbd, spaceBefore=2, spaceAfter=2),
-        "EndPaper":       dict(parent=styles["Normal"], fontSize=8.0, leading=11, alignment=TA_CENTER, textColor=HexColor(muted), fontName=fbd, spaceBefore=8),
-        "Footer":         dict(parent=styles["Normal"], fontSize=6.5, alignment=TA_CENTER, textColor=HexColor(muted), fontName="Helvetica-Oblique"),
-        "AkTitle":        dict(parent=styles["Title"], fontSize=13.0, leading=16, spaceAfter=2, alignment=TA_CENTER, textColor=HexColor(accent), fontName=fbd),
-        "AkSubTitle":     dict(parent=styles["Normal"], fontSize=8.5, leading=11, spaceAfter=3, alignment=TA_CENTER, textColor=HexColor(muted), fontName=fb),
-        "AkSecBarText":   dict(parent=styles["Normal"], fontSize=9.0, leading=11, alignment=TA_LEFT, textColor=white, fontName=fbd),
-        "AkItem":         dict(parent=styles["Normal"], fontSize=8.0, leading=10.5, spaceBefore=1.5, spaceAfter=1.5, alignment=TA_LEFT, textColor=HexColor(primary), fontName=fb),
-    }
-    for name, props in cst.items():
-        try:
-            styles.add(ParagraphStyle(name=name, **props))
-        except KeyError:
-            pass
-    for alias, src in (("Option", "Opt"), ("AnswerLine", "Ans")):
-        if alias not in styles:
-            try:
-                styles.add(ParagraphStyle(name=alias, parent=styles[src]))
-            except Exception:
-                pass
+    def P(markup, style, **kw):
+        return Paragraph(markup, styles[style], **kw)
 
+    def _no_pad(extra=()):
+        return TableStyle([
+            ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+            ("LEFTPADDING", (0, 0), (-1, -1), 0), ("RIGHTPADDING", (0, 0), (-1, -1), 0),
+            ("TOPPADDING", (0, 0), (-1, -1), 0), ("BOTTOMPADDING", (0, 0), (-1, -1), 0),
+            *extra,
+        ])
+
+    def _two_col(left, right):
+        t = Table([[P(left, "PMeta"), P(right, "PMetaR")]], colWidths=[W * 0.6, W * 0.4])
+        t.setStyle(_no_pad())
+        return t
+
+    plan = _cbse_paper_plan(questions)
+    total_marks = _plan_marks(plan)
     story = []
-    display_date = _format_date_for_display(paper_date)
-    total_marks = _paper_marks(questions)
-    class_num = re.sub(r'[^0-9]', '', str(class_grade)) or class_grade
 
-    # ── Top Left Logo & Header ──────────────────────────────────────
-    logo_flowable = None
-    if logo_base64:
-        try:
-            lb = logo_base64.split(",", 1)[1] if "," in logo_base64 else logo_base64
-            img_data = io.BytesIO(base64.b64decode(lb))
-            logo_flowable = RLImage(img_data, width=2.2 * cm, height=2.2 * cm, kind="proportional")
-            logo_flowable.hAlign = "LEFT"
-        except Exception as e:
-            logger.warning(f"Could not load logo in cbse exam pdf: {e}")
-            logo_flowable = None
-
-    topic_parts = []
-    if topic and str(topic).strip():
-        topic_parts.append(str(topic).strip())
-    topic_parts.append(f"{board} Pattern")
-
-    center_items = []
+    # ── Header ──────────────────────────────────────────────────────
+    stack = []
     if institute_name and institute_name.strip():
-        center_items.append(Paragraph(f"<b>{institute_name.strip().upper()}</b>", styles["InstName"]))
-        center_items.append(Spacer(1, 2))
+        stack.append(P(_esc(institute_name.strip().upper()), "PInst"))
+    if exam_title and str(exam_title).strip():
+        stack.append(P(_esc(str(exam_title).strip()), "PExam"))
+    topic_txt = str(topic or "").strip()
+    if topic_txt and topic_txt.lower() not in str(exam_title or "").lower():
+        stack.append(P(f"Topic: {_esc(topic_txt)}", "PTopic"))
+    stack.append(P(_esc(str(subject or "").upper()), "PSubject"))
+    stack.append(P(f"CLASS – {_esc(_class_roman(class_grade))}", "PClass"))
 
-    # a4ai brand mark (clean, to the point, no extra slogans)
-    center_items.append(Paragraph(f'<b><font color="{accent}">a4ai</font></b>', styles["Tagline"]))
-    center_items.append(Paragraph(f"CLASS {class_num} — {subject.upper()}", styles["BigClass"]))
-    center_items.append(Paragraph(f"Test Paper: {exam_title}", styles["TestTitle"]))
-    if topic_parts:
-        center_items.append(Paragraph(" — ".join(topic_parts), styles["TopicLine"]))
-
-    if logo_flowable:
-        logo_col_w = 2.4 * cm
-        center_col_w = W - (2 * logo_col_w)
-        header_tbl = Table(
-            [[logo_flowable, center_items, ""]],
-            colWidths=[logo_col_w, center_col_w, logo_col_w],
-        )
-        header_tbl.setStyle(TableStyle([
-            ("VALIGN", (0, 0), (-1, -1), "TOP"),
-            ("ALIGN", (0, 0), (0, 0), "LEFT"),
-            ("ALIGN", (1, 0), (1, 0), "CENTER"),
-            ("LEFTPADDING", (0, 0), (-1, -1), 0),
-            ("RIGHTPADDING", (0, 0), (-1, -1), 0),
-            ("TOPPADDING", (0, 0), (-1, -1), 0),
-            ("BOTTOMPADDING", (0, 0), (-1, -1), 0),
-        ]))
-        story.append(header_tbl)
+    logo = _logo_flowable(logo_base64, 2.1 * cm, 2.1 * cm)
+    if logo:
+        side = 2.4 * cm
+        header = Table([[logo, stack, ""]], colWidths=[side, W - 2 * side, side])
+        header.setStyle(_no_pad([("ALIGN", (0, 0), (0, 0), "LEFT")]))
+        story.append(header)
     else:
-        for it in center_items:
-            story.append(it)
+        story.extend(stack)
 
-    story.append(HRFlowable(width="100%", thickness=1.0, color=HexColor(accent), spaceAfter=3))
+    story.append(Spacer(1, 7))
+    story.append(_two_col(f"<b>Time allowed :</b> {_esc(_cbse_duration(total_marks, duration))}",
+                          f"<b>Maximum Marks :</b> {total_marks}"))
+    date_txt = f"<b>Date :</b> {_format_date_for_display(paper_date)}" if paper_date else ""
+    teacher_txt = (f"<b>Teacher :</b> {_esc(teacher_name.strip())}"
+                   if teacher_name and teacher_name.strip() else "")
+    if date_txt or teacher_txt:
+        story.append(Spacer(1, 2))
+        story.append(_two_col(date_txt, teacher_txt))
+    story.append(HRFlowable(width="100%", thickness=0.9, color=head, spaceBefore=4, spaceAfter=6))
 
-    # ── Name / Class / Roll No / Teacher blanks ─────────────────────
-    if teacher_name and teacher_name.strip():
-        name_row = Table(
-            [[
-                Paragraph("<b>Name:</b> ____________________", styles["MetaLabel"]),
-                Paragraph("<b>Class/Sec:</b> __________", styles["MetaLabel"]),
-                Paragraph("<b>Roll No:</b> _______", styles["MetaLabel"]),
-                Paragraph(f"<b>Teacher:</b> {teacher_name.strip()}", styles["MetaLabel"]),
-            ]],
-            colWidths=[W * 0.35, W * 0.22, W * 0.18, W * 0.25],
-        )
-    else:
-        name_row = Table(
-            [[
-                Paragraph("<b>Name:</b> ____________________", styles["MetaLabel"]),
-                Paragraph("<b>Class/Sec:</b> __________", styles["MetaLabel"]),
-                Paragraph("<b>Roll No:</b> _______", styles["MetaLabel"]),
-            ]],
-            colWidths=[W * 0.44, W * 0.31, W * 0.25],
-        )
-    name_row.setStyle(TableStyle([
-        ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
-        ("TOPPADDING", (0, 0), (-1, -1), 1),
-        ("BOTTOMPADDING", (0, 0), (-1, -1), 1),
-        ("LEFTPADDING", (0, 0), (-1, -1), 0),
-        ("RIGHTPADDING", (0, 0), (-1, -1), 0),
-    ]))
-    story.append(name_row)
-
-    # ── Time / Maximum Marks (auto-formatted duration) ──────────────
-    if not duration or str(duration).strip().lower() in ("none", "as per schedule", ""):
-        if total_marks <= 25:
-            dur_str = "1 Hour"
-        elif total_marks <= 40:
-            dur_str = "1½ Hours"
-        elif total_marks <= 60:
-            dur_str = "2 Hours"
-        else:
-            dur_str = "3 Hours"
-    else:
-        dur_str = str(duration).strip()
-
-    time_row = Table(
-        [[
-            Paragraph(f"<b>Time Allowed:</b> {dur_str}", styles["MetaLabel"]),
-            Paragraph(f"<b>Maximum Marks:</b> {total_marks}", styles["MetaRight"]),
-        ]],
-        colWidths=[W * 0.55, W * 0.45],
+    boxes = Table([[""] * 8], colWidths=[0.45 * cm] * 8, rowHeights=[0.52 * cm])
+    boxes.setStyle(TableStyle([("GRID", (0, 0), (-1, -1), 0.6, ink)]))
+    roll = Table([[P("<b>Roll No.</b>", "PMeta"), boxes]], colWidths=[1.5 * cm, 3.6 * cm])
+    roll.setStyle(_no_pad())
+    candidate = Table(
+        [[P("<b>Name :</b> ______________________________", "PMeta"),
+          P("<b>Section :</b> ________", "PMeta"), roll]],
+        colWidths=[W - 8.5 * cm, 3.4 * cm, 5.1 * cm],
     )
-    time_row.setStyle(TableStyle([
-        ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
-        ("TOPPADDING", (0, 0), (-1, -1), 1),
-        ("BOTTOMPADDING", (0, 0), (-1, -1), 1),
-        ("LEFTPADDING", (0, 0), (-1, -1), 0),
-        ("RIGHTPADDING", (0, 0), (-1, -1), 0),
-    ]))
-    story.append(time_row)
-    story.append(Spacer(1, 2))
+    candidate.setStyle(_no_pad())
+    story.append(candidate)
+    story.append(Spacer(1, 6))
 
     # ── General Instructions ────────────────────────────────────────
-    story.append(Paragraph("<b>General Instructions:</b>", styles["InstHead"]))
-    sec_order, sec_meta_dict = _get_section_order(questions)
-    has_sec = sec_order is not None
+    story.append(P("General Instructions:", "PInstrHead"))
+    story.append(P("Read the following instructions carefully and follow them:", "PInstrSub"))
+    for i, line in enumerate(_cbse_general_instructions(plan)):
+        story.append(P(_esc(line), "PInstr", bulletText=f"({_ROMAN[i] if i < len(_ROMAN) else i + 1})"))
+    story.append(HRFlowable(width="100%", thickness=0.9, color=head, spaceBefore=6, spaceAfter=1))
 
-    instructions = [
-        f"All questions are compulsory. There are {len(_main_questions(questions))} questions in total"
-        + (", divided into 5 Sections." if has_sec else "."),
-    ]
-    if has_sec and sec_meta_dict is CBSE_SECTIONS_META:
-        grouped_temp = _group_by_section(questions)
-        sec_items = list(sec_meta_dict.keys())
-        curr_q = 1
-        for sk in sec_items:
-            sq = grouped_temp.get(sk, [])
-            if not sq:
-                continue
-            cnt = len([q for q in sq if not _is_or_q(q)])
-            meta = sec_meta_dict.get(sk, {})
-            q_range = f"Q{curr_q}–Q{curr_q + cnt - 1}" if cnt > 1 else f"Q{curr_q}"
-            curr_q += cnt
-            marks_val = meta.get("marks", 1)
-            if sk == "A":
-                instructions.append(f"Section A: {q_range} are MCQs / Assertion-Reason of 1 mark each.")
-            elif sk == "B":
-                instructions.append(f"Section B: {q_range} are Very Short Answer questions of 2 marks each.")
-            elif sk == "C":
-                instructions.append(f"Section C: {q_range} are Short Answer questions of 3 marks each.")
-            elif sk == "D":
-                instructions.append(f"Section D: {q_range} are Long Answer questions of 5 marks each.")
-            elif sk == "E":
-                instructions.append(f"Section E: {q_range} is a Case-Study based question of {marks_val} marks (1 mark each sub-part).")
-            else:
-                subtitle_clean = meta.get("subtitle", "").strip("() ")
-                instructions.append(f"Section {sk}: {q_range} are {subtitle_clean} ({marks_val} marks each).")
-    elif has_sec:
-        instructions.append("This paper has multiple sections as indicated.")
+    # ── Question building blocks ────────────────────────────────────
+    def _indent(flowables, by):
+        if not by or not flowables:
+            return flowables
+        t = Table([[f] for f in flowables], colWidths=[INNER])
+        t.setStyle(_no_pad([("VALIGN", (0, 0), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (-1, -1), by)]))
+        return [t]
 
-    instructions.append("Use of calculator is not permitted.")
-    for inst in instructions:
-        story.append(Paragraph(f"•  {inst}", styles["InstBullet"]))
-    story.append(Spacer(1, 3))
+    def _options(options, correct_answer, indent=0):
+        idx = _correct_option_index(options, correct_answer)
+        avail = INNER - indent
+        cols = _option_columns([_latex_to_plain(_strip_option_prefix(o)) for o in options], avail, F, 10.5)
+        cells = [
+            P(_latex_to_paragraph(_strip_option_prefix(o)),
+              "OptCorrect" if (include_answers and i == idx) else "Option", bulletText=f"({chr(65 + i)})")
+            for i, o in enumerate(options)
+        ]
+        if cols == 1:
+            return _indent(cells, indent)
+        grid = [cells[i:i + cols] for i in range(0, len(cells), cols)]
+        grid[-1] += [""] * (cols - len(grid[-1]))
+        t = Table(grid, colWidths=[avail / cols] * cols)
+        t.setStyle(_no_pad([("VALIGN", (0, 0), (-1, -1), "TOP"), ("RIGHTPADDING", (0, 0), (-1, -1), 6),
+                            ("TOPPADDING", (0, 0), (-1, -1), 0.5), ("BOTTOMPADDING", (0, 0), (-1, -1), 0.5)]))
+        return _indent([t], indent)
 
-    # ── Section bar helper ──────────────────────────────────────────
-    def _section_bar(title_text):
-        """Solid colored bar with white bold text — exact reference look."""
-        bar_tbl = Table(
-            [[Paragraph(f"<b>{title_text}</b>", styles["SecBarText"])]],
-            colWidths=[W],
-            rowHeights=[14],
-        )
-        bar_tbl.setStyle(TableStyle([
-            ("BACKGROUND", (0, 0), (-1, -1), HexColor(accent)),
-            ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
-            ("LEFTPADDING", (0, 0), (-1, -1), 6),
-            ("RIGHTPADDING", (0, 0), (-1, -1), 6),
-            ("TOPPADDING", (0, 0), (-1, -1), 1),
-            ("BOTTOMPADDING", (0, 0), (-1, -1), 1),
-        ]))
-        return bar_tbl
+    def _worked_answer(q, options, correct_answer):
+        out = []
+        if include_answers:
+            table = q.get("answer_table") or q.get("answerTable")
+            if isinstance(table, dict) and table:
+                out.extend(_render_answer_table_pdf(table, styles, INNER))
+            elif not options and correct_answer:
+                out.append(P(f"Ans. {_latex_to_paragraph(str(correct_answer))}", "AnswerLine"))
+            model = _get_model_answer(q)
+            if model:
+                out.append(P(f"Model Answer: {_latex_to_paragraph(model)}", "AnswerLine"))
+        exp = _latex_to_paragraph(q.get("explanation", "") or "")
+        if exp:
+            out.append(P(f"<b>Explanation:</b> {exp}", "PExpl"))
+        scheme = _format_marking_scheme_text(_get_marking_scheme(q))
+        if scheme:
+            out.append(P(f"<b>Marking Scheme:</b> {_latex_to_paragraph(scheme)}", "PExpl"))
+        return out
 
-    labels_lower = ["a", "b", "c", "d", "e", "f"]
-
-    def _render_q(q, q_num):
-        elements = []
-        raw_text = q.get("text", "")
-        marks = q.get("marks", 1)
-        marks_tag = f'<font color="{accent}"><b>[{marks} M]</b></font>'
-        sub_parts = q.get("subParts") or q.get("sub_parts") or []
-
-        question_table = _get_question_table(q)
-        if question_table:
-            raw_text = _strip_markdown_table_from_text(raw_text)
-
-        segments = _split_text_and_tables(raw_text)
-        first_text = ""
-        for seg in segments:
-            if seg["type"] == "text" and seg["content"]:
-                first_text = _latex_to_paragraph(seg["content"])
-                break
-        if not first_text:
-            first_text = _latex_to_paragraph(raw_text)
-
-        # Handle sub-parts (Case-Study Questions with shaded passage box)
+    def _body(q, label):
+        """Flowables for the question column: stem, tables, image, options, worked answer."""
+        out = []
+        raw = str(q.get("text", "") or "")
+        sub_parts = _get_sub_parts(q)
+        is_ar = _is_assertion_reason(q)
+        qt = _get_question_table(q)
+        if qt:
+            raw = _strip_markdown_table_from_text(raw)
         if sub_parts:
-            elements.append(Paragraph("<b><i>Read the passage below and answer the questions that follow:</i></b>", styles["PassagePrompt"]))
-            passage_tbl = Table([[Paragraph(first_text, styles["PassageText"])]], colWidths=[W])
-            passage_tbl.setStyle(TableStyle([
-                ("BACKGROUND", (0, 0), (-1, -1), HexColor("#F3F4F6")),
-                ("BOX", (0, 0), (-1, -1), 0.5, HexColor("#E2E8F0")),
-                ("VALIGN", (0, 0), (-1, -1), "TOP"),
-                ("LEFTPADDING", (0, 0), (-1, -1), 8),
-                ("RIGHTPADDING", (0, 0), (-1, -1), 8),
-                ("TOPPADDING", (0, 0), (-1, -1), 5),
-                ("BOTTOMPADDING", (0, 0), (-1, -1), 5),
-            ]))
-            elements.append(passage_tbl)
-            elements.append(Spacer(1, 3))
+            raw = _case_passage(raw, sub_parts)
+        if is_ar:
+            raw = _ar_text(raw)
 
-            labels_roman = ["i", "ii", "iii", "iv", "v", "vi", "vii", "viii"]
-            for sp_idx, sp in enumerate(sub_parts):
-                sp_text = sp.get("text", "")
-                sp_marks = sp.get("marks", 1)
-                sp_label = sp.get("label") or (labels_roman[sp_idx] if sp_idx < len(labels_roman) else str(sp_idx + 1))
-                sp_marks_tag = f'<font color="{accent}"><b>[{sp_marks} M]</b></font>'
+        lead = f"{label}&nbsp;&nbsp;" if label else ""
+        if sub_parts:
+            out.append(P(f"{lead}<i>Read the following text carefully and answer the questions that follow:</i>",
+                         "QText"))
+            lead = ""
 
-                elements.append(Paragraph(
-                    f"<b>({sp_label})</b>  {_latex_to_paragraph(sp_text)}  {sp_marks_tag}",
-                    styles["SubQText"],
-                ))
+        def extras():
+            res = _render_question_table_pdf(qt, styles, INNER) if qt else []
+            url = _get_image_url(q)
+            return res + (_render_manual_question_image_pdf(url, INNER) if url else [])
 
-                sp_options = sp.get("options", [])
-                sp_correct = sp.get("correctAnswer", sp.get("correct_answer", ""))
-                if sp_options:
-                    cells = []
-                    for idx, opt in enumerate(sp_options):
-                        letter = labels_lower[idx] if idx < len(labels_lower) else str(idx + 1)
-                        opt_clean = re.sub(r'^[A-Fa-f][).\s]+\s*', '', _latex_to_paragraph(opt)).strip()
-                        is_correct = bool(include_answers and sp_correct and (sp_correct.strip().upper().startswith(letter.upper()) or opt.strip() == sp_correct.strip()))
-                        style = styles["OptCorrect"] if is_correct else styles["Opt"]
-                        cells.append(Paragraph(f'<b><font color="{accent}">({letter})</font></b> {opt_clean}', style))
-                    rows = []
-                    for i in range(0, len(cells), 2):
-                        left = cells[i]
-                        right = cells[i + 1] if i + 1 < len(cells) else ""
-                        rows.append([left, right])
-                    if rows:
-                        t = Table(rows, colWidths=[W * 0.5, W * 0.5])
-                        t.setStyle(TableStyle([
-                            ("VALIGN", (0, 0), (-1, -1), "TOP"),
-                            ("TOPPADDING", (0, 0), (-1, -1), 0.5),
-                            ("BOTTOMPADDING", (0, 0), (-1, -1), 0.5),
-                            ("LEFTPADDING", (0, 0), (-1, -1), 12),
-                            ("RIGHTPADDING", (0, 0), (-1, -1), 4),
-                        ]))
-                        elements.append(t)
+        placed = False
+        for seg in _split_text_and_tables(raw):
+            if seg["type"] == "text":
+                markup = _latex_to_paragraph(seg["content"] or "")
+                if is_ar:
+                    markup = _bold_ar_labels(markup)
+                if markup or lead:
+                    out.append(P(lead + markup, "QText"))
+                    lead = ""
+                if not placed:
+                    out.extend(extras())
+                    placed = True
+            elif not qt:
+                hdrs, rws = seg["content"]
+                out.extend(_render_inline_table_pdf(hdrs, rws, styles, INNER, tpl))
+        if not placed:
+            out.extend(extras())
+        if lead:
+            out.insert(0, P(lead, "QText"))
 
-                if include_answers and include_explanations and sp_correct and not sp_options:
-                    elements.append(Paragraph(
-                        f"<b>Ans:</b> {_latex_to_paragraph(sp_correct)}",
-                        styles["Ans"],
-                    ))
-        else:
-            # Standard Question text with inline marks
-            if first_text.strip():
-                elements.append(Paragraph(
-                    f"<b>Q{q_num}.</b>  {first_text}  {marks_tag}",
-                    styles["QText"],
-                ))
-            else:
-                elements.append(Paragraph(
-                    f"<b>Q{q_num}.</b>  {marks_tag}",
-                    styles["QText"],
-                ))
+        options = q.get("options") or []
+        correct_answer = q.get("correctAnswer", q.get("correct_answer", ""))
+        if options and not sub_parts:
+            out.extend(_options(options, correct_answer))
+        if include_explanations and not sub_parts:
+            out.extend(_worked_answer(q, options, correct_answer))
+        return out
 
-            if question_table:
-                elements.extend(_render_question_table_pdf(question_table, styles, W))
+    def _rows(q, number, label):
+        """[number, question column, marks] rows for one question or its OR alternative."""
+        sub_parts = _get_sub_parts(q)
+        body = _body(q, label) or [P("", "QText")]
+        rows = [[P(f"{number}." if number else "", "PNum"), body[0],
+                 P("" if sub_parts or not number else str(_q_marks(q)), "PMarks")]]
+        rows += [["", f, ""] for f in body[1:]]
+        for i, sp in enumerate(sub_parts):
+            sp_label = str(sp.get("label") or (_ROMAN[i] if i < len(_ROMAN) else i + 1)).strip("() ")
+            rows.append(["", P(_latex_to_paragraph(str(sp.get("text", "") or "")), "PSub", bulletText=f"({sp_label})"),
+                         P(str(_q_marks(sp)), "PMarks")])
+            sp_opts = sp.get("options") or []
+            sp_correct = sp.get("correctAnswer", sp.get("correct_answer", "")) or sp.get("answer", "")
+            rows += [["", f, ""] for f in (_options(sp_opts, sp_correct, indent=22) if sp_opts else [])]
+            if include_answers and include_explanations and sp_correct and not sp_opts:
+                rows += [["", f, ""] for f in _indent(
+                    [P(f"Ans. {_latex_to_paragraph(str(sp_correct))}", "AnswerLine")], 22)]
+        return rows
 
-            image_url = _get_image_url(q)
-            if image_url:
-                elements.extend(_render_manual_question_image_pdf(image_url, W))
+    def _question_table(rows):
+        # splitInRow: a passage or model answer taller than a page continues on the next one
+        # instead of raising LayoutError.
+        t = Table(rows, colWidths=[NUM_W, CW, MK_W], splitInRow=1)
+        t.setStyle(TableStyle([
+            ("VALIGN", (0, 0), (-1, -1), "TOP"),
+            ("LEFTPADDING", (0, 0), (-1, -1), 0), ("RIGHTPADDING", (0, 0), (-1, -1), 0),
+            ("LEFTPADDING", (1, 0), (1, -1), 2), ("RIGHTPADDING", (1, 0), (1, -1), 6),
+            ("TOPPADDING", (0, 0), (-1, -1), 1.2), ("BOTTOMPADDING", (0, 0), (-1, -1), 1.2),
+        ]))
+        return t
 
-            first_skipped = False
-            for seg in segments:
-                if seg["type"] == "text":
-                    if not first_skipped:
-                        first_skipped = True
-                        continue
-                    content = _latex_to_paragraph(seg["content"])
-                    if content:
-                        elements.append(Paragraph(content, styles["QText"]))
-                elif seg["type"] == "table":
-                    if question_table:
-                        continue
-                    hdrs, rws = seg["content"]
-                    elements.extend(_render_inline_table_pdf(hdrs, rws, styles, W, tpl))
+    # ── Body ────────────────────────────────────────────────────────
+    for block in plan:
+        lead_in = []
+        if block["key"] == "NONE":
+            lead_in.append(P("ADDITIONAL QUESTIONS", "PSection"))
+        elif block["key"]:
+            lead_in.append(P(f"SECTION {block['key']}", "PSection"))
+        note = _cbse_section_note(block)
+        if note:
+            lead_in.append(P(_esc(note), "PNote"))
+        ar = _ar_direction(block)
+        for number, q, alt in block["items"]:
+            if ar and number == ar[0]:
+                lead_in.append(P(_esc(ar[1]), "PNote"))
+            rows = _rows(q, number, "(a)" if alt else "")
+            if alt:
+                rows.append(["", P("OR", "POr"), ""])
+                rows += _rows(alt, None, "(b)")
+            story.append(KeepTogether(lead_in + [Spacer(1, 2), _question_table(rows)]))
+            lead_in = []
 
-            # Standard MCQ options — 2-column layout with colored (a)/(b) labels
-            options = q.get("options", [])
-            correct_answer = q.get("correctAnswer", q.get("correct_answer", ""))
+    story.append(P("— End of Question Paper —", "PEnd"))
+    story.append(_PaperEndMarker())
 
-            if options:
-                cells = []
-                for idx, opt in enumerate(options):
-                    letter = labels_lower[idx] if idx < len(labels_lower) else str(idx + 1)
-                    opt_clean = re.sub(r'^[A-Fa-f][).\s]+\s*', '', _latex_to_paragraph(opt)).strip()
-                    is_correct = False
-                    if include_answers and correct_answer:
-                        ca = correct_answer.strip()
-                        if ca.upper().startswith(letter.upper()) or opt.strip() == ca.strip():
-                            is_correct = True
-                    style = styles["OptCorrect"] if is_correct else styles["Opt"]
-                    cells.append(Paragraph(f'<b><font color="{accent}">({letter})</font></b> {opt_clean}', style))
-
-                rows = []
-                for i in range(0, len(cells), 2):
-                    left = cells[i]
-                    right = cells[i + 1] if i + 1 < len(cells) else ""
-                    rows.append([left, right])
-                if rows:
-                    t = Table(rows, colWidths=[W * 0.5, W * 0.5])
-                    t.setStyle(TableStyle([
-                        ("VALIGN", (0, 0), (-1, -1), "TOP"),
-                        ("TOPPADDING", (0, 0), (-1, -1), 0.5),
-                        ("BOTTOMPADDING", (0, 0), (-1, -1), 0.5),
-                        ("LEFTPADDING", (0, 0), (-1, -1), 12),
-                        ("RIGHTPADDING", (0, 0), (-1, -1), 4),
-                    ]))
-                    elements.append(t)
-            else:
-                fmt = q.get("format", "mcq")
-                if not include_answers:
-                    gap = {"short_answer": 18, "long_answer": 40,
-                           "journal_entry": 44, "ledger": 44, "trial_balance": 44,
-                           "image": 18}.get(fmt, 0)
-                    if gap:
-                        elements.append(Spacer(1, gap))
-
-            if include_answers and include_explanations:
-                raw_table = q.get("answer_table") or q.get("answerTable")
-                if raw_table and isinstance(raw_table, dict):
-                    elements.extend(_render_answer_table_pdf(raw_table, styles, W))
-                elif not options:
-                    ans = _latex_to_paragraph(correct_answer)
-                    elements.append(Paragraph(f"<b>Ans:</b> {ans}", styles["Ans"]))
-
-            model_ans = _get_model_answer(q)
-            if include_answers and include_explanations and model_ans:
-                elements.append(Paragraph(f"<b>Model Answer:</b> {_latex_to_paragraph(model_ans)}", styles["Ans"]))
-
-            if include_explanations:
-                exp = _latex_to_paragraph(q.get("explanation", ""))
-                if exp:
-                    elements.append(Paragraph(f"<b>Explanation:</b> {exp}", styles["Expl"]))
-
-            marking_sch = _get_marking_scheme(q)
-            if include_explanations and marking_sch:
-                ms_text = _format_marking_scheme_text(marking_sch)
-                if ms_text:
-                    elements.append(Paragraph(f"<b>Marking Scheme:</b> {_latex_to_paragraph(ms_text)}", styles["Expl"]))
-
-        return elements
-
-    # ── Body — render sections ──────────────────────────────────────
-    q_num = 0
-
-    if has_sec:
-        grouped = _group_by_section(questions)
-        last_section_title = None
-
-        for sec_key in sec_order:
-            sec_qs = grouped.get(sec_key, [])
-            if not sec_qs:
-                continue
-
-            meta = sec_meta_dict.get(sec_key, {})
-            current_title = meta.get("title", f"Section {sec_key}")
-            subtitle = (meta.get("subtitle", "") or "").strip("() ")
-
-            if current_title != last_section_title:
-                bar_text = f"{current_title.upper()} — {subtitle}" if subtitle else current_title.upper()
-                if story and len(story) > 8:
-                    story.append(Spacer(1, 3))
-                story.append(_section_bar(bar_text))
-                last_section_title = current_title
-
-            # Section subtitle with dynamic question range (e.g. 1 Mark Each (Q1–5))
-            main_count = len([q for q in sec_qs if not _is_or_q(q)])
-            start_q = q_num + 1
-            end_q = q_num + main_count
-            q_range = f"(Q{start_q}–{end_q})" if end_q > start_q else f"(Q{start_q})"
-
-            marks_desc = meta.get("marks_per_q") or meta.get("marks")
-            if sec_key == "E" or "case" in current_title.lower():
-                tot_m = meta.get("marks", sum(q.get("marks", 4) for q in sec_qs))
-                sub_label = f"{tot_m} Marks {q_range}"
-            elif marks_desc:
-                sub_label = f"{marks_desc} Mark{'s' if str(marks_desc) != '1' else ''} Each {q_range}"
-            else:
-                sub_label = q_range
-            story.append(Paragraph(sub_label, styles["SecSub"]))
-
-            main_qs = [q for q in sec_qs if not _is_or_q(q)]
-            or_qs = [q for q in sec_qs if _is_or_q(q)]
-            or_queue = list(or_qs)
-
-            for q in main_qs:
-                q_num += 1
-                story.append(KeepTogether(_render_q(q, q_num)))
-                if or_queue:
-                    or_q = or_queue.pop(0)
-                    story.append(Paragraph("OR", styles["OrText"]))
-                    story.append(KeepTogether(_render_q(or_q, q_num)))
-
-            for or_q in or_queue:
-                q_num += 1
-                story.append(Paragraph("OR", styles["OrText"]))
-                story.append(KeepTogether(_render_q(or_q, q_num)))
-
-        unsectioned = grouped.get("NONE", [])
-        if unsectioned:
-            story.append(Spacer(1, 3))
-            story.append(_section_bar("ADDITIONAL QUESTIONS"))
-            for q in unsectioned:
-                q_num += 1
-                story.append(KeepTogether(_render_q(q, q_num)))
-    else:
-        for q in questions:
-            q_num += 1
-            story.append(KeepTogether(_render_q(q, q_num)))
-
-    # ── End of Question Paper marker ───────────────────────────────
-    story.append(Spacer(1, 4))
-    story.append(Paragraph("———  End of Question Paper  ———", styles["EndPaper"]))
-    story.append(Paragraph("<i>Generated with a4ai &nbsp;•&nbsp; a4ai.in</i>", styles["Footer"]))
-
-    # ── Answer key page (appended to end of question paper) ─────────
     if include_answers and not include_explanations:
         story.append(PageBreak())
-        ak_elements = _build_cbse_answer_key_elements(
+        story.extend(_build_cbse_answer_key_elements(
             questions=questions, exam_title=exam_title, board=board,
             class_grade=class_grade, subject=subject, tpl=tpl,
             styles=styles, W=W, include_explanations=False,
-        )
-        story.extend(ak_elements)
+        ))
 
-    doc.build(story)
+    doc.build(story, canvasmaker=_CBSEPaperCanvas)
     buffer.seek(0)
     return buffer.getvalue()
 
+
+# ═══════════════════════════════════════════════════════════════════════
+# CBSE BOARD-PAPER LAYOUT — DOCX (same paper, editable in Word)
+# ═══════════════════════════════════════════════════════════════════════
 
 def _generate_docx_cbse_exam(
     questions, exam_title, board, class_grade, subject,
     include_answers, include_explanations, logo_base64, paper_date, tpl,
     teacher_name=None, institute_name=None, duration=None, topic=None,
 ) -> bytes:
-    """
-    CBSE Exam Paper DOCX — matches the PDF layout.
-    """
+    """CBSE board-paper layout (DOCX) — the same paper as _generate_pdf_cbse_exam."""
     from docx import Document
     from docx.shared import Pt, Cm
     from docx.enum.text import WD_ALIGN_PARAGRAPH
     from docx.enum.table import WD_TABLE_ALIGNMENT
+    from docx.oxml import OxmlElement
     from docx.oxml.ns import qn
 
     doc = Document()
-    font_name = tpl.get("docx_font", "Calibri")
-    accent = tpl.get("accent", "#FF7043")
-    primary = tpl.get("primary", "#1F2937")
-    muted = tpl.get("muted", "#6B7280")
-    secondary = tpl.get("secondary", "#374151")
+    font_name = "Times New Roman"
+    ink = "#000000"
+    head = tpl.get("heading_color") or tpl.get("accent") or ink
+    correct = tpl.get("correct", "#047857")
+    grey = "#4B5563"
+    LEFT, CENTER, RIGHT, JUSTIFY = (WD_ALIGN_PARAGRAPH.LEFT, WD_ALIGN_PARAGRAPH.CENTER,
+                                    WD_ALIGN_PARAGRAPH.RIGHT, WD_ALIGN_PARAGRAPH.JUSTIFY)
 
     try:
-        ns = doc.styles["Normal"]
-        ns.font.name = font_name
-        ns.font.size = Pt(10)
-        rpr = ns.element.get_or_add_rPr()
-        rFonts = rpr.find(qn('w:rFonts'))
-        if rFonts is None:
-            rFonts = rpr.makeelement(qn('w:rFonts'), {})
-            rpr.append(rFonts)
-        rFonts.set(qn('w:cs'), 'Nirmala UI')
+        normal = doc.styles["Normal"]
+        normal.font.name = font_name
+        normal.font.size = Pt(11)
+        normal.paragraph_format.space_after = Pt(0)
+        rpr = normal.element.get_or_add_rPr()
+        rfonts = rpr.find(qn('w:rFonts'))
+        if rfonts is None:
+            rfonts = OxmlElement('w:rFonts')
+            rpr.append(rfonts)
+        rfonts.set(qn('w:cs'), 'Nirmala UI')
     except Exception:
         pass
 
-    top_m, bottom_m, left_m, right_m = tpl.get("margins_cm", (1.0, 1.0, 1.58, 1.58))
-    for section in doc.sections:
-        section.top_margin = Cm(top_m)
-        section.bottom_margin = Cm(bottom_m)
-        section.left_margin = Cm(left_m)
-        section.right_margin = Cm(right_m)
+    PAGE_W, MARGIN = 21.0, 1.6
+    NUM_W, MK_W = 1.0, 0.9
+    CW = PAGE_W - 2 * MARGIN - NUM_W - MK_W
+    section = doc.sections[0]
+    section.page_width, section.page_height = Cm(PAGE_W), Cm(29.7)
+    section.top_margin, section.bottom_margin = Cm(1.4), Cm(1.6)
+    section.left_margin = section.right_margin = Cm(MARGIN)
+    section.footer_distance = Cm(0.7)
 
-    display_date = _format_date_for_display(paper_date)
-    total_marks = _paper_marks(questions)
-    class_num = re.sub(r'[^0-9]', '', str(class_grade)) or class_grade
-    labels_lower = ["a", "b", "c", "d", "e", "f"]
-
-    def _c(text, size, color_hex, bold=False, italic=False, align=WD_ALIGN_PARAGRAPH.CENTER):
-        p = doc.add_paragraph()
-        p.alignment = align
-        p.paragraph_format.space_after = Pt(1)
+    def _run(p, text, size=11, bold=False, italic=False, color=None):
         r = p.add_run(text)
-        r.bold = bold
-        r.italic = italic
         r.font.size = Pt(size)
-        r.font.color.rgb = _rgb(color_hex)
-        r.font.name = font_name
+        r.bold, r.italic = bold, italic
+        if color:
+            r.font.color.rgb = _rgb(color)
+        return r
+
+    def _fmt(p, align=None, before=0, after=0):
+        if align is not None:
+            p.alignment = align
+        p.paragraph_format.space_before = Pt(before)
+        p.paragraph_format.space_after = Pt(after)
         return p
 
-    # ── Header ──────────────────────────────────────────────────────
-    topic_parts = []
-    if topic and str(topic).strip():
-        topic_parts.append(str(topic).strip())
-    topic_parts.append(f"{board} Pattern")
+    def _field(p, instr):
+        fld = OxmlElement('w:fldSimple')
+        fld.set(qn('w:instr'), instr)
+        r, t = OxmlElement('w:r'), OxmlElement('w:t')
+        t.text = "1"
+        r.append(t)
+        fld.append(r)
+        p._p.append(fld)
 
-    has_logo_docx = False
+    def _rule(color, before=2, after=4):
+        p = _fmt(doc.add_paragraph(), before=before, after=after)
+        p_pr = p._p.get_or_add_pPr()
+        bdr = OxmlElement('w:pBdr')
+        bottom = OxmlElement('w:bottom')
+        for k, v in (("val", "single"), ("sz", "8"), ("space", "1"), ("color", _hexnc(color))):
+            bottom.set(qn(f'w:{k}'), v)
+        bdr.append(bottom)
+        p_pr.append(bdr)
+
+    def _set_widths(cells, widths):
+        for c, w in zip(cells, widths):
+            c.width = Cm(w)
+
+    def _plain_table(cols, widths):
+        t = doc.add_table(rows=1, cols=cols)
+        t.alignment = WD_TABLE_ALIGNMENT.CENTER
+        t.autofit = False
+        _set_widths(t.rows[0].cells, widths)
+        return t
+
+    # footer: Page x of y
+    fp = _fmt(section.footer.paragraphs[0], CENTER)
+    _run(fp, "Page ", 9)
+    _field(fp, "PAGE")
+    _run(fp, " of ", 9)
+    _field(fp, "NUMPAGES")
+
+    plan = _cbse_paper_plan(questions)
+    total_marks = _plan_marks(plan)
+    content_w = PAGE_W - 2 * MARGIN
+
+    # ── Header ──────────────────────────────────────────────────────
+    lines = []
+    if institute_name and institute_name.strip():
+        lines.append((institute_name.strip().upper(), 14, True, False, ink, 0))
+    if exam_title and str(exam_title).strip():
+        lines.append((str(exam_title).strip(), 12, True, False, ink, 1))
+    topic_txt = str(topic or "").strip()
+    if topic_txt and topic_txt.lower() not in str(exam_title or "").lower():
+        lines.append((f"Topic: {topic_txt}", 10, False, True, grey, 0))
+    lines.append((str(subject or "").upper(), 15, True, False, head, 5))
+    lines.append((f"CLASS – {_class_roman(class_grade)}", 11, True, False, ink, 0))
+
+    container, first = doc, False
     if logo_base64:
         try:
-            lb = logo_base64.split(",", 1)[1] if "," in logo_base64 else logo_base64
-            img_bytes = io.BytesIO(base64.b64decode(lb))
-            htbl = doc.add_table(rows=1, cols=2)
-            htbl.autofit = False
-            htbl.columns[0].width = Cm(2.4)
-            htbl.columns[1].width = Cm(15.5)
-
-            p_logo = htbl.rows[0].cells[0].paragraphs[0]
-            p_logo.add_run().add_picture(img_bytes, width=Cm(2.2))
-
-            p_text = htbl.rows[0].cells[1].paragraphs[0]
-            p_text.alignment = WD_ALIGN_PARAGRAPH.CENTER
-            if institute_name and institute_name.strip():
-                r = p_text.add_run(institute_name.strip().upper() + "\n")
-                r.bold = True; r.font.size = Pt(15); r.font.name = font_name; r.font.color.rgb = _rgb(primary)
-            r = p_text.add_run("a4ai\n")
-            r.bold = True; r.font.size = Pt(11); r.font.name = font_name; r.font.color.rgb = _rgb(accent)
-            r = p_text.add_run(f"CLASS {class_num} — {subject.upper()}\n")
-            r.bold = True; r.font.size = Pt(14); r.font.name = font_name; r.font.color.rgb = _rgb(primary)
-            r = p_text.add_run(f"Test Paper: {exam_title}\n")
-            r.bold = True; r.font.size = Pt(11); r.font.name = font_name; r.font.color.rgb = _rgb(accent)
-            if topic_parts:
-                r = p_text.add_run(" — ".join(topic_parts))
-                r.italic = True; r.font.size = Pt(8.5); r.font.name = font_name; r.font.color.rgb = _rgb(muted)
-            has_logo_docx = True
+            data = logo_base64.split(",", 1)[1] if "," in logo_base64 else logo_base64
+            img = io.BytesIO(base64.b64decode(data))
+            ht = _plain_table(3, (2.4, content_w - 4.8, 2.4))
+            ht.rows[0].cells[0].paragraphs[0].add_run().add_picture(img, width=Cm(2.1))
+            container, first = ht.rows[0].cells[1], True
         except Exception as e:
             logger.warning(f"Could not add logo in cbse exam docx: {e}")
-            has_logo_docx = False
+    for text, size, bold, italic, color, before in lines:
+        p = container.paragraphs[0] if first else container.add_paragraph()
+        first = False
+        _run(_fmt(p, CENTER, before=before), text, size, bold, italic, color)
 
-    if not has_logo_docx:
-        if institute_name and institute_name.strip():
-            _c(institute_name.strip().upper(), 15, primary, bold=True)
-        _c("a4ai", 11, accent, bold=True)
-        _c(f"CLASS {class_num} — {subject.upper()}", 14, primary, bold=True)
-        _c(f"Test Paper: {exam_title}", 11, accent, bold=True)
-        if topic_parts:
-            _c(" — ".join(topic_parts), 8.5, muted, italic=True)
+    def _two_col(left, right):
+        t = _plain_table(2, (content_w * 0.6, content_w * 0.4))
+        for cell, (label, value), align in zip(t.rows[0].cells, (left, right), (LEFT, RIGHT)):
+            p = _fmt(cell.paragraphs[0], align)
+            if label:
+                _run(p, label, bold=True)
+                _run(p, f" {value}")
 
-    # HR
-    p = doc.add_paragraph()
-    p.paragraph_format.space_after = Pt(2)
-    r = p.add_run("━" * 55)
-    r.font.size = Pt(6); r.font.color.rgb = _rgb(accent)
+    _fmt(doc.add_paragraph(), after=2)
+    _two_col(("Time allowed :", _cbse_duration(total_marks, duration)), ("Maximum Marks :", str(total_marks)))
+    date_pair = ("Date :", _format_date_for_display(paper_date)) if paper_date else ("", "")
+    teacher_pair = (("Teacher :", teacher_name.strip()) if teacher_name and teacher_name.strip() else ("", ""))
+    if date_pair[0] or teacher_pair[0]:
+        _two_col(date_pair, teacher_pair)
+    _rule(head)
 
-    # Name / Class / Roll No / Teacher
-    if teacher_name and teacher_name.strip():
-        meta_tbl = doc.add_table(rows=1, cols=4)
-        for i, lbl in enumerate(["Name: ____________________", "Class/Sec: __________", "Roll No: _______", f"Teacher: {teacher_name.strip()}"]):
-            cell = meta_tbl.rows[0].cells[i]
-            cell.text = ""
-            cp = cell.paragraphs[0]
-            cr = cp.add_run(lbl)
-            cr.font.size = Pt(8); cr.font.name = font_name
-            if ":" in lbl:
-                cr.bold = True
-    else:
-        meta_tbl = doc.add_table(rows=1, cols=3)
-        for i, lbl in enumerate(["Name: ____________________", "Class/Sec: __________", "Roll No: _______"]):
-            cell = meta_tbl.rows[0].cells[i]
-            cell.text = ""
-            cp = cell.paragraphs[0]
-            cr = cp.add_run(lbl)
-            cr.font.size = Pt(8); cr.font.name = font_name
-            if ":" in lbl:
-                cr.bold = True
-    meta_tbl.alignment = WD_TABLE_ALIGNMENT.LEFT
-
-    # Time / Maximum Marks
-    if not duration or str(duration).strip().lower() in ("none", "as per schedule", ""):
-        if total_marks <= 25:
-            dur_str = "1 Hour"
-        elif total_marks <= 40:
-            dur_str = "1½ Hours"
-        elif total_marks <= 60:
-            dur_str = "2 Hours"
-        else:
-            dur_str = "3 Hours"
-    else:
-        dur_str = str(duration).strip()
-
-    time_tbl = doc.add_table(rows=1, cols=2)
-    time_tbl.alignment = WD_TABLE_ALIGNMENT.LEFT
-    p_time = time_tbl.rows[0].cells[0].paragraphs[0]
-    r = p_time.add_run(f"Time Allowed: {dur_str}")
-    r.bold = True; r.font.size = Pt(8); r.font.name = font_name
-
-    p_marks = time_tbl.rows[0].cells[1].paragraphs[0]
-    p_marks.alignment = WD_ALIGN_PARAGRAPH.RIGHT
-    r = p_marks.add_run(f"Maximum Marks: {total_marks}")
-    r.bold = True; r.font.size = Pt(8); r.font.name = font_name
-
-    # General Instructions
-    p = doc.add_paragraph()
-    p.paragraph_format.space_before = Pt(3)
-    p.paragraph_format.space_after = Pt(1)
-    r = p.add_run("General Instructions:")
-    r.bold = True; r.font.size = Pt(8); r.font.name = font_name
-
-    sec_order, sec_meta_dict = _get_section_order(questions)
-    has_sec = sec_order is not None
-
-    instructions = [
-        f"All questions are compulsory. There are {len(_main_questions(questions))} questions in total"
-        + (", divided into 5 Sections." if has_sec else "."),
-    ]
-    if has_sec and sec_meta_dict is CBSE_SECTIONS_META:
-        grouped_temp = _group_by_section(questions)
-        sec_items = list(sec_meta_dict.keys())
-        curr_q = 1
-        for sk in sec_items:
-            sq = grouped_temp.get(sk, [])
-            if not sq:
-                continue
-            cnt = len([q for q in sq if not _is_or_q(q)])
-            meta = sec_meta_dict.get(sk, {})
-            q_range = f"Q{curr_q}–Q{curr_q + cnt - 1}" if cnt > 1 else f"Q{curr_q}"
-            curr_q += cnt
-            marks_val = meta.get("marks", 1)
-            if sk == "A":
-                instructions.append(f"Section A: {q_range} are MCQs / Assertion-Reason of 1 mark each.")
-            elif sk == "B":
-                instructions.append(f"Section B: {q_range} are Very Short Answer questions of 2 marks each.")
-            elif sk == "C":
-                instructions.append(f"Section C: {q_range} are Short Answer questions of 3 marks each.")
-            elif sk == "D":
-                instructions.append(f"Section D: {q_range} are Long Answer questions of 5 marks each.")
-            elif sk == "E":
-                instructions.append(f"Section E: {q_range} is a Case-Study based question of {marks_val} marks (1 mark each sub-part).")
-            else:
-                subtitle_clean = meta.get("subtitle", "").strip("() ")
-                instructions.append(f"Section {sk}: {q_range} are {subtitle_clean} ({marks_val} marks each).")
-    elif has_sec:
-        instructions.append("This paper has multiple sections as indicated.")
-
-    instructions.append("Use of calculator is not permitted.")
-    for inst in instructions:
-        p = doc.add_paragraph()
-        p.paragraph_format.left_indent = Pt(10)
-        p.paragraph_format.space_after = Pt(0.5)
-        r = p.add_run(f"•  {inst}")
-        r.font.size = Pt(7.5); r.font.name = font_name; r.font.color.rgb = _rgb(primary)
-
-    # Section bar helper
-    def _add_section_bar(text):
-        tbl = doc.add_table(rows=1, cols=1)
-        tbl.alignment = WD_TABLE_ALIGNMENT.LEFT
-        cell = tbl.rows[0].cells[0]
-        cell.text = ""
+    ct = _plain_table(3, (content_w - 9.6, 4.0, 5.6))
+    for cell, (label, blank) in zip(ct.rows[0].cells, (("Name :", "___________________________"),
+                                                       ("Section :", "______"),
+                                                       ("Roll No. :", "______________"))):
         p = cell.paragraphs[0]
-        p.paragraph_format.space_before = Pt(1.5)
-        p.paragraph_format.space_after = Pt(1.5)
-        p.paragraph_format.left_indent = Pt(6)
-        r = p.add_run(text)
-        r.bold = True; r.font.size = Pt(9.0); r.font.name = font_name
-        r.font.color.rgb = _rgb("#FFFFFF")
-        tcPr = cell._element.get_or_add_tcPr()
-        shd = tcPr.makeelement(qn('w:shd'), {
-            qn('w:fill'): _hexnc(accent),
-            qn('w:val'): 'clear',
-        })
-        tcPr.append(shd)
+        _run(p, label, bold=True)
+        _run(p, f" {blank}")
 
-    def _add_q(q, q_num):
-        raw_text = q.get("text", "")
-        marks = q.get("marks", 1)
-        sub_parts = q.get("subParts") or q.get("sub_parts") or []
+    # ── General Instructions ────────────────────────────────────────
+    _run(_fmt(doc.add_paragraph(), before=8, after=1), "General Instructions:", 11, bold=True)
+    _run(_fmt(doc.add_paragraph(), after=2), "Read the following instructions carefully and follow them:",
+         10, italic=True)
+    for i, line in enumerate(_cbse_general_instructions(plan)):
+        p = _fmt(doc.add_paragraph(), JUSTIFY, after=1)
+        p.paragraph_format.left_indent = Cm(0.9)
+        p.paragraph_format.first_line_indent = Cm(-0.9)
+        p.paragraph_format.tab_stops.add_tab_stop(Cm(0.9))
+        _run(p, f"({_ROMAN[i] if i < len(_ROMAN) else i + 1})\t{line}", 10)
+    _rule(head, before=4, after=2)
 
-        question_table = _get_question_table(q)
-        if question_table:
-            raw_text = _strip_markdown_table_from_text(raw_text)
+    # ── Questions ───────────────────────────────────────────────────
+    class _Cell:
+        """Writes paragraphs into a table cell, using its built-in empty first paragraph first."""
 
-        segments = _split_text_and_tables(raw_text)
-        first_text = ""
-        for seg in segments:
-            if seg["type"] == "text" and seg["content"]:
-                first_text = _latex_to_plain(seg["content"])
-                break
-        if not first_text:
-            first_text = _latex_to_plain(raw_text)
+        def __init__(self, cell):
+            self.cell, self.fresh = cell, True
 
-        if sub_parts:
-            # Case Study
-            pp = doc.add_paragraph()
-            pp.paragraph_format.space_before = Pt(2)
-            pp.paragraph_format.space_after = Pt(1)
-            pr = pp.add_run("Read the passage below and answer the questions that follow:")
-            pr.bold = True; pr.italic = True; pr.font.size = Pt(8.0); pr.font.name = font_name
+        def para(self, align=None, before=0, after=0):
+            p = self.cell.paragraphs[0] if self.fresh else self.cell.add_paragraph()
+            self.fresh = False
+            return _fmt(p, align, before, after)
 
-            ptbl = doc.add_table(rows=1, cols=1)
-            ptbl.alignment = WD_TABLE_ALIGNMENT.LEFT
-            pcell = ptbl.rows[0].cells[0]
-            pcell.text = ""
-            cp = pcell.paragraphs[0]
-            cp.paragraph_format.space_before = Pt(3)
-            cp.paragraph_format.space_after = Pt(3)
-            cp.paragraph_format.left_indent = Pt(6)
-            cr = cp.add_run(first_text)
-            cr.font.size = Pt(8.0); cr.font.name = font_name
-            tcPr = pcell._element.get_or_add_tcPr()
-            shd = tcPr.makeelement(qn('w:shd'), {
-                qn('w:fill'): "F3F4F6",
-                qn('w:val'): 'clear',
-            })
-            tcPr.append(shd)
+        def used(self):
+            self.fresh = False
 
-            labels_roman = ["i", "ii", "iii", "iv", "v", "vi", "vii", "viii"]
-            for sp_idx, sp in enumerate(sub_parts):
-                sp_text = sp.get("text", "")
-                sp_marks = sp.get("marks", 1)
-                sp_label = sp.get("label") or (labels_roman[sp_idx] if sp_idx < len(labels_roman) else str(sp_idx + 1))
+    def _text(p, text, ar=False, **kw):
+        if not ar:
+            _run(p, text, **kw)
+            return
+        for part in _AR_LABELS.split(text):
+            if part:
+                _run(p, part, **{**kw, "bold": kw.get("bold") or bool(_AR_LABELS.fullmatch(part))})
 
-                sp_p = doc.add_paragraph()
-                sp_p.paragraph_format.left_indent = Pt(10)
-                sp_p.paragraph_format.space_before = Pt(1.5)
-                sp_p.paragraph_format.space_after = Pt(0.5)
-                sr = sp_p.add_run(f"({sp_label})  ")
-                sr.bold = True; sr.font.size = Pt(8.0); sr.font.name = font_name
-                st = sp_p.add_run(_latex_to_plain(sp_text) + "  ")
-                st.font.size = Pt(8.0); st.font.name = font_name
-                sm = sp_p.add_run(f"[{sp_marks} M]")
-                sm.bold = True; sm.font.size = Pt(7.5); sm.font.name = font_name
-                sm.font.color.rgb = _rgb(accent)
-        else:
-            p = doc.add_paragraph()
-            p.paragraph_format.space_before = Pt(2)
-            p.paragraph_format.space_after = Pt(1)
-            rq = p.add_run(f"Q{q_num}.  ")
-            rq.bold = True; rq.font.size = Pt(8.0); rq.font.name = font_name
-            rt = p.add_run(first_text + "  ")
-            rt.font.size = Pt(8.0); rt.font.name = font_name
-            rm = p.add_run(f"[{marks} M]")
-            rm.bold = True; rm.font.size = Pt(7.5); rm.font.name = font_name
-            rm.font.color.rgb = _rgb(accent)
-
-            options = q.get("options", [])
-            correct_answer = q.get("correctAnswer", q.get("correct_answer", ""))
-            if options:
-                n = len(options)
-                nrows = (n + 1) // 2
-                otbl = doc.add_table(rows=nrows, cols=2)
-                otbl.alignment = WD_TABLE_ALIGNMENT.LEFT
-                for idx, opt in enumerate(options):
-                    letter = labels_lower[idx] if idx < len(labels_lower) else str(idx + 1)
-                    opt_clean = re.sub(r'^[A-Fa-f][).\s]+\s*', '', _latex_to_plain(opt)).strip()
-                    row_i, col_i = idx // 2, idx % 2
-                    cell = otbl.rows[row_i].cells[col_i]
-                    cell.text = ""
-                    cp = cell.paragraphs[0]
-                    cp.paragraph_format.left_indent = Pt(10)
-                    r_lbl = cp.add_run(f"({letter})  ")
-                    r_lbl.bold = True; r_lbl.font.size = Pt(7.5); r_lbl.font.name = font_name
-                    r_lbl.font.color.rgb = _rgb(accent)
-                    r_txt = cp.add_run(opt_clean)
-                    r_txt.font.size = Pt(7.5); r_txt.font.name = font_name
-
-    # ── Body ────────────────────────────────────────────────────────
-    q_num = 0
-
-    if has_sec:
-        grouped = _group_by_section(questions)
-        last_title = None
-        for sec_key in sec_order:
-            sec_qs = grouped.get(sec_key, [])
-            if not sec_qs:
-                continue
-            meta = sec_meta_dict.get(sec_key, {})
-            current_title = meta.get("title", f"Section {sec_key}")
-            subtitle = (meta.get("subtitle", "") or "").strip("() ")
-
-            if current_title != last_title:
-                bar_text = f"{current_title.upper()} — {subtitle}" if subtitle else current_title.upper()
-                _add_section_bar(bar_text)
-                last_title = current_title
-
-            marks_each = meta.get("marks", "?")
-            start_q = q_num + 1
-            main_count = len([q for q in sec_qs if not _is_or_q(q)])
-            end_q = q_num + main_count
-            q_range = f"(Q{start_q}–{end_q})" if end_q > start_q else f"(Q{start_q})"
-
-            marks_desc = meta.get("marks_per_q") or meta.get("marks")
-            if sec_key == "E" or "case" in current_title.lower():
-                tot_m = meta.get("marks", sum(q.get("marks", 4) for q in sec_qs))
-                sub_label = f"{tot_m} Marks {q_range}"
-            elif marks_desc:
-                sub_label = f"{marks_desc} Mark{'s' if str(marks_desc) != '1' else ''} Each {q_range}"
+    def _options(cw, options, correct_answer, indent=0.0):
+        idx = _correct_option_index(options, correct_answer)
+        plain = [_latex_to_plain(_strip_option_prefix(o)) for o in options]
+        avail = CW - 0.25 - indent
+        cols = _option_columns(plain, avail / 2.54 * 72, "Times-Roman", 11)
+        hanging = 0.8
+        for start in range(0, len(plain), cols):
+            p = cw.para()
+            pf = p.paragraph_format
+            if cols == 1:
+                pf.left_indent, pf.first_line_indent = Cm(indent + hanging), Cm(-hanging)
+                pf.tab_stops.add_tab_stop(Cm(indent + hanging))
             else:
-                sub_label = q_range
+                pf.left_indent = Cm(indent)
+                for k in range(1, cols):
+                    pf.tab_stops.add_tab_stop(Cm(indent + k * avail / cols))
+            for k, i in enumerate(range(start, min(start + cols, len(plain)))):
+                hit = include_answers and i == idx
+                sep = "\t" if cols == 1 else " "
+                _run(p, ("\t" if k else "") + f"({chr(65 + i)}){sep}{plain[i]}",
+                     bold=hit, color=correct if hit else None)
 
-            p = doc.add_paragraph()
-            r = p.add_run(sub_label)
-            r.italic = True; r.font.size = Pt(7.0); r.font.color.rgb = _rgb(muted); r.font.name = font_name
+    def _worked_answer(cw, q, options, correct_answer):
+        if include_answers:
+            table = q.get("answer_table") or q.get("answerTable")
+            if isinstance(table, dict) and table:
+                _render_answer_table_docx(cw.cell, table)
+                cw.used()
+            elif not options and correct_answer:
+                _run(cw.para(before=2), f"Ans. {_latex_to_plain(str(correct_answer))}", 10, bold=True, color=correct)
+            model = _get_model_answer(q)
+            if model:
+                _run(cw.para(), f"Model Answer: {_latex_to_plain(model)}", 10, bold=True, color=correct)
+        exp = _latex_to_plain(q.get("explanation", "") or "")
+        if exp:
+            p = cw.para()
+            _run(p, "Explanation: ", 9.5, bold=True, color=grey)
+            _run(p, exp, 9.5, color=grey)
+        scheme = _format_marking_scheme_text(_get_marking_scheme(q))
+        if scheme:
+            p = cw.para()
+            _run(p, "Marking Scheme: ", 9.5, bold=True, color=grey)
+            _run(p, _latex_to_plain(scheme), 9.5, color=grey)
 
-            main_qs = [q for q in sec_qs if not _is_or_q(q)]
-            or_qs = [q for q in sec_qs if _is_or_q(q)]
-            or_queue = list(or_qs)
+    def _fill(cell, q, label):
+        cw = _Cell(cell)
+        raw = str(q.get("text", "") or "")
+        sub_parts = _get_sub_parts(q)
+        is_ar = _is_assertion_reason(q)
+        qt = _get_question_table(q)
+        if qt:
+            raw = _strip_markdown_table_from_text(raw)
+        if sub_parts:
+            raw = _case_passage(raw, sub_parts)
+        if is_ar:
+            raw = _ar_text(raw)
 
-            for q in main_qs:
-                q_num += 1
-                _add_q(q, q_num)
-                if or_queue:
-                    or_q = or_queue.pop(0)
-                    p = doc.add_paragraph()
-                    p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-                    r = p.add_run("OR")
-                    r.bold = True; r.font.size = Pt(9); r.font.color.rgb = _rgb(secondary)
-                    _add_q(or_q, q_num)
+        lead = f"{label}  " if label else ""
+        if sub_parts:
+            p = cw.para(JUSTIFY)
+            _run(p, lead)
+            _run(p, "Read the following text carefully and answer the questions that follow:", italic=True)
+            lead = ""
 
-        unsectioned = grouped.get("NONE", [])
-        if unsectioned:
-            _add_section_bar("ADDITIONAL QUESTIONS")
-            for q in unsectioned:
-                q_num += 1
-                _add_q(q, q_num)
-    else:
-        for q in questions:
-            q_num += 1
-            _add_q(q, q_num)
+        def extras():
+            if qt:
+                _render_question_table_docx(cell, qt)
+                cw.used()
+            url = _get_image_url(q)
+            if url:
+                _render_manual_question_image_docx(cell, url)
+                cw.used()
 
-    # ── End of Question Paper marker ───────────────────────────────
-    _c("———  End of Question Paper  ———", 8, muted, bold=True)
-    _c("Generated with a4ai • a4ai.in", 6.5, muted, italic=True)
+        placed = False
+        for seg in _split_text_and_tables(raw):
+            if seg["type"] == "text":
+                text = _latex_to_plain(seg["content"] or "")
+                # one paragraph per line: Word stretches a justified line that ends in a line break
+                for line in (text.split("\n") if text else [""] if lead else []):
+                    p = cw.para(JUSTIFY)
+                    _run(p, lead)
+                    _text(p, line, ar=is_ar)
+                    lead = ""
+                if not placed:
+                    extras()
+                    placed = True
+            elif not qt:
+                hdrs, rws = seg["content"]
+                _render_inline_table_docx(cell, hdrs, rws)
+                cw.used()
+        if not placed:
+            extras()
+        if lead:
+            _run(cw.para(), lead)
 
-    # ── Appended Answer Key (if answers only, no explanations) ──────
+        options = q.get("options") or []
+        correct_answer = q.get("correctAnswer", q.get("correct_answer", ""))
+        if options and not sub_parts:
+            _options(cw, options, correct_answer)
+        if include_explanations and not sub_parts:
+            _worked_answer(cw, q, options, correct_answer)
+
+    def _row(t):
+        row = t.add_row()
+        row._tr.get_or_add_trPr().append(OxmlElement('w:cantSplit'))   # a question never breaks across pages
+        _set_widths(row.cells, (NUM_W, CW, MK_W))
+        return row.cells
+
+    def _add_question(t, q, number, label):
+        sub_parts = _get_sub_parts(q)
+        cells = _row(t)
+        _run(_fmt(cells[0].paragraphs[0], LEFT, before=3), f"{number}." if number else "", bold=True)
+        _fill(cells[1], q, label)
+        cells[1].paragraphs[0].paragraph_format.space_before = Pt(3)
+        _run(_fmt(cells[2].paragraphs[0], RIGHT, before=3), "" if sub_parts or not number else str(_q_marks(q)))
+        for i, sp in enumerate(sub_parts):
+            cells = _row(t)
+            cw = _Cell(cells[1])
+            sp_label = str(sp.get("label") or (_ROMAN[i] if i < len(_ROMAN) else i + 1)).strip("() ")
+            p = cw.para(JUSTIFY)
+            p.paragraph_format.left_indent, p.paragraph_format.first_line_indent = Cm(0.8), Cm(-0.8)
+            p.paragraph_format.tab_stops.add_tab_stop(Cm(0.8))
+            _run(p, f"({sp_label})\t{_latex_to_plain(str(sp.get('text', '') or ''))}")
+            sp_opts = sp.get("options") or []
+            sp_correct = sp.get("correctAnswer", sp.get("correct_answer", "")) or sp.get("answer", "")
+            if sp_opts:
+                _options(cw, sp_opts, sp_correct, indent=0.8)
+            elif include_answers and include_explanations and sp_correct:
+                p = cw.para()
+                p.paragraph_format.left_indent = Cm(0.8)
+                _run(p, f"Ans. {_latex_to_plain(str(sp_correct))}", 10, bold=True, color=correct)
+            _run(_fmt(cells[2].paragraphs[0], RIGHT), str(_q_marks(sp)))
+
+    def _full_width_row(t, text):
+        cells = _row(t)
+        merged = cells[0].merge(cells[2])
+        _run(_fmt(merged.paragraphs[0], JUSTIFY, before=2, after=2), text, 10, italic=True)
+
+    for block in plan:
+        if block["key"] == "NONE":
+            _run(_fmt(doc.add_paragraph(), CENTER, before=10, after=3), "ADDITIONAL QUESTIONS", 12, True, color=head)
+        elif block["key"]:
+            _run(_fmt(doc.add_paragraph(), CENTER, before=10, after=3), f"SECTION {block['key']}", 12, True,
+                 color=head)
+        note = _cbse_section_note(block)
+        if note:
+            _run(_fmt(doc.add_paragraph(), JUSTIFY, after=3), note, 10, italic=True)
+        t = doc.add_table(rows=0, cols=3)
+        t.alignment = WD_TABLE_ALIGNMENT.CENTER
+        t.autofit = False
+        ar = _ar_direction(block)
+        for number, q, alt in block["items"]:
+            if ar and number == ar[0]:
+                _full_width_row(t, ar[1])
+            _add_question(t, q, number, "(a)" if alt else "")
+            if alt:
+                cells = _row(t)
+                _run(_fmt(cells[1].paragraphs[0], CENTER, before=1, after=1), "OR", bold=True)
+                _add_question(t, alt, None, "(b)")
+
+    _run(_fmt(doc.add_paragraph(), CENTER, before=12), "— End of Question Paper —", 10, bold=True)
+
     if include_answers and not include_explanations:
         doc.add_page_break()
-        p = doc.add_paragraph()
-        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        p.paragraph_format.space_after = Pt(1)
-        r = p.add_run("ANSWER KEY / MARKING SCHEME")
-        r.bold = True; r.font.size = Pt(13); r.font.name = font_name; r.font.color.rgb = _rgb(accent)
-
-        p2 = doc.add_paragraph()
-        p2.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        p2.paragraph_format.space_after = Pt(2)
-        r2 = p2.add_run(f"Class {class_num} {subject.title()} — Test Paper: {exam_title}")
-        r2.font.size = Pt(8.5); r2.font.name = font_name; r2.font.color.rgb = _rgb(muted)
-
-        p_hr = doc.add_paragraph()
-        p_hr.paragraph_format.space_after = Pt(3)
-        r_hr = p_hr.add_run("━" * 55)
-        r_hr.font.size = Pt(6); r_hr.font.color.rgb = _rgb(accent)
-
-        labels_roman = ["i", "ii", "iii", "iv", "v", "vi", "vii", "viii"]
-
-        def _add_appended_ak_row(q, q_lbl):
-            sub_parts = _get_sub_parts(q)
-            correct_answer = q.get("correctAnswer", q.get("correct_answer", ""))
-            explanation = q.get("explanation", "")
-            model_ans = _get_model_answer(q)
-            options = q.get("options", [])
-
-            p = doc.add_paragraph()
-            p.paragraph_format.space_before = Pt(1)
-            p.paragraph_format.space_after = Pt(1)
-            r_num = p.add_run(f"Q{q_lbl}.  ")
-            r_num.bold = True; r_num.font.size = Pt(8.0); r_num.font.name = font_name
-            r_num.font.color.rgb = _rgb(accent)
-
-            if sub_parts:
-                sp_texts = []
-                for sp_idx, sp in enumerate(sub_parts):
-                    sp_label = sp.get("label") or (labels_roman[sp_idx] if sp_idx < len(labels_roman) else str(sp_idx + 1))
-                    sp_ans = sp.get("correctAnswer", sp.get("correct_answer", "")) or sp.get("answer", "") or "—"
-                    sp_texts.append(f"({sp_label}) {_latex_to_plain(str(sp_ans).strip())}")
-                r_ans = p.add_run("   ".join(sp_texts))
-                r_ans.font.size = Pt(8.0); r_ans.font.name = font_name; r_ans.font.color.rgb = _rgb(primary)
-            elif options:
-                ca = str(correct_answer).strip()
-                letter = ""
-                opt_text = ca
-                for o_idx, opt in enumerate(options):
-                    lbl = labels_lower[o_idx] if o_idx < len(labels_lower) else str(o_idx + 1)
-                    opt_c = re.sub(r'^[A-Fa-f][).\s]+\s*', '', _latex_to_plain(opt)).strip()
-                    if ca.upper().startswith(lbl.upper()) or opt.strip() == ca:
-                        letter = lbl
-                        opt_text = opt_c
-                        break
-                prefix = f"({letter}) {opt_text}" if letter else opt_text
-                clean_exp = _latex_to_plain(explanation).strip() if explanation else ""
-                full_txt = f"{prefix}  —  {clean_exp}" if (clean_exp and len(clean_exp) < 130) else prefix
-                r_ans = p.add_run(full_txt)
-                r_ans.font.size = Pt(8.0); r_ans.font.name = font_name; r_ans.font.color.rgb = _rgb(primary)
-            else:
-                main_ans = _latex_to_plain(model_ans or correct_answer or "")
-                clean_exp = _latex_to_plain(explanation).strip() if (include_explanations and explanation) else ""
-                full_txt = f"{main_ans}  —  {clean_exp}" if (clean_exp and clean_exp != main_ans and len(clean_exp) < 140) else main_ans
-                r_ans = p.add_run(full_txt)
-                r_ans.font.size = Pt(8.0); r_ans.font.name = font_name; r_ans.font.color.rgb = _rgb(primary)
-
-        ak_num = 0
-        if has_sec:
-            grouped = _group_by_section(questions)
-            for sec_key in sec_order:
-                sec_qs = grouped.get(sec_key, [])
-                if not sec_qs:
-                    continue
-                meta = sec_meta_dict.get(sec_key, {})
-                title = meta.get("title", f"Section {sec_key}")
-                _add_section_bar(title)
-                main_qs = [q for q in sec_qs if not _is_or_q(q)]
-                or_qs = [q for q in sec_qs if _is_or_q(q)]
-                or_queue = list(or_qs)
-                for q in main_qs:
-                    ak_num += 1
-                    _add_appended_ak_row(q, str(ak_num))
-                    if or_queue:
-                        or_q = or_queue.pop(0)
-                        _add_appended_ak_row(or_q, f"{ak_num} (OR)")
-                for or_q in or_queue:
-                    ak_num += 1
-                    _add_appended_ak_row(or_q, f"{ak_num} (OR)")
-        else:
-            for q in questions:
-                ak_num += 1
-                _add_appended_ak_row(q, str(ak_num))
-
-        pf = doc.add_paragraph()
-        pf.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        pf.paragraph_format.space_before = Pt(8)
-        rf = pf.add_run("Generated with a4ai • a4ai.in")
-        rf.italic = True; rf.font.size = Pt(6.5); rf.font.name = font_name; rf.font.color.rgb = _rgb(muted)
+        _docx_cbse_answer_key(doc, questions, exam_title, class_grade, subject, tpl,
+                              include_explanations=False, font_name=font_name)
 
     buf = io.BytesIO()
     doc.save(buf)
