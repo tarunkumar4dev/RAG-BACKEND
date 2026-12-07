@@ -44,17 +44,54 @@ def price_out_per_m_inr(today: Optional[str] = None) -> float:
     return float(env) if env else _price_inr(2, today)
 
 
+# DeepSeek (deepseek-flash = DeepSeek-V4.1-Flash), USD per 1M tokens: input on a cache miss, output.
+# Source: api-docs.deepseek.com/quick_start/pricing, read 7 Dec 2026. These are PEAK prices (01-04 and 06-10 UTC
+# Mon-Fri = 06:30-09:30 and 11:30-15:30 IST, i.e. school hours); off-peak is half and cache hits are cheaper still,
+# so the estimate is an upper bound. DEEPSEEK_PRICE_*_PER_M_INR env vars override.
+_DEEPSEEK_PRICES_USD = (0.30, 1.20)
+
+
+def _is_deepseek(model: Optional[str]) -> bool:
+    return str(model or "").lower().startswith("deepseek")
+
+
+def model_prices_inr(model: Optional[str]) -> tuple:
+    """(input, output) ₹ per 1M tokens for the model that answered; anything not DeepSeek is priced as Gemini."""
+    if _is_deepseek(model):
+        env_in, env_out = os.getenv("DEEPSEEK_PRICE_IN_PER_M_INR"), os.getenv("DEEPSEEK_PRICE_OUT_PER_M_INR")
+        return (float(env_in) if env_in else _DEEPSEEK_PRICES_USD[0] * INR_PER_USD,
+                float(env_out) if env_out else _DEEPSEEK_PRICES_USD[1] * INR_PER_USD)
+    return price_in_per_m_inr(), price_out_per_m_inr()
+
+
+def call_cost_inr(model: Optional[str], input_tokens: int, output_tokens: int) -> float:
+    """₹ of one call; output_tokens includes thinking (billed as output)."""
+    p_in, p_out = model_prices_inr(model)
+    return ((input_tokens or 0) * p_in + (output_tokens or 0) * p_out) / 1e6
+
+
 _COUNTERS = ("gemini_calls", "billed_calls", "input_tokens", "output_tokens", "thinking_tokens")
 
 
 def est_cost_inr(u: dict) -> float:
+    """₹ of these tokens, all at the price of u['model']. Exact for one model only; usages that mix models carry
+    their own per-call total in 'est_cost_inr' (see cost_of)."""
     out = (u.get("output_tokens") or 0) + (u.get("thinking_tokens") or 0)    # thinking is billed as output
-    return round(((u.get("input_tokens") or 0) * price_in_per_m_inr() + out * price_out_per_m_inr()) / 1e6, 4)
+    return round(call_cost_inr(u.get("model"), u.get("input_tokens") or 0, out), 4)
+
+
+def cost_of(u: Optional[dict]) -> float:
+    """The usage's own ₹ total when it carries one (summed per call, each at the price of the model that answered),
+    else the token estimate. A usage dict's 'est_cost_inr' always covers exactly its own counters."""
+    u = u or {}
+    stored = u.get("est_cost_inr")
+    return float(stored) if stored is not None else est_cost_inr(u)
 
 
 def add_usage(total: dict, part: dict) -> dict:
     out = dict(total or {})
     part = part or {}
+    cost = cost_of(total) + cost_of(part)
     for k in _COUNTERS:
         out[k] = int(out.get(k) or 0) + int(part.get(k) or 0)
     if part.get("model"):
@@ -64,7 +101,7 @@ def add_usage(total: dict, part: dict) -> dict:
         out["models"] = sorted(models)          # every model that answered a call of this job (all runs, chunks)
     if part.get("fallback_used"):
         out["fallback_used"] = True
-    out["est_cost_inr"] = est_cost_inr(out)
+    out["est_cost_inr"] = round(cost, 4)
     return out
 
 
@@ -157,7 +194,7 @@ def emit_usage_event(
                     int(u.get("thinking_tokens") or 0),
                     int(u.get("gemini_calls") or 0),
                     int(u.get("billed_calls") or 0),
-                    est_cost_inr(u),
+                    cost_of(u),
                     ok,
                     error_code,
                 ))

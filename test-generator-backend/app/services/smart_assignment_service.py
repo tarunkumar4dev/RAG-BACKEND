@@ -44,6 +44,7 @@ from google.genai import errors as genai_errors
 from google.genai import types as genai_types
 from app.core.config import settings
 from app.services.answer_checker import crosscheck
+from app.services.answer_checker.usage_cost import call_cost_inr
 
 logger = logging.getLogger(__name__)
 
@@ -187,13 +188,16 @@ def _call_deepseek_checker(contents: list, tag: str):
     data = resp.json()
     raw = ((data.get("choices") or [{}])[0].get("message") or {}).get("content") or ""
     usage = data.get("usage", {})
+    # OpenAI-style completion_tokens already include reasoning; Gemini's candidates count does not, and the meter
+    # adds thinking on top, so split them here to avoid billing reasoning twice.
+    reasoning = (usage.get("completion_tokens_details") or {}).get("reasoning_tokens", 0) or 0
     response = SimpleNamespace(
         text=raw.strip(),
         usage_metadata=SimpleNamespace(
             prompt_token_count=usage.get("prompt_tokens", 0),
-            candidates_token_count=usage.get("completion_tokens", 0),
+            candidates_token_count=max((usage.get("completion_tokens", 0) or 0) - reasoning, 0),
             total_token_count=usage.get("total_tokens", 0),
-            thoughts_token_count=usage.get("completion_tokens_details", {}).get("reasoning_tokens", 0),
+            thoughts_token_count=reasoning,
         ),
         candidates=[SimpleNamespace(finish_reason=data.get("choices", [{}])[0].get("finish_reason", "STOP"))],
     )
@@ -326,10 +330,12 @@ class UsageMeter:
     model: Optional[str] = None       # model that answered the last call (stored as model_version)
     models_by_tag: dict = field(default_factory=dict)   # "GRADE" → model that answered it
     fallback_used: bool = False       # some call was answered by a model other than CHECKER_MODEL
+    cost_inr: float = 0.0             # each call priced by the model that answered it (DeepSeek ≠ Gemini prices)
 
     def as_dict(self) -> dict:
         return {"gemini_calls": self.calls, "billed_calls": self.billed_calls, "input_tokens": self.input_tokens,
                 "output_tokens": self.output_tokens, "thinking_tokens": self.thinking_tokens,
+                "est_cost_inr": round(self.cost_inr, 4),
                 "ms_by_tag": dict(self.ms_by_tag), "model": self.model,
                 "models_by_tag": dict(self.models_by_tag), "fallback_used": self.fallback_used,
                 "primary_model": CHECKER_MODEL}
@@ -377,6 +383,7 @@ def _log_usage(tag: str, model: str, response, seconds: float) -> None:
         meter.input_tokens += inp
         meter.output_tokens += out
         meter.thinking_tokens += thinking
+        meter.cost_inr += call_cost_inr(model, inp, out + thinking)
     candidates = getattr(response, "candidates", None) or []
     finish = getattr(candidates[0], "finish_reason", None) if candidates else None
     logger.info(f"[checker] {_tag_prefix()}{tag.lower()} tokens: input={inp} output={out} thinking={thinking} "
