@@ -1425,122 +1425,251 @@ def _saved_validation_status(q: dict, is_manual: bool) -> str:
     return status if status in ("verified", "needs_review") else "needs_review"
 
 
+_UUID_RE = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$", re.IGNORECASE)
+_ID_CHUNK = 50          # ids per PostgREST in_() filter: keeps the request URL short
+
+
+def _chunks(items: list, size: int = _ID_CHUNK):
+    return [items[i:i + size] for i in range(0, len(items), size)]
+
+
+def _int_marks(q: dict) -> int:
+    try:
+        return int(float(q.get("marks", 1) or 0))
+    except (TypeError, ValueError):
+        return 1
+
+
+def _question_row_ids(supabase, test_id: str, questions: list) -> list:
+    """One id per question that questions.id (a UUID primary key over every test) will accept for this test.
+
+    The client's id is kept when it is a UUID that no other test uses, so re-saving a paper keeps its question
+    ids. Everything else gets a fresh UUID: NCERT / PYQ library questions (their ids are integers), an id already
+    saved in another paper (the same library or copied question in two papers) and a repeat within this paper.
+    Those were the inserts that failed and, because the old questions were deleted first, emptied the paper.
+    """
+    wanted = [str(q.get("id") or "").strip().lower() for q in questions]
+    candidates = sorted({i for i in wanted if _UUID_RE.match(i)})
+    taken = set()
+    try:
+        for chunk in _chunks(candidates):
+            res = supabase.table("questions").select("id, test_id").in_("id", chunk).execute()
+            taken |= {str(r["id"]).lower() for r in (res.data or []) if str(r.get("test_id") or "").lower() != test_id}
+    except Exception as e:      # cannot tell which ids are free: give every question a new one (always valid)
+        logger.warning(f"Question id lookup failed, saving with new ids: {type(e).__name__}: {e}")
+        taken = set(candidates)
+
+    ids, used = [], set()
+    for i in wanted:
+        keep = _UUID_RE.match(i) and i not in taken and i not in used
+        ids.append(i if keep else str(uuid.uuid4()))
+        used.add(ids[-1])
+    return ids
+
+
+def _question_row(test_id: str, position: int, q: dict, row_id: str) -> dict:
+    is_manual = bool(
+        q.get('isManual')
+        or q.get('is_manual')
+        or q.get('validationStatus') == 'manual'
+    )
+    return {
+        "id": row_id,
+        "test_id": test_id,
+        "position": position,
+        "text": q.get("text", ""),
+        "options": q.get("options") or [],
+        "correct_answer": q.get("correctAnswer") or q.get("correct_answer", ""),
+        "explanation": q.get("explanation", ""),
+        "marks": q.get("marks", 1),
+        "difficulty": q.get("difficulty", "medium"),
+        "chapter": q.get("chapter", ""),
+        "topic": q.get("topic"),
+        "format": q.get("format", "mcq"),
+        "bloom_level": q.get("bloomLevel") or q.get("bloom_level"),
+        "section": q.get("section"),
+        "is_manual": is_manual,
+        "validation_status": _saved_validation_status(q, is_manual),
+        "image_url": q.get("imageUrl") or q.get("image_url"),
+        "answer_table": q.get("answerTable") or q.get("answer_table"),
+        "question_table": q.get("questionTable") or q.get("question_table"),
+        # Columns added by 20261004120000_questions_rich_fields.sql
+        "is_or": bool(q.get("isOr") or q.get("is_or") or q.get("_is_or")),
+        "sub_parts": q.get("subParts") or q.get("sub_parts"),
+        "marking_scheme": q.get("markingScheme") or q.get("marking_scheme"),
+        "model_answer": q.get("modelAnswer") or q.get("model_answer"),
+        "common_mistakes": q.get("commonMistakes") or q.get("common_mistakes"),
+    }
+
+
+_RICH_FIELDS = ("question_table", "is_or", "sub_parts", "marking_scheme", "model_answer", "common_mistakes")
+
+
+def _store_questions(supabase, rows: list) -> None:
+    """Insert-or-update by id. Raises HTTPException(500) when the rows could not be stored."""
+    try:
+        supabase.table("questions").upsert(rows, on_conflict="id").execute()
+        return
+    except Exception as e:
+        err = str(e).lower()
+        if "column" not in err and "schema" not in err:
+            logger.error(f"Failed to save questions: {e}")
+            raise HTTPException(status_code=500, detail="Failed to save questions. Please try again.")
+        # The rich-field migration has not run yet: keep the paper, drop the extras.
+        logger.warning(f"questions saved without rich fields (migration pending?): {e}")
+    try:
+        supabase.table("questions").upsert([{k: v for k, v in r.items() if k not in _RICH_FIELDS} for r in rows],
+                                           on_conflict="id").execute()
+    except Exception as e:
+        logger.error(f"Save retry without rich fields also failed: {e}")
+        raise HTTPException(status_code=500, detail="Failed to save questions. Please try again.")
+
+
+def _remove_dropped_questions(supabase, test_id: str, keep_ids: list) -> None:
+    """Deletes this test's questions that are no longer in the paper (the teacher removed them)."""
+    existing = supabase.table("questions").select("id").eq("test_id", test_id).execute()
+    keep = set(keep_ids)
+    dropped = [str(r["id"]).lower() for r in (existing.data or []) if str(r["id"]).lower() not in keep]
+    for chunk in _chunks(dropped):
+        supabase.table("questions").delete().eq("test_id", test_id).in_("id", chunk).execute()
+
+
 @router.post("/save")
 async def save_test(request: FrontendSaveRequest, user: AuthUser = Depends(require_user)):
+    """Saves the paper's questions, then marks the test saved.
+
+    Order matters: the new questions are stored first and only then are removed ones deleted, so a failure
+    at any step leaves the previously saved paper intact (it used to delete everything first, and a failed
+    insert left the test with no questions). Re-sending the same request is safe and finishes the job.
+    """
     teacher_id = user.id
     # SECURITY: Validate UUIDs
     try:
-        sanitize_uuid(request.test_id)
+        test_id = sanitize_uuid(request.test_id)
     except ValueError:
         raise HTTPException(status_code=400, detail="Invalid test ID format")
 
     supabase = get_supabase_admin()
+    questions = [q for q in (request.questions or []) if isinstance(q, dict)]
     try:
         check_result = supabase.table("tests").select("id, teacher_id, exam_title").eq(
-            "id", request.test_id
+            "id", test_id
         ).eq(
             "teacher_id", teacher_id
         ).execute()
 
         if not check_result.data:
-            if request.questions:
-                first_q = request.questions[0] if request.questions else {}
-                total_marks = sum(q.get("marks", 1) for q in request.questions if isinstance(q, dict))
-                recovery_row = {
-                    "id": request.test_id,
-                    "teacher_id": teacher_id,
-                    "exam_title": "Untitled Test (recovered)",
-                    "board": "CBSE",
-                    "class_grade": "10",
-                    "subject": first_q.get("chapter", "General") if isinstance(first_q, dict) else "General",
-                    "status": "saved",
-                    "total_questions": len(request.questions),
-                    "total_marks": total_marks,
-                }
-                try:
-                    supabase.table("tests").insert(recovery_row).execute()
-                except Exception as rec_err:
-                    logger.error(f"Recovery INSERT failed: {rec_err}")
-                    raise HTTPException(status_code=404, detail="Test not found. Please generate a new test.")
-            else:
+            if not questions:
                 raise HTTPException(status_code=404, detail="Test not found.")
-        else:
-            supabase.table("tests").update({
-                "status": "saved"
-            }).eq("id", request.test_id).eq("teacher_id", teacher_id).execute()
-
-        if request.questions:
+            first_q = questions[0]
+            recovery_row = {
+                "id": test_id,
+                "teacher_id": teacher_id,
+                "exam_title": "Untitled Test (recovered)",
+                "board": "CBSE",
+                "class_grade": "10",
+                "subject": first_q.get("chapter") or "General",
+                "status": "draft",           # "saved" only once its questions are stored (below)
+            }
             try:
-                supabase.table("questions").delete().eq("test_id", request.test_id).execute()
+                supabase.table("tests").insert(recovery_row).execute()
+            except Exception as rec_err:
+                logger.error(f"Recovery INSERT failed: {rec_err}")
+                raise HTTPException(status_code=404, detail="Test not found. Please generate a new test.")
+
+        question_ids = []
+        if questions:
+            question_ids = _question_row_ids(supabase, test_id, questions)
+            _store_questions(supabase, [_question_row(test_id, i + 1, q, question_ids[i])
+                                        for i, q in enumerate(questions)])
+            try:
+                _remove_dropped_questions(supabase, test_id, question_ids)
             except Exception as del_err:
-                logger.warning(f"Could not delete old questions: {del_err}")
+                logger.error(f"Removing dropped questions failed for {test_id}: {del_err}")
+                raise HTTPException(status_code=500, detail="The paper was not fully saved. Please save again.")
 
-            rows_to_insert = []
-            for idx, q in enumerate(request.questions):
-                if not isinstance(q, dict):
-                    continue
+        update = {"status": "saved"}
+        if questions:
+            # OR alternatives replace a question, they do not add one (same rule as /generate-frontend)
+            main_questions = [q for q in questions if not (q.get("isOr") or q.get("is_or") or q.get("_is_or"))]
+            update["total_questions"] = len(main_questions)
+            update["total_marks"] = sum(_int_marks(q) for q in main_questions)
+        supabase.table("tests").update(update).eq("id", test_id).eq("teacher_id", teacher_id).execute()
 
-                is_manual = bool(
-                    q.get('isManual')
-                    or q.get('is_manual')
-                    or q.get('validationStatus') == 'manual'
-                )
-
-                row = {
-                    "id": q.get("id") or str(uuid.uuid4()),
-                    "test_id": request.test_id,
-                    "position": idx + 1,
-                    "text": q.get("text", ""),
-                    "options": q.get("options") or [],
-                    "correct_answer": q.get("correctAnswer") or q.get("correct_answer", ""),
-                    "explanation": q.get("explanation", ""),
-                    "marks": q.get("marks", 1),
-                    "difficulty": q.get("difficulty", "medium"),
-                    "chapter": q.get("chapter", ""),
-                    "topic": q.get("topic"),
-                    "format": q.get("format", "mcq"),
-                    "bloom_level": q.get("bloomLevel") or q.get("bloom_level"),
-                    "section": q.get("section"),
-                    "is_manual": is_manual,
-                    "validation_status": _saved_validation_status(q, is_manual),
-                    "image_url": q.get("imageUrl") or q.get("image_url"),
-                    "answer_table": q.get("answerTable") or q.get("answer_table"),
-                    "question_table": q.get("questionTable") or q.get("question_table"),
-                    # Columns added by 20261004120000_questions_rich_fields.sql
-                    "is_or": bool(q.get("isOr") or q.get("is_or") or q.get("_is_or")),
-                    "sub_parts": q.get("subParts") or q.get("sub_parts"),
-                    "marking_scheme": q.get("markingScheme") or q.get("marking_scheme"),
-                    "model_answer": q.get("modelAnswer") or q.get("model_answer"),
-                    "common_mistakes": q.get("commonMistakes") or q.get("common_mistakes"),
-                }
-                rows_to_insert.append(row)
-
-            if rows_to_insert:
-                try:
-                    supabase.table("questions").insert(rows_to_insert).execute()
-                except Exception as ins_err:
-                    err_str = str(ins_err).lower()
-                    if "column" in err_str or "schema" in err_str:
-                        # The rich-field migration has not run yet: keep the paper, drop the extras.
-                        logger.warning(f"questions insert without rich fields (migration pending?): {ins_err}")
-                        for r in rows_to_insert:
-                            for k in ("question_table", "is_or", "sub_parts", "marking_scheme", "model_answer", "common_mistakes"):
-                                r.pop(k, None)
-                        try:
-                            supabase.table("questions").insert(rows_to_insert).execute()
-                        except Exception as retry_err:
-                            logger.error(f"Insert retry also failed: {retry_err}")
-                            raise HTTPException(status_code=500, detail="Failed to save questions. Please try again.")
-                    else:
-                        logger.error(f"Failed to insert questions: {ins_err}")
-                        raise HTTPException(status_code=500, detail="Failed to save questions. Please try again.")
-
-        return {"success": True, "test_id": request.test_id, "message": "Test saved."}
+        return {
+            "success": True,
+            "test_id": request.test_id,
+            "message": "Test saved.",
+            "savedQuestions": len(question_ids),
+            # The id each question has in the database, in paper order (library / repeated ids were replaced).
+            "questionIds": question_ids,
+        }
     except HTTPException:
         raise
     except Exception as e:
         logger.error(f"Save error: {e}", exc_info=True)
         raise HTTPException(status_code=500, detail="Save failed. Please try again.")
+
+
+# ═══════════════════════════════════════════════════════════════════════
+# ENDPOINT: Delete Test (Test History)
+# ═══════════════════════════════════════════════════════════════════════
+
+def _delete_blocker(supabase, test_id: str) -> Optional[str]:
+    """Why this test must not be deleted, or None. Deleting a test also deletes its online quizzes (ON DELETE
+    CASCADE) with the students' attempts, and unlinks a copy check whose answer key is not built yet."""
+    try:
+        quiz = supabase.table("quizzes").select("id").eq("test_id", test_id).limit(1).execute()
+        if quiz.data:
+            return ("This test is shared as an online quiz. Deleting it would also delete the quiz and the "
+                    "students' attempts, so it was not deleted.")
+    except Exception as e:      # no quizzes table in this database: nothing to protect
+        logger.info(f"quiz check skipped for delete: {type(e).__name__}")
+    try:
+        sessions = supabase.table("check_sessions").select("id, rubric_status").eq("test_id", test_id).execute()
+        if any((s.get("rubric_status") or "") != "ready" for s in (sessions.data or [])):
+            return ("A copy check is still using this test's answers. Finish that check first, then delete "
+                    "the test.")
+    except Exception as e:
+        logger.info(f"copy-check check skipped for delete: {type(e).__name__}")
+    return None
+
+
+@router.delete("/test/{test_id}")
+async def delete_test(test_id: str, user: AuthUser = Depends(require_user)):
+    """Deletes one of the caller's own tests from Test History, with its questions. The frontend asks the
+    teacher to confirm twice before calling this; there is no undo."""
+    try:
+        test_id = sanitize_uuid(test_id)
+    except ValueError:
+        raise HTTPException(status_code=400, detail="Invalid ID format")
+
+    supabase = get_supabase_admin()
+    try:
+        owned = supabase.table("tests").select("id").eq("id", test_id).eq("teacher_id", user.id).limit(1).execute()
+        if not owned.data:
+            raise HTTPException(status_code=404, detail="Test not found")
+
+        reason = _delete_blocker(supabase, test_id)
+        if reason:
+            raise HTTPException(status_code=409, detail=reason)
+
+        # One statement: the questions go with it (questions.test_id ON DELETE CASCADE). If any other table
+        # still points at this test without a cascade, Postgres refuses and nothing is deleted.
+        try:
+            supabase.table("tests").delete().eq("id", test_id).eq("teacher_id", user.id).execute()
+        except Exception as e:
+            if "foreign key" in str(e).lower() or "23503" in str(e):
+                logger.warning(f"Delete of test {test_id} refused by a foreign key: {e}")
+                raise HTTPException(status_code=409, detail="This test is still used elsewhere, so it was not "
+                                                            "deleted.")
+            raise
+        return {"success": True, "test_id": test_id, "message": "Test deleted."}
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.error(f"Delete test error: {e}", exc_info=True)
+        raise HTTPException(status_code=500, detail="Delete failed. Please try again.")
 
 
 # ═══════════════════════════════════════════════════════════════════════
