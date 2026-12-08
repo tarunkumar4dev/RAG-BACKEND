@@ -40,6 +40,7 @@ from app.services.answer_checker.usage_cost import (
 from app.services.smart_assignment_service import (
     CHECKER_MODEL, GRADE_CALL_TIMEOUT_S, RUBRIC_CALL_TIMEOUT_S, GeminiBusy, build_rubric, call_settings, is_timeout,
     request_deadline, rubric_from_test_fast, usage_meter,
+    _auto_or_groups, _counted_total,
 )
 
 logger = logging.getLogger(__name__)
@@ -138,6 +139,7 @@ def _build_session_rubric(c: _Caller, session_id: str, force: bool, deadline: fl
     deadline = deadline or request_deadline()
     s = _get_session(c, session_id)
     if s.get("rubric_status") == "ready" and s.get("rubric") and not force:
+        _repair_rubric_total(c, s)
         return s
 
     _update_session(c, session_id, {"rubric_status": "building", "rubric_error": None})
@@ -265,6 +267,8 @@ def _check_sheet(c: _Caller, sheet_id: str) -> dict:
     if session.get("rubric_status") != "ready" or not session.get("rubric"):
         session = _build_session_rubric(c, sheet["session_id"], False, deadline)
 
+    _repair_rubric_total(c, session)
+
     # updated_at = when checking started: the app treats a copy still "checking" after 6 min as failed
     # (the request died, e.g. the 300 s function limit) and offers Retry instead of a locked copy.
     started = datetime.now(timezone.utc).isoformat()
@@ -362,6 +366,29 @@ async def check_sheet(sheet_id: str, c: _Caller = Depends(require_caller)):
 class MarksOverride(BaseModel):
     marks_awarded: float = Field(ge=0, le=1000)
     teacher_note: str | None = Field(default=None, max_length=500)
+
+
+def _repair_rubric_total(c: _Caller, session: dict) -> None:
+    """Re-run OR detection on the stored rubric and fix total_marks if it was inflated.
+    Saves the corrected rubric back to the DB so the UI shows the right number."""
+    rubric = session.get("rubric")
+    if not rubric or not rubric.get("questions"):
+        return
+    questions = rubric["questions"]
+    _auto_or_groups(questions)
+    correct = _counted_total(questions)
+    if not correct or abs(correct - float(rubric.get("total_marks") or 0)) < 0.01:
+        return
+    rubric["total_marks"] = correct
+    stated = rubric.get("stated_max_marks")
+    if stated and abs(stated - correct) <= 0.01:
+        rubric.pop("marks_mismatch", None)
+    elif stated:
+        rubric["marks_mismatch"] = f"Questions add up to {correct:g}, paper says {stated:g}"
+    logger.info(f"[checker] repaired rubric total: was {session.get('total_marks')}, now {correct}")
+    _update_session(c, session["id"], {"rubric": rubric, "total_marks": correct})
+    session["rubric"] = rubric
+    session["total_marks"] = correct
 
 
 def _effective(gq: dict) -> float:
