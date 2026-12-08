@@ -1298,12 +1298,12 @@ def _score_leaf(leaf: dict, ans: Optional[dict], answer_type: str, scheme_source
         })
 
     awarded = min(awarded, leaf["marks"])
-    confidence = str((ans or {}).get("confidence") or ("high" if ans else "low")).lower()
+    confidence = str((ans or {}).get("confidence") or ("high" if ans else "medium")).lower()
     legibility = bool((ans or {}).get("legibility_issue"))
     review_reasons = []
     if ans is None:
         review_reasons.append("Answer not found on the sheet — please check")
-    if confidence == "low":
+    elif confidence == "low":
         review_reasons.append("Low confidence")
     if legibility:
         review_reasons.append("Handwriting hard to read")
@@ -1420,7 +1420,12 @@ def _score(grading: dict, rubric: dict) -> dict:
                 gq["needs_review"] = False
                 gq["review_reasons"] = []
 
-    total_paper = float(rubric["total_marks"])
+    # Recompute paper total from questions (respects OR groups) so old rubrics with
+    # inflated total_marks (e.g. 99 instead of 80) are corrected at scoring time.
+    _auto_or_groups(rubric["questions"])
+    total_paper = _counted_total(rubric["questions"])
+    if not total_paper:
+        total_paper = float(rubric["total_marks"])
     total = sum(gq["marks_awarded"] for gq in graded if gq["counted"])
     if total > total_paper:
         logger.warning(f"Total {total} > paper max {total_paper}, capping")
@@ -1431,7 +1436,8 @@ def _score(grading: dict, rubric: dict) -> dict:
         "total_marks_awarded": round(total, 2),
         "max_marks": total_paper,
         "percentage": round(total / total_paper * 100, 1) if total_paper > 0 else 0.0,
-        "needs_review_count": sum(1 for gq in graded if gq["needs_review"] and gq["counted"]),
+        "needs_review_count": sum(1 for gq in graded if gq["needs_review"] and gq["counted"]
+                                  and not gq["not_attempted"]),
     }
 
 

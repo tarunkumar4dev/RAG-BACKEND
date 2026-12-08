@@ -35,19 +35,20 @@ def review(result: dict, rubric: dict) -> tuple:
     for gq in result.get("graded_questions") or []:
         if gq.get("counted") is False:
             continue
+        if gq.get("not_attempted"):
+            continue
         threshold = _threshold(gq.get("q_no"), rubric)
         mine = set()
         for leaf in gq.get("subpart_grades") or [gq]:
             if leaf.get("counted") is False:
                 continue
+            if leaf.get("not_attempted"):
+                continue
             conf = CONFIDENCE_VALUE.get(str(leaf.get("confidence") or "medium").lower(), CONFIDENCE_VALUE["medium"])
             values.append(conf)
             notes = " ".join(leaf.get("review_reasons") or [])
-            if leaf.get("not_attempted") or _NOT_FOUND in notes:
-                mine.add("empty_answer")
             if leaf.get("legibility_issue"):
                 mine.add("illegible")
-            # a code cross-check disagreed with the AI's verdict (crosscheck.py) → the teacher looks
             if conf < threshold or "spans" in notes or crosscheck.PREFIX in notes:
                 mine.add("low_confidence")
             if _ESTIMATED in notes:
@@ -125,7 +126,8 @@ def merge_chunks(chunks: list, rubric: dict) -> dict:
     max_marks = float(merged["max_marks"] or 0)
     merged["total_marks_awarded"] = total
     merged["percentage"] = round(total / max_marks * 100, 1) if max_marks else 0.0
-    merged["needs_review_count"] = sum(1 for gq in merged["graded_questions"] if gq.get("needs_review") and gq.get("counted"))
+    merged["needs_review_count"] = sum(1 for gq in merged["graded_questions"]
+                                      if gq.get("needs_review") and gq.get("counted") and not gq.get("not_attempted"))
     return merged
 
 
