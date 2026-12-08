@@ -359,3 +359,72 @@ class JobStore:
     def enqueue_submission(self, submission_id: str) -> Optional[str]:
         v = self._one("select public.a4_enqueue_submission(%s)", (submission_id,))
         return str(v) if v else None
+
+    # ── advanced checking (48_checker_advanced) ─────────────────────────
+
+    def solutions_job(self, session_id: str) -> Optional[dict]:
+        return self._one("select row_to_json(j) from public.check_jobs j where idempotency_key = %s",
+                         (f"solutions:{session_id}",))
+
+    def ensure_solutions_job(self, session: dict) -> dict:
+        """Queue a solutions job for a session (idempotent: a done/failed one is re-opened)."""
+        with self._cur() as cur:
+            cur.execute("""insert into check_jobs (kind, teacher_id, session_id, idempotency_key)
+                           values ('solutions', %s, %s, %s)
+                           on conflict (idempotency_key) do update
+                              set state = 'queued', retries = 0, retry_rounds = 0, next_run_at = now(),
+                                  locked_at = null, finished_at = null, last_error_code = null,
+                                  error = null, updated_at = now()
+                            where check_jobs.state in ('done', 'failed', 'cancelled', 'failed_retryable')""",
+                        (session["teacher_id"], session["id"], f"solutions:{session['id']}"))
+            cur.execute("update check_sessions set solutions_status = 'building', updated_at = now()"
+                        " where id = %s and solutions_status <> 'ready'", (session["id"],))
+        return self.solutions_job(session["id"])
+
+    def save_solutions(self, session_id: str, solutions: dict) -> None:
+        with self._cur() as cur:
+            cur.execute("update check_sessions set solutions = %s, solutions_status = 'ready', updated_at = now()"
+                        " where id = %s", (Json(solutions), session_id))
+
+    def solutions_failed(self, session_id: str, message: str) -> None:
+        with self._cur() as cur:
+            cur.execute("update check_sessions set solutions_status = 'failed', updated_at = now()"
+                        " where id = %s", (session_id,))
+
+    def ensure_advice_job(self, sheet: dict) -> dict:
+        """Queue an advice job for a copy (idempotent)."""
+        with self._cur() as cur:
+            cur.execute("""insert into check_jobs (kind, teacher_id, session_id, sheet_id, idempotency_key)
+                           values ('advice', %s, %s, %s, %s)
+                           on conflict (idempotency_key) do update
+                              set state = 'queued', retries = 0, retry_rounds = 0, next_run_at = now(),
+                                  locked_at = null, finished_at = null, last_error_code = null,
+                                  error = null, updated_at = now()
+                            where check_jobs.state in ('done', 'failed', 'cancelled', 'failed_retryable')""",
+                        (sheet["teacher_id"], sheet["session_id"], sheet["id"],
+                         f"advice:{sheet['id']}"))
+            cur.execute("update check_sheets set advice_status = 'building', updated_at = now()"
+                        " where id = %s and advice_status <> 'ready'", (sheet["id"],))
+        return self._one("select row_to_json(j) from check_jobs j where idempotency_key = %s",
+                         (f"advice:{sheet['id']}",))
+
+    def save_advice(self, job_id: str, sheet_id: str, advice: dict) -> None:
+        """Save the advice and mark the job done in one transaction."""
+        with self._cur(tx=True) as cur:
+            cur.execute("update check_sheets set advice = %s, advice_status = 'ready', updated_at = now()"
+                        " where id = %s", (Json(advice), sheet_id))
+            cur.execute("update check_jobs set checkpoint = %s, updated_at = now() where id = %s",
+                        (Json({"advised": True}), job_id))
+
+    def advice_failed(self, sheet_id: str) -> None:
+        with self._cur() as cur:
+            cur.execute("update check_sheets set advice_status = 'failed', updated_at = now()"
+                        " where id = %s", (sheet_id,))
+
+    def wake_advice_jobs(self, session_id: str) -> int:
+        """Advice jobs parked while solutions were building → due now."""
+        with self._cur() as cur:
+            cur.execute("""update check_jobs set next_run_at = now(), updated_at = now()
+                            where session_id = %s and kind = 'advice' and state = 'queued'
+                              and next_run_at > now()""", (session_id,))
+            return cur.rowcount
