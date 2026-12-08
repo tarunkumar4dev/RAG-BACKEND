@@ -10,6 +10,8 @@ import os
 import httpx
 import asyncio
 
+from app.core.phone_mask import mask_phone, mask_phones
+
 logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/whatsapp", tags=["WhatsApp"])
 
@@ -124,7 +126,7 @@ async def receive_webhook(request: Request):
                     await process_whatsapp_message(phone, msg_obj, message_id, host)
                         
     except Exception as e:
-        logger.error(f"Error processing webhook: {e}")
+        logger.error(mask_phones(f"Error processing webhook: {e}"))
         
     # ALWAYS return 200 immediately for Meta
     return Response(content="EVENT_RECEIVED", status_code=200)
@@ -150,7 +152,7 @@ async def generate_worker(
     if not _valid_worker_secret(x_worker_secret):
         logger.warning("generate_worker rejected: missing or invalid worker secret")
         raise HTTPException(status_code=401, detail="Unauthorized")
-    logger.info(f"Worker started for {payload.phone}")
+    logger.info(f"Worker started for {mask_phone(payload.phone)}")
     
     from app.services.whatsapp_service import send_text_message, send_document_by_url
     
@@ -179,7 +181,7 @@ async def generate_worker(
         try:
             quota = quota_db.rpc("whatsapp_paper_quota", {"p_phone": payload.phone, "p_consume": False}).execute().data or {}
         except Exception as e:
-            logger.error(f"WhatsApp quota check failed: {e}")
+            logger.error(mask_phones(f"WhatsApp quota check failed: {e}", payload.phone))
             quota = {"allowed": False, "error": "quota_unavailable"}
         if not quota.get("allowed"):
             if quota.get("error") == "quota_unavailable":
@@ -263,7 +265,7 @@ async def generate_worker(
                 try:
                     quota_db.rpc("whatsapp_paper_quota", {"p_phone": payload.phone, "p_consume": True}).execute()
                 except Exception as e:
-                    logger.error(f"WhatsApp quota consume failed: {e}")
+                    logger.error(mask_phones(f"WhatsApp quota consume failed: {e}", payload.phone))
         except ChapterContextMissing as e:
             # The name matches no chapter (or the chapter has no source text): a short reply with the closest
             # chapter names, never the exception text. Nothing was generated and the quota was not consumed.
@@ -273,7 +275,7 @@ async def generate_worker(
         except Exception as e:
             # Never the exception text (or provider / key details) to the user; the real error goes to the
             # server log, traceback inside the message so log_scrub scrubs it too.
-            log_exception(logger, "WhatsApp worker: generation failed", e)
+            log_exception(logger, "WhatsApp worker: generation failed", e, payload.phone)
             if "No NCERT content found" in str(e):   # fixed text + the user's own chapter name, no error detail
                 msg = (f"Sorry, could not find NCERT content for chapter '{raw_chapter}' in Class {class_val} {subject}. "
                        "Please check the chapter name or try 'Light', 'Electricity', etc.")
@@ -283,5 +285,5 @@ async def generate_worker(
             
     background_tasks.add_task(heavy_work)
     
-    logger.info(f"Worker finished for {payload.phone}")
+    logger.info(f"Worker finished for {mask_phone(payload.phone)}")
     return {"status": "success"}

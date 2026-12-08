@@ -3,6 +3,7 @@ import os
 import traceback
 from typing import Dict, Any, Optional
 from app.services.whatsapp_service import send_text_message, send_interactive_buttons, send_interactive_list
+from app.core.phone_mask import mask_phone, mask_phones
 
 logger = logging.getLogger(__name__)
 
@@ -11,11 +12,12 @@ logger = logging.getLogger(__name__)
 GENERIC_ERROR_MESSAGE = "Something went wrong. Please try again."
 
 
-def log_exception(log: logging.Logger, what: str, exc: BaseException) -> None:
+def log_exception(log: logging.Logger, what: str, exc: BaseException, *phones) -> None:
     """Log an unexpected error with its traceback INSIDE the message (not exc_info), so the log_scrub filter, which
-    scrubs the formatted message, also scrubs the traceback text."""
+    scrubs the formatted message, also scrubs the traceback text. Phone numbers (the given ones and any 10-15 digit
+    run) are cut to the last 4 digits."""
     tb = "".join(traceback.format_exception(type(exc), exc, exc.__traceback__))
-    log.error("%s: %s: %s\n%s", what, type(exc).__name__, exc, tb)
+    log.error("%s", mask_phones(f"{what}: {type(exc).__name__}: {exc}\n{tb}", *phones))
 
 # Mock database for session state (In a real app, use the Supabase whatsapp_sessions table)
 # For the demo, we use an in-memory dictionary to hold state to avoid Supabase setup friction right now.
@@ -67,7 +69,8 @@ async def process_whatsapp_message(phone: str, message: Any, message_id: str, ho
         elif message.interactive.type == "list_reply":
             incoming_text = message.interactive.list_reply.id
 
-    logger.info(f"Processing message from {phone}. Input: {incoming_text}, Context: {session.get('context')}")
+    logger.info(mask_phones(f"Processing message from {mask_phone(phone)}. Input: {incoming_text}, "
+                            f"Context: {session.get('context')}", phone))
 
     # ── SMART INTENT / PREFIX-BASED ROUTER ──
     try:
@@ -172,7 +175,7 @@ async def process_whatsapp_message(phone: str, message: Any, message_id: str, ho
                 except httpx.ReadTimeout:
                     pass
                 except Exception as ex:
-                    logger.error(f"Failed to call generate_worker: {ex}")
+                    logger.error(mask_phones(f"Failed to call generate_worker: {ex}", phone))
                     
             asyncio.create_task(fire_and_forget())
             
@@ -195,7 +198,7 @@ async def process_whatsapp_message(phone: str, message: Any, message_id: str, ho
             try:
                 found = await asyncio.to_thread(lookup_chapter, chapter_name, subj_name, class_name)
             except Exception as e:
-                logger.error(f"Chapter lookup failed: {e}")
+                logger.error(mask_phones(f"Chapter lookup failed: {e}", phone))
                 found = {"chapter": chapter_name, "suggestions": [], "how": "db_unavailable"}
             if not found.get("chapter"):
                 session["context"]["chapter_suggestions"] = found.get("suggestions") or []
@@ -221,6 +224,6 @@ async def process_whatsapp_message(phone: str, message: Any, message_id: str, ho
         await send_text_message(phone, "Sorry, I didn't understand that. Type *Hi* to restart.")
 
     except Exception as e:
-        log_exception(logger, "WhatsApp flow failed", e)
+        log_exception(logger, "WhatsApp flow failed", e, phone)
         await send_text_message(phone, f"{GENERIC_ERROR_MESSAGE} Type *Hi* to restart.")
 

@@ -88,6 +88,20 @@ def is_sourceless_chapter(subject, chapter_name) -> bool:
     return (chapter_name or "").lower().strip() in _SOURCELESS_CHAPTERS.get((subject or "").lower().strip(), ())
 
 
+# Book back-matter stored as "chapters" in ncert_chunks (live: Class 11 Physics-I "Answers" / "Appendices" / "Index",
+# Physics-II "ANSWERS" / "Index"). chapter_type does not separate them (it is NULL for real chapters too), so this
+# is an explicit list of normalized names, matched EXACTLY ("Index Numbers" is a real chapter). Hidden from the
+# /chapters picker and from "did you mean" suggestions only: the resolver still resolves an explicit request.
+_NON_CONTENT_CHAPTERS = {
+    "answer", "answers", "appendix", "appendices", "index", "glossary", "bibliography", "references",
+    "contents", "table of contents", "preface", "foreword", "acknowledgement", "acknowledgements",
+}
+
+
+def is_non_content_chapter(chapter_name) -> bool:
+    return normalize_chapter_key(chapter_name) in _NON_CONTENT_CHAPTERS
+
+
 def chunks_for_chapter(context_chunks, chapter_name):
     """The chunks that belong to ONE requested chapter: the chunk's chapter equals the requested name after
     normalisation, or retrieve_context resolved that requested name to the chunk's chapter (request_chapters tag).
@@ -189,12 +203,15 @@ def _chapter_list(subject, class_grade):
 
 def chapter_choices(subject, class_grade):
     """The /chapters picker list: the resolver's chapter list (same query, same cache) with ONE name per chapter
-    (same normalized key -> the non-upper-case spelling, _pick_one), in chapter order. Each item {name, order, book,
-    chapter_type}. Raises on a DB error so the endpoint can answer ok: false."""
+    (same normalized key -> the non-upper-case spelling, _pick_one), in chapter order, back-matter (Answers, Index,
+    ... = _NON_CONTENT_CHAPTERS) left out. Each item {name, order, book, chapter_type}. Raises on a DB error so the
+    endpoint can answer ok: false."""
     meta = _chapter_meta(subject, class_grade, raise_errors=True)
     by_name = {m["chapter"]: m for m in meta}
     out = []
-    for names in _by_key([m["chapter"] for m in meta]).values():
+    for key, names in _by_key([m["chapter"] for m in meta]).items():
+        if key in _NON_CONTENT_CHAPTERS:          # back-matter (Answers, Index, ...): not offered
+            continue
         m = by_name[_pick_one(names)]
         out.append({"name": m["chapter"], "order": m["chapter_order"], "book": m["book"], "chapter_type": m["chapter_type"]})
     return out
@@ -224,10 +241,12 @@ def _by_key(db_chapters):
 
 def chapter_suggestions(requested, db_chapters, limit=3):
     """The `limit` closest chapter names: most shared content words first, then 'starts with the request', then
-    string similarity. Never more than one name per normalized key."""
+    string similarity. Never more than one name per normalized key, never back-matter (Answers, Index, ...)."""
     rk, rs = normalize_chapter_key(requested), _content_stems(requested)
     scored = []
     for key, names in _by_key(db_chapters).items():
+        if key in _NON_CONTENT_CHAPTERS:
+            continue
         cs = _content_stems(key)
         overlap = len(rs & cs)
         scored.append((-overlap, not (rk and key.startswith(rk)), -difflib.SequenceMatcher(None, rk, key).ratio(),
