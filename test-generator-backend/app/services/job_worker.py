@@ -46,7 +46,7 @@ from app.core.log_mask import PIIMaskFilter, mask_name
 from app.routers.copy_checker_router import _compact
 from app.routers.smart_assignment_router import DAILY_LIMIT, _storage_path, day_start_ist
 from app.services import smart_assignment_service as svc
-from app.services.answer_checker import copy_check, portal_result, preprocess, upload_validation
+from app.services.answer_checker import advanced, copy_check, portal_result, preprocess, upload_validation
 from app.services.answer_checker.usage_cost import (
     _COUNTERS, _CHECKER_PRICES_USD, INR_PER_USD, _price_inr, add_usage, emit_usage_event, est_cost_inr,
     price_in_per_m_inr, price_out_per_m_inr, rubric_build_record,
@@ -69,6 +69,7 @@ MIN_LEFT_TO_CLAIM_S = float(os.getenv("CHECKER_MIN_LEFT_TO_CLAIM_S", "200"))
 RUBRIC_CALL_TIMEOUT_S = svc.RUBRIC_CALL_TIMEOUT_S
 GRADE_CALL_TIMEOUT_S = svc.GRADE_CALL_TIMEOUT_S
 RUBRIC_WAIT_S = 60                    # a copy waiting for its rubric looks again at least this often
+SOLUTIONS_WAIT_S = 60                 # an advice job waiting for solutions looks again at least this often
 MAX_RUNNING_JOBS = int(os.getenv("MAX_RUNNING_JOBS", "5"))
 CHUNK_MAX_PAGES = 12                  # > 12 pages → chunks of 10-12 pages
 PARK_RECHECK_S = 600                  # a waiting long copy looks at its chunks at least this often
@@ -235,10 +236,13 @@ class JobWorker:
 
     @staticmethod
     def _job_kind(job: dict) -> str:
+        kind = job.get("kind") or "unknown"
+        if kind in ("solutions", "advice"):
+            return kind
         cp = job.get("checkpoint") or {}
         return ("rubric" if cp.get("stage") == "rubric" else "chunk" if cp.get("parent")
-                else "copy" if job.get("submission_id") or (job.get("kind") == "check" and job.get("sheet_id"))
-                else job.get("kind") or "unknown")
+                else "copy" if job.get("submission_id") or (kind == "check" and job.get("sheet_id"))
+                else kind)
 
     def _emit(self, job: dict, ok: bool, usage: Optional[dict] = None, error_code: Optional[str] = None) -> None:
         kind = self._job_kind(job)
@@ -268,6 +272,10 @@ class JobWorker:
             with svc.call_settings(log_tag=self._job_tag, deadline=self._deadline):
                 if job["kind"] == "retention":
                     self._retention(job)
+                elif job["kind"] == "solutions":
+                    self._solutions_job(job)
+                elif job["kind"] == "advice":
+                    self._advice_job(job)
                 elif job["kind"] == "check" and job.get("submission_id"):
                     self._copy(job)
                 elif job["kind"] == "check" and cp.get("stage") == "rubric" and cp.get("assignment_id"):
@@ -355,6 +363,11 @@ class JobWorker:
             # copies waiting for this rubric move on to waiting_key with the reason (no retries used up)
             self.store.rubric_failed(job["session_id"], message)
             self.store.wake_copies(job["session_id"])
+        # advanced checking: solutions / advice failures update status columns (the marks are already saved)
+        if row.get("state") == "failed" and job.get("kind") == "solutions":
+            self.store.solutions_failed(job["session_id"], message)
+        if row.get("state") == "failed" and job.get("kind") == "advice" and job.get("sheet_id"):
+            self.store.advice_failed(job["sheet_id"])
 
     # ── one attempt ──────────────────────────────────────────────────
     def _copy(self, job: dict) -> None:
@@ -928,6 +941,113 @@ class JobWorker:
                 "grade_time_s": round(sum(float(c["checkpoint"].get("grade_time_s") or 0) for c in chunks), 2)}
         self._run_usage = add_usage(self._run_usage, {"model": chunk_usage.get("model")})
         self._save(job, sheet, sub, session, key, rubric, result, cp.get("flags") or [], meta)
+
+    # ── advanced: solutions (once per session) ─────────────────────
+    def _solutions_job(self, job: dict) -> None:
+        session = self.store.row("check_sessions", job["session_id"])
+        if not session or str(session.get("teacher_id")) != str(job["teacher_id"]):
+            raise JobError("SCHEMA", MSG["SCHEMA"])
+        if session.get("solutions_status") == "ready" and session.get("solutions"):
+            self.store.finish(job["id"], True, usage=job.get("usage"))
+            woken = self.store.wake_advice_jobs(session["id"])
+            if woken:
+                self.store.kick(min(woken, MAX_RUNNING_JOBS))
+            return
+
+        rubric = session.get("rubric")
+        if not rubric or session.get("rubric_status") != "ready":
+            # rubric not ready yet — park and wait
+            self.store.requeue_unchanged(job["id"], RUBRIC_WAIT_S)
+            logger.info(f"[jobs] {self._job_tag} solutions waits for rubric")
+            return
+
+        with self._solutions_building(session["id"]):
+            # Try to extract solutions directly from the rubric (free, instant)
+            solutions = advanced.solutions_from_rubric(rubric)
+            if solutions:
+                logger.info(f"[jobs] {self._job_tag} solutions extracted from rubric (no AI call)")
+            else:
+                # Need an AI call: text-only, no images
+                language = (rubric.get("language") or session.get("language") or "en")[:2]
+                prompt = advanced.build_solutions_prompt(rubric, language)
+                with self._stage("solutions_ai"), svc.call_settings(timeout_s=RUBRIC_CALL_TIMEOUT_S):
+                    with svc.usage_meter() as meter:
+                        raw = svc._generate_json(svc._get_client(), [prompt], "SOLUTIONS")
+                        self._run_usage = add_usage(self._run_usage, meter.as_dict())
+                solutions = advanced.parse_solutions(raw, rubric)
+                solutions["source"] = "ai"
+
+            self.store.save_solutions(session["id"], solutions)
+
+        usage = self._usage_with_stages(job)
+        self.store.finish(job["id"], True, usage=usage)
+        if solutions.get("source") == "ai":
+            self._emit(job, ok=True, usage=usage)
+        woken = self.store.wake_advice_jobs(session["id"])
+        if woken:
+            self.store.kick(min(woken, MAX_RUNNING_JOBS))
+        logger.info(f"[jobs] {self._job_tag} solutions ready ({solutions.get('source', 'unknown')}), "
+                    f"{len(solutions.get('by_leaf', {}))} answers; {woken} advice jobs woken")
+
+    @contextlib.contextmanager
+    def _solutions_building(self, session_id: str):
+        """Context manager: solutions_status = 'building' on enter, 'failed' on exception."""
+        # ensure_solutions_job already set it to 'building'; this catches mid-work failures
+        try:
+            yield
+        except Exception:
+            self.store.solutions_failed(session_id, "Solutions generation failed.")
+            raise
+
+    # ── advanced: advice (once per copy) ─────────────────────────────
+    def _advice_job(self, job: dict) -> None:
+        cp = job.get("checkpoint") or {}
+        if cp.get("advised"):
+            self.store.finish(job["id"], True, usage=job.get("usage"))
+            return
+
+        sheet = self.store.row("check_sheets", job["sheet_id"])
+        session = self.store.row("check_sessions", job["session_id"])
+        if (not sheet or not session
+                or str(sheet.get("session_id")) != str(session["id"])
+                or str(sheet.get("teacher_id")) != str(job["teacher_id"])):
+            raise JobError("SCHEMA", MSG["SCHEMA"])
+
+        # the copy must be checked (approved = checked + final, see migration 47)
+        if sheet.get("status") not in ("checked", "approved") or not sheet.get("ai_result"):
+            raise JobError("SCHEMA", "Copy not checked yet.")
+
+        # wait for solutions
+        solutions = session.get("solutions")
+        if session.get("solutions_status") != "ready" or not solutions:
+            # ensure solutions job exists
+            if session.get("solutions_status") in ("none", "failed"):
+                self.store.ensure_solutions_job(session)
+            self.store.requeue_unchanged(job["id"], SOLUTIONS_WAIT_S)
+            logger.info(f"[jobs] {self._job_tag} advice waits for solutions ({session.get('solutions_status')})")
+            return
+
+        # build advice from the saved grading result + solutions (text-only, no images)
+        result = sheet["ai_result"]
+        language = solutions.get("language", "en")
+        class_grade = session.get("class_grade") or ""
+        prompt = advanced.build_advice_prompt(result, solutions, class_grade, language)
+
+        with self._stage("advice_ai"), svc.call_settings(timeout_s=RUBRIC_CALL_TIMEOUT_S):
+            with svc.usage_meter() as meter:
+                raw = svc._generate_json(svc._get_client(), [prompt], "ADVICE")
+                self._run_usage = add_usage(self._run_usage, meter.as_dict())
+
+        advice = advanced.parse_advice(raw)
+        advice["graded_at"] = sheet.get("checked_at") or sheet.get("updated_at")
+
+        usage = self._usage_with_stages(job)
+        self.store.save_advice(job["id"], sheet["id"], advice)
+        self.store.finish(job["id"], True, usage=usage)
+        self._emit(job, ok=True, usage=usage)
+        logger.info(f"[jobs] {self._job_tag} advice ready for sheet {str(sheet['id'])[:8]} "
+                    f"({mask_name(sheet.get('student_name'))}), "
+                    f"{len(advice.get('by_leaf', {}))} questions, est ₹{usage.get('est_cost_inr', 0):.2f}")
 
     # ── retention ────────────────────────────────────────────────────
     def _retention(self, job: dict) -> None:
