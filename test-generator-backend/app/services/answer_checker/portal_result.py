@@ -38,6 +38,8 @@ def review(result: dict, rubric: dict) -> tuple:
         threshold = _threshold(gq.get("q_no"), rubric)
         mine = set()
         for leaf in gq.get("subpart_grades") or [gq]:
+            if leaf.get("counted") is False:
+                continue
             conf = CONFIDENCE_VALUE.get(str(leaf.get("confidence") or "medium").lower(), CONFIDENCE_VALUE["medium"])
             values.append(conf)
             notes = " ".join(leaf.get("review_reasons") or [])

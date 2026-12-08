@@ -676,6 +676,11 @@ STEP A — QUESTION PAPER STRUCTURE
 4. Internal choice: for "Q12 ... OR ..." list each alternative as its own entry with the SAME or_group
    (e.g. "12"), q_no "12" and "12-OR". For "attempt any 4 of 6" give all 6 the same or_group and
    set "attempt_count": 4 on each. Otherwise or_group = null.
+   IMPORTANT: When a question has BOTH alternatives, marks count ONCE — not twice. A paper with
+   Q32 (5M) and Q32-OR (5M) in the same or_group adds only 5 marks to the total, not 10.
+   Case-based/passage questions with internal choice inside a sub-part (e.g. Q36(c)(i) OR (c)(ii)):
+   list both as separate sub-parts ("36ci", "36cii") with the SAME marks — the question total is
+   (a) + (b) + ONE of (c), not (a) + (b) + BOTH. Do NOT inflate the total.
 5. stated_max_marks = the maximum marks printed on the paper ("Max. Marks: 80", "M.M. 50"), else null.
 6. section = the section the question is printed under, as its letter or short name ("A", "B", "C"),
    null when the paper has no sections. Students may write "C-4" for the 4th question of Section C.
@@ -818,6 +823,76 @@ def _counted_total(questions: list) -> float:
     return total
 
 
+_OR_SUFFIX_RE = re.compile(r'^(.+?)[-\s]*OR$', re.IGNORECASE)
+_OR_SUB_RE = re.compile(r'^(.+?[a-zA-Z])\s*[\(\[]?\s*(i{1,3}|iv|v|vi{0,3}|[12])\s*[\)\]]?\s*$',
+                         re.IGNORECASE)
+
+
+def _auto_or_groups(questions: list) -> None:
+    """Safety net: detect OR alternatives the AI didn't group and set or_group.
+    Pattern 1: q_no "X-OR" paired with "X".
+    Pattern 2: exact duplicate q_no with the same marks."""
+    by_qno: dict = {}
+    for q in questions:
+        by_qno.setdefault(q["q_no"], []).append(q)
+
+    for q in questions:
+        if q.get("or_group"):
+            continue
+        m = _OR_SUFFIX_RE.match(q["q_no"])
+        if not m:
+            continue
+        base = m.group(1).strip()
+        for p in by_qno.get(base, []):
+            if p is not q and not p.get("or_group"):
+                p["or_group"] = base
+                q["or_group"] = base
+
+    for qno, members in by_qno.items():
+        ungrouped = [m for m in members if not m.get("or_group")]
+        if len(ungrouped) >= 2 and len({m["marks"] for m in ungrouped}) == 1:
+            for m in ungrouped:
+                m["or_group"] = qno
+
+
+def _fix_or_subparts(subs: list, q_no: str) -> None:
+    """Detect OR sub-part pairs (e.g. '36ci'/'36cii') within a question and set or_group on them.
+    Only triggers when the shared base includes a letter beyond the question number (a sub-part's
+    own internal choice, like c(i)/c(ii)), never for top-level sub-parts like 5i/5ii."""
+    if len(subs) < 2:
+        return
+    bases: dict = {}
+    for s in subs:
+        m = _OR_SUB_RE.match(s["sub_id"])
+        if m:
+            base = m.group(1).rstrip()
+            bases.setdefault(base, []).append(s)
+    for base, members in bases.items():
+        if len(members) < 2:
+            continue
+        if base == q_no or base.rstrip().isdigit():
+            continue
+        if len({m["marks"] for m in members}) != 1:
+            continue
+        for m in members:
+            m["or_group"] = base
+
+
+def _counted_sub_total(subs: list) -> float:
+    """Sub-part total accounting for internal choice (or_group on sub-parts)."""
+    total = 0.0
+    groups: dict = {}
+    for s in subs:
+        g = s.get("or_group")
+        if g:
+            groups.setdefault(g, []).append(s)
+        else:
+            total += s["marks"]
+    for members in groups.values():
+        total += max(m["marks"] for m in members)
+    return total
+
+
 def _clean_option(item: dict) -> None:
     opt = str(item.get("correct_option") or "").strip().strip("().").lower()
     if len(opt) == 1 and opt in "abcd":
@@ -846,8 +921,8 @@ def _validate_rubric(rubric: dict) -> dict:
             if sum(s["marks"] for s in subs) <= 0:
                 for s in subs:
                     s["marks"] = q["marks"] / len(subs)
-            # Sub-part marks are what students are graded on → parent = their sum
-            sub_sum = sum(s["marks"] for s in subs)
+            _fix_or_subparts(subs, q["q_no"])
+            sub_sum = _counted_sub_total(subs)
             if abs(sub_sum - q["marks"]) > 0.01:
                 logger.info(f"[RUBRIC] Q{q['q_no']}: sub-parts sum {sub_sum:g} != {q['marks']:g}, using sub-parts")
                 q["marks"] = sub_sum
@@ -859,6 +934,7 @@ def _validate_rubric(rubric: dict) -> dict:
         q["subparts"] = subs
         q["scheme_source"] = q.get("scheme_source") or "key"
 
+    _auto_or_groups(questions)
     rubric["questions"] = questions
     rubric["stated_max_marks"] = _num(rubric.get("stated_max_marks")) or None
     rubric["_computed_total"] = _counted_total(questions)
@@ -1285,24 +1361,40 @@ def _score(grading: dict, rubric: dict) -> dict:
                 r = _score_leaf(s, by_key.get(s["sub_id"]), s.get("answer_type") or atype,
                                 s.get("scheme_source") or q["scheme_source"])
                 r["sub_id"] = s["sub_id"]
+                r["or_group"] = s.get("or_group")
                 subs.append(r)
+            # Sub-part internal choice: only the best of each OR group counts
+            _sub_or: dict = {}
+            for sr, s in zip(q["subparts"], subs):
+                og = sr.get("or_group")
+                if og:
+                    _sub_or.setdefault(og, []).append(s)
+            for members in _sub_or.values():
+                best = max(members, key=lambda s: s["marks_awarded"])
+                for s in members:
+                    s["counted"] = s is best
+                    if not s["counted"] and s["not_attempted"]:
+                        s["needs_review"] = False
+                        s["review_reasons"] = []
+            counted_subs = [s for s in subs if s.get("counted", True)]
+            marks_total = sum(s["marks_awarded"] for s in counted_subs)
             # Position hint: where the answer starts on the sheet — the earliest located sub-part (students
             # may answer (b) before (a)), so the mark sits at the top of the answer.
-            located = [s for s in subs if s.get("page_index") is not None]
+            located = [s for s in counted_subs if s.get("page_index") is not None]
             first_pos = min(located, key=lambda s: (s["page_index"], s.get("y_start") if s.get("y_start") is not None
                                                     else 1000)) if located else (subs[0] if subs else {})
             gq = {
                 "q_no": q["q_no"], "max_marks": q["marks"],
-                "marks_awarded": round(min(sum(s["marks_awarded"] for s in subs), q["marks"]), 2),
+                "marks_awarded": round(min(marks_total, q["marks"]), 2),
                 "student_answer_summary": "See sub-parts",
                 "key_concepts_found": [], "key_concepts_missed": [],
                 "feedback": "See sub-part feedback",
-                "confidence": min((s["confidence"] for s in subs), key=["low", "medium", "high"].index, default="high"),
-                "legibility_issue": any(s["legibility_issue"] for s in subs),
-                "not_attempted": all(s["not_attempted"] for s in subs),
+                "confidence": min((s["confidence"] for s in counted_subs), key=["low", "medium", "high"].index, default="high"),
+                "legibility_issue": any(s["legibility_issue"] for s in counted_subs),
+                "not_attempted": all(s["not_attempted"] for s in counted_subs),
                 "has_subparts": True, "subpart_grades": subs, "points": [],
-                "needs_review": any(s["needs_review"] for s in subs),
-                "review_reasons": sorted({r for s in subs for r in s["review_reasons"]}),
+                "needs_review": any(s["needs_review"] for s in counted_subs),
+                "review_reasons": sorted({r for s in counted_subs for r in s["review_reasons"]}),
                 "page_index": first_pos.get("page_index"),
                 "y_start": first_pos.get("y_start"),
             }
