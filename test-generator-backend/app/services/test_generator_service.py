@@ -118,30 +118,27 @@ BLOOM_DEFAULT = {
 # ═══════════════════════════════════════════════════════════════════════════
 
 PEDAGOGY_DIRECTIVES = {
-    "mcq": """═══ MCQ PEDAGOGY — MANDATORY RULES ═══
+    "mcq": """═══ MCQ RULES ═══
 
-QUESTION STEM TEMPLATES (rotate across questions, never repeat same template in batch):
-  • "A student observes [scenario]. What will happen and why?"
-  • "Which of the following statements is INCORRECT about [concept]?"
-  • "In the given experimental setup, [observation]. The reason is:"
-  • "[Two contrasting situations]. The difference arises because:"
-  • "Identify the correct sequence of steps in [process]."
-  • "Consider the following statements: (I)... (II)... (III)... Which are correct?"
-  • "Match the following: Column A... Column B... Choose the correct option."
+QUESTION:
+  • One clear idea per question; the stem must make sense before reading the options.
+  • Vary the style across the batch: direct concept, numerical problem, statement-based ("Which of the
+    following statements is correct?"), cause and effect, match the columns. Pick what suits the chapter;
+    never force an experiment or a story onto a maths or theory question.
 
-DISTRACTOR RULES (all 4 mandatory):
-  • One distractor = common student MISCONCEPTION (the mistake students actually make)
-  • One distractor = partially correct (right concept, wrong application or scope)
-  • One distractor = computational/unit/sign ERROR trap (for numerical subjects)
-  • Correct answer position MUST vary: distribute roughly 25% each across A/B/C/D in the batch
+OPTIONS:
+  • Exactly 4 options, parallel in form (all numbers with units, or all short phrases) and similar in length.
+  • Exactly ONE option is correct. Solve the question yourself first; every other option must be clearly wrong.
+  • Wrong options come from real student mistakes: a common misconception, a wrong formula, sign or unit,
+    a partly correct idea.
+  • Never use "All of the above", "None of the above" or "Both (a) and (b)".
 
-FORBIDDEN STEMS (instant rejection):
-  • "What is the definition of..."
-  • "Who discovered / Who invented..."
-  • "In which year..."
-  • "What is the full form of..."
-  • "Define [term]"
-  • "[Name] is also known as..."
+ANSWER FIELDS:
+  • "correct_answer" = the correct option copied exactly, with its letter.
+  • "explanation" = 1-2 sentences (max 40 words): why it is correct; for a numerical, the key working.
+
+FORBIDDEN STEMS: "What is the definition of...", "Who discovered / invented...", "In which year...",
+"What is the full form of...", "Define [term]", "[Name] is also known as...".
 """,
 
     "assertion_reason": """═══ ASSERTION-REASON PEDAGOGY ═══
@@ -165,36 +162,33 @@ REQUIRED AR patterns:
   • A = "[Observable effect]", R = "[Mechanism — student must judge if R explains A]"
 """,
 
-    "short_answer": """═══ SHORT ANSWER PEDAGOGY (2-3 marks) ═══
+    "short_answer": """═══ SHORT ANSWER RULES (2-3 marks) ═══
 
-QUESTION CONSTRUCTION:
-  • NUMERICAL questions MUST include "Given:" data block with values
-  • NON-NUMERICAL must ask for reasoning: "Give reasons", "Explain why", "Differentiate"
-  • AVOID bare "Define X" — instead ask "Define X and give one example where it applies"
+QUESTION:
+  • Numerical: give every value the student needs, with units. Solve it yourself; use numbers that work out.
+  • Non-numerical: ask for reasons, differences, an explanation or an application, not a bare definition
+    ("Define X and give one example where it applies" is fine).
+  • One clear task sized to the marks; avoid vague "Write about...".
 
-ANSWER QUALITY:
-  • "correct_answer" = complete MODEL ANSWER with each step numbered
-    Example: "Step 1: Identify that... \\nStep 2: Apply formula... \\nStep 3: Calculate..."
-  • "explanation" = MARKING SCHEME breakdown
-    Example: "Step 1 (1m): Correct formula. Step 2 (1m): Substitution. Step 3 (1m): Final answer with unit."
-  • Answer length: 30-80 words (proportional to marks)
+ANSWER FIELDS:
+  • "correct_answer" = the model answer a student should write, as numbered steps
+    ("Step 1: ... \\nStep 2: ..."), 30-80 words, ending with the final answer and its unit.
+  • "explanation" = the marking split only, one line, e.g. "Formula 1m; substitution and answer with unit 1m".
+    Do not repeat the answer.
 """,
 
-    "long_answer": """═══ LONG ANSWER PEDAGOGY (5 marks) ═══
+    "long_answer": """═══ LONG ANSWER RULES (5 marks) ═══
 
-QUESTION STRUCTURE (mandatory):
-  • Structure as: (a) Derivation/Description [3m] + (b) Application/Diagram [2m]
-  • OR Structure: (a) Explain concept [3m] + (b) Compare with related concept [2m]
-  • Include "Explain with the help of a diagram" where applicable (describe diagram in text)
+QUESTION:
+  • Two parts, e.g. (a) explain / derive / prove [3m] + (b) apply / compare / solve [2m];
+    or one multi-step problem worth 5 marks.
+  • Ask for a diagram only where the chapter really uses one.
 
-ANSWER QUALITY:
-  • "correct_answer" = complete MODEL ANSWER (150-200 words) with:
-    - Clear paragraph structure
-    - Technical terms properly used
-    - Diagrams described in text: "[Diagram: Label X, Y, Z showing...]"
-  • "explanation" = detailed MARKING SCHEME:
-    - "Introduction (1m): Define the concept. Body (2m): Explain mechanism with examples. Application (1m): Real-world relevance. Diagram (1m): Correct labeling."
-  • Include "marking_scheme" field: [{"step": "Definition", "marks": 1}, {"step": "Explanation with mechanism", "marks": 2}, ...]
+ANSWER FIELDS:
+  • "correct_answer" = complete model answer (120-180 words), parts labelled (a)/(b), technical terms used
+    correctly; a diagram is described in text as "[Diagram: ...]".
+  • "marking_scheme" = [{"step": "...", "marks": n}, ...] adding up to the question's marks.
+  • "explanation" = one sentence on what the question tests (max 30 words). Do not repeat the answer.
 """,
 
     "case_based": """═══ CASE STUDY PEDAGOGY (4 marks) ═══
@@ -228,7 +222,7 @@ DIFF_INST_OVERRIDES = {
         "very_hard": "VERY HARD: Competition-style. Novel problem combining 3+ concepts. Bloom: evaluate/create.",
     },
     "science": {
-        "easy": "EASY: Identify/name/state a concept or phenomenon. Bloom: remember.",
+        "easy": "EASY: One concept, one step: recognise or apply a basic idea of the chapter. Bloom: remember/understand.",
         "medium": "MEDIUM: Explain WHY a phenomenon occurs. Use 'Give reasons'. Bloom: understand/apply.",
         "hard": "HARD: Experimental reasoning or compare-contrast across concepts. Bloom: apply/analyze.",
         "very_hard": "VERY HARD: Design experiment, predict outcomes, evaluate trade-offs. Bloom: analyze/evaluate.",
@@ -954,36 +948,62 @@ CRITICAL JSON RULES:
 - Do NOT use Unicode modifier letters (ᵗʰ, ˢᵗ)"""
 
 
-CBSE_QUALITY_DIRECTIVES = """═══ CBSE BOARD PATTERN — STRICT QUALITY RULES ═══
+CBSE_QUALITY_DIRECTIVES = """═══ CBSE BOARD STANDARD — QUALITY RULES ═══
 
-❌ FORBIDDEN — DO NOT generate:
-  • "Who first discovered X and in what year?"
-  • "When did [scientist] make [discovery]?"
-  • "What material did [scientist] use for first observation?"
-  • Pure biographical/historical recall about scientists
-  • Single-fact recall on dates, names, founding years
-  • Questions answerable from chapter introduction page only
+Every question must be one a CBSE board paper-setter would accept:
+  • Within the NCERT chapter (reference below), on its core concepts and their use. Never outside the syllabus.
+  • Unambiguous: one defensible answer, all needed data given, correct units, symbols and terms.
+  • At most 20% pure recall; the rest understanding, application and reasoning.
+  • Each question tests a different idea; no two questions differ only in their numbers or wording.
+  • No biographies, discovery dates or chapter-history trivia, even if the reference mentions them.
 
-✅ REQUIRED — Generate CBSE board-style questions:
-  • SCENARIO-BASED: "Renuka kept onion peel in hypotonic solution; Sahil kept
-    RBC in same. Onion peel swelled, RBC burst. Why? Explain."
-  • "GIVE REASONS" / "EXPLAIN WHY": "Why is mitochondria called the powerhouse?"
-  • COMPARE & CONTRAST: "Write 3 differences between plant cell and animal cell."
-  • DIAGRAM-BASED: "Draw a plant cell. Label parts that (a) synthesize protein..."
-  • APPLY-A-CONCEPT: "Why do vegetables release water when salted?"
-  • EXPERIMENTAL REASONING: "Two beakers with raisins — explain difference."
-  • ASSERTION-REASON ON CONCEPTS (not history)
-
-═══ COGNITIVE DISTRIBUTION (mandatory) ═══
-  • PURE RECALL — MAXIMUM 20%
-  • CONCEPTUAL UNDERSTANDING — ~30%
-  • APPLIED SCENARIOS + REASONING — ~50%
-
-═══ CONTENT FOCUS ═══
-Even if intro chunks discuss discovery history (Robert Hooke 1665, etc.),
-DO NOT make those the subject. Use as background only. Generate questions
-on CORE CONCEPTS and APPLICATIONS that CBSE actually tests.
+GOOD QUESTION TYPES FOR THIS SUBJECT:
+{question_types}
 """
+
+# Board-style question types per subject family: the model writes in the subject's own style instead of one set
+# of (biology) examples for every subject.
+SUBJECT_QUESTION_TYPES = {
+    "maths": """  • Solve with given data: equations, word problems from real situations (money, distance, area, heights).
+  • Prove / show that (e.g. "Prove that √3 is irrational", a geometry result).
+  • Find the value or relation (zeroes, HCF/LCM, nth term, ratio, probability), with the method shown.
+  • Statement-based reasoning on properties ("Which of the following is true for every ...?").""",
+    "science": """  • Give reasons / explain why ("Why is tungsten used for bulb filaments?").
+  • Numerical with given values and units (current, resistance, focal length, moles, speed).
+  • Observe and explain an activity or experiment from the chapter.
+  • Compare / differentiate (two or three clear differences); diagram-based where the chapter has one.""",
+    "social": """  • Explain causes, effects or significance of an event, process or policy.
+  • Describe any two / three features, measures or reasons.
+  • Compare two cases, regions, movements or institutions.
+  • Source- or situation-based: interpret a short excerpt or case.""",
+    "commerce": """  • Calculate from given figures (ratios, interest, accounts, demand / supply values), working shown.
+  • Explain a concept with an example from business or daily life.
+  • Distinguish between two related terms.
+  • Situation-based: identify the concept in a case and justify.""",
+    "general": """  • Explain / give reasons, with an example.
+  • Apply a concept of the chapter to a new situation.
+  • Compare or distinguish two related ideas.
+  • Interpret a short passage, situation or data.""",
+}
+# Checked in this order: "Social Science" / "Political Science" must not fall into "science".
+_SUBJECT_FAMILY = {
+    "maths": ("math",),
+    "social": ("social", "history", "geography", "political", "civics", "democratic", "sociology", "psychology"),
+    "commerce": ("accountancy", "accounts", "accounting", "economics", "business", "commerce", "statistics"),
+    "science": ("science", "physics", "chemistry", "biology", "evs", "environmental"),
+}
+
+
+def _subject_family(subject: str) -> str:
+    s = (subject or "").lower()
+    for family, keys in _SUBJECT_FAMILY.items():
+        if any(k in s for k in keys):
+            return family
+    return "general"
+
+
+def _quality_directives(subject: str) -> str:
+    return CBSE_QUALITY_DIRECTIVES.format(question_types=SUBJECT_QUESTION_TYPES[_subject_family(subject)])
 
 
 CBSE_HISTORY_SUBTOPICS = {
@@ -1141,13 +1161,14 @@ def _build_chapter_prompt(chapter, request, context_chunks, count, section_key=N
         if is_acc:
             fmt_line = '"options": null. This is Accountancy — answer MUST include "answer_table" field.'
         else:
-            fmt_line = '"options": null. Answer: 100-150 words. Step-by-step solution.'
+            fmt_line = '"options": null. Answer: 120-180 words, parts (a)/(b), step by step.'
     elif fmt_val == "assertion_reason":
         fmt_line = '"text": "Assertion (A): ...\\nReason (R): ...". Use 4 standard AR options.'
     elif fmt_val == "case_based":
         fmt_line = '"text": Real-world case (3-4 lines), then 3 sub-parts (i),(ii),(iii). "options": 4 each OR null.'
     else:
-        fmt_line = '4 options labeled A) B) C) D). Vary correct answer position. All plausible.'
+        # The answer's position is balanced after generation (_balance_mcq_keys), so it is not asked for here.
+        fmt_line = '4 options labeled A) B) C) D). Exactly one correct, every other option clearly wrong.'
 
     bloom_default_val = BLOOM_DEFAULT.get(diff_val, "apply")
 
@@ -1173,18 +1194,20 @@ def _build_chapter_prompt(chapter, request, context_chunks, count, section_key=N
         elif fmt_val == "long_answer":
             tmpl = (
                 f'{{"questions":[{{"text":"...","format":"long_answer","options":null,'
-                f'"correct_answer":"Full model answer (150-200 words)...","explanation":"Marking scheme...",'
+                f'"correct_answer":"(a) ... (b) ... (120-180 words)","explanation":"What this question tests (one sentence)",'
                 f'"marking_scheme":[{{"step":"...","marks":1}},{{"step":"...","marks":2}}],'
                 f'"marks":{chapter.marks_per_question},"difficulty":"{diff_val}","bloom_level":"{bloom_default_val}","chapter":"{chapter.chapter}","topic":"specific topic"{is_or_field}{section_field}}}]}}'
             )
         else:
-            tmpl = f'{{"questions":[{{"text":"...","format":"{fmt_val}","options":null,"correct_answer":"Step 1:... Step 2:...","explanation":"Marking: Step 1 (1m)... Step 2 (1m)...","marks":{chapter.marks_per_question},"difficulty":"{diff_val}","bloom_level":"{bloom_default_val}","chapter":"{chapter.chapter}","topic":"specific topic"{is_or_field}{section_field}}}]}}'
+            tmpl = f'{{"questions":[{{"text":"...","format":"{fmt_val}","options":null,"correct_answer":"Step 1:... Step 2:...","explanation":"Marking: formula 1m; answer with unit 1m","marks":{chapter.marks_per_question},"difficulty":"{diff_val}","bloom_level":"{bloom_default_val}","chapter":"{chapter.chapter}","topic":"specific topic"{is_or_field}{section_field}}}]}}'
     else:
-        tmpl = f'{{"questions":[{{"text":"...","format":"{fmt_val}","options":["A) ...","B) ...","C) ...","D) ..."],"correct_answer":"B) exact option","explanation":"...","marks":{chapter.marks_per_question},"difficulty":"{diff_val}","bloom_level":"{bloom_default_val}","chapter":"{chapter.chapter}","topic":"specific topic"{is_or_field}{section_field}}}]}}'
+        # No letter in the example answer: "B) exact option" here made B the key of half the MCQs in real papers.
+        tmpl = f'{{"questions":[{{"text":"...","format":"{fmt_val}","options":["A) ...","B) ...","C) ...","D) ..."],"correct_answer":"<the correct option, copied exactly>","explanation":"Why it is correct (1-2 sentences)","marks":{chapter.marks_per_question},"difficulty":"{diff_val}","bloom_level":"{bloom_default_val}","chapter":"{chapter.chapter}","topic":"specific topic"{is_or_field}{section_field}}}]}}'
 
     # Pick subject-specific directives
     subtopic_list = _get_subtopic_context(chapter.chapter)
-    quality_text = CBSE_QUALITY_DIRECTIVES_HUMANITIES.format(subtopic_list=subtopic_list) if subtopic_list else CBSE_QUALITY_DIRECTIVES
+    quality_text = (CBSE_QUALITY_DIRECTIVES_HUMANITIES.format(subtopic_list=subtopic_list) if subtopic_list
+                    else _quality_directives(request.subject))
 
     # Inject per-format pedagogy (the core quality lever)
     pedagogy = PEDAGOGY_DIRECTIVES.get(fmt_val, "")
@@ -1199,20 +1222,20 @@ def _build_chapter_prompt(chapter, request, context_chunks, count, section_key=N
     if section_key in ("D", "E"):
         or_instruction = '\nFor the LAST question in this batch, also generate an OR alternative testing a DIFFERENT concept from the same chapter. Mark it with "is_or": true in the JSON.'
 
-    return f"""You are an expert CBSE Class {request.class_grade} {request.subject} paper setter.
-{section_ctx}
-Chapter: {chapter.chapter}
-Difficulty: {diff_instruction}
+    # Fixed rules first, this request's details after: calls for the same subject and format then share a long
+    # identical prefix, which DeepSeek / Gemini bill at the cheaper cached-input rate.
+    return f"""You are an expert CBSE paper setter. Follow every rule below.
 
 {quality_text}
 
 {pedagogy}
 
-FORMAT RULES:
-{fmt_line}
-
 {MATH_FORMAT_INSTRUCTION}
 
+═══ THIS REQUEST ═══
+Class {request.class_grade} {request.subject} — Chapter: {chapter.chapter}{section_ctx}
+Difficulty: {diff_instruction}
+FORMAT: {fmt_line}
 "format" must be exactly "{fmt_val}". "chapter" must be exactly "{chapter.chapter}".
 Each question must test a DIFFERENT sub-topic. Use the topic list above where given.
 {or_instruction}
@@ -1961,6 +1984,84 @@ def _dedupe_paper(questions: list) -> list:
     return kept
 
 
+# MCQ answer key balance. Models put the key where their example put it: with "B) exact option" in the prompt,
+# 340 of 677 MCQs in real papers (Oct-Dec 2026) had B as the key and only 52 had D, so "always B" scored 50%.
+# After a paper is assembled, each MCQ's correct option is moved to a position drawn so the paper's keys spread
+# evenly over A-D. Options and key are relettered together; letter references in the explanation follow.
+_MCQ_LABEL = re.compile(r"^\s*\(?([A-Da-d])\s*[).:\]]\s*")
+# Options that point at other options must keep their places ("Both (a) and (b)", "None of these").
+_MCQ_CROSS_REF = re.compile(
+    r"\b(?:all|none|both|neither)\s+(?:of\s+)?(?:the\s+)?(?:above|these|them|options?)\b"
+    r"|\b(?:both|neither|either)\b[^.]*\(?\b[a-dA-D]\b\)?\s*(?:and|or|nor|&)\s*\(?\b[a-dA-D]\b\)?",
+    re.IGNORECASE)
+_EXPL_OPTION_REF = re.compile(r"(\b[Oo]ptions?\s*\(?)([A-Da-d])(\)?)|(\()([A-Da-d])(\))|^([A-Da-d])(?=[).:])")
+
+
+def _mcq_correct_index(options: list, correct: str) -> Optional[int]:
+    if correct in options:
+        return options.index(correct)
+    m = _MCQ_LABEL.match(correct or "")
+    if m:
+        letters = [(_MCQ_LABEL.match(o) or [None, None])[1] for o in options]
+        letters = [x.upper() if x else None for x in letters]
+        if m.group(1).upper() in letters:
+            return letters.index(m.group(1).upper())
+    return None
+
+
+def _relabel_explanation(explanation: str, swap: dict) -> str:
+    """Letter references ("option B", "(b)", a leading "B)") follow the options that moved."""
+    def letter_for(letter: str) -> str:
+        new = swap.get(letter.upper(), letter.upper())
+        return new if letter.isupper() else new.lower()
+
+    def sub(m):
+        if m.group(2) is not None:                       # option B / options (b)
+            return f"{m.group(1)}{letter_for(m.group(2))}{m.group(3)}"
+        if m.group(5) is not None:                       # (b)
+            return f"{m.group(4)}{letter_for(m.group(5))}{m.group(6)}"
+        return letter_for(m.group(7))                    # leading "B)"
+    return _EXPL_OPTION_REF.sub(sub, explanation or "")
+
+
+def _move_correct_option(q, target: int) -> bool:
+    """Swaps q's correct option with the option at `target`. False when q is left as it was."""
+    options = list(q.options or [])
+    if len(options) != 4 or any(_MCQ_CROSS_REF.search(str(o)) for o in options):
+        return False
+    idx = _mcq_correct_index(options, q.correct_answer or "")
+    if idx is None:
+        return False
+    if idx == target:
+        return True
+    labelled = all(_MCQ_LABEL.match(str(o)) for o in options)
+    texts = [_MCQ_LABEL.sub("", str(o), count=1) if labelled else str(o) for o in options]
+    texts[idx], texts[target] = texts[target], texts[idx]
+    new_options = [f"{'ABCD'[i]}) {t}" for i, t in enumerate(texts)] if labelled else texts
+    q.options = new_options
+    q.correct_answer = new_options[target]
+    a, b = "ABCD"[idx], "ABCD"[target]
+    q.explanation = _relabel_explanation(q.explanation, {a: b, b: a})
+    return True
+
+
+def _balance_mcq_keys(questions: list, rng: Optional[random.Random] = None) -> list:
+    """Spreads the paper's MCQ keys evenly over A-D (each block of four MCQs uses every position once, in a
+    random order). Assertion-reason, case-based and every other format are not touched."""
+    rng = rng or random.Random()
+    mcqs = [q for q in questions
+            if (getattr(q.format, "value", q.format) == "mcq") and isinstance(q.options, list) and len(q.options) == 4]
+    targets = []
+    while len(targets) < len(mcqs):
+        block = [0, 1, 2, 3]
+        rng.shuffle(block)
+        targets.extend(block)
+    moved = sum(1 for q, t in zip(mcqs, targets) if _move_correct_option(q, t))
+    if mcqs:
+        logger.info(f"MCQ keys balanced: {moved}/{len(mcqs)}")
+    return questions
+
+
 def _parse_batch(raw, chapter, request, section_key=None):
     try:
         data = _extract_json(raw)
@@ -2495,7 +2596,8 @@ def _call_deepseek(prompt, temperature=None):
                 _record_call(settings.DEEPSEEK_MODEL, usage.get("prompt_tokens", 0), usage.get("completion_tokens", 0))
                 logger.info(
                     f"[deepseek:{settings.DEEPSEEK_MODEL}/{settings.DEEPSEEK_EFFORT}] {time.time() - t0:.1f}s "
-                    f"({len(raw)} chars, {usage.get('prompt_tokens', 0)} in / {usage.get('completion_tokens', 0)} out tokens)"
+                    f"({len(raw)} chars, {usage.get('prompt_tokens', 0)} in "
+                    f"({usage.get('prompt_cache_hit_tokens', 0)} cached) / {usage.get('completion_tokens', 0)} out tokens)"
                 )
                 return raw
             last_err = f"HTTP {resp.status_code}: {resp.text[:200]}"
@@ -2770,6 +2872,7 @@ def generate_cbse_paper(request, context_chunks, feedback=None):
             all_questions.extend(f.result())
 
     all_questions = _dedupe_paper(all_questions)     # across sections and chapters
+    all_questions = _balance_mcq_keys(all_questions)
     elapsed = time.time() - t0
     logger.info(f"CBSE Paper Done: {len(all_questions)}/{total_expected} in {elapsed:.1f}s")
     if not all_questions:
@@ -2951,6 +3054,7 @@ def generate_cbse_accountancy_paper(request, context_chunks, feedback=None):
             all_questions.extend(f.result())
 
     all_questions = _dedupe_paper(all_questions)     # across parts, groups and chapters
+    all_questions = _balance_mcq_keys(all_questions)
     elapsed = time.time() - t0
     main_count = len([q for q in all_questions if not getattr(q, '_is_or', False)])
     logger.info(f"\nCBSE Accountancy: {main_count} main + {len(all_questions) - main_count} OR = {len(all_questions)} in {elapsed:.1f}s")
@@ -3015,6 +3119,7 @@ def generate_questions(request, context_chunks, feedback=None, cbse_pattern: boo
                     all_questions.extend(qs)
 
     all_questions = _dedupe_paper(all_questions)     # across rows (incl. the sub-rows of a Mixed row)
+    all_questions = _balance_mcq_keys(all_questions)
     elapsed = time.time() - t0
     logger.info(f"Done: {len(all_questions)}/{total} in {elapsed:.1f}s")
     if not all_questions:
