@@ -37,6 +37,35 @@ load_dotenv(ROOT / ".env")
 API = "https://generativelanguage.googleapis.com/v1beta/models"
 DATA_DIR = ROOT / "data" / "pyq"
 
+_SYLLABUS_PATH = ROOT / "syllabus" / "cbse_maths_2026_27.json"
+
+
+def _load_maths_chapters_from_syllabus() -> dict:
+    """Build {('mathematics', cls): {db_chapter_or_name: subtopic hints}} from the canonical 2026-27 syllabus."""
+    if not _SYLLABUS_PATH.exists():
+        return {}
+    try:
+        raw = json.loads(_SYLLABUS_PATH.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+    out = {}
+    for cls, cls_data in (raw.get("classes") or {}).items():
+        ch_map = {}
+        for unit in cls_data.get("units", []):
+            for ch in unit.get("chapters", []):
+                key = ch.get("db_chapter") or ch["name"]
+                hints = [
+                    st
+                    for t in ch.get("topics", [])
+                    if t.get("assessment_scope", "summative") != "formative_only" and t.get("in_cbse_syllabus", True)
+                    for st in t.get("subtopics", [])
+                ]
+                prefix = f"CBSE {cls} [{ch['id']}] {ch['name']}: "
+                ch_map[key] = prefix + ", ".join(hints[:12])
+        out[("mathematics", str(cls))] = ch_map
+    return out
+
+
 # Chapter names exactly as stored in ncert_questions, so a PYQ lands in the builder's existing chapter list.
 # Topic hints tell the model which syllabus unit goes where (NCERT keeps goodwill and change in profit-sharing
 # ratio inside the admission chapter).
@@ -130,6 +159,7 @@ CHAPTERS = {
         "CONSUMER RIGHTS": "Economics: consumer rights, COPRA, consumer courts, ISI/Agmark",
     },
 }
+CHAPTERS.update(_load_maths_chapters_from_syllabus())
 
 # The subject a chapter is stored under, where a paper spans several subjects (Class 10 Social Science).
 SUBJECT_OF_CHAPTER = {
@@ -223,6 +253,10 @@ SOCIAL_SCIENCE_RULES = """- The paper has four sections: Section A History, Sect
   names; for a case_study the answer to each sub-question). Be factually careful; if the printed question is
   ambiguous say so."""
 
+MATHEMATICS_RULES = """- Extract exact mathematical expressions cleanly in plain text or LaTeX ($...$).
+- Include every MCQ choice without (A)/(B) prefix in options[]; [] for subjective questions.
+- question_type: mcq (1 mark), short_answer (2 or 3 marks), long_answer (5 marks), case_study (4 marks)."""
+
 PAPERS = {
     ("accountancy", "12"): {"parts": ["A", "B-I", "B-II"], "ranges": RANGES, "rules": ACCOUNTANCY_RULES},
     ("social science", "10"): {"parts": ["A", "B", "C", "D"],
@@ -232,6 +266,15 @@ PAPERS = {
                                "max_tokens": 16000,
                                "part_subject": {"A": "History", "B": "Geography", "C": "Political Science",
                                                 "D": "Economics"}},
+    ("mathematics", "10"): {"parts": ["A", "B", "C", "D", "E"],
+                            "ranges": [(1, 10), (11, 20), (21, 25), (26, 31), (32, 35), (36, 38)],
+                            "rules": MATHEMATICS_RULES},
+    ("mathematics", "11"): {"parts": ["A", "B", "C", "D", "E"],
+                            "ranges": [(1, 10), (11, 20), (21, 25), (26, 31), (32, 35), (36, 38)],
+                            "rules": MATHEMATICS_RULES},
+    ("mathematics", "12"): {"parts": ["A", "B", "C", "D", "E"],
+                            "ranges": [(1, 10), (11, 20), (21, 25), (26, 31), (32, 35), (36, 38)],
+                            "rules": MATHEMATICS_RULES},
 }
 
 
@@ -460,7 +503,8 @@ def main() -> None:
                                      "help when Gemini keeps blocking a reply with finishReason RECITATION)")
     args = ap.parse_args()
 
-    chapters = CHAPTERS.get((args.subject.lower(), args.class_grade))
+    subj_key = "mathematics" if args.subject.strip().lower() in ("maths", "math", "mathematics") else args.subject.lower()
+    chapters = CHAPTERS.get((subj_key, args.class_grade))
     if not chapters:
         raise SystemExit(f"No chapter list for {args.subject} class {args.class_grade}: add it to CHAPTERS")
     keys = pyq_keys()
@@ -468,9 +512,9 @@ def main() -> None:
         raise SystemExit("Set PYQ_GEMINI_API_KEYS (or the rotation keys GEMINI_API_KEY_2…) in .env")
     models = [m.strip() for m in os.getenv("CONTEST_IMPORT_MODELS", "gemini-3-flash-preview,gemini-3.8-flash")
               .split(",") if m.strip()]
-    out_dir = DATA_DIR / f"{args.subject.lower().replace(' ', '_')}_{args.class_grade}_{args.year}"
+    out_dir = DATA_DIR / f"{subj_key.replace(' ', '_')}_{args.class_grade}_{args.year}"
     out_dir.mkdir(parents=True, exist_ok=True)
-    paper = PAPERS[(args.subject.lower(), args.class_grade)]
+    paper = PAPERS[(subj_key, args.class_grade)]
     body_schema = schema(list(chapters), paper["parts"])
     ranges = ([tuple(int(n) for n in r.split("-")) for r in args.ranges.split(",")] if args.ranges
               else paper["ranges"])

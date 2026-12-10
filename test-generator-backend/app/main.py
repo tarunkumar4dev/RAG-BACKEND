@@ -18,6 +18,7 @@ from app.api.v1.endpoints.community_quiz import router as community_quiz_router
 from app.api.v1.endpoints.modules import router as module_router
 from app.api.v1.endpoints.whatsapp import router as whatsapp_router
 from app.api.v1.endpoints.chat import router as chat_router
+from app.api.v1.endpoints.syllabus import router as syllabus_router
 from app.core.config import settings
 from app.core import api_errors, rate_limit
 from app.routers.smart_assignment_router import router as smart_assignment_router
@@ -227,6 +228,8 @@ async def global_exception_handler(request: Request, exc: Exception):
 # ── Routers ─────────────────────────────────────────────────────────────
 
 app.include_router(test_router, prefix="/api/v1")
+app.include_router(syllabus_router, prefix="/api/v1")
+app.include_router(syllabus_router)  # Direct /syllabus/maths route alongside /api/v1/syllabus/maths
 app.include_router(contest_import_router, prefix="/api/v1")   # before contest_router: /contests/import-pdf
 app.include_router(contest_router, prefix="/api/v1")
 app.include_router(payment_router, prefix="/api/v1")
