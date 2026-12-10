@@ -263,6 +263,92 @@ class TestParseAdvice:
         assert len(result["focus"]) == 3
 
 
+class TestAdviceV2:
+    """Intelligent-grader layer: concept, error type, step-wise breakdown; aggregates computed by code."""
+
+    RAW = {
+        "advice": [
+            {"q_no": "1", "sub_id": None, "concept": "Photosynthesis", "error_type": "keyword_missing",
+             "steps": [{"step": "Definition", "status": "correct", "note": "ok"},
+                       {"step": "Site: chloroplasts", "status": "missing", "note": "Not written"},
+                       {"step": "Bad", "status": "weird", "note": "x"},
+                       {"status": "correct"}],
+             "fixes": ["Add chloroplasts."], "encouragement": "Good definition."},
+            # LLM claims an error on a full-mark leaf → code sets none and drops steps
+            {"q_no": "2", "sub_id": "2a", "concept": "Transport in animals", "error_type": "calculation",
+             "steps": [{"step": "s", "status": "wrong", "note": "n"}], "fixes": [], "encouragement": "Perfect"},
+            # 2b missing from the reply entirely → code still classifies it (not attempted)
+        ],
+        "strengths": ["Clear definitions"],
+        "focus": ["Plant transport"],
+        "study_plan": [{"task": "Revise xylem", "why": "Q2b blank"}, "Practise definitions", {"why": "no task"}],
+        "teacher_note": "Knows ideas, misses keywords.",
+    }
+
+    def test_prompt_has_question_text_and_reasons(self):
+        gr = json.loads(json.dumps(GRADING_RESULT))
+        gr["graded_questions"][0]["points"][2]["reason"] = "Site not mentioned"
+        prompt = build_advice_prompt(gr, SOLUTIONS, "10", "en", rubric=RUBRIC)
+        assert "What is photosynthesis?" in prompt
+        assert "Write the function of: xylem" in prompt
+        assert "Site not mentioned" in prompt
+        assert "error_type" in prompt and "steps" in prompt
+
+    def test_prompt_skips_uncounted_or_choice(self):
+        gr = json.loads(json.dumps(GRADING_RESULT))
+        gr["graded_questions"].append({"q_no": "9", "counted": False, "marks_awarded": 0, "max_marks": 3,
+                                       "has_subparts": False, "student_answer_summary": "OR-CHOICE-TEXT"})
+        assert "OR-CHOICE-TEXT" not in build_advice_prompt(gr, SOLUTIONS, "10", "en")
+
+    def test_parse_v2_fields(self):
+        out = parse_advice(self.RAW, GRADING_RESULT)
+        q1 = out["by_leaf"]["1"]
+        assert out["version"] == 2
+        assert q1["concept"] == "Photosynthesis"
+        assert q1["error_type"] == "keyword_missing"
+        assert [s["status"] for s in q1["steps"]] == ["correct", "missing", "partial"]  # invalid → partial, empty dropped
+        assert out["study_plan"] == [{"task": "Revise xylem", "why": "Q2b blank"},
+                                     {"task": "Practise definitions", "why": ""}]
+        assert out["teacher_note"].startswith("Knows")
+
+    def test_code_overrides_error_type(self):
+        out = parse_advice(self.RAW, GRADING_RESULT)
+        assert out["by_leaf"]["2a"]["error_type"] == "none"
+        assert out["by_leaf"]["2a"]["steps"] == []
+        assert out["by_leaf"]["2b"]["error_type"] == "not_attempted"
+
+    def test_aggregates_match_marks(self):
+        out = parse_advice(self.RAW, GRADING_RESULT)
+        # lost: Q1 1 mark (keyword_missing, recoverable), 2b 1 mark (not attempted)
+        assert out["marks_lost"] == 2
+        assert out["recoverable_marks"] == 1
+        assert out["error_profile"]["keyword_missing"] == {"count": 1, "marks_lost": 1.0}
+        assert out["error_profile"]["not_attempted"] == {"count": 1, "marks_lost": 1.0}
+        assert "none" not in out["error_profile"]
+        m = {c["concept"]: c for c in out["concept_mastery"]}
+        assert m["Photosynthesis"]["pct"] == 67 and m["Photosynthesis"]["level"] == "developing"
+        assert m["Transport in animals"]["level"] == "strong"
+        assert out["concept_mastery"][0]["concept"] == "Photosynthesis"   # weakest first
+
+    def test_teacher_override_counts(self):
+        gr = json.loads(json.dumps(GRADING_RESULT))
+        gr["graded_questions"][0]["teacher_marks"] = 3
+        out = parse_advice(self.RAW, gr)
+        assert out["by_leaf"]["1"]["error_type"] == "none"
+        assert out["marks_lost"] == 1
+
+    def test_unknown_error_type_becomes_other(self):
+        raw = {"advice": [{"q_no": "1", "error_type": "laziness"}]}
+        out = parse_advice(raw, GRADING_RESULT)
+        assert out["by_leaf"]["1"]["error_type"] == "other"
+
+    def test_garbage_reply_with_result(self):
+        out = parse_advice({"advice": "nope", "study_plan": "nope"}, GRADING_RESULT)
+        assert out["study_plan"] == []
+        assert out["by_leaf"]["1"]["error_type"] == "other"
+        assert out["marks_lost"] == 2
+
+
 # ═══════════════════════════════════════════════════════════════════════
 # 3. solutions_from_rubric (no AI call)
 # ═══════════════════════════════════════════════════════════════════════

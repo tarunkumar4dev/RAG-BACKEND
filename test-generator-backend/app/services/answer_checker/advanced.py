@@ -166,18 +166,60 @@ def solutions_from_rubric(rubric: dict) -> Optional[dict]:
 # ADVICE — personal fix for every question, once per copy
 # ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
+# Advice v2 ("intelligent grader"): per question the concept tested, an error type from a fixed list and a
+# step-wise breakdown of the expected answer against what the student did. Paper-level aggregates (error
+# profile, concept mastery, recoverable marks) are computed by CODE from the saved marks — never by the LLM —
+# so the numbers in the report always add up to the marks on the copy.
+
+ADVICE_VERSION = 2
+
+ERROR_TYPES = ("conceptual", "calculation", "incomplete", "keyword_missing", "presentation",
+               "misread_question", "not_attempted", "none", "other")
+# Marks lost to these are "careless" marks: the student knew enough, the answer just wasn't finished or exact.
+RECOVERABLE_ERRORS = ("calculation", "incomplete", "keyword_missing", "presentation", "misread_question")
+STEP_STATUSES = ("correct", "partial", "missing", "wrong")
+
+ERROR_LABEL = {
+    "conceptual": "Concept not clear", "calculation": "Calculation slip", "incomplete": "Incomplete answer",
+    "keyword_missing": "Key term missing", "presentation": "Presentation / units / diagram",
+    "misread_question": "Misread the question", "not_attempted": "Not attempted", "other": "Other",
+}
+
 _ADVICE_PROMPT = """\
-You are a kind, encouraging tutor writing feedback for a student who just got their answer sheet back.
-The student is in class {class_grade}. Write in {language}.
+You are an experienced CBSE examiner and a kind tutor. A class {class_grade} student just got this answer
+sheet back. The MARKS ARE FINAL — never change or question them. Your job is to explain them, step by step,
+the way a great teacher would in a one-to-one review. Write every text field in {language}.
 
-For EACH question below, the student's answer has been graded. You have:
-- what the student wrote (transcription)
-- the verdict on each marking point (full / mostly / partial / none)
-- the model answer
+For EACH question below you have: the question, what the student wrote, every marking point with its
+marks, the examiner's verdict, the student's words that earned it (evidence) and the examiner's reason,
+and the model answer.
 
-Write a PERSONAL FIX for every question where the student lost marks: what they wrote wrong,
-what the correct version is, and ONE concrete thing to do next time. Be specific — use the student's
-own words. For questions with full marks, write a short encouragement.
+For every entry return:
+- "concept": the concept / skill the question tests, 2-6 words (e.g. "Laws of refraction", "Quadratic formula").
+  Use the SAME wording for questions that test the same concept.
+- "error_type": the MAIN reason marks were lost, exactly one of:
+    conceptual        — wrong idea / wrong formula / wrong method
+    calculation       — method right, arithmetic or algebra slip
+    incomplete        — right start, steps or parts left out
+    keyword_missing   — idea right but the exact term the scheme needs is missing
+    presentation      — units, labels, diagram, final answer not stated
+    misread_question  — answered something other than what was asked
+    not_attempted     — nothing written
+    none              — full marks
+- "steps": ONLY when marks were lost: the expected answer broken into 2-5 marking steps, in order.
+  Each: {{"step": "what the scheme expects (short)", "status": "correct|partial|missing|wrong",
+  "note": "what the student actually did, quoting their words when possible (max 20 words)"}}.
+  Full marks or not attempted → "steps": [].
+- "fixes": 1-3 personal fixes for lost marks: what they wrote → what was needed → one concrete thing to do.
+  Quote the student's own words. Full marks → [].
+- "encouragement": one short line on what was good in this answer (empty if nothing).
+
+Paper level:
+- "strengths": 2-3 specific things the student did well (name the questions).
+- "focus": 2-3 specific things to work on, most marks first.
+- "study_plan": 3-4 concrete tasks for the next week, each {{"task": "...", "why": "..."}}
+  (e.g. task "Write the 3 laws of refraction from memory, check against the book", why "lost 2 marks in Q4").
+- "teacher_note": one line for the teacher about this student's pattern (e.g. "Knows concepts, loses marks on units").
 
 GRADED QUESTIONS:
 {graded_json}
@@ -188,72 +230,106 @@ Respond ONLY with JSON (no markdown):
     {{
       "q_no": "4",
       "sub_id": null,
-      "marks_got": 2.5,
-      "marks_max": 4,
-      "fixes": [
-        "You wrote 'bending of light from one medium to another' — add 'obliquely' (light bends only when it enters at an angle, not straight on).",
-        "The first law was missing. Write: the incident ray, the refracted ray and the normal lie in the same plane."
+      "concept": "Laws of refraction",
+      "error_type": "incomplete",
+      "steps": [
+        {{"step": "Define refraction (bending when light enters obliquely)", "status": "partial",
+          "note": "Wrote 'bending of light from one medium to another' — 'obliquely' missing"}},
+        {{"step": "First law: incident ray, refracted ray, normal in one plane", "status": "missing",
+          "note": "Not written"}},
+        {{"step": "Snell's law: sin i / sin r = constant", "status": "correct", "note": "Stated with formula"}}
       ],
-      "encouragement": "Your Snell's law statement was perfect — keep writing formulas clearly."
+      "fixes": [
+        "You wrote 'bending of light from one medium to another' — add 'obliquely': light bends only when it enters at an angle.",
+        "The first law was missing. Learn it as one sentence: incident ray, refracted ray and normal lie in the same plane."
+      ],
+      "encouragement": "Your Snell's law statement was exact — keep writing formulas this clearly."
     }}
   ],
-  "strengths": ["Clear handwriting and well-organised answers", "Strong in numericals"],
-  "focus": ["Revise definitions — include every keyword", "Always state both laws when asked"]
+  "strengths": ["Numericals (Q7, Q9) fully correct with units"],
+  "focus": ["Definitions: include every keyword the scheme asks for"],
+  "study_plan": [{{"task": "Write both laws of refraction from memory and check", "why": "Lost 2 marks in Q4"}}],
+  "teacher_note": "Understands concepts; loses marks on incomplete definitions."
 }}
 
-One entry per question without sub-parts, one per sub-part (with sub_id).
-"strengths": 2-3 things the student did well across the whole paper.
-"focus": 2-3 specific things to work on, most important first.
-If a question was not attempted, say so briefly (don't lecture).
+One entry per question without sub-parts, one per sub-part (with sub_id). Cover EVERY entry below.
+Not attempted → error_type "not_attempted", one short fix, no lecture.
 """
 
 
-def _graded_for_advice(result: dict, solutions: dict) -> list:
-    """Build the per-question data the advice prompt needs."""
-    out = []
-    sol_by_leaf = solutions.get("by_leaf", {})
+def _effective(gq: dict) -> float:
+    tm = gq.get("teacher_marks")
+    return float(tm if tm is not None else (gq.get("marks_awarded") or 0))
 
-    for gq in result.get("graded_questions", []):
-        if gq.get("has_subparts") and gq.get("subpart_grades"):
-            for sg in gq["subpart_grades"]:
-                sub_id = sg.get("sub_id", "")
-                sol = sol_by_leaf.get(sub_id, {})
-                out.append({
-                    "q_no": gq["q_no"],
-                    "sub_id": sub_id,
-                    "marks_got": sg.get("marks_awarded", 0),
-                    "marks_max": sg.get("max_marks", 0),
-                    "not_attempted": sg.get("not_attempted", False),
-                    "student_answer": (sg.get("student_answer_summary") or "")[:500],
-                    "points": [
-                        {"id": p["id"], "expected": p.get("expected", ""),
-                         "verdict": p.get("verdict", "none"), "evidence": p.get("evidence", "")}
-                        for p in sg.get("points", [])
-                    ],
-                    "model_answer": sol.get("solution", "")[:1000],
-                })
+
+def _leaves(result: dict) -> list:
+    """Every gradable leaf of the copy (question, or sub-part of a question), counted ones only, with the marks
+    that count. key = sub_id for sub-parts, q_no otherwise (the same keys solutions/advice use)."""
+    out = []
+    for gq in result.get("graded_questions", []) or []:
+        if gq.get("counted") is False:
+            continue
+        subs = [s for s in (gq.get("subpart_grades") or []) if s.get("counted") is not False]
+        if gq.get("has_subparts") and subs:
+            for sg in subs:
+                out.append({"key": str(sg.get("sub_id", "")), "q_no": str(gq["q_no"]), "sub_id": sg.get("sub_id"),
+                            "got": float(sg.get("marks_awarded") or 0), "max": float(sg.get("max_marks") or 0),
+                            "not_attempted": bool(sg.get("not_attempted") or gq.get("not_attempted")), "g": sg})
         else:
-            sol = sol_by_leaf.get(gq["q_no"], {})
-            out.append({
-                "q_no": gq["q_no"],
-                "sub_id": None,
-                "marks_got": gq.get("marks_awarded", 0),
-                "marks_max": gq.get("max_marks", 0),
-                "not_attempted": gq.get("not_attempted", False),
-                "student_answer": (gq.get("student_answer_summary") or "")[:500],
-                "points": [
-                    {"id": p["id"], "expected": p.get("expected", ""),
-                     "verdict": p.get("verdict", "none"), "evidence": p.get("evidence", "")}
-                    for p in gq.get("points", [])
-                ],
-                "model_answer": sol.get("solution", "")[:1000],
-            })
+            out.append({"key": str(gq["q_no"]), "q_no": str(gq["q_no"]), "sub_id": None,
+                        "got": _effective(gq), "max": float(gq.get("max_marks") or 0),
+                        "not_attempted": bool(gq.get("not_attempted")), "g": gq})
+    return out
+
+
+def _question_texts(rubric: Optional[dict]) -> dict:
+    """leaf key → question text (sub-part text prefixed by its parent's stem)."""
+    texts: dict = {}
+    for q in (rubric or {}).get("questions", []) or []:
+        stem = str(q.get("question_text") or "").strip()
+        if q.get("subparts"):
+            for s in q["subparts"]:
+                texts[str(s.get("sub_id"))] = f"{stem} {str(s.get('text') or '').strip()}".strip()[:600]
+        else:
+            texts[str(q.get("q_no"))] = stem[:600]
+    return texts
+
+
+def _graded_for_advice(result: dict, solutions: dict, rubric: Optional[dict] = None) -> list:
+    """Build the per-question data the advice prompt needs."""
+    sol_by_leaf = solutions.get("by_leaf", {})
+    qtext = _question_texts(rubric)
+    out = []
+    for leaf in _leaves(result):
+        g = leaf["g"]
+        item = {
+            "q_no": leaf["q_no"],
+            "sub_id": leaf["sub_id"],
+            "marks_got": leaf["got"],
+            "marks_max": leaf["max"],
+            "not_attempted": leaf["not_attempted"],
+            "student_answer": (g.get("student_answer_summary") or "")[:600],
+            "points": [
+                {"id": p.get("id"), "text": (p.get("text") or "")[:120], "expected": (p.get("expected") or "")[:300],
+                 "marks": p.get("max_marks"), "awarded": p.get("marks_awarded"),
+                 "verdict": p.get("verdict", "none"), "evidence": (p.get("evidence") or "")[:300],
+                 "reason": (p.get("reason") or "")[:300]}
+                for p in (g.get("points") or [])
+            ],
+            "model_answer": (sol_by_leaf.get(leaf["key"], {}).get("solution") or "")[:1200],
+        }
+        if qtext.get(leaf["key"]):
+            item["question"] = qtext[leaf["key"]]
+        missed = g.get("key_concepts_missed") or []
+        if missed:
+            item["concepts_missed"] = [str(c)[:80] for c in missed][:5]
+        out.append(item)
     return out
 
 
 def build_advice_prompt(result: dict, solutions: dict,
-                        class_grade: str = "", language: str = "en") -> str:
-    graded_json = json.dumps(_graded_for_advice(result, solutions), indent=1, ensure_ascii=False)
+                        class_grade: str = "", language: str = "en", rubric: Optional[dict] = None) -> str:
+    graded_json = json.dumps(_graded_for_advice(result, solutions, rubric), indent=1, ensure_ascii=False)
     return _ADVICE_PROMPT.format(
         graded_json=graded_json,
         class_grade=class_grade or "10",
@@ -261,9 +337,29 @@ def build_advice_prompt(result: dict, solutions: dict,
     )
 
 
-def parse_advice(raw: dict) -> dict:
-    """Validate the AI's advice reply → {by_leaf, strengths, focus}."""
+def _r2(x: float) -> float:
+    return round(float(x) * 100) / 100
+
+
+def _parse_steps(raw_steps) -> list:
+    steps = []
+    for s in (raw_steps if isinstance(raw_steps, list) else [])[:6]:
+        if not isinstance(s, dict) or not str(s.get("step") or "").strip():
+            continue
+        status = str(s.get("status") or "").strip().lower()
+        steps.append({"step": str(s["step"]).strip()[:200],
+                      "status": status if status in STEP_STATUSES else "partial",
+                      "note": str(s.get("note") or "").strip()[:240]})
+    return steps
+
+
+def parse_advice(raw: dict, result: Optional[dict] = None) -> dict:
+    """Validate the AI's advice reply → {by_leaf, strengths, focus, study_plan, teacher_note, ...}.
+    With `result` (the saved grading), the error type of full-mark / not-attempted leaves is fixed by code and
+    the paper-level analysis (error_profile, concept_mastery, recoverable_marks) is computed from the marks."""
     advice_list = raw.get("advice") or []
+    if not isinstance(advice_list, list):
+        advice_list = []
     by_leaf: dict = {}
 
     for a in advice_list:
@@ -273,14 +369,80 @@ def parse_advice(raw: dict) -> dict:
         key = str(sub).strip() if sub not in (None, "", "null") else str(a.get("q_no") or "").strip()
         if not key:
             continue
+        et = str(a.get("error_type") or "").strip().lower()
         by_leaf[key] = {
             "fixes": [str(f)[:500] for f in (a.get("fixes") or []) if isinstance(f, str)][:5],
             "encouragement": str(a.get("encouragement") or "")[:300],
             "marks_got": a.get("marks_got"),
             "marks_max": a.get("marks_max"),
+            "concept": str(a.get("concept") or "").strip()[:80],
+            "error_type": et if et in ERROR_TYPES else ("other" if et else ""),
+            "steps": _parse_steps(a.get("steps")),
         }
 
     strengths = [str(s)[:200] for s in (raw.get("strengths") or []) if isinstance(s, str)][:3]
     focus = [str(f)[:200] for f in (raw.get("focus") or []) if isinstance(f, str)][:3]
+    plan = []
+    for p in (raw.get("study_plan") or []) if isinstance(raw.get("study_plan"), list) else []:
+        if isinstance(p, dict) and str(p.get("task") or "").strip():
+            plan.append({"task": str(p["task"]).strip()[:220], "why": str(p.get("why") or "").strip()[:160]})
+        elif isinstance(p, str) and p.strip():
+            plan.append({"task": p.strip()[:220], "why": ""})
+    out = {"version": ADVICE_VERSION, "by_leaf": by_leaf, "strengths": strengths, "focus": focus,
+           "study_plan": plan[:4], "teacher_note": str(raw.get("teacher_note") or "").strip()[:240]}
+    if result is not None:
+        out.update(analyse(result, by_leaf))
+    return out
 
-    return {"by_leaf": by_leaf, "strengths": strengths, "focus": focus}
+
+def analyse(result: dict, by_leaf: dict) -> dict:
+    """Paper-level analysis from the saved marks (code, not LLM). Also normalises each leaf's error type:
+    full marks → none, not attempted → not_attempted, lost marks with no type → other."""
+    profile: dict = {}
+    concepts: dict = {}
+    lost_total = recoverable = 0.0
+    for leaf in _leaves(result):
+        adv = by_leaf.setdefault(leaf["key"], {"fixes": [], "encouragement": "", "concept": "",
+                                               "error_type": "", "steps": []})
+        lost = max(0.0, leaf["max"] - leaf["got"])
+        if leaf["not_attempted"]:
+            et = "not_attempted"
+        elif lost <= 1e-9:
+            et = "none"
+        else:
+            et = adv.get("error_type") or "other"
+            if et in ("none", "not_attempted"):
+                et = "other"
+        adv["error_type"] = et
+        if lost <= 1e-9:
+            adv["steps"] = []
+        lost_total += lost
+        if et != "none":
+            p = profile.setdefault(et, {"count": 0, "marks_lost": 0.0})
+            p["count"] += 1
+            p["marks_lost"] = _r2(p["marks_lost"] + lost)
+        if et in RECOVERABLE_ERRORS:
+            recoverable += lost
+        name = adv.get("concept") or ""
+        if name:
+            c = concepts.setdefault(name.lower(), {"concept": name, "got": 0.0, "max": 0.0, "questions": []})
+            c["got"] += leaf["got"]
+            c["max"] += leaf["max"]
+            label = leaf["sub_id"] or leaf["q_no"]
+            if label not in c["questions"]:
+                c["questions"].append(str(label))
+
+    mastery = []
+    for c in concepts.values():
+        if c["max"] <= 0:
+            continue
+        pct = c["got"] / c["max"]
+        mastery.append({"concept": c["concept"], "got": _r2(c["got"]), "max": _r2(c["max"]),
+                        "pct": round(pct * 100),
+                        "level": "strong" if pct >= 0.75 else "developing" if pct >= 0.4 else "weak",
+                        "questions": c["questions"][:8]})
+    mastery.sort(key=lambda m: (m["pct"], -m["max"]))
+    return {"error_profile": dict(sorted(profile.items(), key=lambda kv: -kv[1]["marks_lost"])),
+            "concept_mastery": mastery[:12],
+            "marks_lost": _r2(lost_total),
+            "recoverable_marks": _r2(recoverable)}
