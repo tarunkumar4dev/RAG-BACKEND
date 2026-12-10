@@ -14,7 +14,7 @@ v3.3 changes (SECURITY):
 from fastapi import APIRouter, Depends, Header, HTTPException
 from fastapi.responses import JSONResponse, Response
 from pydantic import BaseModel, ConfigDict, Field
-from typing import List, Optional
+from typing import Dict, List, Optional
 import re
 import uuid
 import time
@@ -39,6 +39,7 @@ from starlette.concurrency import run_in_threadpool
 from app.services.rag_service import retrieve_context, ChapterContextMissing, chapter_choices
 from app.services.ncert_dedupe import dedupe_ncert_rows
 from app.services import ncert_library
+from app.services import maths_syllabus
 from app.services.ncert_options import decode_options, strip_option_labels
 from app.core.auth import AuthUser, require_user
 from app.core.database import get_supabase, get_supabase_admin
@@ -72,6 +73,11 @@ SUBJECT_ALIASES = {
 
 
 def _resolve_subject(subject: str) -> str:
+    if not subject:
+        return subject
+    canon = maths_syllabus.canonicalize_subject(subject)
+    if canon in ("Mathematics", "Applied Mathematics"):
+        return canon
     return SUBJECT_ALIASES.get(subject, subject)
 
 
@@ -138,6 +144,9 @@ class FrontendGenerateRequest(BaseModel):
     ncertChapters: List[str] = Field(default=[], max_length=20)
     userId: Optional[str] = Field(default=None, max_length=50)
     cbsePattern: bool = True
+    course: Optional[str] = Field(default=None, max_length=20)
+    includeFormative: bool = False
+    includeOutOfSyllabus: bool = False
 
 
 class FrontendQuestionResponse(BaseModel):
@@ -319,11 +328,42 @@ def _split_mixed(quantity: int) -> list:
 def _transform_frontend_to_backend(req: FrontendGenerateRequest) -> TestGenerationRequest:
     class_num = _extract_class_number(req.classGrade)
     resolved_subject = _resolve_subject(req.subject)
+    is_synced_maths = maths_syllabus.is_synced_maths_class(resolved_subject, class_num)
+    include_formative = bool(getattr(req, "includeFormative", False))
+    include_out_of_syllabus = bool(getattr(req, "includeOutOfSyllabus", False))
+    course = getattr(req, "course", None)
     chapters = []
 
     for row in req.simpleData:
-        if not row.topic:
+        topic_text = (row.topic or "").strip()
+        subtopic_text = (getattr(row, "subtopic", None) or "").strip()
+        if subtopic_text and not topic_text:
+            raise ValueError(f"Subtopic '{subtopic_text}' requires a parent chapter selection.")
+        if not topic_text:
             continue
+
+        canonical_chapter = topic_text
+        effective_subtopic = subtopic_text or None
+        if is_synced_maths:
+            ok_sub, sub_err = maths_syllabus.validate_subtopic_selection(
+                class_num,
+                topic_text,
+                subtopic_text,
+                include_formative=include_formative,
+                include_out_of_syllabus=include_out_of_syllabus,
+            )
+            if not ok_sub:
+                raise ValueError(sub_err)
+            sym = maths_syllabus.resolve_maths_chapter(
+                class_num,
+                topic_text,
+                include_formative=include_formative,
+            )
+            if sym.resolved and sym.canonical_name:
+                canonical_chapter = sym.canonical_name
+                if not effective_subtopic and sym.focus_topic_hint:
+                    effective_subtopic = sym.focus_topic_hint
+
         question_format = FORMAT_MAP.get(row.format, QuestionFormat.MCQ)
         marks = row.marks if row.marks and row.marks > 0 else MARKS_MAP.get(question_format, 1)
 
@@ -335,9 +375,9 @@ def _transform_frontend_to_backend(req: FrontendGenerateRequest) -> TestGenerati
 
         for difficulty_str, quantity in parts:
             chapters.append(ChapterSection(
-                chapter=row.topic,
-                topic=row.subtopic if row.subtopic else None,
-                subtopics=[row.subtopic] if row.subtopic else [],
+                chapter=canonical_chapter,
+                topic=effective_subtopic,
+                subtopics=[effective_subtopic] if effective_subtopic else [],
                 quantity=quantity,
                 difficulty=DifficultyLevel(difficulty_str),
                 format=question_format,
@@ -361,6 +401,9 @@ def _transform_frontend_to_backend(req: FrontendGenerateRequest) -> TestGenerati
         bloom_enabled=True,
         teacher_id=req.userId or "00000000-0000-0000-0000-000000000000",
         iteration=0,
+        course=course,
+        include_formative=include_formative,
+        include_out_of_syllabus=include_out_of_syllabus,
     )
 
 
@@ -575,12 +618,24 @@ async def generate_from_frontend(req: FrontendGenerateRequest, user: AuthUser = 
         if not topics:
             topics = real_chapters
 
+        rag_warnings: List[str] = []
+        include_formative_req = bool(getattr(req, "includeFormative", False))
+        course_req = getattr(req, "course", None)
         if real_chapters:
-            context_chunks = retrieve_context(
-                real_chapters, topics,
-                backend_request.subject, backend_request.class_grade,
-                seed=test_id,   # one paper = one seed: reproducible; another paper sees other parts of the chapters
-            )
+            if maths_syllabus.is_synced_maths_class(backend_request.subject, backend_request.class_grade):
+                context_chunks = retrieve_context(
+                    real_chapters, topics,
+                    backend_request.subject, backend_request.class_grade,
+                    seed=test_id,   # one paper = one seed: reproducible; another paper sees other parts of the chapters
+                    include_formative=include_formative_req,
+                    warnings_out=rag_warnings,
+                )
+            else:
+                context_chunks = retrieve_context(
+                    real_chapters, topics,
+                    backend_request.subject, backend_request.class_grade,
+                    seed=test_id,   # one paper = one seed: reproducible; another paper sees other parts of the chapters
+                )
         else:
             context_chunks = []
 
@@ -642,6 +697,12 @@ async def generate_from_frontend(req: FrontendGenerateRequest, user: AuthUser = 
             "limit": usage.get("limit", -1),
             "remaining": usage.get("remaining", -1),
         }
+        if rag_warnings:
+            frontend_response.meta["warnings"] = list(dict.fromkeys(rag_warnings))
+        if course_req:
+            frontend_response.meta["course"] = course_req
+        if include_formative_req:
+            frontend_response.meta["includeFormative"] = True
 
         logger.info(f"Done: {frontend_response.totalQuestions} questions in {elapsed}s")
         return frontend_response
@@ -958,7 +1019,10 @@ async def get_chapters(subject: str = "Science", class_grade: str = "10"):
     try:
         # The resolver's own chapter list (paged, no 1000-row cap, cached), one name per chapter.
         choices = await run_in_threadpool(chapter_choices, subject, class_grade)
-        chapters = sorted(c["name"] for c in choices)
+        if maths_syllabus.is_synced_maths_class(subject, class_grade):
+            chapters = [c["name"] for c in choices]
+        else:
+            chapters = sorted(c["name"] for c in choices)
 
         groups_dict = {}
         if any(c["book"] and c["chapter_type"] for c in choices):
@@ -1012,10 +1076,14 @@ async def get_chapters(subject: str = "Science", class_grade: str = "10"):
 # ═══════════════════════════════════════════════════════════════════════
 
 def _apply_ncert_subject_filter(query, subject: str):
-    """Filter ncert_questions strictly so 'Science' never collides with 'Political Science'."""
+    """Filter ncert_questions strictly so 'Science' never collides with 'Political Science' and Maths never hits Applied Maths."""
     sub_clean = (subject or "").strip().lower()
     if sub_clean == "science":
         return query.eq("subject", "Science")
+    elif sub_clean in ("mathematics", "maths", "math"):
+        return query.in_("subject", ["Mathematics", "Maths", "Math"])
+    elif sub_clean in ("applied mathematics", "applied maths", "applied math"):
+        return query.in_("subject", ["Applied Mathematics", "Applied Maths"])
     elif sub_clean in ("physics", "physics-i", "physics-ii"):
         return query.in_("subject", ["Physics", "Physics-I", "Physics-II"])
     elif sub_clean in ("chemistry", "chemistry-i", "chemistry-ii"):
@@ -1030,6 +1098,10 @@ def _get_subject_sql_clause(subject: str) -> tuple[str, list]:
     sub_clean = (subject or "").strip().lower()
     if sub_clean == "science":
         return "LOWER(subject) = 'science'", []
+    elif sub_clean in ("mathematics", "maths", "math"):
+        return "LOWER(subject) IN ('mathematics', 'maths', 'math')", []
+    elif sub_clean in ("applied mathematics", "applied maths", "applied math"):
+        return "LOWER(subject) IN ('applied mathematics', 'applied maths')", []
     elif sub_clean in ("physics", "physics-i", "physics-ii"):
         return "LOWER(subject) IN ('physics', 'physics-i', 'physics-ii')", []
     elif sub_clean in ("chemistry", "chemistry-i", "chemistry-ii"):
@@ -1154,7 +1226,13 @@ async def _ncert_questions_impl(
         if chapter:
             # Exact match: the builder sends the chapter name from /ncert-question-stats. ILIKE '%x%'
             # pulled "Areas Related to Circles" into "Circles", and sanitize_like broke "Introduction_2".
-            query = query.eq("chapter", chapter.strip()[:200])
+            # For synced Maths (10/11/12), also resolve canonical/legacy aliases to the stored DB chapter name.
+            query_chapter = chapter.strip()[:200]
+            if maths_syllabus.is_synced_maths_class(subject, class_grade):
+                sym = maths_syllabus.resolve_maths_chapter(class_grade, query_chapter, include_formative=True)
+                if sym.resolved and sym.db_chapter:
+                    query_chapter = sym.db_chapter
+            query = query.eq("chapter", query_chapter)
         if question_type and question_type.lower() != "all":
             safe_qtype = sanitize_like(question_type, max_length=30)
             query = query.eq("question_type", safe_qtype.lower())
@@ -1280,11 +1358,52 @@ async def generate(request: TestGenerationRequest, user: AuthUser = Depends(requ
     rsv = None
     try:
         rsv = reserve(user.id, ACTION_PAPER, idempotency_key)
+        request.subject = _resolve_subject(request.subject)
+        is_synced_maths = maths_syllabus.is_synced_maths_class(request.subject, request.class_grade)
+        if is_synced_maths:
+            for ch in request.chapters:
+                if not (ch.chapter or "").strip():
+                    raise ValueError("Chapter name cannot be empty.")
+                for st in [ch.topic, *(ch.subtopics or [])]:
+                    if st:
+                        ok_sub, sub_err = maths_syllabus.validate_subtopic_selection(
+                            request.class_grade,
+                            ch.chapter,
+                            st,
+                            include_formative=getattr(request, "include_formative", False),
+                            include_out_of_syllabus=getattr(request, "include_out_of_syllabus", False),
+                        )
+                        if not ok_sub:
+                            raise ValueError(sub_err)
+                sym = maths_syllabus.resolve_maths_chapter(
+                    request.class_grade,
+                    ch.chapter,
+                    include_formative=getattr(request, "include_formative", False),
+                )
+                if sym.resolved and sym.canonical_name:
+                    ch.chapter = sym.canonical_name
+                    if not ch.topic and sym.focus_topic_hint:
+                        ch.topic = sym.focus_topic_hint
+                        ch.subtopics = [sym.focus_topic_hint]
         chapters = [ch.chapter for ch in request.chapters]
         topics = [ch.topic for ch in request.chapters if ch.topic]
         if not topics:
             topics = chapters
-        context_chunks = retrieve_context(chapters, topics, request.subject, request.class_grade, seed=idempotency_key)
+        if is_synced_maths:
+            rag_warnings: List[str] = []
+            context_chunks = retrieve_context(
+                chapters,
+                topics,
+                request.subject,
+                request.class_grade,
+                seed=idempotency_key,
+                include_formative=getattr(request, "include_formative", False),
+                warnings_out=rag_warnings,
+            )
+            if rag_warnings:
+                logger.warning("Maths RAG warnings: %s", "; ".join(rag_warnings))
+        else:
+            context_chunks = retrieve_context(chapters, topics, request.subject, request.class_grade, seed=idempotency_key)
         result = generate_test(request, context_chunks)
         consume(rsv)
         return result

@@ -19,10 +19,11 @@ import random
 import re
 import threading
 import time
-from typing import List, Dict, Set, Tuple
+from typing import Dict, List, Optional, Set, Tuple
 
 from app.core.config import settings
 from app.core.database import get_supabase
+from app.services import maths_syllabus
 
 logger = logging.getLogger(__name__)
 
@@ -44,17 +45,33 @@ def _escape_ilike(value: str) -> str:
     return value.replace("%", r"\%").replace("_", r"\_")
 
 
-_CHAPTER_PREFIX_RE = re.compile(r"^(?:chapter|ch|unit|lesson)\.?\s*\d+\s*[:.\-–—)]*\s*", re.I)
+def _apply_subject_filter(query, subject: str):
+    """Filter ncert_chunks.subject without letting 'Mathematics' match 'Applied Mathematics'."""
+    if maths_syllabus.is_maths_subject(subject):
+        return query.in_("subject", ["Mathematics", "Maths", "Math"])
+    if maths_syllabus.is_applied_maths_subject(subject):
+        return query.eq("subject", "Applied Mathematics")
+    return query.ilike("subject", f"%{_escape_ilike(subject)}%")
+
+
+_CHAPTER_PREFIX_RE = re.compile(
+    r"^(?:chapter|ch|unit|lesson|अध्याय|पाठ)[\s.\-_]*(?:\d+|(?=[ivxlcdm]+\b)[ivxlcdm]+)[\s:.\-–—)]*",
+    re.I,
+)
 
 
 def normalize_chapter_key(name) -> str:
-    """Comparison key for a chapter name: lowercase, '&' -> 'and', a leading "Chapter 3:" style prefix removed,
-    punctuation removed, whitespace collapsed. Two names are the same chapter only if their keys are EQUAL
-    (never 'one contains the other': 'Circles' is not 'Areas Related to Circles')."""
-    text = (name or "").strip().lower().replace("&", " and ")
+    """Comparison key for a chapter name: normalizes unicode/zero-width chars/smart quotes/dashes/Devanagari
+    digits, lowercase, '&' -> 'and', leading 'Chapter 3:' / 'Ch-5' / 'Chapter IV' stripped, punctuation
+    removed, whitespace collapsed. Two names are the same chapter only if their keys are EQUAL."""
+    cleaned = maths_syllabus.clean_unicode_text(name or "")
+    text = cleaned.lower().replace("&", " and ")
     stripped = _CHAPTER_PREFIX_RE.sub("", text)
-    text = stripped if re.search(r"\w", stripped) else text      # a chapter literally named "Chapter 3" keeps its name
-    text = re.sub(r"[^\w\s]|_", " ", text)
+    text = stripped if re.search(r"[\w\u0900-\u097f]", stripped) else text      # literal "Chapter 3" keeps its name
+    stripped2 = re.sub(r"^\d{1,2}\s*[.)\-–—:\s]+", "", text)
+    if re.search(r"[\w\u0900-\u097f]", stripped2):
+        text = stripped2
+    text = re.sub(r"[.,:;!?()\[\]{}'\"`/\\\-_]+", " ", text)
     return re.sub(r"\s+", " ", text).strip()
 
 
@@ -64,20 +81,31 @@ class ChapterContextMissing(ValueError):
     text. `suggestions` = {requested name: up to 3 closest chapter names}. Subclass of ValueError so a caller that only
     knows ValueError still answers with a client error, not a 500."""
 
-    def __init__(self, chapters, subject="", class_grade="", suggestions=None):
+    def __init__(self, chapters, subject="", class_grade="", suggestions=None, reasons=None):
         self.chapters = list(dict.fromkeys(chapters))
         self.subject = subject
         self.class_grade = str(class_grade or "")
         self.suggestions = {c: list((suggestions or {}).get(c) or []) for c in self.chapters if (suggestions or {}).get(c)}
+        self.reasons = {c: str((reasons or {}).get(c)) for c in self.chapters if (reasons or {}).get(c)}
         hints = "".join(f" '{c}': did you mean {', '.join(s)}?" for c, s in self.suggestions.items())
+        reason_notes = "".join(f" ({c}: {r})" for c, r in self.reasons.items())
         super().__init__(
-            "No source text is available for: " + ", ".join(self.chapters) + "." + hints
+            "No source text is available for: " + ", ".join(self.chapters) + "." + hints + reason_notes
             + " Remove these chapters from the paper or contact support."
         )
 
     def to_body(self) -> dict:
-        return {"detail": str(self), "code": "chapter_source_missing", "missing_chapters": self.chapters,
-                "suggestions": self.suggestions, "subject": self.subject, "class_grade": self.class_grade}
+        body = {
+            "detail": str(self),
+            "code": "chapter_source_missing",
+            "missing_chapters": self.chapters,
+            "suggestions": self.suggestions,
+            "subject": self.subject,
+            "class_grade": self.class_grade,
+        }
+        if self.reasons:
+            body["reasons"] = self.reasons
+        return body
 
 
 # Chapters written without NCERT source text (English Grammar / Writing Skills): never an error.
@@ -129,7 +157,9 @@ _CHAPTER_COLUMNS = "chapter, chapter_order, book, chapter_type"
 
 
 def _cache_key(subject, class_grade):
-    return ((subject or "").strip().lower(), str(class_grade or "").strip())
+    subj = maths_syllabus.canonicalize_subject(subject or "").strip().lower()
+    cls = maths_syllabus.normalize_class_grade(class_grade) or str(class_grade or "").strip()
+    return (subj, cls)
 
 
 def invalidate_chapter_list(subject=None, class_grade=None):
@@ -150,11 +180,12 @@ def _load_chapter_meta(subject, class_grade):
     rows, start = [], 0
     supabase = get_supabase()
     while True:
+        q = _apply_subject_filter(
+            supabase.table("ncert_chunks").select(_CHAPTER_COLUMNS),
+            subject,
+        )
         page = (
-            supabase.table("ncert_chunks")
-            .select(_CHAPTER_COLUMNS)
-            .ilike("subject", f"%{_escape_ilike(subject)}%")
-            .eq("class_grade", str(class_grade))
+            q.eq("class_grade", str(class_grade))
             .order("chapter_order").order("chapter").order("id")
             .range(start, start + _CHAPTER_PAGE - 1)
             .execute()
@@ -208,12 +239,22 @@ def chapter_choices(subject, class_grade):
     endpoint can answer ok: false."""
     meta = _chapter_meta(subject, class_grade, raise_errors=True)
     by_name = {m["chapter"]: m for m in meta}
+    order_map = (
+        maths_syllabus.get_chapter_order_map(class_grade)
+        if maths_syllabus.is_synced_maths_class(subject, class_grade)
+        else {}
+    )
     out = []
     for key, names in _by_key([m["chapter"] for m in meta]).items():
         if key in _NON_CONTENT_CHAPTERS:          # back-matter (Answers, Index, ...): not offered
             continue
         m = by_name[_pick_one(names)]
-        out.append({"name": m["chapter"], "order": m["chapter_order"], "book": m["book"], "chapter_type": m["chapter_type"]})
+        order = m["chapter_order"]
+        if order is None and order_map:
+            order = order_map.get(m["chapter"]) or order_map.get(maths_syllabus.normalize_maths_key(m["chapter"]))
+        out.append({"name": m["chapter"], "order": order, "book": m["book"], "chapter_type": m["chapter_type"]})
+    if order_map:
+        out.sort(key=lambda c: (c["order"] is None, c["order"] or 9999, c["name"]))
     return out
 
 
@@ -255,19 +296,35 @@ def chapter_suggestions(requested, db_chapters, limit=3):
     return [s[4] for s in scored[:limit]]
 
 
-def resolve_chapter(requested, db_chapters):
+def resolve_chapter(requested, db_chapters, class_grade=None, subject=None, include_formative=False):
     """One requested name -> (DB chapter name or None, how). Order:
       a. exact: the same string, else the same normalized key (normalize_chapter_key, as _ch_match uses);
-      b. unique: the request's content words all occur in exactly ONE chapter name, or exactly one chapter name starts
+      b. canonical CBSE Maths alias resolution (Class 10/11/12) scoped strictly to `class_grade` when provided;
+      c. unique: the request's content words all occur in exactly ONE chapter name, or exactly one chapter name starts
          with the request (the union must be ONE chapter: 'Circle' fits 'Circles' and 'Areas Related to Circles'
          -> no guess);
-      c. None (the caller answers 422 with chapter_suggestions)."""
+      d. None (the caller answers 422 with chapter_suggestions)."""
     if requested in db_chapters:
         return requested, "exact"
     groups = _by_key(db_chapters)
     rk = normalize_chapter_key(requested)
     if rk in groups:
         return _pick_one(groups[rk]), "exact"
+
+    if subject and class_grade and maths_syllabus.is_synced_maths_class(subject, class_grade):
+        sym = maths_syllabus.resolve_maths_chapter(class_grade, requested, include_formative=include_formative)
+        if not sym.resolved and sym.error_code in ("removed_from_syllabus", "formative_only_excluded"):
+            return None, sym.error_code
+        if sym.resolved:
+            if not sym.has_ncert_chunks:
+                return None, "no_ncert_chunks"
+            if sym.db_chapter:
+                if sym.db_chapter in db_chapters:
+                    return sym.db_chapter, "syllabus_alias"
+                dbk = normalize_chapter_key(sym.db_chapter)
+                if dbk in groups:
+                    return _pick_one(groups[dbk]), "syllabus_alias"
+
     rs = _content_stems(requested)
     if not rk or not rs:
         return None, "none"
@@ -277,7 +334,18 @@ def resolve_chapter(requested, db_chapters):
     return None, ("ambiguous" if hits else "none")
 
 
-def _resolve_chapters(requested_chapters, subject, class_grade, mapping_out=None, unresolved_out=None):
+def _resolve_chapters(
+    requested_chapters,
+    subject,
+    class_grade,
+    mapping_out=None,
+    unresolved_out=None,
+    include_formative: bool = False,
+    allow_same_unit_fallback: bool = False,
+    warnings_out: Optional[List[str]] = None,
+    reasons_out: Optional[Dict[str, str]] = None,
+    focus_hints_out: Optional[Dict[str, str]] = None,
+):
     """Requested names -> DB chapter names (resolve_chapter for each). A name that does not resolve is left out and,
     with its 3 closest chapter names, put in `unresolved_out`; retrieve_context then answers 422
     chapter_source_missing. Never guesses a neighbouring chapter ('Circles' is never 'Areas Related to Circles')."""
@@ -288,30 +356,87 @@ def _resolve_chapters(requested_chapters, subject, class_grade, mapping_out=None
             mapping_out.update({c: c for c in requested_chapters})
         return list(requested_chapters)
 
+    is_maths = maths_syllabus.is_synced_maths_class(subject, class_grade)
+    db_groups = _by_key(db_chapters)
     matched: List[str] = []
+
     for req_ch in requested_chapters:
-        db_actual, how = resolve_chapter(req_ch, db_chapters)
+        sym = (
+            maths_syllabus.resolve_maths_chapter(class_grade, req_ch, include_formative=include_formative)
+            if is_maths
+            else None
+        )
+        db_actual, how = resolve_chapter(
+            req_ch,
+            db_chapters,
+            class_grade=class_grade,
+            subject=subject,
+            include_formative=include_formative,
+        )
+
+        # Valid syllabus chapter (summative or explicitly opted-in formative) with 0 DB chunks:
+        # fall back strictly within same class & unit with explicit warning; never cross-class, never silent fabricate.
+        if db_actual is None and allow_same_unit_fallback and is_maths and sym and sym.resolved:
+            siblings = maths_syllabus.get_same_unit_siblings(class_grade, sym.canonical_id or req_ch)
+            sibling_match = None
+            for sib in siblings:
+                if sib in db_chapters:
+                    sibling_match = sib
+                    break
+                sk = normalize_chapter_key(sib)
+                if sk in db_groups:
+                    sibling_match = _pick_one(db_groups[sk])
+                    break
+            if sibling_match:
+                msg = (
+                    f"No direct NCERT chunks found for '{sym.canonical_name}' in Class {class_grade}; "
+                    f"falling back strictly within same class and unit ({sym.unit_name}) to '{sibling_match}'. "
+                    "Do not fabricate unindexed proofs — review generated items carefully."
+                )
+                logger.warning(msg)
+                if warnings_out is not None:
+                    warnings_out.append(msg)
+                matched.append(sibling_match)
+                if mapping_out is not None:
+                    mapping_out[req_ch] = sibling_match
+                continue
+            msg = (
+                f"No NCERT chunks found for '{sym.canonical_name}' or any sibling in Class {class_grade} "
+                f"Unit '{sym.unit_name}'."
+            )
+            if warnings_out is not None:
+                warnings_out.append(msg)
+            if reasons_out is not None:
+                reasons_out[req_ch] = msg
+
         if db_actual is None:
             sug = chapter_suggestions(req_ch, db_chapters)
             logger.warning(f"Chapter '{req_ch}' ({subject} class {class_grade}) not resolved ({how}); closest: {sug}")
             if unresolved_out is not None:
                 unresolved_out[req_ch] = sug
+            if reasons_out is not None and sym and sym.error_detail:
+                reasons_out[req_ch] = sym.error_detail
             continue
+
         if how != "exact":
             logger.info(f"Chapter '{req_ch}' resolved to '{db_actual}' ({how} match)")
+        if sym and sym.focus_topic_hint and focus_hints_out is not None:
+            focus_hints_out[req_ch] = sym.focus_topic_hint
         matched.append(db_actual)
         if mapping_out is not None:
             mapping_out[req_ch] = db_actual
     return matched
 
 
-def lookup_chapter(requested, subject, class_grade):
+def lookup_chapter(requested, subject, class_grade, include_formative: bool = False):
     """For callers with free-text names (WhatsApp, agent): {"chapter": DB name or None, "suggestions": [...],
-    "how": exact|unique|ambiguous|none|db_unavailable}."""
+    "how": exact|syllabus_alias|unique|ambiguous|none|db_unavailable|removed_from_syllabus|formative_only_excluded}."""
     db_chapters = _chapter_list(subject, class_grade)
     if not db_chapters:
         return {"chapter": requested, "suggestions": [], "how": "db_unavailable"}
-    name, how = resolve_chapter(requested, db_chapters)
+    name, how = resolve_chapter(
+        requested, db_chapters, class_grade=class_grade, subject=subject, include_formative=include_formative
+    )
     return {"chapter": name, "suggestions": [] if name else chapter_suggestions(requested, db_chapters), "how": how}
 
 
@@ -333,13 +458,10 @@ _CHUNK_COLUMNS = "id, chapter, subject, class_grade, content"
 
 
 def _fetch_chapter_rows(supabase, subject, class_grade, ch_name, fetch_limit):
-    query = (
-        supabase.table("ncert_chunks")
-        .select(_CHUNK_COLUMNS)
-        .ilike("subject", f"%{_escape_ilike(subject)}%")
-        .eq("class_grade", str(class_grade))
-        .eq("chapter", ch_name)
-    )
+    query = _apply_subject_filter(
+        supabase.table("ncert_chunks").select(_CHUNK_COLUMNS),
+        subject,
+    ).eq("class_grade", str(class_grade)).eq("chapter", ch_name)
     # Deterministic reading order. ncert_chunks has no chunk-index column (chapter_order is the CHAPTER's place in
     # the book), so `id` (insertion order = order of the book text) is the chunk order.
     rows = query.order("id").limit(fetch_limit).execute().data or []
@@ -445,6 +567,45 @@ def build_context_pieces(chunks, per_chunk=None):
     return pieces
 
 
+_TOPIC_QUERY_STOPWORDS = {
+    "and", "or", "the", "of", "in", "a", "an", "to", "for", "with", "on", "at", "by", "from",
+    "its", "it", "is", "are", "be", "between", "using", "only", "simple", "problems", "methods",
+    "find", "finding", "given", "any", "two", "one", "real", "life", "day",
+}
+
+
+def _extract_keyword_tokens(keywords) -> List[str]:
+    """Keep short phrases verbatim AND extract content terms from longer (>4 word) subtopics."""
+    seen: Set[str] = set()
+    clean_kws: List[str] = []
+    for keyword in (keywords or [])[:16]:
+        kw = maths_syllabus.clean_unicode_text(keyword or "").strip()
+        if len(kw) < 3:
+            continue
+        words = kw.split()
+        if len(words) <= 4:
+            if kw.lower() not in seen:
+                seen.add(kw.lower())
+                clean_kws.append(kw)
+        else:
+            content_tokens = [
+                re.sub(r"^[^\w]+|[^\w]+$", "", w)
+                for w in words
+                if w.lower() not in _TOPIC_QUERY_STOPWORDS
+            ]
+            content_tokens = [w for w in content_tokens if len(w) >= 3]
+            if len(content_tokens) >= 2:
+                bigram = f"{content_tokens[0]} {content_tokens[1]}"
+                if bigram.lower() not in seen:
+                    seen.add(bigram.lower())
+                    clean_kws.append(bigram)
+            for tok in content_tokens[:5]:
+                if tok.lower() not in seen:
+                    seen.add(tok.lower())
+                    clean_kws.append(tok)
+    return clean_kws
+
+
 def keyword_search(keywords, subject, class_grade, chapters, limit=10, num_chapters=None, seed=""):
     """
     Search NCERT chunks. Two modes, BOTH per chapter (a chapter never gets another chapter's chunks):
@@ -461,12 +622,7 @@ def keyword_search(keywords, subject, class_grade, chapters, limit=10, num_chapt
         results: List[Dict] = []
         seen_ids: Set = set()
 
-        clean_kws = []
-        for keyword in (keywords or [])[:8]:
-            kw = (keyword or "").strip()
-            if len(kw) < 3 or len(kw.split()) > 4:
-                continue
-            clean_kws.append(kw)
+        clean_kws = _extract_keyword_tokens(keywords)
 
         if chapters:
             distinct = list(dict.fromkeys(chapters))
@@ -504,13 +660,10 @@ def keyword_search(keywords, subject, class_grade, chapters, limit=10, num_chapt
         if not clean_kws:
             return []
         for kw in clean_kws:
-            query = (
-                supabase.table("ncert_chunks")
-                .select(_CHUNK_COLUMNS)
-                .ilike("content", f"%{_escape_ilike(kw)}%")
-                .ilike("subject", f"%{_escape_ilike(subject)}%")
-                .eq("class_grade", str(class_grade))
-            )
+            query = _apply_subject_filter(
+                supabase.table("ncert_chunks").select(_CHUNK_COLUMNS).ilike("content", f"%{_escape_ilike(kw)}%"),
+                subject,
+            ).eq("class_grade", str(class_grade))
             for row in query.limit(limit).execute().data or []:
                 if row["id"] not in seen_ids:
                     row["similarity"] = 0.6
@@ -523,11 +676,22 @@ def keyword_search(keywords, subject, class_grade, chapters, limit=10, num_chapt
         return []
 
 
-def retrieve_context(chapters, topics, subject, class_grade, max_chunks=20, seed=None):
+def retrieve_context(
+    chapters,
+    topics,
+    subject,
+    class_grade,
+    max_chunks=20,
+    seed=None,
+    include_formative: bool = False,
+    include_out_of_syllabus: bool = False,
+    warnings_out: Optional[List[str]] = None,
+    focus_hints_out: Optional[Dict[str, str]] = None,
+):
     """
     Retrieval pipeline:
-      1. Resolve chapter names against DB
-      2. Build keywords ONLY from real topics
+      1. Resolve chapter names against DB (with canonical CBSE Maths alias resolution & same-unit fallback on 0 DB rows)
+      2. Build keywords ONLY from real topics (without truncating >4-word subtopics)
       3. Per chapter: its keyword chunks, or (no topics / no hit) stride sampling of ITS OWN chunks
       4. Return the pool; every chunk is tagged with the requested chapter name(s) it was fetched for
          (`request_chapters`) so prompts take only their own chapter's chunks.
@@ -537,11 +701,34 @@ def retrieve_context(chapters, topics, subject, class_grade, max_chunks=20, seed
     seed = str(seed) if seed else os.urandom(8).hex()
     mapping: Dict[str, str] = {}
     unresolved: Dict[str, List[str]] = {}
-    resolved_chapters = _resolve_chapters(chapters, subject, class_grade, mapping_out=mapping, unresolved_out=unresolved)
+    reasons: Dict[str, str] = {}
+    local_warnings: List[str] = []
+    hints: Dict[str, str] = {}
+
+    resolved_chapters = _resolve_chapters(
+        chapters,
+        subject,
+        class_grade,
+        mapping_out=mapping,
+        unresolved_out=unresolved,
+        include_formative=include_formative,
+        allow_same_unit_fallback=maths_syllabus.is_synced_maths_class(subject, class_grade),
+        warnings_out=local_warnings,
+        reasons_out=reasons,
+        focus_hints_out=hints,
+    )
+    if warnings_out is not None:
+        warnings_out.extend(local_warnings)
+    if focus_hints_out is not None:
+        focus_hints_out.update(hints)
+
     missing = [c for c in unresolved if not is_sourceless_chapter(subject, c)]
     if missing:
         logger.error(f"Chapters not found for {subject} class {class_grade}: {missing}; no LLM call was made")
-        raise ChapterContextMissing(missing, subject, class_grade, suggestions=unresolved)
+        err = ChapterContextMissing(missing, subject, class_grade, suggestions=unresolved)
+        if reasons:
+            err.reasons = reasons
+        raise err
     if resolved_chapters != chapters:
         logger.info(f"Chapter resolution: {chapters} -> {resolved_chapters}")
 
@@ -552,12 +739,12 @@ def retrieve_context(chapters, topics, subject, class_grade, max_chunks=20, seed
     max_chunks = max(max_chunks, _PER_CHAPTER_MIN_QUOTA * len(distinct_chapters))
 
     real_topics: List[str] = []
-    for t in topics or []:
+    for t in list(topics or []) + list(hints.values()):
         if not t:
             continue
         if t in chapters or t in resolved_chapters:
             continue
-        for part in t.split(","):
+        for part in str(t).split(","):
             word = part.strip()
             if len(word) >= 3:
                 real_topics.append(word)
@@ -583,6 +770,11 @@ def retrieve_context(chapters, topics, subject, class_grade, max_chunks=20, seed
         requested_by_resolved.setdefault(res_name, []).append(req_name)
     for row in final:
         row["request_chapters"] = requested_by_resolved.get(row.get("chapter"), [])
+        if len(row.get("content") or "") < _MIN_USABLE_CHUNK_CHARS and warnings_out is not None:
+            ch_lbl = row.get("chapter") or "unknown"
+            msg = f"Low chunk coverage in DB for '{ch_lbl}' (Class {class_grade})."
+            if msg not in warnings_out:
+                warnings_out.append(msg)
 
     chapter_set = set(r.get("chapter", "?") for r in final)
     logger.info(f"Final: {len(final)} chunks from {len(chapter_set)} chapters")

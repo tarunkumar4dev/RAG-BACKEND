@@ -38,6 +38,7 @@ from datetime import date, datetime, timedelta, timezone
 from urllib.request import urlopen, Request
 from urllib.error import URLError, HTTPError
 
+from xml.sax.saxutils import escape as _xml_escape
 from app.services.accountancy_parser import build_question_segments, infer_table_meta
 
 
@@ -94,6 +95,11 @@ def _wrap_devanagari(text: str) -> str:
     if last < len(text):
         parts.append(text[last:])
     return "".join(parts)
+
+
+def _esc(text) -> str:
+    """Plain text (institute name, title, topic, ...) made safe and Devanagari-wrapped for ReportLab markup."""
+    return _wrap_devanagari(_xml_escape(str(text or "")))
 
 
 def _is_or_q(q) -> bool:
@@ -1787,9 +1793,12 @@ def generate_pdf(
     total_marks = _paper_marks(questions)
 
     title_block = [
-        Paragraph(f"<b>{exam_title}</b>", styles['SchoolName']),
-        Paragraph(f"{board} Board | Class {class_grade} | {subject}", styles['ExamMeta']),
+        Paragraph(f"<b>{_esc(exam_title)}</b>", styles['SchoolName']),
+        Paragraph(f"{_esc(board)} Board | Class {_esc(class_grade)} | {_esc(subject)}", styles['ExamMeta']),
     ]
+    topic_txt = str(topic or "").strip()
+    if topic_txt and topic_txt.lower() not in str(exam_title or "").lower():
+        title_block.append(Paragraph(f"<i>Topic: {_esc(topic_txt)}</i>", styles['ExamMeta']))
     info_block = [
         Paragraph(f"Date: {display_date}", styles['ExamMeta']),
         Paragraph(f"Total Marks: {total_marks}", styles['ExamMeta']),
@@ -2194,6 +2203,16 @@ def generate_docx(
     r.font.size = Pt(11)
     r.font.color.rgb = _rgb(tpl['secondary'])
     r.font.name = tpl['docx_font']
+
+    topic_txt = str(topic or "").strip()
+    if topic_txt and topic_txt.lower() not in str(exam_title or "").lower():
+        tp = header_container.add_paragraph()
+        tp.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        tr = tp.add_run(f"Topic: {topic_txt}")
+        tr.italic = True
+        tr.font.size = Pt(10)
+        tr.font.color.rgb = _rgb(tpl['muted'])
+        tr.font.name = tpl['docx_font']
 
     total_marks = _paper_marks(questions)
 
@@ -2649,15 +2668,15 @@ def _generate_pdf_institute(
             logger.warning(f"Institute logo failed: {e}")
 
     header_name = (institute_name or "").strip() or (exam_title or "Test Paper")
-    story.append(Paragraph(header_name, styles["InstName"]))
+    story.append(Paragraph(_esc(header_name), styles["InstName"]))
 
     # If both institute + exam title given and they differ, show exam title too
     if institute_name and exam_title and exam_title.strip() and exam_title.strip().lower() != header_name.strip().lower():
-        story.append(Paragraph(exam_title.strip(), styles["InstExam"]))
+        story.append(Paragraph(_esc(exam_title.strip()), styles["InstExam"]))
 
-    story.append(Paragraph(f"Class {class_grade} &nbsp;•&nbsp; {subject} &nbsp;•&nbsp; {board}", styles["InstClass"]))
+    story.append(Paragraph(f"Class {_esc(class_grade)} &nbsp;•&nbsp; {_esc(subject)} &nbsp;•&nbsp; {_esc(board)}", styles["InstClass"]))
     if topic and str(topic).strip():
-        story.append(Paragraph(f"<i>Topic: {str(topic).strip()}</i>", styles["InstTopic"]))
+        story.append(Paragraph(f"<i>Topic: {_esc(str(topic).strip())}</i>", styles["InstTopic"]))
 
     story.append(Spacer(1, 5))
     story.append(_institute_multicolor_rule_pdf(W, tpl))
@@ -2665,7 +2684,7 @@ def _generate_pdf_institute(
 
     # ── Meta row (Teacher | Max Marks / Time / Date) ────────────────
     teacher_disp = (teacher_name or "").strip() or "______________"
-    left_lines = [f"<b>Teacher:</b> {teacher_disp}"]
+    left_lines = [f"<b>Teacher:</b> {_esc(teacher_disp)}"]
     right_lines = [f"<b>Max Marks:</b> {total_marks}"]
     if duration and str(duration).strip():
         right_lines.append(f"<b>Time:</b> {str(duration).strip()}")
@@ -3393,11 +3412,13 @@ def generate_answer_key_pdf(
             logger.warning(f"AK logo failed: {e}")
 
     header_name = (institute_name or "").strip() or (exam_title or "Test Paper")
-    story.append(Paragraph(header_name, styles["AkInstName"]))
+    story.append(Paragraph(_esc(header_name), styles["AkInstName"]))
     if institute_name and exam_title and exam_title.strip() and exam_title.strip().lower() != header_name.strip().lower():
-        story.append(Paragraph(exam_title.strip(), styles["AkExam"]))
+        story.append(Paragraph(_esc(exam_title.strip()), styles["AkExam"]))
 
-    story.append(Paragraph(f"Class {class_grade} &nbsp;•&nbsp; {subject} &nbsp;•&nbsp; {board}", styles["AkClass"]))
+    story.append(Paragraph(f"Class {_esc(class_grade)} &nbsp;•&nbsp; {_esc(subject)} &nbsp;•&nbsp; {_esc(board)}", styles["AkClass"]))
+    if topic and str(topic).strip():
+        story.append(Paragraph(f"<i>Topic: {_esc(str(topic).strip())}</i>", styles["AkClass"]))
 
     story.append(Spacer(1, 5))
     story.append(_institute_multicolor_rule_pdf(W, tpl))
@@ -3988,7 +4009,7 @@ def _build_cbse_answer_key_elements(
     ))
     class_num = re.sub(r'[^0-9]', '', str(class_grade)) or class_grade
     elements.append(Paragraph(
-        f"Class {class_num} {subject.title()} — Test Paper: {exam_title}",
+        f"Class {_esc(class_num)} {_esc(subject.title())} — Test Paper: {_esc(exam_title)}",
         styles["AkSubTitle"],
     ))
     elements.append(Spacer(1, 3))
@@ -4129,7 +4150,6 @@ def _generate_pdf_cbse_answer_key(
 # The paper, its DOCX twin and both answer keys number questions from one plan
 # (_cbse_paper_plan), so the numbers always agree.
 
-from xml.sax.saxutils import escape as _xml_escape
 from reportlab.pdfgen import canvas as _rl_canvas
 from reportlab.platypus import Flowable as _RLFlowable
 
@@ -4154,11 +4174,6 @@ _CBSE_SECTION_KIND = {
     "E": ("a case-based / source-based unit of assessment", "case-based / source-based units of assessment"),
 }
 _NUM_WORDS = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six"}
-
-
-def _esc(text) -> str:
-    """Plain text (institute name, title, ...) made safe for ReportLab paragraph markup."""
-    return _wrap_devanagari(_xml_escape(str(text or "")))
 
 
 def _class_roman(class_grade) -> str:

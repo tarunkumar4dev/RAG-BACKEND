@@ -143,6 +143,10 @@ class TestGenerationRequest(BaseModel):
 
     teacher_id: str
 
+    course: Optional[str] = None  # Class X: "041" (Standard) | "241" (Basic)
+    include_formative: bool = False
+    include_out_of_syllabus: bool = False
+
     iteration: int = Field(default=0, ge=0)
     previous_test_id: Optional[str] = None
     teacher_feedback: Optional[str] = None

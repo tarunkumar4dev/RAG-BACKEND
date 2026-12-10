@@ -32,7 +32,7 @@ from google import genai
 from google.genai import types as genai_types
 
 from app.core.config import settings
-from app.services import dedup_gate
+from app.services import dedup_gate, maths_syllabus
 from app.services.rag_service import (
     ChapterContextMissing, build_context_pieces, chapters_without_context, chunks_for_chapter, is_sourceless_chapter,
     normalize_chapter_key,
@@ -318,9 +318,12 @@ The answer MUST include an "answer_table" with:
 }
 
 STATISTICS_CHAPTERS = {"statistics", "data handling", "data analysis"}
+# Multi-word / unambiguous Statistics phrases so 'Arithmetic Mean', 'Geometrical meaning of zeros',
+# or 'Lagrange Mean Value Theorem' NEVER hijack non-Statistics chapters.
 STATISTICS_TOPIC_KEYWORDS = {
-    "frequency", "mean", "median", "mode", "histogram", "ogive", "cumulative",
-    "class interval", "grouped data", "frequency distribution", "frequency polygon",
+    "frequency distribution", "grouped data", "cumulative frequency", "class interval",
+    "frequency polygon", "mean of grouped data", "median of grouped data", "mode of grouped data",
+    "step deviation", "assumed mean", "mean deviation", "standard deviation",
 }
 TABLE_REQUIRED_TRIGGERS = (
     "following table", "following frequency distribution", "following frequency",
@@ -532,13 +535,14 @@ Return ONLY valid JSON:
 
 
 def _is_statistics_question(chapter_name: str, topic: Optional[str] = None) -> bool:
-    ch_lower = (chapter_name or "").lower().strip()
-    for stat_ch in STATISTICS_CHAPTERS:
-        if stat_ch in ch_lower:
-            return True
-    combined = f"{ch_lower} {(topic or '').lower()}"
+    ch_norm = normalize_chapter_key(chapter_name or "")
+    if ch_norm in STATISTICS_CHAPTERS:
+        return True
+    topic_norm = re.sub(r"\s+", " ", (topic or "").lower()).strip()
+    if not topic_norm:
+        return False
     for kw in STATISTICS_TOPIC_KEYWORDS:
-        if kw in combined:
+        if re.search(r"(?<![a-z])" + re.escape(kw) + r"(?![a-z])", topic_norm):
             return True
     return False
 
@@ -733,21 +737,18 @@ STATISTICS_TABLE_TYPES = {
     "mean": {"type": "frequency_distribution", "headers": ["Class Interval", "Frequency"], "caption": "Marks scored by 50 students"},
     "median": {"type": "cumulative_frequency", "headers": ["Class Interval", "Frequency", "Cumulative Frequency"], "caption": "Cumulative frequency table"},
     "mode": {"type": "frequency_distribution", "headers": ["Class Interval", "Frequency"], "caption": "Frequency distribution table"},
-    "ogive": {"type": "cumulative_frequency", "headers": ["Class Interval", "Cumulative Frequency"], "caption": "Cumulative frequency distribution for ogive"},
-    "histogram": {"type": "frequency_distribution", "headers": ["Class Interval", "Frequency"], "caption": "Frequency distribution for histogram"},
+    "dispersion": {"type": "frequency_distribution", "headers": ["Class Interval", "Frequency"], "caption": "Grouped frequency distribution for variance and mean deviation"},
 }
 
 
 def _detect_statistics_subtopic(topic: Optional[str]) -> str:
     topic_lower = (topic or "").lower()
+    if any(k in topic_lower for k in ("variance", "standard deviation", "mean deviation")):
+        return "dispersion"
     if "median" in topic_lower:
         return "median"
     if "mode" in topic_lower:
         return "mode"
-    if "ogive" in topic_lower:
-        return "ogive"
-    if "histogram" in topic_lower:
-        return "histogram"
     return "mean"
 
 
@@ -798,6 +799,7 @@ def _build_statistics_prompt(chapter, request, context_chunks, count, section_ke
     tbl_type = stat_spec["type"]
     tbl_headers = json.dumps(stat_spec["headers"])
     tbl_caption = stat_spec["caption"]
+    maths_block = _maths_syllabus_prompt_block(chapter, request)
 
     section_ctx = ""
     if section_key and section_info:
@@ -849,6 +851,7 @@ specializing in Statistics and Data-handling questions.
 {section_ctx}
 Chapter: {chapter.chapter}
 Difficulty: {DIFF_INST.get(diff_val, DIFF_INST["medium"])}
+{maths_block}
 
 {template_instruction}
 
@@ -1135,6 +1138,59 @@ def _fix_modifier_letters(text: str) -> str:
     return result
 
 
+def _maths_syllabus_prompt_block(chapter, request) -> str:
+    """Build explicit CBSE 2026-27 scope, subtopic focus, exclusion list, and course typology guidance for Maths."""
+    if not maths_syllabus.is_synced_maths_class(request.subject, request.class_grade):
+        topic = getattr(chapter, "topic", None) or ((getattr(chapter, "subtopics", None) or [None])[0])
+        if topic and normalize_chapter_key(topic) != normalize_chapter_key(chapter.chapter):
+            return f"\nFOCUS TOPIC: Strictly focus on '{topic}'."
+        return ""
+
+    selected_sub = getattr(chapter, "topic", None) or ((getattr(chapter, "subtopics", None) or [None])[0])
+    info = maths_syllabus.get_prompt_syllabus_constraints(
+        request.class_grade,
+        chapter.chapter,
+        course=getattr(request, "course", None),
+        selected_subtopic=selected_sub,
+        include_formative=getattr(request, "include_formative", False),
+        include_out_of_syllabus=getattr(request, "include_out_of_syllabus", False),
+    )
+    if not info:
+        return ""
+
+    class_guard = (
+        "- Stay STRICTLY within Class 10 NCERT & CBSE 2026-27 scope. NEVER introduce higher-class concepts (e.g. no calculus/derivatives/integrals and no Bayes' theorem or Bernoulli trials)."
+        if str(request.class_grade) == "10"
+        else f"- Stay STRICTLY within Class {request.class_grade} NCERT & CBSE 2026-27 scope."
+    )
+    lines = [
+        f"\nCBSE 2026-27 SYLLABUS SCOPE (Class {request.class_grade} Mathematics — {info['unit_name']} / {info['canonical_name']}):",
+        class_guard,
+    ]
+    cp = info.get("course_profile")
+    if cp:
+        desc = cp.get("description") or cp.get("typology_note") or ""
+        lines.append(
+            f"- Paper Profile: {cp['name']} (code {cp['code']})" + (f" — {desc}" if desc else "")
+        )
+    if info.get("has_ncert_chunks") is False:
+        lines.append(
+            "- LOW/ZERO CHUNK GUARD: Only same-unit context is indexed; stick strictly to standard NCERT definitions/statements and never invent unverified theorems."
+        )
+    if info.get("selected_subtopic"):
+        lines.append(
+            f"- SELECTED SUBTOPIC FOCUS: Every question MUST directly test \"{info['selected_subtopic']}\"."
+        )
+    elif info.get("allowed_subtopics"):
+        lines.append("- In-syllabus subtopics to cover: " + "; ".join(info["allowed_subtopics"][:12]))
+    if info.get("excluded_subtopics"):
+        lines.append(
+            "- STRICTLY EXCLUDED (deleted/out-of-syllabus or formative-only — DO NOT ASK): "
+            + "; ".join(info["excluded_subtopics"][:12])
+        )
+    return "\n".join(lines) + "\n"
+
+
 def _build_chapter_prompt(chapter, request, context_chunks, count, section_key=None, section_info=None):
     ch_chunks = _own_chapter_chunks(chapter, request, context_chunks)
 
@@ -1201,6 +1257,7 @@ def _build_chapter_prompt(chapter, request, context_chunks, count, section_key=N
         tmpl = f'{{"questions":[{{"text":"...","format":"{fmt_val}","options":["A) ...","B) ...","C) ...","D) ..."],"correct_answer":"B) exact option","explanation":"...","marks":{chapter.marks_per_question},"difficulty":"{diff_val}","bloom_level":"{bloom_default_val}","chapter":"{chapter.chapter}","topic":"specific topic"{is_or_field}{section_field}}}]}}'
 
     # Pick subject-specific directives
+    maths_block = _maths_syllabus_prompt_block(chapter, request)
     subtopic_list = _get_subtopic_context(chapter.chapter)
     quality_text = CBSE_QUALITY_DIRECTIVES_HUMANITIES.format(subtopic_list=subtopic_list) if subtopic_list else CBSE_QUALITY_DIRECTIVES
 
@@ -1221,7 +1278,7 @@ def _build_chapter_prompt(chapter, request, context_chunks, count, section_key=N
 {section_ctx}
 Chapter: {chapter.chapter}
 Difficulty: {diff_instruction}
-
+{maths_block}
 {quality_text}
 
 {pedagogy}
@@ -2691,18 +2748,26 @@ def _generate_for_chapter(client, chapter, request, context_chunks, models, sect
 
 
 def _distribute_chapters_to_sections(chapters):
-    ch_names = [ch.chapter for ch in chapters]
+    """Distribute CBSE section question counts across selected chapters using a rotating remainder cursor
+    so trailing chapters are never starved of questions or stuck in Section A only."""
+    ch_names = list(dict.fromkeys(ch.chapter for ch in chapters if getattr(ch, "chapter", None)))
     num_chapters = len(ch_names)
     distribution = {}
+    if num_chapters == 0:
+        return {sec_key: [] for sec_key in CBSE_SECTIONS}
+
+    cursor = 0
     for sec_key, sec_info in CBSE_SECTIONS.items():
         total_q = sec_info["count"]
         base = total_q // num_chapters
         remainder = total_q % num_chapters
+        extra_indices = {(cursor + step) % num_chapters for step in range(remainder)}
         sec_dist = []
         for i, ch_name in enumerate(ch_names):
-            count = base + (1 if i < remainder else 0)
+            count = base + (1 if i in extra_indices else 0)
             if count > 0:
                 sec_dist.append({"chapter": ch_name, "count": count})
+        cursor = (cursor + remainder) % num_chapters
         distribution[sec_key] = sec_dist
     return distribution
 
@@ -2739,6 +2804,7 @@ def generate_cbse_paper(request, context_chunks, feedback=None):
             if not orig_ch:
                 continue
             topic = getattr(orig_ch, 'topic', None)
+            subtopics = list(getattr(orig_ch, 'subtopics', None) or ([] if not topic else [topic]))
             diff = DifficultyLevel(sec_info["difficulty"])
             marks = sec_info["marks_per_q"]
 
@@ -2748,14 +2814,14 @@ def generate_cbse_paper(request, context_chunks, feedback=None):
                 ch_mcq = max(1, round(count * mcq_count / (mcq_count + ar_count)))
                 ch_ar = count - ch_mcq
                 if ch_mcq > 0:
-                    jobs.append((sec_key, sec_info, ChapterSection(chapter=ch_name, difficulty=diff, format=QuestionFormat("mcq"), marks_per_question=marks, quantity=ch_mcq, topic=topic), None))
+                    jobs.append((sec_key, sec_info, ChapterSection(chapter=ch_name, difficulty=diff, format=QuestionFormat("mcq"), marks_per_question=marks, quantity=ch_mcq, topic=topic, subtopics=subtopics), None))
                 if ch_ar > 0:
-                    jobs.append((sec_key, sec_info, ChapterSection(chapter=ch_name, difficulty=diff, format=QuestionFormat("assertion_reason"), marks_per_question=marks, quantity=ch_ar, topic=topic), None))
+                    jobs.append((sec_key, sec_info, ChapterSection(chapter=ch_name, difficulty=diff, format=QuestionFormat("assertion_reason"), marks_per_question=marks, quantity=ch_ar, topic=topic, subtopics=subtopics), None))
             elif sec_key in ("D", "E"):
                 # +1 question for the internal-choice (OR) alternative
-                jobs.append((sec_key, sec_info, ChapterSection(chapter=ch_name, difficulty=diff, format=QuestionFormat(sec_info["formats"][0]), marks_per_question=marks, quantity=count + 1, topic=topic), count))
+                jobs.append((sec_key, sec_info, ChapterSection(chapter=ch_name, difficulty=diff, format=QuestionFormat(sec_info["formats"][0]), marks_per_question=marks, quantity=count + 1, topic=topic, subtopics=subtopics), count))
             else:
-                jobs.append((sec_key, sec_info, ChapterSection(chapter=ch_name, difficulty=diff, format=QuestionFormat(sec_info["formats"][0]), marks_per_question=marks, quantity=count, topic=topic), None))
+                jobs.append((sec_key, sec_info, ChapterSection(chapter=ch_name, difficulty=diff, format=QuestionFormat(sec_info["formats"][0]), marks_per_question=marks, quantity=count, topic=topic, subtopics=subtopics), None))
 
     def run_job(job):
         sec_key, sec_info, sec_chapter, main_count = job
@@ -3159,6 +3225,48 @@ def verify_paper(questions: List[dict], subject: str, class_grade: str) -> dict:
     return {"available": True, "checker_independent": independent, **res}
 
 
+_OUT_OF_SYLLABUS_PATTERNS = {
+    "10": [
+        (re.compile(r"\b(differentiate|derivative|integral|antiderivative|d/dx|dy/dx)\b|\\int(?![a-zA-Z])|\\lim_", re.I),
+         "Out-of-syllabus for Class 10: calculus (derivatives/integrals/limits) is Class 11-12 only."),
+        (re.compile(r"\b(bayes'?s?\s+theorem|bernoulli\s+trials|binomial\s+distribution|random\s+variable)\b", re.I),
+         "Out-of-syllabus for Class 10: belongs to Class 12 Probability."),
+        (re.compile(r"\b(euclid'?s\s+division\s+(lemma|algorithm)|ogive|frustum|cross[- ]?multiplication\s+method|completing\s+the\s+square)\b", re.I),
+         "Deleted from CBSE 2026-27 Class 10 Mathematics syllabus."),
+    ],
+    "11": [
+        (re.compile(r"\b(mathematically\s+acceptable\s+statements?|mathematical\s+reasoning|truth\s+table)\b", re.I),
+         "Deleted from CBSE 2026-27 Class 11 Mathematics syllabus (Mathematical Reasoning removed)."),
+    ],
+    "12": [
+        (re.compile(r"\b(rolle'?s\s+theorem|lagrange'?s?\s+mean\s+value\s+theorem|elementary\s+row\s+operation|bernoulli\s+trials|binomial\s+distribution|scalar\s+triple\s+product)\b", re.I),
+         "Excluded from CBSE 2026-27 Class 12 Mathematics syllabus."),
+    ],
+}
+
+
+def _check_maths_syllabus_and_sanity(q: dict, subject: str, class_grade: str) -> Optional[str]:
+    """Deterministic CBSE 2026-27 Maths syllabus & answer-key sanity guard."""
+    if not maths_syllabus.is_synced_maths_class(subject, class_grade):
+        return None
+    cls = maths_syllabus.normalize_class_grade(class_grade)
+    blob = " ".join(str(q.get(k) or "") for k in ("text", "correctAnswer", "correct_answer", "explanation"))
+    for pat, msg in _OUT_OF_SYLLABUS_PATTERNS.get(cls, ()):
+        if pat.search(blob):
+            return msg
+    fmt = str(q.get("format") or "").lower()
+    if fmt == "mcq":
+        opts = q.get("options") or []
+        norm_opts = [
+            _norm_text(_OPTION_LETTER.sub("", str(o or ""), count=1))
+            for o in opts
+            if str(o or "").strip()
+        ]
+        if len(norm_opts) >= 2 and len(set(norm_opts)) < len(norm_opts):
+            return "Duplicate MCQ options detected; answer key is ambiguous."
+    return None
+
+
 def verify_answer_key(questions: List[dict], subject: str, class_grade: str,
                       call=None, model: Optional[str] = None, include_ok: bool = False) -> dict:
     """Re-checks a generated paper's answer key with a second model.
@@ -3170,13 +3278,32 @@ def verify_answer_key(questions: List[dict], subject: str, class_grade: str,
     (off by default: scripts/eval_generation.py expects only fix/reject).
     """
     by_id = {str(q.get("id")): q for q in questions if q.get("id")}
-    views = [_checker_view(q) for q in by_id.values()]
+    is_maths = maths_syllabus.is_synced_maths_class(subject, class_grade)
+    cls_norm = maths_syllabus.normalize_class_grade(class_grade)
+
+    pre_rejected: Dict[str, str] = {}
+    if is_maths:
+        for qid, q in by_id.items():
+            err = _check_maths_syllabus_and_sanity(q, subject, cls_norm)
+            if err:
+                pre_rejected[qid] = err
+
+    views = [_checker_view(q) for qid, q in by_id.items() if qid not in pre_rejected]
     batches = [views[i:i + CHECKER_BATCH_SIZE] for i in range(0, len(views), CHECKER_BATCH_SIZE)]
+
+    syllabus_guard = ""
+    if is_maths:
+        syllabus_guard = (
+            f"\nCBSE 2026-27 Class {cls_norm} Syllabus Rule: ALSO reject any question that uses out-of-syllabus tools "
+            f"(e.g. calculus/derivatives/integrals, Euclid's division, ogive, frustum, Bayes' theorem or Bernoulli trials "
+            f"in Class 10; Mathematical Reasoning or PMI in Class 11; Rolle's/Lagrange MVT or Bernoulli trials in Class 12) "
+            f"or whose numeric answer contradicts the arithmetic shown.\n"
+        )
 
     def run(batch):
         """Returns (results, ids_checked). A failed batch checks nothing - never "all ok"."""
         prompt = CHECKER_PROMPT.format(class_grade=class_grade, subject=subject,
-                                       questions=json.dumps(batch, ensure_ascii=False))
+                                       questions=json.dumps(batch, ensure_ascii=False)) + syllabus_guard
         try:
             data = _extract_json((call or _call_checker)(prompt))
         except Exception as e:
@@ -3193,7 +3320,7 @@ def verify_answer_key(questions: List[dict], subject: str, class_grade: str,
             return [], []
         return res, [str(v["id"]) for v in batch]
 
-    raw_results, checked_ids = [], set()
+    raw_results, checked_ids = [], set(pre_rejected.keys())
     with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, min(CHECKER_MAX_PARALLEL, len(batches)))) as pool:
         for f in [_submit(pool, run, b) for b in batches]:
             res, ids = f.result()
@@ -3201,6 +3328,10 @@ def verify_answer_key(questions: List[dict], subject: str, class_grade: str,
             checked_ids.update(ids)
 
     results, fixed, flagged, judged = [], 0, 0, set()
+    for qid, err in pre_rejected.items():
+        judged.add(qid)
+        results.append({"id": qid, "verdict": "reject", "issue": err[:300]})
+        flagged += 1
     for r in raw_results:
         if not isinstance(r, dict):
             continue
