@@ -1269,6 +1269,8 @@ def _prompt_point(p: dict) -> dict:
     out = {k: p[k] for k in ("id", "expected", "marks")}
     if p.get("accept"):
         out["accept"] = p["accept"]
+    if p.get("correct_option"):
+        out["correct_option"] = p["correct_option"]
     return out
 
 
@@ -1278,11 +1280,18 @@ def _rubric_for_prompt(rubric: dict) -> list:
     for q in rubric.get("questions", []):
         item = {"q_no": q["q_no"], "question_text": q.get("question_text", ""), "marks": q["marks"],
                 "answer_type": q.get("answer_type", ""), "or_group": q.get("or_group")}
+        if q.get("correct_option"):
+            item["correct_option"] = q["correct_option"]
         if q["subparts"]:
-            item["subparts"] = [{"sub_id": s["sub_id"], "text": s.get("text", ""), "marks": s["marks"],
-                                 "answer_type": s.get("answer_type", q.get("answer_type", "")),
-                                 "points": [_prompt_point(p) for p in s["points"]]}
-                                for s in q["subparts"]]
+            sub_items = []
+            for s in q["subparts"]:
+                si = {"sub_id": s["sub_id"], "text": s.get("text", ""), "marks": s["marks"],
+                      "answer_type": s.get("answer_type", q.get("answer_type", "")),
+                      "points": [_prompt_point(p) for p in s["points"]]}
+                if s.get("correct_option"):
+                    si["correct_option"] = s["correct_option"]
+                sub_items.append(si)
+            item["subparts"] = sub_items
         else:
             item["points"] = [_prompt_point(p) for p in q["points"]]
         out.append(item)
@@ -1335,6 +1344,8 @@ Rules:
   even if nearby words are right.
 - Chemical equations: unbalanced but correct reactants/products → "partial" on the equation point.
 - mcq / one_word: only "full" or "none".
+- MCQ with "correct_option": if the student chose that option letter (e.g. "(b)", "b)", "Ans: b"),
+  verdict is "full" regardless of the text that follows. The option letter is authoritative.
 - "evidence": the student's own words for this point, copied from your student_answer (max 20 words), ""
   if nothing written. For a drawing start with [diagram]. The server checks that the quote is in the answer.
 - "reason": one short sentence why (for the teacher).
@@ -1398,13 +1409,25 @@ def _score_leaf(leaf: dict, ans: Optional[dict], answer_type: str, scheme_source
 
     binary = answer_type in _BINARY_TYPES
     attempted = bool(ans and ans.get("attempted", True))
+
+    # MCQ safety net: if correct_option is known and student chose it, force full marks
+    mcq_override = False
+    if attempted and answer_type == "mcq" and leaf.get("correct_option"):
+        key_letter, _ = crosscheck.key_option(leaf, leaf["points"])
+        if key_letter:
+            chosen = crosscheck.student_options(str((ans or {}).get("student_answer") or ""))
+            if chosen and chosen[0] == key_letter:
+                mcq_override = True
+
     points_out, awarded = [], 0.0
     for p in leaf["points"]:
         v = verdicts.get(p["id"], {})
         verdict = str(v.get("verdict") or "none").lower()
         if verdict not in VERDICT_FACTOR:
             verdict = "none"
-        if binary and verdict != "full":
+        if mcq_override:
+            verdict = "full"
+        elif binary and verdict != "full":
             verdict = "none"
         got = _half_floor(p["marks"] * VERDICT_FACTOR[verdict]) if attempted else 0.0
         if verdict == "full":

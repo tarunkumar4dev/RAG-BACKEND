@@ -162,3 +162,45 @@ def test_teacher_total_mismatch_is_reported(monkeypatch):
     monkeypatch.setattr(svc, "_generate_json", lambda *a: {"questions": [_q("1", 29, points=[{"id": "1.1", "expected": "x", "marks": 29}])]})
     r = svc._build_rubric_from_files(["qp"], ["key"], teacher_total=35)
     assert r["marks_mismatch"] == "Questions add up to 29, paper says 35" and r["total_marks"] == 29
+
+
+# ── MCQ safety net: correct option letter → full marks even if AI says none ──
+
+def test_mcq_safety_net_overrides_ai_false_negative():
+    """When AI gives 'none' but the student chose the correct option letter, force full marks."""
+    leaf = {"q_no": "1", "marks": 1, "answer_type": "mcq", "correct_option": "b",
+            "subparts": [], "points": [{"id": "1.1", "expected": "(b) 2/13", "marks": 1}]}
+    ans = {"attempted": True, "confidence": "high", "student_answer": "(b)",
+           "points": [{"id": "1.1", "verdict": "none", "evidence": "(b)", "reason": "Option (b) is not 2/13"}]}
+    result = svc._score_leaf(leaf, ans, "mcq", "key")
+    assert result["marks_awarded"] == 1.0, f"Expected 1.0, got {result['marks_awarded']}"
+    assert result["points"][0]["verdict"] == "full"
+
+
+def test_mcq_safety_net_does_not_override_wrong_option():
+    """When student chose a different option, no override."""
+    leaf = {"q_no": "1", "marks": 1, "answer_type": "mcq", "correct_option": "b",
+            "subparts": [], "points": [{"id": "1.1", "expected": "(b) 2/13", "marks": 1}]}
+    ans = {"attempted": True, "confidence": "high", "student_answer": "(c) something",
+           "points": [{"id": "1.1", "verdict": "none", "evidence": "(c)", "reason": "Wrong option"}]}
+    result = svc._score_leaf(leaf, ans, "mcq", "key")
+    assert result["marks_awarded"] == 0.0
+
+
+def test_mcq_correct_option_in_rubric_prompt():
+    """correct_option should appear in the rubric JSON sent to the AI."""
+    rubric = {"questions": [
+        {"q_no": "1", "marks": 1, "answer_type": "mcq", "correct_option": "b",
+         "question_text": "Which?", "or_group": None,
+         "subparts": [], "points": [{"id": "1.1", "expected": "(b) O2", "marks": 1}]},
+        {"q_no": "2", "marks": 2, "answer_type": "mcq", "question_text": "What?", "or_group": None,
+         "subparts": [{"sub_id": "2a", "text": "", "marks": 1, "correct_option": "c",
+                        "points": [{"id": "2a.1", "expected": "(c) N2", "marks": 1}]},
+                       {"sub_id": "2b", "text": "", "marks": 1,
+                        "points": [{"id": "2b.1", "expected": "x", "marks": 1}]}],
+         "points": []},
+    ]}
+    prompt_rubric = svc._rubric_for_prompt(rubric)
+    assert prompt_rubric[0]["correct_option"] == "b"
+    assert prompt_rubric[1]["subparts"][0]["correct_option"] == "c"
+    assert "correct_option" not in prompt_rubric[1]["subparts"][1]
