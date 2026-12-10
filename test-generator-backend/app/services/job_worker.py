@@ -1031,14 +1031,15 @@ class JobWorker:
         result = sheet["ai_result"]
         language = solutions.get("language", "en")
         class_grade = session.get("class_grade") or ""
-        prompt = advanced.build_advice_prompt(result, solutions, class_grade, language)
+        prompt = advanced.build_advice_prompt(result, solutions, class_grade, language,
+                                              rubric=session.get("rubric") or None)
 
         with self._stage("advice_ai"), svc.call_settings(timeout_s=RUBRIC_CALL_TIMEOUT_S):
             with svc.usage_meter() as meter:
                 raw = svc._generate_json(svc._get_client(), [prompt], "ADVICE")
                 self._run_usage = add_usage(self._run_usage, meter.as_dict())
 
-        advice = advanced.parse_advice(raw)
+        advice = advanced.parse_advice(raw, result)
         advice["graded_at"] = sheet.get("checked_at") or sheet.get("updated_at")
 
         usage = self._usage_with_stages(job)
