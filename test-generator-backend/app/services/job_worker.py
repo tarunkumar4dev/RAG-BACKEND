@@ -46,7 +46,9 @@ from app.core.log_mask import PIIMaskFilter, mask_name
 from app.routers.copy_checker_router import _compact
 from app.routers.smart_assignment_router import DAILY_LIMIT, _storage_path, day_start_ist
 from app.services import smart_assignment_service as svc
-from app.services.answer_checker import advanced, copy_check, portal_result, preprocess, upload_validation
+from app.services.answer_checker import (
+    advanced, copy_check, portal_result, preprocess, reliability, upload_validation, verify,
+)
 from app.services.answer_checker.usage_cost import (
     _COUNTERS, _CHECKER_PRICES_USD, INR_PER_USD, _price_inr, add_usage, emit_usage_event, est_cost_inr,
     price_in_per_m_inr, price_out_per_m_inr, rubric_build_record,
@@ -68,6 +70,8 @@ MIN_LEFT_TO_CLAIM_S = float(os.getenv("CHECKER_MIN_LEFT_TO_CLAIM_S", "200"))
 # Per-call Gemini timeouts per stage (defined next to the call code; the direct copy-checker routes use them too)
 RUBRIC_CALL_TIMEOUT_S = svc.RUBRIC_CALL_TIMEOUT_S
 GRADE_CALL_TIMEOUT_S = svc.GRADE_CALL_TIMEOUT_S
+VERIFY_CALL_TIMEOUT_S = 45            # second examiner: one short text-only call
+VERIFY_MIN_LEFT_S = 90                # never started with less left of this run (the grade must be saved)
 RUBRIC_WAIT_S = 60                    # a copy waiting for its rubric looks again at least this often
 SOLUTIONS_WAIT_S = 60                 # an advice job waiting for solutions looks again at least this often
 MAX_RUNNING_JOBS = int(os.getenv("MAX_RUNNING_JOBS", "5"))
@@ -736,7 +740,42 @@ class JobWorker:
         temps.append(tmp)
         return tmp
 
+    def _second_check(self, result: dict, rubric: dict, strictness: str) -> None:
+        """Credibility of every mark: a blind second examiner re-marks the riskiest answers (one text-only call,
+        at most verify.MAX_LEAVES answers), then each answer / question / the copy gets a reliability score.
+        A disagreement never changes marks (it goes to Review). Never fails the copy: any error, or too little
+        time left in this run, only means no second check."""
+        try:
+            keys = verify.pick_risky(result, rubric)
+            left = (self._deadline - time.monotonic()) if self._deadline else None
+            if keys and (left is None or left >= VERIFY_MIN_LEFT_S):
+                prompt = verify.build_prompt(result, rubric, keys, verify.strictness_rule(strictness))
+                # its own deadline: retries stop in time and the grade is always saved within this run
+                own = time.monotonic() + VERIFY_CALL_TIMEOUT_S + 20
+                with self._stage("verify_ai"), svc.call_settings(
+                        timeout_s=VERIFY_CALL_TIMEOUT_S,
+                        deadline=min(own, self._deadline - 30) if self._deadline else own):
+                    with svc.usage_meter() as meter:
+                        try:
+                            raw = svc._generate_json(svc._get_client(), [prompt], "VERIFY", max_retries=1)
+                        finally:
+                            self._run_usage = add_usage(self._run_usage, meter.as_dict())
+                stats = verify.apply(result, rubric, keys, verify.parse(raw))
+                result["needs_review_count"] = sum(1 for gq in result.get("graded_questions") or []
+                                                   if gq.get("needs_review") and gq.get("counted") is not False)
+                logger.info(f"[jobs] {self._job_tag} second check: {stats['checked']}/{len(keys)} re-marked, "
+                            f"{stats['agreed']} agreed, {stats['disagreed']} to review")
+            elif keys:
+                logger.info(f"[jobs] {self._job_tag} second check skipped: {left:.0f}s left in this run")
+        except Exception as e:        # noqa: BLE001 — the grade itself is done and must be saved
+            logger.warning(f"[jobs] {self._job_tag} second check skipped: {type(e).__name__}")
+        try:
+            result["reliability"] = reliability.annotate(result, rubric)
+        except Exception as e:        # noqa: BLE001
+            logger.warning(f"[jobs] {self._job_tag} reliability skipped: {type(e).__name__}")
+
     def _save_direct(self, job, sheet, session, rubric, result, meta, strictness) -> None:
+        self._second_check(result, rubric, strictness)
         grade_usage = result.get("usage") or {}
         graded_by = sorted(set(grade_usage.get("models") or []) |
                            ({grade_usage["model"]} if grade_usage.get("model") else set()))
@@ -781,6 +820,7 @@ class JobWorker:
 
     # ── save ─────────────────────────────────────────────────────────
     def _save(self, job, sheet, sub, session, key, rubric, result, flags, meta) -> None:
+        self._second_check(result, rubric, key.get("strictness") or "medium")
         grade_usage = result.get("usage") or {}
         graded_by = sorted(set(grade_usage.get("models") or []) |
                            ({grade_usage["model"]} if grade_usage.get("model") else set()))
