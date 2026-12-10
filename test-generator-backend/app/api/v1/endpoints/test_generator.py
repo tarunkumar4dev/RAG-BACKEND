@@ -38,7 +38,7 @@ from app.api.v1.endpoints.chat import _SlidingWindow
 from starlette.concurrency import run_in_threadpool
 from app.services.rag_service import retrieve_context
 from app.services.ncert_dedupe import dedupe_ncert_rows
-from app.services import ncert_library, pyq_bilingual
+from app.services import cbse_syllabus, ncert_library, pyq_bilingual
 from app.services.ncert_options import decode_options, strip_option_labels
 from app.core.auth import AuthUser, require_user
 from app.core.database import get_supabase, get_supabase_admin
@@ -319,11 +319,14 @@ def _split_mixed(quantity: int) -> list:
 def _transform_frontend_to_backend(req: FrontendGenerateRequest) -> TestGenerationRequest:
     class_num = _extract_class_number(req.classGrade)
     resolved_subject = _resolve_subject(req.subject)
+    syllabus = cbse_syllabus.get(class_num, resolved_subject)
     chapters = []
 
     for row in req.simpleData:
         if not row.topic:
             continue
+        if syllabus:   # an older client may still send the stored name ("Light Reflection and Refraction")
+            row.topic = cbse_syllabus.official_name(syllabus, row.topic)
         question_format = FORMAT_MAP.get(row.format, QuestionFormat.MCQ)
         marks = row.marks if row.marks and row.marks > 0 else MARKS_MAP.get(question_format, 1)
 
@@ -941,11 +944,57 @@ async def get_templates():
 # ENDPOINT: Chapters (hardened)
 # ═══════════════════════════════════════════════════════════════════════
 
+def _syllabus_chapters(syllabus: dict, subject: str, class_grade: str) -> dict:
+    """/chapters for a class + subject with an official CBSE syllabus (app/services/cbse_syllabus.py): every chapter
+    of the syllabus, in book order, grouped by unit with its marks, under its official title — never a chapter of
+    another subject (the old "%Science%" match also listed Political Science chapters) or one CBSE removed.
+    hasNcertText says whether the chapter's NCERT text is stored; without it the paper is generated from the
+    syllabus text alone."""
+    stored = None
+    try:
+        rows = (get_supabase().table("ncert_chunks").select("chapter").eq("class_grade", class_grade)
+                .ilike("subject", syllabus["subject"]).limit(5000).execute().data) or []
+        stored = {cbse_syllabus.official_name(syllabus, r["chapter"]) for r in rows if r.get("chapter")}
+    except Exception as e:
+        logger.warning(f"Chapters: stored-text lookup failed, listing the syllabus anyway: {type(e).__name__}")
+
+    groups = []
+    for unit in syllabus["units"]:
+        chs = []
+        for ch in unit["chapters"]:
+            item = {"name": ch["name"], "order": ch["number"],
+                    "topics": [t.strip().rstrip(".") for t in ch["topics"].split(";") if t.strip()]}
+            if stored is not None:
+                item["hasNcertText"] = ch["name"] in stored
+            chs.append(item)
+        groups.append({"book": f"cbse_unit_{unit['number']}", "chapter_type": "unit",
+                       "label": f"Unit {unit['number']} · {unit['name']} ({unit['marks']} marks)", "chapters": chs})
+    names = [ch["name"] for g in groups for ch in g["chapters"]]
+    if stored is not None:
+        missing = [n for n in names if n not in stored]
+        if missing:
+            logger.warning(f"Chapters: no NCERT text stored for class {class_grade} {subject}: {missing}")
+    return {
+        "ok": True,
+        "subject": subject,
+        "classGrade": class_grade,
+        "chapters": names,
+        "groups": groups,
+        "count": len(names),
+        "syllabus": {"board": "CBSE", "session": cbse_syllabus.SESSION, "source": syllabus["source"],
+                     "theoryMarks": syllabus["theory_marks"]},
+    }
+
+
 @router.get("/chapters")
 async def get_chapters(subject: str = "Science", class_grade: str = "10"):
     # SECURITY: Sanitize inputs
     subject = sanitize_like(_resolve_subject(subject), max_length=50)
     class_grade = sanitize_like(class_grade, max_length=5)
+
+    syllabus = cbse_syllabus.get(class_grade, subject)
+    if syllabus:
+        return _syllabus_chapters(syllabus, subject, class_grade)
 
     try:
         supabase = get_supabase()
