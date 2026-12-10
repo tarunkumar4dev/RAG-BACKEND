@@ -227,7 +227,7 @@ async def session_rubric(session_id: str, body: RubricRequest = RubricRequest(),
 
 def _compact(result: dict) -> dict:
     keep = ("graded_questions", "total_marks_awarded", "max_marks", "percentage", "overall_remarks",
-            "readability_score", "needs_review_count", "norm_pages", "sheet_flags", "usage")
+            "readability_score", "needs_review_count", "norm_pages", "sheet_flags", "usage", "reliability")
     return {k: result.get(k) for k in keep if k in result}
 
 

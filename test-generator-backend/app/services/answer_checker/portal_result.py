@@ -9,7 +9,7 @@ What the job worker adds on top of grade_copy's result for an assignment-link co
 import os
 
 from app.routers.copy_checker_router import _apply_overrides
-from app.services.answer_checker import crosscheck
+from app.services.answer_checker import crosscheck, verify
 
 CONFIDENCE_VALUE = {"low": 0.4, "medium": 0.75, "high": 0.95}
 # A question whose confidence is below this needs review. A rubric question may set its own
@@ -49,7 +49,7 @@ def review(result: dict, rubric: dict) -> tuple:
             notes = " ".join(leaf.get("review_reasons") or [])
             if leaf.get("legibility_issue"):
                 mine.add("illegible")
-            if conf < threshold or "spans" in notes or crosscheck.PREFIX in notes:
+            if conf < threshold or "spans" in notes or crosscheck.PREFIX in notes or verify.PREFIX in notes:
                 mine.add("low_confidence")
             if _ESTIMATED in notes:
                 mine.add("key_missing")
