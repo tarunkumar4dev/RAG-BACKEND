@@ -30,9 +30,18 @@ Write a COMPLETE, step-by-step model answer for EVERY question (and every sub-pa
 Follow the board marking scheme exactly: include every fact, term, formula, diagram description
 and step that gets marks. Use the same language as the question paper ({language}).
 
+The "expected" answers come from the teacher's answer key: your model answer must reach the SAME final answer
+(the same option, value, entry or conclusion) — never a different one. Where a question has a "model_answer" from the
+key, build on it. If the key's own words contradict each other (e.g. an option letter whose text is another option),
+follow the key's option letter and begin the solution with "Note for the teacher: the key's answer looks inconsistent
+— please check." Only where no expected answer is given, write the standard CBSE / NCERT answer.
+
 For numericals: show every step (formula → substitution → calculation → answer with unit).
 For diagrams: describe what to draw and every label.
 For MCQs / one-word: give the answer and a one-line reason.
+For journal entries, ledger / realisation / capital accounts, balance sheets and any other table: write the table
+as Markdown rows with | between columns and a header row, one row per line (e.g. "| Particulars | Dr (₹) | Cr (₹) |"),
+and keep the working notes as plain lines below it.
 
 Respond ONLY with JSON (no markdown):
 {{
