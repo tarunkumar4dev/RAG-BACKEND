@@ -40,7 +40,7 @@ from app.services.answer_checker.usage_cost import (
 from app.services.smart_assignment_service import (
     CHECKER_MODEL, GRADE_CALL_TIMEOUT_S, RUBRIC_CALL_TIMEOUT_S, GeminiBusy, build_rubric, call_settings, is_timeout,
     request_deadline, rubric_from_test_fast, usage_meter,
-    _auto_or_groups, _counted_total,
+    _auto_or_groups, _counted_total, repair_roman_subparts, teacher_total_of,
 )
 
 logger = logging.getLogger(__name__)
@@ -169,7 +169,8 @@ def _build_session_rubric(c: _Caller, session_id: str, force: bool, deadline: fl
             paths = qp + key
             # the stage timeout, not the global 60 s: a rubric call takes ~75 s on a 30-mark paper
             with usage_meter() as meter, call_settings(timeout_s=RUBRIC_CALL_TIMEOUT_S, deadline=deadline):
-                rubric = build_rubric(qp, key)
+                total = teacher_total_of(s)
+                rubric = build_rubric(qp, key, **({"teacher_total": total} if total else {}))
             logger.info(f"[checker] rubric usage: {meter.as_dict()}")
     except HTTPException as e:
         _update_session(c, session_id, {"rubric_status": "failed", "rubric_error": str(e.detail)[:300]})
@@ -375,9 +376,10 @@ def _repair_rubric_total(c: _Caller, session: dict) -> None:
     if not rubric or not rubric.get("questions"):
         return
     questions = rubric["questions"]
+    roman_fixed = repair_roman_subparts(rubric)
     _auto_or_groups(questions)
     correct = _counted_total(questions)
-    if not correct or abs(correct - float(rubric.get("total_marks") or 0)) < 0.01:
+    if not correct or (abs(correct - float(rubric.get("total_marks") or 0)) < 0.01 and not roman_fixed):
         return
     rubric["total_marks"] = correct
     stated = rubric.get("stated_max_marks")

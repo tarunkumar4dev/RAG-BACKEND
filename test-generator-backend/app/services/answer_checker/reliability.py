@@ -25,6 +25,8 @@ NOT_FOUND = (45, "Answer could not be located on the copy")
 DIAGRAM = (6, "Diagram marked from the image (harder to verify)")
 SECOND_DISAGREE = (30, "A second AI examiner gave different marks")
 SECOND_AGREE_BONUS = 6
+KEY_CONFLICT = (45, "The answer key looks inconsistent for this question")
+KEY_CONFLICT_NOTE = "Answer key looks inconsistent"
 
 
 def level(score: int) -> str:
@@ -60,6 +62,8 @@ def leaf_reliability(leaf: dict, answer_type: str = "") -> dict:
             cut(CROSSCHECK)
         if "estimated" in notes:
             cut(ESTIMATED)
+        if KEY_CONFLICT_NOTE in notes:
+            cut(KEY_CONFLICT)
         pts = leaf.get("points") or []
         if "diagram" in str(answer_type).lower() or any(str(p.get("evidence") or "").startswith("[diagram") for p in pts):
             cut(DIAGRAM)

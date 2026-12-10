@@ -41,6 +41,10 @@ def _leaf_marks(points: list, verdicts: dict, binary: bool, cap: float) -> float
             v = "none"
         m = float(p.get("max_marks") or 0)
         total += m if v == "full" else _half_floor(m * VERDICT_FACTOR.get(v, 0.0))
+    if any(abs(float(p.get("max_marks") or 0) * 2 - round(float(p.get("max_marks") or 0) * 2)) > 1e-6 for p in points):
+        # same rule as the first examiner's scoring: fractional points → the answer on the 0.5 grid, ties down
+        full = points and all((verdicts.get(str(p.get("id"))) == "full") for p in points)
+        total = cap if full else math.ceil(total * 2 - 0.5 - 1e-9) / 2
     return round(min(total, cap), 2)
 
 

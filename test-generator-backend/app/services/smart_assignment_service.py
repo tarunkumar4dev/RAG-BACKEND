@@ -788,22 +788,43 @@ def _normalize_points(item: dict, marks: float, prefix: str) -> None:
             p.pop("final_value", None)
 
     total = sum(p["marks"] for p in points)
-    if abs(total - marks) > 0.01:
-        # Key and paper disagree → scale the points to the paper's marks (paper is the truth)
-        logger.info(f"[RUBRIC] {prefix}: points sum {total:g} != marks {marks:g}, rescaling")
-        if total <= 0:
-            for p in points:
-                p["marks"] = marks / len(points)
-        else:
-            for p in points:
-                p["marks"] = p["marks"] * marks / total
-        # Keep a 0.5 grid where possible; put the rounding remainder on the largest point
-        for p in points:
-            p["marks"] = _half_floor(p["marks"])
-        rest = round(marks - sum(p["marks"] for p in points), 2)
-        max(points, key=lambda p: p["marks"])["marks"] += rest
+    zero = [p for p in points if p["marks"] <= 0]
+    if abs(total - marks) > 0.01 or (zero and marks > 0):
+        # Key and paper disagree (or some points carry no marks) → share the paper's marks over the points
+        logger.info(f"[RUBRIC] {prefix}: points sum {total:g} != marks {marks:g}, re-splitting")
+        for p, m in zip(points, _apportion(marks, [p["marks"] for p in points])):
+            p["marks"] = m
         item["scheme_source"] = "adjusted"
     item["points"] = points
+
+
+def _apportion(marks: float, weights: list) -> list:
+    """`marks` shared over len(weights) points in proportion to the weights (equal when they are all 0), on the
+    0.5 grid when there are enough half marks for every point to get one (largest remainder, no point left at 0),
+    else equal fractions (7 points of a 3-mark answer → 0.43 each; the answer's total is rounded at scoring).
+    Never everything on one point and nothing on the others (Q15 with 7 parts got 3, 0, 0, 0, 0, 0, 0)."""
+    n = len(weights)
+    if n == 0:
+        return []
+    w = [max(0.0, float(x)) for x in weights]
+    if sum(w) <= 0 or sum(1 for x in w if x > 0) < n:
+        w = [1.0] * n if sum(w) <= 0 else [x if x > 0 else min(y for y in w if y > 0) for x in w]
+    units = int(round(marks * 2))
+    if abs(units / 2 - marks) > 1e-9 or units < n:
+        share = [round(marks * x / sum(w), 2) for x in w]
+        share[-1] = round(marks - sum(share[:-1]), 2)
+        return share
+    quota = [units * x / sum(w) for x in w]
+    got = [int(math.floor(q)) for q in quota]
+    for i in sorted(range(n), key=lambda i: quota[i] - got[i], reverse=True)[:units - sum(got)]:
+        got[i] += 1
+    for i in range(n):                                   # every point worth at least half a mark
+        if got[i] == 0:
+            j = max(range(n), key=lambda k: got[k])
+            if got[j] >= 2:
+                got[j] -= 1
+                got[i] = 1
+    return [g / 2 for g in got]
 
 
 def _counted_total(questions: list) -> float:
@@ -855,6 +876,39 @@ def _auto_or_groups(questions: list) -> None:
                 m["or_group"] = qno
 
 
+def _roman_siblings(base: str, q_no: str) -> bool:
+    """'16i' as the base of '16ii'/'16iii'/'16iv' is not an internal choice: (i), (ii), (iii), (iv) are separate
+    parts of Q16 that all count. A real choice has a letter part first ('36c' of '36ci'/'36cii')."""
+    rest = base[len(q_no):] if base.startswith(q_no) else re.sub(r"^\d+", "", base)
+    rest = re.sub(r"[\s().\[\]-]", "", rest)
+    return bool(rest) and re.fullmatch(r"[ivx]+", rest, re.IGNORECASE) is not None
+
+
+def repair_roman_subparts(rubric: dict) -> bool:
+    """Undo the wrong OR grouping of (i)/(ii)/(iii)… sub-parts in a stored rubric (rubrics built before the fix
+    lost marks: Q16 with four 1-mark parts counted as 2). Fixes question marks and the total. True if changed."""
+    changed = False
+    for q in (rubric or {}).get("questions") or []:
+        subs = q.get("subparts") or []
+        wrong = [s for s in subs if s.get("or_group") and _roman_siblings(str(s["or_group"]), str(q.get("q_no", "")))]
+        if not wrong:
+            continue
+        for s in wrong:
+            s["or_group"] = None
+        q["marks"] = _counted_sub_total(subs)
+        changed = True
+    if changed:
+        total = _counted_total(rubric["questions"])
+        rubric["_computed_total"] = total
+        stated = rubric.get("teacher_total") or rubric.get("stated_max_marks")
+        rubric["total_marks"] = total
+        if stated and abs(float(stated) - total) > 0.01:
+            rubric["marks_mismatch"] = f"Questions add up to {total:g}, paper says {float(stated):g}"
+        else:
+            rubric.pop("marks_mismatch", None)
+    return changed
+
+
 def _fix_or_subparts(subs: list, q_no: str) -> None:
     """Detect OR sub-part pairs (e.g. '36ci'/'36cii') within a question and set or_group on them.
     Only triggers when the shared base includes a letter beyond the question number (a sub-part's
@@ -871,6 +925,8 @@ def _fix_or_subparts(subs: list, q_no: str) -> None:
         if len(members) < 2:
             continue
         if base == q_no or base.rstrip().isdigit():
+            continue
+        if _roman_siblings(base, q_no):
             continue
         if len({m["marks"] for m in members}) != 1:
             continue
@@ -901,6 +957,45 @@ def _clean_option(item: dict) -> None:
         item.pop("correct_option", None)
 
 
+_OPTION_RE = re.compile(r"(?:^|\s)\(?([a-dA-D])\)\s*(.+?)(?=\s+\(?[a-dA-D]\)\s|$)", re.S)
+
+
+def _norm_text(s: str) -> str:
+    return " ".join(re.findall(r"[a-z0-9]+", str(s or "").lower()))
+
+
+def mcq_key_conflict(question_text: str, correct_option: str, expected: str) -> Optional[str]:
+    """The key's letter and the key's own words point at different options (e.g. "(b) Both A and R are true and R
+    is the correct explanation" while option (b) is "... R is NOT the correct explanation"): the copy can't be
+    marked safely from that key. Returns a note for the teacher, or None. Only when the options can be read."""
+    opts = {m.group(1).lower(): _norm_text(m.group(2)) for m in _OPTION_RE.finditer(str(question_text or ""))}
+    opts = {k: v for k, v in opts.items() if v}
+    exp_raw = str(expected or "").strip()
+    label = re.match(r"^\(?\s*(?:option\s*)?([a-dA-D])\s*[).:]", exp_raw)
+    exp = _norm_text(exp_raw[label.end():] if label else exp_raw)
+    key = (correct_option or (label.group(1) if label else "")).lower()
+    if label and correct_option and label.group(1).lower() != correct_option.lower():
+        return f"key option ({correct_option}) but the key's answer starts with ({label.group(1).lower()})"
+    if len(opts) < 2 or not exp or key not in opts:
+        return None
+    from difflib import SequenceMatcher
+    ratio = {k: SequenceMatcher(None, exp, v).ratio() for k, v in opts.items()}
+    best = max(ratio, key=ratio.get)
+    if best != key and ratio[best] >= 0.9 and ratio[best] - ratio[key] >= 0.05:
+        return f"key says ({key}) but its answer text is option ({best})"
+    return None
+
+
+def _flag_key_conflict(item: dict, question_text: str) -> None:
+    item.pop("key_conflict", None)
+    if item.get("answer_type") != "mcq":
+        return
+    expected = " ".join(str(p.get("expected") or "") for p in item.get("points") or [])
+    note = mcq_key_conflict(question_text, item.get("correct_option") or "", expected or item.get("model_answer") or "")
+    if note:
+        item["key_conflict"] = note
+
+
 def _validate_rubric(rubric: dict) -> dict:
     questions = [q for q in (rubric.get("questions") or []) if isinstance(q, dict)]
     for q in questions:
@@ -928,9 +1023,11 @@ def _validate_rubric(rubric: dict) -> dict:
                 q["marks"] = sub_sum
             for s in subs:
                 _normalize_points(s, s["marks"], s["sub_id"])
+                _flag_key_conflict(s, f"{q.get('question_text', '')} {s.get('text', '')}")
             q["points"] = []
         else:
             _normalize_points(q, q["marks"], q["q_no"])
+            _flag_key_conflict(q, q.get("question_text", ""))
         q["subparts"] = subs
         q["scheme_source"] = q.get("scheme_source") or "key"
 
@@ -954,18 +1051,40 @@ The question paper is given as {qp} file(s) and the answer key as {key} file(s),
 first all question-paper pages, then all answer-key pages."""
 
 
-def _build_rubric_from_files(qp_files, key_files, max_retries: int = 2) -> dict:
-    """qp_files / key_files: one Gemini file or a list (multi-page photos). key_files may be empty."""
+_TEACHER_TOTAL_NOTE = """
+
+THE TEACHER SAYS THIS PAPER IS WORTH {total:g} MARKS IN TOTAL. Use the marks printed on the paper. Where marks are
+not printed for a question, give it the marks a CBSE paper of this kind would, so that the counted total (an OR
+choice counted once) is exactly {total:g}. Set "stated_max_marks": {total:g}."""
+
+
+def teacher_total_of(session: dict) -> Optional[float]:
+    """The paper's total marks as the teacher typed it when creating the check: kept in the rubric once built
+    (check_sessions.total_marks is overwritten with the scheme's own total after a build)."""
+    prior = (session or {}).get("rubric") or {}
+    t = _num(prior.get("teacher_total")) if prior else _num((session or {}).get("total_marks"))
+    return t if t and 0 < t <= 1000 else None
+
+
+def _build_rubric_from_files(qp_files, key_files, max_retries: int = 2, teacher_total: Optional[float] = None) -> dict:
+    """qp_files / key_files: one Gemini file or a list (multi-page photos). key_files may be empty.
+    teacher_total: the paper's total marks as the teacher stated it (the truth when the paper doesn't print marks)."""
     qp_files = qp_files if isinstance(qp_files, list) else [qp_files]
     key_files = key_files if isinstance(key_files, list) else ([key_files] if key_files else [])
     client = _get_client()
     base = RUBRIC_PROMPT + _MULTI_PAGE_NOTE.format(qp=len(qp_files), key=len(key_files))
     if not key_files:
         base += _NO_KEY_NOTE
+    if teacher_total:
+        base += _TEACHER_TOTAL_NOTE.format(total=teacher_total)
     prompt = base
     rubric: dict = {}
     for attempt in range(1, max_retries + 1):
         rubric = _validate_rubric(_generate_json(client, [*qp_files, *key_files, prompt], "RUBRIC", max_retries))
+        if teacher_total:
+            rubric["teacher_total"] = teacher_total
+            rubric["stated_max_marks"] = teacher_total       # the teacher's number wins over a misread one
+            rubric["total_marks"] = teacher_total
         if not key_files:
             for q in rubric["questions"]:
                 q["scheme_source"] = "estimated"
@@ -989,7 +1108,8 @@ def _build_rubric_from_files(qp_files, key_files, max_retries: int = 2) -> dict:
     return rubric
 
 
-def build_rubric(question_paper_path, answer_key_path=None, max_retries: int = 2) -> dict:
+def build_rubric(question_paper_path, answer_key_path=None, max_retries: int = 2,
+                 teacher_total: Optional[float] = None) -> dict:
     """Pass 1 on its own: rubric for a paper + key (reusable for every student of the class).
     Each argument is a path or a list of paths (multi-page photos); the key may be None / []."""
     qp = question_paper_path if isinstance(question_paper_path, list) else [question_paper_path]
@@ -997,7 +1117,7 @@ def build_rubric(question_paper_path, answer_key_path=None, max_retries: int = 2
     start = time.time()
     files = upload_files([*qp, *key])
     try:
-        rubric = _build_rubric_from_files(files[:len(qp)], files[len(qp):], max_retries)
+        rubric = _build_rubric_from_files(files[:len(qp)], files[len(qp):], max_retries, teacher_total)
     finally:
         delete_files(files)
     rubric["_rubric_time_s"] = round(time.time() - start, 2)
@@ -1297,6 +1417,10 @@ def _score_leaf(leaf: dict, ans: Optional[dict], answer_type: str, scheme_source
             "borderline": bool(v.get("borderline")) and attempted,
         })
 
+    if any(abs(p["marks"] * 2 - round(p["marks"] * 2)) > 1e-6 for p in leaf["points"]):
+        # points of 0.43 etc. (many items sharing few marks): the answer's marks go on the 0.5 grid, ties down
+        full = all(pt["verdict"] == "full" for pt in points_out) and attempted
+        awarded = leaf["marks"] if full else math.ceil(awarded * 2 - 0.5 - 1e-9) / 2
     awarded = min(awarded, leaf["marks"])
     confidence = str((ans or {}).get("confidence") or ("high" if ans else "medium")).lower()
     legibility = bool((ans or {}).get("legibility_issue"))
@@ -1311,6 +1435,8 @@ def _score_leaf(leaf: dict, ans: Optional[dict], answer_type: str, scheme_source
         review_reasons.append("Borderline answer — teacher's call")
     if scheme_source == "estimated" and attempted and 0 < awarded < leaf["marks"]:
         review_reasons.append("Marking split was estimated (not in the answer key)")
+    if leaf.get("key_conflict") and attempted:
+        review_reasons.append(f"Answer key looks inconsistent: {leaf['key_conflict']} — please check")
     try:
         review_reasons += crosscheck.review_leaf(leaf, answer_type, points_out,
                                                  str((ans or {}).get("student_answer") or ""), attempted)
@@ -1353,8 +1479,18 @@ def _score(grading: dict, rubric: dict) -> dict:
         by_key[key] = a
 
     graded = []
+    repair_roman_subparts(rubric)              # stored rubrics from before the (i)/(ii) fix
     for q in rubric["questions"]:
         atype = q.get("answer_type", "")
+        try:                                   # stored rubrics from before the check: flag at scoring time too
+            if q["subparts"]:
+                for s in q["subparts"]:
+                    s.setdefault("answer_type", atype)
+                    _flag_key_conflict(s, f"{q.get('question_text', '')} {s.get('text', '')}")
+            else:
+                _flag_key_conflict(q, q.get("question_text", ""))
+        except Exception as e:                 # never fail grading on a check
+            logger.warning(f"[checker] key check skipped for Q{q.get('q_no')}: {type(e).__name__}")
         if q["subparts"]:
             subs = []
             for s in q["subparts"]:

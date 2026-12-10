@@ -620,7 +620,8 @@ class JobWorker:
                 with self._stage("rubric_gemini"), svc.call_settings(timeout_s=RUBRIC_CALL_TIMEOUT_S):
                     with svc.usage_meter() as meter:
                         try:
-                            rubric = svc.build_rubric(qp, key or None)
+                            total = svc.teacher_total_of(session)
+                            rubric = svc.build_rubric(qp, key or None, **({"teacher_total": total} if total else {}))
                         finally:
                             self._run_usage = add_usage(self._run_usage, meter.as_dict())
         except JobError:
@@ -661,7 +662,15 @@ class JobWorker:
         """The session's ready scheme, or None after parking the copy (scheme job queued / running: no retry used)
         or failing it with the scheme's reason (scheme job failed: the teacher's Retry on the scheme re-opens it)."""
         if session.get("rubric_status") == "ready" and session.get("rubric"):
-            return session["rubric"]
+            rubric = session["rubric"]
+            if svc.repair_roman_subparts(rubric):   # built before the (i)/(ii)/(iii) fix: parts were lost as "OR"
+                try:
+                    self.store.save_rubric(session["id"], rubric)
+                    logger.info(f"[jobs] {self._job_tag} scheme repaired: (i)/(ii) parts all count, "
+                                f"{rubric.get('total_marks')} marks")
+                except Exception as e:          # grading still uses the repaired copy in memory
+                    logger.warning(f"[jobs] scheme repair not saved: {type(e).__name__}")
+            return rubric
         rj = self.store.session_rubric_job(session["id"])
         if rj and rj.get("state") in ("failed", "cancelled"):
             why = (session.get("rubric_error") or rj.get("error") or "it could not be prepared.").strip()
