@@ -211,6 +211,8 @@ def _call_deepseek_checker(contents: list, tag: str):
             candidates_token_count=max((usage.get("completion_tokens", 0) or 0) - reasoning, 0),
             total_token_count=usage.get("total_tokens", 0),
             thoughts_token_count=reasoning,
+            # Prefix served from DeepSeek's prompt cache, billed at about a tenth of a fresh token.
+            cached_content_token_count=usage.get("prompt_cache_hit_tokens", 0) or 0,
         ),
         candidates=[SimpleNamespace(finish_reason=data.get("choices", [{}])[0].get("finish_reason", "STOP"))],
     )
@@ -339,6 +341,7 @@ class UsageMeter:
     input_tokens: int = 0
     output_tokens: int = 0
     thinking_tokens: int = 0
+    cached_tokens: int = 0            # input served from the provider's prompt cache (part of input_tokens)
     billed_calls: int = 0             # calls that returned a reply (Google bills those; 429/5xx are not billed)
     ms_by_tag: dict = field(default_factory=dict)
     model: Optional[str] = None       # model that answered the last call (stored as model_version)
@@ -349,7 +352,7 @@ class UsageMeter:
     def as_dict(self) -> dict:
         return {"gemini_calls": self.calls, "billed_calls": self.billed_calls, "input_tokens": self.input_tokens,
                 "output_tokens": self.output_tokens, "thinking_tokens": self.thinking_tokens,
-                "est_cost_inr": round(self.cost_inr, 4),
+                "cached_tokens": self.cached_tokens, "est_cost_inr": round(self.cost_inr, 4),
                 "ms_by_tag": dict(self.ms_by_tag), "model": self.model,
                 "models_by_tag": dict(self.models_by_tag), "fallback_used": self.fallback_used,
                 "primary_model": CHECKER_MODEL}
@@ -390,6 +393,7 @@ def _log_usage(tag: str, model: str, response, seconds: float) -> None:
     inp = getattr(um, "prompt_token_count", 0) or 0
     out = getattr(um, "candidates_token_count", 0) or 0
     total = getattr(um, "total_token_count", 0) or 0
+    cached = getattr(um, "cached_content_token_count", 0) or 0
     thinking = getattr(um, "thoughts_token_count", None)
     if thinking is None:
         thinking = max(total - inp - out, 0)
@@ -397,11 +401,12 @@ def _log_usage(tag: str, model: str, response, seconds: float) -> None:
         meter.input_tokens += inp
         meter.output_tokens += out
         meter.thinking_tokens += thinking
-        meter.cost_inr += call_cost_inr(model, inp, out + thinking)
+        meter.cached_tokens += cached
+        meter.cost_inr += call_cost_inr(model, inp, out + thinking, cached)
     candidates = getattr(response, "candidates", None) or []
     finish = getattr(candidates[0], "finish_reason", None) if candidates else None
-    logger.info(f"[checker] {_tag_prefix()}{tag.lower()} tokens: input={inp} output={out} thinking={thinking} "
-                f"model={model} time={seconds:.1f}s finish={finish}")
+    logger.info(f"[checker] {_tag_prefix()}{tag.lower()} tokens: input={inp} (cached={cached}) output={out} "
+                f"thinking={thinking} model={model} time={seconds:.1f}s finish={finish}")
 
 
 def _count_call(tag: str) -> None:
@@ -1744,14 +1749,19 @@ def grade_sheet(
     pages = _uploaded_sheet if not own_upload else upload_files(
         sheet_path if isinstance(sheet_path, list) else [sheet_path])
     pages = pages if isinstance(pages, list) else [pages]
+    # The prompt goes first and holds nothing copy-specific, so every copy in a session shares it
+    # byte-for-byte. DeepSeek caches prompt prefixes on disk by default and bills a hit at about a tenth,
+    # and the rubric alone is ~6.5k tokens — but only a *prefix* can match, so anything that varies per
+    # copy (page count, page images) has to come after it.
     prompt = _build_grading_prompt(rubric, strictness, require_identity)
+    note = ""
     if len(pages) > 1:
-        prompt = (f"The answer sheet is given as {len(pages)} page images, in order (page 1 first). "
-                  f"An answer may continue onto the next page.\n\n") + prompt
+        note = (f"The answer sheet is given as {len(pages)} page images, in order (page 1 first). "
+                f"An answer may continue onto the next page.")
     if page_meta:
-        prompt += _PAGE_META_NOTE
+        note += _PAGE_META_NOTE
     try:
-        grading = _generate_json(client, [*pages, prompt], "GRADE", max_retries)
+        grading = _generate_json(client, [prompt, *([note] if note else []), *pages], "GRADE", max_retries)
     finally:
         if own_upload:
             delete_files(pages)
