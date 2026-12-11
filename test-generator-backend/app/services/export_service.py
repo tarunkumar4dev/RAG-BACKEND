@@ -38,7 +38,21 @@ from datetime import date, datetime, timedelta, timezone
 from urllib.request import urlopen, Request
 from urllib.error import URLError, HTTPError
 
+from xml.sax.saxutils import escape as _xml_escape
 from app.services.accountancy_parser import build_question_segments, infer_table_meta
+from app.services.assignment_export import (
+    ASSIGNMENT_TYPE_HEADINGS,
+    ASSIGNMENT_TYPE_ORDER,
+    ASSIGNMENT_TYPE_SUBHEADINGS_ENABLED,
+    DocumentPresentationConfig,
+    generate_docx_assignment,
+    generate_docx_assignment_answer_key,
+    generate_pdf_assignment,
+    generate_pdf_assignment_answer_key,
+    get_document_presentation_config,
+    organize_assignment_blocks,
+)
+from app.services.pdf_branding import apply_docx_watermark
 
 
 # ═══════════════════════════════════════════════════════════════════════
@@ -115,6 +129,11 @@ def _wrap_devanagari(text: str, bold: bool = False) -> str:
             name = _DEVANAGARI_FONT_BOLD if (bold or bold_depth) else _DEVANAGARI_FONT
             parts[i] = _DEVANAGARI_WORDS_RE.sub(lambda m: f'<font name="{name}">{m.group(0)}</font>', part)
     return "".join(parts)
+
+
+def _esc(text) -> str:
+    """Plain text (institute name, title, topic, ...) made safe and Devanagari-wrapped for ReportLab markup."""
+    return _wrap_devanagari(_xml_escape(str(text or "")))
 
 
 def _install_devanagari_paragraph_font():
@@ -1770,8 +1789,19 @@ def generate_pdf(
     institute_name: Optional[str] = None,
     duration: Optional[str] = None,
     topic: Optional[str] = None,
+    document_type: str = "test",
 ) -> bytes:
     tpl = _get_template(template)
+
+    if str(document_type or "test").strip().lower() == "assignment":
+        return generate_pdf_assignment(
+            questions=questions, exam_title=exam_title, board=board,
+            class_grade=class_grade, subject=subject,
+            include_answers=include_answers, include_explanations=include_explanations,
+            logo_base64=logo_base64, paper_date=paper_date, tpl=tpl,
+            teacher_name=teacher_name, institute_name=institute_name,
+            topic=topic,
+        )
 
     # Route Accountancy to authentic CBSE Accountancy Tabular layout
     sub_lower = (subject or "").lower()
@@ -1873,9 +1903,12 @@ def generate_pdf(
     total_marks = _paper_marks(questions)
 
     title_block = [
-        Paragraph(f"<b>{exam_title}</b>", styles['SchoolName']),
-        Paragraph(f"{board} Board | Class {class_grade} | {subject}", styles['ExamMeta']),
+        Paragraph(f"<b>{_esc(exam_title)}</b>", styles['SchoolName']),
+        Paragraph(f"{_esc(board)} Board | Class {_esc(class_grade)} | {_esc(subject)}", styles['ExamMeta']),
     ]
+    topic_txt = str(topic or "").strip()
+    if topic_txt and topic_txt.lower() not in str(exam_title or "").lower():
+        title_block.append(Paragraph(f"<i>Topic: {_esc(topic_txt)}</i>", styles['ExamMeta']))
     info_block = [
         Paragraph(f"Date: {display_date}", styles['ExamMeta']),
         Paragraph(f"Total Marks: {total_marks}", styles['ExamMeta']),
@@ -2179,6 +2212,9 @@ def generate_docx(
     institute_name: Optional[str] = None,
     duration: Optional[str] = None,
     topic: Optional[str] = None,
+    document_type: str = "test",
+    watermark_text: Optional[str] = None,
+    watermark_logo: bool = False,
 ) -> bytes:
     from docx import Document
     from docx.shared import Pt, Cm, RGBColor
@@ -2186,6 +2222,16 @@ def generate_docx(
     from docx.oxml.ns import qn
 
     tpl = _get_template(template)
+
+    if str(document_type or "test").strip().lower() == "assignment":
+        return generate_docx_assignment(
+            questions=questions, exam_title=exam_title, board=board,
+            class_grade=class_grade, subject=subject,
+            include_answers=include_answers, include_explanations=include_explanations,
+            logo_base64=logo_base64, paper_date=paper_date, tpl=tpl,
+            teacher_name=teacher_name, institute_name=institute_name,
+            topic=topic, watermark_text=watermark_text, watermark_logo=watermark_logo,
+        )
 
     # Route Accountancy to authentic CBSE Accountancy Tabular layout
     sub_lower = (subject or "").lower()
@@ -2197,6 +2243,7 @@ def generate_docx(
             logo_base64=logo_base64, paper_date=paper_date, tpl=tpl,
             teacher_name=teacher_name, institute_name=institute_name,
             duration=duration, topic=topic,
+            watermark_text=watermark_text, watermark_logo=watermark_logo,
         )
 
     if tpl.get("layout_style") in ("cbse_exam_paper", "case_study_paper"):
@@ -2207,6 +2254,7 @@ def generate_docx(
             logo_base64=logo_base64, paper_date=paper_date, tpl=tpl,
             teacher_name=teacher_name, institute_name=institute_name,
             duration=duration, topic=topic,
+            watermark_text=watermark_text, watermark_logo=watermark_logo,
         )
 
     # v14: colorful -> institute-paper layout
@@ -2218,6 +2266,7 @@ def generate_docx(
             logo_base64=logo_base64, paper_date=paper_date, tpl=tpl,
             teacher_name=teacher_name, institute_name=institute_name,
             duration=duration, topic=topic,
+            watermark_text=watermark_text, watermark_logo=watermark_logo,
         )
 
     doc = Document()
@@ -2280,6 +2329,16 @@ def generate_docx(
     r.font.size = Pt(11)
     r.font.color.rgb = _rgb(tpl['secondary'])
     r.font.name = tpl['docx_font']
+
+    topic_txt = str(topic or "").strip()
+    if topic_txt and topic_txt.lower() not in str(exam_title or "").lower():
+        tp = header_container.add_paragraph()
+        tp.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        tr = tp.add_run(f"Topic: {topic_txt}")
+        tr.italic = True
+        tr.font.size = Pt(10)
+        tr.font.color.rgb = _rgb(tpl['muted'])
+        tr.font.name = tpl['docx_font']
 
     total_marks = _paper_marks(questions)
 
@@ -2602,6 +2661,9 @@ def generate_docx(
     r.font.color.rgb = _rgb(tpl['light_muted'])
     r.font.name = tpl['docx_font']
 
+    if watermark_text or (watermark_logo and logo_base64):
+        apply_docx_watermark(doc, text=watermark_text, logo_base64=logo_base64 if watermark_logo else None)
+
     buffer = io.BytesIO()
     doc.save(buffer)
     buffer.seek(0)
@@ -2735,15 +2797,15 @@ def _generate_pdf_institute(
             logger.warning(f"Institute logo failed: {e}")
 
     header_name = (institute_name or "").strip() or (exam_title or "Test Paper")
-    story.append(Paragraph(header_name, styles["InstName"]))
+    story.append(Paragraph(_esc(header_name), styles["InstName"]))
 
     # If both institute + exam title given and they differ, show exam title too
     if institute_name and exam_title and exam_title.strip() and exam_title.strip().lower() != header_name.strip().lower():
-        story.append(Paragraph(exam_title.strip(), styles["InstExam"]))
+        story.append(Paragraph(_esc(exam_title.strip()), styles["InstExam"]))
 
-    story.append(Paragraph(f"Class {class_grade} &nbsp;•&nbsp; {subject} &nbsp;•&nbsp; {board}", styles["InstClass"]))
+    story.append(Paragraph(f"Class {_esc(class_grade)} &nbsp;•&nbsp; {_esc(subject)} &nbsp;•&nbsp; {_esc(board)}", styles["InstClass"]))
     if topic and str(topic).strip():
-        story.append(Paragraph(f"<i>Topic: {str(topic).strip()}</i>", styles["InstTopic"]))
+        story.append(Paragraph(f"<i>Topic: {_esc(str(topic).strip())}</i>", styles["InstTopic"]))
 
     story.append(Spacer(1, 5))
     story.append(_institute_multicolor_rule_pdf(W, tpl))
@@ -2751,7 +2813,7 @@ def _generate_pdf_institute(
 
     # ── Meta row (Teacher | Max Marks / Time / Date) ────────────────
     teacher_disp = (teacher_name or "").strip() or "______________"
-    left_lines = [f"<b>Teacher:</b> {teacher_disp}"]
+    left_lines = [f"<b>Teacher:</b> {_esc(teacher_disp)}"]
     right_lines = [f"<b>Max Marks:</b> {total_marks}"]
     if duration and str(duration).strip():
         right_lines.append(f"<b>Time:</b> {str(duration).strip()}")
@@ -3030,6 +3092,7 @@ def _generate_docx_institute(
     questions, exam_title, board, class_grade, subject,
     include_answers, include_explanations, logo_base64, paper_date, tpl,
     teacher_name=None, institute_name=None, duration=None, topic=None,
+    watermark_text=None, watermark_logo=False,
 ) -> bytes:
     from docx import Document
     from docx.shared import Pt, Cm, RGBColor
@@ -3368,10 +3431,13 @@ def _generate_docx_institute(
     r = ft.add_run(f"Generated by a4ai · {board} {subject} Class {class_grade} · {display_date}")
     r.font.size = Pt(8); r.font.color.rgb = _rgb(tpl["light_muted"]); r.font.name = font_name
 
+    if watermark_text or (watermark_logo and logo_base64):
+        apply_docx_watermark(doc, text=watermark_text, logo_base64=logo_base64 if watermark_logo else None)
+
     buffer = io.BytesIO()
     doc.save(buffer)
-    buffer.seek(0)
-    return buffer.getvalue()
+    buf_val = buffer.getvalue()
+    return buf_val
 
     # ═══════════════════════════════════════════════════════════════════════
 # PATCH 2 — Add standalone Answer Key generators
@@ -3401,6 +3467,7 @@ def generate_answer_key_pdf(
     institute_name: Optional[str] = None,
     duration: Optional[str] = None,
     topic: Optional[str] = None,
+    document_type: str = "test",
 ) -> bytes:
     """
     Standalone Answer Key PDF (separate file — not appended to question paper).
@@ -3417,6 +3484,15 @@ def generate_answer_key_pdf(
     )
 
     tpl = _get_template(template)
+    if str(document_type or "test").strip().lower() == "assignment":
+        return generate_pdf_assignment_answer_key(
+            questions=questions, exam_title=exam_title, board=board,
+            class_grade=class_grade, subject=subject,
+            include_explanations=include_explanations,
+            logo_base64=logo_base64, paper_date=paper_date, tpl=tpl,
+            teacher_name=teacher_name, institute_name=institute_name,
+            topic=topic,
+        )
     if tpl.get("layout_style") in ("cbse_exam_paper", "case_study_paper"):
         return _generate_pdf_cbse_answer_key(
             questions=questions, exam_title=exam_title, board=board,
@@ -3479,11 +3555,13 @@ def generate_answer_key_pdf(
             logger.warning(f"AK logo failed: {e}")
 
     header_name = (institute_name or "").strip() or (exam_title or "Test Paper")
-    story.append(Paragraph(header_name, styles["AkInstName"]))
+    story.append(Paragraph(_esc(header_name), styles["AkInstName"]))
     if institute_name and exam_title and exam_title.strip() and exam_title.strip().lower() != header_name.strip().lower():
-        story.append(Paragraph(exam_title.strip(), styles["AkExam"]))
+        story.append(Paragraph(_esc(exam_title.strip()), styles["AkExam"]))
 
-    story.append(Paragraph(f"Class {class_grade} &nbsp;•&nbsp; {subject} &nbsp;•&nbsp; {board}", styles["AkClass"]))
+    story.append(Paragraph(f"Class {_esc(class_grade)} &nbsp;•&nbsp; {_esc(subject)} &nbsp;•&nbsp; {_esc(board)}", styles["AkClass"]))
+    if topic and str(topic).strip():
+        story.append(Paragraph(f"<i>Topic: {_esc(str(topic).strip())}</i>", styles["AkClass"]))
 
     story.append(Spacer(1, 5))
     story.append(_institute_multicolor_rule_pdf(W, tpl))
@@ -3703,6 +3781,9 @@ def generate_answer_key_docx(
     institute_name: Optional[str] = None,
     duration: Optional[str] = None,
     topic: Optional[str] = None,
+    document_type: str = "test",
+    watermark_text: Optional[str] = None,
+    watermark_logo: bool = False,
 ) -> bytes:
     """
     Standalone Answer Key DOCX (separate file).
@@ -3712,6 +3793,15 @@ def generate_answer_key_docx(
     from docx.enum.text import WD_ALIGN_PARAGRAPH
 
     tpl = _get_template(template)
+    if str(document_type or "test").strip().lower() == "assignment":
+        return generate_docx_assignment_answer_key(
+            questions=questions, exam_title=exam_title, board=board,
+            class_grade=class_grade, subject=subject,
+            include_explanations=include_explanations,
+            logo_base64=logo_base64, paper_date=paper_date, tpl=tpl,
+            teacher_name=teacher_name, institute_name=institute_name,
+            topic=topic, watermark_text=watermark_text, watermark_logo=watermark_logo,
+        )
     if tpl.get("layout_style") in ("cbse_exam_paper", "case_study_paper"):
         return _generate_docx_cbse_answer_key(
             questions=questions, exam_title=exam_title, board=board,
@@ -3720,6 +3810,7 @@ def generate_answer_key_docx(
             logo_base64=logo_base64, paper_date=paper_date, tpl=tpl,
             teacher_name=teacher_name, institute_name=institute_name,
             duration=duration, topic=topic,
+            watermark_text=watermark_text, watermark_logo=watermark_logo,
         )
 
     if tpl.get("layout_style") != "institute_paper":
@@ -4038,6 +4129,9 @@ def generate_answer_key_docx(
     r.font.size = Pt(8)
     r.font.color.rgb = _rgb(tpl["light_muted"])
 
+    if watermark_text or (watermark_logo and logo_base64):
+        apply_docx_watermark(doc, text=watermark_text, logo_base64=logo_base64 if watermark_logo else None)
+
     buf = io.BytesIO()
     doc.save(buf)
     buf.seek(0)
@@ -4074,7 +4168,7 @@ def _build_cbse_answer_key_elements(
     ))
     class_num = re.sub(r'[^0-9]', '', str(class_grade)) or class_grade
     elements.append(Paragraph(
-        f"Class {class_num} {subject.title()} — Test Paper: {exam_title}",
+        f"Class {_esc(class_num)} {_esc(subject.title())} — Test Paper: {_esc(exam_title)}",
         styles["AkSubTitle"],
     ))
     elements.append(Spacer(1, 3))
@@ -4215,7 +4309,6 @@ def _generate_pdf_cbse_answer_key(
 # The paper, its DOCX twin and both answer keys number questions from one plan
 # (_cbse_paper_plan), so the numbers always agree.
 
-from xml.sax.saxutils import escape as _xml_escape
 from reportlab.pdfgen import canvas as _rl_canvas
 from reportlab.platypus import Flowable as _RLFlowable
 
@@ -4241,11 +4334,6 @@ _CBSE_SECTION_KIND = {
     "E": ("a case-based / source-based unit of assessment", "case-based / source-based units of assessment"),
 }
 _NUM_WORDS = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six"}
-
-
-def _esc(text) -> str:
-    """Plain text (institute name, title, ...) made safe for ReportLab paragraph markup."""
-    return _wrap_devanagari(_xml_escape(str(text or "")))
 
 
 def _class_roman(class_grade) -> str:
@@ -4601,6 +4689,7 @@ def _generate_docx_cbse_answer_key(
     questions, exam_title, board, class_grade, subject,
     include_explanations, logo_base64, paper_date, tpl,
     teacher_name=None, institute_name=None, duration=None, topic=None,
+    watermark_text=None, watermark_logo=False,
 ) -> bytes:
     """Standalone CBSE Exam Answer Key DOCX."""
     from docx import Document
@@ -4618,6 +4707,8 @@ def _generate_docx_cbse_answer_key(
     _docx_cbse_answer_key(doc, questions, exam_title, class_grade, subject, tpl,
                           include_explanations=include_explanations,
                           font_name=tpl.get("docx_font", "Calibri"))
+    if watermark_text or (watermark_logo and logo_base64):
+        apply_docx_watermark(doc, text=watermark_text, logo_base64=logo_base64 if watermark_logo else None)
     buf = io.BytesIO()
     doc.save(buf)
     buf.seek(0)
@@ -4959,6 +5050,7 @@ def _generate_docx_cbse_exam(
     questions, exam_title, board, class_grade, subject,
     include_answers, include_explanations, logo_base64, paper_date, tpl,
     teacher_name=None, institute_name=None, duration=None, topic=None,
+    watermark_text=None, watermark_logo=False,
 ) -> bytes:
     """CBSE board-paper layout (DOCX) — the same paper as _generate_pdf_cbse_exam."""
     from docx import Document
@@ -5308,6 +5400,9 @@ def _generate_docx_cbse_exam(
         doc.add_page_break()
         _docx_cbse_answer_key(doc, questions, exam_title, class_grade, subject, tpl,
                               include_explanations=False, font_name=font_name)
+
+    if watermark_text or (watermark_logo and logo_base64):
+        apply_docx_watermark(doc, text=watermark_text, logo_base64=logo_base64 if watermark_logo else None)
 
     buf = io.BytesIO()
     doc.save(buf)
@@ -6178,6 +6273,7 @@ def _generate_docx_accountancy_exam(
     questions, exam_title, board, class_grade, subject,
     include_answers, include_explanations, logo_base64, paper_date, tpl,
     teacher_name=None, institute_name=None, duration=None, topic=None,
+    watermark_text=None, watermark_logo=False,
 ) -> bytes:
     """
     Authentic CBSE Class 11 & 12 Accountancy (055) Tabular Question Paper DOCX Generator.
@@ -6407,6 +6503,9 @@ def _generate_docx_accountancy_exam(
             r_or.bold = True; r_or.font.name = font_name; r_or.font.size = Pt(9.0)
 
             _render_docx_q_content(cell_q, or_target, is_first=False)
+
+    if watermark_text or (watermark_logo and logo_base64):
+        apply_docx_watermark(doc, text=watermark_text, logo_base64=logo_base64 if watermark_logo else None)
 
     buf = io.BytesIO()
     doc.save(buf)

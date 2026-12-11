@@ -21,9 +21,12 @@ v2 Changes:
   - Added JOURNAL_ENTRY, LEDGER, TRIAL_BALANCE to QuestionFormat
 """
 
-from pydantic import BaseModel, Field
-from typing import List, Optional, Literal
+import re
 from enum import Enum
+from typing import List, Optional, Literal
+from pydantic import BaseModel, Field, validator
+
+DocumentType = Literal["test", "assignment"]
 
 
 # ── Enums ─────────────────────────────────────────────────────────────────────
@@ -73,6 +76,8 @@ FORMAT_MAP = {
     "Short Answer": QuestionFormat.SHORT_ANSWER,
     "Long Answer": QuestionFormat.LONG_ANSWER,
     "Assertion-Reason": QuestionFormat.ASSERTION_REASON,
+    "Case-Study": QuestionFormat.CASE_BASED,
+    "Case Based": QuestionFormat.CASE_BASED,
     "Journal Entry": QuestionFormat.JOURNAL_ENTRY,
     "Ledger": QuestionFormat.LEDGER,
     "Trial Balance": QuestionFormat.TRIAL_BALANCE,
@@ -143,9 +148,24 @@ class TestGenerationRequest(BaseModel):
 
     teacher_id: str
 
+    course: Optional[str] = None  # Class X: "041" (Standard) | "241" (Basic)
+    include_formative: bool = False
+    include_out_of_syllabus: bool = False
+
     iteration: int = Field(default=0, ge=0)
     previous_test_id: Optional[str] = None
     teacher_feedback: Optional[str] = None
+
+    document_type: DocumentType = "test"
+    institute_name: Optional[str] = Field(default=None, max_length=200)
+    teacher_name: Optional[str] = Field(default=None, max_length=100)
+
+    @validator("institute_name", "teacher_name", pre=True)
+    def _clean_optional_label(cls, v):
+        if v is None:
+            return None
+        s = re.sub(r"[\x00-\x1f\x7f]", "", str(v)).strip()
+        return s or None
 
 
 # ── Generated question ────────────────────────────────────────────────────────
@@ -276,6 +296,9 @@ class TestGenerationResponse(BaseModel):
     iteration: int
     generation_time_seconds: float
     status: Literal["preview", "saved", "exported"] = "preview"
+    document_type: DocumentType = "test"
+    institute_name: Optional[str] = None
+    teacher_name: Optional[str] = None
 
 
 # ── Feedback ──────────────────────────────────────────────────────────────────

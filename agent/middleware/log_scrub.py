@@ -21,6 +21,9 @@ Patterns (ordered — env-var literals first so they win over the generic regexe
   3. Bearer tokens: "Bearer <opaque>" -> "Bearer ***REDACTED_KEY***"
   4. JWTs: eyJ...<.>...<.>...
   5. API-key prefixes: sk-* / key-* / pk-*
+  6. Credential query-string parameters (?access_token= / &hub.verify_token= / &key= ...)
+  7. Credential headers (Authorization, X-Worker-Secret, X-Hub-Signature-256, X-Api-Key, apikey), scheme kept
+  8. Meta webhook signatures sha256=<64 hex>
 """
 from __future__ import annotations
 
@@ -42,6 +45,23 @@ ENV_VAR_NAMES: tuple[str, ...] = (
     "GEMINI_API_KEY",
     "SUPABASE_KEY",
     "SUPABASE_URL",
+    # WhatsApp (test-generator-backend app/api/v1/endpoints/whatsapp.py + app/services/whatsapp_service.py)
+    "WHATSAPP_ACCESS_TOKEN",   # Meta Graph API bearer token
+    "WHATSAPP_VERIFY_TOKEN",   # webhook verification handshake (hub.verify_token)
+    "WHATSAPP_WORKER_SECRET",  # X-Worker-Secret between the webhook and generate_worker
+    "WHATSAPP_APP_SECRET",     # HMAC key of X-Hub-Signature-256
+)
+
+# Query-string parameters whose value is a credential (?access_token=..., &hub.verify_token=...).
+SECRET_QUERY_PARAMS: tuple[str, ...] = (
+    "access_token", "hub.verify_token", "verify_token", "token", "secret", "client_secret", "signature",
+    "api_key", "apikey", "key",
+)
+
+# Headers whose value is a credential. The auth scheme word (Bearer / Basic / Token) is kept.
+SECRET_HEADERS: tuple[str, ...] = (
+    "authorization", "proxy-authorization", "x-worker-secret", "x-hub-signature-256", "x-hub-signature",
+    "x-api-key", "apikey",
 )
 
 # Skip env-var values below this length: too likely to false-positive on short strings.
@@ -72,8 +92,10 @@ def _build_patterns(env) -> list[tuple[re.Pattern[str], str]]:
         if not raw:
             continue
         v = raw.strip()
-        if len(v) >= MIN_ENV_VALUE_LEN:
-            values.add(v)
+        # The WhatsApp code strips surrounding quotes from its env values: redact both spellings.
+        for cand in (v, v.strip('"').strip("'")):
+            if len(cand) >= MIN_ENV_VALUE_LEN:
+                values.add(cand)
     for v in sorted(values, key=len, reverse=True):
         patterns.append((re.compile(re.escape(v)), SECRET_REDACTED))
 
@@ -106,6 +128,27 @@ def _build_patterns(env) -> list[tuple[re.Pattern[str], str]]:
         re.compile(r'\b(?:sk|key|pk|api_key|apikey)-[A-Za-z0-9_\-]{10,}'),
         KEY_REDACTED,
     ))
+
+    # 6. Credential query-string parameters: "?access_token=abc&x=1" -> "?access_token=***REDACTED_KEY***&x=1".
+    # Only after ? or & (a URL), so prose like "token=..." is left to the patterns above. Values already
+    # redacted (start with ***) are left as they are.
+    params = "|".join(re.escape(p) for p in SECRET_QUERY_PARAMS)
+    patterns.append((
+        re.compile(rf'(?i)([?&](?:{params})=)(?!\*\*\*)[^&\s"\'#<>]+'),
+        rf"\1{KEY_REDACTED}",
+    ))
+
+    # 7. Credential headers, as text or as a dict repr: "X-Worker-Secret: abc", "'Authorization': 'Basic abc'".
+    # The scheme word is kept; an already redacted value is not touched.
+    headers = "|".join(re.escape(h) for h in SECRET_HEADERS)
+    patterns.append((
+        re.compile(rf'(?i)\b({headers})(["\']?\s*[:=]\s*["\']?)((?:bearer|basic|token)\s+)?(?!\*\*\*)'
+                   rf'(?!(?:bearer|basic|token)\s)[^\s"\',}}]+'),
+        rf"\1\2\3{KEY_REDACTED}",
+    ))
+
+    # 8. Meta webhook signature value (HMAC-SHA256 hex) wherever it appears.
+    patterns.append((re.compile(r'(?i)\bsha256=[0-9a-f]{64}\b'), f"sha256={KEY_REDACTED}"))
 
     return patterns
 

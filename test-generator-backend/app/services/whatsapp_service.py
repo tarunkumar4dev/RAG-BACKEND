@@ -4,6 +4,8 @@ import json
 import os
 from typing import List, Dict, Optional
 
+from app.core.phone_mask import mask_phone, mask_phones
+
 logger = logging.getLogger(__name__)
 
 META_API_VERSION = "v20.0"
@@ -27,11 +29,13 @@ async def _send_meta_request(payload: dict) -> bool:
         async with httpx.AsyncClient() as client:
             resp = await client.post(url, json=payload, headers=headers, timeout=10.0)
             if resp.status_code not in (200, 201):
-                logger.error(f"Meta API Error: {resp.status_code} - {resp.text}")
+                # Meta's error body can echo the recipient number: last 4 digits only in the log.
+                logger.error(f"Meta API Error: {resp.status_code} - {mask_phones(resp.text, payload.get('to'))}")
                 return False
             return True
     except Exception as e:
-        logger.error(f"Failed to send WhatsApp message: {e}")
+        logger.error(f"Failed to send WhatsApp message to {mask_phone(payload.get('to'))}: "
+                     f"{mask_phones(e, payload.get('to'))}")
         return False
 
 async def send_text_message(phone: str, text: str) -> bool:

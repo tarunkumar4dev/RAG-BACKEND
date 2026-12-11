@@ -18,6 +18,7 @@ from app.api.v1.endpoints.community_quiz import router as community_quiz_router
 from app.api.v1.endpoints.modules import router as module_router
 from app.api.v1.endpoints.whatsapp import router as whatsapp_router
 from app.api.v1.endpoints.chat import router as chat_router
+from app.api.v1.endpoints.syllabus import router as syllabus_router
 from app.core.config import settings
 from app.core import api_errors, rate_limit
 from app.routers.smart_assignment_router import router as smart_assignment_router
@@ -30,6 +31,24 @@ logging.basicConfig(
     datefmt="%H:%M:%S",
 )
 logger = logging.getLogger(__name__)
+
+
+def _install_log_scrub():
+    """Secret-scrubbing filter (agent/middleware/log_scrub.py, stdlib only) on the root handler, so every log line of
+    this app is scrubbed too, not only the agent's. Fails open: logging works without it."""
+    import sys
+    from pathlib import Path
+    root = str(Path(__file__).resolve().parents[2])   # repo root, where the agent package lives
+    if root not in sys.path:
+        sys.path.append(root)
+    try:
+        from agent.middleware.log_scrub import install
+        install()
+    except Exception as e:
+        logger.warning(f"log_scrub not installed: {type(e).__name__}")
+
+
+_install_log_scrub()
 
 from app.core import db_pool  # noqa: E402
 
@@ -209,6 +228,8 @@ async def global_exception_handler(request: Request, exc: Exception):
 # ── Routers ─────────────────────────────────────────────────────────────
 
 app.include_router(test_router, prefix="/api/v1")
+app.include_router(syllabus_router, prefix="/api/v1")
+app.include_router(syllabus_router)  # Direct /syllabus/maths route alongside /api/v1/syllabus/maths
 app.include_router(contest_import_router, prefix="/api/v1")   # before contest_router: /contests/import-pdf
 app.include_router(contest_router, prefix="/api/v1")
 app.include_router(payment_router, prefix="/api/v1")

@@ -1,13 +1,41 @@
 import logging
 import os
+import traceback
 from typing import Dict, Any, Optional
 from app.services.whatsapp_service import send_text_message, send_interactive_buttons, send_interactive_list
+from app.core.phone_mask import mask_phone, mask_phones
 
 logger = logging.getLogger(__name__)
+
+# The only text a WhatsApp user gets for an unexpected error: never the exception text (it can name tables,
+# hosts, API providers or keys). The real error goes to the server log (log_exception).
+GENERIC_ERROR_MESSAGE = "Something went wrong. Please try again."
+
+
+def log_exception(log: logging.Logger, what: str, exc: BaseException, *phones) -> None:
+    """Log an unexpected error with its traceback INSIDE the message (not exc_info), so the log_scrub filter, which
+    scrubs the formatted message, also scrubs the traceback text. Phone numbers (the given ones and any 10-15 digit
+    run) are cut to the last 4 digits."""
+    tb = "".join(traceback.format_exception(type(exc), exc, exc.__traceback__))
+    log.error("%s", mask_phones(f"{what}: {type(exc).__name__}: {exc}\n{tb}", *phones))
 
 # Mock database for session state (In a real app, use the Supabase whatsapp_sessions table)
 # For the demo, we use an in-memory dictionary to hold state to avoid Supabase setup friction right now.
 _sessions: Dict[str, Dict[str, Any]] = {}
+
+
+def chapter_not_found_message(requested: str, subject: str, class_val: str, suggestions, numbered: bool) -> str:
+    """Friendly reply for a chapter name that matches no chapter (never the raw error). numbered=True: the user can
+    answer 1-3 in this conversation; False (the background worker): they type one of the names after *Hi*."""
+    head = f"I couldn't find a chapter called *{requested}* in Class {class_val} {subject}."
+    if not suggestions:
+        return head + ("\n\nPlease check the name and type it again." if numbered
+                       else "\n\nType *Hi* to start again and check the chapter name.")
+    lines = "\n".join(f"{i}. {s}" for i, s in enumerate(suggestions[:3], 1))
+    tail = ("Reply with the number (1-%d) or type the chapter name." % len(suggestions[:3]) if numbered
+            else "Type *Hi* to start again and type one of these names exactly.")
+    return f"{head}\n\nDid you mean:\n{lines}\n\n{tail}"
+
 
 async def process_whatsapp_message(phone: str, message: Any, message_id: str, host_url: str):
     """
@@ -41,7 +69,8 @@ async def process_whatsapp_message(phone: str, message: Any, message_id: str, ho
         elif message.interactive.type == "list_reply":
             incoming_text = message.interactive.list_reply.id
 
-    logger.info(f"Processing message from {phone}. Input: {incoming_text}, Context: {session.get('context')}")
+    logger.info(mask_phones(f"Processing message from {mask_phone(phone)}. Input: {incoming_text}, "
+                            f"Context: {session.get('context')}", phone))
 
     # ── SMART INTENT / PREFIX-BASED ROUTER ──
     try:
@@ -146,7 +175,7 @@ async def process_whatsapp_message(phone: str, message: Any, message_id: str, ho
                 except httpx.ReadTimeout:
                     pass
                 except Exception as ex:
-                    logger.error(f"Failed to call generate_worker: {ex}")
+                    logger.error(mask_phones(f"Failed to call generate_worker: {ex}", phone))
                     
             asyncio.create_task(fire_and_forget())
             
@@ -157,9 +186,28 @@ async def process_whatsapp_message(phone: str, message: Any, message_id: str, ho
         # Case 5: Plain text (Chapter Name)
         if message.type == "text":
             chapter_name = incoming_text.strip()
-            session["context"]["chapter"] = chapter_name
             subj_name = session["context"].get("subject", "Science")
             class_name = session["context"].get("class_grade", "10")
+            suggestions = session["context"].get("chapter_suggestions") or []
+            if chapter_name.isdigit() and 1 <= int(chapter_name) <= len(suggestions):
+                chapter_name = suggestions[int(chapter_name) - 1]     # "2" = the 2nd suggested chapter
+
+            # Resolve now (exact, or one unique match); otherwise suggest the closest 3 instead of failing later.
+            import asyncio
+            from app.services.rag_service import lookup_chapter
+            try:
+                found = await asyncio.to_thread(lookup_chapter, chapter_name, subj_name, class_name)
+            except Exception as e:
+                logger.error(mask_phones(f"Chapter lookup failed: {e}", phone))
+                found = {"chapter": chapter_name, "suggestions": [], "how": "db_unavailable"}
+            if not found.get("chapter"):
+                session["context"]["chapter_suggestions"] = found.get("suggestions") or []
+                await send_text_message(phone, chapter_not_found_message(
+                    chapter_name, subj_name, class_name, found.get("suggestions") or [], numbered=True))
+                return
+            session["context"].pop("chapter_suggestions", None)
+            chapter_name = found["chapter"]
+            session["context"]["chapter"] = chapter_name
             
             await send_interactive_buttons(
                 phone,
@@ -176,6 +224,6 @@ async def process_whatsapp_message(phone: str, message: Any, message_id: str, ho
         await send_text_message(phone, "Sorry, I didn't understand that. Type *Hi* to restart.")
 
     except Exception as e:
-        logger.error(f"Error in flow: {e}", exc_info=True)
-        await send_text_message(phone, "Oops! Something went wrong. Type *Hi* to restart.")
+        log_exception(logger, "WhatsApp flow failed", e, phone)
+        await send_text_message(phone, f"{GENERIC_ERROR_MESSAGE} Type *Hi* to restart.")
 

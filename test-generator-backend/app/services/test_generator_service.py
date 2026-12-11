@@ -32,7 +32,11 @@ from google import genai
 from google.genai import types as genai_types
 
 from app.core.config import settings
-from app.services import dedup_gate
+from app.services import dedup_gate, maths_syllabus
+from app.services.rag_service import (
+    ChapterContextMissing, build_context_pieces, chapters_without_context, chunks_for_chapter, is_sourceless_chapter,
+    normalize_chapter_key,
+)
 from app.models.test_generator import (
     TestGenerationRequest,
     GeneratedQuestion,
@@ -76,12 +80,40 @@ VALID_BLOOMS = frozenset({
 
 
 def _ch_match(chunk_ch: str, target: str) -> bool:
-    """Check if a chunk's chapter name matches the target chapter name."""
-    a = (chunk_ch or "").upper().strip()
-    b = (target or "").upper().strip()
-    if not a or not b:
-        return False
-    return a == b or (a in b) or (b in a)
+    """Same chapter = EQUAL names after normalisation (case, spaces, punctuation, a leading "Chapter 3:" prefix).
+    Never substring: "Circles" is not "Areas Related to Circles". Requests and chunks carry only the chapter NAME
+    (ncert_chunks has no chapter id; `chapter_order` is per book and is not sent by the frontend)."""
+    a = normalize_chapter_key(chunk_ch)
+    return bool(a) and a == normalize_chapter_key(target)
+
+
+# Chapters that have no NCERT source text by design (the endpoint skips retrieval for them too).
+def _is_sourceless_chapter(subject: str, chapter_name: str) -> bool:
+    return is_sourceless_chapter(subject, chapter_name)
+
+
+def _own_chapter_chunks(chapter, request, context_chunks):
+    """Source chunks of this chapter ONLY. No chunk of its own -> ChapterContextMissing (never another chapter's text);
+    the one exception is a sourceless chapter (English Grammar / Writing Skills), which gets an empty context."""
+    chunks = chunks_for_chapter(context_chunks, chapter.chapter)
+    if not chunks and not _is_sourceless_chapter(getattr(request, "subject", ""), chapter.chapter):
+        logger.error(f"No source text for chapter '{chapter.chapter}' ({getattr(request, 'subject', '')} "
+                     f"class {getattr(request, 'class_grade', '')}); refusing to build a prompt")
+        raise ChapterContextMissing([chapter.chapter], getattr(request, "subject", ""), getattr(request, "class_grade", ""))
+    return chunks
+
+
+def assert_chapter_context(request, context_chunks, only_with_questions=True):
+    """Call BEFORE the first LLM call: every requested chapter must have at least one chunk of its own.
+    Raises ChapterContextMissing listing ALL chapters without source text."""
+    names = [c.chapter for c in request.chapters
+             if (not only_with_questions or getattr(c, "quantity", 1) > 0)
+             and not _is_sourceless_chapter(getattr(request, "subject", ""), c.chapter)]
+    missing = chapters_without_context(names, context_chunks)
+    if missing:
+        logger.error(f"Chapters without source text: {missing} ({getattr(request, 'subject', '')} "
+                     f"class {getattr(request, 'class_grade', '')}); no LLM call was made")
+        raise ChapterContextMissing(missing, getattr(request, "subject", ""), getattr(request, "class_grade", ""))
 
 
 ASSERTION_REASON_OPTIONS = [
@@ -90,6 +122,37 @@ ASSERTION_REASON_OPTIONS = [
     "C) A is true but R is false",
     "D) A is false but R is true",
 ]
+
+# Official CBSE 2026-27 Maths SQP phrasing (Standard 041 & Basic 241 & Class XII 041).
+CBSE_MATHS_AR_OPTIONS = [
+    "(A) Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+    "(B) Both Assertion (A) and Reason (R) are true but Reason (R) is not the correct explanation of Assertion (A).",
+    "(C) Assertion (A) is true but Reason (R) is false.",
+    "(D) Assertion (A) is false but Reason (R) is true.",
+]
+
+ASSIGNMENT_FORMAT_ORDER = (
+    "mcq",
+    "short_answer",
+    "long_answer",
+    "assertion_reason",
+    "case_based",
+)
+
+
+def organize_assignment_questions(questions: list) -> list:
+    """Order Assignment questions cleanly by question type in canonical order
+    (MCQ -> Short -> Long -> Assertion-Reason -> Case-Study), stable within each type."""
+    order_idx = {fmt: i for i, fmt in enumerate(ASSIGNMENT_FORMAT_ORDER)}
+
+    def _fmt_rank(item):
+        raw_fmt = getattr(item, "format", None) if not isinstance(item, dict) else item.get("format")
+        fmt_val = raw_fmt.value if hasattr(raw_fmt, "value") else str(raw_fmt or "mcq").lower()
+        return order_idx.get(fmt_val, len(ASSIGNMENT_FORMAT_ORDER))
+
+    indexed = list(enumerate(questions))
+    indexed.sort(key=lambda pair: (_fmt_rank(pair[1]), pair[0]))
+    return [q for _, q in indexed]
 
 DIFF_INST = {
     "easy": "EASY: Direct conceptual question testing understanding. AVOID pure historical/biographical recall (no 'who discovered when' questions). Bloom: understand.",
@@ -141,25 +204,28 @@ FORBIDDEN STEMS: "What is the definition of...", "Who discovered / invented...",
 "What is the full form of...", "Define [term]", "[Name] is also known as...".
 """,
 
-    "assertion_reason": """═══ ASSERTION-REASON PEDAGOGY ═══
+    "assertion_reason": """═══ ASSERTION-REASON PEDAGOGY (6 MANDATORY RULES) ═══
 
-AR CONSTRUCTION RULES:
-  • Assertion (A) must state a CONCEPTUAL claim — NOT a trivial fact
-  • Reason (R) must state a RELEVANT scientific/mathematical/logical principle
-  • A and R must BOTH be testable claims that require understanding
-  • In a batch of 4 AR questions, distribute answers:
-    - At least 1 must be option B (both true, R NOT explanation of A)
-    - At least 1 must be option C or D (one statement is false)
-    - Do NOT make all answers option A
+AR CONSTRUCTION & VALIDATION RULES (ALL 6 MUST PASS):
+  1. Assertion (A) MUST be independently verifiable as factually/mathematically TRUE or FALSE.
+  2. Reason (R) MUST be independently verifiable as factually/mathematically TRUE or FALSE.
+  3. Relationship between A and R MUST be validated: verify whether R actually CAUSES/PROVES A,
+     or is merely a related true theorem/statement.
+  4. Never label a merely topically related true statement as Option A ("correct explanation").
+  5. The answer-key option (A/B/C/D) MUST follow strictly from the independent truth values
+     of A and R and the explanatory relationship:
+       • A) Both A and R are true and R is the correct explanation of A
+       • B) Both A and R are true but R is NOT the correct explanation of A
+       • C) A is true but R is false
+       • D) A is false but R is true
+  6. Always use these exact 4 CBSE standard options in fixed A/B/C/D order.
+  • In a batch of 4 AR questions, distribute answers across A, B, C, D (never all A).
+  • Output format: "Assertion (A): ...\\nReason (R): ..." with clear conceptual claims.
 
 FORBIDDEN AR patterns:
   • A = "Water boils at 100°C", R = "Heat increases temperature" (trivial)
   • A = definition of X, R = definition of Y (recall-only)
   • A and R that are completely unrelated (makes R irrelevant)
-
-REQUIRED AR patterns:
-  • A = "[Conceptual phenomenon]", R = "[Underlying principle that may or may not cause A]"
-  • A = "[Observable effect]", R = "[Mechanism — student must judge if R explains A]"
 """,
 
     "short_answer": """═══ SHORT ANSWER RULES (2-3 marks) ═══
@@ -191,25 +257,24 @@ ANSWER FIELDS:
   • "explanation" = one sentence on what the question tests (max 30 words). Do not repeat the answer.
 """,
 
-    "case_based": """═══ CASE STUDY PEDAGOGY (4 marks) ═══
+    "case_based": """═══ CASE STUDY PEDAGOGY (CBSE SQP 4-mark format — 10 STRICT RULES) ═══
 
-PASSAGE RULES:
-  • Passage: 80-120 words describing a REAL-WORLD scenario
-  • Use Indian contexts: news, sports, daily life, school experiments, NCERT activities
-  • The passage must contain enough information to answer ALL sub-parts
+PASSAGE & DATA RULES:
+  1. Authentic, syllabus-relevant real-life scenario (Indian context, experiments, geometry/business/daily data; NO generic filler).
+  2. ALL numbers, rates, counts, and table totals inside the passage MUST be 100% internally consistent and add up cleanly.
+  3. Sub-questions MUST NOT leak or reveal each other's answers.
+  4. Each sub-part MUST be independently solvable solely from the passage data + NCERT syllabus concepts.
+  5. Supply complete data in the passage (no hidden assumptions needed).
+  6. If a data table (`question_table`) is included, every value MUST match the passage text numerically.
+  7. Questions MUST test application and reasoning, not copying text verbatim.
+  8. Match class difficulty (Class 10 ≠ Class 12 rigor) and NCERT terminology.
 
-SUB-PART RULES (EXACTLY 3 sub-parts mandatory):
-  • (i) [1 mark] — Recall/Identify: "What is X mentioned in the passage?"
-  • (ii) [1 mark] — Apply/Explain: "Why does Y happen in this scenario?"
-  • (iii) [2 marks] — Analyze/Evaluate: "What would happen if Z was changed? Explain."
-  • Sub-parts MUST escalate in cognitive difficulty
-  • Include sub-parts in the "sub_parts" JSON field:
-    [{"label": "i", "text": "...", "marks": 1, "answer": "..."}, ...]
-  • Also include all sub-parts in the "text" field as: "(i) ... (ii) ... (iii) ..."
-
-ANSWER QUALITY:
-  • "correct_answer" = combined answer for ALL sub-parts with labels (i)/(ii)/(iii)
-  • Each sub-answer must be proportional to marks (1m = 1-2 sentences, 2m = 3-4 sentences)
+SUB-PART STRUCTURE (CBSE SQP standard: 3 sub-parts = 1m + 1m + 2m = 4 marks):
+  9. Follow SQP structure: (i) [1 mark] direct formula/interpret, (ii) [1 mark] apply/compute, (iii) [2 marks] multi-step analyze/solve.
+ 10. Include sub-parts in "sub_parts":
+     [{"label": "i", "text": "...", "marks": 1, "answer": "..."}, {"label": "ii", "text": "...", "marks": 1, "answer": "..."}, {"label": "iii", "text": "...", "marks": 2, "answer": "..."}]
+     And include clean scenario + "(i) ... (ii) ... (iii) ..." in "text".
+  • "correct_answer" = concise labeled summary "(i) ... (ii) ... (iii) ..." with verified numbers.
 """,
 }
 
@@ -280,9 +345,12 @@ The answer MUST include an "answer_table" with:
 }
 
 STATISTICS_CHAPTERS = {"statistics", "data handling", "data analysis"}
+# Multi-word / unambiguous Statistics phrases so 'Arithmetic Mean', 'Geometrical meaning of zeros',
+# or 'Lagrange Mean Value Theorem' NEVER hijack non-Statistics chapters.
 STATISTICS_TOPIC_KEYWORDS = {
-    "frequency", "mean", "median", "mode", "histogram", "ogive", "cumulative",
-    "class interval", "grouped data", "frequency distribution", "frequency polygon",
+    "frequency distribution", "grouped data", "cumulative frequency", "class interval",
+    "frequency polygon", "mean of grouped data", "median of grouped data", "mode of grouped data",
+    "step deviation", "assumed mean", "mean deviation", "standard deviation",
 }
 TABLE_REQUIRED_TRIGGERS = (
     "following table", "following frequency distribution", "following frequency",
@@ -494,13 +562,14 @@ Return ONLY valid JSON:
 
 
 def _is_statistics_question(chapter_name: str, topic: Optional[str] = None) -> bool:
-    ch_lower = (chapter_name or "").lower().strip()
-    for stat_ch in STATISTICS_CHAPTERS:
-        if stat_ch in ch_lower:
-            return True
-    combined = f"{ch_lower} {(topic or '').lower()}"
+    ch_norm = normalize_chapter_key(chapter_name or "")
+    if ch_norm in STATISTICS_CHAPTERS:
+        return True
+    topic_norm = re.sub(r"\s+", " ", (topic or "").lower()).strip()
+    if not topic_norm:
+        return False
     for kw in STATISTICS_TOPIC_KEYWORDS:
-        if kw in combined:
+        if re.search(r"(?<![a-z])" + re.escape(kw) + r"(?![a-z])", topic_norm):
             return True
     return False
 
@@ -695,21 +764,18 @@ STATISTICS_TABLE_TYPES = {
     "mean": {"type": "frequency_distribution", "headers": ["Class Interval", "Frequency"], "caption": "Marks scored by 50 students"},
     "median": {"type": "cumulative_frequency", "headers": ["Class Interval", "Frequency", "Cumulative Frequency"], "caption": "Cumulative frequency table"},
     "mode": {"type": "frequency_distribution", "headers": ["Class Interval", "Frequency"], "caption": "Frequency distribution table"},
-    "ogive": {"type": "cumulative_frequency", "headers": ["Class Interval", "Cumulative Frequency"], "caption": "Cumulative frequency distribution for ogive"},
-    "histogram": {"type": "frequency_distribution", "headers": ["Class Interval", "Frequency"], "caption": "Frequency distribution for histogram"},
+    "dispersion": {"type": "frequency_distribution", "headers": ["Class Interval", "Frequency"], "caption": "Grouped frequency distribution for variance and mean deviation"},
 }
 
 
 def _detect_statistics_subtopic(topic: Optional[str]) -> str:
     topic_lower = (topic or "").lower()
+    if any(k in topic_lower for k in ("variance", "standard deviation", "mean deviation")):
+        return "dispersion"
     if "median" in topic_lower:
         return "median"
     if "mode" in topic_lower:
         return "mode"
-    if "ogive" in topic_lower:
-        return "ogive"
-    if "histogram" in topic_lower:
-        return "histogram"
     return "mean"
 
 
@@ -746,18 +812,11 @@ DATA RULES:
 
 
 def _build_statistics_prompt(chapter, request, context_chunks, count, section_key=None, section_info=None):
-    ch_chunks = [c for c in context_chunks if _ch_match(c.get("chapter", ""), chapter.chapter)]
-    if not ch_chunks:
-        ch_name = chapter.chapter.upper()
-        ch_chunks = [c for c in context_chunks if c.get("chapter", "").upper() == ch_name]
-    if not ch_chunks:
-        ch_chunks = context_chunks[:settings.MAX_CONTEXT_CHUNKS]
+    ch_chunks = _own_chapter_chunks(chapter, request, context_chunks)
 
     ctx = ""
-    for i, chunk in enumerate(ch_chunks[:settings.MAX_CONTEXT_CHUNKS], 1):
-        content = (chunk.get("content") or "")[:settings.CONTEXT_CHARS_PER_CHUNK]
-        if content:
-            ctx += f"\n[{i}] {content}\n"
+    for i, content in enumerate(build_context_pieces(ch_chunks[:settings.MAX_CONTEXT_CHUNKS]), 1):
+        ctx += f"\n[{i}] {content}\n"
 
     diff_val = chapter.difficulty.value if hasattr(chapter.difficulty, 'value') else str(chapter.difficulty)
     fmt_val = chapter.format.value if hasattr(chapter.format, 'value') else str(chapter.format)
@@ -767,6 +826,7 @@ def _build_statistics_prompt(chapter, request, context_chunks, count, section_ke
     tbl_type = stat_spec["type"]
     tbl_headers = json.dumps(stat_spec["headers"])
     tbl_caption = stat_spec["caption"]
+    maths_block = _maths_syllabus_prompt_block(chapter, request)
 
     section_ctx = ""
     if section_key and section_info:
@@ -818,6 +878,7 @@ specializing in Statistics and Data-handling questions.
 {section_ctx}
 Chapter: {chapter.chapter}
 Difficulty: {DIFF_INST.get(diff_val, DIFF_INST["medium"])}
+{maths_block}
 
 {template_instruction}
 
@@ -1130,19 +1191,65 @@ def _fix_modifier_letters(text: str) -> str:
     return result
 
 
+def _maths_syllabus_prompt_block(chapter, request) -> str:
+    """Build explicit CBSE 2026-27 scope, subtopic focus, exclusion list, and course typology guidance for Maths."""
+    if not maths_syllabus.is_synced_maths_class(request.subject, request.class_grade):
+        topic = getattr(chapter, "topic", None) or ((getattr(chapter, "subtopics", None) or [None])[0])
+        if topic and normalize_chapter_key(topic) != normalize_chapter_key(chapter.chapter):
+            return f"\nFOCUS TOPIC: Strictly focus on '{topic}'."
+        return ""
+
+    selected_sub = getattr(chapter, "topic", None) or ((getattr(chapter, "subtopics", None) or [None])[0])
+    info = maths_syllabus.get_prompt_syllabus_constraints(
+        request.class_grade,
+        chapter.chapter,
+        course=getattr(request, "course", None),
+        selected_subtopic=selected_sub,
+        include_formative=getattr(request, "include_formative", False),
+        include_out_of_syllabus=getattr(request, "include_out_of_syllabus", False),
+    )
+    if not info:
+        return ""
+
+    class_guard = (
+        "- Stay STRICTLY within Class 10 NCERT & CBSE 2026-27 scope. NEVER introduce higher-class concepts (e.g. no calculus/derivatives/integrals and no Bayes' theorem or Bernoulli trials)."
+        if str(request.class_grade) == "10"
+        else f"- Stay STRICTLY within Class {request.class_grade} NCERT & CBSE 2026-27 scope."
+    )
+    lines = [
+        f"\nCBSE 2026-27 SYLLABUS SCOPE (Class {request.class_grade} Mathematics — {info['unit_name']} / {info['canonical_name']}):",
+        class_guard,
+    ]
+    cp = info.get("course_profile")
+    if cp:
+        desc = cp.get("description") or cp.get("typology_note") or ""
+        lines.append(
+            f"- Paper Profile: {cp['name']} (code {cp['code']})" + (f" — {desc}" if desc else "")
+        )
+    if info.get("has_ncert_chunks") is False:
+        lines.append(
+            "- LOW/ZERO CHUNK GUARD: Only same-unit context is indexed; stick strictly to standard NCERT definitions/statements and never invent unverified theorems."
+        )
+    if info.get("selected_subtopic"):
+        lines.append(
+            f"- SELECTED SUBTOPIC FOCUS: Every question MUST directly test \"{info['selected_subtopic']}\"."
+        )
+    elif info.get("allowed_subtopics"):
+        lines.append("- In-syllabus subtopics to cover: " + "; ".join(info["allowed_subtopics"][:12]))
+    if info.get("excluded_subtopics"):
+        lines.append(
+            "- STRICTLY EXCLUDED (deleted/out-of-syllabus or formative-only — DO NOT ASK): "
+            + "; ".join(info["excluded_subtopics"][:12])
+        )
+    return "\n".join(lines) + "\n"
+
+
 def _build_chapter_prompt(chapter, request, context_chunks, count, section_key=None, section_info=None):
-    ch_chunks = [c for c in context_chunks if _ch_match(c.get("chapter", ""), chapter.chapter)]
-    if not ch_chunks:
-        ch_name = chapter.chapter.upper()
-        ch_chunks = [c for c in context_chunks if c.get("chapter", "").upper() == ch_name]
-    if not ch_chunks:
-        ch_chunks = context_chunks[:settings.MAX_CONTEXT_CHUNKS]
+    ch_chunks = _own_chapter_chunks(chapter, request, context_chunks)
 
     ctx = ""
-    for i, chunk in enumerate(ch_chunks[:settings.MAX_CONTEXT_CHUNKS], 1):
-        content = (chunk.get("content") or "")[:settings.CONTEXT_CHARS_PER_CHUNK]
-        if content:
-            ctx += f"\n[{i}] {content}\n"
+    for i, content in enumerate(build_context_pieces(ch_chunks[:settings.MAX_CONTEXT_CHUNKS]), 1):
+        ctx += f"\n[{i}] {content}\n"
 
     diff_val = chapter.difficulty.value if hasattr(chapter.difficulty, 'value') else str(chapter.difficulty)
     fmt_val = chapter.format.value if hasattr(chapter.format, 'value') else str(chapter.format)
@@ -1205,6 +1312,7 @@ def _build_chapter_prompt(chapter, request, context_chunks, count, section_key=N
         tmpl = f'{{"questions":[{{"text":"...","format":"{fmt_val}","options":["A) ...","B) ...","C) ...","D) ..."],"correct_answer":"<the correct option, copied exactly>","explanation":"Why it is correct (1-2 sentences)","marks":{chapter.marks_per_question},"difficulty":"{diff_val}","bloom_level":"{bloom_default_val}","chapter":"{chapter.chapter}","topic":"specific topic"{is_or_field}{section_field}}}]}}'
 
     # Pick subject-specific directives
+    maths_block = _maths_syllabus_prompt_block(chapter, request)
     subtopic_list = _get_subtopic_context(chapter.chapter)
     quality_text = (CBSE_QUALITY_DIRECTIVES_HUMANITIES.format(subtopic_list=subtopic_list) if subtopic_list
                     else _quality_directives(request.subject))
@@ -1234,7 +1342,7 @@ def _build_chapter_prompt(chapter, request, context_chunks, count, section_key=N
 
 ═══ THIS REQUEST ═══
 Class {request.class_grade} {request.subject} — Chapter: {chapter.chapter}{section_ctx}
-Difficulty: {diff_instruction}
+Difficulty: {diff_instruction}{maths_block}
 FORMAT: {fmt_line}
 "format" must be exactly "{fmt_val}". "chapter" must be exactly "{chapter.chapter}".
 Each question must test a DIFFERENT sub-topic. Use the topic list above where given.
@@ -1248,16 +1356,12 @@ Generate EXACTLY {count} unique questions. Return ONLY valid JSON:
 
 
 def _build_accountancy_prompt(chapter, request, context_chunks, count, table_format, section_key=None, section_info=None):
-    ch_name = chapter.chapter.upper()
-    ch_chunks = [c for c in context_chunks if c.get("chapter", "").upper() == ch_name]
-    if not ch_chunks:
-        ch_chunks = context_chunks[:8]
+    ch_chunks = _own_chapter_chunks(chapter, request, context_chunks)
 
     ctx = ""
-    for i, chunk in enumerate(ch_chunks[:8], 1):
-        content = (chunk.get("content") or "")[:2000]
-        if content:
-            ctx += f"\n[{i}] {content}\n"
+    # same per-chunk size as before (2000 chars), cut at sentence ends
+    for i, content in enumerate(build_context_pieces(ch_chunks[:8], per_chunk=2000), 1):
+        ctx += f"\n[{i}] {content}\n"
 
     diff_val = chapter.difficulty.value if hasattr(chapter.difficulty, 'value') else str(chapter.difficulty)
     section_ctx = ""
@@ -1319,16 +1423,11 @@ ACCOUNTANCY_CBSE_TABLE_RULES = """ANSWER TABLE (required whenever the answer con
 
 
 def _build_accountancy_cbse_prompt(chapter, request, context_chunks, count, group_info, part_key, generate_or=False):
-    ch_name = chapter.chapter.upper()
-    ch_chunks = [c for c in context_chunks if c.get("chapter", "").upper() == ch_name]
-    if not ch_chunks:
-        ch_chunks = context_chunks[:settings.MAX_CONTEXT_CHUNKS]
+    ch_chunks = _own_chapter_chunks(chapter, request, context_chunks)
 
     ctx = ""
-    for i, chunk in enumerate(ch_chunks[:settings.MAX_CONTEXT_CHUNKS], 1):
-        content = (chunk.get("content") or "")[:settings.CONTEXT_CHARS_PER_CHUNK]
-        if content:
-            ctx += f"\n[{i}] {content}\n"
+    for i, content in enumerate(build_context_pieces(ch_chunks[:settings.MAX_CONTEXT_CHUNKS]), 1):
+        ctx += f"\n[{i}] {content}\n"
 
     diff_val = chapter.difficulty.value if hasattr(chapter.difficulty, 'value') else str(chapter.difficulty)
     fmt_val = chapter.format.value if hasattr(chapter.format, 'value') else str(chapter.format)
@@ -1659,10 +1758,179 @@ _TRIVIA_STEMS = [
 _TRIVIA_PATTERNS = [re.compile(p, re.IGNORECASE) for p in _TRIVIA_STEMS]
 
 
+_AR_SPLIT_RE = re.compile(
+    r"Assertion\s*(?:\(A\))?\s*:\s*(.+?)\s*Reason\s*(?:\(R\))?\s*:\s*(.+)",
+    re.IGNORECASE | re.DOTALL,
+)
+_TOTAL_IN_TEXT_RE = re.compile(
+    r"\b(?:total(?:\s+of)?|survey\s+of|sample\s+of|data\s+of|group\s+of)\s+(\d{1,6}(?:\.\d+)?)\s+(?:students|observations|items|bottles|workers|people|families|households|entries|days|players)\b"
+    r"|\bN\s*=\s*(\d{1,6}(?:\.\d+)?)\b",
+    re.IGNORECASE,
+)
+
+
+def _ar_option_semantic_index(opt: str) -> Optional[int]:
+    """Return canonical CBSE A-R slot index (0=both true & explains, 1=both true & not explains,
+    2=A true & R false, 3=A false & R true), or None."""
+    s = re.sub(r"^\s*(?:\([A-Da-d]\)|[A-Da-d][\).:-])\s*", "", str(opt or "")).lower().strip()
+    if "both" in s and ("not the correct explanation" in s or "does not explain" in s or "not explain" in s):
+        return 1
+    if "both" in s and ("correct explanation" in s or "explains" in s):
+        return 0
+    if ("is true" in s and "is false" in s) or ("true," in s and "false" in s):
+        if s.find("false") > s.find("true"):
+            return 2
+        return 3
+    if "r is false" in s or "reason (r) is false" in s or "r false" in s:
+        return 2
+    if "a is false" in s or "assertion (a) is false" in s or "a false" in s:
+        return 3
+    return None
+
+
+def validate_assertion_reason_question(
+    text: str,
+    options: Optional[list],
+    correct_answer: str,
+    explanation: str = "",
+) -> Optional[str]:
+    """Deterministic validation of CBSE Assertion-Reason Rules 1-6.
+    Returns failure reason string or None if valid.
+    """
+    m = _AR_SPLIT_RE.search(str(text or ""))
+    if not m:
+        return "AR question must contain distinct 'Assertion (A):' and 'Reason (R):' statements."
+    assertion_txt = m.group(1).strip()
+    reason_txt = m.group(2).strip()
+    if len(assertion_txt) < 8 or len(reason_txt) < 8:
+        return "Assertion or Reason statement is incomplete or too short."
+    if _norm_text(assertion_txt) == _norm_text(reason_txt):
+        return "Assertion (A) and Reason (R) cannot be identical."
+
+    opts = options or []
+    if len(opts) != 4:
+        return "Assertion-Reason must have exactly 4 standard options."
+
+    # Check standard ordering when semantic markers are recognizable.
+    sem = [_ar_option_semantic_index(o) for o in opts]
+    if all(x is not None for x in sem) and sem != [0, 1, 2, 3]:
+        return "Assertion-Reason options must follow CBSE standard (A/B/C/D) order."
+
+    matched = _match_ar_answer(str(correct_answer or "").strip(), opts)
+    if not matched:
+        return "Assertion-Reason answer does not match any of the 4 standard options."
+
+    ans_idx = opts.index(matched)
+    exp_low = str(explanation or "").lower()
+    if exp_low:
+        if ans_idx == 0:
+            if any(p in exp_low for p in ("assertion is false", "a is false", "reason is false", "r is false", "not the correct explanation", "does not explain")):
+                return "AR answer key is (A) but explanation contradicts it."
+        elif ans_idx == 1:
+            if any(p in exp_low for p in ("assertion is false", "a is false", "reason is false", "r is false")):
+                return "AR answer key is (B) (both true) but explanation says one statement is false."
+            if "is the correct explanation" in exp_low and "not the correct explanation" not in exp_low:
+                return "AR answer key is (B) (not explanation) but explanation states R is the correct explanation."
+        elif ans_idx == 2:
+            if "r is true" in exp_low or "reason is true" in exp_low or "both a and r are true" in exp_low or "both assertion (a) and reason (r) are true" in exp_low:
+                return "AR answer key is (C) (R false) but explanation claims R is true."
+        elif ans_idx == 3:
+            if "a is true" in exp_low or "assertion is true" in exp_low or "both a and r are true" in exp_low or "both assertion (a) and reason (r) are true" in exp_low:
+                return "AR answer key is (D) (A false) but explanation claims A is true."
+    return None
+
+
+def validate_case_study_question(q) -> Optional[str]:
+    """Deterministic validation of CBSE Case-Study quality Rules 1-10 (non-leakage & numeric/table consistency).
+    Accepts either a GeneratedQuestion object or a dict. Returns reason string or None if valid.
+    """
+    is_dict = isinstance(q, dict)
+    text = str((q.get("text") if is_dict else getattr(q, "text", "")) or "")
+    sub_parts = (q.get("sub_parts") or q.get("subParts")) if is_dict else getattr(q, "sub_parts", None)
+    q_table = (q.get("question_table") or q.get("questionTable")) if is_dict else getattr(q, "question_table", None)
+    correct = str((q.get("correct_answer") or q.get("correctAnswer") if is_dict else getattr(q, "correct_answer", "")) or "")
+
+    # Extract passage stem before first sub-part marker if present.
+    split_m = re.split(r"(?:\n|\s)(?:\(i\)|\(a\)|\(1\))\s", text, maxsplit=1)
+    passage = split_m[0].strip() if split_m else text.strip()
+    if len(passage) < 35:
+        return "Case-study passage is too brief or lacks context."
+
+    has_in_text = any(tok in text for tok in ("(i)", "(a)", "(1)"))
+    if not sub_parts and not has_in_text:
+        return "Case-study question must contain sub-parts."
+
+    if sub_parts:
+        if len(sub_parts) < 2:
+            return "Case-study must contain at least 2 sub-parts."
+        total_sp_marks = 0
+        sp_answers: List[str] = []
+        sp_texts: List[str] = []
+        for idx_sp, sp in enumerate(sub_parts):
+            sp_d = sp if isinstance(sp, dict) else (sp.model_dump() if hasattr(sp, "model_dump") else sp.__dict__)
+            stxt = str(sp_d.get("text") or "").strip()
+            sans = str(sp_d.get("answer") or sp_d.get("correct_answer") or sp_d.get("correctAnswer") or "").strip()
+            smarks = sp_d.get("marks", 1)
+            if not stxt or len(stxt) < 5:
+                return f"Case-study sub-part {idx_sp + 1} has empty text."
+            if re.search(r"\b(?:answer|ans)\s*:", stxt, re.I):
+                return f"Case-study sub-part {idx_sp + 1} leaks its own answer in the question stem."
+            if not sans and not correct:
+                return f"Case-study sub-part {idx_sp + 1} is missing an answer."
+            if isinstance(smarks, (int, float)):
+                total_sp_marks += smarks
+            sp_texts.append(stxt)
+            if sans:
+                sp_answers.append(sans)
+        if total_sp_marks <= 0:
+            return "Case-study sub-parts must carry positive marks."
+        # Rule 3: Prevent cross-subpart answer leakage across distinct multi-char/multi-digit answers
+        for i in range(len(sp_texts)):
+            t_low = sp_texts[i].lower()
+            for j in range(len(sp_answers)):
+                if i == j:
+                    continue
+                ans_j = sp_answers[j].strip().lower()
+                if len(ans_j) >= 6 and re.search(r"[a-z]{4,}", ans_j) and ans_j in t_low and ans_j not in passage.lower():
+                    return f"Sub-part {i + 1} stem reveals the answer of sub-part {j + 1}."
+
+    # Rules 2, 6, 10: Deterministic table vs passage numerical cross-check
+    if q_table:
+        qt_d = q_table if isinstance(q_table, dict) else (q_table.model_dump() if hasattr(q_table, "model_dump") else q_table.__dict__)
+        headers = [str(h or "").lower() for h in (qt_d.get("headers") or [])]
+        rows = qt_d.get("rows") or []
+        freq_cols = [
+            ci for ci, h in enumerate(headers)
+            if any(k in h for k in ("frequency", "students", "workers", "count", "number of", "families", "items", "days", "people"))
+        ]
+        m_total = _TOTAL_IN_TEXT_RE.search(passage)
+        if m_total and freq_cols and rows:
+            stated_total = float(m_total.group(1) or m_total.group(2))
+            col_idx = freq_cols[0]
+            nums = []
+            has_unknown = False
+            for r in rows:
+                if not isinstance(r, list) or col_idx >= len(r):
+                    continue
+                cell = str(r[col_idx] or "").strip()
+                if re.search(r"\b[a-z]\b|\?", cell, re.I):
+                    has_unknown = True
+                    continue
+                m_num = re.fullmatch(r"\d+(?:\.\d+)?", cell)
+                if m_num:
+                    nums.append(float(cell))
+            if not has_unknown and nums and abs(sum(nums) - stated_total) > 0.5:
+                return f"Case-study numeric inconsistency: passage states total {stated_total:g}, but table column sums to {sum(nums):g}."
+
+    return None
+
+
 def _validate_question_quality(q, fmt, diff_val):
     """Validate a single question's pedagogical quality. Returns (ok, reason)."""
-    text = q.text if hasattr(q, 'text') else ""
+    is_dict = isinstance(q, dict)
+    text = str((q.get("text") if is_dict else getattr(q, "text", "")) or "")
     text_lower = text.lower().strip()
+    fmt_str = fmt.value if hasattr(fmt, "value") else str(fmt or "").lower()
 
     # 1. Reject trivia stems for apply+ difficulty
     if diff_val not in ("easy",):
@@ -1670,9 +1938,14 @@ def _validate_question_quality(q, fmt, diff_val):
             if pattern.search(text_lower):
                 return False, f"trivia_stem: {text[:50]}"
 
-    # 2. MCQ: Check that options aren't all suspiciously long templated text
-    if fmt == "mcq":
-        options = getattr(q, 'options', None) or []
+    # 2. MCQ: Enforce 4 unique options, matching key, and non-templated distractors
+    if fmt_str == "mcq":
+        options = (q.get("options") if is_dict else getattr(q, "options", None)) or []
+        correct_ans = str((q.get("correct_answer") if is_dict else getattr(q, "correct_answer", "")) or "")
+        explanation_txt = str((q.get("explanation") if is_dict else getattr(q, "explanation", "")) or "")
+        q_issue = _quality_issue("mcq", options, correct_ans, explanation_txt)
+        if q_issue:
+            return False, f"mcq_invalid: {q_issue}"
         if len(options) == 4:
             cleaned = [re.sub(r'^[A-Fa-f][).\s]+\s*', '', str(o)).strip() for o in options]
             lengths = [len(c) for c in cleaned]
@@ -1680,17 +1953,27 @@ def _validate_question_quality(q, fmt, diff_val):
                 return False, "mcq_template_distractors"
 
     # 3. Subjective: Check explanation quality
-    if fmt in ("short_answer", "long_answer"):
-        explanation = getattr(q, 'explanation', "") or ""
+    if fmt_str in ("short_answer", "long_answer"):
+        explanation = str((q.get("explanation") if is_dict else getattr(q, "explanation", "")) or "")
         if len(explanation) < 30:
             return False, f"weak_explanation: len={len(explanation)}"
 
-    # 4. Case-based: check sub_parts in text OR in sub_parts field
-    if fmt == "case_based":
-        has_in_text = "(i)" in text or "(a)" in text or "(1)" in text
-        has_in_field = bool(getattr(q, 'sub_parts', None))
-        if not has_in_text and not has_in_field:
-            return False, "case_no_subparts"
+    # 4. Assertion-Reason: 6-rule deterministic validation
+    if fmt_str == "assertion_reason":
+        ar_err = validate_assertion_reason_question(
+            text,
+            (q.get("options") if is_dict else getattr(q, "options", None)) or [],
+            str((q.get("correct_answer") if is_dict else getattr(q, "correct_answer", "")) or ""),
+            str((q.get("explanation") if is_dict else getattr(q, "explanation", "")) or ""),
+        )
+        if ar_err:
+            return False, f"ar_invalid: {ar_err}"
+
+    # 5. Case-based: 10-rule deterministic passage/subpart/numerical consistency
+    if fmt_str == "case_based":
+        cs_err = validate_case_study_question(q)
+        if cs_err:
+            return False, f"case_invalid: {cs_err}"
 
     return True, ""
 
@@ -2253,15 +2536,16 @@ def _parse_batch(raw, chapter, request, section_key=None):
                     dropped += 1
                     continue
 
-        # Marks: enforce section marks in CBSE, trust Gemini in Simple mode (with bounds check)
+        # Marks: enforce section marks in CBSE, else respect format defaults or teacher row marks
+        fmt_default_marks = getattr(chapter, "_format_marks", {}).get(fmt, chapter.marks_per_question) if hasattr(chapter, "_format_marks") else chapter.marks_per_question
         if section_key:
             marks = chapter.marks_per_question
         else:
-            raw_marks = q.get("marks", chapter.marks_per_question)
+            raw_marks = q.get("marks", fmt_default_marks)
             if isinstance(raw_marks, (int, float)) and 1 <= raw_marks <= 10:
                 marks = int(raw_marks)
             else:
-                marks = chapter.marks_per_question
+                marks = fmt_default_marks
 
         q_section = q.get("section") or section_key
         is_or = q.get("is_or", False)
@@ -2784,24 +3068,33 @@ def _generate_for_chapter(client, chapter, request, context_chunks, models, sect
 
 
 def _distribute_chapters_to_sections(chapters):
-    ch_names = [ch.chapter for ch in chapters]
+    """Distribute CBSE section question counts across selected chapters using a rotating remainder cursor
+    so trailing chapters are never starved of questions or stuck in Section A only."""
+    ch_names = list(dict.fromkeys(ch.chapter for ch in chapters if getattr(ch, "chapter", None)))
     num_chapters = len(ch_names)
     distribution = {}
+    if num_chapters == 0:
+        return {sec_key: [] for sec_key in CBSE_SECTIONS}
+
+    cursor = 0
     for sec_key, sec_info in CBSE_SECTIONS.items():
         total_q = sec_info["count"]
         base = total_q // num_chapters
         remainder = total_q % num_chapters
+        extra_indices = {(cursor + step) % num_chapters for step in range(remainder)}
         sec_dist = []
         for i, ch_name in enumerate(ch_names):
-            count = base + (1 if i < remainder else 0)
+            count = base + (1 if i in extra_indices else 0)
             if count > 0:
                 sec_dist.append({"chapter": ch_name, "count": count})
+        cursor = (cursor + remainder) % num_chapters
         distribution[sec_key] = sec_dist
     return distribution
 
 
 @_with_paper_stats("cbse")
 def generate_cbse_paper(request, context_chunks, feedback=None):
+    assert_chapter_context(request, context_chunks, only_with_questions=False)
     if not context_chunks:
         raise GenerationError("No NCERT content found.", 404)
 
@@ -2831,6 +3124,7 @@ def generate_cbse_paper(request, context_chunks, feedback=None):
             if not orig_ch:
                 continue
             topic = getattr(orig_ch, 'topic', None)
+            subtopics = list(getattr(orig_ch, 'subtopics', None) or ([] if not topic else [topic]))
             diff = DifficultyLevel(sec_info["difficulty"])
             marks = sec_info["marks_per_q"]
 
@@ -2840,14 +3134,14 @@ def generate_cbse_paper(request, context_chunks, feedback=None):
                 ch_mcq = max(1, round(count * mcq_count / (mcq_count + ar_count)))
                 ch_ar = count - ch_mcq
                 if ch_mcq > 0:
-                    jobs.append((sec_key, sec_info, ChapterSection(chapter=ch_name, difficulty=diff, format=QuestionFormat("mcq"), marks_per_question=marks, quantity=ch_mcq, topic=topic), None))
+                    jobs.append((sec_key, sec_info, ChapterSection(chapter=ch_name, difficulty=diff, format=QuestionFormat("mcq"), marks_per_question=marks, quantity=ch_mcq, topic=topic, subtopics=subtopics), None))
                 if ch_ar > 0:
-                    jobs.append((sec_key, sec_info, ChapterSection(chapter=ch_name, difficulty=diff, format=QuestionFormat("assertion_reason"), marks_per_question=marks, quantity=ch_ar, topic=topic), None))
+                    jobs.append((sec_key, sec_info, ChapterSection(chapter=ch_name, difficulty=diff, format=QuestionFormat("assertion_reason"), marks_per_question=marks, quantity=ch_ar, topic=topic, subtopics=subtopics), None))
             elif sec_key in ("D", "E"):
                 # +1 question for the internal-choice (OR) alternative
-                jobs.append((sec_key, sec_info, ChapterSection(chapter=ch_name, difficulty=diff, format=QuestionFormat(sec_info["formats"][0]), marks_per_question=marks, quantity=count + 1, topic=topic), count))
+                jobs.append((sec_key, sec_info, ChapterSection(chapter=ch_name, difficulty=diff, format=QuestionFormat(sec_info["formats"][0]), marks_per_question=marks, quantity=count + 1, topic=topic, subtopics=subtopics), count))
             else:
-                jobs.append((sec_key, sec_info, ChapterSection(chapter=ch_name, difficulty=diff, format=QuestionFormat(sec_info["formats"][0]), marks_per_question=marks, quantity=count, topic=topic), None))
+                jobs.append((sec_key, sec_info, ChapterSection(chapter=ch_name, difficulty=diff, format=QuestionFormat(sec_info["formats"][0]), marks_per_question=marks, quantity=count, topic=topic, subtopics=subtopics), None))
 
     def run_job(job):
         sec_key, sec_info, sec_chapter, main_count = job
@@ -2922,6 +3216,7 @@ def _distribute_accountancy_chapters(chapters, pattern):
 
 @_with_paper_stats("cbse-accountancy")
 def generate_cbse_accountancy_paper(request, context_chunks, feedback=None):
+    assert_chapter_context(request, context_chunks, only_with_questions=False)
     if not context_chunks:
         raise GenerationError("No NCERT content for Accountancy.", 404)
 
@@ -3063,16 +3358,173 @@ def generate_cbse_accountancy_paper(request, context_chunks, feedback=None):
     return all_questions
 
 
+_MIXED_SUPPORTED_FORMATS = frozenset({"mcq", "short_answer", "long_answer", "assertion_reason", "case_based"})
+
+
+def _build_mixed_format_prompt(chapter, format_counts: Dict[str, int], request, context_chunks, marks_by_fmt: Dict[str, int]) -> str:
+    """Single prompt requesting exact mixed-format counts in one batch so multi-type assignments keep
+    the exact same LLM call count (ceil((total + OVERSHOOT_PER_CHAPTER) / BATCH_SIZE)) as single-type tests."""
+    ch_chunks = _own_chapter_chunks(chapter, request, context_chunks)
+    ctx = ""
+    for i, content in enumerate(build_context_pieces(ch_chunks[:settings.MAX_CONTEXT_CHUNKS]), 1):
+        ctx += f"\n[{i}] {content}\n"
+
+    diff_val = chapter.difficulty.value if hasattr(chapter.difficulty, "value") else str(chapter.difficulty)
+    total_cnt = sum(format_counts.values())
+    bloom_default_val = BLOOM_DEFAULT.get(diff_val, "apply")
+    maths_block = _maths_syllabus_prompt_block(chapter, request)
+    subtopic_list = _get_subtopic_context(chapter.chapter)
+    quality_text = CBSE_QUALITY_DIRECTIVES_HUMANITIES.format(subtopic_list=subtopic_list) if subtopic_list else CBSE_QUALITY_DIRECTIVES
+
+    subject_lower = (request.subject or "").lower()
+    subj_diff = DIFF_INST_OVERRIDES.get(subject_lower, DIFF_INST)
+    diff_instruction = subj_diff.get(diff_val, DIFF_INST.get(diff_val, DIFF_INST["medium"]))
+
+    spec_lines = []
+    ped_blocks = []
+    for fmt_key in ASSIGNMENT_FORMAT_ORDER:
+        cnt = format_counts.get(fmt_key, 0)
+        if cnt <= 0:
+            continue
+        m_val = marks_by_fmt.get(fmt_key, 1)
+        spec_lines.append(f'  - {cnt} question(s) with "format": "{fmt_key}" and "marks": {m_val}')
+        if fmt_key in PEDAGOGY_DIRECTIVES:
+            ped_blocks.append(PEDAGOGY_DIRECTIVES[fmt_key])
+
+    doc_label = "CBSE practice assignment" if getattr(request, "document_type", "test") == "assignment" else "CBSE paper"
+    return f"""You are an expert CBSE Class {request.class_grade} {request.subject} setter designing a {doc_label}.
+Chapter: {chapter.chapter}
+Difficulty: {diff_instruction}
+{maths_block}
+{quality_text}
+
+REQUIRED QUESTION TYPE MIX (EXACTLY {total_cnt} total questions):
+{chr(10).join(spec_lines)}
+
+{chr(10).join(ped_blocks)}
+
+FORMAT OUTPUT RULES:
+- For "mcq": 4 distinct options ["A) ...", "B) ...", "C) ...", "D) ..."], correct_answer = exact option string.
+- For "assertion_reason": "text": "Assertion (A): ...\\nReason (R): ...", 4 standard AR options A-D, correct_answer matches option.
+- For "short_answer": "options": null, step-by-step model correct_answer + marking explanation.
+- For "long_answer": "options": null, detailed correct_answer + "marking_scheme": [{{"step":"...","marks":1}}].
+- For "case_based": "text": rich real-world scenario + (i), (ii), (iii), "options": null, "sub_parts": [{{"label":"i","text":"...","marks":1,"answer":"..."}},{{"label":"ii","text":"...","marks":1,"answer":"..."}},{{"label":"iii","text":"...","marks":2,"answer":"..."}}].
+
+{MATH_FORMAT_INSTRUCTION}
+
+Each question MUST set "chapter": "{chapter.chapter}" and test a DIFFERENT sub-topic.
+
+NCERT Reference:
+{ctx}
+
+Generate EXACTLY {total_cnt} unique questions matching the mix above. Return ONLY valid JSON:
+{{"questions":[{{"text":"...","format":"mcq|short_answer|long_answer|assertion_reason|case_based","options":null,"correct_answer":"...","explanation":"...","marks":1,"difficulty":"{diff_val}","bloom_level":"{bloom_default_val}","chapter":"{chapter.chapter}","topic":"specific topic"}}]}}"""
+
+
+def _generate_mixed_for_chapter(client, group_rows, request, context_chunks, models, errors=None):
+    """Generates mixed question formats on one chapter group with the same batching budget as single-type."""
+    rep = group_rows[0]
+    format_targets: Dict[str, int] = {}
+    marks_by_fmt: Dict[str, int] = {}
+    for ch_row in group_rows:
+        fmt_val = ch_row.format.value if hasattr(ch_row.format, "value") else str(ch_row.format)
+        format_targets[fmt_val] = format_targets.get(fmt_val, 0) + ch_row.quantity
+        marks_by_fmt[fmt_val] = ch_row.marks_per_question
+
+    total_target = sum(format_targets.values())
+    ask = total_target + settings.OVERSHOOT_PER_CHAPTER
+    sizes = _split_batches(ask, settings.BATCH_SIZE)
+
+    # Expand slot list in canonical order and distribute across batches of size BATCH_SIZE.
+    slots: List[str] = []
+    for fmt_val, cnt in format_targets.items():
+        slots.extend([fmt_val] * cnt)
+    # Overshoot slot uses the most populous requested format.
+    top_fmt = max(format_targets.items(), key=lambda kv: kv[1])[0]
+    while len(slots) < sum(sizes):
+        slots.append(top_fmt)
+
+    batch_specs: List[Dict[str, int]] = []
+    pos = 0
+    for sz in sizes:
+        sub = slots[pos:pos + sz]
+        pos += sz
+        counts: Dict[str, int] = {}
+        for f in sub:
+            counts[f] = counts.get(f, 0) + 1
+        batch_specs.append(counts)
+
+    # Attach format->marks map on a shallow proxy chapter for _parse_batch marks lookup
+    parse_chapter = rep.model_copy() if hasattr(rep, "model_copy") else rep
+    object.__setattr__(parse_chapter, "_format_marks", marks_by_fmt)
+
+    def run_mixed_batch(counts: Dict[str, int], batch_num: int) -> list:
+        prompt = _build_mixed_format_prompt(parse_chapter, counts, request, context_chunks, marks_by_fmt)
+        batch_qs = []
+        order = _paper_models(models)
+        for i, m in enumerate(order):
+            try:
+                if i:
+                    _spend_extra()
+                raw = _call_gemini(client, prompt, m)
+                batch_qs = _parse_batch(raw, parse_chapter, request, None)
+                if batch_qs:
+                    logger.info(f"    Mixed batch {batch_num}: {len(batch_qs)}/{sum(counts.values())} [{m}]")
+                    break
+                _spend_extra()
+            except GenerationError as e:
+                if errors is not None:
+                    errors.append(f"{rep.chapter}/mixed: {str(e)}")
+                if _budget_gone(e):
+                    break
+                _after_model_error(e, m, models)
+                if m != order[-1]:
+                    continue
+                break
+        return batch_qs
+
+    all_qs = []
+    with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, len(batch_specs))) as pool:
+        futures = [_submit(pool, run_mixed_batch, spec, idx + 1) for idx, spec in enumerate(batch_specs)]
+        for f in futures:
+            all_qs.extend(f.result())
+    all_qs = _dedupe_questions(all_qs)
+
+    # Pick exact per-format quota first, then backfill if a format fell short.
+    by_fmt: Dict[str, list] = {}
+    for q in all_qs:
+        qf = q.format.value if hasattr(q.format, "value") else str(q.format)
+        by_fmt.setdefault(qf, []).append(q)
+
+    selected = []
+    used_ids = set()
+    for fmt_val, need in format_targets.items():
+        take = by_fmt.get(fmt_val, [])[:need]
+        for q in take:
+            used_ids.add(q.id)
+        selected.extend(take)
+
+    if len(selected) < total_target:
+        for q in all_qs:
+            if q.id not in used_ids and len(selected) < total_target:
+                selected.append(q)
+                used_ids.add(q.id)
+    return selected[:total_target]
+
+
 @_with_paper_stats("custom")
 def generate_questions(request, context_chunks, feedback=None, cbse_pattern: bool = False):
     subject_lower = (request.subject or "").lower()
     is_accountancy = subject_lower in ACCOUNTANCY_SUBJECTS
+    is_assignment = getattr(request, "document_type", "test") == "assignment"
+    effective_cbse = bool(cbse_pattern and not is_assignment)
 
-    if cbse_pattern and is_accountancy:
+    if effective_cbse and is_accountancy:
         return generate_cbse_accountancy_paper(request, context_chunks, feedback)
-    if cbse_pattern:
+    if effective_cbse:
         return generate_cbse_paper(request, context_chunks, feedback)
 
+    assert_chapter_context(request, context_chunks)
     if not context_chunks:
         raise GenerationError("No NCERT content found.", 404)
 
@@ -3085,31 +3537,62 @@ def generate_questions(request, context_chunks, feedback=None, cbse_pattern: boo
 
     valid_chapters = [c for c in request.chapters if c.quantity > 0]
     total = sum(s.quantity for s in valid_chapters)
-    logger.info(f"Generation: {len(valid_chapters)} chapters, {total} questions")
+    logger.info(f"Generation: {len(valid_chapters)} rows, {total} questions (type={getattr(request, 'document_type', 'test')})")
+
+    # For Assignment mode (or mixed multi-format rows on same chapter+topic+difficulty),
+    # group compatible rows so 10 mixed-type questions take the SAME LLM call count as 10 single-type.
+    tasks = []
+    if is_assignment:
+        grouped_rows: Dict[tuple, list] = {}
+        passthrough_rows = []
+        is_english = subject_lower == "english"
+        for c in valid_chapters:
+            fmt_val = c.format.value if hasattr(c.format, "value") else str(c.format)
+            is_stats = _is_statistics_question(c.chapter, getattr(c, "topic", None))
+            is_eng_pseudo = is_english and ("writing" in c.chapter.lower() or "grammar" in c.chapter.lower())
+            if fmt_val in _MIXED_SUPPORTED_FORMATS and not (is_accountancy or is_stats or is_eng_pseudo):
+                diff_val = c.difficulty.value if hasattr(c.difficulty, "value") else str(c.difficulty)
+                gkey = (c.chapter, getattr(c, "topic", None) or "", diff_val)
+                grouped_rows.setdefault(gkey, []).append(c)
+            else:
+                passthrough_rows.append(c)
+        for grows in grouped_rows.values():
+            fmts = {r.format.value if hasattr(r.format, "value") else str(r.format) for r in grows}
+            if len(fmts) > 1:
+                tasks.append(("mixed", grows))
+            else:
+                for r in grows:
+                    tasks.append(("single", r))
+        for r in passthrough_rows:
+            tasks.append(("single", r))
+    else:
+        tasks = [("single", c) for c in valid_chapters]
 
     all_questions = []
     errors = []
     t0 = time.time()
 
-    if len(valid_chapters) <= 1:
-        for ch_idx, chapter in enumerate(valid_chapters, 1):
-            logger.info(f"Chapter {ch_idx}/{len(valid_chapters)}: {chapter.chapter}")
-            ch_qs = _generate_for_chapter(client, chapter, request, context_chunks, models, errors=errors)
-            all_questions.extend(ch_qs)
+    def _run_task(task):
+        kind, payload = task
+        if kind == "mixed":
+            return _generate_mixed_for_chapter(client, payload, request, context_chunks, models, errors=errors)
+        return _generate_for_chapter(client, payload, request, context_chunks, models, errors=errors)
+
+    if len(tasks) <= 1:
+        for ch_idx, task in enumerate(tasks, 1):
+            label = task[1][0].chapter if task[0] == "mixed" else task[1].chapter
+            logger.info(f"Chapter {ch_idx}/{len(tasks)}: {label}")
+            all_questions.extend(_run_task(task))
     else:
-        max_workers = min(len(valid_chapters), 4)
-        logger.info(f"Generating {len(valid_chapters)} chapters in parallel with {max_workers} workers")
+        max_workers = min(len(tasks), 4)
+        logger.info(f"Generating {len(tasks)} task groups in parallel with {max_workers} workers")
         with concurrent.futures.ThreadPoolExecutor(max_workers=max_workers) as executor:
-            future_to_idx = {
-                _submit(executor, _generate_for_chapter, client, chapter, request, context_chunks, models, errors=errors): idx
-                for idx, chapter in enumerate(valid_chapters)
-            }
-            results = [None] * len(valid_chapters)
+            future_to_idx = {_submit(executor, _run_task, task): idx for idx, task in enumerate(tasks)}
+            results = [None] * len(tasks)
             for future in concurrent.futures.as_completed(future_to_idx):
                 idx = future_to_idx[future]
                 try:
-                    ch_qs = future.result()
-                    results[idx] = ch_qs
+                    results[idx] = future.result()
                 except Exception as exc:
                     logger.error(f"Parallel chapter generation error: {exc}")
                     errors.append(str(exc))
@@ -3120,6 +3603,8 @@ def generate_questions(request, context_chunks, feedback=None, cbse_pattern: boo
 
     all_questions = _dedupe_paper(all_questions)     # across rows (incl. the sub-rows of a Mixed row)
     all_questions = _balance_mcq_keys(all_questions)
+    if is_assignment:
+        all_questions = organize_assignment_questions(all_questions)
     elapsed = time.time() - t0
     logger.info(f"Done: {len(all_questions)}/{total} in {elapsed:.1f}s")
     if not all_questions:
@@ -3148,6 +3633,10 @@ CHECKER_MAX_PARALLEL = 3
 CHECKER_PROMPT = """You are a strict CBSE Class {class_grade} {subject} answer-key checker. Teachers will grade
 students with this key. For EACH question, solve it yourself, then decide whether the marked answer (and any
 answer table / sub-part answers) and the explanation are fully correct and consistent. Recompute every number.
+
+Format-specific mandatory checks:
+- ASSERTION-REASON: Verify Assertion (A) truth independently, Reason (R) truth independently, AND whether R genuinely explains A (not merely a related fact). Reject or fix if option A/B/C/D disagrees.
+- CASE-STUDY: Verify passage data suffices to answer every sub-part cleanly, numbers/tables are internally consistent, and sub-parts do not leak each other's answers.
 
 Return ONLY JSON: {{"results":[{{"id":"...","verdict":"ok"|"fix"|"reject","issue":"one short line, empty if ok",
 "correct_answer":"only for fix","explanation":"only for fix"}}]}}
@@ -3252,6 +3741,48 @@ def verify_paper(questions: List[dict], subject: str, class_grade: str) -> dict:
     return {"available": True, "checker_independent": independent, **res}
 
 
+_OUT_OF_SYLLABUS_PATTERNS = {
+    "10": [
+        (re.compile(r"\b(differentiate|derivative|integral|antiderivative|d/dx|dy/dx)\b|\\int(?![a-zA-Z])|\\lim_", re.I),
+         "Out-of-syllabus for Class 10: calculus (derivatives/integrals/limits) is Class 11-12 only."),
+        (re.compile(r"\b(bayes'?s?\s+theorem|bernoulli\s+trials|binomial\s+distribution|random\s+variable)\b", re.I),
+         "Out-of-syllabus for Class 10: belongs to Class 12 Probability."),
+        (re.compile(r"\b(euclid'?s\s+division\s+(lemma|algorithm)|ogive|frustum|cross[- ]?multiplication\s+method|completing\s+the\s+square)\b", re.I),
+         "Deleted from CBSE 2026-27 Class 10 Mathematics syllabus."),
+    ],
+    "11": [
+        (re.compile(r"\b(mathematically\s+acceptable\s+statements?|mathematical\s+reasoning|truth\s+table)\b", re.I),
+         "Deleted from CBSE 2026-27 Class 11 Mathematics syllabus (Mathematical Reasoning removed)."),
+    ],
+    "12": [
+        (re.compile(r"\b(rolle'?s\s+theorem|lagrange'?s?\s+mean\s+value\s+theorem|elementary\s+row\s+operation|bernoulli\s+trials|binomial\s+distribution|scalar\s+triple\s+product)\b", re.I),
+         "Excluded from CBSE 2026-27 Class 12 Mathematics syllabus."),
+    ],
+}
+
+
+def _check_maths_syllabus_and_sanity(q: dict, subject: str, class_grade: str) -> Optional[str]:
+    """Deterministic CBSE 2026-27 Maths syllabus & answer-key sanity guard."""
+    if not maths_syllabus.is_synced_maths_class(subject, class_grade):
+        return None
+    cls = maths_syllabus.normalize_class_grade(class_grade)
+    blob = " ".join(str(q.get(k) or "") for k in ("text", "correctAnswer", "correct_answer", "explanation"))
+    for pat, msg in _OUT_OF_SYLLABUS_PATTERNS.get(cls, ()):
+        if pat.search(blob):
+            return msg
+    fmt = str(q.get("format") or "").lower()
+    if fmt == "mcq":
+        opts = q.get("options") or []
+        norm_opts = [
+            _norm_text(_OPTION_LETTER.sub("", str(o or ""), count=1))
+            for o in opts
+            if str(o or "").strip()
+        ]
+        if len(norm_opts) >= 2 and len(set(norm_opts)) < len(norm_opts):
+            return "Duplicate MCQ options detected; answer key is ambiguous."
+    return None
+
+
 def verify_answer_key(questions: List[dict], subject: str, class_grade: str,
                       call=None, model: Optional[str] = None, include_ok: bool = False) -> dict:
     """Re-checks a generated paper's answer key with a second model.
@@ -3263,13 +3794,47 @@ def verify_answer_key(questions: List[dict], subject: str, class_grade: str,
     (off by default: scripts/eval_generation.py expects only fix/reject).
     """
     by_id = {str(q.get("id")): q for q in questions if q.get("id")}
-    views = [_checker_view(q) for q in by_id.values()]
+    is_maths = maths_syllabus.is_synced_maths_class(subject, class_grade)
+    cls_norm = maths_syllabus.normalize_class_grade(class_grade)
+
+    pre_rejected: Dict[str, str] = {}
+    for qid, q in by_id.items():
+        if is_maths:
+            err = _check_maths_syllabus_and_sanity(q, subject, cls_norm)
+            if err:
+                pre_rejected[qid] = err
+                continue
+        qfmt = str(q.get("format") or "").lower()
+        if qfmt == "assertion_reason":
+            ar_err = validate_assertion_reason_question(
+                str(q.get("text") or ""),
+                q.get("options") or [],
+                str(q.get("correctAnswer") or q.get("correct_answer") or ""),
+                str(q.get("explanation") or ""),
+            )
+            if ar_err:
+                pre_rejected[qid] = ar_err
+        elif qfmt == "case_based":
+            cs_err = validate_case_study_question(q)
+            if cs_err:
+                pre_rejected[qid] = cs_err
+
+    views = [_checker_view(q) for qid, q in by_id.items() if qid not in pre_rejected]
     batches = [views[i:i + CHECKER_BATCH_SIZE] for i in range(0, len(views), CHECKER_BATCH_SIZE)]
+
+    syllabus_guard = ""
+    if is_maths:
+        syllabus_guard = (
+            f"\nCBSE 2026-27 Class {cls_norm} Syllabus Rule: ALSO reject any question that uses out-of-syllabus tools "
+            f"(e.g. calculus/derivatives/integrals, Euclid's division, ogive, frustum, Bayes' theorem or Bernoulli trials "
+            f"in Class 10; Mathematical Reasoning or PMI in Class 11; Rolle's/Lagrange MVT or Bernoulli trials in Class 12) "
+            f"or whose numeric answer contradicts the arithmetic shown.\n"
+        )
 
     def run(batch):
         """Returns (results, ids_checked). A failed batch checks nothing - never "all ok"."""
         prompt = CHECKER_PROMPT.format(class_grade=class_grade, subject=subject,
-                                       questions=json.dumps(batch, ensure_ascii=False))
+                                       questions=json.dumps(batch, ensure_ascii=False)) + syllabus_guard
         try:
             data = _extract_json((call or _call_checker)(prompt))
         except Exception as e:
@@ -3286,7 +3851,7 @@ def verify_answer_key(questions: List[dict], subject: str, class_grade: str,
             return [], []
         return res, [str(v["id"]) for v in batch]
 
-    raw_results, checked_ids = [], set()
+    raw_results, checked_ids = [], set(pre_rejected.keys())
     with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, min(CHECKER_MAX_PARALLEL, len(batches)))) as pool:
         for f in [_submit(pool, run, b) for b in batches]:
             res, ids = f.result()
@@ -3294,6 +3859,10 @@ def verify_answer_key(questions: List[dict], subject: str, class_grade: str,
             checked_ids.update(ids)
 
     results, fixed, flagged, judged = [], 0, 0, set()
+    for qid, err in pre_rejected.items():
+        judged.add(qid)
+        results.append({"id": qid, "verdict": "reject", "issue": err[:300]})
+        flagged += 1
     for r in raw_results:
         if not isinstance(r, dict):
             continue

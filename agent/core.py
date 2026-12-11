@@ -354,6 +354,8 @@ class Agent:
                                      on_status=lambda k, p: emit(self.ev("thinking_status", key=k, params=p)))
             self.tokens[0] += out["usage"][0]
             self.tokens[1] += out["usage"][1]
+            if out.get("status") == "chapter_not_found":     # no NCERT text for the chapter: nothing generated
+                return {k: out[k] for k in ("status", "requested_chapter", "suggestions", "message")}
             d.update(paper=out["paper"], summary=out["summary"])
         elif name == "verify_paper":
             d["summary"] = verify_paper(d["paper"], P.make_solver(self.p, self.tokens), d["blueprint"]["chapters"])
