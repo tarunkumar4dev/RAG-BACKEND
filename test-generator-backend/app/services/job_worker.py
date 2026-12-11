@@ -816,8 +816,7 @@ class JobWorker:
         if grade_usage.get("fallback_used") or fallback:      # never silent: the teacher sees which model marked it
             result["sheet_flags"] = (result.get("sheet_flags") or []) + [{
                 "code": "FALLBACK_MODEL", "page": None,
-                "message": f"Checked with a backup AI model ({', '.join(fallback) or 'unknown'}), "
-                           f"not {svc.CHECKER_MODEL}. Please check the marks."}]
+                "message": "Checked with a secondary system. Please verify the marks."}]
         reasons, confidence, by_q = portal_result.review(result, rubric)
         model = (next((m for m in graded_by if m != svc.CHECKER_MODEL), None) or self._run_usage.get("model")
                  or (job.get("usage") or {}).get("model") or svc.CHECKER_MODEL)
@@ -859,8 +858,7 @@ class JobWorker:
         fallback += [f"{m} (marking scheme)" for m in _rubric_fallback_models(rubric)]
         if grade_usage.get("fallback_used") or fallback:
             flags = flags + [{"code": "FALLBACK_MODEL", "page": None,
-                              "message": f"Checked with a backup AI model ({', '.join(fallback) or 'unknown'}), "
-                                         f"not {svc.CHECKER_MODEL}. Please check the marks."}]
+                              "message": "Checked with a secondary system. Please verify the marks."}]
         result["sheet_flags"] = (result.get("sheet_flags") or []) + flags
         reasons, confidence, by_q = portal_result.review(result, rubric)
         model = (next((m for m in graded_by if m != svc.CHECKER_MODEL), None) or self._run_usage.get("model")

@@ -305,7 +305,7 @@ def _check_sheet(c: _Caller, sheet_id: str) -> dict:
         if usage.get("fallback_used"):        # never silent: the teacher sees which model marked the copy
             result["sheet_flags"] = (result.get("sheet_flags") or []) + [{
                 "code": "FALLBACK_MODEL", "page": None,
-                "message": f"Checked with a backup AI model ({usage.get('model')}). Please check the marks."}]
+                "message": "Checked with a secondary system. Please verify the marks."}]
         result["_meta"] = {"strictness": session.get("strictness") or "medium",
                            "grade_time_s": round(time.time() - start, 2), "pages": usage["pages"]}
         logger.info(f"[checker] sheet usage: {usage}")
