@@ -50,6 +50,11 @@ def price_out_per_m_inr(today: Optional[str] = None) -> float:
 # so the estimate is an upper bound. DEEPSEEK_PRICE_*_PER_M_INR env vars override.
 _DEEPSEEK_PRICES_USD = (0.30, 1.20)
 
+# DeepSeek caches prompt prefixes on disk by default and bills a cache hit at about a tenth of a miss.
+# Kept as a fraction rather than a figure of its own: the two move together, and the published cache-hit
+# price differs between DeepSeek's pages. DEEPSEEK_CACHE_HIT_FRACTION overrides.
+_CACHE_HIT_FRACTION = 0.1
+
 
 def _is_deepseek(model: Optional[str]) -> bool:
     return str(model or "").lower().startswith("deepseek")
@@ -64,20 +69,33 @@ def model_prices_inr(model: Optional[str]) -> tuple:
     return price_in_per_m_inr(), price_out_per_m_inr()
 
 
-def call_cost_inr(model: Optional[str], input_tokens: int, output_tokens: int) -> float:
-    """₹ of one call; output_tokens includes thinking (billed as output)."""
+def cached_price_inr(model: Optional[str]) -> float:
+    """₹ per 1M input tokens that the provider served from its prompt cache."""
+    if not _is_deepseek(model):
+        return price_in_per_m_inr()      # Gemini implicit caching is not priced separately here
+    env = os.getenv("DEEPSEEK_CACHE_HIT_FRACTION")
+    return model_prices_inr(model)[0] * (float(env) if env else _CACHE_HIT_FRACTION)
+
+
+def call_cost_inr(model: Optional[str], input_tokens: int, output_tokens: int, cached_tokens: int = 0) -> float:
+    """₹ of one call; output_tokens includes thinking (billed as output).
+
+    cached_tokens are part of input_tokens, not extra: they are re-priced at the cache-hit rate.
+    """
     p_in, p_out = model_prices_inr(model)
-    return ((input_tokens or 0) * p_in + (output_tokens or 0) * p_out) / 1e6
+    cached = min(max(cached_tokens or 0, 0), input_tokens or 0)
+    fresh = (input_tokens or 0) - cached
+    return (fresh * p_in + cached * cached_price_inr(model) + (output_tokens or 0) * p_out) / 1e6
 
 
-_COUNTERS = ("gemini_calls", "billed_calls", "input_tokens", "output_tokens", "thinking_tokens")
+_COUNTERS = ("gemini_calls", "billed_calls", "input_tokens", "output_tokens", "thinking_tokens", "cached_tokens")
 
 
 def est_cost_inr(u: dict) -> float:
     """₹ of these tokens, all at the price of u['model']. Exact for one model only; usages that mix models carry
     their own per-call total in 'est_cost_inr' (see cost_of)."""
     out = (u.get("output_tokens") or 0) + (u.get("thinking_tokens") or 0)    # thinking is billed as output
-    return round(call_cost_inr(u.get("model"), u.get("input_tokens") or 0, out), 4)
+    return round(call_cost_inr(u.get("model"), u.get("input_tokens") or 0, out, u.get("cached_tokens") or 0), 4)
 
 
 def cost_of(u: Optional[dict]) -> float:

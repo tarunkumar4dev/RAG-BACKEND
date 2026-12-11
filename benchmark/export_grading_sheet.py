@@ -45,7 +45,13 @@ def _flatten_subparts(gq: dict) -> list[dict]:
         }
 
 
-def export(session_id: str, sheet_id: str | None = None, out_path: str | None = None):
+# Anything that would tell the teacher what the AI decided. A teacher who can see the AI's mark
+# mostly agrees with it, so a sheet that shows it measures agreement, not accuracy.
+BLIND_DROP = {"ai_marks", "confidence", "feedback", "student_answer", "not_attempted"}
+
+
+def export(session_id: str, sheet_id: str | None = None, out_path: str | None = None,
+           blind: bool = False):
     # Fetch session rubric for answer_type and expected
     session = db.query_one(
         "select id, title, total_marks, rubric from check_sessions where id = %s",
@@ -113,6 +119,9 @@ def export(session_id: str, sheet_id: str | None = None, out_path: str | None = 
         out_path = f"grading_{title_slug}_{session_id[:8]}.csv"
 
     fields = list(rows[0].keys())
+    if blind:
+        fields = [f for f in fields if f not in BLIND_DROP]
+        rows = [{k: v for k, v in r.items() if k in fields} for r in rows]
     with open(out_path, "w", newline="", encoding="utf-8-sig") as f:
         w = csv.DictWriter(f, fieldnames=fields)
         w.writeheader()
@@ -123,7 +132,12 @@ def export(session_id: str, sheet_id: str | None = None, out_path: str | None = 
     print(f"Exported {len(rows)} rows ({n_copies} copies × ~{n_q} questions) → {out_path}")
     print(f"Paper: {session['title']} ({session['total_marks']} marks)")
     print(f"\nTeacher: fill in 'teacher_marks' column, save, then run:")
-    print(f"  python benchmark/accuracy.py {out_path}")
+    if blind:
+        print(f"  python benchmark/ground_truth.py --merge-blind {out_path} -o truth.csv")
+        print(f"  python benchmark/accuracy.py truth.csv --by-type")
+        print("\n  (blind: grade from the answer sheets themselves — the AI's marks are not in this file)")
+    else:
+        print(f"  python benchmark/accuracy.py {out_path}")
 
 
 if __name__ == "__main__":
@@ -131,5 +145,7 @@ if __name__ == "__main__":
     p.add_argument("session_id", help="check_sessions.id")
     p.add_argument("--sheet", help="limit to one check_sheets.id")
     p.add_argument("-o", "--output", help="output CSV path")
+    p.add_argument("--blind", action="store_true",
+                   help="hide the AI's marks, feedback and confidence so the teacher grades independently")
     args = p.parse_args()
-    export(args.session_id, args.sheet, args.output)
+    export(args.session_id, args.sheet, args.output, args.blind)

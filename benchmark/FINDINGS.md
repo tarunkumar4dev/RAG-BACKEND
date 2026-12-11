@@ -98,9 +98,33 @@ teacher grading session where a teacher independently grades copies and we compa
 
 All at DeepSeek peak rate ($0.30/$1.20 per 1M). Off-peak is half.
 
+## Where the money goes (measured 11 Dec, 94 copy events / 51 copies, last 14 days)
+
+| | per copy |
+|---|---|
+| input tokens | 22,204 |
+| output tokens | 12,955 |
+| billed calls | 1.77 |
+| recorded cost | **₹2.155** |
+
+At DeepSeek peak ($0.30 in / $1.20 out per 1M, ₹84/$) that is ₹0.56 input + ₹1.31 output, so
+**output is ~70% of the bill**. Note the recorded figure is itself inflated: until Phase 1, every
+retry re-logged the copy's cumulative usage.
+
+Inside the output (chars per copy): student answer 2,356 · evidence 1,189 · reason 892 ·
+feedback 421. That is only ~4.9k chars of the ~6.7k tokens per call — the rest is JSON scaffolding
+(keys, ids, verdicts, page_index, y_start). `evidence`, `reason`, `page_index` and `y_start` are
+all rendered in the UI or the red-pen export, so none of them is free to drop.
+
+Inside the input, the **rubric is 21,767 chars (~6.5k tokens) and was re-sent with every copy** —
+roughly a third of the input, 30 times over for a class of 30.
+
 ## Next steps
 
-1. **Fix MCQ bug** — include correct_option in grading prompt (Phase 1, high priority)
-2. **Teacher grading session** — export grading sheets for 3–5 diverse papers, have teacher fill them
-3. **Re-run benchmark** after MCQ fix to establish baseline accuracy
-4. **Prompt cache** — reorder contents to put rubric before images for DeepSeek cache hits
+1. ~~**Fix MCQ bug**~~ — done (0f25306)
+2. **Teacher grading session** — `export_grading_sheet.py --blind` for 3–5 diverse papers
+3. ~~**Prompt cache**~~ — done: grading now sends `[prompt, note, *pages]`, and
+   `prompt_cache_hit_tokens` is recorded and billed at the cache-hit rate
+4. **Measure on preview before trimming output.** Caching saves ~₹0.15/copy; Phase 1 removes the
+   double-logging and the repeat scheme builds. The true post-Phase-1 cost is not known yet, and
+   cutting output fields means cutting things teachers can see — measure first, then decide.
