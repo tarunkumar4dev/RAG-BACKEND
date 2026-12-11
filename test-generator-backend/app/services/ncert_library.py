@@ -22,6 +22,8 @@ import re
 from dataclasses import dataclass
 from typing import Callable, Optional
 
+from app.services.pyq_bilingual import pair_key
+
 SOURCES = ("all", "ncert", "pyq")
 LANGUAGES = ("en", "hi", "all")
 DIFFICULTIES = ("easy", "medium", "hard")
@@ -162,6 +164,7 @@ def build_stats(rows: list, f: LibraryFilters, chapter_number: Callable[[dict], 
 
     - chapters: rows in the source + language slice (difficulty / marks / year do not narrow the sidebar);
       a chapter with no row in the slice is left out. Each chapter carries `pyq`: its PYQ rows in the language.
+      language=all counts a question once: its English and Hindi rows share a pair key (needs pair_id).
     - facets.sources / languages: the whole class + subject, so the toggles can show what exists.
     - facets.years / difficulties / marks: within the source + language slice.
     """
@@ -173,12 +176,19 @@ def build_stats(rows: list, f: LibraryFilters, chapter_number: Callable[[dict], 
     difficulties: dict = {}
     marks: dict = {}
 
+    seen_pairs: set = set()
     for row in rows:
         src, lang = row_source(row), row_language(row)
         sources[src] = sources.get(src, 0) + 1
         languages[lang] = languages.get(lang, 0) + 1
         if not _in_language(row, f.language):
             continue
+        if f.language == "all":
+            # "Both": the English and the Hindi row of a PYQ are one question (pyq_bilingual), counted once
+            key = pair_key(row)
+            if key in seen_pairs:
+                continue
+            seen_pairs.add(key)
         ch = row.get("chapter")
         if src == "pyq":
             pyq_per_chapter[ch] = pyq_per_chapter.get(ch, 0) + 1

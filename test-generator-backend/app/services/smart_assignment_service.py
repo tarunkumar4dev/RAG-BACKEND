@@ -26,6 +26,7 @@ Key rules enforced SERVER-SIDE (not trusted from the LLM):
 import base64
 import contextlib
 import contextvars
+import hashlib
 import json
 import logging
 import math
@@ -52,7 +53,15 @@ _USE_DEEPSEEK = settings.LLM_PROVIDER == "deepseek" and bool(settings.DEEPSEEK_A
 
 CHECKER_API_KEY = os.getenv("CHECKER_GEMINI_API_KEY")
 # Model ids live in app/core/config.py: settings.CHECKER_GEMINI_MODEL and CHECKER_GEMINI_FALLBACK_MODELS.
-CHECKER_MODEL = settings.CHECKER_GEMINI_MODEL
+DEEPSEEK_CHECKER_MODEL = settings.CHECKER_DEEPSEEK_MODEL
+GEMINI_CHECKER_MODEL = settings.CHECKER_GEMINI_MODEL
+# The model that is SUPPOSED to mark copies. Any other model that answers = fallback (flagged for the teacher).
+# Until 11 Dec this stayed the Gemini id under DeepSeek, so every DeepSeek copy was flagged "backup model".
+CHECKER_MODEL = DEEPSEEK_CHECKER_MODEL if _USE_DEEPSEEK else GEMINI_CHECKER_MODEL
+# DeepSeek primary: after its own retries fail (busy / down / timeout / unreadable or cut-off reply), ONE Gemini
+# call rescues the copy instead of failing it (flagged fallback_model). Needs a Gemini key; off with "false".
+CHECKER_GEMINI_RESCUE = (_USE_DEEPSEEK and os.getenv("CHECKER_GEMINI_RESCUE", "true").strip().lower() == "true"
+                         and bool(CHECKER_API_KEY or settings.GEMINI_API_KEY))
 # One HTTP request to Gemini never waits longer than this. 60 s since 23 Oct: an overloaded model held calls for
 # ~90 s and then answered 504, which ate most of a 240 s job budget (the timeout → TIMEOUT retry with backoff).
 CHECKER_TIMEOUT_S = float(os.getenv("CHECKER_GEMINI_TIMEOUT_S", "60"))
@@ -116,6 +125,10 @@ def _tag_prefix() -> str:
 def _get_client(timeout_s: Optional[float] = None):
     if _USE_DEEPSEEK or GEMINI_MOCK:
         return None
+    return _gemini_client(timeout_s)
+
+
+def _gemini_client(timeout_s: Optional[float] = None):
     timeout = timeout_s or _call_timeout.get() or CHECKER_TIMEOUT_S
     if timeout not in _clients:
         key = CHECKER_API_KEY or settings.GEMINI_API_KEY
@@ -164,7 +177,7 @@ def _call_deepseek_checker(contents: list, tag: str):
             "https://api.deepseek.com/chat/completions",
             headers={"Authorization": f"Bearer {settings.DEEPSEEK_API_KEY}"},
             json={
-                "model": "deepseek-chat",
+                "model": DEEPSEEK_CHECKER_MODEL,
                 "messages": messages,
                 "temperature": 0,
                 "response_format": {"type": "json_object"},
@@ -201,7 +214,7 @@ def _call_deepseek_checker(contents: list, tag: str):
         ),
         candidates=[SimpleNamespace(finish_reason=data.get("choices", [{}])[0].get("finish_reason", "STOP"))],
     )
-    _log_usage(tag, "deepseek-chat", response, elapsed)
+    _log_usage(tag, DEEPSEEK_CHECKER_MODEL, response, elapsed)
     return response
 
 
@@ -233,7 +246,8 @@ MAX_ATTEMPTS_PER_RUN = CHECKER_PRIMARY_ATTEMPTS
 
 
 def run_attempt_budget() -> int:
-    return CHECKER_PRIMARY_ATTEMPTS + (len(CHECKER_FALLBACK_MODELS) if CHECKER_ALLOW_FALLBACK else 0)
+    return (CHECKER_PRIMARY_ATTEMPTS + (len(CHECKER_FALLBACK_MODELS) if CHECKER_ALLOW_FALLBACK else 0)
+            + (1 if CHECKER_GEMINI_RESCUE else 0))
 
 
 MSG_UNREADABLE = ("AI ka jawab padha nahi ja saka; yeh copy manually check karein. / "
@@ -442,10 +456,12 @@ def _take_attempt(tag: str) -> bool:
 
 def _call(client, model: str, contents: list, tag: str):
     global _preferred_model
-    if _USE_DEEPSEEK:
+    if _USE_DEEPSEEK and model == DEEPSEEK_CHECKER_MODEL:
         response = _call_deepseek_checker(contents, tag)
-        _preferred_model = settings.DEEPSEEK_MODEL
+        _preferred_model = DEEPSEEK_CHECKER_MODEL
         return response
+    if client is None:          # DeepSeek primary: the Gemini rescue builds its own client
+        client = _gemini_client()
     left = _seconds_left()
     if left is not None and isinstance(client, genai.Client):
         timeout = _call_timeout.get() or CHECKER_TIMEOUT_S
@@ -498,7 +514,37 @@ def _generate(client: genai.Client, contents: list, tag: str):
         response = _mock_response(tag)
         _log_usage(tag, "mock", response, time.time() - t_call)
         return response
+    if not CHECKER_GEMINI_RESCUE:
+        return _generate_primary(client, contents, tag)
+    try:
+        return _generate_primary(client, contents, tag)
+    except (GeminiBusy, GeminiConfigError, _DeepSeekAPIError, httpx.HTTPError, TimeoutError) as e:
+        return _gemini_rescue(contents, tag, e)
+    except Exception as e:
+        if not is_timeout(e):
+            raise
+        return _gemini_rescue(contents, tag, e)
 
+
+def _gemini_rescue(contents: list, tag: str, cause: Exception):
+    """One Gemini call after DeepSeek failed. Out of budget / time, or Gemini failing too → the original error,
+    so the job keeps DeepSeek's error code (and its retry policy)."""
+    try:
+        if not _take_attempt(tag):
+            raise cause
+    except (CallCapExceeded, DeadlineReached):
+        raise cause
+    logger.warning(f"[{tag}] {CHECKER_MODEL} failed ({getattr(cause, 'code', None) or type(cause).__name__}), "
+                   f"RESCUE with {GEMINI_CHECKER_MODEL} (flagged for review)")
+    try:
+        return _call(None, GEMINI_CHECKER_MODEL, contents, tag)
+    except Exception as e:
+        logger.warning(f"[{tag}] rescue with {GEMINI_CHECKER_MODEL} failed: {type(e).__name__} "
+                       f"{getattr(e, 'code', '') or ''}".rstrip())
+        raise cause from e
+
+
+def _generate_primary(client, contents: list, tag: str):
     last_error: Optional[Exception] = None
     for attempt in range(1, CHECKER_PRIMARY_ATTEMPTS + 1):
         if not _take_attempt(tag):
@@ -567,23 +613,43 @@ def _generate_json(client: genai.Client, contents: list, tag: str, max_retries: 
         _attempts_left.reset(token)
 
 
+def _json_object(response) -> dict:
+    data = json.loads(response.text)
+    if not isinstance(data, dict):
+        raise ValueError("model returned JSON that is not an object")
+    return data
+
+
+def _cut_off(response) -> bool:
+    candidates = getattr(response, "candidates", None) or []
+    finish = str(getattr(candidates[0], "finish_reason", "") or "") if candidates else ""
+    return finish.lower() in ("length", "max_tokens", "finishreason.max_tokens")
+
+
 def _generate_json_budgeted(client, contents: list, tag: str, attempts: int, budget: list) -> dict:
     last_error: Optional[Exception] = None
     for attempt in range(1, attempts + 1):
         if budget[0] <= 0:
             break
+        response = None
         try:
             response = _generate(client, contents, tag)
-            data = json.loads(response.text)
-            if not isinstance(data, dict):
-                raise ValueError("model returned JSON that is not an object")
-            return data
+            return _json_object(response)
         except (json.JSONDecodeError, ValueError) as e:
             logger.warning(f"[{tag}] Attempt {attempt} unreadable reply: {type(e).__name__}")
             last_error = e
+        if _cut_off(response):
+            # at temperature 0 the same call is cut off at the same place again: don't pay for it twice
+            logger.warning(f"[{tag}] reply cut off at the output limit")
+            break
         if attempt < attempts:
             time.sleep(2.0)     # busy / timeouts never get here: _generate already retried them and raised
     if isinstance(last_error, (json.JSONDecodeError, ValueError)):
+        if CHECKER_GEMINI_RESCUE:
+            try:
+                return _json_object(_gemini_rescue(contents, tag, UnreadableReply(MSG_UNREADABLE)))
+            except (json.JSONDecodeError, ValueError):
+                pass
         raise UnreadableReply(MSG_UNREADABLE)
     raise CallCapExceeded(f"[{tag}] {run_attempt_budget()} Gemini calls already made in this run")
 
@@ -648,6 +714,20 @@ def upload_files(paths: list) -> list:
     return uploaded
 
 
+def upload_file_groups(groups: list) -> list:
+    """upload_files for several documents (each a list of paths): one list of parts per document. Under DeepSeek a
+    PDF becomes one part PER PAGE, so the flat list can't be split by file count: until 11 Dec a 4-page paper's
+    pages 2-4 went in as the "answer key" (and a paper without a key was not marked estimated)."""
+    if _USE_DEEPSEEK:
+        return [upload_files(g) if g else [] for g in groups]
+    files = upload_files([p for g in groups for p in g])       # Gemini: one inline budget for the whole request
+    out, i = [], 0
+    for g in groups:
+        out.append(files[i:i + len(g)])
+        i += len(g)
+    return out
+
+
 def delete_files(files: list) -> None:
     uploaded = [f for f in files if f is not None and not isinstance(f, genai_types.Part)]
     if not uploaded:
@@ -676,6 +756,11 @@ STEP A — QUESTION PAPER STRUCTURE
 4. Internal choice: for "Q12 ... OR ..." list each alternative as its own entry with the SAME or_group
    (e.g. "12"), q_no "12" and "12-OR". For "attempt any 4 of 6" give all 6 the same or_group and
    set "attempt_count": 4 on each. Otherwise or_group = null.
+   IMPORTANT: When a question has BOTH alternatives, marks count ONCE — not twice. A paper with
+   Q32 (5M) and Q32-OR (5M) in the same or_group adds only 5 marks to the total, not 10.
+   Case-based/passage questions with internal choice inside a sub-part (e.g. Q36(c)(i) OR (c)(ii)):
+   list both as separate sub-parts ("36ci", "36cii") with the SAME marks — the question total is
+   (a) + (b) + ONE of (c), not (a) + (b) + BOTH. Do NOT inflate the total.
 5. stated_max_marks = the maximum marks printed on the paper ("Max. Marks: 80", "M.M. 50"), else null.
 6. section = the section the question is printed under, as its letter or short name ("A", "B", "C"),
    null when the paper has no sections. Students may write "C-4" for the 4th question of Section C.
@@ -783,22 +868,43 @@ def _normalize_points(item: dict, marks: float, prefix: str) -> None:
             p.pop("final_value", None)
 
     total = sum(p["marks"] for p in points)
-    if abs(total - marks) > 0.01:
-        # Key and paper disagree → scale the points to the paper's marks (paper is the truth)
-        logger.info(f"[RUBRIC] {prefix}: points sum {total:g} != marks {marks:g}, rescaling")
-        if total <= 0:
-            for p in points:
-                p["marks"] = marks / len(points)
-        else:
-            for p in points:
-                p["marks"] = p["marks"] * marks / total
-        # Keep a 0.5 grid where possible; put the rounding remainder on the largest point
-        for p in points:
-            p["marks"] = _half_floor(p["marks"])
-        rest = round(marks - sum(p["marks"] for p in points), 2)
-        max(points, key=lambda p: p["marks"])["marks"] += rest
+    zero = [p for p in points if p["marks"] <= 0]
+    if abs(total - marks) > 0.01 or (zero and marks > 0):
+        # Key and paper disagree (or some points carry no marks) → share the paper's marks over the points
+        logger.info(f"[RUBRIC] {prefix}: points sum {total:g} != marks {marks:g}, re-splitting")
+        for p, m in zip(points, _apportion(marks, [p["marks"] for p in points])):
+            p["marks"] = m
         item["scheme_source"] = "adjusted"
     item["points"] = points
+
+
+def _apportion(marks: float, weights: list) -> list:
+    """`marks` shared over len(weights) points in proportion to the weights (equal when they are all 0), on the
+    0.5 grid when there are enough half marks for every point to get one (largest remainder, no point left at 0),
+    else equal fractions (7 points of a 3-mark answer → 0.43 each; the answer's total is rounded at scoring).
+    Never everything on one point and nothing on the others (Q15 with 7 parts got 3, 0, 0, 0, 0, 0, 0)."""
+    n = len(weights)
+    if n == 0:
+        return []
+    w = [max(0.0, float(x)) for x in weights]
+    if sum(w) <= 0 or sum(1 for x in w if x > 0) < n:
+        w = [1.0] * n if sum(w) <= 0 else [x if x > 0 else min(y for y in w if y > 0) for x in w]
+    units = int(round(marks * 2))
+    if abs(units / 2 - marks) > 1e-9 or units < n:
+        share = [round(marks * x / sum(w), 2) for x in w]
+        share[-1] = round(marks - sum(share[:-1]), 2)
+        return share
+    quota = [units * x / sum(w) for x in w]
+    got = [int(math.floor(q)) for q in quota]
+    for i in sorted(range(n), key=lambda i: quota[i] - got[i], reverse=True)[:units - sum(got)]:
+        got[i] += 1
+    for i in range(n):                                   # every point worth at least half a mark
+        if got[i] == 0:
+            j = max(range(n), key=lambda k: got[k])
+            if got[j] >= 2:
+                got[j] -= 1
+                got[i] = 1
+    return [g / 2 for g in got]
 
 
 def _counted_total(questions: list) -> float:
@@ -818,12 +924,156 @@ def _counted_total(questions: list) -> float:
     return total
 
 
+_OR_SUFFIX_RE = re.compile(r'^(.+?)[-\s]*OR$', re.IGNORECASE)
+_OR_SUB_RE = re.compile(r'^(.+?[a-zA-Z])\s*[\(\[]?\s*(i{1,3}|iv|v|vi{0,3}|[12])\s*[\)\]]?\s*$',
+                         re.IGNORECASE)
+
+
+def _auto_or_groups(questions: list) -> None:
+    """Safety net: detect OR alternatives the AI didn't group and set or_group.
+    Pattern 1: q_no "X-OR" paired with "X".
+    Pattern 2: exact duplicate q_no with the same marks."""
+    by_qno: dict = {}
+    for q in questions:
+        by_qno.setdefault(q["q_no"], []).append(q)
+
+    for q in questions:
+        if q.get("or_group"):
+            continue
+        m = _OR_SUFFIX_RE.match(q["q_no"])
+        if not m:
+            continue
+        base = m.group(1).strip()
+        for p in by_qno.get(base, []):
+            if p is not q and not p.get("or_group"):
+                p["or_group"] = base
+                q["or_group"] = base
+
+    for qno, members in by_qno.items():
+        ungrouped = [m for m in members if not m.get("or_group")]
+        if len(ungrouped) >= 2 and len({m["marks"] for m in ungrouped}) == 1:
+            for m in ungrouped:
+                m["or_group"] = qno
+
+
+def _roman_siblings(base: str, q_no: str) -> bool:
+    """'16i' as the base of '16ii'/'16iii'/'16iv' is not an internal choice: (i), (ii), (iii), (iv) are separate
+    parts of Q16 that all count. A real choice has a letter part first ('36c' of '36ci'/'36cii')."""
+    rest = base[len(q_no):] if base.startswith(q_no) else re.sub(r"^\d+", "", base)
+    rest = re.sub(r"[\s().\[\]-]", "", rest)
+    return bool(rest) and re.fullmatch(r"[ivx]+", rest, re.IGNORECASE) is not None
+
+
+def repair_roman_subparts(rubric: dict) -> bool:
+    """Undo the wrong OR grouping of (i)/(ii)/(iii)… sub-parts in a stored rubric (rubrics built before the fix
+    lost marks: Q16 with four 1-mark parts counted as 2). Fixes question marks and the total. True if changed."""
+    changed = False
+    for q in (rubric or {}).get("questions") or []:
+        subs = q.get("subparts") or []
+        wrong = [s for s in subs if s.get("or_group") and _roman_siblings(str(s["or_group"]), str(q.get("q_no", "")))]
+        if not wrong:
+            continue
+        for s in wrong:
+            s["or_group"] = None
+        q["marks"] = _counted_sub_total(subs)
+        changed = True
+    if changed:
+        total = _counted_total(rubric["questions"])
+        rubric["_computed_total"] = total
+        stated = rubric.get("teacher_total") or rubric.get("stated_max_marks")
+        rubric["total_marks"] = total
+        if stated and abs(float(stated) - total) > 0.01:
+            rubric["marks_mismatch"] = f"Questions add up to {total:g}, paper says {float(stated):g}"
+        else:
+            rubric.pop("marks_mismatch", None)
+    return changed
+
+
+def _fix_or_subparts(subs: list, q_no: str) -> None:
+    """Detect OR sub-part pairs (e.g. '36ci'/'36cii') within a question and set or_group on them.
+    Only triggers when the shared base includes a letter beyond the question number (a sub-part's
+    own internal choice, like c(i)/c(ii)), never for top-level sub-parts like 5i/5ii."""
+    if len(subs) < 2:
+        return
+    bases: dict = {}
+    for s in subs:
+        m = _OR_SUB_RE.match(s["sub_id"])
+        if m:
+            base = m.group(1).rstrip()
+            bases.setdefault(base, []).append(s)
+    for base, members in bases.items():
+        if len(members) < 2:
+            continue
+        if base == q_no or base.rstrip().isdigit():
+            continue
+        if _roman_siblings(base, q_no):
+            continue
+        if len({m["marks"] for m in members}) != 1:
+            continue
+        for m in members:
+            m["or_group"] = base
+
+
+def _counted_sub_total(subs: list) -> float:
+    """Sub-part total accounting for internal choice (or_group on sub-parts)."""
+    total = 0.0
+    groups: dict = {}
+    for s in subs:
+        g = s.get("or_group")
+        if g:
+            groups.setdefault(g, []).append(s)
+        else:
+            total += s["marks"]
+    for members in groups.values():
+        total += max(m["marks"] for m in members)
+    return total
+
+
 def _clean_option(item: dict) -> None:
     opt = str(item.get("correct_option") or "").strip().strip("().").lower()
     if len(opt) == 1 and opt in "abcd":
         item["correct_option"] = opt
     else:
         item.pop("correct_option", None)
+
+
+_OPTION_RE = re.compile(r"(?:^|\s)\(?([a-dA-D])\)\s*(.+?)(?=\s+\(?[a-dA-D]\)\s|$)", re.S)
+
+
+def _norm_text(s: str) -> str:
+    return " ".join(re.findall(r"[a-z0-9]+", str(s or "").lower()))
+
+
+def mcq_key_conflict(question_text: str, correct_option: str, expected: str) -> Optional[str]:
+    """The key's letter and the key's own words point at different options (e.g. "(b) Both A and R are true and R
+    is the correct explanation" while option (b) is "... R is NOT the correct explanation"): the copy can't be
+    marked safely from that key. Returns a note for the teacher, or None. Only when the options can be read."""
+    opts = {m.group(1).lower(): _norm_text(m.group(2)) for m in _OPTION_RE.finditer(str(question_text or ""))}
+    opts = {k: v for k, v in opts.items() if v}
+    exp_raw = str(expected or "").strip()
+    label = re.match(r"^\(?\s*(?:option\s*)?([a-dA-D])\s*[).:]", exp_raw)
+    exp = _norm_text(exp_raw[label.end():] if label else exp_raw)
+    key = (correct_option or (label.group(1) if label else "")).lower()
+    if label and correct_option and label.group(1).lower() != correct_option.lower():
+        return f"key option ({correct_option}) but the key's answer starts with ({label.group(1).lower()})"
+    if len(opts) < 2 or not exp or key not in opts:
+        return None
+    from difflib import SequenceMatcher
+    ratio = {k: SequenceMatcher(None, exp, v).ratio() for k, v in opts.items()}
+    best = max(ratio, key=ratio.get)
+    if best != key and ratio[best] >= 0.9 and ratio[best] - ratio[key] >= 0.05:
+        return f"key says ({key}) but its answer text is option ({best})"
+    return None
+
+
+def _flag_key_conflict(item: dict, question_text: str) -> None:
+    item.pop("key_conflict", None)
+    if item.get("answer_type") != "mcq":
+        return
+    expected = " ".join(str(p.get("expected") or "") for p in item.get("points") or [])
+    note = mcq_key_conflict(question_text, item.get("correct_option") or "", expected or item.get("model_answer") or "")
+    if note:
+        item["key_conflict"] = note
 
 
 def _validate_rubric(rubric: dict) -> dict:
@@ -846,19 +1096,22 @@ def _validate_rubric(rubric: dict) -> dict:
             if sum(s["marks"] for s in subs) <= 0:
                 for s in subs:
                     s["marks"] = q["marks"] / len(subs)
-            # Sub-part marks are what students are graded on → parent = their sum
-            sub_sum = sum(s["marks"] for s in subs)
+            _fix_or_subparts(subs, q["q_no"])
+            sub_sum = _counted_sub_total(subs)
             if abs(sub_sum - q["marks"]) > 0.01:
                 logger.info(f"[RUBRIC] Q{q['q_no']}: sub-parts sum {sub_sum:g} != {q['marks']:g}, using sub-parts")
                 q["marks"] = sub_sum
             for s in subs:
                 _normalize_points(s, s["marks"], s["sub_id"])
+                _flag_key_conflict(s, f"{q.get('question_text', '')} {s.get('text', '')}")
             q["points"] = []
         else:
             _normalize_points(q, q["marks"], q["q_no"])
+            _flag_key_conflict(q, q.get("question_text", ""))
         q["subparts"] = subs
         q["scheme_source"] = q.get("scheme_source") or "key"
 
+    _auto_or_groups(questions)
     rubric["questions"] = questions
     rubric["stated_max_marks"] = _num(rubric.get("stated_max_marks")) or None
     rubric["_computed_total"] = _counted_total(questions)
@@ -878,18 +1131,40 @@ The question paper is given as {qp} file(s) and the answer key as {key} file(s),
 first all question-paper pages, then all answer-key pages."""
 
 
-def _build_rubric_from_files(qp_files, key_files, max_retries: int = 2) -> dict:
-    """qp_files / key_files: one Gemini file or a list (multi-page photos). key_files may be empty."""
+_TEACHER_TOTAL_NOTE = """
+
+THE TEACHER SAYS THIS PAPER IS WORTH {total:g} MARKS IN TOTAL. Use the marks printed on the paper. Where marks are
+not printed for a question, give it the marks a CBSE paper of this kind would, so that the counted total (an OR
+choice counted once) is exactly {total:g}. Set "stated_max_marks": {total:g}."""
+
+
+def teacher_total_of(session: dict) -> Optional[float]:
+    """The paper's total marks as the teacher typed it when creating the check: kept in the rubric once built
+    (check_sessions.total_marks is overwritten with the scheme's own total after a build)."""
+    prior = (session or {}).get("rubric") or {}
+    t = _num(prior.get("teacher_total")) if prior else _num((session or {}).get("total_marks"))
+    return t if t and 0 < t <= 1000 else None
+
+
+def _build_rubric_from_files(qp_files, key_files, max_retries: int = 2, teacher_total: Optional[float] = None) -> dict:
+    """qp_files / key_files: one Gemini file or a list (multi-page photos). key_files may be empty.
+    teacher_total: the paper's total marks as the teacher stated it (the truth when the paper doesn't print marks)."""
     qp_files = qp_files if isinstance(qp_files, list) else [qp_files]
     key_files = key_files if isinstance(key_files, list) else ([key_files] if key_files else [])
     client = _get_client()
     base = RUBRIC_PROMPT + _MULTI_PAGE_NOTE.format(qp=len(qp_files), key=len(key_files))
     if not key_files:
         base += _NO_KEY_NOTE
+    if teacher_total:
+        base += _TEACHER_TOTAL_NOTE.format(total=teacher_total)
     prompt = base
     rubric: dict = {}
     for attempt in range(1, max_retries + 1):
         rubric = _validate_rubric(_generate_json(client, [*qp_files, *key_files, prompt], "RUBRIC", max_retries))
+        if teacher_total:
+            rubric["teacher_total"] = teacher_total
+            rubric["stated_max_marks"] = teacher_total       # the teacher's number wins over a misread one
+            rubric["total_marks"] = teacher_total
         if not key_files:
             for q in rubric["questions"]:
                 q["scheme_source"] = "estimated"
@@ -913,19 +1188,34 @@ def _build_rubric_from_files(qp_files, key_files, max_retries: int = 2) -> dict:
     return rubric
 
 
-def build_rubric(question_paper_path, answer_key_path=None, max_retries: int = 2) -> dict:
+def build_rubric(question_paper_path, answer_key_path=None, max_retries: int = 2,
+                 teacher_total: Optional[float] = None) -> dict:
     """Pass 1 on its own: rubric for a paper + key (reusable for every student of the class).
     Each argument is a path or a list of paths (multi-page photos); the key may be None / []."""
     qp = question_paper_path if isinstance(question_paper_path, list) else [question_paper_path]
     key = answer_key_path if isinstance(answer_key_path, list) else ([answer_key_path] if answer_key_path else [])
     start = time.time()
-    files = upload_files([*qp, *key])
+    qp_parts, key_parts = upload_file_groups([qp, key])
     try:
-        rubric = _build_rubric_from_files(files[:len(qp)], files[len(qp):], max_retries)
+        rubric = _build_rubric_from_files(qp_parts, key_parts, max_retries, teacher_total)
     finally:
-        delete_files(files)
+        delete_files([*qp_parts, *key_parts])
     rubric["_rubric_time_s"] = round(time.time() - start, 2)
     return rubric
+
+
+# Bump when the scheme builder changes (prompt, validation, file handling): older schemes are then never reused.
+RUBRIC_BUILDER_VERSION = "2026-12-11"
+
+
+def rubric_fingerprint(qp_paths: list, key_paths: list, teacher_total: Optional[float]) -> str:
+    """Same paper + key files (bytes), same stated total, same builder and model → the same scheme."""
+    h = hashlib.sha256(f"{RUBRIC_BUILDER_VERSION}|{CHECKER_MODEL}|{teacher_total or ''}".encode())
+    for label, paths in (("qp", qp_paths), ("key", key_paths)):
+        for p in paths or []:
+            h.update(f"|{label}|".encode())
+            h.update(hashlib.sha256(Path(p).read_bytes()).digest())
+    return h.hexdigest()
 
 
 import re as _re
@@ -1078,6 +1368,8 @@ def _prompt_point(p: dict) -> dict:
     out = {k: p[k] for k in ("id", "expected", "marks")}
     if p.get("accept"):
         out["accept"] = p["accept"]
+    if p.get("correct_option"):
+        out["correct_option"] = p["correct_option"]
     return out
 
 
@@ -1087,11 +1379,18 @@ def _rubric_for_prompt(rubric: dict) -> list:
     for q in rubric.get("questions", []):
         item = {"q_no": q["q_no"], "question_text": q.get("question_text", ""), "marks": q["marks"],
                 "answer_type": q.get("answer_type", ""), "or_group": q.get("or_group")}
+        if q.get("correct_option"):
+            item["correct_option"] = q["correct_option"]
         if q["subparts"]:
-            item["subparts"] = [{"sub_id": s["sub_id"], "text": s.get("text", ""), "marks": s["marks"],
-                                 "answer_type": s.get("answer_type", q.get("answer_type", "")),
-                                 "points": [_prompt_point(p) for p in s["points"]]}
-                                for s in q["subparts"]]
+            sub_items = []
+            for s in q["subparts"]:
+                si = {"sub_id": s["sub_id"], "text": s.get("text", ""), "marks": s["marks"],
+                      "answer_type": s.get("answer_type", q.get("answer_type", "")),
+                      "points": [_prompt_point(p) for p in s["points"]]}
+                if s.get("correct_option"):
+                    si["correct_option"] = s["correct_option"]
+                sub_items.append(si)
+            item["subparts"] = sub_items
         else:
             item["points"] = [_prompt_point(p) for p in q["points"]]
         out.append(item)
@@ -1144,6 +1443,8 @@ Rules:
   even if nearby words are right.
 - Chemical equations: unbalanced but correct reactants/products → "partial" on the equation point.
 - mcq / one_word: only "full" or "none".
+- MCQ with "correct_option": if the student chose that option letter (e.g. "(b)", "b)", "Ans: b"),
+  verdict is "full" regardless of the text that follows. The option letter is authoritative.
 - "evidence": the student's own words for this point, copied from your student_answer (max 20 words), ""
   if nothing written. For a drawing start with [diagram]. The server checks that the quote is in the answer.
 - "reason": one short sentence why (for the teacher).
@@ -1207,13 +1508,25 @@ def _score_leaf(leaf: dict, ans: Optional[dict], answer_type: str, scheme_source
 
     binary = answer_type in _BINARY_TYPES
     attempted = bool(ans and ans.get("attempted", True))
+
+    # MCQ safety net: if correct_option is known and student chose it, force full marks
+    mcq_override = False
+    if attempted and answer_type == "mcq" and leaf.get("correct_option"):
+        key_letter, _ = crosscheck.key_option(leaf, leaf["points"])
+        if key_letter:
+            chosen = crosscheck.student_options(str((ans or {}).get("student_answer") or ""))
+            if chosen and chosen[0] == key_letter:
+                mcq_override = True
+
     points_out, awarded = [], 0.0
     for p in leaf["points"]:
         v = verdicts.get(p["id"], {})
         verdict = str(v.get("verdict") or "none").lower()
         if verdict not in VERDICT_FACTOR:
             verdict = "none"
-        if binary and verdict != "full":
+        if mcq_override:
+            verdict = "full"
+        elif binary and verdict != "full":
             verdict = "none"
         got = _half_floor(p["marks"] * VERDICT_FACTOR[verdict]) if attempted else 0.0
         if verdict == "full":
@@ -1226,13 +1539,17 @@ def _score_leaf(leaf: dict, ans: Optional[dict], answer_type: str, scheme_source
             "borderline": bool(v.get("borderline")) and attempted,
         })
 
+    if any(abs(p["marks"] * 2 - round(p["marks"] * 2)) > 1e-6 for p in leaf["points"]):
+        # points of 0.43 etc. (many items sharing few marks): the answer's marks go on the 0.5 grid, ties down
+        full = all(pt["verdict"] == "full" for pt in points_out) and attempted
+        awarded = leaf["marks"] if full else math.ceil(awarded * 2 - 0.5 - 1e-9) / 2
     awarded = min(awarded, leaf["marks"])
-    confidence = str((ans or {}).get("confidence") or ("high" if ans else "low")).lower()
+    confidence = str((ans or {}).get("confidence") or ("high" if ans else "medium")).lower()
     legibility = bool((ans or {}).get("legibility_issue"))
     review_reasons = []
     if ans is None:
         review_reasons.append("Answer not found on the sheet — please check")
-    if confidence == "low":
+    elif confidence == "low":
         review_reasons.append("Low confidence")
     if legibility:
         review_reasons.append("Handwriting hard to read")
@@ -1240,6 +1557,8 @@ def _score_leaf(leaf: dict, ans: Optional[dict], answer_type: str, scheme_source
         review_reasons.append("Borderline answer — teacher's call")
     if scheme_source == "estimated" and attempted and 0 < awarded < leaf["marks"]:
         review_reasons.append("Marking split was estimated (not in the answer key)")
+    if leaf.get("key_conflict") and attempted:
+        review_reasons.append(f"Answer key looks inconsistent: {leaf['key_conflict']} — please check")
     try:
         review_reasons += crosscheck.review_leaf(leaf, answer_type, points_out,
                                                  str((ans or {}).get("student_answer") or ""), attempted)
@@ -1282,32 +1601,58 @@ def _score(grading: dict, rubric: dict) -> dict:
         by_key[key] = a
 
     graded = []
+    repair_roman_subparts(rubric)              # stored rubrics from before the (i)/(ii) fix
     for q in rubric["questions"]:
         atype = q.get("answer_type", "")
+        try:                                   # stored rubrics from before the check: flag at scoring time too
+            if q["subparts"]:
+                for s in q["subparts"]:
+                    s.setdefault("answer_type", atype)
+                    _flag_key_conflict(s, f"{q.get('question_text', '')} {s.get('text', '')}")
+            else:
+                _flag_key_conflict(q, q.get("question_text", ""))
+        except Exception as e:                 # never fail grading on a check
+            logger.warning(f"[checker] key check skipped for Q{q.get('q_no')}: {type(e).__name__}")
         if q["subparts"]:
             subs = []
             for s in q["subparts"]:
                 r = _score_leaf(s, by_key.get(s["sub_id"]), s.get("answer_type") or atype,
                                 s.get("scheme_source") or q["scheme_source"])
                 r["sub_id"] = s["sub_id"]
+                r["or_group"] = s.get("or_group")
                 subs.append(r)
+            # Sub-part internal choice: only the best of each OR group counts
+            _sub_or: dict = {}
+            for sr, s in zip(q["subparts"], subs):
+                og = sr.get("or_group")
+                if og:
+                    _sub_or.setdefault(og, []).append(s)
+            for members in _sub_or.values():
+                best = max(members, key=lambda s: s["marks_awarded"])
+                for s in members:
+                    s["counted"] = s is best
+                    if not s["counted"] and s["not_attempted"]:
+                        s["needs_review"] = False
+                        s["review_reasons"] = []
+            counted_subs = [s for s in subs if s.get("counted", True)]
+            marks_total = sum(s["marks_awarded"] for s in counted_subs)
             # Position hint: where the answer starts on the sheet — the earliest located sub-part (students
             # may answer (b) before (a)), so the mark sits at the top of the answer.
-            located = [s for s in subs if s.get("page_index") is not None]
+            located = [s for s in counted_subs if s.get("page_index") is not None]
             first_pos = min(located, key=lambda s: (s["page_index"], s.get("y_start") if s.get("y_start") is not None
                                                     else 1000)) if located else (subs[0] if subs else {})
             gq = {
                 "q_no": q["q_no"], "max_marks": q["marks"],
-                "marks_awarded": round(min(sum(s["marks_awarded"] for s in subs), q["marks"]), 2),
+                "marks_awarded": round(min(marks_total, q["marks"]), 2),
                 "student_answer_summary": "See sub-parts",
                 "key_concepts_found": [], "key_concepts_missed": [],
                 "feedback": "See sub-part feedback",
-                "confidence": min((s["confidence"] for s in subs), key=["low", "medium", "high"].index, default="high"),
-                "legibility_issue": any(s["legibility_issue"] for s in subs),
-                "not_attempted": all(s["not_attempted"] for s in subs),
+                "confidence": min((s["confidence"] for s in counted_subs), key=["low", "medium", "high"].index, default="high"),
+                "legibility_issue": any(s["legibility_issue"] for s in counted_subs),
+                "not_attempted": all(s["not_attempted"] for s in counted_subs),
                 "has_subparts": True, "subpart_grades": subs, "points": [],
-                "needs_review": any(s["needs_review"] for s in subs),
-                "review_reasons": sorted({r for s in subs for r in s["review_reasons"]}),
+                "needs_review": any(s["needs_review"] for s in counted_subs),
+                "review_reasons": sorted({r for s in counted_subs for r in s["review_reasons"]}),
                 "page_index": first_pos.get("page_index"),
                 "y_start": first_pos.get("y_start"),
             }
@@ -1333,7 +1678,12 @@ def _score(grading: dict, rubric: dict) -> dict:
                 gq["needs_review"] = False
                 gq["review_reasons"] = []
 
-    total_paper = float(rubric["total_marks"])
+    # Recompute paper total from questions (respects OR groups) so old rubrics with
+    # inflated total_marks (e.g. 99 instead of 80) are corrected at scoring time.
+    _auto_or_groups(rubric["questions"])
+    total_paper = _counted_total(rubric["questions"])
+    if not total_paper:
+        total_paper = float(rubric["total_marks"])
     total = sum(gq["marks_awarded"] for gq in graded if gq["counted"])
     if total > total_paper:
         logger.warning(f"Total {total} > paper max {total_paper}, capping")
@@ -1344,7 +1694,8 @@ def _score(grading: dict, rubric: dict) -> dict:
         "total_marks_awarded": round(total, 2),
         "max_marks": total_paper,
         "percentage": round(total / total_paper * 100, 1) if total_paper > 0 else 0.0,
-        "needs_review_count": sum(1 for gq in graded if gq["needs_review"] and gq["counted"]),
+        "needs_review_count": sum(1 for gq in graded if gq["needs_review"] and gq["counted"]
+                                  and not gq["not_attempted"]),
     }
 
 
@@ -1460,15 +1811,16 @@ def check_assignment(
     pipeline_start = time.time()
     logger.info(f"Smart check: strictness={strictness}")
 
-    files = upload_files([question_paper_path, answer_key_path, student_sheet_path])
+    qp_parts, key_parts, sheet_parts = upload_file_groups(
+        [[question_paper_path], [answer_key_path] if answer_key_path else [], [student_sheet_path]])
     upload_time = round(time.time() - pipeline_start, 2)
     try:
         t = time.time()
-        rubric = _build_rubric_from_files(files[0], files[1], max_retries)
+        rubric = _build_rubric_from_files(qp_parts, key_parts, max_retries)
         rubric_time = round(time.time() - t, 2)
-        result = grade_sheet(student_sheet_path, rubric, strictness, True, max_retries, _uploaded_sheet=files[2])
+        result = grade_sheet(student_sheet_path, rubric, strictness, True, max_retries, _uploaded_sheet=sheet_parts)
     finally:
-        delete_files(files)
+        delete_files([*qp_parts, *key_parts, *sheet_parts])
 
     grade_time = result.pop("_grade_time_s", 0)
     result["paper_info"] = {

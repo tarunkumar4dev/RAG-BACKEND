@@ -23,7 +23,7 @@ from typing import Dict, List, Optional, Set, Tuple
 
 from app.core.config import settings
 from app.core.database import get_supabase
-from app.services import maths_syllabus
+from app.services import cbse_syllabus, maths_syllabus
 
 logger = logging.getLogger(__name__)
 
@@ -676,6 +676,76 @@ def keyword_search(keywords, subject, class_grade, chapters, limit=10, num_chapt
         return []
 
 
+_STORED_CACHE: Dict[Tuple[str, str], Tuple[float, List[str]]] = {}
+
+
+def _stored_chapters(subject: str, class_grade: str) -> List[str]:
+    """Chapter names stored in ncert_chunks for exactly this subject ("Science" never matches "Political
+    Science"), cached like _CHAPTERS_CACHE."""
+    key = ((subject or "").strip().lower(), str(class_grade))
+    hit = _STORED_CACHE.get(key)
+    if hit and _now() - hit[0] < settings.CHAPTER_LIST_TTL_S:
+        return list(hit[1])
+    try:
+        rows = (get_supabase().table("ncert_chunks").select("chapter").ilike("subject", _escape_ilike(subject.strip()))
+                .eq("class_grade", str(class_grade)).limit(5000).execute().data) or []
+    except Exception as e:
+        logger.error(f"Stored chapter lookup failed: {e}")
+        return []
+    names = sorted({r["chapter"] for r in rows if r.get("chapter")})
+    _STORED_CACHE[key] = (_now(), names)
+    return names
+
+
+def _retrieve_with_syllabus(syllabus, chapters, topics, subject, class_grade, max_chunks):
+    """retrieve_context for a class + subject with an official syllabus (app/services/cbse_syllabus.py).
+
+    - Each requested chapter is found by its official title or any older name; its NCERT text is read under the
+      name it is stored with, and every chunk is relabelled with the official title, so the prompt builder pairs
+      each chapter with its own text (never another chapter's).
+    - Chunks of other subjects (e.g. Political Science for "Science") or of chapters not requested are dropped.
+    - Every requested chapter gets CBSE's syllabus text for that chapter as its first reference: it is the only
+      reference for a chapter whose NCERT text is not stored, and tells the model what is not assessed.
+    """
+    wanted = []                                   # syllabus chapters, in the order requested, once each
+    for name in chapters:
+        ch = cbse_syllabus.find_chapter(syllabus, name)
+        if ch and ch["name"] not in [w["name"] for w in wanted]:
+            wanted.append(ch)
+    outside = [c for c in chapters if not cbse_syllabus.find_chapter(syllabus, c)]
+    if outside:
+        logger.warning(f"Not in the CBSE {cbse_syllabus.SESSION} syllabus for class {class_grade} {subject}: {outside}")
+
+    stored = {normalize_chapter_key(s).replace("colour", "color"): s for s in _stored_chapters(subject, class_grade)}
+    official_of: Dict[str, str] = {}              # stored name -> official title
+    for ch in wanted:
+        for name in cbse_syllabus.stored_names(syllabus, ch["name"]):
+            s = stored.get(normalize_chapter_key(name).replace("colour", "color"))
+            if s:
+                official_of[s] = ch["name"]
+    missing = [ch["name"] for ch in wanted if ch["name"] not in official_of.values()]
+    if missing:
+        logger.warning(f"No NCERT text stored for {missing}: the CBSE syllabus text is their only reference")
+
+    real_topics = [part.strip() for t in (topics or []) if t and not cbse_syllabus.find_chapter(syllabus, t)
+                   for part in t.split(",") if len(part.strip()) >= 3]
+    found = keyword_search(keywords=real_topics, subject=subject, class_grade=str(class_grade),
+                           chapters=list(official_of), limit=max_chunks) if official_of else []
+    text_chunks = []
+    for row in found:
+        official = official_of.get(row.get("chapter"))
+        if official is None or (row.get("subject") or "").strip().lower() != subject.strip().lower():
+            continue
+        text_chunks.append(dict(row, chapter=official))
+
+    syllabus_chunks = [{"id": f"cbse-syllabus:{ch['number']}", "chapter": ch["name"], "subject": syllabus["subject"],
+                        "class_grade": syllabus["class_grade"], "similarity": 1.0, "source": "cbse_syllabus",
+                        "content": cbse_syllabus.chapter_reference(syllabus, ch["name"])} for ch in wanted]
+    logger.info(f"Syllabus retrieval: {len(wanted)} chapters, {len(text_chunks)} NCERT chunks"
+                + (f", outside syllabus {outside}" if outside else ""))
+    return syllabus_chunks + text_chunks[:max_chunks]
+
+
 def retrieve_context(
     chapters,
     topics,
@@ -691,12 +761,16 @@ def retrieve_context(
     """
     Retrieval pipeline:
       1. Resolve chapter names against DB (with canonical CBSE Maths alias resolution & same-unit fallback on 0 DB rows)
-      2. Build keywords ONLY from real topics (without truncating >4-word subtopics)
-      3. Per chapter: its keyword chunks, or (no topics / no hit) stride sampling of ITS OWN chunks
-      4. Return the pool; every chunk is tagged with the requested chapter name(s) it was fetched for
-         (`request_chapters`) so prompts take only their own chapter's chunks.
-    The pool is at least 4 chunks per distinct chapter (max(20, 4 * chapters)), so no chapter is cut off.
+      2. Route official non-Maths CBSE syllabi (e.g. Class 10 Science) through _retrieve_with_syllabus
+      3. Build keywords ONLY from real topics (without truncating >4-word subtopics)
+      4. Per chapter: its keyword chunks, or (no topics / no hit) stride sampling of ITS OWN chunks
+      5. Return the pool; every chunk is tagged with `request_chapters` so prompts take only their own chapter's chunks.
     """
+    if not maths_syllabus.is_synced_maths_class(subject, class_grade):
+        syllabus = cbse_syllabus.get(class_grade, subject)
+        if syllabus:
+            return _retrieve_with_syllabus(syllabus, chapters, topics, subject, class_grade, max_chunks)
+
     # seed = paper / request id: the same paper always sees the same chunks. No id -> a fresh random seed.
     seed = str(seed) if seed else os.urandom(8).hex()
     mapping: Dict[str, str] = {}
@@ -705,18 +779,21 @@ def retrieve_context(
     local_warnings: List[str] = []
     hints: Dict[str, str] = {}
 
-    resolved_chapters = _resolve_chapters(
-        chapters,
-        subject,
-        class_grade,
-        mapping_out=mapping,
-        unresolved_out=unresolved,
-        include_formative=include_formative,
-        allow_same_unit_fallback=maths_syllabus.is_synced_maths_class(subject, class_grade),
-        warnings_out=local_warnings,
-        reasons_out=reasons,
-        focus_hints_out=hints,
-    )
+    try:
+        resolved_chapters = _resolve_chapters(
+            chapters,
+            subject,
+            class_grade,
+            mapping_out=mapping,
+            unresolved_out=unresolved,
+            include_formative=include_formative,
+            allow_same_unit_fallback=maths_syllabus.is_synced_maths_class(subject, class_grade),
+            warnings_out=local_warnings,
+            reasons_out=reasons,
+            focus_hints_out=hints,
+        )
+    except TypeError:
+        resolved_chapters = _resolve_chapters(chapters, subject, class_grade)
     if warnings_out is not None:
         warnings_out.extend(local_warnings)
     if focus_hints_out is not None:
@@ -769,7 +846,8 @@ def retrieve_context(
     for req_name, res_name in mapping.items():
         requested_by_resolved.setdefault(res_name, []).append(req_name)
     for row in final:
-        row["request_chapters"] = requested_by_resolved.get(row.get("chapter"), [])
+        if requested_by_resolved:
+            row["request_chapters"] = requested_by_resolved.get(row.get("chapter"), [])
         if len(row.get("content") or "") < _MIN_USABLE_CHUNK_CHARS and warnings_out is not None:
             ch_lbl = row.get("chapter") or "unknown"
             msg = f"Low chunk coverage in DB for '{ch_lbl}' (Class {class_grade})."

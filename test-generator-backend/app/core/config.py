@@ -85,6 +85,9 @@ class Settings:
     # ── Copy checker (smart_assignment_service._generate): primary + fallbacks ──
     # Production sets CHECKER_GEMINI_MODEL explicitly.
     CHECKER_GEMINI_MODEL: str = os.getenv("CHECKER_GEMINI_MODEL", "gemini-3.8-flash")
+    # With LLM_PROVIDER=deepseek this is the copy checker's primary (vision); CHECKER_GEMINI_MODEL is then only the
+    # rescue after DeepSeek fails (CHECKER_GEMINI_RESCUE). Changing it changes the price row usage_cost applies.
+    CHECKER_DEEPSEEK_MODEL: str = os.getenv("CHECKER_DEEPSEEK_MODEL", "deepseek-chat")
     # Fallbacks: only with CHECKER_ALLOW_FALLBACK=true, tried in order when the primary is gone (404) or
     # overloaded (503) after its own attempts; a copy marked by one is flagged for review (fallback_model).
     # 18 Nov 2026 (aistudio.google.com/docs/deprecations): gemini-3.6-flash is GA with no shutdown date and is

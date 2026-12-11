@@ -7,6 +7,7 @@ python-dotenv==1.0.1
 python-multipart==0.0.9
 httpx==0.27.2
 reportlab
+uharfbuzz==0.57.0
 python-docx
 razorpay
 psycopg2-binary

@@ -46,7 +46,9 @@ from app.core.log_mask import PIIMaskFilter, mask_name
 from app.routers.copy_checker_router import _compact
 from app.routers.smart_assignment_router import DAILY_LIMIT, _storage_path, day_start_ist
 from app.services import smart_assignment_service as svc
-from app.services.answer_checker import copy_check, portal_result, preprocess, upload_validation
+from app.services.answer_checker import (
+    advanced, copy_check, portal_result, preprocess, reliability, upload_validation, verify,
+)
 from app.services.answer_checker.usage_cost import (
     _COUNTERS, _CHECKER_PRICES_USD, INR_PER_USD, _price_inr, add_usage, emit_usage_event, est_cost_inr,
     price_in_per_m_inr, price_out_per_m_inr, rubric_build_record,
@@ -68,7 +70,10 @@ MIN_LEFT_TO_CLAIM_S = float(os.getenv("CHECKER_MIN_LEFT_TO_CLAIM_S", "200"))
 # Per-call Gemini timeouts per stage (defined next to the call code; the direct copy-checker routes use them too)
 RUBRIC_CALL_TIMEOUT_S = svc.RUBRIC_CALL_TIMEOUT_S
 GRADE_CALL_TIMEOUT_S = svc.GRADE_CALL_TIMEOUT_S
+VERIFY_CALL_TIMEOUT_S = 45            # second examiner: one short text-only call
+VERIFY_MIN_LEFT_S = 90                # never started with less left of this run (the grade must be saved)
 RUBRIC_WAIT_S = 60                    # a copy waiting for its rubric looks again at least this often
+SOLUTIONS_WAIT_S = 60                 # an advice job waiting for solutions looks again at least this often
 MAX_RUNNING_JOBS = int(os.getenv("MAX_RUNNING_JOBS", "5"))
 CHUNK_MAX_PAGES = 12                  # > 12 pages → chunks of 10-12 pages
 PARK_RECHECK_S = 600                  # a waiting long copy looks at its chunks at least this often
@@ -235,10 +240,13 @@ class JobWorker:
 
     @staticmethod
     def _job_kind(job: dict) -> str:
+        kind = job.get("kind") or "unknown"
+        if kind in ("solutions", "advice"):
+            return kind
         cp = job.get("checkpoint") or {}
         return ("rubric" if cp.get("stage") == "rubric" else "chunk" if cp.get("parent")
-                else "copy" if job.get("submission_id") or (job.get("kind") == "check" and job.get("sheet_id"))
-                else job.get("kind") or "unknown")
+                else "copy" if job.get("submission_id") or (kind == "check" and job.get("sheet_id"))
+                else kind)
 
     def _emit(self, job: dict, ok: bool, usage: Optional[dict] = None, error_code: Optional[str] = None) -> None:
         kind = self._job_kind(job)
@@ -247,6 +255,10 @@ class JobWorker:
         connect = getattr(self.store, "_connect", None)
         if connect is None:
             return
+        # Events are summed across rows, so each carries only this run's calls. `usage` (the job's running total
+        # of every run) re-logged the earlier runs' spend on each retry: 9 Dec, one copy's ₹4.8 was counted 15×.
+        run_usage = getattr(self, "_run_usage", None)
+        usage = add_usage({}, run_usage) if run_usage else None
         emit_usage_event(
             connect, kind=kind, route="job", ok=ok, usage=usage,
             session_id=str(job.get("session_id") or "")[:36] or None,
@@ -268,6 +280,10 @@ class JobWorker:
             with svc.call_settings(log_tag=self._job_tag, deadline=self._deadline):
                 if job["kind"] == "retention":
                     self._retention(job)
+                elif job["kind"] == "solutions":
+                    self._solutions_job(job)
+                elif job["kind"] == "advice":
+                    self._advice_job(job)
                 elif job["kind"] == "check" and job.get("submission_id"):
                     self._copy(job)
                 elif job["kind"] == "check" and cp.get("stage") == "rubric" and cp.get("assignment_id"):
@@ -355,6 +371,11 @@ class JobWorker:
             # copies waiting for this rubric move on to waiting_key with the reason (no retries used up)
             self.store.rubric_failed(job["session_id"], message)
             self.store.wake_copies(job["session_id"])
+        # advanced checking: solutions / advice failures update status columns (the marks are already saved)
+        if row.get("state") == "failed" and job.get("kind") == "solutions":
+            self.store.solutions_failed(job["session_id"], message)
+        if row.get("state") == "failed" and job.get("kind") == "advice" and job.get("sheet_id"):
+            self.store.advice_failed(job["sheet_id"])
 
     # ── one attempt ──────────────────────────────────────────────────
     def _copy(self, job: dict) -> None:
@@ -548,6 +569,7 @@ class JobWorker:
         rubric["key_version"] = cp.get("key_version")
         rubric["strictness"] = key.get("strictness") or "medium"
         rubric["model"] = self._run_usage.get("model")                  # every copy graded with it says so too
+        rubric["models"] = self._run_usage.get("models") or []
         rubric["fallback_used"] = bool(self._run_usage.get("fallback_used"))
         # what this key version's rubric cost, every run of its job (failed ones too): next to the rubric, not
         # only in check_jobs.usage, so a test's total can be read from the session
@@ -599,13 +621,23 @@ class JobWorker:
                            for p in (session.get("key_paths") or [])[:preprocess.MAX_PAGES]]
                 if not qp:
                     raise JobError("KEY_MISSING", MSG["QP_MISSING"], final=True)
-                used_ai = True
-                with self._stage("rubric_gemini"), svc.call_settings(timeout_s=RUBRIC_CALL_TIMEOUT_S):
-                    with svc.usage_meter() as meter:
-                        try:
-                            rubric = svc.build_rubric(qp, key or None)
-                        finally:
-                            self._run_usage = add_usage(self._run_usage, meter.as_dict())
+                total = svc.teacher_total_of(session)
+                fingerprint = svc.rubric_fingerprint(qp, key, total)
+                # a session that had a scheme is being REbuilt (the teacher wants a fresh one): never reuse then
+                reused = None if prior else self._reusable_rubric(job["teacher_id"], fingerprint, session["id"])
+                if reused:
+                    rubric = {**reused, "reused_from_scheme": True}
+                    logger.info(f"[jobs] {self._job_tag} same paper as an earlier check: scheme reused, no AI call")
+                else:
+                    used_ai = True
+                    with self._stage("rubric_gemini"), svc.call_settings(timeout_s=RUBRIC_CALL_TIMEOUT_S):
+                        with svc.usage_meter() as meter:
+                            try:
+                                rubric = svc.build_rubric(qp, key or None,
+                                                          **({"teacher_total": total} if total else {}))
+                            finally:
+                                self._run_usage = add_usage(self._run_usage, meter.as_dict())
+                rubric["source_fingerprint"] = fingerprint
         except JobError:
             raise
         except Exception as e:
@@ -615,13 +647,14 @@ class JobWorker:
             raise                                    # Gemini busy / down / timeout → retried by the queue
         finally:
             _cleanup(temps)
-        rubric = {k: v for k, v in rubric.items() if not k.startswith("_")}
+        rubric = {k: v for k, v in rubric.items() if not k.startswith("_") and k != "build"}
         usage = self._usage_with_stages(job)
         if used_ai:
             rubric["model"] = self._run_usage.get("model")
+            rubric["models"] = self._run_usage.get("models") or []
             rubric["fallback_used"] = bool(self._run_usage.get("fallback_used"))
             rubric["build"] = rubric_build_record(usage, prior.get("build"), "job")
-        elif prior.get("build"):                     # rebuilt from the saved test: keep what earlier builds cost
+        elif prior.get("build"):                     # rebuilt from the saved test / reused: keep earlier builds' cost
             rubric["build"] = prior["build"]
         self.store.save_rubric(session["id"], rubric)
         self.store.finish(job["id"], True, usage=usage)
@@ -630,6 +663,14 @@ class JobWorker:
         woken = self._wake_session(session["id"])
         logger.info(f"[jobs] {self._job_tag} session scheme ready: {rubric.get('total_questions')} questions, "
                     f"{rubric.get('total_marks')} marks; {woken} waiting copies woken")
+
+    def _reusable_rubric(self, teacher_id, fingerprint: str, session_id) -> Optional[dict]:
+        try:
+            r = self.store.reusable_rubric(str(teacher_id), fingerprint, str(session_id))
+        except Exception as e:      # a failed lookup only costs one scheme build
+            logger.warning(f"[jobs] {self._job_tag} scheme reuse lookup skipped: {type(e).__name__}")
+            return None
+        return r if isinstance(r, dict) and r.get("questions") else None
 
     def _wake_session(self, session_id: str) -> int:
         woken = self.store.wake_copies(session_id)
@@ -644,7 +685,15 @@ class JobWorker:
         """The session's ready scheme, or None after parking the copy (scheme job queued / running: no retry used)
         or failing it with the scheme's reason (scheme job failed: the teacher's Retry on the scheme re-opens it)."""
         if session.get("rubric_status") == "ready" and session.get("rubric"):
-            return session["rubric"]
+            rubric = session["rubric"]
+            if svc.repair_roman_subparts(rubric):   # built before the (i)/(ii)/(iii) fix: parts were lost as "OR"
+                try:
+                    self.store.save_rubric(session["id"], rubric)
+                    logger.info(f"[jobs] {self._job_tag} scheme repaired: (i)/(ii) parts all count, "
+                                f"{rubric.get('total_marks')} marks")
+                except Exception as e:          # grading still uses the repaired copy in memory
+                    logger.warning(f"[jobs] scheme repair not saved: {type(e).__name__}")
+            return rubric
         rj = self.store.session_rubric_job(session["id"])
         if rj and rj.get("state") in ("failed", "cancelled"):
             why = (session.get("rubric_error") or rj.get("error") or "it could not be prepared.").strip()
@@ -723,18 +772,51 @@ class JobWorker:
         temps.append(tmp)
         return tmp
 
+    def _second_check(self, result: dict, rubric: dict, strictness: str) -> None:
+        """Credibility of every mark: a blind second examiner re-marks the riskiest answers (one text-only call,
+        at most verify.MAX_LEAVES answers), then each answer / question / the copy gets a reliability score.
+        A disagreement never changes marks (it goes to Review). Never fails the copy: any error, or too little
+        time left in this run, only means no second check."""
+        try:
+            keys = verify.pick_risky(result, rubric)
+            left = (self._deadline - time.monotonic()) if self._deadline else None
+            if keys and (left is None or left >= VERIFY_MIN_LEFT_S):
+                prompt = verify.build_prompt(result, rubric, keys, verify.strictness_rule(strictness))
+                # its own deadline: retries stop in time and the grade is always saved within this run
+                own = time.monotonic() + VERIFY_CALL_TIMEOUT_S + 20
+                with self._stage("verify_ai"), svc.call_settings(
+                        timeout_s=VERIFY_CALL_TIMEOUT_S,
+                        deadline=min(own, self._deadline - 30) if self._deadline else own):
+                    with svc.usage_meter() as meter:
+                        try:
+                            raw = svc._generate_json(svc._get_client(), [prompt], "VERIFY", max_retries=1)
+                        finally:
+                            self._run_usage = add_usage(self._run_usage, meter.as_dict())
+                stats = verify.apply(result, rubric, keys, verify.parse(raw))
+                result["needs_review_count"] = sum(1 for gq in result.get("graded_questions") or []
+                                                   if gq.get("needs_review") and gq.get("counted") is not False)
+                logger.info(f"[jobs] {self._job_tag} second check: {stats['checked']}/{len(keys)} re-marked, "
+                            f"{stats['agreed']} agreed, {stats['disagreed']} to review")
+            elif keys:
+                logger.info(f"[jobs] {self._job_tag} second check skipped: {left:.0f}s left in this run")
+        except Exception as e:        # noqa: BLE001 — the grade itself is done and must be saved
+            logger.warning(f"[jobs] {self._job_tag} second check skipped: {type(e).__name__}")
+        try:
+            result["reliability"] = reliability.annotate(result, rubric)
+        except Exception as e:        # noqa: BLE001
+            logger.warning(f"[jobs] {self._job_tag} reliability skipped: {type(e).__name__}")
+
     def _save_direct(self, job, sheet, session, rubric, result, meta, strictness) -> None:
+        self._second_check(result, rubric, strictness)
         grade_usage = result.get("usage") or {}
         graded_by = sorted(set(grade_usage.get("models") or []) |
                            ({grade_usage["model"]} if grade_usage.get("model") else set()))
         fallback = [m for m in graded_by if m not in (svc.CHECKER_MODEL, "mock")]
-        if rubric.get("fallback_used") and rubric.get("model"):
-            fallback.append(f"{rubric['model']} (marking scheme)")
+        fallback += [f"{m} (marking scheme)" for m in _rubric_fallback_models(rubric)]
         if grade_usage.get("fallback_used") or fallback:      # never silent: the teacher sees which model marked it
             result["sheet_flags"] = (result.get("sheet_flags") or []) + [{
                 "code": "FALLBACK_MODEL", "page": None,
-                "message": f"Checked with a backup AI model ({', '.join(fallback) or 'unknown'}), "
-                           f"not {svc.CHECKER_MODEL}. Please check the marks."}]
+                "message": "Checked with a secondary system. Please verify the marks."}]
         reasons, confidence, by_q = portal_result.review(result, rubric)
         model = (next((m for m in graded_by if m != svc.CHECKER_MODEL), None) or self._run_usage.get("model")
                  or (job.get("usage") or {}).get("model") or svc.CHECKER_MODEL)
@@ -768,16 +850,15 @@ class JobWorker:
 
     # ── save ─────────────────────────────────────────────────────────
     def _save(self, job, sheet, sub, session, key, rubric, result, flags, meta) -> None:
+        self._second_check(result, rubric, key.get("strictness") or "medium")
         grade_usage = result.get("usage") or {}
         graded_by = sorted(set(grade_usage.get("models") or []) |
                            ({grade_usage["model"]} if grade_usage.get("model") else set()))
         fallback = [m for m in graded_by if m not in (svc.CHECKER_MODEL, "mock")]
-        if rubric.get("fallback_used") and rubric.get("model"):
-            fallback.append(f"{rubric['model']} (marking scheme)")
+        fallback += [f"{m} (marking scheme)" for m in _rubric_fallback_models(rubric)]
         if grade_usage.get("fallback_used") or fallback:
             flags = flags + [{"code": "FALLBACK_MODEL", "page": None,
-                              "message": f"Checked with a backup AI model ({', '.join(fallback) or 'unknown'}), "
-                                         f"not {svc.CHECKER_MODEL}. Please check the marks."}]
+                              "message": "Checked with a secondary system. Please verify the marks."}]
         result["sheet_flags"] = (result.get("sheet_flags") or []) + flags
         reasons, confidence, by_q = portal_result.review(result, rubric)
         model = (next((m for m in graded_by if m != svc.CHECKER_MODEL), None) or self._run_usage.get("model")
@@ -929,6 +1010,114 @@ class JobWorker:
         self._run_usage = add_usage(self._run_usage, {"model": chunk_usage.get("model")})
         self._save(job, sheet, sub, session, key, rubric, result, cp.get("flags") or [], meta)
 
+    # ── advanced: solutions (once per session) ─────────────────────
+    def _solutions_job(self, job: dict) -> None:
+        session = self.store.row("check_sessions", job["session_id"])
+        if not session or str(session.get("teacher_id")) != str(job["teacher_id"]):
+            raise JobError("SCHEMA", MSG["SCHEMA"])
+        if session.get("solutions_status") == "ready" and session.get("solutions"):
+            self.store.finish(job["id"], True, usage=job.get("usage"))
+            woken = self.store.wake_advice_jobs(session["id"])
+            if woken:
+                self.store.kick(min(woken, MAX_RUNNING_JOBS))
+            return
+
+        rubric = session.get("rubric")
+        if not rubric or session.get("rubric_status") != "ready":
+            # rubric not ready yet — park and wait
+            self.store.requeue_unchanged(job["id"], RUBRIC_WAIT_S)
+            logger.info(f"[jobs] {self._job_tag} solutions waits for rubric")
+            return
+
+        with self._solutions_building(session["id"]):
+            # Try to extract solutions directly from the rubric (free, instant)
+            solutions = advanced.solutions_from_rubric(rubric)
+            if solutions:
+                logger.info(f"[jobs] {self._job_tag} solutions extracted from rubric (no AI call)")
+            else:
+                # Need an AI call: text-only, no images
+                language = (rubric.get("language") or session.get("language") or "en")[:2]
+                prompt = advanced.build_solutions_prompt(rubric, language)
+                with self._stage("solutions_ai"), svc.call_settings(timeout_s=RUBRIC_CALL_TIMEOUT_S):
+                    with svc.usage_meter() as meter:
+                        raw = svc._generate_json(svc._get_client(), [prompt], "SOLUTIONS")
+                        self._run_usage = add_usage(self._run_usage, meter.as_dict())
+                solutions = advanced.parse_solutions(raw, rubric)
+                solutions["source"] = "ai"
+
+            self.store.save_solutions(session["id"], solutions)
+
+        usage = self._usage_with_stages(job)
+        self.store.finish(job["id"], True, usage=usage)
+        if solutions.get("source") == "ai":
+            self._emit(job, ok=True, usage=usage)
+        woken = self.store.wake_advice_jobs(session["id"])
+        if woken:
+            self.store.kick(min(woken, MAX_RUNNING_JOBS))
+        logger.info(f"[jobs] {self._job_tag} solutions ready ({solutions.get('source', 'unknown')}), "
+                    f"{len(solutions.get('by_leaf', {}))} answers; {woken} advice jobs woken")
+
+    @contextlib.contextmanager
+    def _solutions_building(self, session_id: str):
+        """Context manager: solutions_status = 'building' on enter, 'failed' on exception."""
+        # ensure_solutions_job already set it to 'building'; this catches mid-work failures
+        try:
+            yield
+        except Exception:
+            self.store.solutions_failed(session_id, "Solutions generation failed.")
+            raise
+
+    # ── advanced: advice (once per copy) ─────────────────────────────
+    def _advice_job(self, job: dict) -> None:
+        cp = job.get("checkpoint") or {}
+        if cp.get("advised"):
+            self.store.finish(job["id"], True, usage=job.get("usage"))
+            return
+
+        sheet = self.store.row("check_sheets", job["sheet_id"])
+        session = self.store.row("check_sessions", job["session_id"])
+        if (not sheet or not session
+                or str(sheet.get("session_id")) != str(session["id"])
+                or str(sheet.get("teacher_id")) != str(job["teacher_id"])):
+            raise JobError("SCHEMA", MSG["SCHEMA"])
+
+        # the copy must be checked (approved = checked + final, see migration 47)
+        if sheet.get("status") not in ("checked", "approved") or not sheet.get("ai_result"):
+            raise JobError("SCHEMA", "Copy not checked yet.")
+
+        # wait for solutions
+        solutions = session.get("solutions")
+        if session.get("solutions_status") != "ready" or not solutions:
+            # ensure solutions job exists
+            if session.get("solutions_status") in ("none", "failed"):
+                self.store.ensure_solutions_job(session)
+            self.store.requeue_unchanged(job["id"], SOLUTIONS_WAIT_S)
+            logger.info(f"[jobs] {self._job_tag} advice waits for solutions ({session.get('solutions_status')})")
+            return
+
+        # build advice from the saved grading result + solutions (text-only, no images)
+        result = sheet["ai_result"]
+        language = solutions.get("language", "en")
+        class_grade = session.get("class_grade") or ""
+        prompt = advanced.build_advice_prompt(result, solutions, class_grade, language,
+                                              rubric=session.get("rubric") or None)
+
+        with self._stage("advice_ai"), svc.call_settings(timeout_s=RUBRIC_CALL_TIMEOUT_S):
+            with svc.usage_meter() as meter:
+                raw = svc._generate_json(svc._get_client(), [prompt], "ADVICE")
+                self._run_usage = add_usage(self._run_usage, meter.as_dict())
+
+        advice = advanced.parse_advice(raw, result)
+        advice["graded_at"] = sheet.get("checked_at") or sheet.get("updated_at")
+
+        usage = self._usage_with_stages(job)
+        self.store.save_advice(job["id"], sheet["id"], advice)
+        self.store.finish(job["id"], True, usage=usage)
+        self._emit(job, ok=True, usage=usage)
+        logger.info(f"[jobs] {self._job_tag} advice ready for sheet {str(sheet['id'])[:8]} "
+                    f"({mask_name(sheet.get('student_name'))}), "
+                    f"{len(advice.get('by_leaf', {}))} questions, est ₹{usage.get('est_cost_inr', 0):.2f}")
+
     # ── retention ────────────────────────────────────────────────────
     def _retention(self, job: dict) -> None:
         paths = self.store.orphan_files(500)
@@ -953,6 +1142,15 @@ def _owner_folder(asg: dict, sub: dict) -> str:
     if sub.get("submitter_key"):
         return f"{base}guest/{sub['submitter_key']}/"
     raise JobError("SCHEMA", MSG["SCHEMA"])          # neither owner: never read any file
+
+
+def _rubric_fallback_models(rubric: dict) -> list:
+    """Models other than the primary that built this scheme. By the models that answered, not the stored flag:
+    schemes built under DeepSeek before 11 Dec say fallback_used = true although DeepSeek was the primary."""
+    if not rubric.get("fallback_used"):
+        return []
+    models = rubric.get("models") or ([rubric["model"]] if rubric.get("model") else [])
+    return [m for m in models if m not in (svc.CHECKER_MODEL, "mock")]
 
 
 def _write_temp(data: bytes, ext: str, prefix: str) -> str:

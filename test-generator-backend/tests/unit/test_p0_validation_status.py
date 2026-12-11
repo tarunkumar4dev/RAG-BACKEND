@@ -49,6 +49,9 @@ class _FakeTable:
     def insert(self, payload):
         self.op, self.payload = "insert", payload; return self
 
+    def upsert(self, payload, **k):
+        self.op, self.payload = "upsert", payload; return self
+
     def update(self, payload):
         self.op, self.payload = "update", payload; return self
 
@@ -57,6 +60,8 @@ class _FakeTable:
 
     def eq(self, *a):
         return self
+
+    in_ = limit = eq
 
     def execute(self):
         self.db.ops.append((self.name, self.op, self.payload))
@@ -91,5 +96,5 @@ def test_save_persists_the_current_status(db):
           {"id": "00000000-0000-0000-0000-000000000005", "text": "e", "isManual": True, "validationStatus": "verified"}]
     r = TestClient(main.app).post("/api/v1/test-generator/save", json={"test_id": TEST_ID, "questions": qs})
     assert r.status_code == 200
-    rows = next(p for name, op, p in db.ops if name == "questions" and op == "insert")
+    rows = next(p for name, op, p in db.ops if name == "questions" and op == "upsert")
     assert [row["validation_status"] for row in rows] == ["verified", "needs_review", "needs_review", "needs_review", "manual"]

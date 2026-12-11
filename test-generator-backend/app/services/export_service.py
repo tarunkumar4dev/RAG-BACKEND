@@ -63,12 +63,18 @@ _DEVANAGARI_FONT_REGISTERED = False
 _DEVANAGARI_FONT = "NotoSansDevanagari"
 _DEVANAGARI_FONT_BOLD = "NotoSansDevanagari-Bold"
 
-_DEVANAGARI_RE = re.compile(
-    r"[ऀ-ॿ꣠-ꣿ᳐-᳿]"
-    r"[ऀ-ॿ꣠-ꣿ᳐-᳿\s.,;:!?।\-()]*"
-    r"[ऀ-ॿ꣠-ꣿ᳐-᳿।]"
-    r"|[ऀ-ॿ꣠-ꣿ᳐-᳿]"
+_DEVA = "ऀ-ॿ꣠-ꣿ᳐-᳿"
+_DEVANAGARI_RE = re.compile(f"[{_DEVA}]")
+# A run of whole words that contain Devanagari, with the punctuation, digits and Latin letters stuck to them
+# ("(हिमांक)", "हिमांक?", "0.1 M ग्लूकोस" keeps "0.1 M" outside). ReportLab shapes a word with the font of
+# its first piece, so a Hindi word must be in the Devanagari font from its first character to its last.
+# ± √ ² ³ ½ are not in Noto Sans Devanagari: they end a run and stay in the body font.
+_NO_DEVA_GLYPH = "±√²³½"
+_DEVANAGARI_WORDS_RE = re.compile(
+    rf"[^\s<>{_NO_DEVA_GLYPH}]*[{_DEVA}][^\s<>{_NO_DEVA_GLYPH}]*"
+    rf"(?:[ \t]+[^\s<>{_NO_DEVA_GLYPH}]*[{_DEVA}][^\s<>{_NO_DEVA_GLYPH}]*)*"
 )
+_MARKUP_TAG_RE = re.compile(r"(<[^>]*>)")
 
 
 def _register_devanagari_fonts():
@@ -86,33 +92,109 @@ def _register_devanagari_fonts():
             pdfmetrics.registerFont(TTFont(_DEVANAGARI_FONT, reg))
         if os.path.exists(bold):
             pdfmetrics.registerFont(TTFont(_DEVANAGARI_FONT_BOLD, bold))
+        if os.path.exists(reg) and os.path.exists(bold):
+            # <b> around Hindi (bold headings, answer keys) picks the bold face instead of failing over to regular
+            pdfmetrics.registerFontFamily(_DEVANAGARI_FONT, normal=_DEVANAGARI_FONT, bold=_DEVANAGARI_FONT_BOLD,
+                                          italic=_DEVANAGARI_FONT, boldItalic=_DEVANAGARI_FONT_BOLD)
     except Exception as e:
         logging.getLogger(__name__).warning(f"Could not register Devanagari fonts: {e}")
 
 
-def _wrap_devanagari(text: str) -> str:
-    """Wrap Devanagari character runs in <font> tags so ReportLab renders them
-    with the registered NotoSansDevanagari font instead of Helvetica."""
+def _wrap_devanagari(text: str, bold: bool = False) -> str:
+    """Put Hindi words in Paragraph markup into the Noto Sans Devanagari font (the body fonts have no
+    Devanagari glyphs); the bold face inside <b> or when the paragraph's own font is bold. Works on the
+    text between tags only, so tags and attributes are never touched, and leaves text that is already
+    inside a Devanagari <font> alone, so wrapping twice changes nothing."""
     if not _DEVANAGARI_RE.search(text):
         return text
     _register_devanagari_fonts()
-    parts, last = [], 0
-    for m in _DEVANAGARI_RE.finditer(text):
-        s, e = m.start(), m.end()
-        if s > last:
-            parts.append(text[last:s])
-        # extend to include surrounding combining marks and spaces that belong to the Hindi run
-        chunk = text[s:e]
-        parts.append(f'<font name="{_DEVANAGARI_FONT}">{chunk}</font>')
-        last = e
-    if last < len(text):
-        parts.append(text[last:])
+    parts = _MARKUP_TAG_RE.split(text)
+    open_fonts = []                            # one entry per open <font>: True when it is the Devanagari font
+    bold_depth = 0
+    regular = f'name="{_DEVANAGARI_FONT}"'
+    for i, part in enumerate(parts):
+        if i % 2:                              # odd items are tags
+            tag = part.lower()
+            if tag.startswith("<font"):
+                open_fonts.append(_DEVANAGARI_FONT.lower() in tag)
+                if regular in part and (bold or bold_depth):   # wrapped earlier, now in a bold context
+                    parts[i] = part.replace(regular, f'name="{_DEVANAGARI_FONT_BOLD}"')
+            elif tag.startswith("</font") and open_fonts:
+                open_fonts.pop()
+            elif re.match(r"<(b|strong)\s*>", tag):
+                bold_depth += 1
+            elif re.match(r"</(b|strong)\s*>", tag):
+                bold_depth = max(0, bold_depth - 1)
+        elif part and not any(open_fonts):
+            name = _DEVANAGARI_FONT_BOLD if (bold or bold_depth) else _DEVANAGARI_FONT
+            parts[i] = _DEVANAGARI_WORDS_RE.sub(lambda m: f'<font name="{name}">{m.group(0)}</font>', part)
     return "".join(parts)
 
 
 def _esc(text) -> str:
     """Plain text (institute name, title, topic, ...) made safe and Devanagari-wrapped for ReportLab markup."""
     return _wrap_devanagari(_xml_escape(str(text or "")))
+
+
+def _install_devanagari_paragraph_font():
+    """Every PDF Paragraph puts its Hindi words in the Devanagari font, wherever the text came from:
+    question text, titles, institute / teacher names, table cells, answer keys. Text without Devanagari
+    is passed through unchanged."""
+    from reportlab.platypus.paragraph import Paragraph
+
+    init = Paragraph.__init__
+    if getattr(init, "devanagari_font", False):
+        return
+
+    def paragraph_init(self, text, *args, **kwargs):
+        if isinstance(text, str) and _DEVANAGARI_RE.search(text):
+            style = kwargs.get("style", args[0] if args else None)
+            text = _wrap_devanagari(text, bold="bold" in str(getattr(style, "fontName", "")).lower())
+        init(self, text, *args, **kwargs)
+
+    paragraph_init.devanagari_font = True
+    Paragraph.__init__ = paragraph_init
+
+
+def _enable_devanagari_shaping() -> bool:
+    """Hindi needs OpenType shaping: ि is typed after its consonant but drawn before it, क्ष / त्र / श्र
+    are single conjunct glyphs, र् becomes a reph above the next letter. ReportLab only does this with
+    uharfbuzz installed, for paragraphs whose style has shaping on and whose base font is shapable.
+
+    Turned on here for every paragraph, but only words set entirely in the Devanagari font are shaped:
+    English text keeps the exact glyphs and widths it had before. The built-in Times/Helvetica fonts
+    are marked shapable only so that ReportLab's paragraph-level check passes for Times/Helvetica paragraphs
+    that contain Hindi words; their own words never reach the shaper.
+    """
+    try:
+        import uharfbuzz  # noqa: F401
+        from reportlab.lib.styles import ParagraphStyle
+        from reportlab.pdfbase import pdfmetrics
+        from reportlab.platypus import paragraph as rl_paragraph
+    except ImportError:
+        logger.warning("uharfbuzz is not installed: Hindi in exported PDFs will have broken matras and conjuncts")
+        return False
+
+    shape = rl_paragraph.shapeFragWord
+    if getattr(shape, "devanagari_only", False):
+        return True
+    devanagari_fonts = {_DEVANAGARI_FONT, _DEVANAGARI_FONT_BOLD}
+
+    def shape_devanagari_words(word, *args, **kwargs):
+        fonts = {f.fontName for f, _ in word[1:] if not hasattr(f, "cbDefn")}
+        if not fonts or not fonts <= devanagari_fonts:
+            return word
+        try:
+            return shape(word, *args, **kwargs)
+        except Exception as e:      # a word that cannot be shaped still prints, as it did before
+            logger.warning(f"Devanagari shaping failed for one word: {type(e).__name__}: {e}")
+            return word
+
+    shape_devanagari_words.devanagari_only = True
+    rl_paragraph.shapeFragWord = shape_devanagari_words
+    ParagraphStyle.defaults["shaping"] = 1
+    pdfmetrics.Font.shapable = True
+    return True
 
 
 def _is_or_q(q) -> bool:
@@ -153,6 +235,8 @@ def _pair_or_questions(questions):
     return pairs, unpaired
 
 logger = logging.getLogger(__name__)
+_install_devanagari_paragraph_font()
+_DEVANAGARI_SHAPING = _enable_devanagari_shaping()   # before any style is built: styles copy the defaults
 
 
 # ═══════════════════════════════════════════════════════════════════════
@@ -841,6 +925,8 @@ def _latex_to_paragraph(text: str) -> str:
     result = result.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
     for ph, tag in tags.items():
         result = result.replace(ph, tag)
+    # PYQ tables write "<br>" inside cells; ReportLab only accepts the self-closed form (else the export crashes)
+    result = re.sub(r'<br\s*/?>', '<br/>', result)
     result = _wrap_devanagari(result)
     return result
 
@@ -1158,7 +1244,7 @@ def _render_inline_table_pdf(headers: List[str], rows: List[List[str]], styles, 
     num_cols = len(headers)
     cell_style = styles.get('Option', styles['Normal'])
 
-    table_data = [[Paragraph(f"<b>{h}</b>", cell_style) for h in headers]]
+    table_data = [[Paragraph(f"<b>{_latex_to_paragraph(str(h))}</b>", cell_style) for h in headers]]
 
     for row in rows:
         padded = (row + [''] * num_cols)[:num_cols]
@@ -4235,7 +4321,8 @@ _CLASS_ROMAN = {str(i + 1): r.upper() for i, r in enumerate(_ROMAN[:12])}
 
 # "A) Volt", "(b) Volt", "C. Volt", "d: Volt" — never "A ball ..." (needs a bracket, dot or colon)
 _OPT_PREFIX = re.compile(r'^\s*(?:\(\s*([A-Fa-f])\s*\)|([A-Fa-f])\s*[).:])\s*')
-_AR_LABELS = re.compile(r'(Assertion\s*\(\s*A\s*\)\s*:?|Reason\s*\(\s*R\s*\)\s*:?)', re.I)
+# English and Hindi (bilingual PYQs print "अभिकथन (A) :" / "कारण (R) :")
+_AR_LABELS = re.compile(r'((?:Assertion|अभिकथन)\s*\(\s*A\s*\)\s*:?|(?:Reason|कारण)\s*\(\s*R\s*\)\s*:?)', re.I)
 
 # (one question, several questions) — the wording CBSE uses in its general instructions
 _CBSE_SECTION_KIND = {
@@ -4302,16 +4389,18 @@ def _ak_option_answer(options, correct, to_text) -> str:
 
 def _is_assertion_reason(q) -> bool:
     return (str(q.get("format", "")).lower() == "assertion_reason"
-            or bool(re.search(r'Assertion\s*\(\s*A\s*\)', str(q.get("text", "")), re.I)))
+            or bool(re.search(r'(?:Assertion|अभिकथन)\s*\(\s*A\s*\)', str(q.get("text", "")), re.I)))
 
 
 def _ar_text(text: str) -> str:
-    """Reason (R) starts its own line, as on the board paper."""
-    return re.sub(r'\s*(Reason\s*\(\s*R\s*\))', r'\n\1', text, count=1, flags=re.I).strip()
+    """Reason (R) / कारण (R) starts its own line, as on the board paper."""
+    return re.sub(r'\s*((?:Reason|कारण)\s*\(\s*R\s*\))', r'\n\1', text, count=1, flags=re.I).strip()
 
 
-def _bold_ar_labels(markup: str) -> str:
-    return _AR_LABELS.sub(r'<b>\1</b>', markup)
+def _bold_ar_labels(text: str) -> str:
+    """Bolds the labels in raw question text (before _latex_to_paragraph, which keeps <b>): once the
+    text is markup, a Hindi label sits inside a Devanagari <font> tag and no longer matches."""
+    return _AR_LABELS.sub(r'<b>\1</b>', text)
 
 
 def _case_passage(text: str, sub_parts: list) -> str:
@@ -4861,9 +4950,8 @@ def _generate_pdf_cbse_exam(
         placed = False
         for seg in _split_text_and_tables(raw):
             if seg["type"] == "text":
-                markup = _latex_to_paragraph(seg["content"] or "")
-                if is_ar:
-                    markup = _bold_ar_labels(markup)
+                content = seg["content"] or ""
+                markup = _latex_to_paragraph(_bold_ar_labels(content) if is_ar else content)
                 if markup or lead:
                     out.append(P(lead + markup, "QText"))
                     lead = ""

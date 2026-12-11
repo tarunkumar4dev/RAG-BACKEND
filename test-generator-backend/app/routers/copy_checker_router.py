@@ -39,7 +39,8 @@ from app.services.answer_checker.usage_cost import (
 )
 from app.services.smart_assignment_service import (
     CHECKER_MODEL, GRADE_CALL_TIMEOUT_S, RUBRIC_CALL_TIMEOUT_S, GeminiBusy, build_rubric, call_settings, is_timeout,
-    request_deadline, rubric_from_test_fast, usage_meter,
+    request_deadline, rubric_fingerprint, rubric_from_test_fast, usage_meter,
+    _auto_or_groups, _counted_total, repair_roman_subparts, teacher_total_of,
 )
 
 logger = logging.getLogger(__name__)
@@ -133,12 +134,23 @@ def _record_failed_build(session_id: str, spent: dict) -> None:
     logger.warning(f"[checker] rubric build failed after billed calls, usage not stored: {why}: {add_usage({}, spent)}")
 
 
+def _reusable_rubric(teacher_id, fingerprint: str, session_id: str) -> dict | None:
+    """The teacher's own ready scheme for the very same paper + key files, or None (never raises)."""
+    try:
+        r = _rubric_store().reusable_rubric(str(teacher_id), fingerprint, str(session_id))
+    except Exception as e:     # a failed lookup only costs one scheme build
+        logger.warning(f"[checker] scheme reuse lookup skipped: {type(e).__name__}")
+        return None
+    return r if isinstance(r, dict) and r.get("questions") else None
+
+
 def _build_session_rubric(c: _Caller, session_id: str, force: bool, deadline: float | None = None) -> dict:
     """deadline: time.monotonic() by which this request must be done (request_deadline() at its start); a copy
     check that has to build the rubric first passes its own, so rubric + grade share one ~280 s budget."""
     deadline = deadline or request_deadline()
     s = _get_session(c, session_id)
     if s.get("rubric_status") == "ready" and s.get("rubric") and not force:
+        _repair_rubric_total(c, s)
         return s
 
     _update_session(c, session_id, {"rubric_status": "building", "rubric_error": None})
@@ -166,10 +178,19 @@ def _build_session_rubric(c: _Caller, session_id: str, force: bool, deadline: fl
             qp = [_download_own(c, p, "qpaper_") for p in s["qp_paths"][:MAX_PAGES]]
             key = [_download_own(c, p, "akey_") for p in (s.get("key_paths") or [])[:MAX_PAGES]]
             paths = qp + key
-            # the stage timeout, not the global 60 s: a rubric call takes ~75 s on a 30-mark paper
-            with usage_meter() as meter, call_settings(timeout_s=RUBRIC_CALL_TIMEOUT_S, deadline=deadline):
-                rubric = build_rubric(qp, key)
-            logger.info(f"[checker] rubric usage: {meter.as_dict()}")
+            total = teacher_total_of(s)
+            fingerprint = rubric_fingerprint(qp, key, total)
+            reused = (None if force or prior or not s.get("teacher_id")
+                      else _reusable_rubric(s["teacher_id"], fingerprint, session_id))
+            if reused:
+                rubric = {**reused, "reused_from_scheme": True}
+                logger.info("[checker] same paper as an earlier check: scheme reused, no AI call")
+            else:
+                # the stage timeout, not the global 60 s: a rubric call takes ~75 s on a 30-mark paper
+                with usage_meter() as meter, call_settings(timeout_s=RUBRIC_CALL_TIMEOUT_S, deadline=deadline):
+                    rubric = build_rubric(qp, key, **({"teacher_total": total} if total else {}))
+                logger.info(f"[checker] rubric usage: {meter.as_dict()}")
+            rubric["source_fingerprint"] = fingerprint
     except HTTPException as e:
         _update_session(c, session_id, {"rubric_status": "failed", "rubric_error": str(e.detail)[:300]})
         raise
@@ -187,7 +208,7 @@ def _build_session_rubric(c: _Caller, session_id: str, force: bool, deadline: fl
     finally:
         _cleanup(*paths)
 
-    rubric = {k: v for k, v in rubric.items() if not k.startswith("_")}
+    rubric = {k: v for k, v in rubric.items() if not k.startswith("_") and k != "build"}
     if meter is not None:                      # what building it cost, all attempts of this session so far
         rubric["build"] = rubric_build_record(meter.as_dict(), prior.get("build"), "sync")
         emit_usage_event(_db_connect(), kind="rubric", route="sync", ok=True,
@@ -226,7 +247,7 @@ async def session_rubric(session_id: str, body: RubricRequest = RubricRequest(),
 
 def _compact(result: dict) -> dict:
     keep = ("graded_questions", "total_marks_awarded", "max_marks", "percentage", "overall_remarks",
-            "readability_score", "needs_review_count", "norm_pages", "sheet_flags", "usage")
+            "readability_score", "needs_review_count", "norm_pages", "sheet_flags", "usage", "reliability")
     return {k: result.get(k) for k in keep if k in result}
 
 
@@ -266,6 +287,8 @@ def _check_sheet(c: _Caller, sheet_id: str) -> dict:
     if session.get("rubric_status") != "ready" or not session.get("rubric"):
         session = _build_session_rubric(c, sheet["session_id"], False, deadline)
 
+    _repair_rubric_total(c, session)
+
     # updated_at = when checking started: the app treats a copy still "checking" after 6 min as failed
     # (the request died, e.g. the 300 s function limit) and offers Retry instead of a locked copy.
     started = datetime.now(timezone.utc).isoformat()
@@ -283,7 +306,7 @@ def _check_sheet(c: _Caller, sheet_id: str) -> dict:
         if usage.get("fallback_used"):        # never silent: the teacher sees which model marked the copy
             result["sheet_flags"] = (result.get("sheet_flags") or []) + [{
                 "code": "FALLBACK_MODEL", "page": None,
-                "message": f"Checked with a backup AI model ({usage.get('model')}). Please check the marks."}]
+                "message": "Checked with a secondary system. Please verify the marks."}]
         result["_meta"] = {"strictness": session.get("strictness") or "medium",
                            "grade_time_s": round(time.time() - start, 2), "pages": usage["pages"]}
         logger.info(f"[checker] sheet usage: {usage}")
@@ -363,6 +386,30 @@ async def check_sheet(sheet_id: str, c: _Caller = Depends(require_caller)):
 class MarksOverride(BaseModel):
     marks_awarded: float = Field(ge=0, le=1000)
     teacher_note: str | None = Field(default=None, max_length=500)
+
+
+def _repair_rubric_total(c: _Caller, session: dict) -> None:
+    """Re-run OR detection on the stored rubric and fix total_marks if it was inflated.
+    Saves the corrected rubric back to the DB so the UI shows the right number."""
+    rubric = session.get("rubric")
+    if not rubric or not rubric.get("questions"):
+        return
+    questions = rubric["questions"]
+    roman_fixed = repair_roman_subparts(rubric)
+    _auto_or_groups(questions)
+    correct = _counted_total(questions)
+    if not correct or (abs(correct - float(rubric.get("total_marks") or 0)) < 0.01 and not roman_fixed):
+        return
+    rubric["total_marks"] = correct
+    stated = rubric.get("stated_max_marks")
+    if stated and abs(stated - correct) <= 0.01:
+        rubric.pop("marks_mismatch", None)
+    elif stated:
+        rubric["marks_mismatch"] = f"Questions add up to {correct:g}, paper says {stated:g}"
+    logger.info(f"[checker] repaired rubric total: was {session.get('total_marks')}, now {correct}")
+    _update_session(c, session["id"], {"rubric": rubric, "total_marks": correct})
+    session["rubric"] = rubric
+    session["total_marks"] = correct
 
 
 def _effective(gq: dict) -> float:
