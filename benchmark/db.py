@@ -7,20 +7,22 @@ import os, sys, contextlib
 from pathlib import Path
 
 _BACKEND = Path(__file__).resolve().parent.parent / "test-generator-backend"
+# A git worktree has no .env of its own, so fall back to the main checkout's.
+_ENV_FILES = [_BACKEND / ".env", Path.home() / "Downloads" / "RAG-BACKEND" / "test-generator-backend" / ".env"]
 
 
 def _load_database_url() -> str:
-    """Read DATABASE_URL from .env without importing the app."""
-    env_file = _BACKEND / ".env"
-    if not env_file.exists():
-        print(f"ERROR: {env_file} not found", file=sys.stderr)
-        sys.exit(1)
-    for line in env_file.read_text(encoding="utf-8").splitlines():
-        line = line.strip()
-        if line.startswith("DATABASE_URL="):
-            val = line.split("=", 1)[1].strip().strip('"').strip("'")
-            return val
-    print("ERROR: DATABASE_URL not found in .env", file=sys.stderr)
+    """DATABASE_URL from the environment, else from a backend .env. Never reads any other key."""
+    if os.getenv("DATABASE_URL"):
+        return os.environ["DATABASE_URL"]
+    for env_file in _ENV_FILES:
+        if not env_file.exists():
+            continue
+        for line in env_file.read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if line.startswith("DATABASE_URL="):
+                return line.split("=", 1)[1].strip().strip('"').strip("'")
+    print("ERROR: set DATABASE_URL, or add it to " + str(_ENV_FILES[0]), file=sys.stderr)
     sys.exit(1)
 
 

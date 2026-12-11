@@ -811,8 +811,7 @@ class JobWorker:
         grade_usage = result.get("usage") or {}
         graded_by = sorted(set(grade_usage.get("models") or []) |
                            ({grade_usage["model"]} if grade_usage.get("model") else set()))
-        fallback = [m for m in graded_by if m not in (svc.CHECKER_MODEL, "mock")]
-        fallback += [f"{m} (marking scheme)" for m in _rubric_fallback_models(rubric)]
+        fallback = [m for m in graded_by if m not in (svc.CHECKER_MODEL, "mock")] + _rubric_fallback_models(rubric)
         if grade_usage.get("fallback_used") or fallback:      # never silent: the teacher sees which model marked it
             result["sheet_flags"] = (result.get("sheet_flags") or []) + [{
                 "code": "FALLBACK_MODEL", "page": None,
@@ -854,8 +853,7 @@ class JobWorker:
         grade_usage = result.get("usage") or {}
         graded_by = sorted(set(grade_usage.get("models") or []) |
                            ({grade_usage["model"]} if grade_usage.get("model") else set()))
-        fallback = [m for m in graded_by if m not in (svc.CHECKER_MODEL, "mock")]
-        fallback += [f"{m} (marking scheme)" for m in _rubric_fallback_models(rubric)]
+        fallback = [m for m in graded_by if m not in (svc.CHECKER_MODEL, "mock")] + _rubric_fallback_models(rubric)
         if grade_usage.get("fallback_used") or fallback:
             flags = flags + [{"code": "FALLBACK_MODEL", "page": None,
                               "message": "Checked with a secondary system. Please verify the marks."}]

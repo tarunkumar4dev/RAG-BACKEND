@@ -6,16 +6,40 @@ ground truth or automated cross-checks.
 ## Quick start
 
 ```bash
-# 1. Export a grading sheet (teacher fills in correct marks)
-python benchmark/export_grading_sheet.py SESSION_ID -o grading_sheet.csv
+# What ground truth already exists, for free, from teacher edits
+python benchmark/ground_truth.py --stats
 
-# 2. Teacher reviews and fills teacher_marks column in the CSV
-
-# 3. Run comparison
-python benchmark/accuracy.py grading_sheet.csv --session SESSION_ID
+# Blind grading: the teacher marks the copies without seeing what the AI said
+python benchmark/export_grading_sheet.py SESSION_ID --blind -o blind.csv
+#   ... teacher fills teacher_marks from the answer sheets themselves ...
+python benchmark/ground_truth.py --merge-blind blind.csv -o truth.csv
+python benchmark/accuracy.py truth.csv --by-type
 ```
 
-All scripts connect to the live DB read-only via `DATABASE_URL` from the backend `.env`.
+All scripts connect to the live DB read-only via `DATABASE_URL` (environment or backend `.env`).
+
+## Why blind
+
+A teacher who can see the AI's mark mostly agrees with it, so a grading sheet that shows the AI's
+answer measures agreement, not accuracy. On 11 Dec, 37 of 78 approved copies had been approved
+within 10s of being checked — a click, not a review. `--blind` drops `ai_marks`, `confidence`,
+`feedback`, `student_answer` and `not_attempted`; `--merge-blind` puts the AI's marks back
+afterwards so `accuracy.py` can score them.
+
+## Ground truth without asking anyone
+
+When a teacher changes a question's marks in the app, both numbers are kept on the graded
+question (`marks_awarded` = AI, `teacher_marks` = teacher). `ground_truth.py` harvests every such
+pair, so normal use builds the benchmark on its own.
+
+```bash
+python benchmark/ground_truth.py -o truth.csv                     # teacher edits only
+python benchmark/ground_truth.py --include-approved -o truth.csv  # + copies genuinely reviewed
+```
+
+`--include-approved` also counts a question the teacher approved unchanged, but only on copies
+that took at least `--min-review-seconds` (default 30). Each row carries a `source` column
+(`override`, `approved_unchanged`, `blind`) so weak and strong evidence can be told apart.
 
 ## What it measures
 

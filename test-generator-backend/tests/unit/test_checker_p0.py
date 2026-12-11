@@ -56,7 +56,8 @@ def test_copy_marked_by_a_backup_model_is_flagged_with_the_model():
     assert "fallback_model" in fields["needs_review_reasons"]
     assert fields["model_version"] == "gemini-3-flash-preview"
     flag = [f for f in fields["ai_result"]["sheet_flags"] if f["code"] == "FALLBACK_MODEL"][0]
-    assert "gemini-3-flash-preview" in flag["message"] and svc.CHECKER_MODEL in flag["message"]
+    # 11 Dec: the teacher is told to verify, not which model marked it. The model stays in the audit fields.
+    assert "gemini-3-flash-preview" not in flag["message"] and svc.CHECKER_MODEL not in flag["message"]
     assert fields["ai_result"]["meta"]["models"]["grade"] == ["gemini-3-flash-preview"]
 
 
@@ -72,7 +73,7 @@ def test_rubric_built_by_a_backup_model_flags_every_copy():
     w = job_worker.JobWorker(FakeStore(), storage=None)
     fields = _save(w, _result(svc.CHECKER_MODEL), rubric={"model": "gemini-2.5-flash", "fallback_used": True})
     assert "fallback_model" in fields["needs_review_reasons"]
-    assert "marking scheme" in fields["ai_result"]["sheet_flags"][-1]["message"]
+    assert fields["ai_result"]["sheet_flags"][-1]["code"] == "FALLBACK_MODEL"
 
 
 def test_chunk_usage_keeps_every_model():

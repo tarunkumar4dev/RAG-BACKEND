@@ -44,7 +44,7 @@ from google import genai
 from google.genai import errors as genai_errors
 from google.genai import types as genai_types
 from app.core.config import settings
-from app.services.answer_checker import crosscheck
+from app.services.answer_checker import confidence as confidence_rules, crosscheck
 from app.services.answer_checker.usage_cost import call_cost_inr
 
 logger = logging.getLogger(__name__)
@@ -1567,7 +1567,7 @@ def _score_leaf(leaf: dict, ans: Optional[dict], answer_type: str, scheme_source
     page_index = int(raw_pi) if isinstance(raw_pi, (int, float)) and raw_pi >= 0 else None
     y_start = max(0, min(1000, int(raw_ys))) if isinstance(raw_ys, (int, float)) else None
 
-    return {
+    graded = {
         "max_marks": leaf["marks"],
         "marks_awarded": round(awarded, 2),
         "student_answer_summary": str((ans or {}).get("student_answer") or ""),
@@ -1583,6 +1583,8 @@ def _score_leaf(leaf: dict, ans: Optional[dict], answer_type: str, scheme_source
         "page_index": page_index,
         "y_start": y_start,
     }
+    graded["confidence"] = confidence_rules.derive(graded, review_reasons)
+    return graded
 
 
 def _score(grading: dict, rubric: dict) -> dict:
