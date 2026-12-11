@@ -39,7 +39,7 @@ from app.services.answer_checker.usage_cost import (
 )
 from app.services.smart_assignment_service import (
     CHECKER_MODEL, GRADE_CALL_TIMEOUT_S, RUBRIC_CALL_TIMEOUT_S, GeminiBusy, build_rubric, call_settings, is_timeout,
-    request_deadline, rubric_from_test_fast, usage_meter,
+    request_deadline, rubric_fingerprint, rubric_from_test_fast, usage_meter,
     _auto_or_groups, _counted_total, repair_roman_subparts, teacher_total_of,
 )
 
@@ -133,6 +133,16 @@ def _record_failed_build(session_id: str, spent: dict) -> None:
     logger.warning(f"[checker] rubric build failed after billed calls, usage not stored: {why}: {add_usage({}, spent)}")
 
 
+def _reusable_rubric(teacher_id, fingerprint: str, session_id: str) -> dict | None:
+    """The teacher's own ready scheme for the very same paper + key files, or None (never raises)."""
+    try:
+        r = _rubric_store().reusable_rubric(str(teacher_id), fingerprint, str(session_id))
+    except Exception as e:     # a failed lookup only costs one scheme build
+        logger.warning(f"[checker] scheme reuse lookup skipped: {type(e).__name__}")
+        return None
+    return r if isinstance(r, dict) and r.get("questions") else None
+
+
 def _build_session_rubric(c: _Caller, session_id: str, force: bool, deadline: float | None = None) -> dict:
     """deadline: time.monotonic() by which this request must be done (request_deadline() at its start); a copy
     check that has to build the rubric first passes its own, so rubric + grade share one ~280 s budget."""
@@ -167,11 +177,19 @@ def _build_session_rubric(c: _Caller, session_id: str, force: bool, deadline: fl
             qp = [_download_own(c, p, "qpaper_") for p in s["qp_paths"][:MAX_PAGES]]
             key = [_download_own(c, p, "akey_") for p in (s.get("key_paths") or [])[:MAX_PAGES]]
             paths = qp + key
-            # the stage timeout, not the global 60 s: a rubric call takes ~75 s on a 30-mark paper
-            with usage_meter() as meter, call_settings(timeout_s=RUBRIC_CALL_TIMEOUT_S, deadline=deadline):
-                total = teacher_total_of(s)
-                rubric = build_rubric(qp, key, **({"teacher_total": total} if total else {}))
-            logger.info(f"[checker] rubric usage: {meter.as_dict()}")
+            total = teacher_total_of(s)
+            fingerprint = rubric_fingerprint(qp, key, total)
+            reused = (None if force or prior or not s.get("teacher_id")
+                      else _reusable_rubric(s["teacher_id"], fingerprint, session_id))
+            if reused:
+                rubric = {**reused, "reused_from_scheme": True}
+                logger.info("[checker] same paper as an earlier check: scheme reused, no AI call")
+            else:
+                # the stage timeout, not the global 60 s: a rubric call takes ~75 s on a 30-mark paper
+                with usage_meter() as meter, call_settings(timeout_s=RUBRIC_CALL_TIMEOUT_S, deadline=deadline):
+                    rubric = build_rubric(qp, key, **({"teacher_total": total} if total else {}))
+                logger.info(f"[checker] rubric usage: {meter.as_dict()}")
+            rubric["source_fingerprint"] = fingerprint
     except HTTPException as e:
         _update_session(c, session_id, {"rubric_status": "failed", "rubric_error": str(e.detail)[:300]})
         raise
@@ -189,7 +207,7 @@ def _build_session_rubric(c: _Caller, session_id: str, force: bool, deadline: fl
     finally:
         _cleanup(*paths)
 
-    rubric = {k: v for k, v in rubric.items() if not k.startswith("_")}
+    rubric = {k: v for k, v in rubric.items() if not k.startswith("_") and k != "build"}
     if meter is not None:                      # what building it cost, all attempts of this session so far
         rubric["build"] = rubric_build_record(meter.as_dict(), prior.get("build"), "sync")
         emit_usage_event(_db_connect(), kind="rubric", route="sync", ok=True,

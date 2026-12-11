@@ -255,6 +255,10 @@ class JobWorker:
         connect = getattr(self.store, "_connect", None)
         if connect is None:
             return
+        # Events are summed across rows, so each carries only this run's calls. `usage` (the job's running total
+        # of every run) re-logged the earlier runs' spend on each retry: 9 Dec, one copy's ₹4.8 was counted 15×.
+        run_usage = getattr(self, "_run_usage", None)
+        usage = add_usage({}, run_usage) if run_usage else None
         emit_usage_event(
             connect, kind=kind, route="job", ok=ok, usage=usage,
             session_id=str(job.get("session_id") or "")[:36] or None,
@@ -565,6 +569,7 @@ class JobWorker:
         rubric["key_version"] = cp.get("key_version")
         rubric["strictness"] = key.get("strictness") or "medium"
         rubric["model"] = self._run_usage.get("model")                  # every copy graded with it says so too
+        rubric["models"] = self._run_usage.get("models") or []
         rubric["fallback_used"] = bool(self._run_usage.get("fallback_used"))
         # what this key version's rubric cost, every run of its job (failed ones too): next to the rubric, not
         # only in check_jobs.usage, so a test's total can be read from the session
@@ -616,14 +621,23 @@ class JobWorker:
                            for p in (session.get("key_paths") or [])[:preprocess.MAX_PAGES]]
                 if not qp:
                     raise JobError("KEY_MISSING", MSG["QP_MISSING"], final=True)
-                used_ai = True
-                with self._stage("rubric_gemini"), svc.call_settings(timeout_s=RUBRIC_CALL_TIMEOUT_S):
-                    with svc.usage_meter() as meter:
-                        try:
-                            total = svc.teacher_total_of(session)
-                            rubric = svc.build_rubric(qp, key or None, **({"teacher_total": total} if total else {}))
-                        finally:
-                            self._run_usage = add_usage(self._run_usage, meter.as_dict())
+                total = svc.teacher_total_of(session)
+                fingerprint = svc.rubric_fingerprint(qp, key, total)
+                # a session that had a scheme is being REbuilt (the teacher wants a fresh one): never reuse then
+                reused = None if prior else self._reusable_rubric(job["teacher_id"], fingerprint, session["id"])
+                if reused:
+                    rubric = {**reused, "reused_from_scheme": True}
+                    logger.info(f"[jobs] {self._job_tag} same paper as an earlier check: scheme reused, no AI call")
+                else:
+                    used_ai = True
+                    with self._stage("rubric_gemini"), svc.call_settings(timeout_s=RUBRIC_CALL_TIMEOUT_S):
+                        with svc.usage_meter() as meter:
+                            try:
+                                rubric = svc.build_rubric(qp, key or None,
+                                                          **({"teacher_total": total} if total else {}))
+                            finally:
+                                self._run_usage = add_usage(self._run_usage, meter.as_dict())
+                rubric["source_fingerprint"] = fingerprint
         except JobError:
             raise
         except Exception as e:
@@ -633,13 +647,14 @@ class JobWorker:
             raise                                    # Gemini busy / down / timeout → retried by the queue
         finally:
             _cleanup(temps)
-        rubric = {k: v for k, v in rubric.items() if not k.startswith("_")}
+        rubric = {k: v for k, v in rubric.items() if not k.startswith("_") and k != "build"}
         usage = self._usage_with_stages(job)
         if used_ai:
             rubric["model"] = self._run_usage.get("model")
+            rubric["models"] = self._run_usage.get("models") or []
             rubric["fallback_used"] = bool(self._run_usage.get("fallback_used"))
             rubric["build"] = rubric_build_record(usage, prior.get("build"), "job")
-        elif prior.get("build"):                     # rebuilt from the saved test: keep what earlier builds cost
+        elif prior.get("build"):                     # rebuilt from the saved test / reused: keep earlier builds' cost
             rubric["build"] = prior["build"]
         self.store.save_rubric(session["id"], rubric)
         self.store.finish(job["id"], True, usage=usage)
@@ -648,6 +663,14 @@ class JobWorker:
         woken = self._wake_session(session["id"])
         logger.info(f"[jobs] {self._job_tag} session scheme ready: {rubric.get('total_questions')} questions, "
                     f"{rubric.get('total_marks')} marks; {woken} waiting copies woken")
+
+    def _reusable_rubric(self, teacher_id, fingerprint: str, session_id) -> Optional[dict]:
+        try:
+            r = self.store.reusable_rubric(str(teacher_id), fingerprint, str(session_id))
+        except Exception as e:      # a failed lookup only costs one scheme build
+            logger.warning(f"[jobs] {self._job_tag} scheme reuse lookup skipped: {type(e).__name__}")
+            return None
+        return r if isinstance(r, dict) and r.get("questions") else None
 
     def _wake_session(self, session_id: str) -> int:
         woken = self.store.wake_copies(session_id)
@@ -789,8 +812,7 @@ class JobWorker:
         graded_by = sorted(set(grade_usage.get("models") or []) |
                            ({grade_usage["model"]} if grade_usage.get("model") else set()))
         fallback = [m for m in graded_by if m not in (svc.CHECKER_MODEL, "mock")]
-        if rubric.get("fallback_used") and rubric.get("model"):
-            fallback.append(f"{rubric['model']} (marking scheme)")
+        fallback += [f"{m} (marking scheme)" for m in _rubric_fallback_models(rubric)]
         if grade_usage.get("fallback_used") or fallback:      # never silent: the teacher sees which model marked it
             result["sheet_flags"] = (result.get("sheet_flags") or []) + [{
                 "code": "FALLBACK_MODEL", "page": None,
@@ -834,8 +856,7 @@ class JobWorker:
         graded_by = sorted(set(grade_usage.get("models") or []) |
                            ({grade_usage["model"]} if grade_usage.get("model") else set()))
         fallback = [m for m in graded_by if m not in (svc.CHECKER_MODEL, "mock")]
-        if rubric.get("fallback_used") and rubric.get("model"):
-            fallback.append(f"{rubric['model']} (marking scheme)")
+        fallback += [f"{m} (marking scheme)" for m in _rubric_fallback_models(rubric)]
         if grade_usage.get("fallback_used") or fallback:
             flags = flags + [{"code": "FALLBACK_MODEL", "page": None,
                               "message": f"Checked with a backup AI model ({', '.join(fallback) or 'unknown'}), "
@@ -1123,6 +1144,15 @@ def _owner_folder(asg: dict, sub: dict) -> str:
     if sub.get("submitter_key"):
         return f"{base}guest/{sub['submitter_key']}/"
     raise JobError("SCHEMA", MSG["SCHEMA"])          # neither owner: never read any file
+
+
+def _rubric_fallback_models(rubric: dict) -> list:
+    """Models other than the primary that built this scheme. By the models that answered, not the stored flag:
+    schemes built under DeepSeek before 11 Dec say fallback_used = true although DeepSeek was the primary."""
+    if not rubric.get("fallback_used"):
+        return []
+    models = rubric.get("models") or ([rubric["model"]] if rubric.get("model") else [])
+    return [m for m in models if m not in (svc.CHECKER_MODEL, "mock")]
 
 
 def _write_temp(data: bytes, ext: str, prefix: str) -> str:

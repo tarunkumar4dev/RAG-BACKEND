@@ -153,6 +153,7 @@ def test_check_sheet_rubric_plus_grade_stay_inside_one_deadline(env, monkeypatch
                                                             "rubric_status": "none"})
     monkeypatch.setattr(ccr, "_update_session", lambda c, sid, fields: dict(fields))
     monkeypatch.setattr(ccr, "_download_own", lambda c, p, prefix: "/tmp/x")
+    monkeypatch.setattr(ccr, "rubric_fingerprint", lambda *a: "fp")      # the faked download is not a real file
     monkeypatch.setattr(ccr, "_cleanup", lambda *p: None)
 
     def build_rubric(qp, key):

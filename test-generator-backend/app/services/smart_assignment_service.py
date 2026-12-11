@@ -26,6 +26,7 @@ Key rules enforced SERVER-SIDE (not trusted from the LLM):
 import base64
 import contextlib
 import contextvars
+import hashlib
 import json
 import logging
 import math
@@ -52,7 +53,15 @@ _USE_DEEPSEEK = settings.LLM_PROVIDER == "deepseek" and bool(settings.DEEPSEEK_A
 
 CHECKER_API_KEY = os.getenv("CHECKER_GEMINI_API_KEY")
 # Model ids live in app/core/config.py: settings.CHECKER_GEMINI_MODEL and CHECKER_GEMINI_FALLBACK_MODELS.
-CHECKER_MODEL = settings.CHECKER_GEMINI_MODEL
+DEEPSEEK_CHECKER_MODEL = settings.CHECKER_DEEPSEEK_MODEL
+GEMINI_CHECKER_MODEL = settings.CHECKER_GEMINI_MODEL
+# The model that is SUPPOSED to mark copies. Any other model that answers = fallback (flagged for the teacher).
+# Until 11 Dec this stayed the Gemini id under DeepSeek, so every DeepSeek copy was flagged "backup model".
+CHECKER_MODEL = DEEPSEEK_CHECKER_MODEL if _USE_DEEPSEEK else GEMINI_CHECKER_MODEL
+# DeepSeek primary: after its own retries fail (busy / down / timeout / unreadable or cut-off reply), ONE Gemini
+# call rescues the copy instead of failing it (flagged fallback_model). Needs a Gemini key; off with "false".
+CHECKER_GEMINI_RESCUE = (_USE_DEEPSEEK and os.getenv("CHECKER_GEMINI_RESCUE", "true").strip().lower() == "true"
+                         and bool(CHECKER_API_KEY or settings.GEMINI_API_KEY))
 # One HTTP request to Gemini never waits longer than this. 60 s since 23 Oct: an overloaded model held calls for
 # ~90 s and then answered 504, which ate most of a 240 s job budget (the timeout → TIMEOUT retry with backoff).
 CHECKER_TIMEOUT_S = float(os.getenv("CHECKER_GEMINI_TIMEOUT_S", "60"))
@@ -116,6 +125,10 @@ def _tag_prefix() -> str:
 def _get_client(timeout_s: Optional[float] = None):
     if _USE_DEEPSEEK or GEMINI_MOCK:
         return None
+    return _gemini_client(timeout_s)
+
+
+def _gemini_client(timeout_s: Optional[float] = None):
     timeout = timeout_s or _call_timeout.get() or CHECKER_TIMEOUT_S
     if timeout not in _clients:
         key = CHECKER_API_KEY or settings.GEMINI_API_KEY
@@ -164,7 +177,7 @@ def _call_deepseek_checker(contents: list, tag: str):
             "https://api.deepseek.com/chat/completions",
             headers={"Authorization": f"Bearer {settings.DEEPSEEK_API_KEY}"},
             json={
-                "model": "deepseek-chat",
+                "model": DEEPSEEK_CHECKER_MODEL,
                 "messages": messages,
                 "temperature": 0,
                 "response_format": {"type": "json_object"},
@@ -201,7 +214,7 @@ def _call_deepseek_checker(contents: list, tag: str):
         ),
         candidates=[SimpleNamespace(finish_reason=data.get("choices", [{}])[0].get("finish_reason", "STOP"))],
     )
-    _log_usage(tag, "deepseek-chat", response, elapsed)
+    _log_usage(tag, DEEPSEEK_CHECKER_MODEL, response, elapsed)
     return response
 
 
@@ -233,7 +246,8 @@ MAX_ATTEMPTS_PER_RUN = CHECKER_PRIMARY_ATTEMPTS
 
 
 def run_attempt_budget() -> int:
-    return CHECKER_PRIMARY_ATTEMPTS + (len(CHECKER_FALLBACK_MODELS) if CHECKER_ALLOW_FALLBACK else 0)
+    return (CHECKER_PRIMARY_ATTEMPTS + (len(CHECKER_FALLBACK_MODELS) if CHECKER_ALLOW_FALLBACK else 0)
+            + (1 if CHECKER_GEMINI_RESCUE else 0))
 
 
 MSG_UNREADABLE = ("AI ka jawab padha nahi ja saka; yeh copy manually check karein. / "
@@ -442,10 +456,12 @@ def _take_attempt(tag: str) -> bool:
 
 def _call(client, model: str, contents: list, tag: str):
     global _preferred_model
-    if _USE_DEEPSEEK:
+    if _USE_DEEPSEEK and model == DEEPSEEK_CHECKER_MODEL:
         response = _call_deepseek_checker(contents, tag)
-        _preferred_model = settings.DEEPSEEK_MODEL
+        _preferred_model = DEEPSEEK_CHECKER_MODEL
         return response
+    if client is None:          # DeepSeek primary: the Gemini rescue builds its own client
+        client = _gemini_client()
     left = _seconds_left()
     if left is not None and isinstance(client, genai.Client):
         timeout = _call_timeout.get() or CHECKER_TIMEOUT_S
@@ -498,7 +514,37 @@ def _generate(client: genai.Client, contents: list, tag: str):
         response = _mock_response(tag)
         _log_usage(tag, "mock", response, time.time() - t_call)
         return response
+    if not CHECKER_GEMINI_RESCUE:
+        return _generate_primary(client, contents, tag)
+    try:
+        return _generate_primary(client, contents, tag)
+    except (GeminiBusy, GeminiConfigError, _DeepSeekAPIError, httpx.HTTPError, TimeoutError) as e:
+        return _gemini_rescue(contents, tag, e)
+    except Exception as e:
+        if not is_timeout(e):
+            raise
+        return _gemini_rescue(contents, tag, e)
 
+
+def _gemini_rescue(contents: list, tag: str, cause: Exception):
+    """One Gemini call after DeepSeek failed. Out of budget / time, or Gemini failing too → the original error,
+    so the job keeps DeepSeek's error code (and its retry policy)."""
+    try:
+        if not _take_attempt(tag):
+            raise cause
+    except (CallCapExceeded, DeadlineReached):
+        raise cause
+    logger.warning(f"[{tag}] {CHECKER_MODEL} failed ({getattr(cause, 'code', None) or type(cause).__name__}), "
+                   f"RESCUE with {GEMINI_CHECKER_MODEL} (flagged for review)")
+    try:
+        return _call(None, GEMINI_CHECKER_MODEL, contents, tag)
+    except Exception as e:
+        logger.warning(f"[{tag}] rescue with {GEMINI_CHECKER_MODEL} failed: {type(e).__name__} "
+                       f"{getattr(e, 'code', '') or ''}".rstrip())
+        raise cause from e
+
+
+def _generate_primary(client, contents: list, tag: str):
     last_error: Optional[Exception] = None
     for attempt in range(1, CHECKER_PRIMARY_ATTEMPTS + 1):
         if not _take_attempt(tag):
@@ -567,23 +613,43 @@ def _generate_json(client: genai.Client, contents: list, tag: str, max_retries: 
         _attempts_left.reset(token)
 
 
+def _json_object(response) -> dict:
+    data = json.loads(response.text)
+    if not isinstance(data, dict):
+        raise ValueError("model returned JSON that is not an object")
+    return data
+
+
+def _cut_off(response) -> bool:
+    candidates = getattr(response, "candidates", None) or []
+    finish = str(getattr(candidates[0], "finish_reason", "") or "") if candidates else ""
+    return finish.lower() in ("length", "max_tokens", "finishreason.max_tokens")
+
+
 def _generate_json_budgeted(client, contents: list, tag: str, attempts: int, budget: list) -> dict:
     last_error: Optional[Exception] = None
     for attempt in range(1, attempts + 1):
         if budget[0] <= 0:
             break
+        response = None
         try:
             response = _generate(client, contents, tag)
-            data = json.loads(response.text)
-            if not isinstance(data, dict):
-                raise ValueError("model returned JSON that is not an object")
-            return data
+            return _json_object(response)
         except (json.JSONDecodeError, ValueError) as e:
             logger.warning(f"[{tag}] Attempt {attempt} unreadable reply: {type(e).__name__}")
             last_error = e
+        if _cut_off(response):
+            # at temperature 0 the same call is cut off at the same place again: don't pay for it twice
+            logger.warning(f"[{tag}] reply cut off at the output limit")
+            break
         if attempt < attempts:
             time.sleep(2.0)     # busy / timeouts never get here: _generate already retried them and raised
     if isinstance(last_error, (json.JSONDecodeError, ValueError)):
+        if CHECKER_GEMINI_RESCUE:
+            try:
+                return _json_object(_gemini_rescue(contents, tag, UnreadableReply(MSG_UNREADABLE)))
+            except (json.JSONDecodeError, ValueError):
+                pass
         raise UnreadableReply(MSG_UNREADABLE)
     raise CallCapExceeded(f"[{tag}] {run_attempt_budget()} Gemini calls already made in this run")
 
@@ -646,6 +712,20 @@ def upload_files(paths: list) -> list:
         delete_files(uploaded)
         raise errors[0]
     return uploaded
+
+
+def upload_file_groups(groups: list) -> list:
+    """upload_files for several documents (each a list of paths): one list of parts per document. Under DeepSeek a
+    PDF becomes one part PER PAGE, so the flat list can't be split by file count: until 11 Dec a 4-page paper's
+    pages 2-4 went in as the "answer key" (and a paper without a key was not marked estimated)."""
+    if _USE_DEEPSEEK:
+        return [upload_files(g) if g else [] for g in groups]
+    files = upload_files([p for g in groups for p in g])       # Gemini: one inline budget for the whole request
+    out, i = [], 0
+    for g in groups:
+        out.append(files[i:i + len(g)])
+        i += len(g)
+    return out
 
 
 def delete_files(files: list) -> None:
@@ -1115,13 +1195,27 @@ def build_rubric(question_paper_path, answer_key_path=None, max_retries: int = 2
     qp = question_paper_path if isinstance(question_paper_path, list) else [question_paper_path]
     key = answer_key_path if isinstance(answer_key_path, list) else ([answer_key_path] if answer_key_path else [])
     start = time.time()
-    files = upload_files([*qp, *key])
+    qp_parts, key_parts = upload_file_groups([qp, key])
     try:
-        rubric = _build_rubric_from_files(files[:len(qp)], files[len(qp):], max_retries, teacher_total)
+        rubric = _build_rubric_from_files(qp_parts, key_parts, max_retries, teacher_total)
     finally:
-        delete_files(files)
+        delete_files([*qp_parts, *key_parts])
     rubric["_rubric_time_s"] = round(time.time() - start, 2)
     return rubric
+
+
+# Bump when the scheme builder changes (prompt, validation, file handling): older schemes are then never reused.
+RUBRIC_BUILDER_VERSION = "2026-12-11"
+
+
+def rubric_fingerprint(qp_paths: list, key_paths: list, teacher_total: Optional[float]) -> str:
+    """Same paper + key files (bytes), same stated total, same builder and model → the same scheme."""
+    h = hashlib.sha256(f"{RUBRIC_BUILDER_VERSION}|{CHECKER_MODEL}|{teacher_total or ''}".encode())
+    for label, paths in (("qp", qp_paths), ("key", key_paths)):
+        for p in paths or []:
+            h.update(f"|{label}|".encode())
+            h.update(hashlib.sha256(Path(p).read_bytes()).digest())
+    return h.hexdigest()
 
 
 import re as _re
@@ -1712,15 +1806,16 @@ def check_assignment(
     pipeline_start = time.time()
     logger.info(f"Smart check: strictness={strictness}")
 
-    files = upload_files([question_paper_path, answer_key_path, student_sheet_path])
+    qp_parts, key_parts, sheet_parts = upload_file_groups(
+        [[question_paper_path], [answer_key_path] if answer_key_path else [], [student_sheet_path]])
     upload_time = round(time.time() - pipeline_start, 2)
     try:
         t = time.time()
-        rubric = _build_rubric_from_files(files[0], files[1], max_retries)
+        rubric = _build_rubric_from_files(qp_parts, key_parts, max_retries)
         rubric_time = round(time.time() - t, 2)
-        result = grade_sheet(student_sheet_path, rubric, strictness, True, max_retries, _uploaded_sheet=files[2])
+        result = grade_sheet(student_sheet_path, rubric, strictness, True, max_retries, _uploaded_sheet=sheet_parts)
     finally:
-        delete_files(files)
+        delete_files([*qp_parts, *key_parts, *sheet_parts])
 
     grade_time = result.pop("_grade_time_s", 0)
     result["paper_info"] = {
