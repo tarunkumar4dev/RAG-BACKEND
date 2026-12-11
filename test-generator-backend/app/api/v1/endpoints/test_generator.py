@@ -13,8 +13,8 @@ v3.3 changes (SECURITY):
 
 from fastapi import APIRouter, Depends, Header, HTTPException
 from fastapi.responses import JSONResponse, Response
-from pydantic import BaseModel, ConfigDict, Field
-from typing import Dict, List, Optional
+from pydantic import BaseModel, ConfigDict, Field, ValidationInfo, field_validator
+from typing import Dict, List, Literal, Optional
 import re
 import uuid
 import time
@@ -126,6 +126,49 @@ class FrontendChapterRow(BaseModel):
     format: str = Field(default="MCQ", max_length=30)
 
 
+def _clean_optional_text(v: Optional[str], max_len: Optional[int] = None) -> Optional[str]:
+    if v is None:
+        return None
+    s = re.sub(r"[\x00-\x1f\x7f]", "", str(v)).strip()
+    if max_len is not None and len(s) > max_len:
+        s = s[:max_len].strip()
+    return s or None
+
+
+def _normalize_document_type(raw: Optional[str]) -> Literal["test", "assignment"]:
+    if raw is None or str(raw).strip() == "":
+        return "test"
+    val = str(raw).strip().lower()
+    if val not in ("test", "assignment"):
+        raise ValueError("document_type must be 'test' or 'assignment'")
+    return val  # type: ignore[return-value]
+
+
+def sanitize_export_filename(
+    exam_title: Optional[str],
+    document_type: str = "test",
+    is_answer_key: bool = False,
+) -> str:
+    """Keep only safe ASCII characters ([A-Za-z0-9 ._-]); prefix Assignments with 'Assignment_'."""
+    raw = str(exam_title or "").strip()
+    cleaned = re.sub(r"[^A-Za-z0-9 ._-]+", "_", raw)
+    cleaned = re.sub(r"\s+", " ", cleaned).strip(" ._")
+    cleaned = re.sub(r"_+", "_", cleaned)
+    if document_type == "assignment":
+        if not cleaned:
+            cleaned = "Assignment"
+        elif not re.match(r"^Assignment(?:[_\s-]|$)", cleaned, re.IGNORECASE):
+            cleaned = f"Assignment_{cleaned}"
+        elif not cleaned.startswith("Assignment_"):
+            rest = re.sub(r"^Assignment[\s_-]*", "", cleaned, flags=re.IGNORECASE).strip(" ._")
+            cleaned = f"Assignment_{rest}" if rest else "Assignment"
+    else:
+        if not cleaned:
+            cleaned = "Test_Paper"
+    base = cleaned.replace(" ", "_")[:50].strip("._-") or ("Assignment" if document_type == "assignment" else "Test_Paper")
+    return f"{base}_AnswerKey" if is_answer_key else base
+
+
 class FrontendGenerateRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -147,6 +190,39 @@ class FrontendGenerateRequest(BaseModel):
     course: Optional[str] = Field(default=None, max_length=20)
     includeFormative: bool = False
     includeOutOfSyllabus: bool = False
+    documentType: Literal["test", "assignment"] = "test"
+    document_type: Optional[Literal["test", "assignment"]] = None
+    instituteName: Optional[str] = Field(default=None, max_length=200)
+    institute_name: Optional[str] = Field(default=None, max_length=200)
+    teacherName: Optional[str] = Field(default=None, max_length=100)
+    teacher_name: Optional[str] = Field(default=None, max_length=100)
+    watermarkText: Optional[str] = Field(default=None, max_length=60)
+    watermarkLogo: Optional[bool] = False
+    logoBase64: Optional[str] = Field(default=None, max_length=2_800_000)
+    questionTypes: Optional[List[str]] = Field(default=None, max_length=10)
+    questionTypeCounts: Optional[Dict[str, int]] = None
+
+    @field_validator("documentType", "document_type", mode="before")
+    @classmethod
+    def _val_doc_type(cls, v, info: ValidationInfo):
+        if v is None:
+            return None if info.field_name == "document_type" else "test"
+        return _normalize_document_type(v)
+
+    @field_validator("instituteName", "institute_name", mode="before")
+    @classmethod
+    def _val_inst(cls, v):
+        return _clean_optional_text(v, 200)
+
+    @field_validator("teacherName", "teacher_name", mode="before")
+    @classmethod
+    def _val_teacher(cls, v):
+        return _clean_optional_text(v, 100)
+
+    @field_validator("watermarkText", mode="before")
+    @classmethod
+    def _val_wm(cls, v):
+        return _clean_optional_text(v, 60)
 
 
 class FrontendQuestionResponse(BaseModel):
@@ -185,6 +261,7 @@ class FrontendGenerateResponse(BaseModel):
     totalQuestions: int
     generationTime: float
     status: str = "preview"
+    documentType: Literal["test", "assignment"] = "test"
     meta: dict = {}
 
 
@@ -204,12 +281,28 @@ class ExportRequest(BaseModel):
     logo_base64: Optional[str] = Field(default=None, max_length=2_000_000)
     template: str = Field(default="modern", max_length=30)
     teacher_name: Optional[str] = Field(default=None, max_length=100)
+    teacherName: Optional[str] = Field(default=None, max_length=100)
     duration: Optional[str] = Field(default=None, max_length=20)
     institute_name: Optional[str] = Field(default=None, max_length=200)
+    instituteName: Optional[str] = Field(default=None, max_length=200)
     topic: Optional[str] = Field(default=None, max_length=200)
-    # PDF watermark: diagonal text and/or the uploaded logo faded behind every page.
+    documentType: Literal["test", "assignment"] = "test"
+    document_type: Optional[Literal["test", "assignment"]] = None
+    # PDF/DOCX watermark: diagonal text and/or the uploaded logo faded behind every page.
     watermarkText: Optional[str] = Field(default=None, max_length=60)
     watermarkLogo: bool = False
+
+    @field_validator("documentType", "document_type", mode="before")
+    @classmethod
+    def _val_export_doc_type(cls, v, info: ValidationInfo):
+        if v is None:
+            return None if info.field_name == "document_type" else "test"
+        return _normalize_document_type(v)
+
+    @field_validator("watermarkText", mode="before")
+    @classmethod
+    def _val_export_wm(cls, v):
+        return _clean_optional_text(v, 60)
 
 
 class FrontendSaveRequest(BaseModel):
@@ -218,6 +311,21 @@ class FrontendSaveRequest(BaseModel):
     test_id: str = Field(max_length=50)
     teacher_id: Optional[str] = Field(default=None, max_length=50)  # ignored; owner comes from the JWT
     questions: Optional[List[dict]] = Field(default=None, max_length=200)
+    document_type: Optional[Literal["test", "assignment"]] = None
+    documentType: Optional[Literal["test", "assignment"]] = None
+    institute_name: Optional[str] = Field(default=None, max_length=200)
+    instituteName: Optional[str] = Field(default=None, max_length=200)
+    teacher_name: Optional[str] = Field(default=None, max_length=100)
+    teacherName: Optional[str] = Field(default=None, max_length=100)
+    exam_title: Optional[str] = Field(default=None, max_length=200)
+    examTitle: Optional[str] = Field(default=None, max_length=200)
+
+    @field_validator("document_type", "documentType", mode="before")
+    @classmethod
+    def _val_save_doc_type(cls, v):
+        if v is None:
+            return None
+        return _normalize_document_type(v)
 
 
 class AddManualQuestionRequest(BaseModel):
@@ -242,12 +350,28 @@ class AnswerKeyExportRequest(BaseModel):
     logo_base64: Optional[str] = Field(default=None, max_length=2_000_000)
     template: str = Field(default="teal", max_length=30)
     teacher_name: Optional[str] = Field(default=None, max_length=100)
+    teacherName: Optional[str] = Field(default=None, max_length=100)
     duration: Optional[str] = Field(default=None, max_length=20)
     institute_name: Optional[str] = Field(default=None, max_length=200)
+    instituteName: Optional[str] = Field(default=None, max_length=200)
     topic: Optional[str] = Field(default=None, max_length=200)
-    # PDF watermark: diagonal text and/or the uploaded logo faded behind every page.
+    documentType: Literal["test", "assignment"] = "test"
+    document_type: Optional[Literal["test", "assignment"]] = None
+    # PDF/DOCX watermark: diagonal text and/or the uploaded logo faded behind every page.
     watermarkText: Optional[str] = Field(default=None, max_length=60)
     watermarkLogo: bool = False
+
+    @field_validator("documentType", "document_type", mode="before")
+    @classmethod
+    def _val_ak_doc_type(cls, v, info: ValidationInfo):
+        if v is None:
+            return None if info.field_name == "document_type" else "test"
+        return _normalize_document_type(v)
+
+    @field_validator("watermarkText", mode="before")
+    @classmethod
+    def _val_ak_wm(cls, v):
+        return _clean_optional_text(v, 60)
 
 
 # ── Transform helpers ───────────────────────────────────────────────
@@ -261,16 +385,25 @@ DIFFICULTY_MAP = {
 }
 
 FORMAT_MAP = {
-    "MCQ":            QuestionFormat.MCQ,
-    "Short":          QuestionFormat.SHORT_ANSWER,
-    "Long":           QuestionFormat.LONG_ANSWER,
-    "Essay":          QuestionFormat.LONG_ANSWER,
+    "MCQ":              QuestionFormat.MCQ,
+    "Short":            QuestionFormat.SHORT_ANSWER,
+    "Short Answer":     QuestionFormat.SHORT_ANSWER,
+    "Long":             QuestionFormat.LONG_ANSWER,
+    "Long Answer":      QuestionFormat.LONG_ANSWER,
+    "Essay":            QuestionFormat.LONG_ANSWER,
+    "Assertion-Reason": QuestionFormat.ASSERTION_REASON,
+    "AssertionReason":  QuestionFormat.ASSERTION_REASON,
+    "Case-Study":       QuestionFormat.CASE_BASED,
+    "CaseStudy":        QuestionFormat.CASE_BASED,
 
-    "mcq":            QuestionFormat.MCQ,
-    "short_answer":   QuestionFormat.SHORT_ANSWER,
-    "long_answer":    QuestionFormat.LONG_ANSWER,
+    "mcq":              QuestionFormat.MCQ,
+    "short_answer":     QuestionFormat.SHORT_ANSWER,
+    "long_answer":      QuestionFormat.LONG_ANSWER,
     "assertion_reason": QuestionFormat.ASSERTION_REASON,
-    "case_based":     QuestionFormat.MCQ,
+    "assertion-reason": QuestionFormat.ASSERTION_REASON,
+    "case_based":       QuestionFormat.CASE_BASED,
+    "case-study":       QuestionFormat.CASE_BASED,
+    "case_study":       QuestionFormat.CASE_BASED,
 
     "Journal Entry":  QuestionFormat.JOURNAL_ENTRY,
     "journal_entry":  QuestionFormat.JOURNAL_ENTRY,
@@ -290,6 +423,7 @@ MARKS_MAP = {
     QuestionFormat.SHORT_ANSWER: 2,
     QuestionFormat.LONG_ANSWER: 5,
     QuestionFormat.ASSERTION_REASON: 1,
+    QuestionFormat.CASE_BASED: 4,
     QuestionFormat.JOURNAL_ENTRY: 4,
     QuestionFormat.LEDGER: 6,
     QuestionFormat.TRIAL_BALANCE: 6,
@@ -325,6 +459,11 @@ def _split_mixed(quantity: int) -> list:
     return [(d, counts[d]) for d, _ in MIXED_SPLIT if counts[d] > 0]
 
 
+def _resolve_req_document_type(req) -> Literal["test", "assignment"]:
+    raw = getattr(req, "document_type", None) or getattr(req, "documentType", None) or "test"
+    return _normalize_document_type(raw)
+
+
 def _transform_frontend_to_backend(req: FrontendGenerateRequest) -> TestGenerationRequest:
     class_num = _extract_class_number(req.classGrade)
     resolved_subject = _resolve_subject(req.subject)
@@ -332,6 +471,14 @@ def _transform_frontend_to_backend(req: FrontendGenerateRequest) -> TestGenerati
     include_formative = bool(getattr(req, "includeFormative", False))
     include_out_of_syllabus = bool(getattr(req, "includeOutOfSyllabus", False))
     course = getattr(req, "course", None)
+    doc_type = _resolve_req_document_type(req)
+    effective_cbse = bool(req.cbsePattern and doc_type != "assignment")
+    institute_name = getattr(req, "instituteName", None) or getattr(req, "institute_name", None)
+    teacher_name = getattr(req, "teacherName", None) or getattr(req, "teacher_name", None)
+
+    if req.questionTypes is not None and len(req.questionTypes) == 0:
+        raise ValueError("Select at least one question type.")
+
     chapters = []
 
     for row in req.simpleData:
@@ -368,7 +515,7 @@ def _transform_frontend_to_backend(req: FrontendGenerateRequest) -> TestGenerati
         marks = row.marks if row.marks and row.marks > 0 else MARKS_MAP.get(question_format, 1)
 
         # CBSE mode sets the difficulty per section and distributes by chapter name: its rows are never split.
-        if row.difficulty.strip().lower() == "mixed" and not req.cbsePattern:
+        if row.difficulty.strip().lower() == "mixed" and not effective_cbse:
             parts = _split_mixed(row.quantity)
         else:
             parts = [(DIFFICULTY_MAP.get(row.difficulty, "medium"), row.quantity)]
@@ -388,6 +535,21 @@ def _transform_frontend_to_backend(req: FrontendGenerateRequest) -> TestGenerati
         raise ValueError("At least one chapter with a topic is required")
 
     total_q = sum(c.quantity for c in chapters)
+
+    # Validate optional questionTypeCounts (if explicitly provided by client)
+    if req.questionTypeCounts:
+        cleaned_counts = {
+            FORMAT_MAP.get(k, QuestionFormat.MCQ).value if k in FORMAT_MAP else str(k): int(v)
+            for k, v in req.questionTypeCounts.items()
+        }
+        if any(v < 0 for v in cleaned_counts.values()):
+            raise ValueError("Question type counts cannot be negative.")
+        sum_typed = sum(cleaned_counts.values())
+        if sum_typed <= 0:
+            raise ValueError("Select at least one question type.")
+        if sum_typed > total_q:
+            raise ValueError(f"Question-type count ({sum_typed}) exceeds total question count ({total_q}).")
+
     if total_q > settings.MAX_QUESTIONS_PER_REQUEST:
         raise ValueError(f"Too many questions ({total_q}). Maximum is {settings.MAX_QUESTIONS_PER_REQUEST}.")
 
@@ -404,6 +566,9 @@ def _transform_frontend_to_backend(req: FrontendGenerateRequest) -> TestGenerati
         course=course,
         include_formative=include_formative,
         include_out_of_syllabus=include_out_of_syllabus,
+        document_type=doc_type,
+        institute_name=institute_name,
+        teacher_name=teacher_name,
     )
 
 
@@ -443,8 +608,9 @@ def _serialize_model_list(items):
 
 def _requested_questions(req: FrontendGenerateRequest) -> int:
     """How many main questions the teacher asked for: the fixed pattern size in CBSE mode (38; Accountancy 34),
-    else the sum of the rows. OR alternatives are not counted (same rule as totalQuestions)."""
-    if req.cbsePattern:
+    else the sum of the rows. Assignment mode always uses row counts. OR alternatives are not counted."""
+    doc_type = _resolve_req_document_type(req)
+    if req.cbsePattern and doc_type != "assignment":
         from app.services.test_generator_service import ACCOUNTANCY_SUBJECTS, CBSE_ACCOUNTANCY_PATTERN, CBSE_SECTIONS
         if _resolve_subject(req.subject).lower() in ACCOUNTANCY_SUBJECTS:
             return CBSE_ACCOUNTANCY_PATTERN["total_questions"]
@@ -508,6 +674,11 @@ def _transform_backend_to_frontend(resp, req: FrontendGenerateRequest) -> Fronte
             isOr=bool(getattr(q, '_is_or', False)),
         ))
 
+    doc_type = _resolve_req_document_type(req)
+    effective_cbse = bool(req.cbsePattern and doc_type != "assignment")
+    institute_name = getattr(req, "instituteName", None) or getattr(req, "institute_name", None)
+    teacher_name = getattr(req, "teacherName", None) or getattr(req, "teacher_name", None)
+
     return FrontendGenerateResponse(
         ok=True,
         testId=test_id,
@@ -517,6 +688,7 @@ def _transform_backend_to_frontend(resp, req: FrontendGenerateRequest) -> Fronte
         totalQuestions=total_questions,
         generationTime=generation_time,
         status=status,
+        documentType=doc_type,
         meta={
             "ncertBased": True,
             "ragUsed": True,
@@ -524,8 +696,11 @@ def _transform_backend_to_frontend(resp, req: FrontendGenerateRequest) -> Fronte
             "board": req.board,
             "classGrade": req.classGrade,
             "subject": req.subject,
-            "cbsePattern": req.cbsePattern,
+            "cbsePattern": effective_cbse,
             "paperDate": req.paperDate,
+            "documentType": doc_type,
+            **({"instituteName": institute_name} if institute_name else {}),
+            **({"teacherName": teacher_name} if teacher_name else {}),
             # No top-up rounds since Gate 2 #4: a short paper is delivered short. The UI shows both numbers.
             "requestedQuestions": _requested_questions(req),
             "deliveredQuestions": total_questions,
@@ -557,6 +732,15 @@ GENERATING_STALE_AFTER_S = 15 * 60
 def _start_tests_row(test_id: str, req: FrontendGenerateRequest, subject: str) -> bool:
     """Insert the paper's row as "generating" before any LLM call. False (and the old insert-at-the-end path)
     when the insert fails: a status row must never stop a paper."""
+    doc_type = _resolve_req_document_type(req)
+    effective_cbse = bool(req.cbsePattern and doc_type != "assignment")
+    institute_name = getattr(req, "instituteName", None) or getattr(req, "institute_name", None)
+    teacher_name = getattr(req, "teacherName", None) or getattr(req, "teacher_name", None)
+    payload_meta = {
+        "document_type": doc_type,
+        **({"institute_name": institute_name} if institute_name else {}),
+        **({"teacher_name": teacher_name} if teacher_name else {}),
+    }
     try:
         get_supabase_admin().table("tests").insert({
             "id": test_id,
@@ -567,7 +751,8 @@ def _start_tests_row(test_id: str, req: FrontendGenerateRequest, subject: str) -
             "subject": subject,
             "status": STATUS_GENERATING,
             "paper_date": req.paperDate,
-            "cbse_pattern": req.cbsePattern,
+            "cbse_pattern": effective_cbse,
+            "request_payload": payload_meta,
         }).execute()
         return True
     except Exception as e:
@@ -641,14 +826,18 @@ async def generate_from_frontend(req: FrontendGenerateRequest, user: AuthUser = 
 
         resolved_subject = _resolve_subject(req.subject)
         is_accountancy = resolved_subject.lower() in ("accountancy", "accounts", "accounting")
+        doc_type = _resolve_req_document_type(req)
+        effective_cbse = bool(req.cbsePattern and doc_type != "assignment")
+        institute_name = getattr(req, "instituteName", None) or getattr(req, "institute_name", None)
+        teacher_name = getattr(req, "teacherName", None) or getattr(req, "teacher_name", None)
 
-        if req.cbsePattern and is_accountancy:
+        if effective_cbse and is_accountancy:
             from app.services.test_generator_service import generate_cbse_accountancy_paper
             backend_response = generate_cbse_accountancy_paper(backend_request, context_chunks)
         else:
-            backend_response = generate_test(backend_request, context_chunks, cbse_pattern=req.cbsePattern)
+            backend_response = generate_test(backend_request, context_chunks, cbse_pattern=effective_cbse)
         u = stats.as_usage()
-        ai_usage = log_usage("paper_cbse" if req.cbsePattern else "paper", req.userId, u,
+        ai_usage = log_usage("paper_cbse" if effective_cbse else "paper", req.userId, u,
                              est_cost_usd=u.get("est_cost_usd"))
 
         frontend_response = _transform_backend_to_frontend(backend_response, req)
@@ -665,6 +854,12 @@ async def generate_from_frontend(req: FrontendGenerateRequest, user: AuthUser = 
         # as before).
         try:
             class_num_for_db = _extract_class_number(req.classGrade)
+            payload_meta = {
+                "document_type": doc_type,
+                **({"institute_name": institute_name} if institute_name else {}),
+                **({"teacher_name": teacher_name} if teacher_name else {}),
+                **({"ai_usage": ai_usage} if ai_usage else {}),
+            }
             tests_row = {
                 "id": frontend_response.testId,
                 "teacher_id": req.userId,
@@ -676,9 +871,9 @@ async def generate_from_frontend(req: FrontendGenerateRequest, user: AuthUser = 
                 "total_questions": frontend_response.totalQuestions,
                 "total_marks": frontend_response.totalMarks,
                 "paper_date": req.paperDate,
-                "cbse_pattern": req.cbsePattern,
-                # Gate 2 #8: tokens + cost + institute for this paper (ids only; request_payload was unused)
-                "request_payload": {"ai_usage": ai_usage} if ai_usage else None,
+                "cbse_pattern": effective_cbse,
+                # Gate 2 #8: tokens + cost + assignment/branding meta
+                "request_payload": payload_meta,
             }
             supabase = get_supabase_admin()
             if row_started:
@@ -835,6 +1030,12 @@ async def export_test(req: ExportRequest):
 
         logo_b64 = req.logoBase64 or req.logo_base64
         topic_val = req.topic
+        doc_type = _resolve_req_document_type(req)
+        inst_name = _clean_optional_text(req.institute_name or req.instituteName, 200)
+        tchr_name = _clean_optional_text(req.teacher_name or req.teacherName, 100)
+        wm_text = _clean_optional_text(req.watermarkText, 60)
+        wm_logo = logo_b64 if req.watermarkLogo else None
+        filename = sanitize_export_filename(req.examTitle, document_type=doc_type, is_answer_key=False)
 
         if export_format == "docx":
             from app.services.export_service import generate_docx
@@ -849,12 +1050,14 @@ async def export_test(req: ExportRequest):
                 logo_base64=logo_b64,
                 paper_date=req.paperDate,
                 template=template,
-                teacher_name=req.teacher_name,
+                teacher_name=tchr_name,
                 duration=req.duration,
-                institute_name=req.institute_name,
+                institute_name=inst_name,
                 topic=topic_val,
+                document_type=doc_type,
+                watermark_text=wm_text,
+                watermark_logo=bool(req.watermarkLogo and logo_b64),
             )
-            filename = re.sub(r'[^a-zA-Z0-9_\-]', '_', req.examTitle)[:50]  # Safe filename
             return Response(
                 content=file_bytes,
                 media_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
@@ -873,13 +1076,13 @@ async def export_test(req: ExportRequest):
                 logo_base64=logo_b64,
                 paper_date=req.paperDate,
                 template=template,
-                teacher_name=req.teacher_name,
+                teacher_name=tchr_name,
                 duration=req.duration,
-                institute_name=req.institute_name,
+                institute_name=inst_name,
                 topic=topic_val,
+                document_type=doc_type,
             )
-            file_bytes = _watermark_pdf(file_bytes, req, logo_b64)
-            filename = re.sub(r'[^a-zA-Z0-9_\-]', '_', req.examTitle)[:50]
+            file_bytes = _watermark_pdf(file_bytes, req, wm_logo)
             return Response(
                 content=file_bytes,
                 media_type="application/pdf",
@@ -923,11 +1126,14 @@ async def export_answer_key(req: AnswerKeyExportRequest):
         if not normalized_questions:
             raise HTTPException(status_code=422, detail="No questions provided.")
  
-        safe_title = re.sub(r'[^a-zA-Z0-9_\-]', '_', req.examTitle)[:50]
-        filename_base = f"{safe_title}_AnswerKey"
+        doc_type = _resolve_req_document_type(req)
+        filename_base = sanitize_export_filename(req.examTitle, document_type=doc_type, is_answer_key=True)
 
         logo_b64 = req.logoBase64 or req.logo_base64
         topic_val = req.topic
+        inst_name = _clean_optional_text(req.institute_name or req.instituteName, 200)
+        tchr_name = _clean_optional_text(req.teacher_name or req.teacherName, 100)
+        wm_text = _clean_optional_text(req.watermarkText, 60)
 
         if export_format == "docx":
             from app.services.export_service import generate_answer_key_docx
@@ -941,10 +1147,13 @@ async def export_answer_key(req: AnswerKeyExportRequest):
                 logo_base64=logo_b64,
                 paper_date=req.paperDate,
                 template=template,
-                teacher_name=req.teacher_name,
+                teacher_name=tchr_name,
                 duration=req.duration,
-                institute_name=req.institute_name,
+                institute_name=inst_name,
                 topic=topic_val,
+                document_type=doc_type,
+                watermark_text=wm_text,
+                watermark_logo=bool(req.watermarkLogo and logo_b64),
             )
             return Response(
                 content=file_bytes,
@@ -963,10 +1172,11 @@ async def export_answer_key(req: AnswerKeyExportRequest):
                 logo_base64=logo_b64,
                 paper_date=req.paperDate,
                 template=template,
-                teacher_name=req.teacher_name,
+                teacher_name=tchr_name,
                 duration=req.duration,
-                institute_name=req.institute_name,
+                institute_name=inst_name,
                 topic=topic_val,
+                document_type=doc_type,
             )
             file_bytes = _watermark_pdf(file_bytes, req, logo_b64)
             return Response(
@@ -1514,26 +1724,37 @@ async def save_test(request: FrontendSaveRequest, user: AuthUser = Depends(requi
 
     supabase = get_supabase_admin()
     try:
-        check_result = supabase.table("tests").select("id, teacher_id, exam_title").eq(
+        check_result = supabase.table("tests").select("id, teacher_id, exam_title, request_payload").eq(
             "id", request.test_id
         ).eq(
             "teacher_id", teacher_id
         ).execute()
 
+        req_doc_type = _normalize_document_type(request.document_type or request.documentType) if (request.document_type or request.documentType) else None
+        req_inst = _clean_optional_text(request.institute_name or request.instituteName, 200)
+        req_tchr = _clean_optional_text(request.teacher_name or request.teacherName, 100)
+        req_title = _clean_optional_text(request.exam_title or request.examTitle, 200)
+
         if not check_result.data:
             if request.questions:
                 first_q = request.questions[0] if request.questions else {}
                 total_marks = sum(q.get("marks", 1) for q in request.questions if isinstance(q, dict))
+                rec_payload = {
+                    "document_type": req_doc_type or "test",
+                    **({"institute_name": req_inst} if req_inst else {}),
+                    **({"teacher_name": req_tchr} if req_tchr else {}),
+                }
                 recovery_row = {
                     "id": request.test_id,
                     "teacher_id": teacher_id,
-                    "exam_title": "Untitled Test (recovered)",
+                    "exam_title": req_title or ("Untitled Assignment (recovered)" if req_doc_type == "assignment" else "Untitled Test (recovered)"),
                     "board": "CBSE",
                     "class_grade": "10",
                     "subject": first_q.get("chapter", "General") if isinstance(first_q, dict) else "General",
                     "status": "saved",
                     "total_questions": len(request.questions),
                     "total_marks": total_marks,
+                    "request_payload": rec_payload,
                 }
                 try:
                     supabase.table("tests").insert(recovery_row).execute()
@@ -1543,9 +1764,19 @@ async def save_test(request: FrontendSaveRequest, user: AuthUser = Depends(requi
             else:
                 raise HTTPException(status_code=404, detail="Test not found.")
         else:
-            supabase.table("tests").update({
-                "status": "saved"
-            }).eq("id", request.test_id).eq("teacher_id", teacher_id).execute()
+            existing_payload = dict(check_result.data[0].get("request_payload") or {})
+            if req_doc_type:
+                existing_payload["document_type"] = req_doc_type
+            elif "document_type" not in existing_payload:
+                existing_payload["document_type"] = "test"
+            if req_inst is not None:
+                existing_payload["institute_name"] = req_inst
+            if req_tchr is not None:
+                existing_payload["teacher_name"] = req_tchr
+            update_fields = {"status": "saved", "request_payload": existing_payload}
+            if req_title:
+                update_fields["exam_title"] = req_title
+            supabase.table("tests").update(update_fields).eq("id", request.test_id).eq("teacher_id", teacher_id).execute()
 
         if request.questions:
             try:
@@ -1738,7 +1969,15 @@ async def get_test(test_id: str, user: AuthUser = Depends(require_user)):
         if not test or not test.data:
             raise HTTPException(status_code=404, detail="Test not found")
         questions = supabase.table("questions").select("*").eq("test_id", test_id).order("position").execute()
-        return {**test.data, "questions": questions.data}
+        row_data = dict(test.data)
+        rp = row_data.get("request_payload") or {}
+        if not row_data.get("document_type"):
+            row_data["document_type"] = rp.get("document_type") or "test"
+        if not row_data.get("institute_name") and rp.get("institute_name"):
+            row_data["institute_name"] = rp.get("institute_name")
+        if not row_data.get("teacher_name") and rp.get("teacher_name"):
+            row_data["teacher_name"] = rp.get("teacher_name")
+        return {**row_data, "questions": questions.data}
     except HTTPException:
         raise
     except Exception as e:

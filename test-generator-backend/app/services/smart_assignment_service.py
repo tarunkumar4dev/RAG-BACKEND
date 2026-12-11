@@ -990,6 +990,11 @@ def rubric_from_test_fast(test: dict, questions: list) -> dict:
         rubric["marks_mismatch"] = (f"Questions add up to {rubric['_computed_total']:g}, "
                                     f"test says {rubric['stated_max_marks']:g}")
         rubric["total_marks"] = rubric["_computed_total"]
+    rubric["document_type"] = (
+        "assignment"
+        if str(test.get("document_type") or (test.get("request_payload") or {}).get("document_type") or "test").strip().lower() == "assignment"
+        else "test"
+    )
     rubric["_rubric_time_s"] = round(time.time() - start, 3)
     return rubric
 

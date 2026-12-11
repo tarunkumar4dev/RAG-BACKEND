@@ -99,6 +99,7 @@ def _rubric_summary(s: dict) -> dict:
     return {
         "status": s.get("rubric_status"),
         "error": s.get("rubric_error"),
+        "document_type": s.get("document_type") or rubric.get("document_type") or "test",
         "total_marks": rubric.get("total_marks"),
         "total_questions": rubric.get("total_questions"),
         "marks_mismatch": rubric.get("marks_mismatch"),
