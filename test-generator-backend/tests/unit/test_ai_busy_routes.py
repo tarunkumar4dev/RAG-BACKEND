@@ -86,6 +86,7 @@ def _rubric_session(monkeypatch, build):
     monkeypatch.setattr(ccr, "_get_session", lambda c, sid: {"source": "upload", "qp_paths": ["u/s/paper/1.pdf"]})
     monkeypatch.setattr(ccr, "_update_session", lambda c, sid, fields: updates.append(dict(fields)) or fields)
     monkeypatch.setattr(ccr, "_download_own", lambda c, p, prefix: "/tmp/x.pdf")
+    monkeypatch.setattr(ccr, "rubric_fingerprint", lambda *a: "fp")      # the faked download is not a real file
     monkeypatch.setattr(ccr, "_cleanup", lambda *paths: None)
     monkeypatch.setattr(ccr, "build_rubric", lambda qp, key: build(svc))
     return updates

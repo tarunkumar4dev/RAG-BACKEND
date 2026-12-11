@@ -261,6 +261,15 @@ class JobStore:
                         " updated_at = now() where id = %s and rubric_status <> 'ready'", (session["id"],))
         return self.session_rubric_job(session["id"])
 
+    def reusable_rubric(self, teacher_id: str, fingerprint: str, exclude_session_id: str) -> Optional[dict]:
+        """A ready scheme this teacher already has for the very same paper + key files (rubric.source_fingerprint),
+        their own edits included. Only the teacher's own sessions: never another teacher's scheme."""
+        return self._one("""select s.rubric from public.check_sessions s
+                             where s.teacher_id = %s and s.id <> %s and s.rubric_status = 'ready'
+                               and s.rubric ->> 'source_fingerprint' = %s
+                             order by s.updated_at desc limit 1""",
+                         (teacher_id, exclude_session_id, fingerprint))
+
     def teacher_test(self, test_id: str, teacher_id: str) -> Optional[dict]:
         """A saved test of this teacher (Test History), the same row the copy-checker route reads."""
         return self._one("select row_to_json(t) from public.tests t where id = %s and teacher_id = %s",

@@ -107,6 +107,7 @@ class Fx:
         monkeypatch.setattr(ccr, "_download_own", lambda c, p, prefix: "/tmp/x.pdf")
         monkeypatch.setattr(ccr, "_cleanup", lambda *p: None)
         monkeypatch.setattr(ccr, "build_rubric", lambda qp, key: build())
+        monkeypatch.setattr(ccr, "rubric_fingerprint", lambda *a: "fp")      # the faked downloads are not real files
 
     @property
     def last(self):

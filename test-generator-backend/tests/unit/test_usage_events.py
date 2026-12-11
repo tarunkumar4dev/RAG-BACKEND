@@ -150,6 +150,11 @@ PRIOR_BUILD = uc.rubric_build_record({"gemini_calls": 1, "billed_calls": 1, "inp
 PRIOR = {"questions": [{"q_no": "1"}], "total_marks": 5, "build": PRIOR_BUILD}
 
 
+@pytest.fixture(autouse=True)
+def _fingerprint_without_files(monkeypatch):
+    monkeypatch.setattr(ccr, "rubric_fingerprint", lambda *a: "fp")      # the faked downloads are not real files
+
+
 class FakeStoreSimple:
     def __init__(self, build=None, has_rubric=True):
         self.build, self.has_rubric, self.calls = build, has_rubric, []

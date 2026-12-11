@@ -778,6 +778,7 @@ def test_failed_rebuild_writes_only_rubric_build_and_a_concurrent_edit_survives(
     monkeypatch.setattr(ccr, "_get_session", read_session)
     monkeypatch.setattr(ccr, "_update_session", write_session)
     monkeypatch.setattr(ccr, "_download_own", lambda c, p, prefix: "/tmp/x.pdf")
+    monkeypatch.setattr(ccr, "rubric_fingerprint", lambda *a: "fp")      # the faked download is not a real file
     monkeypatch.setattr(ccr, "_cleanup", lambda *p: None)
     monkeypatch.setattr(ccr, "build_rubric", reply_then_fail)
     monkeypatch.setattr(ccr, "_rubric_store", lambda: JobStore(db.connect))
