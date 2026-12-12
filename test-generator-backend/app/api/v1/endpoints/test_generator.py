@@ -1226,7 +1226,7 @@ def _syllabus_chapters(syllabus: dict, subject: str, class_grade: str) -> dict:
     of the syllabus, in book order, grouped by unit with its marks, under its official title — never a chapter of
     another subject (the old "%Science%" match also listed Political Science chapters) or one CBSE removed.
     hasNcertText says whether the chapter's NCERT text is stored; without it the paper is generated from the
-    syllabus text alone."""
+    syllabus text alone; boardNote says how the board examines a chapter (e.g. periodic assessment only)."""
     stored = None
     try:
         rows = (get_supabase().table("ncert_chunks").select("chapter").eq("class_grade", class_grade)
@@ -1240,12 +1240,15 @@ def _syllabus_chapters(syllabus: dict, subject: str, class_grade: str) -> dict:
         chs = []
         for ch in unit["chapters"]:
             item = {"name": ch["name"], "order": ch["number"],
-                    "topics": [t.strip().rstrip(".") for t in ch["topics"].split(";") if t.strip()]}
+                    "topics": [t.strip().rstrip(".") for t in ch.get("topics", "").split(";") if t.strip()]}
+            if ch.get("board_note"):
+                item["boardNote"] = ch["board_note"]
             if stored is not None:
                 item["hasNcertText"] = ch["name"] in stored
             chs.append(item)
-        groups.append({"book": f"cbse_unit_{unit['number']}", "chapter_type": "unit",
-                       "label": f"Unit {unit['number']} · {unit['name']} ({unit['marks']} marks)", "chapters": chs})
+        label = cbse_syllabus.unit_title(unit) + (f" ({unit['marks']} marks)" if unit.get("marks") else "")
+        groups.append({"book": unit.get("book") or f"cbse_unit_{unit.get('number') or len(groups) + 1}",
+                       "chapter_type": unit.get("chapter_type", "unit"), "label": label, "chapters": chs})
     names = [ch["name"] for g in groups for ch in g["chapters"]]
     if stored is not None:
         missing = [n for n in names if n not in stored]
