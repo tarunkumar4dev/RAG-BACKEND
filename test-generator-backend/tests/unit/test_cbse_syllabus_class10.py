@@ -80,7 +80,7 @@ def test_every_reference_fits_one_prompt_slot(subject):
 
 def test_subject_spellings_and_maths_untouched():
     assert cs.get("Class 10", "political_science") is cs.get("10", "Political  Science") is cs._POLITICAL_SCIENCE_10
-    assert cs.get("10", "Mathematics") is None and cs.get("9", "History") is None
+    assert cs.get("10", "Mathematics") is None and cs.get("8", "History") is None
     assert cs.find_chapter(cs.get("10", "History"), "Power Sharing") is None      # never another subject's
 
 
@@ -221,4 +221,4 @@ def test_class10_english_writing_is_letter_or_analytical_paragraph():
                                                              format="long_answer", marks_per_question=5)])
         return g._build_english_writing_prompt(req.chapters[0], req, 1)
     assert "Formal Letter or an Analytical Paragraph" in prompt("10")
-    assert "Notice, or Invitation" in prompt("9")
+    assert "Notice, or Invitation" in prompt("11")

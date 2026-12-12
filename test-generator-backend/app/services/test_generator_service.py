@@ -376,6 +376,16 @@ ENGLISH_WRITING_TYPES = {
     "any_class10": "Either a Formal Letter or an Analytical Paragraph (100-120 words each). Vary across questions.",
 }
 
+# CBSE 2026-27 Class IX (English, Kaveri): writing task and word limit by marks — 3m notice / informal invitation
+# (up to 50 words), 5m letter to the editor / formal e-mail or factual description / magazine article (120-150),
+# 7m descriptive / narrative essay (200-250).
+ENGLISH_WRITING_CLASS9 = {
+    3: ("Notice or Informal Invitation (up to 50 words). Vary across questions.", "up to 50 words"),
+    5: ("Either a Letter to the Editor or a Formal E-mail on a given issue presenting views and suggestions, or a "
+        "Factual Description or a Magazine Article (120-150 words each). Vary across questions.", "120-150 words"),
+    7: ("Descriptive or Narrative Essay (200-250 words). Vary across questions.", "200-250 words"),
+}
+
 ENGLISH_GRAMMAR_TOPICS = [
     "Tenses (present/past/future, perfect, continuous)",
     "Modals (can, could, may, might, must, should, would, will, shall)",
@@ -386,6 +396,24 @@ ENGLISH_GRAMMAR_TOPICS = [
     "Editing/Omission exercises",
     "Sentence Transformation",
 ]
+
+# CBSE 2026-27 Class IX grammar (assessed through editing / omission MCQs, sentence rearrangement, transformation)
+ENGLISH_GRAMMAR_TOPICS_CLASS9 = [
+    "Sequence of Tenses in different contexts",
+    "Modal Auxiliaries (ability, obligation, permission, possibility, advice)",
+    "Reported Speech in extended texts (statements, questions, commands, requests)",
+    "Conditional Clause - Type 1",
+    "Subject-Verb Concord",
+    "Determiners",
+    "Clauses - Noun Clause, Relative Clause",
+    "Editing / Omission exercises",
+    "Sentence Rearrangement",
+    "Sentence Transformation",
+]
+
+
+def _class_num(request) -> str:
+    return re.sub(r"\D", "", str(getattr(request, "class_grade", "")))
 
 
 def _build_english_writing_prompt(chapter, request, count, section_key=None, section_info=None):
@@ -424,7 +452,19 @@ def _build_english_writing_prompt(chapter, request, count, section_key=None, sec
         raw_topic = ""
 
     topic = raw_topic.lower()
-    if "letter" in topic:
+    word_limit = None
+    if _class_num(request) == "9":
+        # nearest of the 3 / 5 / 7-mark tasks; a named task picks its own row
+        if any(k in topic for k in ("notice", "invitation", "invite")):
+            row = 3
+        elif "essay" in topic:
+            row = 7
+        elif any(k in topic for k in ("letter", "mail", "article", "description")):
+            row = 5
+        else:
+            row = min(ENGLISH_WRITING_CLASS9, key=lambda m: (abs(m - (marks or 5)), m))
+        writing_type, word_limit = ENGLISH_WRITING_CLASS9[row]
+    elif "letter" in topic:
         writing_type = ENGLISH_WRITING_TYPES["letter"]
     elif "paragraph" in topic or "analytical" in topic:
         writing_type = ENGLISH_WRITING_TYPES["paragraph"]
@@ -434,22 +474,28 @@ def _build_english_writing_prompt(chapter, request, count, section_key=None, sec
         writing_type = ENGLISH_WRITING_TYPES["invitation"]
     elif "poster" in topic:
         writing_type = ENGLISH_WRITING_TYPES["poster"]
-    elif re.sub(r"\D", "", str(getattr(request, "class_grade", ""))) == "10":
+    elif _class_num(request) == "10":
         # CBSE 2026-27 Class X (English Language & Literature, 184): writing = formal letter + analytical paragraph only
         writing_type = ENGLISH_WRITING_TYPES["any_class10"]
     else:
         writing_type = ENGLISH_WRITING_TYPES["any"]
 
-    if any(k in writing_type.lower() for k in ("notice", "invitation", "poster")):
-        word_limit = "50-60 words"
-    else:
-        word_limit = "100-120 words"
+    if not word_limit:
+        short = any(k in writing_type.lower() for k in ("notice", "invitation", "poster"))
+        word_limit = "50-60 words" if short else "100-120 words"
 
     section_ctx = ""
     if section_key and section_info:
         section_ctx = f"\nThis is for {section_info.get('title', '')} ({section_info.get('subtitle', '')}).\nEach question: {marks} marks."
 
     section_field = f', "section": "{section_key}"' if section_key else ''
+    # only in Class 9 prompts (its task types), so other classes' prompts stay as they were
+    class9_formats = ("\n\nCLASS IX FORMATS (in your model answer):\n"
+                      "- Formal E-mail: From / To / Subject, salutation, body, closing, name\n"
+                      "- Magazine Article: title, byline, introduction, body, conclusion\n"
+                      "- Factual Description: title; what / where / features in a logical order; no opinions\n"
+                      "- Essay: title; introduction, body paragraphs, conclusion"
+                      if _class_num(request) == "9" else "")
 
     return f"""You are an expert CBSE Class {request.class_grade} English paper setter for the Writing Skills section.
 {section_ctx}
@@ -487,7 +533,7 @@ CBSE NOTICE / INVITATION / POSTER FORMAT REMINDER (in your model answer):
 - Heading / Title (e.g. NOTICE / INVITATION)
 - Date of issue
 - Event name, Date, Time, Venue, and Chief Guest / Contact Person details
-- Signatory with Name and Designation
+- Signatory with Name and Designation{class9_formats}
 
 "format" must be exactly "long_answer". "options": null.
 
@@ -507,7 +553,8 @@ def _build_english_grammar_prompt(chapter, request, count, section_key=None, sec
 
     section_field = f', "section": "{section_key}"' if section_key else ''
 
-    topics_list = "\n".join(f"  • {t}" for t in ENGLISH_GRAMMAR_TOPICS)
+    topics = ENGLISH_GRAMMAR_TOPICS_CLASS9 if _class_num(request) == "9" else ENGLISH_GRAMMAR_TOPICS
+    topics_list = "\n".join(f"  • {t}" for t in topics)
 
     if fmt_val == "mcq":
         fmt_line = '"options": 4 options labeled A) B) C) D). correct_answer = exact full option text.'
