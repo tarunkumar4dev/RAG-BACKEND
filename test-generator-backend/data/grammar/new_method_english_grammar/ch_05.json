@@ -1,0 +1,157 @@
+{
+ "book": "new_method_english_grammar",
+ "book_title": "A New Method English Grammar (Class IX & X)",
+ "chapter_number": 5,
+ "chapter": "Pronouns",
+ "pages": [
+  64,
+  73
+ ],
+ "source_pdf": "99f182ee-English_A New Method English Grammar_Hindi_Class IX-X.pdf",
+ "exercises": [
+  {
+   "page": 73,
+   "lesson": "Pronouns",
+   "label": "1",
+   "instruction": "Supply the correct form of the Pronoun in these following sentences:-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "fillblank",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "You are weaker than — (he, him).",
+     "options": [],
+     "answer": "he",
+     "marks": 1
+    },
+    {
+     "text": "Mohan is as tall as — (I, me).",
+     "options": [],
+     "answer": "I",
+     "marks": 1
+    },
+    {
+     "text": "He was waiting for my brother and — (I, me).",
+     "options": [],
+     "answer": "me",
+     "marks": 1
+    },
+    {
+     "text": "Whom can I love if not — ? (he, him).",
+     "options": [],
+     "answer": "him",
+     "marks": 1
+    },
+    {
+     "text": "Nobody will help you but — (I, me).",
+     "options": [],
+     "answer": "me",
+     "marks": 1
+    },
+    {
+     "text": "I shall expect you and — (at the function (he, him).",
+     "options": [],
+     "answer": "him",
+     "marks": 1
+    },
+    {
+     "text": "You did better than — (we, us).",
+     "options": [],
+     "answer": "we",
+     "marks": 1
+    },
+    {
+     "text": "He ran faster than — (I, me).",
+     "options": [],
+     "answer": "I",
+     "marks": 1
+    },
+    {
+     "text": "Sita is more beautiful than — (her, she).",
+     "options": [],
+     "answer": "she",
+     "marks": 1
+    },
+    {
+     "text": "Kamal is junior to — (I, me).",
+     "options": [],
+     "answer": "me",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 73,
+   "lesson": "Pronouns",
+   "label": "2",
+   "instruction": "Correct the quoted words in the following :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "One should love ‘his’ country.",
+     "options": [],
+     "answer": "One should love one's country.",
+     "marks": 1
+    },
+    {
+     "text": "Everybody thinks ‘we’ have the right to speak.",
+     "options": [],
+     "answer": "Everybody thinks he has the right to speak.",
+     "marks": 1
+    },
+    {
+     "text": "Everyone should love ‘one’s’ country.",
+     "options": [],
+     "answer": "Everyone should love his country.",
+     "marks": 1
+    },
+    {
+     "text": "The climate of Guwahati is better than ‘Sibsagar’.",
+     "options": [],
+     "answer": "The climate of Guwahati is better than that of Sibsagar.",
+     "marks": 1
+    },
+    {
+     "text": "The three brothers quarrelled with ‘each other’.",
+     "options": [],
+     "answer": "The three brothers quarrelled with one another.",
+     "marks": 1
+    },
+    {
+     "text": "The two rivals hated ‘one another’.",
+     "options": [],
+     "answer": "The two rivals hated each other.",
+     "marks": 1
+    },
+    {
+     "text": "Neither side ‘have’ scored any goal.",
+     "options": [],
+     "answer": "Neither side has scored any goal.",
+     "marks": 1
+    },
+    {
+     "text": "Each of us ‘have’ a room to live in.",
+     "options": [],
+     "answer": "Each of us has a room to live in.",
+     "marks": 1
+    },
+    {
+     "text": "Neither of them ‘have’ completed the work.",
+     "options": [],
+     "answer": "Neither of them has completed the work.",
+     "marks": 1
+    },
+    {
+     "text": "He was desperate and felt that all ‘were’ lost.",
+     "options": [],
+     "answer": "He was desperate and felt that all was lost.",
+     "marks": 1
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,2559 @@
+{
+ "book": "new_method_english_grammar",
+ "book_title": "A New Method English Grammar (Class IX & X)",
+ "chapter_number": 21,
+ "chapter": "Phrases and Idioms",
+ "pages": [
+  319,
+  337
+ ],
+ "source_pdf": "read by hand (Claude) + Gemini windows",
+ "exercises": [
+  {
+   "page": 320,
+   "label": "",
+   "kind": "items",
+   "source": "word_list",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "lesson": "Noun Phrases",
+   "instruction": "Explain the meaning of the idiom and use it in a sentence.",
+   "items": [
+    {
+     "text": "A bed of roses",
+     "options": [],
+     "answer": "full of comforts (सुख की सेज). e.g. Life is not a bed of roses.",
+     "marks": 2
+    },
+    {
+     "text": "A bird's eye view",
+     "options": [],
+     "answer": "a general view (विहंगम दृष्टि). e.g. We had a bird's eye view of the town when we were flying by air.",
+     "marks": 2
+    },
+    {
+     "text": "An apple of discord",
+     "options": [],
+     "answer": "cause of conflict (झगड़े का कारण). e.g. The property became an apple of discord between the two brothers.",
+     "marks": 2
+    },
+    {
+     "text": "A man of letters",
+     "options": [],
+     "answer": "literary man, scholar (विद्वान). e.g. He wishes to be a man of letters.",
+     "marks": 2
+    },
+    {
+     "text": "A man of parts",
+     "options": [],
+     "answer": "an able man (सुयोग्य व्यक्ति). e.g. Sardar Patel was a man of parts.",
+     "marks": 2
+    },
+    {
+     "text": "Apple of one's eye",
+     "options": [],
+     "answer": "dearest thing (अतिप्रिय, आँखों का तारा). e.g. He is the apple of his mother's eye.",
+     "marks": 2
+    },
+    {
+     "text": "All in all",
+     "options": [],
+     "answer": "all powerful (सर्वेसर्वा). e.g. He is all in all in this family.",
+     "marks": 2
+    },
+    {
+     "text": "Birds of a feather",
+     "options": [],
+     "answer": "people of same character (एक स्वभाव वाले). e.g. Birds of a feather flock together.",
+     "marks": 2
+    },
+    {
+     "text": "At one's wits' end",
+     "options": [],
+     "answer": "perplexed (किंकर्त्तव्य विमूढ़ होना). e.g. The boy was at his wits' end for money to buy books.",
+     "marks": 2
+    },
+    {
+     "text": "Bolt from the blue",
+     "options": [],
+     "answer": "sudden mishap (अचानक विपत्ति). e.g. The news of his father's death came to him as a bolt from the blue.",
+     "marks": 2
+    },
+    {
+     "text": "Cock-and-bull story",
+     "options": [],
+     "answer": "an absurd tale (झूठी कहानी). e.g. He always tells us cock-and-bull stories.",
+     "marks": 2
+    },
+    {
+     "text": "Crocodile tears",
+     "options": [],
+     "answer": "showy tears (नकली आँसू). e.g. Don't shed crocodile tears before me.",
+     "marks": 2
+    },
+    {
+     "text": "Red letter day",
+     "options": [],
+     "answer": "happy day (खुशी का दिन). e.g. The 15th August is a red letter day for the Indians.",
+     "marks": 2
+    },
+    {
+     "text": "A lame excuse",
+     "options": [],
+     "answer": "an unsatisfactory excuse (असन्तोषजनक बहाना). e.g. His father cannot accept such a lame excuse.",
+     "marks": 2
+    }
+   ]
+  },
+  {
+   "page": 321,
+   "label": "",
+   "kind": "items",
+   "source": "word_list",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "lesson": "Noun Phrases",
+   "instruction": "Explain the meaning of the idiom and use it in a sentence.",
+   "items": [
+    {
+     "text": "Hue and cry",
+     "options": [],
+     "answer": "outcry (जोरों का हल्ला). e.g. Seeing the tiger the villagers raised a hue and cry.",
+     "marks": 2
+    },
+    {
+     "text": "Lion's share",
+     "options": [],
+     "answer": "major portion (बड़ा हिस्सा). e.g. The head of the robbers took the lion's share of the booty.",
+     "marks": 2
+    },
+    {
+     "text": "Ins and outs",
+     "options": [],
+     "answer": "details (सारी बातें). e.g. I know the ins and outs of this matter.",
+     "marks": 2
+    },
+    {
+     "text": "Pros and cons",
+     "options": [],
+     "answer": "advantages and disadvantages (लाभ हानि). e.g. I understood the pros and cons of the matter at once.",
+     "marks": 2
+    },
+    {
+     "text": "Maiden speech",
+     "options": [],
+     "answer": "first speech (पहले-पहले का भाषण). e.g. His maiden speech was praised by all.",
+     "marks": 2
+    },
+    {
+     "text": "The long and the short",
+     "options": [],
+     "answer": "substance (सारांश). e.g. Will you tell me the long and the short of this story?",
+     "marks": 2
+    },
+    {
+     "text": "Open secret",
+     "options": [],
+     "answer": "a secret which is known to all (खुला रहस्य). e.g. Bribery among the police officers is an open secret now-a-days.",
+     "marks": 2
+    },
+    {
+     "text": "The sum and the substance",
+     "options": [],
+     "answer": "the purpose (अभिप्राय). e.g. Tell me the sum and substance of his speech.",
+     "marks": 2
+    },
+    {
+     "text": "The three R's",
+     "options": [],
+     "answer": "reading, writing and arithmetic. e.g. Most of the people in our villages are still ignorant of the three R's.",
+     "marks": 2
+    },
+    {
+     "text": "Ups and downs",
+     "options": [],
+     "answer": "rise and fall (उत्थान-पतन). e.g. This old man has seen many ups and downs in his life.",
+     "marks": 2
+    },
+    {
+     "text": "Up and doing",
+     "options": [],
+     "answer": "active, busy (कार्यरत). e.g. We should always be up and doing.",
+     "marks": 2
+    },
+    {
+     "text": "A hard nut to crack",
+     "options": [],
+     "answer": "very difficult problem (टेढ़ी खीर). e.g. This problem is a hard nut to crack.",
+     "marks": 2
+    },
+    {
+     "text": "Gift of the gab",
+     "options": [],
+     "answer": "fluency of speech (वाक् पटुता). e.g. He charmed us by his gift of the gab.",
+     "marks": 2
+    },
+    {
+     "text": "A B C",
+     "options": [],
+     "answer": "elementary knowledge (प्रारम्भिक ज्ञान). e.g. The boy does not know the A B C of Algebra.",
+     "marks": 2
+    },
+    {
+     "text": "Salt of the earth",
+     "options": [],
+     "answer": "ideal people (आदर्श व्यक्ति). e.g. Men like Mahatma Gandhi and Pandit Nehru are the salt of the earth.",
+     "marks": 2
+    }
+   ]
+  },
+  {
+   "page": 322,
+   "label": "",
+   "kind": "items",
+   "source": "word_list",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "lesson": "Adjective Phrases",
+   "instruction": "Explain the meaning of the idiom and use it in a sentence.",
+   "items": [
+    {
+     "text": "At sixes and sevens",
+     "options": [],
+     "answer": "in a state of disorder (अव्यवस्थित दशा में). e.g. Everything in his room is at sixes and sevens.",
+     "marks": 2
+    },
+    {
+     "text": "Cut and dried",
+     "options": [],
+     "answer": "ready-made (पूर्व तैयार योजना). e.g. He submitted a cut and dried scheme for the treatment of this institution.",
+     "marks": 2
+    },
+    {
+     "text": "Hole and corner",
+     "options": [],
+     "answer": "secret (गुप्त). e.g. I hate your hole and corner policy.",
+     "marks": 2
+    },
+    {
+     "text": "Fast and loose",
+     "options": [],
+     "answer": "deceitful (कपटपूर्ण). e.g. I don't like a fast and loose policy with anybody.",
+     "marks": 2
+    },
+    {
+     "text": "High and low",
+     "options": [],
+     "answer": "in high places and low ones (चारों तरफ, हर जगह). e.g. He searched for his books high and low.",
+     "marks": 2
+    },
+    {
+     "text": "Slow and steady",
+     "options": [],
+     "answer": "slow but regular progress (धीमा परन्तु बराबर). e.g. Slow and steady wins the race.",
+     "marks": 2
+    },
+    {
+     "text": "Well-to-do",
+     "options": [],
+     "answer": "rich (धनी, सम्पन्न). e.g. He was married in a well-to-do family.",
+     "marks": 2
+    },
+    {
+     "text": "Through thick and thin",
+     "options": [],
+     "answer": "in every condition (प्रत्येक अवस्था में). e.g. Hari helped his friend through thick and thin.",
+     "marks": 2
+    },
+    {
+     "text": "In black and white",
+     "options": [],
+     "answer": "in writing (लिखित रूप में). e.g. He gave his orders in black and white.",
+     "marks": 2
+    }
+   ]
+  },
+  {
+   "page": 322,
+   "label": "",
+   "kind": "items",
+   "source": "word_list",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "lesson": "Adverb Phrases",
+   "instruction": "Explain the meaning of the idiom and use it in a sentence.",
+   "items": [
+    {
+     "text": "Above all",
+     "options": [],
+     "answer": "before doing anything (सर्वोपरि). e.g. Above all be sincere to your duties.",
+     "marks": 2
+    },
+    {
+     "text": "Above board",
+     "options": [],
+     "answer": "without any secret (स्पष्ट). e.g. All that you do should be open and above board.",
+     "marks": 2
+    },
+    {
+     "text": "After all",
+     "options": [],
+     "answer": "in spite of everything (सब कुछ विपरीत होते हुए भी). e.g. After all he is a sincere worker.",
+     "marks": 2
+    },
+    {
+     "text": "Again and again / Over and over again / Time and again",
+     "options": [],
+     "answer": "very often (बार-बार). e.g. He tried again and again to pass the examination but failed.",
+     "marks": 2
+    },
+    {
+     "text": "As it were",
+     "options": [],
+     "answer": "as if (मानो). e.g. The sun is, as it were, the lamp of the universe.",
+     "marks": 2
+    },
+    {
+     "text": "As if",
+     "options": [],
+     "answer": "as though (मानो). e.g. He talks as if he were my guardian.",
+     "marks": 2
+    },
+    {
+     "text": "As yet",
+     "options": [],
+     "answer": "till now (अभी तक). e.g. The boy has not come back as yet.",
+     "marks": 2
+    },
+    {
+     "text": "At all",
+     "options": [],
+     "answer": "in the least (जरा भी). e.g. He does not move at all.",
+     "marks": 2
+    },
+    {
+     "text": "At once",
+     "options": [],
+     "answer": "immediately (शीघ्र). e.g. The boy came at once.",
+     "marks": 2
+    }
+   ]
+  },
+  {
+   "page": 323,
+   "label": "",
+   "kind": "items",
+   "source": "word_list",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "lesson": "Adverb Phrases",
+   "instruction": "Explain the meaning of the idiom and use it in a sentence.",
+   "items": [
+    {
+     "text": "At present",
+     "options": [],
+     "answer": "now (इस समय). e.g. At present, I can't do anything for you.",
+     "marks": 2
+    },
+    {
+     "text": "Before long",
+     "options": [],
+     "answer": "in a short time (थोड़ी देर में). e.g. He will come back before long.",
+     "marks": 2
+    },
+    {
+     "text": "By and by",
+     "options": [],
+     "answer": "after a time (थोड़ी देर बाद). e.g. The patient will feel better by and by.",
+     "marks": 2
+    },
+    {
+     "text": "By the by",
+     "options": [],
+     "answer": "incidentally (प्रसंगवश, बातों ही बातों में). e.g. Let me know, by the by, where your father is serving at present.",
+     "marks": 2
+    },
+    {
+     "text": "Far and away / Out and out",
+     "options": [],
+     "answer": "very decidedly (बेशक निश्चित). e.g. The boy is far and away the most intelligent boy in the class. ('Out and out' can also be an adjective meaning thoroughly: He is an out and out social reformer.)",
+     "marks": 2
+    },
+    {
+     "text": "Far and near / Far and wide",
+     "options": [],
+     "answer": "everywhere (सर्वत्र). e.g. The news spread far and near within a short time.",
+     "marks": 2
+    },
+    {
+     "text": "First and foremost",
+     "options": [],
+     "answer": "before anything else (सबसे पहले). e.g. It is our first and foremost duty to obey our superiors.",
+     "marks": 2
+    },
+    {
+     "text": "For long",
+     "options": [],
+     "answer": "for a long time (बहुत समय तक). e.g. He stayed in America for long.",
+     "marks": 2
+    },
+    {
+     "text": "In time",
+     "options": [],
+     "answer": "by the proper time (ठीक समय पर); also: in the end. e.g. The train arrived in time. Sinners must be punished in time.",
+     "marks": 2
+    },
+    {
+     "text": "In the long run",
+     "options": [],
+     "answer": "eventually (अन्त में). e.g. In the long run he will win the prize. ('Sooner or later' also means eventually: The wicked will be punished sooner or later.)",
+     "marks": 2
+    },
+    {
+     "text": "Now and then / Every now and then",
+     "options": [],
+     "answer": "occasionally (यदा-कदा). e.g. The boy comes to my house now and then.",
+     "marks": 2
+    },
+    {
+     "text": "Of course",
+     "options": [],
+     "answer": "naturally (जैसा स्वाभाविक है). e.g. He failed at the H.S.L.C. Examination, and of course he was very sorry for it.",
+     "marks": 2
+    },
+    {
+     "text": "Off and on",
+     "options": [],
+     "answer": "now and then (कभी-कभी). e.g. He reads Sanskrit off and on.",
+     "marks": 2
+    },
+    {
+     "text": "On the contrary",
+     "options": [],
+     "answer": "rather (बल्कि). e.g. I don't hate this man, on the contrary I love him.",
+     "marks": 2
+    }
+   ]
+  },
+  {
+   "page": 324,
+   "label": "",
+   "kind": "items",
+   "source": "word_list",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "lesson": "Adverb Phrases",
+   "instruction": "Explain the meaning of the idiom and use it in a sentence.",
+   "items": [
+    {
+     "text": "On the alert",
+     "options": [],
+     "answer": "watchful (सतर्क). e.g. They were on the alert to save themselves.",
+     "marks": 2
+    },
+    {
+     "text": "Once again",
+     "options": [],
+     "answer": "one more time (एक बार फिर). e.g. Please, tell us about this once again.",
+     "marks": 2
+    },
+    {
+     "text": "Once and again",
+     "options": [],
+     "answer": "repeatedly (बार-बार). e.g. I have warned this boy once and again.",
+     "marks": 2
+    },
+    {
+     "text": "On and on",
+     "options": [],
+     "answer": "continuously (लगातार). e.g. He worked on and on for several hours.",
+     "marks": 2
+    },
+    {
+     "text": "Now and again",
+     "options": [],
+     "answer": "occasionally (कभी-कभी). e.g. The man comes to me now and again for some help.",
+     "marks": 2
+    },
+    {
+     "text": "Once for all",
+     "options": [],
+     "answer": "for the last time (अंतिम बार). e.g. I tell you once for all that you must obey me.",
+     "marks": 2
+    },
+    {
+     "text": "Over and above",
+     "options": [],
+     "answer": "in addition to (इसके अतिरिक्त). e.g. I have many other shirts over and above this.",
+     "marks": 2
+    },
+    {
+     "text": "Through and through",
+     "options": [],
+     "answer": "nicely, thoroughly (अच्छी तरह से). e.g. I have taught this poem through and through.",
+     "marks": 2
+    },
+    {
+     "text": "To and fro",
+     "options": [],
+     "answer": "here and there (इधर-उधर). e.g. They were walking to and fro.",
+     "marks": 2
+    },
+    {
+     "text": "Then and there",
+     "options": [],
+     "answer": "at that very time and place. e.g. The police shot the man then and there.",
+     "marks": 2
+    },
+    {
+     "text": "To the contrary",
+     "options": [],
+     "answer": "in opposition (विरोध में). e.g. He had nothing to say to the contrary.",
+     "marks": 2
+    },
+    {
+     "text": "In vain",
+     "options": [],
+     "answer": "without success (व्यर्थ में). e.g. The boy tried his best to pass the examination but in vain.",
+     "marks": 2
+    },
+    {
+     "text": "As far as",
+     "options": [],
+     "answer": "to the extent that (जहाँ तक). e.g. As far as I know, the boy is sincere.",
+     "marks": 2
+    }
+   ]
+  },
+  {
+   "page": 324,
+   "lesson": "Adverb Phrases",
+   "label": "(A)",
+   "instruction": "Match (A) with (B) so as to make meaningful sentences :-",
+   "kind": "whole",
+   "source": "exercise",
+   "question_type": "exercise",
+   "difficulty": "easy",
+   "items": [
+    {
+     "text": "",
+     "table": {
+      "headers": [
+       "A",
+       "B"
+      ],
+      "rows": [
+       [
+        "1. The boy keeps his books",
+        "pros and cons of the matter"
+       ],
+       [
+        "2. One should always",
+        "well off these days"
+       ],
+       [
+        "3. I thought over the",
+        "flock together"
+       ],
+       [
+        "4. Tell me",
+        "be up and doing."
+       ],
+       [
+        "5. The Headmaster's son is",
+        "at sixes and sevens."
+       ],
+       [
+        "6. He gave his orders",
+        "the sum and substance of your story."
+       ],
+       [
+        "7. The traders are",
+        "by and by."
+       ],
+       [
+        "8. Some men raised a",
+        "far and away the best boy."
+       ],
+       [
+        "9. He will feel better",
+        "hue and cry on the street."
+       ],
+       [
+        "10. Birds of a feather",
+        "in black and white."
+       ]
+      ]
+     },
+     "answer": "1. The boy keeps his books at sixes and sevens. 2. One should always be up and doing. 3. I thought over the pros and cons of the matter. 4. Tell me the sum and substance of your story. 5. The Headmaster's son is far and away the best boy. 6. He gave his orders in black and white. 7. The traders are well off these days. 8. Some men raised a hue and cry on the street. 9. He will feel better by and by. 10. Birds of a feather flock together.",
+     "marks": 5,
+     "options": []
+    }
+   ]
+  },
+  {
+   "page": 325,
+   "label": "",
+   "kind": "items",
+   "source": "word_list",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "lesson": "Prepositional Phrases",
+   "instruction": "Explain the meaning of the idiom and use it in a sentence.",
+   "items": [
+    {
+     "text": "As to / As for / With regard to / With respect to / With reference to / In connection with / In reference to / In relation to",
+     "options": [],
+     "answer": "about, concerning (सम्बन्ध में, विषय में). e.g. I know nothing as to his character. He knows nothing with regard to this subject. With reference to your letter I have to say a few words.",
+     "marks": 2
+    },
+    {
+     "text": "At home in",
+     "options": [],
+     "answer": "expert, dexterous (निपुण). e.g. She is at home in geography.",
+     "marks": 2
+    },
+    {
+     "text": "At the top of",
+     "options": [],
+     "answer": "highest (सबसे ऊपर). e.g. His name was at the top of the list of patriots.",
+     "marks": 2
+    },
+    {
+     "text": "At enmity with",
+     "options": [],
+     "answer": "hostile (शत्रुता). e.g. They are at enmity with each other.",
+     "marks": 2
+    }
+   ]
+  },
+  {
+   "page": 325,
+   "lesson": "Adverb Phrases",
+   "label": "(b)",
+   "instruction": "Correct the following sentences :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "I have seen many ups and downs in my life.",
+     "answer": "I have seen many ups and downs in my life. (already correct)",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "Your maiden lecture charmed us all.",
+     "answer": "Your maiden speech charmed us all.",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "He is acquainted with the in and out of this matter.",
+     "answer": "He is acquainted with the ins and outs of this matter.",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "I searched for my note-book high and down.",
+     "answer": "I searched for my note-book high and low.",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "He submitted many cuts and dried schemes for the progress of this school.",
+     "answer": "He submitted many cut and dried schemes for the progress of this school.",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "He comes to my room every them and now.",
+     "answer": "He comes to my room every now and then.",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "I warn you all for once not to go outside without my permission.",
+     "answer": "I warn you all once for all not to go outside without my permission.",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "He killed him there and then.",
+     "answer": "He killed him then and there.",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "I have many other pens over and below this.",
+     "answer": "I have many other pens over and above this.",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "He does not know the x y z of Arithmetic.",
+     "answer": "He does not know the A B C of Arithmetic.",
+     "options": [],
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 325,
+   "lesson": "Adverb Phrases",
+   "label": "(C)",
+   "instruction": "Frame sentences of your own with the following :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "Bolt from the blue",
+     "answer": "Sample: The news of the accident came as a bolt from the blue.",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "open secret",
+     "answer": "Sample: It is an open secret that he wants to leave the job.",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "maiden speech",
+     "answer": "Sample: The new member's maiden speech was praised by all.",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "a hard nut to crack",
+     "answer": "Sample: This sum is a hard nut to crack.",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "slow and steady",
+     "answer": "Sample: Slow and steady wins the race.",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "fast and loose",
+     "answer": "Sample: Do not play fast and loose with your friends.",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "as yet",
+     "answer": "Sample: The results have not been declared as yet.",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "as if",
+     "answer": "Sample: He spoke as if he knew everything.",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "by the by",
+     "answer": "Sample: By the by, have you met our new teacher?",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "in the long run",
+     "answer": "Sample: Honesty pays in the long run.",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "in time",
+     "answer": "Sample: We reached the station in time.",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "for long",
+     "answer": "Sample: He did not stay in the village for long.",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "on and on",
+     "answer": "Sample: The speaker went on and on for two hours.",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "to the contrary",
+     "answer": "Sample: There is no evidence to the contrary.",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "on the contrary",
+     "answer": "Sample: He is not lazy; on the contrary, he works very hard.",
+     "options": [],
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 326,
+   "label": "",
+   "kind": "items",
+   "source": "word_list",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "lesson": "Prepositional Phrases",
+   "instruction": "Explain the meaning of the idiom and use it in a sentence.",
+   "items": [
+    {
+     "text": "At variance with",
+     "options": [],
+     "answer": "opposed (विरोध में). e.g. Your actions are at variance with your words.",
+     "marks": 2
+    },
+    {
+     "text": "According to",
+     "options": [],
+     "answer": "in agreement with (अनुसार). e.g. You should act according to the advice of your teacher.",
+     "marks": 2
+    },
+    {
+     "text": "Because of",
+     "options": [],
+     "answer": "owing to (कारण से). e.g. He was absent from the class because of illness.",
+     "marks": 2
+    },
+    {
+     "text": "By dint of / By means of / By virtue of",
+     "options": [],
+     "answer": "with the help of (द्वारा, से, जरिए). e.g. He succeeded by dint of hard labour. He got the first place by means of sincerity and hard labour. He will be promoted by virtue of his merit.",
+     "marks": 2
+    },
+    {
+     "text": "By the side of",
+     "options": [],
+     "answer": "beside (बगल में). e.g. The boy was sitting by the side of his father.",
+     "marks": 2
+    },
+    {
+     "text": "For fear of",
+     "options": [],
+     "answer": "out of fear (डर से). e.g. I took my umbrella for fear of being caught in rain.",
+     "marks": 2
+    },
+    {
+     "text": "For the sake of",
+     "options": [],
+     "answer": "for (वास्ते, लिये). e.g. I did this work for the sake of your honour.",
+     "marks": 2
+    },
+    {
+     "text": "For want of",
+     "options": [],
+     "answer": "because of the lack of (कमी के कारण). e.g. Crops have failed for want of timely rain.",
+     "marks": 2
+    },
+    {
+     "text": "In accordance with",
+     "options": [],
+     "answer": "according to (अनुसार). e.g. I acted in accordance with your advice.",
+     "marks": 2
+    },
+    {
+     "text": "In case of",
+     "options": [],
+     "answer": "in the event of (हालत में). e.g. Don't lose heart in case of failure in your attempt.",
+     "marks": 2
+    },
+    {
+     "text": "In common with",
+     "options": [],
+     "answer": "along with (साथ-साथ). e.g. Hari was also fined in common with other boys.",
+     "marks": 2
+    },
+    {
+     "text": "In defiance of",
+     "options": [],
+     "answer": "against (विरोध में). e.g. Don't act in defiance of my advice.",
+     "marks": 2
+    },
+    {
+     "text": "In favour of",
+     "options": [],
+     "answer": "on the side of (पक्ष में). e.g. They spoke in favour of our students.",
+     "marks": 2
+    },
+    {
+     "text": "In front of",
+     "options": [],
+     "answer": "before (समक्ष). e.g. There is a big shop in front of our school.",
+     "marks": 2
+    },
+    {
+     "text": "In honour of",
+     "options": [],
+     "answer": "to show respect to (सम्मान में). e.g. The office will remain closed for a day in honour of the President's visit.",
+     "marks": 2
+    },
+    {
+     "text": "In keeping with",
+     "options": [],
+     "answer": "in agreement with (अनुसार). e.g. His deeds are in keeping with his words.",
+     "marks": 2
+    },
+    {
+     "text": "In lieu of",
+     "options": [],
+     "answer": "instead of. e.g. He took up History in lieu of general geography.",
+     "marks": 2
+    },
+    {
+     "text": "In quest of",
+     "options": [],
+     "answer": "in search of (तलाश में). e.g. I am in quest of a good job.",
+     "marks": 2
+    },
+    {
+     "text": "In spite of",
+     "options": [],
+     "answer": "regardless of (बावजूद). e.g. In spite of my warning, he went to pictures.",
+     "marks": 2
+    }
+   ]
+  },
+  {
+   "page": 327,
+   "label": "",
+   "kind": "items",
+   "source": "word_list",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "lesson": "Prepositional Phrases",
+   "instruction": "Explain the meaning of the idiom and use it in a sentence.",
+   "items": [
+    {
+     "text": "In pursuit of",
+     "options": [],
+     "answer": "chasing (पीछे-पीछे). e.g. The police went in pursuit of the burglars.",
+     "marks": 2
+    },
+    {
+     "text": "In search of",
+     "options": [],
+     "answer": "looking for (खोज में). e.g. The tigress is wandering about in search of a mate.",
+     "marks": 2
+    },
+    {
+     "text": "In sight of",
+     "options": [],
+     "answer": "within view of (दृष्टि-पथ में). e.g. At last we came in sight of a town.",
+     "marks": 2
+    },
+    {
+     "text": "In the face of",
+     "options": [],
+     "answer": "in front of, facing (के सम्मुख). e.g. You should be brave in the face of danger.",
+     "marks": 2
+    },
+    {
+     "text": "In the guise of",
+     "options": [],
+     "answer": "disguised as (वेश में). e.g. The kings used to wander in villages in the guise of a beggar.",
+     "marks": 2
+    },
+    {
+     "text": "In the hope of",
+     "options": [],
+     "answer": "hoping for (आशा में). e.g. He made further attempts in the hope of getting success.",
+     "marks": 2
+    },
+    {
+     "text": "In order to",
+     "options": [],
+     "answer": "so as to (लिये, वास्ते). e.g. I will move heaven and earth in order to reach my goal.",
+     "marks": 2
+    },
+    {
+     "text": "In the teeth of",
+     "options": [],
+     "answer": "in spite of (विरोध के बावजूद). e.g. He acted boldly in the teeth of great opposition.",
+     "marks": 2
+    },
+    {
+     "text": "In view of",
+     "options": [],
+     "answer": "considering (विचारते हुए). e.g. In view of his sincerity he may be given one more chance to prove his worth.",
+     "marks": 2
+    },
+    {
+     "text": "In the event of",
+     "options": [],
+     "answer": "in case of (हालत में). e.g. We shall try again in the event of failure.",
+     "marks": 2
+    },
+    {
+     "text": "In unison with",
+     "options": [],
+     "answer": "in agreement with (अनुकूल). e.g. My views are not in unison with yours.",
+     "marks": 2
+    },
+    {
+     "text": "On the brink of",
+     "options": [],
+     "answer": "very near (बिल्कुल निकट). e.g. The government was on the brink of failure.",
+     "marks": 2
+    },
+    {
+     "text": "On the ground of",
+     "options": [],
+     "answer": "for the reason of (के आधार पर). e.g. He was granted leave on the ground of ill health.",
+     "marks": 2
+    },
+    {
+     "text": "On account of",
+     "options": [],
+     "answer": "due to (वजह से). e.g. He could not attend the meeting on account of his illness.",
+     "marks": 2
+    },
+    {
+     "text": "On the eve of",
+     "options": [],
+     "answer": "just before (ठीक पहले या समय पर). e.g. The captain died on the eve of victory.",
+     "marks": 2
+    },
+    {
+     "text": "On the part of",
+     "options": [],
+     "answer": "by, from (के हक में). e.g. Such a kind of behaviour is not good on the part of a student.",
+     "marks": 2
+    },
+    {
+     "text": "On the point of",
+     "options": [],
+     "answer": "very near (सन्निकट). e.g. The country was on the point of rebellion.",
+     "marks": 2
+    },
+    {
+     "text": "On the score of",
+     "options": [],
+     "answer": "on the basis of (के आधार पर). e.g. He should be helped on the score of his old age.",
+     "marks": 2
+    }
+   ]
+  },
+  {
+   "page": 328,
+   "label": "",
+   "kind": "items",
+   "source": "word_list",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "lesson": "Prepositional Phrases",
+   "instruction": "Explain the meaning of the idiom and use it in a sentence.",
+   "items": [
+    {
+     "text": "On the pretence of",
+     "options": [],
+     "answer": "with the excuse of (बहाने से). e.g. He remained absent on the pretence of his son's illness.",
+     "marks": 2
+    },
+    {
+     "text": "With a view to",
+     "options": [],
+     "answer": "with the aim of (के उद्देश्य से). e.g. I came here with a view to learning geography.",
+     "marks": 2
+    },
+    {
+     "text": "With an eye to",
+     "options": [],
+     "answer": "keeping in view (ध्यान या दृष्टि में रखते हुए). e.g. You should work hard with an eye to your future.",
+     "marks": 2
+    }
+   ]
+  },
+  {
+   "page": 328,
+   "lesson": "Prepositional Phrases",
+   "label": "1",
+   "instruction": "Fill up the blanks with suitable prepositions or phrases :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "fillblank",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "Indiscipline ____ the part of a soldier is the most serious crime.",
+     "answer": "on",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "They have started a club with an eye ____ profit.",
+     "answer": "to",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "The house was ____ the brink ____ collapse.",
+     "answer": "on, of",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "He tried once more ____ the hope ____ getting success.",
+     "answer": "in, of",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "He spoke ____ the school.",
+     "answer": "on behalf of / in favour of",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "The crops failed ____ reasonable rain.",
+     "answer": "for want of",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "He succeeded ____ hard labour.",
+     "answer": "by dint of",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "The boy acted ____ defiance ____ the Headmaster's orders.",
+     "answer": "in, of",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "Ganesh is senior to me in respect ____ age.",
+     "answer": "of",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "The General was shot dead ____ victory.",
+     "answer": "on the eve of",
+     "options": [],
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 328,
+   "lesson": "Prepositional Phrases",
+   "label": "2",
+   "instruction": "Construct sentences of your own with the following :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "On the verge of",
+     "answer": "Sample: The old building is on the verge of collapse.",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "in lieu of",
+     "answer": "Sample: He was given cash in lieu of leave.",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "in common with",
+     "answer": "Sample: In common with other boys, he too was punished.",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "at enmity with",
+     "answer": "Sample: The two neighbours are at enmity with each other.",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "according to",
+     "answer": "Sample: Do your work according to the rules.",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "in the teeth of",
+     "answer": "Sample: The bill was passed in the teeth of strong opposition.",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "by force of",
+     "answer": "Sample: He won the debate by force of argument.",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "at home in",
+     "answer": "Sample: She is at home in mathematics.",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "in point of",
+     "answer": "Sample: In point of honesty, he is better than his brother.",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "on the score of",
+     "answer": "Sample: He was excused on the score of his illness.",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "on behalf of",
+     "answer": "Sample: The captain received the prize on behalf of the team.",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "in quest of",
+     "answer": "Sample: He went to the city in quest of a job.",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "in prospect of",
+     "answer": "Sample: He is working hard in prospect of a promotion.",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "with an eye to",
+     "answer": "Sample: He saves money with an eye to the future.",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "in order to",
+     "answer": "Sample: He works hard in order to pass the examination.",
+     "options": [],
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 329,
+   "label": "",
+   "kind": "items",
+   "source": "word_list",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "lesson": "Lesson 2 · Miscellaneous Phrases and Idioms",
+   "instruction": "Explain the meaning of the idiom and use it in a sentence.",
+   "items": [
+    {
+     "text": "All along",
+     "options": [],
+     "answer": "throughout (लगातार). e.g. The boy has all along been absent from the class.",
+     "marks": 2
+    },
+    {
+     "text": "All the same",
+     "options": [],
+     "answer": "(1) make no difference (कोई अन्तर न पड़ना); (2) nevertheless (तो भी). e.g. It is all the same to us whether you help or keep away. I don't like coffee, all the same, I drink it.",
+     "marks": 2
+    },
+    {
+     "text": "All and sundry",
+     "options": [],
+     "answer": "everyone without distinction. e.g. They gave toffees to all and sundry present at the meeting.",
+     "marks": 2
+    },
+    {
+     "text": "All at once",
+     "options": [],
+     "answer": "suddenly (अचानक). e.g. All at once the boys came out of their classes.",
+     "marks": 2
+    },
+    {
+     "text": "All but",
+     "options": [],
+     "answer": "nearly (करीब-करीब). e.g. He is all but dead.",
+     "marks": 2
+    },
+    {
+     "text": "All over (or up)",
+     "options": [],
+     "answer": "finished, dead (मर जाना). e.g. It is all over with the patient.",
+     "marks": 2
+    },
+    {
+     "text": "As usual",
+     "options": [],
+     "answer": "as always (सदा की भाँति, सामान्यत:). e.g. He reached the school at 10 A.M. as usual.",
+     "marks": 2
+    },
+    {
+     "text": "As a rule",
+     "options": [],
+     "answer": "according to rule, usually (नियमित तौर पर). e.g. As a rule, you will have to pay all the charges.",
+     "marks": 2
+    },
+    {
+     "text": "At a low ebb",
+     "options": [],
+     "answer": "decreasing (गिरावट पर). e.g. His influence is at a low ebb.",
+     "marks": 2
+    },
+    {
+     "text": "At all costs",
+     "options": [],
+     "answer": "whatever be the cost or sacrifice (हर हालत में या हर कीमत पर). e.g. We should stick to our principles at all costs.",
+     "marks": 2
+    },
+    {
+     "text": "At all risks",
+     "options": [],
+     "answer": "whatever the risk may be (चाहे जो कुछ हो). e.g. I shall go there at all risks.",
+     "marks": 2
+    },
+    {
+     "text": "At all events",
+     "options": [],
+     "answer": "in any case (हर हालत में). e.g. He will stick to his promise at all events.",
+     "marks": 2
+    },
+    {
+     "text": "At a stretch",
+     "options": [],
+     "answer": "in one continuance (एक बार में). e.g. I can walk fifteen miles at a stretch.",
+     "marks": 2
+    },
+    {
+     "text": "At stake",
+     "options": [],
+     "answer": "in danger. e.g. His life is at stake.",
+     "marks": 2
+    },
+    {
+     "text": "At a time",
+     "options": [],
+     "answer": "together, at once (एक बार में). e.g. Send one man at a time.",
+     "marks": 2
+    },
+    {
+     "text": "At daggers drawn",
+     "options": [],
+     "answer": "violent enmity (घोर शत्रुता). e.g. They are at daggers drawn with each other.",
+     "marks": 2
+    },
+    {
+     "text": "As such",
+     "options": [],
+     "answer": "therefore (अत:). e.g. He is not well, and as such he will be absent today.",
+     "marks": 2
+    }
+   ]
+  },
+  {
+   "page": 330,
+   "label": "",
+   "kind": "items",
+   "source": "word_list",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "lesson": "Lesson 2 · Miscellaneous Phrases and Idioms",
+   "instruction": "Explain the meaning of the idiom and use it in a sentence.",
+   "items": [
+    {
+     "text": "Good-for-nothing",
+     "options": [],
+     "answer": "useless (बेकार). e.g. The boy is good-for-nothing, so everybody hates him.",
+     "marks": 2
+    },
+    {
+     "text": "A white lie",
+     "options": [],
+     "answer": "a harmless lie told to avoid hurting someone (सफेद झूठ). e.g. His statement is a white lie.",
+     "marks": 2
+    },
+    {
+     "text": "Above meanness",
+     "options": [],
+     "answer": "not capable of meanness (नीचता से परे). e.g. This boy is above such meanness.",
+     "marks": 2
+    },
+    {
+     "text": "At large",
+     "options": [],
+     "answer": "(i) freely (स्वच्छन्दतापूर्वक); (ii) in general (आम लोगों में). e.g. Animals are roaming at large in the field. He is acquainted with the people at large.",
+     "marks": 2
+    },
+    {
+     "text": "At length",
+     "options": [],
+     "answer": "(i) in detail (विस्तारपूर्वक); (ii) at last (अन्त में). e.g. He spoke at length on female education. At length, he decided to continue his study.",
+     "marks": 2
+    },
+    {
+     "text": "At one's heels",
+     "options": [],
+     "answer": "close behind (ठीक पीछे). e.g. The police were at his heels.",
+     "marks": 2
+    },
+    {
+     "text": "At random",
+     "options": [],
+     "answer": "without a definite aim (बिना लक्ष्य का). e.g. Don't kick the ball at random.",
+     "marks": 2
+    },
+    {
+     "text": "At the eleventh hour",
+     "options": [],
+     "answer": "at the last moment (अन्तिम घड़ी में). e.g. The doctor came at the eleventh hour.",
+     "marks": 2
+    },
+    {
+     "text": "At hand",
+     "options": [],
+     "answer": "near (निकट). e.g. Your examination is at hand.",
+     "marks": 2
+    },
+    {
+     "text": "At arm's length",
+     "options": [],
+     "answer": "at a distance (दूर). e.g. I keep this fellow at arm's length.",
+     "marks": 2
+    },
+    {
+     "text": "At ease",
+     "options": [],
+     "answer": "free from care (चिन्ता रहित, आराम से). e.g. He is feeling at ease now.",
+     "marks": 2
+    },
+    {
+     "text": "Bad blood",
+     "options": [],
+     "answer": "ill feeling (दुर्भावना). e.g. There should be no bad blood between us.",
+     "marks": 2
+    },
+    {
+     "text": "Beck and call",
+     "options": [],
+     "answer": "at one's will (आज्ञा मानना). e.g. You should be at our beck and call.",
+     "marks": 2
+    },
+    {
+     "text": "Beyond measure",
+     "options": [],
+     "answer": "excessively (अत्यधिक). e.g. His success has surprised us beyond measure.",
+     "marks": 2
+    },
+    {
+     "text": "Beyond doubt",
+     "options": [],
+     "answer": "doubtlessly (निस्सन्देह). e.g. They will pass beyond doubt.",
+     "marks": 2
+    },
+    {
+     "text": "By fits and starts",
+     "options": [],
+     "answer": "irregularly (रुक-रुक, अनियमित रूप से). e.g. If you read by fits and starts, you cannot pass the examination.",
+     "marks": 2
+    },
+    {
+     "text": "By fair means or foul",
+     "options": [],
+     "answer": "by any means (किसी भी प्रकार से). e.g. I shall do it by fair means or foul.",
+     "marks": 2
+    },
+    {
+     "text": "By hook or by crook",
+     "options": [],
+     "answer": "by any means (किसी प्रकार से). e.g. I must do this work by hook or by crook.",
+     "marks": 2
+    },
+    {
+     "text": "By leaps and bounds",
+     "options": [],
+     "answer": "rapidly (दिन-दूनी रात-चौगुनी). e.g. He is progressing by leaps and bounds.",
+     "marks": 2
+    }
+   ]
+  },
+  {
+   "page": 331,
+   "label": "",
+   "kind": "items",
+   "source": "word_list",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "lesson": "Lesson 2 · Miscellaneous Phrases and Idioms",
+   "instruction": "Explain the meaning of the idiom and use it in a sentence.",
+   "items": [
+    {
+     "text": "Breathe one's last",
+     "options": [],
+     "answer": "to die (मरना). e.g. He breathed his last at the age of fifty.",
+     "marks": 2
+    },
+    {
+     "text": "Below the mark",
+     "options": [],
+     "answer": "below the standard (निम्न श्रेणी का). e.g. His answer to this question was below the mark.",
+     "marks": 2
+    },
+    {
+     "text": "Cats and dogs",
+     "options": [],
+     "answer": "heavily (मूसलाधार). e.g. It rained cats and dogs last night.",
+     "marks": 2
+    },
+    {
+     "text": "Child's play",
+     "options": [],
+     "answer": "too easy (अति सरल). e.g. This work is child's play for us.",
+     "marks": 2
+    },
+    {
+     "text": "Fair and square",
+     "options": [],
+     "answer": "just, honest (स्थायी). e.g. He is fair and square in his dealings.",
+     "marks": 2
+    },
+    {
+     "text": "Few and far between",
+     "options": [],
+     "answer": "rare (बहुत कम). e.g. Hari's visits to my house are few and far between.",
+     "marks": 2
+    },
+    {
+     "text": "Flesh and blood",
+     "options": [],
+     "answer": "human being (मानव). e.g. Flesh and blood cannot bear such an insult.",
+     "marks": 2
+    },
+    {
+     "text": "Fire and fury",
+     "options": [],
+     "answer": "passion. e.g. His speech was full of fire and fury.",
+     "marks": 2
+    },
+    {
+     "text": "From time to time",
+     "options": [],
+     "answer": "occasionally (समय-समय पर). e.g. He used to come to my house from time to time.",
+     "marks": 2
+    },
+    {
+     "text": "Hand and glove",
+     "options": [],
+     "answer": "very intimate. e.g. He is hand and glove with me.",
+     "marks": 2
+    },
+    {
+     "text": "Hard and fast",
+     "options": [],
+     "answer": "fixed (निश्चित). e.g. There is no hard and fast condition about it.",
+     "marks": 2
+    },
+    {
+     "text": "Hair-breadth escape",
+     "options": [],
+     "answer": "narrow escape (बाल-बाल बचना). e.g. I had a hair-breadth escape in the accident.",
+     "marks": 2
+    },
+    {
+     "text": "Head or tail",
+     "options": [],
+     "answer": "nothing at all (न सिर, न पूंछ - कुछ भी नहीं). e.g. I could not make head or tail of his speech.",
+     "marks": 2
+    },
+    {
+     "text": "Hand in hand",
+     "options": [],
+     "answer": "together. e.g. They used to work hand in hand for the benefit of the club.",
+     "marks": 2
+    },
+    {
+     "text": "Heart and soul",
+     "options": [],
+     "answer": "earnestly (प्राणपन, दिल से). e.g. He tried heart and soul to help me.",
+     "marks": 2
+    },
+    {
+     "text": "Here and there",
+     "options": [],
+     "answer": "scattered (इधर-उधर). e.g. There were a few trees here and there.",
+     "marks": 2
+    },
+    {
+     "text": "In a body",
+     "options": [],
+     "answer": "together (एक साथ). e.g. The boys went to the Headmaster in a body.",
+     "marks": 2
+    },
+    {
+     "text": "In a fix",
+     "options": [],
+     "answer": "puzzled (घबड़ा जाना, उधेड़ बुन में). e.g. I am in a fix and seek your advice.",
+     "marks": 2
+    },
+    {
+     "text": "Inasmuch as",
+     "options": [],
+     "answer": "since (चूंकि, क्योंकि). e.g. He was pardoned inasmuch as he was repentant.",
+     "marks": 2
+    }
+   ]
+  },
+  {
+   "page": 332,
+   "label": "",
+   "kind": "items",
+   "source": "word_list",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "lesson": "Lesson 2 · Miscellaneous Phrases and Idioms",
+   "instruction": "Explain the meaning of the idiom and use it in a sentence.",
+   "items": [
+    {
+     "text": "In a nutshell",
+     "options": [],
+     "answer": "briefly (संक्षेप में). e.g. Please, tell me the story in a nutshell.",
+     "marks": 2
+    },
+    {
+     "text": "In a dilemma",
+     "options": [],
+     "answer": "in a state of doubt between two choices (भ्रम में पड़ना). e.g. Finding two answers to the question the boy was in a dilemma.",
+     "marks": 2
+    },
+    {
+     "text": "Get rid of",
+     "options": [],
+     "answer": "be free of (छुटकारा पाना). e.g. Try your best to get rid of bad habits.",
+     "marks": 2
+    },
+    {
+     "text": "In cold blood",
+     "options": [],
+     "answer": "deliberately (सोच विचार कर, समझ-बूझ कर). e.g. The murder was committed in cold blood.",
+     "marks": 2
+    },
+    {
+     "text": "In fine",
+     "options": [],
+     "answer": "in short. e.g. In fine, he is an ideal man.",
+     "marks": 2
+    },
+    {
+     "text": "In full swing",
+     "options": [],
+     "answer": "briskly (जोरों से). e.g. Music was going on in full swing.",
+     "marks": 2
+    },
+    {
+     "text": "In no time",
+     "options": [],
+     "answer": "very soon (शीघ्र ही). e.g. He disappeared from the class in no time.",
+     "marks": 2
+    },
+    {
+     "text": "In the good books of",
+     "options": [],
+     "answer": "in favour with. e.g. This boy is in the good books of his teachers.",
+     "marks": 2
+    },
+    {
+     "text": "In the light of",
+     "options": [],
+     "answer": "according to (के अनुसार). e.g. The matter was discussed in the light of the Headmaster's report.",
+     "marks": 2
+    },
+    {
+     "text": "In the nick of time",
+     "options": [],
+     "answer": "just in time (ऐन वक्त पर). e.g. We reached the examination hall in the nick of time.",
+     "marks": 2
+    },
+    {
+     "text": "In vogue",
+     "options": [],
+     "answer": "in fashion (प्रचलित). e.g. This dress is not in vogue now-a-days.",
+     "marks": 2
+    },
+    {
+     "text": "Intact",
+     "options": [],
+     "answer": "undamaged, as it was (यथा अवस्था). e.g. Everything is intact here.",
+     "marks": 2
+    },
+    {
+     "text": "Jack of all trades",
+     "options": [],
+     "answer": "one who can do many kinds of work (हरफन मौला). e.g. John is jack of all trades but master of none.",
+     "marks": 2
+    },
+    {
+     "text": "Laughing stock",
+     "options": [],
+     "answer": "an object of ridicule (हँसी का पात्र). e.g. They made him a laughing stock for his strange behaviours.",
+     "marks": 2
+    },
+    {
+     "text": "Leave no stone unturned",
+     "options": [],
+     "answer": "exert utmost (पूरी चेष्टा करना). e.g. He left no stone unturned to beat his opponent.",
+     "marks": 2
+    },
+    {
+     "text": "Life and soul",
+     "options": [],
+     "answer": "everything (सर्वेसर्वा). e.g. He is the life and soul of our school.",
+     "marks": 2
+    },
+    {
+     "text": "Leave in the lurch",
+     "options": [],
+     "answer": "desert in difficulty (विपत्ति में साथ छोड़ देना). e.g. He left his friend in the lurch.",
+     "marks": 2
+    },
+    {
+     "text": "Look sharp",
+     "options": [],
+     "answer": "make haste (जल्दी करना). e.g. Look sharp, or you cannot reach the place in time.",
+     "marks": 2
+    },
+    {
+     "text": "Lose heart",
+     "options": [],
+     "answer": "be discouraged (हिम्मत हारना). e.g. We should not lose heart even after failures.",
+     "marks": 2
+    }
+   ]
+  },
+  {
+   "page": 333,
+   "label": "",
+   "kind": "items",
+   "source": "word_list",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "lesson": "Lesson 2 · Miscellaneous Phrases and Idioms",
+   "instruction": "Explain the meaning of the idiom and use it in a sentence.",
+   "items": [
+    {
+     "text": "Make good",
+     "options": [],
+     "answer": "(i) fulfil (पूरा करना); (ii) succeed in; (iii) compensate (पूरा करना). e.g. The boy made good his promise. The thief made good his escape. He made good his loss.",
+     "marks": 2
+    },
+    {
+     "text": "Make up one's mind",
+     "options": [],
+     "answer": "decide (निश्चय करना). e.g. He made up his mind to do this work.",
+     "marks": 2
+    },
+    {
+     "text": "Muster strong",
+     "options": [],
+     "answer": "gather in large number (भारी संख्या में जमा होना). e.g. People mustered strong in the field to welcome the President.",
+     "marks": 2
+    },
+    {
+     "text": "Null and void",
+     "options": [],
+     "answer": "invalid (रद्द). e.g. The resolution was declared null and void.",
+     "marks": 2
+    },
+    {
+     "text": "Nook and corner",
+     "options": [],
+     "answer": "everywhere (हर जगह कोने-कोने से). e.g. I searched every nook and corner for the missing pen.",
+     "marks": 2
+    },
+    {
+     "text": "Nip in the bud",
+     "options": [],
+     "answer": "destroy at the beginning (आरम्भ में ही नष्ट होना). e.g. All his hopes were nipped in the bud by the death of his father.",
+     "marks": 2
+    },
+    {
+     "text": "No sooner ... than",
+     "options": [],
+     "answer": "as soon as (ज्योंहि). e.g. No sooner had he come than I left the room.",
+     "marks": 2
+    },
+    {
+     "text": "Not only ... but also",
+     "options": [],
+     "answer": "(केवल-नहीं-बल्कि). e.g. Not only he but his sons also were present there.",
+     "marks": 2
+    },
+    {
+     "text": "Of no avail",
+     "options": [],
+     "answer": "fruitless (निष्फल). e.g. All his attempts were of no avail.",
+     "marks": 2
+    },
+    {
+     "text": "Of the first water",
+     "options": [],
+     "answer": "of the highest quality (उच्चकोटि का). e.g. He is a poet of the first water.",
+     "marks": 2
+    },
+    {
+     "text": "One and all",
+     "options": [],
+     "answer": "everyone (सर्वसम्मति से). e.g. The proposal was supported by one and all.",
+     "marks": 2
+    },
+    {
+     "text": "On pain of",
+     "options": [],
+     "answer": "being threatened with (भय दिखा कर). e.g. He was ordered to sign the papers on pain of a heavy fine.",
+     "marks": 2
+    },
+    {
+     "text": "On the spur of the moment",
+     "options": [],
+     "answer": "on a sudden impulse (क्षणिक-आवेश में). e.g. He committed suicide on the spur of the moment.",
+     "marks": 2
+    },
+    {
+     "text": "On the whole",
+     "options": [],
+     "answer": "taking everything together (कुल मिलाजुला कर). e.g. His behaviour is good on the whole.",
+     "marks": 2
+    },
+    {
+     "text": "Out of doors",
+     "options": [],
+     "answer": "in the open (घर से बाहर, खुले मैदान में). e.g. The boy slept out of doors at night.",
+     "marks": 2
+    },
+    {
+     "text": "On the wane",
+     "options": [],
+     "answer": "declining (नीचे उतरना). e.g. The moon is on the wane.",
+     "marks": 2
+    },
+    {
+     "text": "Out of order",
+     "options": [],
+     "answer": "upset, not working (गड़बड़ होना). e.g. My stomach is a little out of order at present.",
+     "marks": 2
+    },
+    {
+     "text": "Out of place",
+     "options": [],
+     "answer": "unfit (अनुचित). e.g. Your remark is out of place.",
+     "marks": 2
+    },
+    {
+     "text": "Out of pocket",
+     "options": [],
+     "answer": "without money (खाली जेब). e.g. I am out of pocket at present.",
+     "marks": 2
+    },
+    {
+     "text": "Out of the question",
+     "options": [],
+     "answer": "impossible (सवाल पैदा न होना). e.g. It is out of the question for you to go there.",
+     "marks": 2
+    }
+   ]
+  },
+  {
+   "page": 334,
+   "label": "",
+   "kind": "items",
+   "source": "word_list",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "lesson": "Lesson 2 · Miscellaneous Phrases and Idioms",
+   "instruction": "Explain the meaning of the idiom and use it in a sentence.",
+   "items": [
+    {
+     "text": "Out of sorts",
+     "options": [],
+     "answer": "unwell (अस्वस्थ). e.g. He is out of sorts today.",
+     "marks": 2
+    },
+    {
+     "text": "Out at elbows",
+     "options": [],
+     "answer": "poor (गरीब). e.g. The man is out at elbows now.",
+     "marks": 2
+    },
+    {
+     "text": "Out of the wood",
+     "options": [],
+     "answer": "free from difficulties (मुश्किल से मुक्त होना). e.g. He was out of the wood soon after the arrival of his brother.",
+     "marks": 2
+    },
+    {
+     "text": "The rank and file",
+     "options": [],
+     "answer": "ordinary soldiers, ordinary members. e.g. The rank and file followed their General's command.",
+     "marks": 2
+    },
+    {
+     "text": "Safe and sound",
+     "options": [],
+     "answer": "safe (सुरक्षित). e.g. He reached home safe and sound.",
+     "marks": 2
+    },
+    {
+     "text": "Rhyme or reason",
+     "options": [],
+     "answer": "reason (कारण). e.g. He abused me without any rhyme or reason.",
+     "marks": 2
+    },
+    {
+     "text": "To the backbone",
+     "options": [],
+     "answer": "thoroughly (बिल्कुल). e.g. The boy is wicked to the backbone.",
+     "marks": 2
+    },
+    {
+     "text": "To the last",
+     "options": [],
+     "answer": "to the end (अन्तिम क्षण तक). e.g. Our soldiers fought to the last.",
+     "marks": 2
+    },
+    {
+     "text": "Tooth and nail",
+     "options": [],
+     "answer": "very strongly (डट कर). e.g. He opposed the resolution tooth and nail.",
+     "marks": 2
+    },
+    {
+     "text": "To one's heart's content",
+     "options": [],
+     "answer": "as much as one wants (दिलभर). e.g. We enjoyed the scenery to our heart's content.",
+     "marks": 2
+    },
+    {
+     "text": "To the point",
+     "options": [],
+     "answer": "pertinent (उचित, योग्य). e.g. Answer the questions to the point.",
+     "marks": 2
+    },
+    {
+     "text": "Ways and means",
+     "options": [],
+     "answer": "plan (उपाय). e.g. They were thinking of the ways and means for raising the funds.",
+     "marks": 2
+    },
+    {
+     "text": "Weal and woe",
+     "options": [],
+     "answer": "joys and sorrows (सुख-दु:ख). e.g. You should stand by your friend in weal and woe.",
+     "marks": 2
+    },
+    {
+     "text": "With flying colours",
+     "options": [],
+     "answer": "victoriously (विजयी). e.g. The Indian soldiers returned from Bangladesh with flying colours.",
+     "marks": 2
+    },
+    {
+     "text": "With a high hand",
+     "options": [],
+     "answer": "strongly (जबर्दस्त रूप से). e.g. He suppressed the rebellion with a high hand.",
+     "marks": 2
+    },
+    {
+     "text": "With might and main",
+     "options": [],
+     "answer": "with all one's strength (सारी शक्ति के साथ). e.g. I shall try once more with might and main.",
+     "marks": 2
+    },
+    {
+     "text": "Yeoman's service",
+     "options": [],
+     "answer": "valuable service (महान् सेवा). e.g. Pandit Nehru did yeoman's service for the good of his country.",
+     "marks": 2
+    },
+    {
+     "text": "As good as",
+     "options": [],
+     "answer": "almost (करीब-करीब). e.g. The man is as good as dead.",
+     "marks": 2
+    },
+    {
+     "text": "Beat about the bush",
+     "options": [],
+     "answer": "avoid the main point (विषय-वस्तु से दूर जाना). e.g. Instead of beating about the bush, come to the point.",
+     "marks": 2
+    }
+   ]
+  },
+  {
+   "page": 335,
+   "label": "",
+   "kind": "items",
+   "source": "word_list",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "lesson": "Lesson 2 · Miscellaneous Phrases and Idioms",
+   "instruction": "Explain the meaning of the idiom and use it in a sentence.",
+   "items": [
+    {
+     "text": "Beggar description",
+     "options": [],
+     "answer": "be too great to be described (अवर्णनीय). e.g. The sufferings of the hungry people beggar description.",
+     "marks": 2
+    },
+    {
+     "text": "Black sheep",
+     "options": [],
+     "answer": "wicked person (दुरात्मा, दुष्ट व्यक्ति). e.g. There are black sheep in every society.",
+     "marks": 2
+    },
+    {
+     "text": "Blue blood",
+     "options": [],
+     "answer": "high birth (उच्चकुल में जन्म). e.g. They are proud of their blue blood.",
+     "marks": 2
+    },
+    {
+     "text": "Blue ribbon",
+     "options": [],
+     "answer": "highest honour (सर्वोच्च सम्मान). e.g. The rank of the commander-in-chief is the blue ribbon in the military department.",
+     "marks": 2
+    },
+    {
+     "text": "Bone of contention",
+     "options": [],
+     "answer": "subject of dispute (विवाद की वस्तु). e.g. What is the bone of contention between these two nations?",
+     "marks": 2
+    },
+    {
+     "text": "Break the news",
+     "options": [],
+     "answer": "tell sad news (दु:खद समाचार सुनाना). e.g. Vidler broke the news of Tom's death in a roundabout manner.",
+     "marks": 2
+    },
+    {
+     "text": "Bring to bay",
+     "options": [],
+     "answer": "corner, force to admit (अपराध स्वीकार कराना). e.g. The accused was brought to bay at last in the court.",
+     "marks": 2
+    },
+    {
+     "text": "Bring to light",
+     "options": [],
+     "answer": "disclose (अज्ञात बातों को प्रकाश में लाना). e.g. The secret was brought to light.",
+     "marks": 2
+    },
+    {
+     "text": "Bring to book",
+     "options": [],
+     "answer": "punish (सजा देना). e.g. He was brought to book for neglect of his duty.",
+     "marks": 2
+    },
+    {
+     "text": "Burning question",
+     "options": [],
+     "answer": "a very important problem (ज्वलन्त समस्या). e.g. The solution of the food problem is the burning question of the day.",
+     "marks": 2
+    },
+    {
+     "text": "Cry over spilt milk",
+     "options": [],
+     "answer": "regret uselessly (व्यर्थ का पश्चाताप करना). e.g. Don't cry over spilt milk.",
+     "marks": 2
+    },
+    {
+     "text": "Crying need",
+     "options": [],
+     "answer": "supreme need (सबसे बड़ी आवश्यकता). e.g. Food is the crying need of our people.",
+     "marks": 2
+    },
+    {
+     "text": "Die in harness",
+     "options": [],
+     "answer": "go on working till death (आमरण कार्यरत रहना). e.g. Pt. Jawaharlal Nehru died in harness.",
+     "marks": 2
+    },
+    {
+     "text": "End in smoke",
+     "options": [],
+     "answer": "come to nothing (व्यर्थ जाना). e.g. All his efforts ended in smoke.",
+     "marks": 2
+    },
+    {
+     "text": "Fag end",
+     "options": [],
+     "answer": "last part (अन्तिम भाग में). e.g. He came at the fag end of the function.",
+     "marks": 2
+    },
+    {
+     "text": "Face to face",
+     "options": [],
+     "answer": "facing each other (आमने-सामने). e.g. The soldiers were standing face to face in the battle field.",
+     "marks": 2
+    },
+    {
+     "text": "Hold good",
+     "options": [],
+     "answer": "be applicable (जायज होना). e.g. This rule will not hold good here.",
+     "marks": 2
+    },
+    {
+     "text": "Lie in wait",
+     "options": [],
+     "answer": "watch in ambush (घात में रहना). e.g. The tiger lay in wait for its prey.",
+     "marks": 2
+    }
+   ]
+  },
+  {
+   "page": 336,
+   "label": "",
+   "kind": "items",
+   "source": "word_list",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "lesson": "Lesson 2 · Miscellaneous Phrases and Idioms",
+   "instruction": "Explain the meaning of the idiom and use it in a sentence.",
+   "items": [
+    {
+     "text": "Lay waste",
+     "options": [],
+     "answer": "plunder and destroy (वीरान करना). e.g. The barbarians laid waste the land.",
+     "marks": 2
+    },
+    {
+     "text": "Steer clear of",
+     "options": [],
+     "answer": "avoid (दूर रखना). e.g. Steer clear of fair-weather friends.",
+     "marks": 2
+    },
+    {
+     "text": "Root and branch",
+     "options": [],
+     "answer": "completely (समूल). e.g. Social evils should be removed root and branch.",
+     "marks": 2
+    },
+    {
+     "text": "P's and q's",
+     "options": [],
+     "answer": "one's manners and behaviour (गलत बात या गलत काम करना से बचना). e.g. A teacher must be mindful of his p's and q's.",
+     "marks": 2
+    },
+    {
+     "text": "Part and parcel",
+     "options": [],
+     "answer": "inseparable part (अभिन्न अंग). e.g. Kashmir is a part and parcel of India.",
+     "marks": 2
+    },
+    {
+     "text": "Take to task",
+     "options": [],
+     "answer": "reprimand (झिड़कना). e.g. He was taken to task for coming late.",
+     "marks": 2
+    }
+   ]
+  },
+  {
+   "page": 336,
+   "lesson": "Lesson 2 · Miscellaneous Phrases and Idioms",
+   "label": "1 (a)",
+   "instruction": "Match (A) with (B) so as to make meaningful sentences :-",
+   "kind": "whole",
+   "source": "exercise",
+   "question_type": "exercise",
+   "difficulty": "easy",
+   "items": [
+    {
+     "text": "",
+     "table": {
+      "headers": [
+       "A",
+       "B"
+      ],
+      "rows": [
+       [
+        "1. Let us work",
+        "fair and square in your dealings"
+       ],
+       [
+        "2. I know the ins",
+        "in the long run"
+       ],
+       [
+        "3. India is progressing",
+        "few and far between"
+       ],
+       [
+        "4. You will be respected if you are",
+        "at random"
+       ],
+       [
+        "5. Truth wins",
+        "what to do"
+       ],
+       [
+        "6. Don't kick the ball",
+        "with a view to seeking help"
+       ],
+       [
+        "7. Happy days are",
+        "on the score of ignorance"
+       ],
+       [
+        "8. He is excused",
+        "heart and soul to make India progressive"
+       ],
+       [
+        "9. I went to him",
+        "and outs of this matter"
+       ],
+       [
+        "10. He was at a loss to decide",
+        "by leaps and bounds."
+       ]
+      ]
+     },
+     "answer": "1. Let us work heart and soul to make India progressive. 2. I know the ins and outs of this matter. 3. India is progressing by leaps and bounds. 4. You will be respected if you are fair and square in your dealings. 5. Truth wins in the long run. 6. Don't kick the ball at random. 7. Happy days are few and far between. 8. He is excused on the score of ignorance. 9. I went to him with a view to seeking help. 10. He was at a loss to decide what to do.",
+     "marks": 5,
+     "options": []
+    }
+   ]
+  },
+  {
+   "page": 336,
+   "lesson": "Lesson 2 · Miscellaneous Phrases and Idioms",
+   "label": "1 (b)",
+   "instruction": "Match (A) with (B) so as to make meaningful sentences :-",
+   "kind": "whole",
+   "source": "exercise",
+   "question_type": "exercise",
+   "difficulty": "easy",
+   "items": [
+    {
+     "text": "",
+     "table": {
+      "headers": [
+       "A",
+       "B"
+      ],
+      "rows": [
+       [
+        "1. His dog",
+        "ran as fast as he could."
+       ],
+       [
+        "2. His foolish arguments made him",
+        "no stone unturned to arrest the thief."
+       ],
+       [
+        "3. Flesh and blood",
+        "part and parcel of India."
+       ],
+       [
+        "4. He does not know",
+        "ran after the thieves."
+       ],
+       [
+        "5. Kashmir is a",
+        "is not a bed of roses."
+       ],
+       [
+        "6. The police left",
+        "tooth and nail for our rights."
+       ],
+       [
+        "7. The competitor",
+        "the A B C of Sanskrit."
+       ],
+       [
+        "8. We will fight",
+        "a laughing stock."
+       ],
+       [
+        "9. The post of the Prime Minister",
+        "can bear it no longer."
+       ]
+      ]
+     },
+     "answer": "1. His dog ran after the thieves. 2. His foolish arguments made him a laughing stock. 3. Flesh and blood can bear it no longer. 4. He does not know the A B C of Sanskrit. 5. Kashmir is a part and parcel of India. 6. The police left no stone unturned to arrest the thief. 7. The competitor ran as fast as he could. 8. We will fight tooth and nail for our rights. 9. The post of the Prime Minister is not a bed of roses.",
+     "marks": 5,
+     "options": []
+    }
+   ]
+  },
+  {
+   "page": 337,
+   "lesson": "Lesson 2 · Miscellaneous Phrases and Idioms",
+   "label": "1 (c)",
+   "instruction": "Match (A) with (B) so as to make meaningful sentences :-",
+   "kind": "whole",
+   "source": "exercise",
+   "question_type": "exercise",
+   "difficulty": "easy",
+   "items": [
+    {
+     "text": "",
+     "table": {
+      "headers": [
+       "A",
+       "B"
+      ],
+      "rows": [
+       [
+        "1. A pleader speaks",
+        "in the face of these difficulties."
+       ],
+       [
+        "2. He stood by me",
+        "nipped in the bud by the sudden death of his father."
+       ],
+       [
+        "3. Steer clear of",
+        "through thick and thin."
+       ],
+       [
+        "4. Nothing can be done",
+        "hold good here."
+       ],
+       [
+        "5. All his hopes were",
+        "for his prey."
+       ],
+       [
+        "6. The tiger lay in wait",
+        "on behalf of his clients."
+       ],
+       [
+        "7. This formula does not",
+        "fair-weather friends."
+       ]
+      ]
+     },
+     "answer": "1. A pleader speaks on behalf of his clients. 2. He stood by me through thick and thin. 3. Steer clear of fair-weather friends. 4. Nothing can be done in the face of these difficulties. 5. All his hopes were nipped in the bud by the sudden death of his father. 6. The tiger lay in wait for his prey. 7. This formula does not hold good here.",
+     "marks": 5,
+     "options": []
+    }
+   ]
+  },
+  {
+   "page": 337,
+   "lesson": "Lesson 2 · Miscellaneous Phrases and Idioms",
+   "label": "2",
+   "instruction": "Correct the following sentences :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "He acted boldly in the tooth of great opposition.",
+     "answer": "He acted boldly in the teeth of great opposition.",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "You should be brave on the face of difficulties.",
+     "answer": "You should be brave in the face of difficulties.",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "He died in the eve of victory.",
+     "answer": "He died on the eve of victory.",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "It rained dogs and cats last night.",
+     "answer": "It rained cats and dogs last night.",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "I am always on your beck and call.",
+     "answer": "I am always at your beck and call.",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "His first speech could not impress.",
+     "answer": "His maiden speech could not impress.",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "He come here on the guise of a hermit.",
+     "answer": "He came here in the guise of a hermit.",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "They did the work heart and head.",
+     "answer": "They did the work heart and soul.",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "I am below of sorts and can't go out.",
+     "answer": "I am out of sorts and can't go out.",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "Don't believe in his long talks.",
+     "answer": "Don't believe in his tall talk.",
+     "options": [],
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 337,
+   "lesson": "Lesson 2 · Miscellaneous Phrases and Idioms",
+   "label": "3",
+   "instruction": "Make sentences of your own with the following :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "In the nick of time",
+     "answer": "Sample: The doctor arrived in the nick of time and saved the patient.",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "in spite of",
+     "answer": "Sample: In spite of the rain, the match went on.",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "look sharp",
+     "answer": "Sample: Look sharp, or you will miss the bus.",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "as good as",
+     "answer": "Sample: The old car is as good as new.",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "wear and tear",
+     "answer": "Sample: The machine shows signs of wear and tear.",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "bring to book",
+     "answer": "Sample: The guilty officers must be brought to book.",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "fag end",
+     "answer": "Sample: He arrived at the fag end of the meeting.",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "the long and the short",
+     "answer": "Sample: The long and the short of it is that he has failed.",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "hold good",
+     "answer": "Sample: This rule does not hold good in every case.",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "man of parts",
+     "answer": "Sample: Our headmaster is a man of parts.",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "inasmuch as",
+     "answer": "Sample: He was forgiven inasmuch as he admitted his mistake.",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "beat about the bush",
+     "answer": "Sample: Don't beat about the bush; tell me the truth.",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "end in smoke",
+     "answer": "Sample: All his plans ended in smoke.",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "fall flat",
+     "answer": "Sample: His jokes fell flat on the audience.",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "all on a sudden",
+     "answer": "Sample: All on a sudden, the lights went out.",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "in full swing",
+     "answer": "Sample: The preparations for the festival are in full swing.",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "burning question",
+     "answer": "Sample: Unemployment is the burning question of the day.",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "kith and kin",
+     "answer": "Sample: He invited all his kith and kin to the wedding.",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "in honour of",
+     "answer": "Sample: A party was given in honour of the chief guest.",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "in defiance of",
+     "answer": "Sample: He went out in defiance of his father's orders.",
+     "options": [],
+     "marks": 1
+    }
+   ]
+  }
+ ]
+}

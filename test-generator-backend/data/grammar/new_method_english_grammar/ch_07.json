@@ -1,0 +1,511 @@
+{
+ "book": "new_method_english_grammar",
+ "book_title": "A New Method English Grammar (Class IX & X)",
+ "chapter_number": 7,
+ "chapter": "Clauses",
+ "pages": [
+  102,
+  112
+ ],
+ "source_pdf": "99f182ee-English_A New Method English Grammar_Hindi_Class IX-X.pdf",
+ "exercises": [
+  {
+   "page": 107,
+   "lesson": "LESSON 1",
+   "label": "(1)",
+   "instruction": "Point out the Noun clauses in the following :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "short_answer",
+   "difficulty": "easy",
+   "items": [
+    {
+     "text": "He knows that you are right.",
+     "options": [],
+     "answer": "Noun clause: that you are right",
+     "marks": 1
+    },
+    {
+     "text": "It is a report that he will come back soon.",
+     "options": [],
+     "answer": "Noun clause: that he will come back soon",
+     "marks": 1
+    },
+    {
+     "text": "Why he did so is a secret.",
+     "options": [],
+     "answer": "Noun clause: Why he did so",
+     "marks": 1
+    },
+    {
+     "text": "I know nothing about what he will eat.",
+     "options": [],
+     "answer": "Noun clause: what he will eat",
+     "marks": 1
+    },
+    {
+     "text": "It is known that he is a thief.",
+     "options": [],
+     "answer": "Noun clause: that he is a thief",
+     "marks": 1
+    },
+    {
+     "text": "She promised that she would try.",
+     "options": [],
+     "answer": "Noun clause: that she would try",
+     "marks": 1
+    },
+    {
+     "text": "This is what I wanted.",
+     "options": [],
+     "answer": "Noun clause: what I wanted",
+     "marks": 1
+    },
+    {
+     "text": "When I shall go is uncertain.",
+     "options": [],
+     "answer": "Noun clause: When I shall go",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 107,
+   "lesson": "LESSON 1",
+   "label": "(2)",
+   "instruction": "Substitute Noun clauses for the quoted portions in the following:-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "He admitted his ‘fault’.",
+     "options": [],
+     "answer": "He admitted that he was at fault.",
+     "marks": 1
+    },
+    {
+     "text": "This is my ‘birth place’.",
+     "options": [],
+     "answer": "This is where I was born.",
+     "marks": 1
+    },
+    {
+     "text": "They have heard of his ‘success’.",
+     "options": [],
+     "answer": "They have heard that he has succeeded.",
+     "marks": 1
+    },
+    {
+     "text": "I hope ‘to win’.",
+     "options": [],
+     "answer": "I hope that I shall win.",
+     "marks": 1
+    },
+    {
+     "text": "The officer noted my ‘regularities’.",
+     "options": [],
+     "answer": "The officer noted that I was regular.",
+     "marks": 1
+    },
+    {
+     "text": "I wish ‘him success’.",
+     "options": [],
+     "answer": "I wish that he may succeed.",
+     "marks": 1
+    },
+    {
+     "text": "He assured me of ‘his help’.",
+     "options": [],
+     "answer": "He assured me that he would help me.",
+     "marks": 1
+    },
+    {
+     "text": "He knows me ‘to be honest’.",
+     "options": [],
+     "answer": "He knows that I am honest.",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 107,
+   "lesson": "LESSON 1",
+   "label": "(3)",
+   "instruction": "Construct some sentences of your own to illustrate the various functions of the Noun clause.",
+   "kind": "whole",
+   "source": "exercise",
+   "question_type": "long_answer",
+   "difficulty": "hard",
+   "items": [
+    {
+     "text": "Construct some sentences of your own to illustrate the various functions of the Noun clause.",
+     "options": [],
+     "answer": "Sample: 1. That he is honest is known to all (Subject). 2. I know that he is a good boy (Object). 3. My belief is that he will pass (Complement). 4. Listen to what I say (Object to preposition). 5. The news that he died is true (Apposition).",
+     "marks": 5
+    }
+   ]
+  },
+  {
+   "page": 109,
+   "lesson": "LESSON 2 Adjective Clauses",
+   "label": "1.",
+   "instruction": "Pick out the Adjective clauses the following :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "short_answer",
+   "difficulty": "easy",
+   "items": [
+    {
+     "text": "He is a man whom we all respect.",
+     "options": [],
+     "answer": "Adjective clause: whom we all respect",
+     "marks": 1
+    },
+    {
+     "text": "The time when the visitors will arrive is not known.",
+     "options": [],
+     "answer": "Adjective clause: when the visitors will arrive",
+     "marks": 1
+    },
+    {
+     "text": "The house where the theft took place is near the police station.",
+     "options": [],
+     "answer": "Adjective clause: where the theft took place",
+     "marks": 1
+    },
+    {
+     "text": "This is the house I sold.",
+     "options": [],
+     "answer": "Adjective clause: (that) I sold",
+     "marks": 1
+    },
+    {
+     "text": "I want such a man as will work hard.",
+     "options": [],
+     "answer": "Adjective clause: as will work hard",
+     "marks": 1
+    },
+    {
+     "text": "This is the same watch as that.",
+     "options": [],
+     "answer": "Adjective clause: as that",
+     "marks": 1
+    },
+    {
+     "text": "Only such boys will be allowed as can behave properly.",
+     "options": [],
+     "answer": "Adjective clause: as can behave properly",
+     "marks": 1
+    },
+    {
+     "text": "He is the best player that I have ever seen.",
+     "options": [],
+     "answer": "Adjective clause: that I have ever seen",
+     "marks": 1
+    },
+    {
+     "text": "All that glitters is not gold.",
+     "options": [],
+     "answer": "Adjective clause: that glitters",
+     "marks": 1
+    },
+    {
+     "text": "Uneasy lies the head that wears a crown.",
+     "options": [],
+     "answer": "Adjective clause: that wears a crown",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 109,
+   "lesson": "LESSON 2 Adjective Clauses",
+   "label": "2.",
+   "instruction": "Substitute Adjective clauses for the Adjectives or Adjective phrases in the following :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "Food to eat should be fresh.",
+     "options": [],
+     "answer": "Food that is eaten should be fresh.",
+     "marks": 1
+    },
+    {
+     "text": "We love our native places.",
+     "options": [],
+     "answer": "We love the places where we were born.",
+     "marks": 1
+    },
+    {
+     "text": "He knows the path leading to my house.",
+     "options": [],
+     "answer": "He knows the path which leads to my house.",
+     "marks": 1
+    },
+    {
+     "text": "I have a watch made in India.",
+     "options": [],
+     "answer": "I have a watch which was made in India.",
+     "marks": 1
+    },
+    {
+     "text": "That was a cowardly act.",
+     "options": [],
+     "answer": "That was an act which was cowardly.",
+     "marks": 1
+    },
+    {
+     "text": "I have passed a sleepless night.",
+     "options": [],
+     "answer": "I have passed a night in which I could not sleep.",
+     "marks": 1
+    },
+    {
+     "text": "He is a professional player.",
+     "options": [],
+     "answer": "He is a player who plays professionally.",
+     "marks": 1
+    },
+    {
+     "text": "The gentleman standing by me is my elder brother.",
+     "options": [],
+     "answer": "The gentleman who is standing by me is my elder brother.",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 109,
+   "lesson": "LESSON 2 Adjective Clauses",
+   "label": "3.",
+   "instruction": "Substitute Adjectives or Adjective phrases for the Adjective clauses in the following :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "He knows the place where Hari was born.",
+     "options": [],
+     "answer": "He knows Hari's birthplace.",
+     "marks": 1
+    },
+    {
+     "text": "I know the day when he will depart.",
+     "options": [],
+     "answer": "I know his departure day.",
+     "marks": 1
+    },
+    {
+     "text": "A boy who is intelligent always does his home work.",
+     "options": [],
+     "answer": "An intelligent boy always does his home work.",
+     "marks": 1
+    },
+    {
+     "text": "The dog which is faithful always serves his master.",
+     "options": [],
+     "answer": "The faithful dog always serves his master.",
+     "marks": 1
+    },
+    {
+     "text": "Uneasy lies the head that wears a crown.",
+     "options": [],
+     "answer": "Uneasy lies the crowned head.",
+     "marks": 1
+    },
+    {
+     "text": "He gave me ring which was made of gold.",
+     "options": [],
+     "answer": "He gave me a gold ring.",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 112,
+   "lesson": "LESSON 3 Adverbial Clauses",
+   "label": "1.",
+   "instruction": "Pick out the Adverbial clauses the following :",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "short_answer",
+   "difficulty": "easy",
+   "items": [
+    {
+     "text": "Stay where you are.",
+     "options": [],
+     "answer": "Adverbial clause: where you are",
+     "marks": 1
+    },
+    {
+     "text": "I could not do it even if I tried.",
+     "options": [],
+     "answer": "Adverbial clause: even if I tried",
+     "marks": 1
+    },
+    {
+     "text": "The more they get the more they demand.",
+     "options": [],
+     "answer": "Adverbial clause: The more they get",
+     "marks": 1
+    },
+    {
+     "text": "We are glad that you could come.",
+     "options": [],
+     "answer": "Adverbial clause: that you could come",
+     "marks": 1
+    },
+    {
+     "text": "We will not go unless you promise to help us.",
+     "options": [],
+     "answer": "Adverbial clause: unless you promise to help us",
+     "marks": 1
+    },
+    {
+     "text": "He works hard that he may become rich.",
+     "options": [],
+     "answer": "Adverbial clause: that he may become rich",
+     "marks": 1
+    },
+    {
+     "text": "He will help you, whether you like it or not.",
+     "options": [],
+     "answer": "Adverbial clause: whether you like it or not",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 112,
+   "lesson": "LESSON 3 Adverbial Clauses",
+   "label": "2.",
+   "instruction": "Substitute Adverbial clauses for the Adverbial phrases in the following:-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "He is too weak to pass the examination.",
+     "options": [],
+     "answer": "He is so weak that he cannot pass the examination.",
+     "marks": 1
+    },
+    {
+     "text": "He will arrive after my departure.",
+     "options": [],
+     "answer": "He will arrive after I have departed.",
+     "marks": 1
+    },
+    {
+     "text": "On his return, he was given a warm reception.",
+     "options": [],
+     "answer": "When he returned, he was given a warm reception.",
+     "marks": 1
+    },
+    {
+     "text": "We shall start after prayer.",
+     "options": [],
+     "answer": "We shall start after the prayer is over.",
+     "marks": 1
+    },
+    {
+     "text": "I cannot do it without your help.",
+     "options": [],
+     "answer": "I cannot do it unless you help me.",
+     "marks": 1
+    },
+    {
+     "text": "Inspite of my warning, he continued the work.",
+     "options": [],
+     "answer": "Although I warned him, he continued the work.",
+     "marks": 1
+    },
+    {
+     "text": "He returned home at night.",
+     "options": [],
+     "answer": "He returned home when it was night.",
+     "marks": 1
+    },
+    {
+     "text": "I was frightened to see the tiger.",
+     "options": [],
+     "answer": "I was frightened when I saw the tiger.",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 112,
+   "lesson": "LESSON 3 Adverbial Clauses",
+   "label": "3.",
+   "instruction": "Complete the following sentences with Adverbial clauses as directed :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "fillblank",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "He may go to school ____ (Adverb clause of Time)",
+     "options": [],
+     "answer": "when he is ready",
+     "marks": 1
+    },
+    {
+     "text": "No sooner did he see us ____ ( \" \" Time)",
+     "options": [],
+     "answer": "than he ran away",
+     "marks": 1
+    },
+    {
+     "text": "He drew his sword ____ ( \" \" Purpose)",
+     "options": [],
+     "answer": "that he might defend himself",
+     "marks": 1
+    },
+    {
+     "text": "He behaved ____ ( \" \" Manner)",
+     "options": [],
+     "answer": "as if he were a king",
+     "marks": 1
+    },
+    {
+     "text": "They were annoyed ____ ( \" \" Reason)",
+     "options": [],
+     "answer": "because they were kept waiting",
+     "marks": 1
+    },
+    {
+     "text": "Such was his fear ____ ( \" \" Result)",
+     "options": [],
+     "answer": "that he could not speak",
+     "marks": 1
+    },
+    {
+     "text": "You may go ____ ( \" \" Condition)",
+     "options": [],
+     "answer": "if you wish",
+     "marks": 1
+    },
+    {
+     "text": "He is as idle ____ ( \" \" Comparison)",
+     "options": [],
+     "answer": "as his brother is",
+     "marks": 1
+    },
+    {
+     "text": "You may meet ____ ( \" \" Place)",
+     "options": [],
+     "answer": "wherever you like",
+     "marks": 1
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,589 @@
+{
+ "book": "new_method_english_grammar",
+ "book_title": "A New Method English Grammar (Class IX & X)",
+ "chapter_number": 22,
+ "chapter": "One-Word Substitution",
+ "pages": [
+  338,
+  342
+ ],
+ "source_pdf": "read by hand (Claude) + Gemini windows",
+ "exercises": [
+  {
+   "page": 338,
+   "label": "",
+   "kind": "items",
+   "source": "word_list",
+   "question_type": "short_answer",
+   "difficulty": "easy",
+   "lesson": "Part I · Substitution of Single Words",
+   "instruction": "Give one word for the following.",
+   "items": [
+    {
+     "text": "Having a double meaning",
+     "options": [],
+     "answer": "Ambiguous (दोहरे अर्थ का)",
+     "marks": 1
+    },
+    {
+     "text": "One who plays for pleasure",
+     "options": [],
+     "answer": "Amateur (शौकिया खिलाड़ी); Opp. Professional (पेशेवर)",
+     "marks": 1
+    },
+    {
+     "text": "Without the name of the writer",
+     "options": [],
+     "answer": "Anonymous (बेनामी)",
+     "marks": 1
+    },
+    {
+     "text": "Loud enough to be heard",
+     "options": [],
+     "answer": "Audible (श्रुतिगोचर); Opp. Inaudible",
+     "marks": 1
+    },
+    {
+     "text": "One's life-story written by one's own self",
+     "options": [],
+     "answer": "Autobiography (आत्मजीवनी)",
+     "marks": 1
+    },
+    {
+     "text": "Land that does not grow anything",
+     "options": [],
+     "answer": "Barren (बंजर); Opp. Fertile",
+     "marks": 1
+    },
+    {
+     "text": "One who breaks into a house to steal",
+     "options": [],
+     "answer": "Burglar (चोर)",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 339,
+   "label": "",
+   "kind": "items",
+   "source": "word_list",
+   "question_type": "short_answer",
+   "difficulty": "easy",
+   "lesson": "Part I · Substitution of Single Words",
+   "instruction": "Give one word for the following.",
+   "items": [
+    {
+     "text": "One who is one hundred years old",
+     "options": [],
+     "answer": "Centenarian (शतजीवी)",
+     "marks": 1
+    },
+    {
+     "text": "One who lives at the same time",
+     "options": [],
+     "answer": "Contemporary (समसामयिक)",
+     "marks": 1
+    },
+    {
+     "text": "Worthy of being believed",
+     "options": [],
+     "answer": "Credible (विश्वासयोग्य); Opp. Incredible",
+     "marks": 1
+    },
+    {
+     "text": "Government through elected representatives",
+     "options": [],
+     "answer": "Democracy (गणतंत्र)",
+     "marks": 1
+    },
+    {
+     "text": "Inhabitants of Holland",
+     "options": [],
+     "answer": "The Dutch (हालैण्ड के निवासी)",
+     "marks": 1
+    },
+    {
+     "text": "Fit to be chosen",
+     "options": [],
+     "answer": "Eligible (निर्वाचनयोग्य); Opp. Ineligible",
+     "marks": 1
+    },
+    {
+     "text": "Inhabitants of Greenland",
+     "options": [],
+     "answer": "The Eskimos",
+     "marks": 1
+    },
+    {
+     "text": "One who wastes money for luxury",
+     "options": [],
+     "answer": "Extravagant (अमितव्ययी)",
+     "marks": 1
+    },
+    {
+     "text": "One who is difficult to please",
+     "options": [],
+     "answer": "Fastidious",
+     "marks": 1
+    },
+    {
+     "text": "That which ends in death",
+     "options": [],
+     "answer": "Fatal, Mortal (मारात्मक)",
+     "marks": 1
+    },
+    {
+     "text": "An estate free of rent",
+     "options": [],
+     "answer": "Freehold (निष्कर सम्पत्ति)",
+     "marks": 1
+    },
+    {
+     "text": "Unexpected good fortune",
+     "options": [],
+     "answer": "Godsend, windfall (देवानुग्रह)",
+     "marks": 1
+    },
+    {
+     "text": "Without payment",
+     "options": [],
+     "answer": "Gratis (बिना मूल्य)",
+     "marks": 1
+    },
+    {
+     "text": "A house visited by ghosts",
+     "options": [],
+     "answer": "Haunted (भूत का मकान)",
+     "marks": 1
+    },
+    {
+     "text": "A day of rest from labour",
+     "options": [],
+     "answer": "Holiday (छुट्टी का दिन)",
+     "marks": 1
+    },
+    {
+     "text": "A post for which no salary is paid",
+     "options": [],
+     "answer": "Honorary (अवैतनिक)",
+     "marks": 1
+    },
+    {
+     "text": "Without life",
+     "options": [],
+     "answer": "Inanimate (अचेतन)",
+     "marks": 1
+    },
+    {
+     "text": "According to law",
+     "options": [],
+     "answer": "Legal (वैद्य, जायज); Opp. Illegal (नाजायज, अवैद्य)",
+     "marks": 1
+    },
+    {
+     "text": "Not knowing the alphabet",
+     "options": [],
+     "answer": "Illiterate (निरक्षर); Opp. Literate",
+     "marks": 1
+    },
+    {
+     "text": "That which cannot be consumed by fire",
+     "options": [],
+     "answer": "Incombustible (अदाह्य)",
+     "marks": 1
+    },
+    {
+     "text": "Bad beyond correction or reform",
+     "options": [],
+     "answer": "Incorrigible (असंशोधनीय)",
+     "marks": 1
+    },
+    {
+     "text": "That which cannot be avoided",
+     "options": [],
+     "answer": "Inevitable (अवश्यम्भावी)",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 340,
+   "label": "",
+   "kind": "items",
+   "source": "word_list",
+   "question_type": "short_answer",
+   "difficulty": "easy",
+   "lesson": "Part I · Substitution of Single Words",
+   "instruction": "Give one word for the following.",
+   "items": [
+    {
+     "text": "That which cannot be explained",
+     "options": [],
+     "answer": "Inexplicable (जिसका स्पष्टीकरण न दिया जा सके)",
+     "marks": 1
+    },
+    {
+     "text": "That which can be understood",
+     "options": [],
+     "answer": "Intelligible (बोधगम्य)",
+     "marks": 1
+    },
+    {
+     "text": "One who is unable to pay debts",
+     "options": [],
+     "answer": "Insolvent (दिवालिया)",
+     "marks": 1
+    },
+    {
+     "text": "One who saves money by starving one's own self",
+     "options": [],
+     "answer": "Miser (कृपण)",
+     "marks": 1
+    },
+    {
+     "text": "Written by hand",
+     "options": [],
+     "answer": "Manuscript (हस्तलिपि)",
+     "marks": 1
+    },
+    {
+     "text": "A place where historical relics are kept",
+     "options": [],
+     "answer": "Museum (अजायबघर)",
+     "marks": 1
+    },
+    {
+     "text": "One who looks at the bright side of things",
+     "options": [],
+     "answer": "Optimist (आशावादी)",
+     "marks": 1
+    },
+    {
+     "text": "One who looks at the dark side of things",
+     "options": [],
+     "answer": "Pessimist (निराशावादी)",
+     "marks": 1
+    },
+    {
+     "text": "A place of good climate for the sick",
+     "options": [],
+     "answer": "Sanatorium (रोगियों का आवासगृह)",
+     "marks": 1
+    },
+    {
+     "text": "Born after father's death",
+     "options": [],
+     "answer": "Posthumous (पिता की मृत्यु के बाद जन्म)",
+     "marks": 1
+    },
+    {
+     "text": "One who holds shares in a company",
+     "options": [],
+     "answer": "Shareholder (साझेदार)",
+     "marks": 1
+    },
+    {
+     "text": "At the same time",
+     "options": [],
+     "answer": "Simultaneously (एकसाथ)",
+     "marks": 1
+    },
+    {
+     "text": "The murder of one's own self",
+     "options": [],
+     "answer": "Suicide (आत्महत्या)",
+     "marks": 1
+    },
+    {
+     "text": "Of one opinion, e.g. They were of one opinion in the matter.",
+     "options": [],
+     "answer": "Unanimous (एकमत)",
+     "marks": 1
+    },
+    {
+     "text": "A place where birds and beasts are kept for the public to see",
+     "options": [],
+     "answer": "Zoo (पशुशाला)",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 341,
+   "label": "",
+   "kind": "items",
+   "source": "word_list",
+   "question_type": "short_answer",
+   "difficulty": "easy",
+   "lesson": "Part II · Substitution of a single word for a group of words",
+   "instruction": "Give one word for the following.",
+   "items": [
+    {
+     "text": "A man who makes and sells bread",
+     "options": [],
+     "answer": "Baker",
+     "marks": 1
+    },
+    {
+     "text": "A man who kills animals and sells their flesh",
+     "options": [],
+     "answer": "Butcher",
+     "marks": 1
+    },
+    {
+     "text": "A man who makes or mends shoes",
+     "options": [],
+     "answer": "Cobbler",
+     "marks": 1
+    },
+    {
+     "text": "A man who makes tables, benches, chairs etc. of wood",
+     "options": [],
+     "answer": "Carpenter",
+     "marks": 1
+    },
+    {
+     "text": "A man who herds cows and buffaloes",
+     "options": [],
+     "answer": "Cowherd",
+     "marks": 1
+    },
+    {
+     "text": "A man who performs operations",
+     "options": [],
+     "answer": "Surgeon",
+     "marks": 1
+    },
+    {
+     "text": "A man who makes and sells sweetmeats",
+     "options": [],
+     "answer": "Confectioner",
+     "marks": 1
+    },
+    {
+     "text": "A man who is voted to the chair",
+     "options": [],
+     "answer": "Chairman",
+     "marks": 1
+    },
+    {
+     "text": "A man who appears at the examination",
+     "options": [],
+     "answer": "Examinee",
+     "marks": 1
+    },
+    {
+     "text": "A man who speaks about the future",
+     "options": [],
+     "answer": "Foreteller",
+     "marks": 1
+    },
+    {
+     "text": "A man who tells fortunes of others",
+     "options": [],
+     "answer": "Fortune-teller",
+     "marks": 1
+    },
+    {
+     "text": "A man who makes ornaments etc. out of gold",
+     "options": [],
+     "answer": "Goldsmith",
+     "marks": 1
+    },
+    {
+     "text": "A man who deals in spices, dry fruits, domestic stores etc.",
+     "options": [],
+     "answer": "Grocer",
+     "marks": 1
+    },
+    {
+     "text": "A man who deals in vegetables",
+     "options": [],
+     "answer": "Green-grocer",
+     "marks": 1
+    },
+    {
+     "text": "A man who entertains a guest",
+     "options": [],
+     "answer": "Host",
+     "marks": 1
+    },
+    {
+     "text": "A man who deals in jewels",
+     "options": [],
+     "answer": "Jeweller",
+     "marks": 1
+    },
+    {
+     "text": "A man who produces finished goods",
+     "options": [],
+     "answer": "Manufacturer",
+     "marks": 1
+    },
+    {
+     "text": "A man who writes novels",
+     "options": [],
+     "answer": "Novelist",
+     "marks": 1
+    },
+    {
+     "text": "A man who is expert in delivering lectures",
+     "options": [],
+     "answer": "Orator",
+     "marks": 1
+    },
+    {
+     "text": "A man who cures sick people by prescribing medicines",
+     "options": [],
+     "answer": "Physician",
+     "marks": 1
+    },
+    {
+     "text": "A man who teaches in the college",
+     "options": [],
+     "answer": "Professor",
+     "marks": 1
+    },
+    {
+     "text": "A man who is the in-charge of the post office",
+     "options": [],
+     "answer": "Postmaster",
+     "marks": 1
+    },
+    {
+     "text": "A man who paints pictures etc.",
+     "options": [],
+     "answer": "Painter",
+     "marks": 1
+    },
+    {
+     "text": "A man who drives aeroplanes",
+     "options": [],
+     "answer": "Pilot",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 342,
+   "label": "",
+   "kind": "items",
+   "source": "word_list",
+   "question_type": "short_answer",
+   "difficulty": "easy",
+   "lesson": "Part II · Substitution of a single word for a group of words",
+   "instruction": "Give one word for the following.",
+   "items": [
+    {
+     "text": "A man who presides over a meeting",
+     "options": [],
+     "answer": "President",
+     "marks": 1
+    },
+    {
+     "text": "A man who is the head of the college",
+     "options": [],
+     "answer": "Principal",
+     "marks": 1
+    },
+    {
+     "text": "A man who conducts the business of the parliament or any state legislature",
+     "options": [],
+     "answer": "Speaker",
+     "marks": 1
+    },
+    {
+     "text": "A man who is an expert in science",
+     "options": [],
+     "answer": "Scientist",
+     "marks": 1
+    },
+    {
+     "text": "A man who deals in stationery",
+     "options": [],
+     "answer": "Stationer",
+     "marks": 1
+    },
+    {
+     "text": "A man who travels from country to country",
+     "options": [],
+     "answer": "Tourist",
+     "marks": 1
+    },
+    {
+     "text": "A man who sews clothes of different styles",
+     "options": [],
+     "answer": "Tailor",
+     "marks": 1
+    },
+    {
+     "text": "A man who lends money at a very high rate of interest",
+     "options": [],
+     "answer": "Usurer",
+     "marks": 1
+    },
+    {
+     "text": "A man who does not have a fixed place of dwelling",
+     "options": [],
+     "answer": "Nomad",
+     "marks": 1
+    },
+    {
+     "text": "A man who gives dramatic performances",
+     "options": [],
+     "answer": "Actor",
+     "marks": 1
+    },
+    {
+     "text": "A man who prepares accounts in books and firms",
+     "options": [],
+     "answer": "Accountant",
+     "marks": 1
+    },
+    {
+     "text": "A man who examines the correctness of the accounts",
+     "options": [],
+     "answer": "Auditor",
+     "marks": 1
+    },
+    {
+     "text": "A man who cultivates land",
+     "options": [],
+     "answer": "Farmer",
+     "marks": 1
+    },
+    {
+     "text": "A man who sells articles from house to house",
+     "options": [],
+     "answer": "Hawker",
+     "marks": 1
+    },
+    {
+     "text": "A man who prepares news items etc. for a newspaper or magazine",
+     "options": [],
+     "answer": "Editor",
+     "marks": 1
+    },
+    {
+     "text": "A man who writes essays",
+     "options": [],
+     "answer": "Essayist",
+     "marks": 1
+    },
+    {
+     "text": "A man who prepares and sells drugs",
+     "options": [],
+     "answer": "Chemist, Druggist",
+     "marks": 1
+    },
+    {
+     "text": "A man who sells books and exercise books for students",
+     "options": [],
+     "answer": "Book-seller",
+     "marks": 1
+    }
+   ]
+  }
+ ]
+}

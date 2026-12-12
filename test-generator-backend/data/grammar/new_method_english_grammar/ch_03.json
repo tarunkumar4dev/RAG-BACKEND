@@ -1,0 +1,811 @@
+{
+ "book": "new_method_english_grammar",
+ "book_title": "A New Method English Grammar (Class IX & X)",
+ "chapter_number": 3,
+ "chapter": "Affirmative and Negative Sentences",
+ "pages": [
+  25,
+  39
+ ],
+ "source_pdf": "99f182ee-English_A New Method English Grammar_Hindi_Class IX-X.pdf",
+ "exercises": [
+  {
+   "page": 30,
+   "lesson": "Transformation of Sentences",
+   "label": "(a)",
+   "instruction": "Turn the following sentences into Negative:",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "He was intelligent.",
+     "options": [],
+     "answer": "He was not intelligent.",
+     "marks": 1
+    },
+    {
+     "text": "The sun is up.",
+     "options": [],
+     "answer": "The sun is not up.",
+     "marks": 1
+    },
+    {
+     "text": "We are one.",
+     "options": [],
+     "answer": "We are not one.",
+     "marks": 1
+    },
+    {
+     "text": "They have been to Calcutta.",
+     "options": [],
+     "answer": "They have not been to Calcutta.",
+     "marks": 1
+    },
+    {
+     "text": "Assam has produced many patriots.",
+     "options": [],
+     "answer": "Assam has not produced many patriots.",
+     "marks": 1
+    },
+    {
+     "text": "Assam may export rice and tea.",
+     "options": [],
+     "answer": "Assam may not export rice and tea.",
+     "marks": 1
+    },
+    {
+     "text": "This news spread far and wide.",
+     "options": [],
+     "answer": "This news did not spread far and wide.",
+     "marks": 1
+    },
+    {
+     "text": "I have some mangoes.",
+     "options": [],
+     "answer": "I have no mangoes. / I do not have any mangoes.",
+     "marks": 1
+    },
+    {
+     "text": "She had a purse in her hand.",
+     "options": [],
+     "answer": "She had no purse in her hand. / She did not have a purse in her hand.",
+     "marks": 1
+    },
+    {
+     "text": "You can give me some oranges.",
+     "options": [],
+     "answer": "You cannot give me any oranges.",
+     "marks": 1
+    },
+    {
+     "text": "I forgot to give him my watch.",
+     "options": [],
+     "answer": "I did not forget to give him my watch.",
+     "marks": 1
+    },
+    {
+     "text": "She used to come and see me every day.",
+     "options": [],
+     "answer": "She used not to come and see me every day. / She did not use to come and see me every day.",
+     "marks": 1
+    },
+    {
+     "text": "The boy used to play in the field.",
+     "options": [],
+     "answer": "The boy used not to play in the field. / The boy did not use to play in the field.",
+     "marks": 1
+    },
+    {
+     "text": "The students had to begin the meeting early.",
+     "options": [],
+     "answer": "The students had not to begin the meeting early. / The students did not have to begin the meeting early.",
+     "marks": 1
+    },
+    {
+     "text": "He must have done his duty.",
+     "options": [],
+     "answer": "He must not have done his duty.",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 30,
+   "lesson": "Transformation of Sentences",
+   "label": "(b)",
+   "instruction": "Change the following into Affirmative :",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "The boys were not prepared for the examination.",
+     "options": [],
+     "answer": "The boys were prepared for the examination.",
+     "marks": 1
+    },
+    {
+     "text": "He could not walk fast.",
+     "options": [],
+     "answer": "He could walk fast.",
+     "marks": 1
+    },
+    {
+     "text": "I can't sleep tonight.",
+     "options": [],
+     "answer": "I can sleep tonight.",
+     "marks": 1
+    },
+    {
+     "text": "He does not deal politely with me.",
+     "options": [],
+     "answer": "He deals politely with me.",
+     "marks": 1
+    },
+    {
+     "text": "I do not like to sit idle.",
+     "options": [],
+     "answer": "I like to sit idle.",
+     "marks": 1
+    },
+    {
+     "text": "My brother does not know anything about this news.",
+     "options": [],
+     "answer": "My brother knows something about this news.",
+     "marks": 1
+    },
+    {
+     "text": "The horse did not carry the soldier.",
+     "options": [],
+     "answer": "The horse carried the soldier.",
+     "marks": 1
+    },
+    {
+     "text": "He did not throw stones at the frogs.",
+     "options": [],
+     "answer": "He threw stones at the frogs.",
+     "marks": 1
+    },
+    {
+     "text": "Mira will not get any reward.",
+     "options": [],
+     "answer": "Mira will get some reward.",
+     "marks": 1
+    },
+    {
+     "text": "I can't express, how sorry they were.",
+     "options": [],
+     "answer": "I can express, how sorry they were.",
+     "marks": 1
+    },
+    {
+     "text": "They do not have belief in God.",
+     "options": [],
+     "answer": "They have belief in God.",
+     "marks": 1
+    },
+    {
+     "text": "Mani does not have a new car.",
+     "options": [],
+     "answer": "Mani has a new car.",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 30,
+   "lesson": "Transformation of Sentences",
+   "label": "(c)",
+   "instruction": "Correct the following sentences :",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "My dog have not eaten something.",
+     "options": [],
+     "answer": "My dog has not eaten anything.",
+     "marks": 1
+    },
+    {
+     "text": "The girl does not sings well.",
+     "options": [],
+     "answer": "The girl does not sing well.",
+     "marks": 1
+    },
+    {
+     "text": "She not will go to Kashmir.",
+     "options": [],
+     "answer": "She will not go to Kashmir.",
+     "marks": 1
+    },
+    {
+     "text": "He did not went to school yesterday.",
+     "options": [],
+     "answer": "He did not go to school yesterday.",
+     "marks": 1
+    },
+    {
+     "text": "My teacher do not beat me.",
+     "options": [],
+     "answer": "My teacher does not beat me.",
+     "marks": 1
+    },
+    {
+     "text": "Arun has not cut the tree.",
+     "options": [],
+     "answer": "Arun has not cut the tree. (already correct)",
+     "marks": 1
+    },
+    {
+     "text": "The Esimos does not wear fine dresses.",
+     "options": [],
+     "answer": "The Eskimos do not wear fine dresses.",
+     "marks": 1
+    },
+    {
+     "text": "Our boys shall not went to the playground.",
+     "options": [],
+     "answer": "Our boys shall not go to the playground.",
+     "marks": 1
+    },
+    {
+     "text": "They have no plenty to eat.",
+     "options": [],
+     "answer": "They have not plenty to eat. / They do not have plenty to eat.",
+     "marks": 1
+    },
+    {
+     "text": "Kusum do not say something.",
+     "options": [],
+     "answer": "Kusum does not say anything.",
+     "marks": 1
+    },
+    {
+     "text": "He did not told me to go there.",
+     "options": [],
+     "answer": "He did not tell me to go there.",
+     "marks": 1
+    },
+    {
+     "text": "I don't know something about this boy.",
+     "options": [],
+     "answer": "I don't know anything about this boy.",
+     "marks": 1
+    },
+    {
+     "text": "The camel do not feel some difficulties in walking on sand.",
+     "options": [],
+     "answer": "The camel does not feel any difficulties in walking on sand.",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 37,
+   "lesson": "Affirmative and Negative Sentences",
+   "label": "(i)",
+   "instruction": "Change the following into Negative—",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "They have done their work, haven't they?",
+     "options": [],
+     "answer": "They have not done their work, have they?",
+     "marks": 1
+    },
+    {
+     "text": "She can sing well, can't she?",
+     "options": [],
+     "answer": "She cannot sing well, can she?",
+     "marks": 1
+    },
+    {
+     "text": "Mira cooks well, doesn't she?",
+     "options": [],
+     "answer": "Mira does not cook well, does she?",
+     "marks": 1
+    },
+    {
+     "text": "The boy is running fast, isn't he?",
+     "options": [],
+     "answer": "The boy is not running fast, is he?",
+     "marks": 1
+    },
+    {
+     "text": "The tiger roared loudly, didn't he?",
+     "options": [],
+     "answer": "The tiger did not roar loudly, did he?",
+     "marks": 1
+    },
+    {
+     "text": "The fisherman were catching fish, were n't they?",
+     "options": [],
+     "answer": "The fisherman were not catching fish, were they?",
+     "marks": 1
+    },
+    {
+     "text": "She must have done this work must n't have she?",
+     "options": [],
+     "answer": "She must not have done this work, must she?",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 37,
+   "lesson": "Affirmative and Negative Sentences",
+   "label": "(ii)",
+   "instruction": "Construct at least 15 negative sentences and transform them into interrogative.",
+   "kind": "whole",
+   "source": "exercise",
+   "question_type": "long_answer",
+   "difficulty": "hard",
+   "items": [
+    {
+     "text": "Construct at least 15 negative sentences and transform them into interrogative.",
+     "options": [],
+     "answer": "Sample: 1. I do not like tea. -> Do I not like tea? 2. He is not a doctor. -> Is he not a doctor? 3. They did not go. -> Did they not go? 4. She cannot swim. -> Can she not swim? 5. We have no money. -> Have we no money? 6. It is not raining. -> Is it not raining? 7. You are not late. -> Are you not late? 8. He was not there. -> Was he not there? 9. They were not playing. -> Were they not playing? 10. I shall not come. -> Shall I not come? 11. She will not sing. -> Will she not sing? 12. We must not lie. -> Must we not lie? 13. He has not finished. -> Has he not finished? 14. They had not seen it. -> Had they not seen it? 15. You should not smoke. -> Should you not smoke?",
+     "marks": 8
+    }
+   ]
+  },
+  {
+   "page": 38,
+   "lesson": "Affirmative and Negative Sentences",
+   "label": "1. (a)",
+   "instruction": "Change the following into Interrogative (question):-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "The school is closed.",
+     "options": [],
+     "answer": "Is the school closed?",
+     "marks": 1
+    },
+    {
+     "text": "He could not see me at first.",
+     "options": [],
+     "answer": "Could he not see me at first? / Couldn't he see me at first?",
+     "marks": 1
+    },
+    {
+     "text": "Rice is not sold in the market.",
+     "options": [],
+     "answer": "Is rice not sold in the market? / Isn't rice sold in the market?",
+     "marks": 1
+    },
+    {
+     "text": "She wants to run away.",
+     "options": [],
+     "answer": "Does she want to run away?",
+     "marks": 1
+    },
+    {
+     "text": "The boy was missing.",
+     "options": [],
+     "answer": "Was the boy missing?",
+     "marks": 1
+    },
+    {
+     "text": "The police caught the thief.",
+     "options": [],
+     "answer": "Did the police catch the thief?",
+     "marks": 1
+    },
+    {
+     "text": "I had the pleasure of seeing you earlier.",
+     "options": [],
+     "answer": "Had I the pleasure of seeing you earlier? / Did I have the pleasure of seeing you earlier?",
+     "marks": 1
+    },
+    {
+     "text": "Miss Trotwood spared no pains to educate David Copperfield.",
+     "options": [],
+     "answer": "Did Miss Trotwood spare no pains to educate David Copperfield?",
+     "marks": 1
+    },
+    {
+     "text": "We shall drop the matter.",
+     "options": [],
+     "answer": "Shall we drop the matter?",
+     "marks": 1
+    },
+    {
+     "text": "The monkey got at the top.",
+     "options": [],
+     "answer": "Did the monkey get at the top?",
+     "marks": 1
+    },
+    {
+     "text": "India lost the final hockey match to Holland.",
+     "options": [],
+     "answer": "Did India lose the final hockey match to Holland?",
+     "marks": 1
+    },
+    {
+     "text": "Assam exports timber and tea.",
+     "options": [],
+     "answer": "Does Assam export timber and tea?",
+     "marks": 1
+    },
+    {
+     "text": "She will be teaching grammar.",
+     "options": [],
+     "answer": "Will she be teaching grammar?",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 38,
+   "lesson": "Affirmative and Negative Sentences",
+   "label": "(b)",
+   "instruction": "Transformation into negative :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "I have a pair of shoes.",
+     "options": [],
+     "answer": "I have not a pair of shoes. / I do not have a pair of shoes.",
+     "marks": 1
+    },
+    {
+     "text": "We had plenty to spend.",
+     "options": [],
+     "answer": "We had not plenty to spend. / We did not have plenty to spend.",
+     "marks": 1
+    },
+    {
+     "text": "She has an umbrella and a bag in her hand.",
+     "options": [],
+     "answer": "She has not an umbrella and a bag in her hand. / She does not have an umbrella and a bag in her hand.",
+     "marks": 1
+    },
+    {
+     "text": "We know what will happen.",
+     "options": [],
+     "answer": "We do not know what will happen.",
+     "marks": 1
+    },
+    {
+     "text": "He knew why I was so glad.",
+     "options": [],
+     "answer": "He did not know why I was so glad.",
+     "marks": 1
+    },
+    {
+     "text": "They taught us how to play football.",
+     "options": [],
+     "answer": "They did not teach us how to play football.",
+     "marks": 1
+    },
+    {
+     "text": "He asked where I was going.",
+     "options": [],
+     "answer": "He did not ask where I was going.",
+     "marks": 1
+    },
+    {
+     "text": "He knows that Hari is poor.",
+     "options": [],
+     "answer": "He does not know that Hari is poor.",
+     "marks": 1
+    },
+    {
+     "text": "He told me that I was an intelligent boy.",
+     "options": [],
+     "answer": "He did not tell me that I was an intelligent boy.",
+     "marks": 1
+    },
+    {
+     "text": "They said that they would go to Delhi.",
+     "options": [],
+     "answer": "They did not say that they would go to Delhi.",
+     "marks": 1
+    },
+    {
+     "text": "The servant says that his master has dispensed him with his services.",
+     "options": [],
+     "answer": "The servant does not say that his master has dispensed him with his services.",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 38,
+   "lesson": "Affirmative and Negative Sentences",
+   "label": "2.",
+   "instruction": "Make questions to which the following are the answers:",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "She is looking for a pin.",
+     "options": [],
+     "answer": "What is she looking for?",
+     "marks": 1
+    },
+    {
+     "text": "The Taj is at Agra.",
+     "options": [],
+     "answer": "Where is the Taj?",
+     "marks": 1
+    },
+    {
+     "text": "I am looking at him.",
+     "options": [],
+     "answer": "Whom are you looking at?",
+     "marks": 1
+    },
+    {
+     "text": "She wants to speak to you.",
+     "options": [],
+     "answer": "Whom does she want to speak to?",
+     "marks": 1
+    },
+    {
+     "text": "There were forty benches in the hall.",
+     "options": [],
+     "answer": "How many benches were there in the hall?",
+     "marks": 1
+    },
+    {
+     "text": "He returned my book the day before yesterday.",
+     "options": [],
+     "answer": "When did he return your book?",
+     "marks": 1
+    },
+    {
+     "text": "I shall resume my duties day after tomorrow.",
+     "options": [],
+     "answer": "When will you resume your duties?",
+     "marks": 1
+    },
+    {
+     "text": "Shakespeare was a great poet of English literature.",
+     "options": [],
+     "answer": "Who was Shakespeare?",
+     "marks": 1
+    },
+    {
+     "text": "Assam is rich in timber and minerals.",
+     "options": [],
+     "answer": "What is Assam rich in?",
+     "marks": 1
+    },
+    {
+     "text": "Guwahati is the capital of Assam.",
+     "options": [],
+     "answer": "Which is the capital of Assam?",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 39,
+   "lesson": "Affirmative and Negative Sentences",
+   "label": "3.",
+   "instruction": "Supply answers to the following questions:-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "What is the time of your departure?",
+     "options": [],
+     "answer": "Sample: The time of my departure is 10 A.M.",
+     "marks": 1
+    },
+    {
+     "text": "Who is called the father of our nation?",
+     "options": [],
+     "answer": "Mahatma Gandhi is called the father of our nation.",
+     "marks": 1
+    },
+    {
+     "text": "Have you seen the Red Fort of Delhi?",
+     "options": [],
+     "answer": "Sample: Yes, I have seen the Red Fort of Delhi.",
+     "marks": 1
+    },
+    {
+     "text": "Should you laugh at a beggar?",
+     "options": [],
+     "answer": "No, I should not laugh at a beggar.",
+     "marks": 1
+    },
+    {
+     "text": "When do you get up from bed?",
+     "options": [],
+     "answer": "Sample: I get up from bed at 6 A.M.",
+     "marks": 1
+    },
+    {
+     "text": "How many miles can you walk at a stretch?",
+     "options": [],
+     "answer": "Sample: I can walk five miles at a stretch.",
+     "marks": 1
+    },
+    {
+     "text": "What lies to the north of India?",
+     "options": [],
+     "answer": "The Himalayas lie to the north of India.",
+     "marks": 1
+    },
+    {
+     "text": "What is Ceylon?",
+     "options": [],
+     "answer": "Ceylon is an island to the south of India, now known as Sri Lanka.",
+     "marks": 1
+    },
+    {
+     "text": "What did you eat last night?",
+     "options": [],
+     "answer": "Sample: I ate rice and curry last night.",
+     "marks": 1
+    },
+    {
+     "text": "Where did Lalbahadur Shastri die?",
+     "options": [],
+     "answer": "Lalbahadur Shastri died in Tashkent.",
+     "marks": 1
+    },
+    {
+     "text": "What did the soldiers die for?",
+     "options": [],
+     "answer": "The soldiers died for their country.",
+     "marks": 1
+    },
+    {
+     "text": "What do you like to be after completing your education?",
+     "options": [],
+     "answer": "Sample: I like to be a teacher after completing my education.",
+     "marks": 1
+    },
+    {
+     "text": "Do you take part in your school sports?",
+     "options": [],
+     "answer": "Sample: Yes, I take part in my school sports.",
+     "marks": 1
+    },
+    {
+     "text": "Is the rhinoceros a very fearful beast?",
+     "options": [],
+     "answer": "Yes, the rhinoceros is a very fearful beast.",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 39,
+   "lesson": "Affirmative and Negative Sentences",
+   "label": "4.",
+   "instruction": "Add appropriate question tags to the following :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "fillblank",
+   "difficulty": "easy",
+   "items": [
+    {
+     "text": "They will sit here from tomorrow, ... ...?",
+     "options": [],
+     "answer": "won't they",
+     "marks": 1
+    },
+    {
+     "text": "She can't speak Assamese, .... .... .... ....?",
+     "options": [],
+     "answer": "can she",
+     "marks": 1
+    },
+    {
+     "text": "We had four umbrellas, .... .... .... ....?",
+     "options": [],
+     "answer": "hadn't we / didn't we",
+     "marks": 1
+    },
+    {
+     "text": "She does n't laugh at a blind man, .... ....?",
+     "options": [],
+     "answer": "does she",
+     "marks": 1
+    },
+    {
+     "text": "It has rained today, .... .... ....?",
+     "options": [],
+     "answer": "hasn't it",
+     "marks": 1
+    },
+    {
+     "text": "They were kind-hearted men, .... .... .... ....?",
+     "options": [],
+     "answer": "weren't they",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 39,
+   "lesson": "Affirmative and Negative Sentences",
+   "label": "5.",
+   "instruction": "Transformation the following into Affirmative sentences :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "How foolish of you!",
+     "options": [],
+     "answer": "It is very foolish of you.",
+     "marks": 1
+    },
+    {
+     "text": "Had I the wings to fly!",
+     "options": [],
+     "answer": "I wish I had the wings to fly.",
+     "marks": 1
+    },
+    {
+     "text": "Death before dishonour!",
+     "options": [],
+     "answer": "I would prefer death to dishonour.",
+     "marks": 1
+    },
+    {
+     "text": "What a pity he was drowned!",
+     "options": [],
+     "answer": "It is a great pity that he was drowned.",
+     "marks": 1
+    },
+    {
+     "text": "What a misery awaits youth!",
+     "options": [],
+     "answer": "A great misery awaits youth.",
+     "marks": 1
+    },
+    {
+     "text": "\"Capital hill!\" cried the spectators.",
+     "options": [],
+     "answer": "The spectators cried that it was a capital hill.",
+     "marks": 1
+    },
+    {
+     "text": "What a narrow escape we had!",
+     "options": [],
+     "answer": "We had a very narrow escape.",
+     "marks": 1
+    },
+    {
+     "text": "What tiny men the pygmies must have been!",
+     "options": [],
+     "answer": "The pygmies must have been very tiny men.",
+     "marks": 1
+    },
+    {
+     "text": "That you should dare to speak against to me!",
+     "options": [],
+     "answer": "It is strange that you should dare to speak against me.",
+     "marks": 1
+    }
+   ]
+  }
+ ]
+}
