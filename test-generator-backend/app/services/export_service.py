@@ -642,6 +642,25 @@ def _get_template(name: Optional[str]) -> dict:
     return TEMPLATE_PRESETS.get(key, TEMPLATE_PRESETS[DEFAULT_TEMPLATE])
 
 
+def _normalize_pdf_font(pdf_font: Optional[str]) -> str:
+    raw = re.sub(r"[\s\-]+", "_", str(pdf_font or "").strip().lower())
+    if raw in ("times_new_roman", "times", "times_roman"):
+        return "times_new_roman"
+    return "arial"
+
+
+def _resolve_pdf_font_family(pdf_font: Optional[str] = "arial") -> tuple:
+    """Return (regular, bold, italic, bold_italic) PDF-14 font names.
+
+    CBSE Style (Arial) maps to standard PDF-14 Helvetica (guaranteed across Linux/Windows
+    containers, with Symbol fallback for math and uharfbuzz Devanagari shaping).
+    Times New Roman maps to standard PDF-14 Times-Roman.
+    """
+    if _normalize_pdf_font(pdf_font) == "times_new_roman":
+        return ("Times-Roman", "Times-Bold", "Times-Italic", "Times-BoldItalic")
+    return ("Helvetica", "Helvetica-Bold", "Helvetica-Oblique", "Helvetica-BoldOblique")
+
+
 def _section_color(tpl: dict, section_label: Optional[str]) -> str:
     """Per-section accent color for 'colorful' template; falls back to primary."""
     sc = tpl.get("section_colors")
@@ -1054,7 +1073,7 @@ def _fetch_image_bytes(url: str, timeout: int = 8) -> Optional[bytes]:
         return None
 
 
-def _render_manual_question_image_pdf(image_url: str, W: float):
+def _render_manual_question_image_pdf(image_url: str, W: float, max_h_cm: float = 8.0):
     from reportlab.lib.units import cm
     from reportlab.platypus import Image as RLImage, Spacer
 
@@ -1064,8 +1083,8 @@ def _render_manual_question_image_pdf(image_url: str, W: float):
 
     try:
         img_stream = io.BytesIO(img_bytes)
-        max_w = W * 0.80
-        max_h = 8 * cm
+        max_w = W * 0.85
+        max_h = max_h_cm * cm
         img = RLImage(img_stream, width=max_w, height=max_h, kind='proportional')
         img.hAlign = 'CENTER'
         return [Spacer(1, 4), img, Spacer(1, 6)]
@@ -1234,7 +1253,29 @@ def _strip_markdown_table_from_text(text: str) -> str:
     return result.strip()
 
 
-def _render_inline_table_pdf(headers: List[str], rows: List[List[str]], styles, W: float, tpl: dict) -> list:
+def _table_cell_style(styles, num_cols: int, compact: bool):
+    from reportlab.lib.enums import TA_LEFT
+    from reportlab.lib.styles import ParagraphStyle
+
+    base = styles.get('Option', styles['Normal'])
+    if not compact and getattr(base, 'leftIndent', 0) == 0:
+        return base
+    fs = base.fontSize
+    if compact:
+        fs = 7.5 if num_cols >= 5 else (8.0 if num_cols >= 4 else min(8.5, base.fontSize))
+    return ParagraphStyle(
+        name=f"_TblCell_{id(base)}_{num_cols}_{int(compact)}",
+        parent=base,
+        fontSize=fs,
+        leading=max(fs + 2.0, 9.5),
+        leftIndent=0,
+        bulletIndent=0,
+        firstLineIndent=0,
+        alignment=TA_LEFT,
+    )
+
+
+def _render_inline_table_pdf(headers: List[str], rows: List[List[str]], styles, W: float, tpl: dict, compact: bool = False) -> list:
     from reportlab.lib.colors import HexColor
     from reportlab.platypus import Table, TableStyle, Paragraph, Spacer
 
@@ -1242,7 +1283,7 @@ def _render_inline_table_pdf(headers: List[str], rows: List[List[str]], styles, 
         return []
 
     num_cols = len(headers)
-    cell_style = styles.get('Option', styles['Normal'])
+    cell_style = _table_cell_style(styles, num_cols, compact)
 
     table_data = [[Paragraph(f"<b>{_latex_to_paragraph(str(h))}</b>", cell_style) for h in headers]]
 
@@ -1272,13 +1313,13 @@ def _render_inline_table_pdf(headers: List[str], rows: List[List[str]], styles, 
         ('BACKGROUND',    (0, 0), (-1, 0),  HexColor(tpl['table_header_bg'])),
         ('TEXTCOLOR',     (0, 0), (-1, 0),  HexColor(tpl['table_header_text'])),
         ('VALIGN',        (0, 0), (-1, -1), 'TOP'),
-        ('TOPPADDING',    (0, 0), (-1, -1), 3),
-        ('BOTTOMPADDING', (0, 0), (-1, -1), 3),
-        ('LEFTPADDING',   (0, 0), (-1, -1), 4),
-        ('RIGHTPADDING',  (0, 0), (-1, -1), 4),
+        ('TOPPADDING',    (0, 0), (-1, -1), 2 if compact else 3),
+        ('BOTTOMPADDING', (0, 0), (-1, -1), 2 if compact else 3),
+        ('LEFTPADDING',   (0, 0), (-1, -1), 2.5 if compact else 4),
+        ('RIGHTPADDING',  (0, 0), (-1, -1), 2.5 if compact else 4),
         ('ALIGN',         (1, 0), (-1, -1), 'RIGHT'),
     ]))
-    return [Spacer(1, 4), t, Spacer(1, 6)]
+    return [Spacer(1, 3 if compact else 4), t, Spacer(1, 4 if compact else 6)]
 
 
 # ═══════════════════════════════════════════════════════════════════════
@@ -1323,7 +1364,7 @@ def _get_section_order(questions: List[dict]) -> tuple:
 # Question Table Rendering — PDF  (Statistics — stays semantic blue)
 # ═══════════════════════════════════════════════════════════════════════
 
-def _render_question_table_pdf(question_table, styles, W):
+def _render_question_table_pdf(question_table, styles, W, compact: bool = False):
     from reportlab.lib.colors import HexColor
     from reportlab.platypus import Table, TableStyle, Paragraph, Spacer
 
@@ -1351,7 +1392,7 @@ def _render_question_table_pdf(question_table, styles, W):
     else:
         elements.append(Spacer(1, 4))
 
-    cell_style = styles.get('Option', styles['Normal'])
+    cell_style = _table_cell_style(styles, num_cols, compact)
 
     table_data = [[Paragraph(f"<b>{_latex_to_paragraph(str(h))}</b>", cell_style) for h in headers]]
 
@@ -1385,17 +1426,17 @@ def _render_question_table_pdf(question_table, styles, W):
         ('TEXTCOLOR',     (0, 0), (-1, 0),  HexColor('#1e3a8a')),
         ('VALIGN',        (0, 0), (-1, -1), 'MIDDLE'),
         ('ALIGN',         (0, 0), (-1, 0),  'CENTER'),
-        ('TOPPADDING',    (0, 0), (-1, -1), 5),
-        ('BOTTOMPADDING', (0, 0), (-1, -1), 5),
-        ('LEFTPADDING',   (0, 0), (-1, -1), 6),
-        ('RIGHTPADDING',  (0, 0), (-1, -1), 6),
+        ('TOPPADDING',    (0, 0), (-1, -1), 3 if compact else 5),
+        ('BOTTOMPADDING', (0, 0), (-1, -1), 3 if compact else 5),
+        ('LEFTPADDING',   (0, 0), (-1, -1), 3 if compact else 6),
+        ('RIGHTPADDING',  (0, 0), (-1, -1), 3 if compact else 6),
         ('ALIGN',         (1, 1), (-1, -1), 'RIGHT'),
         ('ALIGN',         (0, 1), (0, -1),  'LEFT'),
     ]
 
     t.setStyle(TableStyle(style_cmds))
     elements.append(t)
-    elements.append(Spacer(1, 8))
+    elements.append(Spacer(1, 4 if compact else 8))
 
     return elements
 
@@ -1771,6 +1812,158 @@ def _render_or_separator(styles, W, tpl: dict):
 
 
 # ═══════════════════════════════════════════════════════════════════════
+# Compact two-column BaseDocTemplate builder (shared by CBSE / Assignment / Institute / Card)
+# ═══════════════════════════════════════════════════════════════════════
+
+_COMPACT_LEFT_M_CM = 1.1
+_COMPACT_RIGHT_M_CM = 1.1
+_COMPACT_TOP_M_CM = 1.1
+_COMPACT_BOTTOM_M_CM = 1.45
+_COMPACT_GUTTER_CM = 0.55
+
+
+def _compact_page_metrics():
+    from reportlab.lib.pagesizes import A4
+    from reportlab.lib.units import cm
+
+    page_w, page_h = A4
+    left_m = _COMPACT_LEFT_M_CM * cm
+    right_m = _COMPACT_RIGHT_M_CM * cm
+    top_m = _COMPACT_TOP_M_CM * cm
+    bottom_m = _COMPACT_BOTTOM_M_CM * cm
+    gutter = _COMPACT_GUTTER_CM * cm
+    full_w = page_w - (left_m + right_m)
+    col_w = (full_w - gutter) / 2.0
+    usable_h = page_h - top_m - bottom_m
+    return full_w, col_w, usable_h
+
+
+def _wrap_compact_question(flows: List, col_w: float, max_col_h: float) -> List:
+    """Keep a single question (and any attached section heading) together in one column
+    whenever it fits within the column height; oversized case studies break via splitInRow=1."""
+    from reportlab.platypus import KeepTogether
+
+    if not flows:
+        return []
+    total_h = 0.0
+    for f in flows:
+        try:
+            _, fh = f.wrap(col_w, max_col_h)
+            total_h += fh + getattr(f, "spaceBefore", 0) + getattr(f, "spaceAfter", 0)
+        except Exception:
+            total_h += 50.0
+    if total_h <= max_col_h * 0.90:
+        return [KeepTogether(flows)]
+    return list(flows)
+
+
+def _build_two_column_pdf(
+    buffer: io.BytesIO,
+    header_flows: List,
+    body_flows: List,
+    answer_key_flows: Optional[List] = None,
+    title: str = "Question Paper",
+    canvasmaker=None,
+    divider_hex: str = "#CBD5E1",
+) -> None:
+    from reportlab.lib.colors import HexColor
+    from reportlab.lib.pagesizes import A4
+    from reportlab.lib.units import cm
+    from reportlab.platypus import (
+        BaseDocTemplate, Frame, FrameBreak, NextPageTemplate,
+        PageBreak, PageTemplate, Spacer, Table, TableStyle,
+    )
+
+    page_w, page_h = A4
+    left_m = _COMPACT_LEFT_M_CM * cm
+    right_m = _COMPACT_RIGHT_M_CM * cm
+    top_m = _COMPACT_TOP_M_CM * cm
+    bottom_m = _COMPACT_BOTTOM_M_CM * cm
+    gutter = _COMPACT_GUTTER_CM * cm
+    full_w = page_w - (left_m + right_m)
+    col_w = (full_w - gutter) / 2.0
+    usable_h = page_h - top_m - bottom_m
+    divider_x = left_m + col_w + gutter / 2.0
+
+    hdr_tbl = Table([[header_flows]], colWidths=[full_w], splitInRow=1) if header_flows else Table([[Spacer(1, 1)]], colWidths=[full_w])
+    hdr_tbl.setStyle(TableStyle([
+        ("VALIGN", (0, 0), (-1, -1), "TOP"),
+        ("LEFTPADDING", (0, 0), (-1, -1), 0),
+        ("RIGHTPADDING", (0, 0), (-1, -1), 0),
+        ("TOPPADDING", (0, 0), (-1, -1), 0),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), 0),
+    ]))
+    _, hdr_h = hdr_tbl.wrap(full_w, usable_h)
+
+    div_col = HexColor(divider_hex)
+
+    def _draw_divider(canv, y_top: float):
+        canv.saveState()
+        canv.setStrokeColor(div_col)
+        canv.setLineWidth(0.5)
+        canv.line(divider_x, bottom_m + 4, divider_x, max(bottom_m + 6, y_top - 2))
+        canv.restoreState()
+
+    fits_below_header = (hdr_h + 6) <= (usable_h - 110)
+
+    if fits_below_header:
+        hdr_frame_h = hdr_h + 6
+        cols_top_y = page_h - top_m - hdr_frame_h
+        cols_h = cols_top_y - bottom_m
+        first_frames = [
+            Frame(left_m, cols_top_y, full_w, hdr_frame_h, id="hdr", leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0, showBoundary=0),
+            Frame(left_m, bottom_m, col_w, cols_h, id="c1_l", leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0, showBoundary=0),
+            Frame(left_m + col_w + gutter, bottom_m, col_w, cols_h, id="c1_r", leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0, showBoundary=0),
+        ]
+        first_tpl = PageTemplate(id="CompactFirst", frames=first_frames, onPage=lambda c, d: _draw_divider(c, cols_top_y))
+    else:
+        first_frames = [
+            Frame(left_m, bottom_m, full_w, usable_h, id="hdr_full", leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0, showBoundary=0),
+        ]
+        first_tpl = PageTemplate(id="CompactFirst", frames=first_frames)
+
+    body_frames = [
+        Frame(left_m, bottom_m, col_w, usable_h, id="cb_l", leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0, showBoundary=0),
+        Frame(left_m + col_w + gutter, bottom_m, col_w, usable_h, id="cb_r", leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0, showBoundary=0),
+    ]
+    body_tpl = PageTemplate(id="CompactBody", frames=body_frames, onPage=lambda c, d: _draw_divider(c, page_h - top_m))
+
+    single_frames = [
+        Frame(left_m, bottom_m, full_w, usable_h, id="ak_full", leftPadding=0, rightPadding=0, topPadding=0, bottomPadding=0, showBoundary=0),
+    ]
+    single_tpl = PageTemplate(id="SingleFull", frames=single_frames)
+
+    doc = BaseDocTemplate(
+        buffer,
+        pagesize=A4,
+        topMargin=top_m,
+        bottomMargin=bottom_m,
+        leftMargin=left_m,
+        rightMargin=right_m,
+        title=title,
+        author="a4ai",
+        pageTemplates=[first_tpl, body_tpl, single_tpl],
+    )
+
+    story = [hdr_tbl] if header_flows else []
+    story.append(NextPageTemplate("CompactBody"))
+    if fits_below_header:
+        story.append(FrameBreak())
+    else:
+        story.append(PageBreak())
+    story.extend(body_flows or [Spacer(1, 1)])
+    if answer_key_flows:
+        story.append(NextPageTemplate("SingleFull"))
+        story.append(PageBreak())
+        story.extend(answer_key_flows)
+
+    if canvasmaker is not None:
+        doc.build(story, canvasmaker=canvasmaker)
+    else:
+        doc.build(story)
+
+
+# ═══════════════════════════════════════════════════════════════════════
 # PDF Generation  (entry point — routes to card_based or institute_paper)
 # ═══════════════════════════════════════════════════════════════════════
 
@@ -1790,6 +1983,8 @@ def generate_pdf(
     duration: Optional[str] = None,
     topic: Optional[str] = None,
     document_type: str = "test",
+    compact_layout: bool = False,
+    pdf_font: str = "arial",
 ) -> bytes:
     tpl = _get_template(template)
 
@@ -1800,7 +1995,7 @@ def generate_pdf(
             include_answers=include_answers, include_explanations=include_explanations,
             logo_base64=logo_base64, paper_date=paper_date, tpl=tpl,
             teacher_name=teacher_name, institute_name=institute_name,
-            topic=topic,
+            topic=topic, compact_layout=compact_layout, pdf_font=pdf_font,
         )
 
     # Route Accountancy to authentic CBSE Accountancy Tabular layout
@@ -1812,7 +2007,7 @@ def generate_pdf(
             include_answers=include_answers, include_explanations=include_explanations,
             logo_base64=logo_base64, paper_date=paper_date, tpl=tpl,
             teacher_name=teacher_name, institute_name=institute_name,
-            duration=duration, topic=topic,
+            duration=duration, topic=topic, pdf_font=pdf_font,
         )
 
     if tpl.get("layout_style") in ("cbse_exam_paper", "case_study_paper"):
@@ -1823,6 +2018,7 @@ def generate_pdf(
             logo_base64=logo_base64, paper_date=paper_date, tpl=tpl,
             teacher_name=teacher_name, institute_name=institute_name,
             duration=duration, topic=topic,
+            compact_layout=compact_layout, pdf_font=pdf_font,
         )
 
     # v14: colorful -> institute-paper layout
@@ -1834,6 +2030,7 @@ def generate_pdf(
             logo_base64=logo_base64, paper_date=paper_date, tpl=tpl,
             teacher_name=teacher_name, institute_name=institute_name,
             duration=duration, topic=topic,
+            compact_layout=compact_layout, pdf_font=pdf_font,
         )
 
     from reportlab.lib.pagesizes import A4
@@ -1849,35 +2046,38 @@ def generate_pdf(
     buffer = io.BytesIO()
 
     top_m, bottom_m, left_m, right_m = tpl['margins_cm']
-    doc = SimpleDocTemplate(
-        buffer, pagesize=A4,
-        topMargin=top_m * cm, bottomMargin=bottom_m * cm,
-        leftMargin=left_m * cm, rightMargin=right_m * cm,
-    )
+    if compact_layout:
+        W, col_w, usable_h = _compact_page_metrics()
+    else:
+        doc = SimpleDocTemplate(
+            buffer, pagesize=A4,
+            topMargin=top_m * cm, bottomMargin=bottom_m * cm,
+            leftMargin=left_m * cm, rightMargin=right_m * cm,
+        )
+        W = A4[0] - (left_m + right_m) * cm
+        col_w = W
+        usable_h = A4[1] - (top_m + bottom_m) * cm
 
     styles = getSampleStyleSheet()
 
-    W = A4[0] - (left_m + right_m) * cm
-
-    fb = tpl['font_body']
-    fbd = tpl['font_bold']
+    fb, fbd, _, _ = _resolve_pdf_font_family(pdf_font)
 
     custom_styles = {
         'SchoolName': dict(parent=styles['Title'], fontSize=14, leading=18, spaceAfter=2, alignment=TA_CENTER, textColor=HexColor(tpl['primary']), fontName=fbd),
         'ExamMeta': dict(parent=styles['Normal'], fontSize=10, alignment=TA_CENTER, textColor=HexColor(tpl['secondary']), spaceAfter=4, fontName=fb),
-        'SectionHeader': dict(parent=styles['Heading1'], fontSize=11, spaceBefore=_sc(10, tpl), spaceAfter=2, textColor=HexColor(tpl['primary']), fontName=fbd, alignment=TA_CENTER),
-        'SectionSub': dict(parent=styles['Normal'], fontSize=9, alignment=TA_CENTER, textColor=HexColor(tpl['muted']), spaceAfter=2, fontName=fb),
-        'SectionInstruction': dict(parent=styles['Normal'], fontSize=8.5, alignment=TA_CENTER, textColor=HexColor(tpl['light_muted']), spaceAfter=4, leading=10, fontName=fb),
+        'SectionHeader': dict(parent=styles['Heading1'], fontSize=10.5 if compact_layout else 11, spaceBefore=6 if compact_layout else _sc(10, tpl), spaceAfter=2, textColor=HexColor(tpl['primary']), fontName=fbd, alignment=TA_CENTER, keepWithNext=compact_layout),
+        'SectionSub': dict(parent=styles['Normal'], fontSize=8.5 if compact_layout else 9, alignment=TA_CENTER, textColor=HexColor(tpl['muted']), spaceAfter=2, fontName=fb, keepWithNext=compact_layout),
+        'SectionInstruction': dict(parent=styles['Normal'], fontSize=8 if compact_layout else 8.5, alignment=TA_CENTER, textColor=HexColor(tpl['light_muted']), spaceAfter=3 if compact_layout else 4, leading=10, fontName=fb, keepWithNext=compact_layout),
         'SectionTitle': dict(parent=styles['Heading2'], fontSize=11, spaceBefore=_sc(14, tpl), spaceAfter=6, textColor=HexColor(tpl['primary']), fontName=fbd),
-        'QText': dict(parent=styles['Normal'], fontSize=10, spaceBefore=2, spaceAfter=1, leading=12, textColor=HexColor('#1f1f3a'), fontName=fb),
-        'Option': dict(parent=styles['Normal'], fontSize=9.5, leftIndent=14, spaceBefore=1, spaceAfter=1, leading=11.5, textColor=HexColor('#333355'), fontName=fb),
-        'CorrectOption': dict(parent=styles['Normal'], fontSize=9.5, leftIndent=14, spaceBefore=1, spaceAfter=1, leading=11.5, textColor=HexColor(tpl['correct']), fontName=fbd),
-        'AnswerLine': dict(parent=styles['Normal'], fontSize=9, leftIndent=14, spaceBefore=1, textColor=HexColor(tpl['correct']), fontName=fbd),
-        'Explanation': dict(parent=styles['Normal'], fontSize=8.5, leftIndent=14, spaceBefore=1, spaceAfter=3, textColor=HexColor(tpl['muted']), leading=11, fontName=fb),
-        'Marks': dict(parent=styles['Normal'], fontSize=9, alignment=TA_RIGHT, textColor=HexColor(tpl['light_muted']), fontName=fb),
+        'QText': dict(parent=styles['Normal'], fontSize=9.5 if compact_layout else 10, spaceBefore=1.5 if compact_layout else 2, spaceAfter=1, leading=12 if compact_layout else 12, textColor=HexColor('#1f1f3a'), fontName=fb),
+        'Option': dict(parent=styles['Normal'], fontSize=9 if compact_layout else 9.5, leftIndent=12 if compact_layout else 14, spaceBefore=1, spaceAfter=1, leading=11 if compact_layout else 11.5, textColor=HexColor('#333355'), fontName=fb),
+        'CorrectOption': dict(parent=styles['Normal'], fontSize=9 if compact_layout else 9.5, leftIndent=12 if compact_layout else 14, spaceBefore=1, spaceAfter=1, leading=11 if compact_layout else 11.5, textColor=HexColor(tpl['correct']), fontName=fbd),
+        'AnswerLine': dict(parent=styles['Normal'], fontSize=9, leftIndent=12 if compact_layout else 14, spaceBefore=1, textColor=HexColor(tpl['correct']), fontName=fbd),
+        'Explanation': dict(parent=styles['Normal'], fontSize=8.5, leftIndent=12 if compact_layout else 14, spaceBefore=1, spaceAfter=3, textColor=HexColor(tpl['muted']), leading=11, fontName=fb),
+        'Marks': dict(parent=styles['Normal'], fontSize=8.5 if compact_layout else 9, alignment=TA_RIGHT, textColor=HexColor(tpl['light_muted']), fontName=fb),
         'Instruction': dict(parent=styles['Normal'], fontSize=9, leftIndent=12, spaceBefore=2, spaceAfter=2, textColor=HexColor(tpl['secondary']), leading=12, fontName=fb),
         'FooterText': dict(parent=styles['Normal'], fontSize=8, textColor=HexColor(tpl['light_muted']), alignment=TA_CENTER, fontName=fb),
-        'ORText': dict(parent=styles['Normal'], fontSize=10, alignment=TA_CENTER, textColor=HexColor(tpl['muted']), fontName=fbd, spaceBefore=2, spaceAfter=2),
+        'ORText': dict(parent=styles['Normal'], fontSize=9.5 if compact_layout else 10, alignment=TA_CENTER, textColor=HexColor(tpl['muted']), fontName=fbd, spaceBefore=2, spaceAfter=2),
         'ManualBadge': dict(parent=styles['Normal'], fontSize=7.5, textColor=HexColor('#4f46e5'), fontName=fbd),
     }
     for name, props in custom_styles.items():
@@ -1980,9 +2180,13 @@ def generate_pdf(
     story.append(Spacer(1, _sc(6, tpl)))
     story.append(HRFlowable(width="100%", thickness=0.5, color=HexColor(tpl['border']), spaceAfter=_sc(6, tpl)))
 
+    header_flows = list(story) if compact_layout else None
+    if compact_layout:
+        story = []
+
     labels = ["A", "B", "C", "D", "E", "F"]
 
-    QW = W - 20
+    QW = (col_w - (12 if tpl.get("card_style") != "flat" else 0) if compact_layout else W - 20)
 
     def _render_question(q, q_num):
         from reportlab.platypus import Table as RLTable, TableStyle as RLTableStyle
@@ -2021,12 +2225,12 @@ def generate_pdf(
         elements.append(qt)
 
         if question_table:
-            qt_elements = _render_question_table_pdf(question_table, styles, QW)
+            qt_elements = _render_question_table_pdf(question_table, styles, QW, compact=compact_layout)
             elements.extend(qt_elements)
 
         image_url = _get_image_url(q)
         if image_url:
-            img_elements = _render_manual_question_image_pdf(image_url, QW)
+            img_elements = _render_manual_question_image_pdf(image_url, QW, max_h_cm=5.0 if compact_layout else 8.0)
             elements.extend(img_elements)
 
         first_text_skipped = False
@@ -2042,7 +2246,7 @@ def generate_pdf(
                 if question_table:
                     continue
                 hdrs, rws = seg['content']
-                elements.extend(_render_inline_table_pdf(hdrs, rws, styles, QW, tpl))
+                elements.extend(_render_inline_table_pdf(hdrs, rws, styles, QW, tpl, compact=compact_layout))
 
         options = q.get('options', [])
         correct_answer = q.get('correctAnswer', q.get('correct_answer', ''))
@@ -2089,6 +2293,16 @@ def generate_pdf(
 
     q_num = 0
 
+    card_w = col_w if compact_layout else W
+    body_col_cap = usable_h * 0.72
+
+    def _emit_card(card_elems, lead_list=None):
+        elems = (lead_list or []) + list(card_elems)
+        if compact_layout:
+            story.extend(_wrap_compact_question(elems, col_w, body_col_cap))
+        else:
+            story.extend(elems)
+
     if has_sec:
         grouped = _group_by_section(questions)
         last_section_title = None
@@ -2103,14 +2317,15 @@ def generate_pdf(
             sec_letter = sec_key[:1]
             sec_color = _section_color(tpl, sec_letter)
 
+            lead = []
             if current_title != last_section_title:
-                story.append(HRFlowable(width="60%", thickness=1, color=HexColor(sec_color), spaceBefore=_sc(14, tpl), spaceAfter=_sc(4, tpl)))
-                story.append(Paragraph(f'<font color="{sec_color}"><b>{current_title}</b></font>', styles['SectionHeader']))
+                lead.append(HRFlowable(width="60%", thickness=1, color=HexColor(sec_color), spaceBefore=8 if compact_layout else _sc(14, tpl), spaceAfter=_sc(4, tpl)))
+                lead.append(Paragraph(f'<font color="{sec_color}"><b>{current_title}</b></font>', styles['SectionHeader']))
                 last_section_title = current_title
 
-            story.append(Paragraph(meta.get('subtitle', ''), styles['SectionSub']))
-            story.append(Paragraph(meta.get('instruction', ''), styles['SectionInstruction']))
-            story.append(HRFlowable(width="40%", thickness=0.5, color=HexColor(tpl['border']), spaceAfter=_sc(6, tpl)))
+            lead.append(Paragraph(meta.get('subtitle', ''), styles['SectionSub']))
+            lead.append(Paragraph(meta.get('instruction', ''), styles['SectionInstruction']))
+            lead.append(HRFlowable(width="40%", thickness=0.5, color=HexColor(tpl['border']), spaceAfter=_sc(6, tpl)))
 
             main_qs = [q for q in sec_qs if not _is_or_q(q)]
             or_qs = [q for q in sec_qs if _is_or_q(q)]
@@ -2119,47 +2334,55 @@ def generate_pdf(
             for q in main_qs:
                 q_num += 1
                 elements = _render_question(q, q_num)
-                card = _wrap_question_card(elements, W, tpl, sec_letter)
-                story.extend(card)
+                card = _wrap_question_card(elements, card_w, tpl, sec_letter)
+                _emit_card(card, lead)
+                lead = []
 
                 if or_queue:
                     or_q = or_queue.pop(0)
-                    story.extend(_render_or_separator(styles, W, tpl))
+                    or_sep = _render_or_separator(styles, card_w, tpl)
                     or_elements = _render_question(or_q, q_num)
-                    or_card = _wrap_question_card(or_elements, W, tpl, sec_letter)
-                    story.extend(or_card)
+                    or_card = _wrap_question_card(or_elements, card_w, tpl, sec_letter)
+                    _emit_card(or_sep + or_card)
 
             for or_q in or_queue:
                 q_num += 1
-                story.extend(_render_or_separator(styles, W, tpl))
+                or_sep = _render_or_separator(styles, card_w, tpl)
                 or_elements = _render_question(or_q, q_num)
-                or_card = _wrap_question_card(or_elements, W, tpl, sec_letter)
-                story.extend(or_card)
+                or_card = _wrap_question_card(or_elements, card_w, tpl, sec_letter)
+                _emit_card(or_sep + or_card, lead)
+                lead = []
 
         unsectioned = grouped.get('NONE', [])
         if unsectioned:
-            story.append(HRFlowable(width="60%", thickness=1, color=HexColor('#4f46e5'), spaceBefore=_sc(14, tpl), spaceAfter=_sc(4, tpl)))
-            story.append(Paragraph(f"<b>Additional Questions</b>", styles['SectionHeader']))
-            story.append(Paragraph("(Added by teacher)", styles['SectionSub']))
-            story.append(HRFlowable(width="40%", thickness=0.5, color=HexColor(tpl['border']), spaceAfter=_sc(6, tpl)))
+            lead = [
+                HRFlowable(width="60%", thickness=1, color=HexColor('#4f46e5'), spaceBefore=8 if compact_layout else _sc(14, tpl), spaceAfter=_sc(4, tpl)),
+                Paragraph(f"<b>Additional Questions</b>", styles['SectionHeader']),
+                Paragraph("(Added by teacher)", styles['SectionSub']),
+                HRFlowable(width="40%", thickness=0.5, color=HexColor(tpl['border']), spaceAfter=_sc(6, tpl)),
+            ]
 
             for q in unsectioned:
                 q_num += 1
                 elements = _render_question(q, q_num)
-                card = _wrap_question_card(elements, W, tpl, None)
-                story.extend(card)
+                card = _wrap_question_card(elements, card_w, tpl, None)
+                _emit_card(card, lead)
+                lead = []
 
     else:
         for q in questions:
             q_num += 1
             elements = _render_question(q, q_num)
-            card = _wrap_question_card(elements, W, tpl, None)
-            story.extend(card)
+            card = _wrap_question_card(elements, card_w, tpl, None)
+            _emit_card(card)
 
+    ak_flows = []
     if include_answers and not include_explanations:
-        story.append(PageBreak())
-        story.append(Paragraph("<b>Answer Key</b>", styles['SchoolName']))
-        story.append(HRFlowable(width="100%", thickness=1, color=HexColor(tpl['primary']), spaceAfter=_sc(10, tpl)))
+        ak_target = ak_flows if compact_layout else story
+        if not compact_layout:
+            ak_target.append(PageBreak())
+        ak_target.append(Paragraph("<b>Answer Key</b>", styles['SchoolName']))
+        ak_target.append(HRFlowable(width="100%", thickness=1, color=HexColor(tpl['primary']), spaceAfter=_sc(10, tpl)))
 
         q_num_ak = 0
         all_qs_ordered = []
@@ -2175,20 +2398,36 @@ def generate_pdf(
             q_num_ak += 1
             raw_table = q.get('answer_table') or q.get('answerTable')
             if raw_table and isinstance(raw_table, dict):
-                story.append(Paragraph(f"<b>Q{q_num_ak}.</b>", styles['QText']))
+                ak_target.append(Paragraph(f"<b>Q{q_num_ak}.</b>", styles['QText']))
                 table_elements = _render_answer_table_pdf(raw_table, styles, W)
-                story.extend(table_elements)
-                story.append(Spacer(1, 4))
+                ak_target.extend(table_elements)
+                ak_target.append(Spacer(1, 4))
             else:
                 correct = _latex_to_paragraph(q.get('correctAnswer', q.get('correct_answer', '')))
-                story.append(Paragraph(f"<b>Q{q_num_ak}.</b> {correct}", styles['QText']))
-                story.append(Spacer(1, 2))
+                ak_target.append(Paragraph(f"<b>Q{q_num_ak}.</b> {correct}", styles['QText']))
+                ak_target.append(Spacer(1, 2))
 
-    story.append(Spacer(1, 20))
-    story.append(HRFlowable(width="100%", thickness=0.5, color=HexColor(tpl['border']), spaceAfter=6))
-    story.append(Paragraph(f"Generated by a4ai · {board} {subject} Class {class_grade} · {display_date}", styles['FooterText']))
+    footer_flows = [
+        Spacer(1, 20),
+        HRFlowable(width="100%", thickness=0.5, color=HexColor(tpl['border']), spaceAfter=6),
+        Paragraph(f"Generated by a4ai · {board} {subject} Class {class_grade} · {display_date}", styles['FooterText']),
+    ]
 
-    doc.build(story)
+    if compact_layout:
+        if ak_flows:
+            ak_flows.extend(footer_flows)
+        else:
+            story.extend(footer_flows)
+        _build_two_column_pdf(
+            buffer,
+            header_flows=header_flows or [],
+            body_flows=story,
+            answer_key_flows=ak_flows or None,
+            title=str(exam_title or "Question Paper"),
+        )
+    else:
+        story.extend(footer_flows)
+        doc.build(story)
     buffer.seek(0)
     return buffer.getvalue()
 
@@ -2726,6 +2965,7 @@ def _generate_pdf_institute(
     questions, exam_title, board, class_grade, subject,
     include_answers, include_explanations, logo_base64, paper_date, tpl,
     teacher_name=None, institute_name=None, duration=None, topic=None,
+    compact_layout: bool = False, pdf_font: str = "arial",
 ) -> bytes:
     from reportlab.lib.pagesizes import A4
     from reportlab.lib.units import cm
@@ -2739,15 +2979,20 @@ def _generate_pdf_institute(
 
     buffer = io.BytesIO()
     top_m, bottom_m, left_m, right_m = tpl["margins_cm"]
-    doc = SimpleDocTemplate(
-        buffer, pagesize=A4,
-        topMargin=top_m * cm, bottomMargin=bottom_m * cm,
-        leftMargin=left_m * cm, rightMargin=right_m * cm,
-    )
+    if compact_layout:
+        W, col_w, usable_h = _compact_page_metrics()
+    else:
+        doc = SimpleDocTemplate(
+            buffer, pagesize=A4,
+            topMargin=top_m * cm, bottomMargin=bottom_m * cm,
+            leftMargin=left_m * cm, rightMargin=right_m * cm,
+        )
+        W = A4[0] - (left_m + right_m) * cm
+        col_w = W
+        usable_h = A4[1] - (top_m + bottom_m) * cm
 
     styles = getSampleStyleSheet()
-    W = A4[0] - (left_m + right_m) * cm
-    fb, fbd = tpl["font_body"], tpl["font_bold"]
+    fb, fbd, _, _ = _resolve_pdf_font_family(pdf_font)
 
     ist_styles = {
         "InstName":   dict(parent=styles["Title"], fontSize=18, leading=21, spaceAfter=1, alignment=TA_CENTER, textColor=HexColor(tpl["primary"]), fontName=fbd),
@@ -2757,15 +3002,15 @@ def _generate_pdf_institute(
         "MetaL":      dict(parent=styles["Normal"], fontSize=10, leading=14, alignment=TA_LEFT, textColor=HexColor(tpl["secondary"]), fontName=fb),
         "MetaR":      dict(parent=styles["Normal"], fontSize=10, leading=14, alignment=TA_RIGHT, textColor=HexColor(tpl["secondary"]), fontName=fb),
         "GenInst":    dict(parent=styles["Normal"], fontSize=9, leading=12, alignment=TA_LEFT, textColor=HexColor(tpl["muted"]), fontName=fb),
-        "SecHead":    dict(parent=styles["Heading2"], fontSize=11.5, leading=14, spaceBefore=12, spaceAfter=1, alignment=TA_LEFT, fontName=fbd),
-        "QText":      dict(parent=styles["Normal"], fontSize=10.5, leading=13.5, spaceBefore=5, spaceAfter=2, alignment=TA_LEFT, textColor=HexColor("#1f1f3a"), fontName=fb),
-        "Opt":        dict(parent=styles["Normal"], fontSize=10, leading=13, alignment=TA_LEFT, textColor=HexColor("#2b2b45"), fontName=fb),
-        "OptCorrect": dict(parent=styles["Normal"], fontSize=10, leading=13, alignment=TA_LEFT, textColor=HexColor(tpl["correct"]), fontName=fbd),
-        "Ans":        dict(parent=styles["Normal"], fontSize=9.5, leading=12, alignment=TA_LEFT, textColor=HexColor(tpl["correct"]), fontName=fbd),
-        "Expl":       dict(parent=styles["Normal"], fontSize=9, leading=11.5, alignment=TA_LEFT, textColor=HexColor(tpl["muted"]), fontName=fb),
-        "OrText":     dict(parent=styles["Normal"], fontSize=10, leading=13, alignment=TA_CENTER, textColor=HexColor(tpl["secondary"]), fontName=fbd, spaceBefore=3, spaceAfter=3),
+        "SecHead":    dict(parent=styles["Heading2"], fontSize=10.5 if compact_layout else 11.5, leading=13.5 if compact_layout else 14, spaceBefore=8 if compact_layout else 12, spaceAfter=1, alignment=TA_LEFT, fontName=fbd, keepWithNext=compact_layout),
+        "QText":      dict(parent=styles["Normal"], fontSize=9.5 if compact_layout else 10.5, leading=12.2 if compact_layout else 13.5, spaceBefore=3 if compact_layout else 5, spaceAfter=1.5 if compact_layout else 2, alignment=TA_LEFT, textColor=HexColor("#1f1f3a"), fontName=fb),
+        "Opt":        dict(parent=styles["Normal"], fontSize=9 if compact_layout else 10, leading=11.5 if compact_layout else 13, alignment=TA_LEFT, textColor=HexColor("#2b2b45"), fontName=fb),
+        "OptCorrect": dict(parent=styles["Normal"], fontSize=9 if compact_layout else 10, leading=11.5 if compact_layout else 13, alignment=TA_LEFT, textColor=HexColor(tpl["correct"]), fontName=fbd),
+        "Ans":        dict(parent=styles["Normal"], fontSize=9 if compact_layout else 9.5, leading=11.5 if compact_layout else 12, alignment=TA_LEFT, textColor=HexColor(tpl["correct"]), fontName=fbd),
+        "Expl":       dict(parent=styles["Normal"], fontSize=8.5 if compact_layout else 9, leading=11 if compact_layout else 11.5, alignment=TA_LEFT, textColor=HexColor(tpl["muted"]), fontName=fb),
+        "OrText":     dict(parent=styles["Normal"], fontSize=9.5 if compact_layout else 10, leading=12 if compact_layout else 13, alignment=TA_CENTER, textColor=HexColor(tpl["secondary"]), fontName=fbd, spaceBefore=2 if compact_layout else 3, spaceAfter=2 if compact_layout else 3),
         "Footer":     dict(parent=styles["Normal"], fontSize=8, alignment=TA_CENTER, textColor=HexColor(tpl["light_muted"]), fontName=fb),
-        "AllBest":    dict(parent=styles["Normal"], fontSize=11, leading=14, alignment=TA_CENTER, textColor=HexColor(tpl["primary"]), fontName=fbd, spaceBefore=10),
+        "AllBest":    dict(parent=styles["Normal"], fontSize=10 if compact_layout else 11, leading=13 if compact_layout else 14, alignment=TA_CENTER, textColor=HexColor(tpl["primary"]), fontName=fbd, spaceBefore=8 if compact_layout else 10),
     }
     # reportlab needs 'Option'/'AnswerLine' keys for shared table helpers
     for name, props in ist_styles.items():
@@ -2842,6 +3087,12 @@ def _generate_pdf_institute(
     ))
     story.append(Spacer(1, 4))
 
+    header_flows = list(story) if compact_layout else None
+    if compact_layout:
+        story = []
+
+    QW_COL = col_w if compact_layout else W
+    body_col_cap = usable_h * 0.72
     labels_lower = ["a", "b", "c", "d", "e", "f"]
 
     def _mcq_two_column(options, correct_answer):
@@ -2866,13 +3117,13 @@ def _generate_pdf_institute(
             rows.append([left, right])
         if not rows:
             return []
-        t = Table(rows, colWidths=[W * 0.5, W * 0.5])
+        t = Table(rows, colWidths=[QW_COL * 0.5, QW_COL * 0.5])
         t.setStyle(TableStyle([
             ("VALIGN", (0, 0), (-1, -1), "TOP"),
             ("TOPPADDING", (0, 0), (-1, -1), 1),
             ("BOTTOMPADDING", (0, 0), (-1, -1), 1),
-            ("LEFTPADDING", (0, 0), (-1, -1), 14),
-            ("RIGHTPADDING", (0, 0), (-1, -1), 4),
+            ("LEFTPADDING", (0, 0), (-1, -1), 8 if compact_layout else 14),
+            ("RIGHTPADDING", (0, 0), (-1, -1), 2 if compact_layout else 4),
         ]))
         return [Spacer(1, 1), t]
 
@@ -2899,11 +3150,11 @@ def _generate_pdf_institute(
         elements.append(Paragraph(f"<b>{q_num}.</b> {first_text} &nbsp;{marks_tag}", styles["QText"]))
 
         if question_table:
-            elements.extend(_render_question_table_pdf(question_table, styles, W))
+            elements.extend(_render_question_table_pdf(question_table, styles, QW_COL, compact=compact_layout))
 
         image_url = _get_image_url(q)
         if image_url:
-            elements.extend(_render_manual_question_image_pdf(image_url, W))
+            elements.extend(_render_manual_question_image_pdf(image_url, QW_COL, max_h_cm=5.0 if compact_layout else 8.0))
 
         first_skipped = False
         for seg in segments:
@@ -2918,7 +3169,7 @@ def _generate_pdf_institute(
                 if question_table:
                     continue
                 hdrs, rws = seg["content"]
-                elements.extend(_render_inline_table_pdf(hdrs, rws, styles, W, tpl))
+                elements.extend(_render_inline_table_pdf(hdrs, rws, styles, QW_COL, tpl, compact=compact_layout))
 
         options = q.get("options", [])
         correct_answer = q.get("correctAnswer", q.get("correct_answer", ""))
@@ -2928,16 +3179,17 @@ def _generate_pdf_institute(
         else:
             fmt = q.get("format", "mcq")
             if not include_answers:
-                gap = {"short_answer": 20, "long_answer": 44,
-                       "journal_entry": 52, "ledger": 52, "trial_balance": 52,
-                       "image": 22}.get(fmt, 0)
+                gap = {"short_answer": 14 if compact_layout else 20, "long_answer": 26 if compact_layout else 44,
+                       "journal_entry": 34 if compact_layout else 52, "ledger": 34 if compact_layout else 52,
+                       "trial_balance": 34 if compact_layout else 52,
+                       "image": 16 if compact_layout else 22}.get(fmt, 0)
                 if gap:
                     elements.append(Spacer(1, gap))
 
         if include_answers and include_explanations:
             raw_table = q.get("answer_table") or q.get("answerTable")
             if raw_table and isinstance(raw_table, dict):
-                elements.extend(_render_answer_table_pdf(raw_table, styles, W))
+                elements.extend(_render_answer_table_pdf(raw_table, styles, QW_COL))
             elif not options:
                 ans = _latex_to_paragraph(correct_answer)
                 elements.append(Paragraph(f"<b>Ans:</b> {ans}", styles["Ans"]))
@@ -2969,6 +3221,15 @@ def _generate_pdf_institute(
     has_sec = sec_order is not None
     q_num = 0
 
+    def _emit_inst(q_elems, lead_list=None):
+        elems = (lead_list or []) + list(q_elems)
+        if compact_layout:
+            story.extend(_wrap_compact_question(elems, QW_COL, body_col_cap))
+        else:
+            if lead_list:
+                story.extend(lead_list)
+            story.append(KeepTogether(q_elems))
+
     if has_sec:
         grouped = _group_by_section(questions)
         last_title = None
@@ -2978,8 +3239,9 @@ def _generate_pdf_institute(
                 continue
             meta = sec_meta_dict.get(sec_key, {})
             current_title = meta.get("title", sec_key)
+            lead = []
             if current_title != last_title:
-                story.extend(_section_heading_flowables(sec_key, sec_meta_dict))
+                lead = _section_heading_flowables(sec_key, sec_meta_dict)
                 last_title = current_title
 
             main_qs = [q for q in sec_qs if not _is_or_q(q)]
@@ -2988,38 +3250,44 @@ def _generate_pdf_institute(
 
             for q in main_qs:
                 q_num += 1
-                story.append(KeepTogether(_render_question_institute(q, q_num)))
+                _emit_inst(_render_question_institute(q, q_num), lead)
+                lead = []
                 if or_queue:
                     or_q = or_queue.pop(0)
-                    story.append(Paragraph("OR", styles["OrText"]))
-                    story.append(KeepTogether(_render_question_institute(or_q, q_num)))
+                    _emit_inst([Paragraph("OR", styles["OrText"])] + _render_question_institute(or_q, q_num))
 
             for or_q in or_queue:
                 q_num += 1
-                story.append(Paragraph("OR", styles["OrText"]))
-                story.append(KeepTogether(_render_question_institute(or_q, q_num)))
+                _emit_inst([Paragraph("OR", styles["OrText"])] + _render_question_institute(or_q, q_num), lead)
+                lead = []
 
         unsectioned = grouped.get("NONE", [])
         if unsectioned:
             accent = _section_color(tpl, "F")
-            story.append(Spacer(1, 6))
-            story.append(Paragraph(f'<font color="{accent}">ADDITIONAL QUESTIONS</font>', styles["SecHead"]))
-            story.append(HRFlowable(width="100%", thickness=1.2, color=HexColor(accent), spaceAfter=4))
+            lead = [
+                Spacer(1, 6),
+                Paragraph(f'<font color="{accent}">ADDITIONAL QUESTIONS</font>', styles["SecHead"]),
+                HRFlowable(width="100%", thickness=1.2, color=HexColor(accent), spaceAfter=4),
+            ]
             for q in unsectioned:
                 q_num += 1
-                story.append(KeepTogether(_render_question_institute(q, q_num)))
+                _emit_inst(_render_question_institute(q, q_num), lead)
+                lead = []
     else:
         for q in questions:
             q_num += 1
-            story.append(KeepTogether(_render_question_institute(q, q_num)))
+            _emit_inst(_render_question_institute(q, q_num))
 
     # ── Answer key (answers-only mode) ──────────────────────────────
+    ak_flows = []
     if include_answers and not include_explanations:
-        story.append(PageBreak())
-        story.append(Paragraph("Answer Key", styles["InstName"]))
-        story.append(Spacer(1, 4))
-        story.append(_institute_multicolor_rule_pdf(W, tpl))
-        story.append(Spacer(1, 6))
+        ak_target = ak_flows if compact_layout else story
+        if not compact_layout:
+            ak_target.append(PageBreak())
+        ak_target.append(Paragraph("Answer Key", styles["InstName"]))
+        ak_target.append(Spacer(1, 4))
+        ak_target.append(_institute_multicolor_rule_pdf(W, tpl))
+        ak_target.append(Spacer(1, 6))
 
         all_qs = []
         if has_sec:
@@ -3033,19 +3301,35 @@ def _generate_pdf_institute(
         for i, q in enumerate(all_qs, 1):
             raw_table = q.get("answer_table") or q.get("answerTable")
             if raw_table and isinstance(raw_table, dict):
-                story.append(Paragraph(f"<b>{i}.</b>", styles["QText"]))
-                story.extend(_render_answer_table_pdf(raw_table, styles, W))
+                ak_target.append(Paragraph(f"<b>{i}.</b>", styles["QText"]))
+                ak_target.extend(_render_answer_table_pdf(raw_table, styles, W))
             else:
                 correct = _latex_to_paragraph(q.get("correctAnswer", q.get("correct_answer", "")))
-                story.append(Paragraph(f"<b>{i}.</b> {correct}", styles["QText"]))
+                ak_target.append(Paragraph(f"<b>{i}.</b> {correct}", styles["QText"]))
 
     # ── Footer ──────────────────────────────────────────────────────
-    story.append(Paragraph("— All the Best —", styles["AllBest"]))
-    story.append(Spacer(1, 6))
-    story.append(HRFlowable(width="100%", thickness=0.5, color=HexColor(tpl["border"]), spaceAfter=4))
-    story.append(Paragraph(f"Generated by a4ai · {board} {subject} Class {class_grade} · {display_date}", styles["Footer"]))
+    footer_flows = [
+        Paragraph("— All the Best —", styles["AllBest"]),
+        Spacer(1, 6),
+        HRFlowable(width="100%", thickness=0.5, color=HexColor(tpl["border"]), spaceAfter=4),
+        Paragraph(f"Generated by a4ai · {board} {subject} Class {class_grade} · {display_date}", styles["Footer"]),
+    ]
 
-    doc.build(story)
+    if compact_layout:
+        if ak_flows:
+            ak_flows.extend(footer_flows)
+        else:
+            story.extend(footer_flows)
+        _build_two_column_pdf(
+            buffer,
+            header_flows=header_flows or [],
+            body_flows=story,
+            answer_key_flows=ak_flows or None,
+            title=str(exam_title or "Question Paper"),
+        )
+    else:
+        story.extend(footer_flows)
+        doc.build(story)
     buffer.seek(0)
     return buffer.getvalue()
 
@@ -3468,6 +3752,7 @@ def generate_answer_key_pdf(
     duration: Optional[str] = None,
     topic: Optional[str] = None,
     document_type: str = "test",
+    pdf_font: str = "arial",
 ) -> bytes:
     """
     Standalone Answer Key PDF (separate file — not appended to question paper).
@@ -3491,7 +3776,7 @@ def generate_answer_key_pdf(
             include_explanations=include_explanations,
             logo_base64=logo_base64, paper_date=paper_date, tpl=tpl,
             teacher_name=teacher_name, institute_name=institute_name,
-            topic=topic,
+            topic=topic, pdf_font=pdf_font,
         )
     if tpl.get("layout_style") in ("cbse_exam_paper", "case_study_paper"):
         return _generate_pdf_cbse_answer_key(
@@ -3500,7 +3785,7 @@ def generate_answer_key_pdf(
             include_explanations=include_explanations,
             logo_base64=logo_base64, paper_date=paper_date, tpl=tpl,
             teacher_name=teacher_name, institute_name=institute_name,
-            duration=duration, topic=topic,
+            duration=duration, topic=topic, pdf_font=pdf_font,
         )
 
     # Force institute layout for answer key (uniform look regardless of picked template)
@@ -3518,7 +3803,7 @@ def generate_answer_key_pdf(
 
     styles = getSampleStyleSheet()
     W = A4[0] - (left_m + right_m) * cm
-    fb, fbd = tpl["font_body"], tpl["font_bold"]
+    fb, fbd, _, _ = _resolve_pdf_font_family(pdf_font)
 
     ak_styles = {
         "AkInstName":   dict(parent=styles["Title"], fontSize=18, leading=21, spaceAfter=1, alignment=TA_CENTER, textColor=HexColor(tpl["primary"]), fontName=fbd),
@@ -4250,6 +4535,7 @@ def _generate_pdf_cbse_answer_key(
     questions, exam_title, board, class_grade, subject,
     include_explanations, logo_base64, paper_date, tpl,
     teacher_name=None, institute_name=None, duration=None, topic=None,
+    pdf_font: str = "arial",
 ) -> bytes:
     """Standalone CBSE Exam Answer Key PDF."""
     from reportlab.lib.pagesizes import A4
@@ -4264,8 +4550,7 @@ def _generate_pdf_cbse_answer_key(
     accent = tpl.get("accent", "#FF7043")
     primary = tpl.get("primary", "#1F2937")
     muted = tpl.get("muted", "#6B7280")
-    fb = tpl["font_body"]
-    fbd = tpl["font_bold"]
+    fb, fbd, fi, _ = _resolve_pdf_font_family(pdf_font)
 
     buffer = io.BytesIO()
     doc = SimpleDocTemplate(
@@ -4279,7 +4564,7 @@ def _generate_pdf_cbse_answer_key(
         "AkSubTitle":   dict(parent=styles["Normal"], fontSize=8.5, leading=11, spaceAfter=3, alignment=TA_CENTER, textColor=HexColor(muted), fontName=fb),
         "AkSecBarText": dict(parent=styles["Normal"], fontSize=9.0, leading=11, alignment=TA_LEFT, textColor=white, fontName=fbd),
         "AkItem":       dict(parent=styles["Normal"], fontSize=8.0, leading=10.5, spaceBefore=1.5, spaceAfter=1.5, alignment=TA_LEFT, textColor=HexColor(primary), fontName=fb),
-        "Footer":       dict(parent=styles["Normal"], fontSize=6.5, alignment=TA_CENTER, textColor=HexColor(muted), fontName="Helvetica-Oblique"),
+        "Footer":       dict(parent=styles["Normal"], fontSize=6.5, alignment=TA_CENTER, textColor=HexColor(muted), fontName=fi),
     }
     for name, props in ak_styles.items():
         try:
@@ -4573,6 +4858,38 @@ class _CBSEPaperCanvas(_rl_canvas.Canvas):
         _rl_canvas.Canvas.save(self)
 
 
+def _make_cbse_canvas(
+    font_regular: str = "Helvetica",
+    font_bold: str = "Helvetica-Bold",
+    font_italic: str = "Helvetica-Oblique",
+    margin_cm: float = 1.6,
+):
+    from reportlab.lib.units import cm
+
+    class _ConfiguredCBSECanvas(_CBSEPaperCanvas):
+        def save(self):
+            total = len(self._page_states)
+            paper_last = self._a4_paper_last_page or total
+            for state in self._page_states:
+                self.__dict__.update(state)
+                page, width = self._pageNumber, self._pagesize[0]
+                self.saveState()
+                self.setFillGray(0.15)
+                self.setFont(font_regular, 9)
+                self.drawCentredString(width / 2, 0.9 * cm, f"Page {page} of {total}")
+                if page < paper_last:
+                    self.setFont(font_bold, 9)
+                    self.drawRightString(width - margin_cm * cm, 0.9 * cm, "P.T.O.")
+                self.setFillGray(0.55)
+                self.setFont(font_italic, 7)
+                self.drawString(margin_cm * cm, 0.9 * cm, "a4ai.in")
+                self.restoreState()
+                _rl_canvas.Canvas.showPage(self)
+            _rl_canvas.Canvas.save(self)
+
+    return _ConfiguredCBSECanvas
+
+
 class _PaperEndMarker(_RLFlowable):
     """Zero-size flowable that records the page the question paper ends on (no P.T.O. there)."""
 
@@ -4723,6 +5040,7 @@ def _generate_pdf_cbse_exam(
     questions, exam_title, board, class_grade, subject,
     include_answers, include_explanations, logo_base64, paper_date, tpl,
     teacher_name=None, institute_name=None, duration=None, topic=None,
+    compact_layout: bool = False, pdf_font: str = "arial",
 ) -> bytes:
     """CBSE board-paper layout (see the helpers block above). The template only tints the
     headings and rules (`heading_color`, else `accent`); "modern" keeps them black.
@@ -4740,58 +5058,71 @@ def _generate_pdf_cbse_exam(
         PageBreak, HRFlowable, KeepTogether,
     )
 
-    left_m = right_m = 1.6
-    top_m, bottom_m = 1.4, 1.7
     buffer = io.BytesIO()
-    doc = SimpleDocTemplate(
-        buffer, pagesize=A4,
-        topMargin=top_m * cm, bottomMargin=bottom_m * cm,
-        leftMargin=left_m * cm, rightMargin=right_m * cm,
-        title=str(exam_title or "Question Paper"), author="a4ai",
-    )
-    W = A4[0] - (left_m + right_m) * cm
-    NUM_W, MK_W = 0.95 * cm, 0.85 * cm
-    CW = W - NUM_W - MK_W            # question column
-    INNER = CW - 8                   # ... minus its cell padding
+    if compact_layout:
+        W, col_w, usable_h = _compact_page_metrics()
+        NUM_W, MK_W = 0.62 * cm, 0.56 * cm
+        CW = col_w - NUM_W - MK_W
+        INNER = CW - 3
+    else:
+        left_m = right_m = 1.6
+        top_m, bottom_m = 1.4, 1.7
+        doc = SimpleDocTemplate(
+            buffer, pagesize=A4,
+            topMargin=top_m * cm, bottomMargin=bottom_m * cm,
+            leftMargin=left_m * cm, rightMargin=right_m * cm,
+            title=str(exam_title or "Question Paper"), author="a4ai",
+        )
+        W = A4[0] - (left_m + right_m) * cm
+        col_w = W
+        usable_h = A4[1] - (top_m + bottom_m) * cm
+        NUM_W, MK_W = 0.95 * cm, 0.85 * cm
+        CW = W - NUM_W - MK_W
+        INNER = CW - 8
 
     ink = HexColor("#000000")
     head = HexColor(tpl.get("heading_color") or tpl.get("accent") or "#000000")
     correct = HexColor(tpl.get("correct", "#047857"))
     grey = HexColor("#4B5563")
     accent = tpl.get("accent", "#FF7043")
-    F, FB, FI = _CBSE_FONT, _CBSE_FONT_BOLD, _CBSE_FONT_ITALIC
+    F, FB, FI, _ = _resolve_pdf_font_family(pdf_font)
+
+    body_fs = 9.5 if compact_layout else 10.5
+    body_ld = 12.2 if compact_layout else 13.5
+    body_align = TA_LEFT if compact_layout else TA_JUSTIFY
+    sub_indent = 14 if compact_layout else 22
 
     styles = getSampleStyleSheet()
-    bullet = dict(bulletIndent=0, bulletFontName=F, bulletFontSize=10.5)
+    bullet = dict(bulletIndent=0, bulletFontName=F, bulletFontSize=body_fs)
     for name, props in {
-        "PInst":      dict(fontName=FB, fontSize=14, leading=17, alignment=TA_CENTER, textColor=ink),
-        "PExam":      dict(fontName=FB, fontSize=11.5, leading=14, alignment=TA_CENTER, textColor=ink, spaceBefore=1),
-        "PTopic":     dict(fontName=FI, fontSize=9.5, leading=12, alignment=TA_CENTER, textColor=grey),
-        "PSubject":   dict(fontName=FB, fontSize=15, leading=19, alignment=TA_CENTER, textColor=head, spaceBefore=5),
-        "PClass":     dict(fontName=FB, fontSize=11, leading=14, alignment=TA_CENTER, textColor=ink),
-        "PMeta":      dict(fontName=F, fontSize=10.5, leading=13, alignment=TA_LEFT, textColor=ink),
-        "PMetaR":     dict(fontName=F, fontSize=10.5, leading=13, alignment=TA_RIGHT, textColor=ink),
-        "PInstrHead": dict(fontName=FB, fontSize=11, leading=14, textColor=ink, spaceBefore=2),
-        "PInstrSub":  dict(fontName=FI, fontSize=10, leading=13, textColor=ink, spaceAfter=2),
-        "PInstr":     dict(fontName=F, fontSize=10, leading=13, alignment=TA_JUSTIFY, textColor=ink, leftIndent=24,
-                           spaceAfter=1, bulletIndent=2, bulletFontName=F, bulletFontSize=10),
-        "PSection":   dict(fontName=FB, fontSize=12, leading=15, alignment=TA_CENTER, textColor=head,
-                           spaceBefore=9, spaceAfter=3),
-        "PNote":      dict(fontName=FI, fontSize=10, leading=13, alignment=TA_JUSTIFY, textColor=ink,
-                           spaceBefore=1, spaceAfter=3),
-        "PNum":       dict(fontName=FB, fontSize=10.5, leading=13.5, textColor=ink),
-        "PMarks":     dict(fontName=F, fontSize=10.5, leading=13.5, alignment=TA_RIGHT, textColor=ink),
-        "QText":      dict(fontName=F, fontSize=10.5, leading=13.5, alignment=TA_JUSTIFY, textColor=ink),
-        "PSub":       dict(fontName=F, fontSize=10.5, leading=13.5, alignment=TA_JUSTIFY, textColor=ink,
-                           leftIndent=22, **bullet),
-        "Option":     dict(fontName=F, fontSize=10.5, leading=13.5, textColor=ink, leftIndent=22, **bullet),
-        "OptCorrect": dict(fontName=FB, fontSize=10.5, leading=13.5, textColor=correct, leftIndent=22,
-                           bulletIndent=0, bulletFontName=FB, bulletFontSize=10.5),
-        "POr":        dict(fontName=FB, fontSize=11, leading=14, alignment=TA_CENTER, textColor=ink,
+        "PInst":      dict(fontName=FB, fontSize=13 if compact_layout else 14, leading=16 if compact_layout else 17, alignment=TA_CENTER, textColor=ink),
+        "PExam":      dict(fontName=FB, fontSize=11 if compact_layout else 11.5, leading=13.5 if compact_layout else 14, alignment=TA_CENTER, textColor=ink, spaceBefore=1),
+        "PTopic":     dict(fontName=FI, fontSize=9 if compact_layout else 9.5, leading=11.5 if compact_layout else 12, alignment=TA_CENTER, textColor=grey),
+        "PSubject":   dict(fontName=FB, fontSize=13.5 if compact_layout else 15, leading=17 if compact_layout else 19, alignment=TA_CENTER, textColor=head, spaceBefore=3 if compact_layout else 5),
+        "PClass":     dict(fontName=FB, fontSize=10.5 if compact_layout else 11, leading=13.5 if compact_layout else 14, alignment=TA_CENTER, textColor=ink),
+        "PMeta":      dict(fontName=F, fontSize=9.5 if compact_layout else 10.5, leading=12 if compact_layout else 13, alignment=TA_LEFT, textColor=ink),
+        "PMetaR":     dict(fontName=F, fontSize=9.5 if compact_layout else 10.5, leading=12 if compact_layout else 13, alignment=TA_RIGHT, textColor=ink),
+        "PInstrHead": dict(fontName=FB, fontSize=10 if compact_layout else 11, leading=13 if compact_layout else 14, textColor=ink, spaceBefore=1 if compact_layout else 2),
+        "PInstrSub":  dict(fontName=FI, fontSize=9.5 if compact_layout else 10, leading=12 if compact_layout else 13, textColor=ink, spaceAfter=1 if compact_layout else 2),
+        "PInstr":     dict(fontName=F, fontSize=9.2 if compact_layout else 10, leading=12 if compact_layout else 13, alignment=TA_LEFT if compact_layout else TA_JUSTIFY, textColor=ink, leftIndent=20 if compact_layout else 24,
+                           spaceAfter=1, bulletIndent=2, bulletFontName=F, bulletFontSize=9.2 if compact_layout else 10),
+        "PSection":   dict(fontName=FB, fontSize=10.5 if compact_layout else 12, leading=13 if compact_layout else 15, alignment=TA_CENTER, textColor=head,
+                           spaceBefore=6 if compact_layout else 9, spaceAfter=2 if compact_layout else 3, keepWithNext=compact_layout),
+        "PNote":      dict(fontName=FI, fontSize=8.8 if compact_layout else 10, leading=11.5 if compact_layout else 13, alignment=TA_LEFT if compact_layout else TA_JUSTIFY, textColor=ink,
+                           spaceBefore=1, spaceAfter=2 if compact_layout else 3, keepWithNext=compact_layout),
+        "PNum":       dict(fontName=FB, fontSize=body_fs, leading=body_ld, textColor=ink),
+        "PMarks":     dict(fontName=F, fontSize=body_fs, leading=body_ld, alignment=TA_RIGHT, textColor=ink),
+        "QText":      dict(fontName=F, fontSize=body_fs, leading=body_ld, alignment=body_align, textColor=ink),
+        "PSub":       dict(fontName=F, fontSize=body_fs, leading=body_ld, alignment=body_align, textColor=ink,
+                           leftIndent=sub_indent, **bullet),
+        "Option":     dict(fontName=F, fontSize=body_fs, leading=body_ld, textColor=ink, leftIndent=sub_indent, **bullet),
+        "OptCorrect": dict(fontName=FB, fontSize=body_fs, leading=body_ld, textColor=correct, leftIndent=sub_indent,
+                           bulletIndent=0, bulletFontName=FB, bulletFontSize=body_fs),
+        "POr":        dict(fontName=FB, fontSize=9.5 if compact_layout else 11, leading=12.5 if compact_layout else 14, alignment=TA_CENTER, textColor=ink,
                            spaceBefore=1, spaceAfter=1),
-        "AnswerLine": dict(fontName=FB, fontSize=10, leading=13, textColor=correct, spaceBefore=2),
-        "PExpl":      dict(fontName=F, fontSize=9.5, leading=12, textColor=grey, spaceBefore=1),
-        "PEnd":       dict(fontName=FB, fontSize=10, leading=13, alignment=TA_CENTER, textColor=ink, spaceBefore=12),
+        "AnswerLine": dict(fontName=FB, fontSize=9 if compact_layout else 10, leading=11.5 if compact_layout else 13, textColor=correct, spaceBefore=2),
+        "PExpl":      dict(fontName=F, fontSize=8.5 if compact_layout else 9.5, leading=11 if compact_layout else 12, textColor=grey, spaceBefore=1),
+        "PEnd":       dict(fontName=FB, fontSize=9.5 if compact_layout else 10, leading=12.5 if compact_layout else 13, alignment=TA_CENTER, textColor=ink, spaceBefore=8 if compact_layout else 12),
         # appended answer key (_build_cbse_answer_key_elements)
         "AkTitle":      dict(fontName=FB, fontSize=13, leading=16, spaceAfter=2, alignment=TA_CENTER,
                              textColor=HexColor(accent)),
@@ -4875,7 +5206,11 @@ def _generate_pdf_cbse_exam(
     story.append(P("Read the following instructions carefully and follow them:", "PInstrSub"))
     for i, line in enumerate(_cbse_general_instructions(plan)):
         story.append(P(_esc(line), "PInstr", bulletText=f"({_ROMAN[i] if i < len(_ROMAN) else i + 1})"))
-    story.append(HRFlowable(width="100%", thickness=0.9, color=head, spaceBefore=6, spaceAfter=1))
+    story.append(HRFlowable(width="100%", thickness=0.9, color=head, spaceBefore=4 if compact_layout else 6, spaceAfter=1))
+
+    header_flows = list(story) if compact_layout else None
+    if compact_layout:
+        story = []
 
     # ── Question building blocks ────────────────────────────────────
     def _indent(flowables, by):
@@ -4888,7 +5223,7 @@ def _generate_pdf_cbse_exam(
     def _options(options, correct_answer, indent=0):
         idx = _correct_option_index(options, correct_answer)
         avail = INNER - indent
-        cols = _option_columns([_latex_to_plain(_strip_option_prefix(o)) for o in options], avail, F, 10.5)
+        cols = _option_columns([_latex_to_plain(_strip_option_prefix(o)) for o in options], avail, F, body_fs)
         cells = [
             P(_latex_to_paragraph(_strip_option_prefix(o)),
               "OptCorrect" if (include_answers and i == idx) else "Option", bulletText=f"({chr(65 + i)})")
@@ -4899,7 +5234,7 @@ def _generate_pdf_cbse_exam(
         grid = [cells[i:i + cols] for i in range(0, len(cells), cols)]
         grid[-1] += [""] * (cols - len(grid[-1]))
         t = Table(grid, colWidths=[avail / cols] * cols)
-        t.setStyle(_no_pad([("VALIGN", (0, 0), (-1, -1), "TOP"), ("RIGHTPADDING", (0, 0), (-1, -1), 6),
+        t.setStyle(_no_pad([("VALIGN", (0, 0), (-1, -1), "TOP"), ("RIGHTPADDING", (0, 0), (-1, -1), 4 if compact_layout else 6),
                             ("TOPPADDING", (0, 0), (-1, -1), 0.5), ("BOTTOMPADDING", (0, 0), (-1, -1), 0.5)]))
         return _indent([t], indent)
 
@@ -4943,9 +5278,9 @@ def _generate_pdf_cbse_exam(
             lead = ""
 
         def extras():
-            res = _render_question_table_pdf(qt, styles, INNER) if qt else []
+            res = _render_question_table_pdf(qt, styles, INNER, compact=compact_layout) if qt else []
             url = _get_image_url(q)
-            return res + (_render_manual_question_image_pdf(url, INNER) if url else [])
+            return res + (_render_manual_question_image_pdf(url, INNER, max_h_cm=5.0 if compact_layout else 8.0) if url else [])
 
         placed = False
         for seg in _split_text_and_tables(raw):
@@ -4960,7 +5295,7 @@ def _generate_pdf_cbse_exam(
                     placed = True
             elif not qt:
                 hdrs, rws = seg["content"]
-                out.extend(_render_inline_table_pdf(hdrs, rws, styles, INNER, tpl))
+                out.extend(_render_inline_table_pdf(hdrs, rws, styles, INNER, tpl, compact=compact_layout))
         if not placed:
             out.extend(extras())
         if lead:
@@ -4981,31 +5316,38 @@ def _generate_pdf_cbse_exam(
         rows = [[P(f"{number}." if number else "", "PNum"), body[0],
                  P("" if sub_parts or not number else str(_q_marks(q)), "PMarks")]]
         rows += [["", f, ""] for f in body[1:]]
+        first_sp = len(rows) if sub_parts else None
         for i, sp in enumerate(sub_parts):
             sp_label = str(sp.get("label") or (_ROMAN[i] if i < len(_ROMAN) else i + 1)).strip("() ")
             rows.append(["", P(_latex_to_paragraph(str(sp.get("text", "") or "")), "PSub", bulletText=f"({sp_label})"),
                          P(str(_q_marks(sp)), "PMarks")])
             sp_opts = sp.get("options") or []
             sp_correct = sp.get("correctAnswer", sp.get("correct_answer", "")) or sp.get("answer", "")
-            rows += [["", f, ""] for f in (_options(sp_opts, sp_correct, indent=22) if sp_opts else [])]
+            rows += [["", f, ""] for f in (_options(sp_opts, sp_correct, indent=sub_indent) if sp_opts else [])]
             if include_answers and include_explanations and sp_correct and not sp_opts:
                 rows += [["", f, ""] for f in _indent(
-                    [P(f"Ans. {_latex_to_paragraph(str(sp_correct))}", "AnswerLine")], 22)]
-        return rows
+                    [P(f"Ans. {_latex_to_paragraph(str(sp_correct))}", "AnswerLine")], sub_indent)]
+        return rows, first_sp
 
-    def _question_table(rows):
-        # splitInRow: a passage or model answer taller than a page continues on the next one
+    def _question_table(rows, first_sp_idx=None):
+        # splitInRow: a passage or model answer taller than a page/column continues gracefully
         # instead of raising LayoutError.
         t = Table(rows, colWidths=[NUM_W, CW, MK_W], splitInRow=1)
-        t.setStyle(TableStyle([
+        tstyle = [
             ("VALIGN", (0, 0), (-1, -1), "TOP"),
             ("LEFTPADDING", (0, 0), (-1, -1), 0), ("RIGHTPADDING", (0, 0), (-1, -1), 0),
-            ("LEFTPADDING", (1, 0), (1, -1), 2), ("RIGHTPADDING", (1, 0), (1, -1), 6),
-            ("TOPPADDING", (0, 0), (-1, -1), 1.2), ("BOTTOMPADDING", (0, 0), (-1, -1), 1.2),
-        ]))
+            ("LEFTPADDING", (1, 0), (1, -1), 1 if compact_layout else 2),
+            ("RIGHTPADDING", (1, 0), (1, -1), 2 if compact_layout else 6),
+            ("TOPPADDING", (0, 0), (-1, -1), 0.9 if compact_layout else 1.2),
+            ("BOTTOMPADDING", (0, 0), (-1, -1), 0.9 if compact_layout else 1.2),
+        ]
+        if compact_layout and first_sp_idx is not None and first_sp_idx < len(rows):
+            tstyle.append(("NOSPLIT", (0, 0), (-1, first_sp_idx)))
+        t.setStyle(TableStyle(tstyle))
         return t
 
     # ── Body ────────────────────────────────────────────────────────
+    body_col_cap = usable_h * 0.72
     for block in plan:
         lead_in = []
         if block["key"] == "NONE":
@@ -5019,25 +5361,43 @@ def _generate_pdf_cbse_exam(
         for number, q, alt in block["items"]:
             if ar and number == ar[0]:
                 lead_in.append(P(_esc(ar[1]), "PNote"))
-            rows = _rows(q, number, "(a)" if alt else "")
+            rows, first_sp = _rows(q, number, "(a)" if alt else "")
             if alt:
                 rows.append(["", P("OR", "POr"), ""])
-                rows += _rows(alt, None, "(b)")
-            story.append(KeepTogether(lead_in + [Spacer(1, 2), _question_table(rows)]))
+                alt_rows, _ = _rows(alt, None, "(b)")
+                rows += alt_rows
+            q_unit = lead_in + [Spacer(1, 1 if compact_layout else 2), _question_table(rows, first_sp_idx=first_sp)]
+            if compact_layout:
+                story.extend(_wrap_compact_question(q_unit, col_w, body_col_cap))
+            else:
+                story.append(KeepTogether(q_unit))
             lead_in = []
 
     story.append(P("— End of Question Paper —", "PEnd"))
     story.append(_PaperEndMarker())
 
+    ak_flows = []
     if include_answers and not include_explanations:
-        story.append(PageBreak())
-        story.extend(_build_cbse_answer_key_elements(
+        if not compact_layout:
+            story.append(PageBreak())
+        target_ak = ak_flows if compact_layout else story
+        target_ak.extend(_build_cbse_answer_key_elements(
             questions=questions, exam_title=exam_title, board=board,
             class_grade=class_grade, subject=subject, tpl=tpl,
             styles=styles, W=W, include_explanations=False,
         ))
 
-    doc.build(story, canvasmaker=_CBSEPaperCanvas)
+    if compact_layout:
+        _build_two_column_pdf(
+            buffer,
+            header_flows=header_flows or [],
+            body_flows=story,
+            answer_key_flows=ak_flows or None,
+            title=str(exam_title or "Question Paper"),
+            canvasmaker=_make_cbse_canvas(F, FB, FI, margin_cm=_COMPACT_LEFT_M_CM),
+        )
+    else:
+        doc.build(story, canvasmaker=_make_cbse_canvas(F, FB, FI, margin_cm=1.6))
     buffer.seek(0)
     return buffer.getvalue()
 
@@ -5815,6 +6175,7 @@ def _generate_pdf_accountancy_exam(
     questions, exam_title, board, class_grade, subject,
     include_answers, include_explanations, logo_base64, paper_date, tpl,
     teacher_name=None, institute_name=None, duration=None, topic=None,
+    pdf_font: str = "arial",
 ) -> bytes:
     """
     Authentic CBSE Class 11 & 12 Accountancy (055) Tabular Question Paper PDF Generator.
@@ -5848,7 +6209,10 @@ def _generate_pdf_accountancy_exam(
     col1_w = W - (col0_w + col2_w)
     cell_inner_w = col1_w - 8  # master-table cell padding (4 + 4)
 
-    fb, fbd, has_tt = _register_accountancy_fonts()
+    if _normalize_pdf_font(pdf_font) == "times_new_roman":
+        fb, fbd, has_tt = "Times-Roman", "Times-Bold", False
+    else:
+        fb, fbd, has_tt = _register_accountancy_fonts()
 
     styles = getSampleStyleSheet()
 
