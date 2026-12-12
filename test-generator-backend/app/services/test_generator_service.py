@@ -376,14 +376,52 @@ ENGLISH_WRITING_TYPES = {
     "any_class10": "Either a Formal Letter or an Analytical Paragraph (100-120 words each). Vary across questions.",
 }
 
-# CBSE 2026-27 Class IX (English, Kaveri): writing task and word limit by marks — 3m notice / informal invitation
-# (up to 50 words), 5m letter to the editor / formal e-mail or factual description / magazine article (120-150),
-# 7m descriptive / narrative essay (200-250).
-ENGLISH_WRITING_CLASS9 = {
-    3: ("Notice or Informal Invitation (up to 50 words). Vary across questions.", "up to 50 words"),
-    5: ("Either a Letter to the Editor or a Formal E-mail on a given issue presenting views and suggestions, or a "
-        "Factual Description or a Magazine Article (120-150 words each). Vary across questions.", "120-150 words"),
-    7: ("Descriptive or Narrative Essay (200-250 words). Vary across questions.", "200-250 words"),
+# CBSE 2026-27 writing tasks by class: marks -> (task, word limit, words in a teacher's subtopic that name the task).
+# A named task picks its row, otherwise the row nearest the question's marks.
+ENGLISH_WRITING_BY_CLASS = {
+    # Class IX (English, Kaveri)
+    "9": {
+        3: ("Notice or Informal Invitation (up to 50 words). Vary across questions.", "up to 50 words",
+            ("notice", "invitation", "invite")),
+        5: ("Either a Letter to the Editor or a Formal E-mail on a given issue presenting views and suggestions, or a "
+            "Factual Description or a Magazine Article (120-150 words each). Vary across questions.", "120-150 words",
+            ("letter", "mail", "article", "description")),
+        7: ("Descriptive or Narrative Essay (200-250 words). Vary across questions.", "200-250 words", ("essay",)),
+    },
+    # Class XI (English Core 301)
+    "11": {
+        3: ("Classified Advertisement or Poster (up to 50 words). Vary across questions.", "up to 50 words",
+            ("advert", "classified", "poster")),
+        5: ("Speech or Debate (120-150 words) on a contemporary, age-appropriate topic from verbal / visual cues. "
+            "Vary across questions.", "120-150 words", ("speech", "debate")),
+    },
+    # Class XII (English Core 301)
+    "12": {
+        4: ("Notice, or Formal / Informal Invitation and Reply (up to 50 words). Vary across questions.",
+            "up to 50 words", ("notice", "invitation", "invite", "reply")),
+        5: ("Either a Letter (job application with bio-data / resume, or letter to the editor on an issue of public "
+            "interest) or an Article / Report, descriptive and analytical (120-150 words each). Vary across "
+            "questions.", "120-150 words", ("letter", "application", "resume", "article", "report")),
+    },
+}
+
+# Format reminders for those tasks, only in that class's prompts (other classes' prompts stay as they were)
+ENGLISH_WRITING_FORMATS = {
+    "9": ("CLASS IX FORMATS (in your model answer):\n"
+          "- Formal E-mail: From / To / Subject, salutation, body, closing, name\n"
+          "- Magazine Article: title, byline, introduction, body, conclusion\n"
+          "- Factual Description: title; what / where / features in a logical order; no opinions\n"
+          "- Essay: title; introduction, body paragraphs, conclusion"),
+    "11": ("CLASS XI FORMATS (in your model answer):\n"
+           "- Classified Advertisement: heading (category), key details, contact; telegraphic style, no sentences\n"
+           "- Poster: title / slogan, key information, issuing organisation\n"
+           "- Speech: greeting the audience, introduction of the topic, points with reasons, conclusion, thanks\n"
+           "- Debate: addressing the chair, stand (for / against), arguments with rebuttal, conclusion"),
+    "12": ("CLASS XII FORMATS (in your model answer):\n"
+           "- Job application: letter with sender / receiver address, date, subject; bio-data / resume attached\n"
+           "- Letter to the editor: address, date, subject, salutation, body with suggestions, close\n"
+           "- Article: title, byline, introduction, analysis, conclusion\n"
+           "- Report: headline, byline, place and date, what / when / where / how, conclusion"),
 }
 
 ENGLISH_GRAMMAR_TOPICS = [
@@ -410,6 +448,15 @@ ENGLISH_GRAMMAR_TOPICS_CLASS9 = [
     "Sentence Rearrangement",
     "Sentence Transformation",
 ]
+
+# CBSE 2026-27 Class XI grammar: gap filling (tenses, clauses), re-ordering / transformation of sentences
+ENGLISH_GRAMMAR_TOPICS_CLASS11 = [
+    "Gap filling - Tenses",
+    "Gap filling - Clauses",
+    "Re-ordering of sentences",
+    "Transformation of sentences",
+]
+ENGLISH_GRAMMAR_BY_CLASS = {"9": ENGLISH_GRAMMAR_TOPICS_CLASS9, "11": ENGLISH_GRAMMAR_TOPICS_CLASS11}
 
 
 def _class_num(request) -> str:
@@ -453,17 +500,11 @@ def _build_english_writing_prompt(chapter, request, count, section_key=None, sec
 
     topic = raw_topic.lower()
     word_limit = None
-    if _class_num(request) == "9":
-        # nearest of the 3 / 5 / 7-mark tasks; a named task picks its own row
-        if any(k in topic for k in ("notice", "invitation", "invite")):
-            row = 3
-        elif "essay" in topic:
-            row = 7
-        elif any(k in topic for k in ("letter", "mail", "article", "description")):
-            row = 5
-        else:
-            row = min(ENGLISH_WRITING_CLASS9, key=lambda m: (abs(m - (marks or 5)), m))
-        writing_type, word_limit = ENGLISH_WRITING_CLASS9[row]
+    class_tasks = ENGLISH_WRITING_BY_CLASS.get(_class_num(request))
+    if class_tasks:
+        named = [m for m, (_, _, words) in class_tasks.items() if any(w in topic for w in words)]
+        row = named[0] if named else min(class_tasks, key=lambda m: (abs(m - (marks or 5)), m))
+        writing_type, word_limit, _ = class_tasks[row]
     elif "letter" in topic:
         writing_type = ENGLISH_WRITING_TYPES["letter"]
     elif "paragraph" in topic or "analytical" in topic:
@@ -489,13 +530,8 @@ def _build_english_writing_prompt(chapter, request, count, section_key=None, sec
         section_ctx = f"\nThis is for {section_info.get('title', '')} ({section_info.get('subtitle', '')}).\nEach question: {marks} marks."
 
     section_field = f', "section": "{section_key}"' if section_key else ''
-    # only in Class 9 prompts (its task types), so other classes' prompts stay as they were
-    class9_formats = ("\n\nCLASS IX FORMATS (in your model answer):\n"
-                      "- Formal E-mail: From / To / Subject, salutation, body, closing, name\n"
-                      "- Magazine Article: title, byline, introduction, body, conclusion\n"
-                      "- Factual Description: title; what / where / features in a logical order; no opinions\n"
-                      "- Essay: title; introduction, body paragraphs, conclusion"
-                      if _class_num(request) == "9" else "")
+    class_formats = ENGLISH_WRITING_FORMATS.get(_class_num(request))
+    class_formats = f"\n\n{class_formats}" if class_formats else ""
 
     return f"""You are an expert CBSE Class {request.class_grade} English paper setter for the Writing Skills section.
 {section_ctx}
@@ -533,7 +569,7 @@ CBSE NOTICE / INVITATION / POSTER FORMAT REMINDER (in your model answer):
 - Heading / Title (e.g. NOTICE / INVITATION)
 - Date of issue
 - Event name, Date, Time, Venue, and Chief Guest / Contact Person details
-- Signatory with Name and Designation{class9_formats}
+- Signatory with Name and Designation{class_formats}
 
 "format" must be exactly "long_answer". "options": null.
 
@@ -553,7 +589,7 @@ def _build_english_grammar_prompt(chapter, request, count, section_key=None, sec
 
     section_field = f', "section": "{section_key}"' if section_key else ''
 
-    topics = ENGLISH_GRAMMAR_TOPICS_CLASS9 if _class_num(request) == "9" else ENGLISH_GRAMMAR_TOPICS
+    topics = ENGLISH_GRAMMAR_BY_CLASS.get(_class_num(request), ENGLISH_GRAMMAR_TOPICS)
     topics_list = "\n".join(f"  • {t}" for t in topics)
 
     if fmt_val == "mcq":

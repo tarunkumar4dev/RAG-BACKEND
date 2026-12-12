@@ -225,10 +225,18 @@ def phys(monkeypatch):
     rag.invalidate_chapter_list()
 
 
-def test_picker_hides_back_matter(phys):
+def test_picker_hides_back_matter(monkeypatch):
+    # Class 8: Class 11 Physics lists the CBSE syllabus (app/services/cbse_syllabus_xi_xii.py) — never back matter
     from app.api.v1.endpoints import test_generator as tg
-    out = asyncio.run(tg.get_chapters(subject="Physics", class_grade="11"))
+    rows = [dict(r, class_grade="8") for r in PHYS]
+    rag.invalidate_chapter_list()
+    monkeypatch.setattr(rag, "get_supabase", lambda: FakeSupabase(rows))
+    out = asyncio.run(tg.get_chapters(subject="Physics", class_grade="8"))
     assert out["ok"] and sorted(out["chapters"]) == ["GRAVITATION", "LAWS OF MOTION", "WAVES"] and out["count"] == 3
+    monkeypatch.setattr(tg, "get_supabase", lambda: FakeSupabase(PHYS))
+    syllabus = asyncio.run(tg.get_chapters(subject="Physics", class_grade="11"))["chapters"]
+    assert len(syllabus) == 14 and not {"Answers", "Appendices", "Index", "ANSWERS"} & set(syllabus)
+    rag.invalidate_chapter_list()
 
 
 def test_real_chapters_with_similar_names_stay(phys):

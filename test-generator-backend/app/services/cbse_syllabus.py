@@ -29,6 +29,8 @@ from __future__ import annotations
 import re
 from typing import Optional
 
+from app.services.cbse_syllabus_xi_xii import SYLLABUS_XI_XII
+
 SESSION = "2026-27"
 
 # Each chapter: number in the NCERT book, official title, names it is stored under in ncert_chunks / older clients
@@ -559,6 +561,7 @@ SYLLABUS = {
     ("10", "political science"): _POLITICAL_SCIENCE_10,
     ("10", "economics"): _ECONOMICS_10,
     ("10", "english"): _ENGLISH_10,
+    **SYLLABUS_XI_XII,              # Classes XI and XII: app/services/cbse_syllabus_xi_xii.py
 }
 
 
@@ -618,17 +621,23 @@ def chapter_reference(syllabus: dict, name: str) -> Optional[str]:
     ch = find_chapter(syllabus, name)
     if not ch:
         return None
+    marks = f" ({ch['marks']} marks)" if ch.get("marks") else ""
     parts = [f"CBSE {SESSION} syllabus, Class {syllabus['class_grade']} {syllabus['subject']}, "
-             f"{unit_title(ch['unit'])}, Ch {ch['number']} {ch['name']}" + ("" if ch["name"][-1] in "?!" else ".")]
+             f"{unit_title(ch['unit'])}, Ch {ch['number']} {ch['name']}{marks}"
+             + ("" if (marks or ch["name"])[-1] in "?!" else ".")]
     if ch.get("board_note"):
         parts.append(f"Board note: {ch['board_note']}.")
     not_assessed = "; ".join(x.rstrip(".") for x in (ch.get("not_assessed"), syllabus.get("general_not_assessed"))
                              if x)
     if not_assessed:
         parts.append(f"Do NOT ask (not assessed): {not_assessed}.")
-    assessed = ch.get("topics") or ch["unit"].get("assessed")
+    tail = f" Map work: {ch['map_work']}." if ch.get("map_work") else ""
+    assessed = (ch.get("topics") or ch["unit"].get("assessed") or "").rstrip(".")
     if assessed:
-        parts.append(f"Assessed: {assessed.rstrip('.')}.")
-    if ch.get("map_work"):
-        parts.append(f"Map work: {ch['map_work']}.")
-    return " ".join(parts)
+        # CBSE's longer topic lists are cut at a topic boundary so the reference fits one slot
+        room = REFERENCE_MAX_CHARS - len(" ".join(parts)) - len(" Assessed: .") - len(tail)
+        if len(assessed) > room:
+            cut = assessed[:room - 4]
+            assessed = cut[:max(cut.rfind("; "), cut.rfind(", "), 0)].rstrip(" ;,") + " ..."
+        parts.append(f"Assessed: {assessed}.")
+    return " ".join(parts) + tail

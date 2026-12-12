@@ -1243,6 +1243,8 @@ def _syllabus_chapters(syllabus: dict, subject: str, class_grade: str) -> dict:
                     "topics": [t.strip().rstrip(".") for t in ch.get("topics", "").split(";") if t.strip()]}
             if ch.get("board_note"):
                 item["boardNote"] = ch["board_note"]
+            if ch.get("marks"):
+                item["marks"] = ch["marks"]
             if stored is not None:
                 item["hasNcertText"] = ch["name"] in stored
             chs.append(item)
