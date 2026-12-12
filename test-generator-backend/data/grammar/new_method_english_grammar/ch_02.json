@@ -1,0 +1,649 @@
+{
+ "book": "new_method_english_grammar",
+ "book_title": "A New Method English Grammar (Class IX & X)",
+ "chapter_number": 2,
+ "chapter": "Phrases",
+ "pages": [
+  18,
+  24
+ ],
+ "source_pdf": "99f182ee-English_A New Method English Grammar_Hindi_Class IX-X.pdf",
+ "exercises": [
+  {
+   "page": 20,
+   "lesson": "Phrases and Clauses",
+   "label": "1. (a)",
+   "instruction": "Pick out the Noun Phrases in the following :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "short_answer",
+   "difficulty": "easy",
+   "items": [
+    {
+     "text": "To do this is risky.",
+     "options": [],
+     "answer": "To do this",
+     "marks": 1
+    },
+    {
+     "text": "Walking in the sun is not good.",
+     "options": [],
+     "answer": "Walking in the sun",
+     "marks": 1
+    },
+    {
+     "text": "He promises to come again.",
+     "options": [],
+     "answer": "to come again",
+     "marks": 1
+    },
+    {
+     "text": "I tried to get the sum right.",
+     "options": [],
+     "answer": "to get the sum right",
+     "marks": 1
+    },
+    {
+     "text": "To pass the examination is not easy for me.",
+     "options": [],
+     "answer": "To pass the examination",
+     "marks": 1
+    },
+    {
+     "text": "He enjoys swimming in the river.",
+     "options": [],
+     "answer": "swimming in the river",
+     "marks": 1
+    },
+    {
+     "text": "Boys are fond of playing games.",
+     "options": [],
+     "answer": "playing games",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 20,
+   "lesson": "Phrases and Clauses",
+   "label": "1. (b)",
+   "instruction": "Pick out the Adjective Phrases in the following :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "short_answer",
+   "difficulty": "easy",
+   "items": [
+    {
+     "text": "I like to see a smiling face.",
+     "options": [],
+     "answer": "a smiling face",
+     "marks": 1
+    },
+    {
+     "text": "There is no hard and fast rule about this.",
+     "options": [],
+     "answer": "hard and fast",
+     "marks": 1
+    },
+    {
+     "text": "He is a man of parts.",
+     "options": [],
+     "answer": "of parts",
+     "marks": 1
+    },
+    {
+     "text": "I hate a hole and corner policy.",
+     "options": [],
+     "answer": "hole and corner",
+     "marks": 1
+    },
+    {
+     "text": "He lived in a house built of stone.",
+     "options": [],
+     "answer": "built of stone",
+     "marks": 1
+    },
+    {
+     "text": "He is man devoid of common sense.",
+     "options": [],
+     "answer": "devoid of common sense",
+     "marks": 1
+    },
+    {
+     "text": "This is a clock made of India.",
+     "options": [],
+     "answer": "made of India",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 20,
+   "lesson": "Phrases and Clauses",
+   "label": "1. (c)",
+   "instruction": "Pick out the Adverbial Phrases in the following :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "short_answer",
+   "difficulty": "easy",
+   "items": [
+    {
+     "text": "We should try again and again.",
+     "options": [],
+     "answer": "again and again",
+     "marks": 1
+    },
+    {
+     "text": "He succeeded at last.",
+     "options": [],
+     "answer": "at last",
+     "marks": 1
+    },
+    {
+     "text": "They are not at all angry.",
+     "options": [],
+     "answer": "at all",
+     "marks": 1
+    },
+    {
+     "text": "I want your opinion in black and white.",
+     "options": [],
+     "answer": "in black and white",
+     "marks": 1
+    },
+    {
+     "text": "They have left the city for ever.",
+     "options": [],
+     "answer": "for ever",
+     "marks": 1
+    },
+    {
+     "text": "I shall do it once.",
+     "options": [],
+     "answer": "once",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 20,
+   "lesson": "Phrases and Clauses",
+   "label": "1. (d)",
+   "instruction": "Pick out the Conjunctional and Prepositional Phrases in the following :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "We should sacrifice our lives for the sake of our country.",
+     "options": [],
+     "answer": "for the sake of (Prepositional Phrase)",
+     "marks": 1
+    },
+    {
+     "text": "He went there instead of coming to school.",
+     "options": [],
+     "answer": "instead of (Prepositional Phrase)",
+     "marks": 1
+    },
+    {
+     "text": "He is speaking on behalf of the Union.",
+     "options": [],
+     "answer": "on behalf of (Prepositional Phrase)",
+     "marks": 1
+    },
+    {
+     "text": "He is talking as if he were mad.",
+     "options": [],
+     "answer": "as if (Conjunctional Phrase)",
+     "marks": 1
+    },
+    {
+     "text": "Hari as well as Madho is to be punished.",
+     "options": [],
+     "answer": "as well as (Conjunctional Phrase)",
+     "marks": 1
+    },
+    {
+     "text": "In case I am late, please remind him on my behalf.",
+     "options": [],
+     "answer": "In case (Conjunctional Phrase); on my behalf (Prepositional Phrase)",
+     "marks": 1
+    },
+    {
+     "text": "He is at the point of death.",
+     "options": [],
+     "answer": "at the point of (Prepositional Phrase)",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 20,
+   "lesson": "Phrases and Clauses",
+   "label": "2. (a)",
+   "instruction": "Fill up the blanks with suitable Noun Phrases-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "fillblank",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "We all hope ____",
+     "options": [],
+     "answer": "to win the match",
+     "marks": 1
+    },
+    {
+     "text": "I do not expect____",
+     "options": [],
+     "answer": "to fail",
+     "marks": 1
+    },
+    {
+     "text": "He wishes_____",
+     "options": [],
+     "answer": "to go home",
+     "marks": 1
+    },
+    {
+     "text": "______ is not easy.",
+     "options": [],
+     "answer": "To tell a lie",
+     "marks": 1
+    },
+    {
+     "text": "His brother promised _____",
+     "options": [],
+     "answer": "to help me",
+     "marks": 1
+    },
+    {
+     "text": "I enjoy _____",
+     "options": [],
+     "answer": "playing football",
+     "marks": 1
+    },
+    {
+     "text": "He denies_______",
+     "options": [],
+     "answer": "stealing the money",
+     "marks": 1
+    },
+    {
+     "text": "I do not know_______",
+     "options": [],
+     "answer": "how to swim",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 20,
+   "lesson": "Phrases and Clauses",
+   "label": "2. (b)",
+   "instruction": "Fill up the blanks with suitable Adjective Phrases:-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "fillblank",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "I lead a life_____",
+     "options": [],
+     "answer": "of happiness",
+     "marks": 1
+    },
+    {
+     "text": "They heard the sound_____",
+     "options": [],
+     "answer": "of a bell",
+     "marks": 1
+    },
+    {
+     "text": "Birds______ flock together",
+     "options": [],
+     "answer": "of a feather",
+     "marks": 1
+    },
+    {
+     "text": "Children like books________",
+     "options": [],
+     "answer": "with pictures",
+     "marks": 1
+    },
+    {
+     "text": "Draw a picture____",
+     "options": [],
+     "answer": "of a flower",
+     "marks": 1
+    },
+    {
+     "text": "He puts on coat______",
+     "options": [],
+     "answer": "made of wool",
+     "marks": 1
+    },
+    {
+     "text": "He is a man_______",
+     "options": [],
+     "answer": "of great courage",
+     "marks": 1
+    },
+    {
+     "text": "She is a woman________",
+     "options": [],
+     "answer": "of noble character",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 20,
+   "lesson": "Phrases and Clauses",
+   "label": "2. (c)",
+   "instruction": "Fill up the blanks with suitable Adverbial Phrases:-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "fillblank",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "We do not agree...",
+     "options": [],
+     "answer": "at all",
+     "marks": 1
+    },
+    {
+     "text": "The soldiers fought.......",
+     "options": [],
+     "answer": "with great courage",
+     "marks": 1
+    },
+    {
+     "text": "He arrived........",
+     "options": [],
+     "answer": "in time",
+     "marks": 1
+    },
+    {
+     "text": "I thank you.......",
+     "options": [],
+     "answer": "with all my heart",
+     "marks": 1
+    },
+    {
+     "text": "He succeeded.......",
+     "options": [],
+     "answer": "at last",
+     "marks": 1
+    },
+    {
+     "text": "He failed.........",
+     "options": [],
+     "answer": "for want of money",
+     "marks": 1
+    },
+    {
+     "text": "He treated his brothers .........",
+     "options": [],
+     "answer": "in a kind manner",
+     "marks": 1
+    },
+    {
+     "text": "I shall do it .........",
+     "options": [],
+     "answer": "as soon as possible",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 21,
+   "lesson": "Phrases and Clauses",
+   "label": "2. (d)",
+   "instruction": "Fill up the blanks with suitable Prepositional Phrases:-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "fillblank",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "He went to Australia.......... gold.",
+     "options": [],
+     "answer": "in search of",
+     "marks": 1
+    },
+    {
+     "text": "I shall act ....... my son.",
+     "options": [],
+     "answer": "on behalf of",
+     "marks": 1
+    },
+    {
+     "text": "I shall take Sanskrit.......Geography.",
+     "options": [],
+     "answer": "instead of",
+     "marks": 1
+    },
+    {
+     "text": "He has nothing to say........ this subject.",
+     "options": [],
+     "answer": "with regard to",
+     "marks": 1
+    },
+    {
+     "text": "The captain died.........victory.",
+     "options": [],
+     "answer": "in the moment of",
+     "marks": 1
+    },
+    {
+     "text": "He failed....... all the advice that I gave him.",
+     "options": [],
+     "answer": "in spite of",
+     "marks": 1
+    },
+    {
+     "text": "He gained the first prize.......hard labour.",
+     "options": [],
+     "answer": "by dint of",
+     "marks": 1
+    },
+    {
+     "text": "Hari is quite........ Algebra.",
+     "options": [],
+     "answer": "at home in",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 21,
+   "lesson": "Phrases and Clauses",
+   "label": "3.",
+   "instruction": "Construct ten sentences of your own with Absolute phrases.",
+   "kind": "whole",
+   "source": "exercise",
+   "question_type": "long_answer",
+   "difficulty": "hard",
+   "items": [
+    {
+     "text": "Construct ten sentences of your own with Absolute phrases.",
+     "options": [],
+     "answer": "Sample: 1. The sun having risen, the fog disappeared. 2. The weather being fine, we went out. 3. The signal having been given, the train started. 4. The work having been finished, we went home. 5. Dinner being over, they left the table. 6. The rain having stopped, the children went out to play. 7. The leader having been killed, the army fled. 8. God willing, we shall meet again. 9. The match being over, the spectators left the stadium. 10. It being a holiday, the school was closed.",
+     "marks": 5
+    }
+   ]
+  },
+  {
+   "page": 24,
+   "lesson": "Phrases and Clauses",
+   "label": "1. (a)",
+   "instruction": "Point out the Phrases and the Clauses in the following and mention their kinds :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "short_answer",
+   "difficulty": "hard",
+   "items": [
+    {
+     "text": "A stitch in time saves nine.",
+     "options": [],
+     "answer": "Phrase: A stitch in time (Adjective Phrase)",
+     "marks": 1
+    },
+    {
+     "text": "God helps those who help themselves.",
+     "options": [],
+     "answer": "Clause: who help themselves (Adjective Clause)",
+     "marks": 1
+    },
+    {
+     "text": "The blind man sat in a corner.",
+     "options": [],
+     "answer": "Phrase: in a corner (Adverbial Phrase)",
+     "marks": 1
+    },
+    {
+     "text": "When the cat is away the mice will play.",
+     "options": [],
+     "answer": "Clause: When the cat is away (Adverbial Clause)",
+     "marks": 1
+    },
+    {
+     "text": "He knew what the name of the boy was.",
+     "options": [],
+     "answer": "Clause: what the name of the boy was (Noun Clause)",
+     "marks": 1
+    },
+    {
+     "text": "She told me that she would sing a song.",
+     "options": [],
+     "answer": "Clause: that she would sing a song (Noun Clause)",
+     "marks": 1
+    },
+    {
+     "text": "The teacher said that the earth revolves round the sun.",
+     "options": [],
+     "answer": "Clause: that the earth revolves round the sun (Noun Clause)",
+     "marks": 1
+    },
+    {
+     "text": "I have lost the umbrella which I bought yesterday.",
+     "options": [],
+     "answer": "Clause: which I bought yesterday (Adjective Clause)",
+     "marks": 1
+    },
+    {
+     "text": "All my efforts ended in smoke.",
+     "options": [],
+     "answer": "Phrase: in smoke (Adverbial Phrase)",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 24,
+   "lesson": "Phrases and Clauses",
+   "label": "1. (b)",
+   "instruction": "Construct sentences with the Phrases given below :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "long_answer",
+   "difficulty": "hard",
+   "items": [
+    {
+     "text": "On the way",
+     "options": [],
+     "answer": "Sample: I met him on the way.",
+     "marks": 1
+    },
+    {
+     "text": "by way of",
+     "options": [],
+     "answer": "Sample: He went to Delhi by way of Agra.",
+     "marks": 1
+    },
+    {
+     "text": "on the eve of",
+     "options": [],
+     "answer": "Sample: He left on the eve of the festival.",
+     "marks": 1
+    },
+    {
+     "text": "far and wide",
+     "options": [],
+     "answer": "Sample: His fame spread far and wide.",
+     "marks": 1
+    },
+    {
+     "text": "at all costs",
+     "options": [],
+     "answer": "Sample: I must finish this work at all costs.",
+     "marks": 1
+    },
+    {
+     "text": "on the contrary",
+     "options": [],
+     "answer": "Sample: He is not poor; on the contrary, he is quite rich.",
+     "marks": 1
+    },
+    {
+     "text": "at a great speed",
+     "options": [],
+     "answer": "Sample: The car was running at a great speed.",
+     "marks": 1
+    },
+    {
+     "text": "a life of purity",
+     "options": [],
+     "answer": "Sample: He leads a life of purity.",
+     "marks": 1
+    },
+    {
+     "text": "due to",
+     "options": [],
+     "answer": "Sample: He failed due to his illness.",
+     "marks": 1
+    },
+    {
+     "text": "by all means",
+     "options": [],
+     "answer": "Sample: You should help him by all means.",
+     "marks": 1
+    },
+    {
+     "text": "by fits and starts",
+     "options": [],
+     "answer": "Sample: He works by fits and starts.",
+     "marks": 1
+    },
+    {
+     "text": "out of date",
+     "options": [],
+     "answer": "Sample: This book is out of date.",
+     "marks": 1
+    },
+    {
+     "text": "out of order",
+     "options": [],
+     "answer": "Sample: The lift is out of order.",
+     "marks": 1
+    },
+    {
+     "text": "by tooth and nail",
+     "options": [],
+     "answer": "Sample: They fought by tooth and nail.",
+     "marks": 1
+    },
+    {
+     "text": "at the top of",
+     "options": [],
+     "answer": "Sample: He shouted at the top of his voice.",
+     "marks": 1
+    }
+   ]
+  }
+ ]
+}

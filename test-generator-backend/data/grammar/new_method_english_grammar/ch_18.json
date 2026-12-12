@@ -1,0 +1,877 @@
+{
+ "book": "new_method_english_grammar",
+ "book_title": "A New Method English Grammar (Class IX & X)",
+ "chapter_number": 18,
+ "chapter": "Synonyms",
+ "pages": [
+  290,
+  295
+ ],
+ "source_pdf": "99f182ee-English_A New Method English Grammar_Hindi_Class IX-X.pdf",
+ "exercises": [
+  {
+   "page": 291,
+   "lesson": "Synonyms",
+   "label": "",
+   "instruction": "Give a synonym of the following word.",
+   "kind": "items",
+   "source": "word_list",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "Abbreviate",
+     "options": [],
+     "answer": "Shorten (संक्षिप्त करना)",
+     "marks": 1
+    },
+    {
+     "text": "Abstain",
+     "options": [],
+     "answer": "Refrain (वंचित रहना)",
+     "marks": 1
+    },
+    {
+     "text": "Absurd",
+     "options": [],
+     "answer": "Ridiculous (उपहासजनक)",
+     "marks": 1
+    },
+    {
+     "text": "Accomplish",
+     "options": [],
+     "answer": "Perform (कार्य सम्पादन करना)",
+     "marks": 1
+    },
+    {
+     "text": "Alteration",
+     "options": [],
+     "answer": "Change (परिवर्तन )",
+     "marks": 1
+    },
+    {
+     "text": "Amusement",
+     "options": [],
+     "answer": "Recreation (आमोद-प्रमोद)",
+     "marks": 1
+    },
+    {
+     "text": "Anger",
+     "options": [],
+     "answer": "Wrath, Rage (क्रोध)",
+     "marks": 1
+    },
+    {
+     "text": "Ascend",
+     "options": [],
+     "answer": "Climb, Rise (चढ़ाई)",
+     "marks": 1
+    },
+    {
+     "text": "Authentic",
+     "options": [],
+     "answer": "Genuine (सच्चा)",
+     "marks": 1
+    },
+    {
+     "text": "Autocrat",
+     "options": [],
+     "answer": "Despot, Tyrant (निरंकुश)",
+     "marks": 1
+    },
+    {
+     "text": "Aversion",
+     "options": [],
+     "answer": "Dislike (अरुचि)",
+     "marks": 1
+    },
+    {
+     "text": "Bias",
+     "options": [],
+     "answer": "Prejudice (कलुषित धारणा)",
+     "marks": 1
+    },
+    {
+     "text": "Bondage",
+     "options": [],
+     "answer": "Slavery (दासता)",
+     "marks": 1
+    },
+    {
+     "text": "Brave",
+     "options": [],
+     "answer": "Courageous, Bold (बहादुर, साहसी)",
+     "marks": 1
+    },
+    {
+     "text": "Brief",
+     "options": [],
+     "answer": "Concise, Short (संक्षिप्त)",
+     "marks": 1
+    },
+    {
+     "text": "Brisk",
+     "options": [],
+     "answer": "Vigorous (तीव्र)",
+     "marks": 1
+    },
+    {
+     "text": "Cause",
+     "options": [],
+     "answer": "Reason (कारण)",
+     "marks": 1
+    },
+    {
+     "text": "Command",
+     "options": [],
+     "answer": "Order (आज्ञा)",
+     "marks": 1
+    },
+    {
+     "text": "Compel",
+     "options": [],
+     "answer": "Force (मजबूर करना)",
+     "marks": 1
+    },
+    {
+     "text": "Competition",
+     "options": [],
+     "answer": "Rivalry (प्रतिद्वंद्विता)",
+     "marks": 1
+    },
+    {
+     "text": "Comprehend",
+     "options": [],
+     "answer": "Understand, Grasp (समझना)",
+     "marks": 1
+    },
+    {
+     "text": "Confess",
+     "options": [],
+     "answer": "Admit (स्वीकार करना )",
+     "marks": 1
+    },
+    {
+     "text": "Confuse",
+     "options": [],
+     "answer": "Perplex, Puzzle (किंकर्तव्यविमूढ़ होना)",
+     "marks": 1
+    },
+    {
+     "text": "Conscious",
+     "options": [],
+     "answer": "Aware (चोकन्ना, जागरूक)",
+     "marks": 1
+    },
+    {
+     "text": "Contemplate",
+     "options": [],
+     "answer": "Meditate (मनन करना)",
+     "marks": 1
+    },
+    {
+     "text": "Contrary",
+     "options": [],
+     "answer": "Opposite (विपरीत)",
+     "marks": 1
+    },
+    {
+     "text": "Couple",
+     "options": [],
+     "answer": "Pair (जोड़ा)",
+     "marks": 1
+    },
+    {
+     "text": "Courteous",
+     "options": [],
+     "answer": "Polite, civil (सभ्य, विनम्र)",
+     "marks": 1
+    },
+    {
+     "text": "Degenerate",
+     "options": [],
+     "answer": "Deteriorate (पतित होना)",
+     "marks": 1
+    },
+    {
+     "text": "Deplorable",
+     "options": [],
+     "answer": "Regrettable, Lamentable (खेदजनक)",
+     "marks": 1
+    },
+    {
+     "text": "Deny",
+     "options": [],
+     "answer": "Refuse (इन्कार करना)",
+     "marks": 1
+    },
+    {
+     "text": "Dismal",
+     "options": [],
+     "answer": "Gloomy (मलीन)",
+     "marks": 1
+    },
+    {
+     "text": "Divide",
+     "options": [],
+     "answer": "Separate, Part (भाग करना)",
+     "marks": 1
+    },
+    {
+     "text": "Emphasize",
+     "options": [],
+     "answer": "Stress (जोर देना)",
+     "marks": 1
+    },
+    {
+     "text": "Endure",
+     "options": [],
+     "answer": "Suffer, Tolerate (सहन करना)",
+     "marks": 1
+    },
+    {
+     "text": "Energy",
+     "options": [],
+     "answer": "Vigour, Force (शक्ति)",
+     "marks": 1
+    },
+    {
+     "text": "Enormous",
+     "options": [],
+     "answer": "Huge, Immense (अत्यधिक)",
+     "marks": 1
+    },
+    {
+     "text": "Error",
+     "options": [],
+     "answer": "Mistake (भूल)",
+     "marks": 1
+    },
+    {
+     "text": "Eternal",
+     "options": [],
+     "answer": "Perpetual (शाश्वत)",
+     "marks": 1
+    },
+    {
+     "text": "Famous",
+     "options": [],
+     "answer": "Renowned (प्रसिद्ध)",
+     "marks": 1
+    },
+    {
+     "text": "Feeble",
+     "options": [],
+     "answer": "Weak, Infirm (कमजोर)",
+     "marks": 1
+    },
+    {
+     "text": "Foolish",
+     "options": [],
+     "answer": "Silly, Stupid (मूर्ख)",
+     "marks": 1
+    },
+    {
+     "text": "Frailty",
+     "options": [],
+     "answer": "Weakness (कमजोरी, दुर्बलता)",
+     "marks": 1
+    },
+    {
+     "text": "General",
+     "options": [],
+     "answer": "Universal (सार्वलौकिक)",
+     "marks": 1
+    },
+    {
+     "text": "Gentle",
+     "options": [],
+     "answer": "Noble, Moderate (सज्जन, सभ्य)",
+     "marks": 1
+    },
+    {
+     "text": "Gigantic",
+     "options": [],
+     "answer": "Huge (बृहताकार)",
+     "marks": 1
+    },
+    {
+     "text": "Grave",
+     "options": [],
+     "answer": "Serious (गम्भीर)",
+     "marks": 1
+    },
+    {
+     "text": "Grief",
+     "options": [],
+     "answer": "Sorrow, Pain (दुःख, दर्द)",
+     "marks": 1
+    },
+    {
+     "text": "Hazardous",
+     "options": [],
+     "answer": "Risky (खतरनाक)",
+     "marks": 1
+    },
+    {
+     "text": "Hinder",
+     "options": [],
+     "answer": "Obstruct, Prevent (बाधा देना)",
+     "marks": 1
+    },
+    {
+     "text": "Holy",
+     "options": [],
+     "answer": "Sacred (पवित्र)",
+     "marks": 1
+    },
+    {
+     "text": "Humble",
+     "options": [],
+     "answer": "Meek (विनम्र, सीधा-सादा)",
+     "marks": 1
+    },
+    {
+     "text": "Idle",
+     "options": [],
+     "answer": "Lazy (सुस्त)",
+     "marks": 1
+    },
+    {
+     "text": "Include",
+     "options": [],
+     "answer": "Comprise (शामिल करना)",
+     "marks": 1
+    },
+    {
+     "text": "Increase",
+     "options": [],
+     "answer": "Enlarge (बढ़ाना)",
+     "marks": 1
+    },
+    {
+     "text": "Irritation",
+     "options": [],
+     "answer": "Annoyance",
+     "marks": 1
+    },
+    {
+     "text": "Jealous",
+     "options": [],
+     "answer": "Envious (ईर्ष्यालु)",
+     "marks": 1
+    },
+    {
+     "text": "Just",
+     "options": [],
+     "answer": "Fair, Impartial (निष्पक्ष)",
+     "marks": 1
+    },
+    {
+     "text": "Juvenile",
+     "options": [],
+     "answer": "Youthful (यौवनपूर्ण)",
+     "marks": 1
+    },
+    {
+     "text": "King",
+     "options": [],
+     "answer": "Ruler, Monarch (शासक, राजा)",
+     "marks": 1
+    },
+    {
+     "text": "Labour",
+     "options": [],
+     "answer": "Work, Toil (परिश्रम करना)",
+     "marks": 1
+    },
+    {
+     "text": "Learning",
+     "options": [],
+     "answer": "Knowledge (ज्ञान)",
+     "marks": 1
+    },
+    {
+     "text": "Liberty",
+     "options": [],
+     "answer": "Freedom (आजादी)",
+     "marks": 1
+    },
+    {
+     "text": "Magnificent",
+     "options": [],
+     "answer": "Splendid (भव्य)",
+     "marks": 1
+    },
+    {
+     "text": "Magnify",
+     "options": [],
+     "answer": "Exaggerate, glorify (बड़ा करना)",
+     "marks": 1
+    },
+    {
+     "text": "Marvel",
+     "options": [],
+     "answer": "Miracle, Wonder (आश्चर्य, चमत्कार)",
+     "marks": 1
+    },
+    {
+     "text": "Nasty",
+     "options": [],
+     "answer": "Dirty (गन्दा)",
+     "marks": 1
+    },
+    {
+     "text": "Need",
+     "options": [],
+     "answer": "Necessity (आवश्यकता)",
+     "marks": 1
+    },
+    {
+     "text": "Obstacle",
+     "options": [],
+     "answer": "Hindrance (रुकावट, बाधा)",
+     "marks": 1
+    },
+    {
+     "text": "Obvious",
+     "options": [],
+     "answer": "Clear, Evident (स्पष्ट)",
+     "marks": 1
+    },
+    {
+     "text": "Occurrence",
+     "options": [],
+     "answer": "Event, Happening (घटना)",
+     "marks": 1
+    },
+    {
+     "text": "Odd",
+     "options": [],
+     "answer": "Strange, Peculiar (विचित्र)",
+     "marks": 1
+    },
+    {
+     "text": "Option",
+     "options": [],
+     "answer": "Choice (चयन)",
+     "marks": 1
+    },
+    {
+     "text": "Ornament",
+     "options": [],
+     "answer": "Jewel (आभूषण)",
+     "marks": 1
+    },
+    {
+     "text": "Permit",
+     "options": [],
+     "answer": "Allow (अनुमति देना)",
+     "marks": 1
+    },
+    {
+     "text": "Pious",
+     "options": [],
+     "answer": "Devout, Religious (धार्मिक)",
+     "marks": 1
+    },
+    {
+     "text": "Precise",
+     "options": [],
+     "answer": "Exact (सुनिश्चित)",
+     "marks": 1
+    },
+    {
+     "text": "Proficient",
+     "options": [],
+     "answer": "Expert, Adept (दक्ष)",
+     "marks": 1
+    },
+    {
+     "text": "Project",
+     "options": [],
+     "answer": "Plan, Scheme (योजना)",
+     "marks": 1
+    },
+    {
+     "text": "Quake",
+     "options": [],
+     "answer": "Shake (हिलना)",
+     "marks": 1
+    },
+    {
+     "text": "Queer",
+     "options": [],
+     "answer": "Strange (अद्भुत)",
+     "marks": 1
+    },
+    {
+     "text": "Quest",
+     "options": [],
+     "answer": "Search (खोज)",
+     "marks": 1
+    },
+    {
+     "text": "Quit",
+     "options": [],
+     "answer": "Leave, Depart (छोड़ना)",
+     "marks": 1
+    },
+    {
+     "text": "Recover",
+     "options": [],
+     "answer": "Regain (पुनः प्राप्त करना)",
+     "marks": 1
+    },
+    {
+     "text": "Relate",
+     "options": [],
+     "answer": "Narrate (वर्णन करना)",
+     "marks": 1
+    },
+    {
+     "text": "Remember",
+     "options": [],
+     "answer": "Recollect, Recall (पुनः याद करना)",
+     "marks": 1
+    },
+    {
+     "text": "Residue",
+     "options": [],
+     "answer": "Remainder, Remnant (अवशेष)",
+     "marks": 1
+    },
+    {
+     "text": "Rude",
+     "options": [],
+     "answer": "Impolite (अविनीत)",
+     "marks": 1
+    },
+    {
+     "text": "Savage",
+     "options": [],
+     "answer": "Barbarous, Cruel (जंगली, क्रूर)",
+     "marks": 1
+    },
+    {
+     "text": "Secret",
+     "options": [],
+     "answer": "Hidden (गुप्त, रहस्य), Conceal",
+     "marks": 1
+    },
+    {
+     "text": "Sense",
+     "options": [],
+     "answer": "Meaning (अर्थ)",
+     "marks": 1
+    },
+    {
+     "text": "Solitary",
+     "options": [],
+     "answer": "Lonely (एकान्त)",
+     "marks": 1
+    },
+    {
+     "text": "Superfluous",
+     "options": [],
+     "answer": "Unnecessary, Needless (अनावश्यक)",
+     "marks": 1
+    },
+    {
+     "text": "Teach",
+     "options": [],
+     "answer": "Educate, Instruct (पढ़ाना, शिक्षा देना)",
+     "marks": 1
+    },
+    {
+     "text": "Tedious",
+     "options": [],
+     "answer": "Tiresome (थकाने वाला)",
+     "marks": 1
+    },
+    {
+     "text": "Tender",
+     "options": [],
+     "answer": "Soft, Delicate (मृदु)",
+     "marks": 1
+    },
+    {
+     "text": "Thin",
+     "options": [],
+     "answer": "Slender (कोमल, पतला), light",
+     "marks": 1
+    },
+    {
+     "text": "Ultimate",
+     "options": [],
+     "answer": "Last, Final (अन्तिम)",
+     "marks": 1
+    },
+    {
+     "text": "Undergo",
+     "options": [],
+     "answer": "Endure, Suffer (भुगतना, सहन करना)",
+     "marks": 1
+    },
+    {
+     "text": "Unique",
+     "options": [],
+     "answer": "Incomparable (अद्वितीय)",
+     "marks": 1
+    },
+    {
+     "text": "Vacant",
+     "options": [],
+     "answer": "Empty (रिक्त)",
+     "marks": 1
+    },
+    {
+     "text": "Vacation",
+     "options": [],
+     "answer": "Holiday (छुट्टी)",
+     "marks": 1
+    },
+    {
+     "text": "Vain",
+     "options": [],
+     "answer": "Fruitless",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 295,
+   "lesson": "Synonyms",
+   "label": "1",
+   "instruction": "Choose the right words and fill up the blanks in the following :- Hear, listen, speak, talk, deny, confess, refuse, desirous, admit, doubt.",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "fillblank",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "I can ____ Assamese fluently.",
+     "options": [],
+     "answer": "speak",
+     "marks": 1
+    },
+    {
+     "text": "They ____ to help the poor.",
+     "options": [],
+     "answer": "refused / refuse",
+     "marks": 1
+    },
+    {
+     "text": "They ____ to his lecture.",
+     "options": [],
+     "answer": "listened / listen",
+     "marks": 1
+    },
+    {
+     "text": "The girl was ____ with her sister.",
+     "options": [],
+     "answer": "talking / talk",
+     "marks": 1
+    },
+    {
+     "text": "We ____ with our ears.",
+     "options": [],
+     "answer": "hear",
+     "marks": 1
+    },
+    {
+     "text": "The man ____ the charges brought against him.",
+     "options": [],
+     "answer": "denied / deny / confessed / confess",
+     "marks": 1
+    },
+    {
+     "text": "They ____ that the moon goes round the earth.",
+     "options": [],
+     "answer": "admit",
+     "marks": 1
+    },
+    {
+     "text": "Do you ____ his honesty in the matter.",
+     "options": [],
+     "answer": "doubt",
+     "marks": 1
+    },
+    {
+     "text": "She is ____ of living with her mother.",
+     "options": [],
+     "answer": "desirous",
+     "marks": 1
+    },
+    {
+     "text": "He ____ English well.",
+     "options": [],
+     "answer": "speaks / speak",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 295,
+   "lesson": "Synonyms",
+   "label": "2",
+   "instruction": "Give the synonyms of the following words and use them (synonyms) in your own sentences :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "short_answer",
+   "difficulty": "hard",
+   "items": [
+    {
+     "text": "Blend",
+     "options": [],
+     "answer": "Mix; Sample: Mix the flour and water to make a dough.",
+     "marks": 1
+    },
+    {
+     "text": "adversity",
+     "options": [],
+     "answer": "Calamity / Misfortune; Sample: He faced adversity with great courage.",
+     "marks": 1
+    },
+    {
+     "text": "check",
+     "options": [],
+     "answer": "Restrain / stop / curb; Sample: We must check the spread of the fire.",
+     "marks": 1
+    },
+    {
+     "text": "confer",
+     "options": [],
+     "answer": "Grant; Sample: The king will confer a title on him.",
+     "marks": 1
+    },
+    {
+     "text": "efficient",
+     "options": [],
+     "answer": "Competent / Able; Sample: She is an efficient worker.",
+     "marks": 1
+    },
+    {
+     "text": "frank",
+     "options": [],
+     "answer": "Candid / Open; Sample: He gave a frank opinion.",
+     "marks": 1
+    },
+    {
+     "text": "guard",
+     "options": [],
+     "answer": "Defend / Protect; Sample: The soldiers guard the border.",
+     "marks": 1
+    },
+    {
+     "text": "habit",
+     "options": [],
+     "answer": "Practice; Sample: Reading is a good habit.",
+     "marks": 1
+    },
+    {
+     "text": "illegal",
+     "options": [],
+     "answer": "Unlawful / Lawless; Sample: It is illegal to park here.",
+     "marks": 1
+    },
+    {
+     "text": "keen",
+     "options": [],
+     "answer": "Sharp; Sample: He has a keen interest in music.",
+     "marks": 1
+    },
+    {
+     "text": "kind",
+     "options": [],
+     "answer": "Benevolent; Sample: Be kind to animals.",
+     "marks": 1
+    },
+    {
+     "text": "liberal",
+     "options": [],
+     "answer": "Generous; Sample: He is liberal with his praise.",
+     "marks": 1
+    },
+    {
+     "text": "mourn",
+     "options": [],
+     "answer": "Lament; Sample: They mourn the loss of their friend.",
+     "marks": 1
+    },
+    {
+     "text": "observe",
+     "options": [],
+     "answer": "Watch / Remark; Sample: You must observe the rules.",
+     "marks": 1
+    },
+    {
+     "text": "pardon",
+     "options": [],
+     "answer": "Forgive / Excuse; Sample: The governor granted him a pardon.",
+     "marks": 1
+    },
+    {
+     "text": "prudent",
+     "options": [],
+     "answer": "Wise; Sample: It is prudent to be careful.",
+     "marks": 1
+    },
+    {
+     "text": "respect",
+     "options": [],
+     "answer": "Esteem / Regard; Sample: We should respect our teachers.",
+     "marks": 1
+    },
+    {
+     "text": "scold",
+     "options": [],
+     "answer": "Rebuke; Sample: Don't scold the child for a small mistake.",
+     "marks": 1
+    },
+    {
+     "text": "tradition",
+     "options": [],
+     "answer": "Custom / Convention; Sample: It is an old tradition in our family.",
+     "marks": 1
+    },
+    {
+     "text": "revenge",
+     "options": [],
+     "answer": "Vengeance; Sample: He sought revenge for the insult.",
+     "marks": 1
+    },
+    {
+     "text": "usual",
+     "options": [],
+     "answer": "Common / Ordinary; Sample: This is my usual time for lunch.",
+     "marks": 1
+    },
+    {
+     "text": "vague",
+     "options": [],
+     "answer": "Indistinct; Sample: I have a vague memory of the event.",
+     "marks": 1
+    },
+    {
+     "text": "withstand",
+     "options": [],
+     "answer": "Resist / Oppose; Sample: The bridge can withstand a lot of weight.",
+     "marks": 1
+    },
+    {
+     "text": "yearly",
+     "options": [],
+     "answer": "Annual; Sample: We have a yearly meeting.",
+     "marks": 1
+    },
+    {
+     "text": "useful",
+     "options": [],
+     "answer": "Advantageous / Beneficial; Sample: This tool is very useful.",
+     "marks": 1
+    }
+   ]
+  }
+ ]
+}

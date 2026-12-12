@@ -1,0 +1,1373 @@
+{
+ "book": "new_method_english_grammar",
+ "book_title": "A New Method English Grammar (Class IX & X)",
+ "chapter_number": 1,
+ "chapter": "Sentence",
+ "pages": [
+  1,
+  17
+ ],
+ "source_pdf": "99f182ee-English_A New Method English Grammar_Hindi_Class IX-X.pdf",
+ "exercises": [
+  {
+   "page": 2,
+   "lesson": "Lesson 1 · Sentence",
+   "label": "(a)",
+   "instruction": "In the following, say which are sentences and which are not :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "short_answer",
+   "difficulty": "easy",
+   "items": [
+    {
+     "text": "Go I to school always.",
+     "options": [],
+     "answer": "Not a sentence",
+     "marks": 1
+    },
+    {
+     "text": "Sleep last night I did not well.",
+     "options": [],
+     "answer": "Not a sentence",
+     "marks": 1
+    },
+    {
+     "text": "Stop writing.",
+     "options": [],
+     "answer": "Sentence",
+     "marks": 1
+    },
+    {
+     "text": "Nonsense!",
+     "options": [],
+     "answer": "Sentence",
+     "marks": 1
+    },
+    {
+     "text": "well done!",
+     "options": [],
+     "answer": "Sentence",
+     "marks": 1
+    },
+    {
+     "text": "Do away with it.",
+     "options": [],
+     "answer": "Sentence",
+     "marks": 1
+    },
+    {
+     "text": "Don't waste time.",
+     "options": [],
+     "answer": "Sentence",
+     "marks": 1
+    },
+    {
+     "text": "He went to the station, bought a ticket and got into the train.",
+     "options": [],
+     "answer": "Sentence",
+     "marks": 1
+    },
+    {
+     "text": "The driver cleaned the machine and drove the car.",
+     "options": [],
+     "answer": "Sentence",
+     "marks": 1
+    },
+    {
+     "text": "I can't say who has taken the knife.",
+     "options": [],
+     "answer": "Sentence",
+     "marks": 1
+    },
+    {
+     "text": "As soon as possible.",
+     "options": [],
+     "answer": "Not a sentence",
+     "marks": 1
+    },
+    {
+     "text": "Bravo!",
+     "options": [],
+     "answer": "Sentence",
+     "marks": 1
+    },
+    {
+     "text": "In no time.",
+     "options": [],
+     "answer": "Not a sentence",
+     "marks": 1
+    },
+    {
+     "text": "In the twinkling of an eye.",
+     "options": [],
+     "answer": "Not a sentence",
+     "marks": 1
+    },
+    {
+     "text": "With a pen you write always.",
+     "options": [],
+     "answer": "Sentence",
+     "marks": 1
+    },
+    {
+     "text": "In ink we write our answers in examinations.",
+     "options": [],
+     "answer": "Sentence",
+     "marks": 1
+    },
+    {
+     "text": "Gathers no moss a stone rolling.",
+     "options": [],
+     "answer": "Not a sentence",
+     "marks": 1
+    },
+    {
+     "text": "David Copper Field was born at Blunderstone Rookery.",
+     "options": [],
+     "answer": "Sentence",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 2,
+   "lesson": "Lesson 1 · Sentence",
+   "label": "(c)",
+   "instruction": "Write down at least fifteen groups of words of your own, which can be called sentences.",
+   "kind": "whole",
+   "source": "exercise",
+   "question_type": "long_answer",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "Write down at least fifteen groups of words of your own, which can be called sentences.",
+     "options": [],
+     "answer": "Sample: 1. The sun rises in the east. 2. Honesty is the best policy. 3. She is reading a book. 4. Birds fly in the sky. 5. I like to play cricket. 6. My father is a doctor. 7. Delhi is the capital of India. 8. Please give me a glass of water. 9. How beautiful the flower is! 10. Do not tell a lie. 11. We should respect our elders. 12. The earth moves round the sun. 13. Where do you live? 14. May you live long! 15. It is raining today.",
+     "marks": 5
+    }
+   ]
+  },
+  {
+   "page": 3,
+   "lesson": "Lesson 2 · Structure of sentences",
+   "label": "(a)",
+   "instruction": "Divide the following sentences into Subjects and Predicates :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "short_answer",
+   "difficulty": "easy",
+   "items": [
+    {
+     "text": "The Eskimos live in frozen deserts.",
+     "options": [],
+     "answer": "Subject: The Eskimos; Predicate: live in frozen deserts.",
+     "marks": 1
+    },
+    {
+     "text": "The flesh of the whale is their chief food.",
+     "options": [],
+     "answer": "Subject: The flesh of the whale; Predicate: is their chief food.",
+     "marks": 1
+    },
+    {
+     "text": "Fur clothes protect them from cold.",
+     "options": [],
+     "answer": "Subject: Fur clothes; Predicate: protect them from cold.",
+     "marks": 1
+    },
+    {
+     "text": "The Eskimos build their houses of snow and ice.",
+     "options": [],
+     "answer": "Subject: The Eskimos; Predicate: build their houses of snow and ice.",
+     "marks": 1
+    },
+    {
+     "text": "Hari's son is reading in this school.",
+     "options": [],
+     "answer": "Subject: Hari's son; Predicate: is reading in this school.",
+     "marks": 1
+    },
+    {
+     "text": "The Red-Sea has coloured water.",
+     "options": [],
+     "answer": "Subject: The Red-Sea; Predicate: has coloured water.",
+     "marks": 1
+    },
+    {
+     "text": "Give me some books.",
+     "options": [],
+     "answer": "Subject: (You); Predicate: Give me some books.",
+     "marks": 1
+    },
+    {
+     "text": "Tell him to see me.",
+     "options": [],
+     "answer": "Subject: (You); Predicate: Tell him to see me.",
+     "marks": 1
+    },
+    {
+     "text": "Good books supply healthy food to our mind.",
+     "options": [],
+     "answer": "Subject: Good books; Predicate: supply healthy food to our mind.",
+     "marks": 1
+    },
+    {
+     "text": "Hard working-students always succeed.",
+     "options": [],
+     "answer": "Subject: Hard working-students; Predicate: always succeed.",
+     "marks": 1
+    },
+    {
+     "text": "A little learning is a dangerous thing.",
+     "options": [],
+     "answer": "Subject: A little learning; Predicate: is a dangerous thing.",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 3,
+   "lesson": "Lesson 2 · Structure of sentences",
+   "label": "(b)",
+   "instruction": "Match the Subjects and the Predicates in the following:-",
+   "kind": "whole",
+   "source": "exercise",
+   "question_type": "exercise",
+   "difficulty": "easy",
+   "items": [
+    {
+     "text": "Match the Subjects and the Predicates in the following:-",
+     "options": [],
+     "answer": "May God grant you long life. The earth revolves round the sun. Tokyo is the capital of Japan. Mahatma Gandhi fought for the freedom of India. Slow and steady wins in the long run. Bread and butter is my favourite food. To speak the truth is the best policy. Swimming in the river is a good exercise.",
+     "marks": 4,
+     "table": {
+      "headers": [
+       "Subject",
+       "Predicate"
+      ],
+      "rows": [
+       [
+        "May God",
+        "is the best policy."
+       ],
+       [
+        "The earth",
+        "in my favourite food."
+       ],
+       [
+        "Tokyo",
+        "is a good exercise."
+       ],
+       [
+        "Mahatma Gandhi",
+        "revolves round the sun."
+       ],
+       [
+        "Slow and steady",
+        "grant you long life."
+       ],
+       [
+        "Bread and butter",
+        "is the capital of Japan."
+       ],
+       [
+        "To speak the truth",
+        "fought for the freedom of India."
+       ],
+       [
+        "Swimming in the river",
+        "wins in the long run."
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "page": 4,
+   "lesson": "Lesson 3 · Adjuncts of (the Subject + the Predicate)",
+   "label": "",
+   "instruction": "Pick out the Subjects, Predicates and their adjuncts in the following and mention the types of adjuncts :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "The Alsatian dog went mad.",
+     "options": [],
+     "answer": "Subject: The Alsatian dog (Adjunct: The Alsatian - Attributive); Predicate: went mad.",
+     "marks": 1
+    },
+    {
+     "text": "The learned teacher has nearly finished all the lessons.",
+     "options": [],
+     "answer": "Subject: The learned teacher (Adjunct: The learned - Attributive); Predicate: has nearly finished all the lessons (Adjunct: nearly - Adverbial).",
+     "marks": 1
+    },
+    {
+     "text": "A man of character is always dependable.",
+     "options": [],
+     "answer": "Subject: A man of character (Adjunct: of character - Attributive); Predicate: is always dependable.",
+     "marks": 1
+    },
+    {
+     "text": "The Shillong boys have played a fair game.",
+     "options": [],
+     "answer": "Subject: The Shillong boys (Adjunct: The Shillong - Attributive); Predicate: have played a fair game.",
+     "marks": 1
+    },
+    {
+     "text": "The Gauhati museum has many fine collections.",
+     "options": [],
+     "answer": "Subject: The Gauhati museum (Adjunct: The Gauhati - Attributive); Predicate: has many fine collections.",
+     "marks": 1
+    },
+    {
+     "text": "The game being over, we returned home.",
+     "options": [],
+     "answer": "Subject: we; Predicate: returned home; Adjunct: The game being over (Adverbial).",
+     "marks": 1
+    },
+    {
+     "text": "The exciting game ended in a tame draw.",
+     "options": [],
+     "answer": "Subject: The exciting game (Adjunct: The exciting - Attributive); Predicate: ended in a tame draw.",
+     "marks": 1
+    },
+    {
+     "text": "My good Friend, Hari, gave me a nice pen.",
+     "options": [],
+     "answer": "Subject: My good Friend, Hari (Adjunct: My good - Attributive, Hari - Noun in Apposition); Predicate: gave me a nice pen.",
+     "marks": 1
+    },
+    {
+     "text": "Being helpless, he ran away suddenly.",
+     "options": [],
+     "answer": "Subject: he; Predicate: ran away suddenly (Adjunct: suddenly - Adverbial); Adjunct: Being helpless (Adverbial).",
+     "marks": 1
+    },
+    {
+     "text": "Those stout and healthy boys played well.",
+     "options": [],
+     "answer": "Subject: Those stout and healthy boys (Adjunct: Those stout and healthy - Attributive); Predicate: played well (Adjunct: well - Adverbial).",
+     "marks": 1
+    },
+    {
+     "text": "Tea gardens are interesting places.",
+     "options": [],
+     "answer": "Subject: Tea gardens; Predicate: are interesting places.",
+     "marks": 1
+    },
+    {
+     "text": "The air hostess told the passengers where to sit.",
+     "options": [],
+     "answer": "Subject: The air hostess (Adjunct: The air - Attributive); Predicate: told the passengers where to sit.",
+     "marks": 1
+    },
+    {
+     "text": "Forsaken by all friends, he died at last.",
+     "options": [],
+     "answer": "Subject: he; Predicate: died at last (Adjunct: at last - Adverbial); Adjunct: Forsaken by all friends (Adverbial).",
+     "marks": 1
+    },
+    {
+     "text": "Tagore, the poet, will live for ever.",
+     "options": [],
+     "answer": "Subject: Tagore, the poet (Adjunct: the poet - Noun in Apposition); Predicate: will live for ever (Adjunct: for ever - Adverbial).",
+     "marks": 1
+    },
+    {
+     "text": "A desk to write on, is wanted immediately.",
+     "options": [],
+     "answer": "Subject: A desk to write on (Adjunct: to write on - Attributive); Predicate: is wanted immediately (Adjunct: immediately - Adverbial).",
+     "marks": 1
+    },
+    {
+     "text": "Akbar, the great, lived in horribly busy life.",
+     "options": [],
+     "answer": "Subject: Akbar, the great (Adjunct: the great - Noun in Apposition); Predicate: lived in horribly busy life.",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 6,
+   "lesson": "Lesson 4 · Kinds of Sentences (According to structure)",
+   "label": "(a)",
+   "instruction": "Pick out the subjects in the following and mention their kinds :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "short_answer",
+   "difficulty": "easy",
+   "items": [
+    {
+     "text": "Elephants are roaming in the forest.",
+     "options": [],
+     "answer": "Subject: Elephants (Noun)",
+     "marks": 1
+    },
+    {
+     "text": "Girls are making dolls.",
+     "options": [],
+     "answer": "Subject: Girls (Noun)",
+     "marks": 1
+    },
+    {
+     "text": "You have called me names.",
+     "options": [],
+     "answer": "Subject: You (Pronoun)",
+     "marks": 1
+    },
+    {
+     "text": "They will swim in the river.",
+     "options": [],
+     "answer": "Subject: They (Pronoun)",
+     "marks": 1
+    },
+    {
+     "text": "The virtuous are rewarded.",
+     "options": [],
+     "answer": "Subject: The virtuous (Adjective used as noun)",
+     "marks": 1
+    },
+    {
+     "text": "The poor are in difficulties.",
+     "options": [],
+     "answer": "Subject: The poor (Adjective used as noun)",
+     "marks": 1
+    },
+    {
+     "text": "To err is human.",
+     "options": [],
+     "answer": "Subject: To err (Infinitive)",
+     "marks": 1
+    },
+    {
+     "text": "To ride is a healthy exercise.",
+     "options": [],
+     "answer": "Subject: To ride (Infinitive)",
+     "marks": 1
+    },
+    {
+     "text": "Reading will help you to give correct answer.",
+     "options": [],
+     "answer": "Subject: Reading (Gerund)",
+     "marks": 1
+    },
+    {
+     "text": "Singing is a fine art.",
+     "options": [],
+     "answer": "Subject: Singing (Gerund)",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 6,
+   "lesson": "Lesson 4 · Kinds of Sentences (According to structure)",
+   "label": "(b)",
+   "instruction": "Pick out the Adjuncts of the subjects in the following and mention their kinds :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "Some boys will arrange a picnic party.",
+     "options": [],
+     "answer": "Adjunct: Some (Adjective)",
+     "marks": 1
+    },
+    {
+     "text": "This book is mine.",
+     "options": [],
+     "answer": "Adjunct: This (Adjective)",
+     "marks": 1
+    },
+    {
+     "text": "My brother has a nice car.",
+     "options": [],
+     "answer": "Adjunct: My (Possessive Pronoun)",
+     "marks": 1
+    },
+    {
+     "text": "Jadu's son is leaving for England.",
+     "options": [],
+     "answer": "Adjunct: Jadu's (Noun in Possessive case)",
+     "marks": 1
+    },
+    {
+     "text": "Boys' schools will get facilities.",
+     "options": [],
+     "answer": "Adjunct: Boys' (Noun used as an Adjective)",
+     "marks": 1
+    },
+    {
+     "text": "Food to eat has become scarce.",
+     "options": [],
+     "answer": "Adjunct: to eat (Infinitive)",
+     "marks": 1
+    },
+    {
+     "text": "A stick to play is essential for a hockey player.",
+     "options": [],
+     "answer": "Adjunct: to play (Infinitive)",
+     "marks": 1
+    },
+    {
+     "text": "Oil to burn is selling dear.",
+     "options": [],
+     "answer": "Adjunct: to burn (Infinitive)",
+     "marks": 1
+    },
+    {
+     "text": "Interesting books are not available here.",
+     "options": [],
+     "answer": "Adjunct: Interesting (Participle)",
+     "marks": 1
+    },
+    {
+     "text": "Rotten eggs are giving bad smell.",
+     "options": [],
+     "answer": "Adjunct: Rotten (Participle)",
+     "marks": 1
+    },
+    {
+     "text": "A man of virtue can help us.",
+     "options": [],
+     "answer": "Adjunct: of virtue (Adjective Phrase)",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 8,
+   "lesson": "Lesson 5 · The Predicate",
+   "label": "",
+   "instruction": "Pick out the different kinds of objects in the following:-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "The teacher asked me a question.",
+     "options": [],
+     "answer": "me (Indirect object), a question (Direct object)",
+     "marks": 1
+    },
+    {
+     "text": "The nurse gave the child a toy.",
+     "options": [],
+     "answer": "the child (Indirect object), a toy (Direct object)",
+     "marks": 1
+    },
+    {
+     "text": "Why doyou promise him a box of sweets?",
+     "options": [],
+     "answer": "him (Indirect object), a box of sweets (Direct object)",
+     "marks": 1
+    },
+    {
+     "text": "Bring me a cup of tea.",
+     "options": [],
+     "answer": "me (Indirect object), a cup of tea (Direct object)",
+     "marks": 1
+    },
+    {
+     "text": "Please lend me a pencil.",
+     "options": [],
+     "answer": "me (Indirect object), a pencil (Direct object)",
+     "marks": 1
+    },
+    {
+     "text": "He lent me all his books.",
+     "options": [],
+     "answer": "me (Indirect object), all his books (Direct object)",
+     "marks": 1
+    },
+    {
+     "text": "I dreamt a dream.",
+     "options": [],
+     "answer": "a dream (Cognate object)",
+     "marks": 1
+    },
+    {
+     "text": "We are running a race.",
+     "options": [],
+     "answer": "a race (Cognate object)",
+     "marks": 1
+    },
+    {
+     "text": "They hurt themselves.",
+     "options": [],
+     "answer": "themselves (Reflexive object)",
+     "marks": 1
+    },
+    {
+     "text": "You will kill yourself.",
+     "options": [],
+     "answer": "yourself (Reflexive object)",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 9,
+   "lesson": "Lesson 6 · Forms of Complement",
+   "label": "(a)",
+   "instruction": "Pick out the complements from the following and name their kinds :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "The flowers smell sweet.",
+     "options": [],
+     "answer": "sweet (Subjective complement)",
+     "marks": 1
+    },
+    {
+     "text": "He seems worried.",
+     "options": [],
+     "answer": "worried (Subjective complement)",
+     "marks": 1
+    },
+    {
+     "text": "He teaches us English well.",
+     "options": [],
+     "answer": "English (Direct object)",
+     "marks": 1
+    },
+    {
+     "text": "This is what I like.",
+     "options": [],
+     "answer": "what I like (Subjective complement)",
+     "marks": 1
+    },
+    {
+     "text": "They started fighting.",
+     "options": [],
+     "answer": "fighting (Object)",
+     "marks": 1
+    },
+    {
+     "text": "The judge set the prisoner free.",
+     "options": [],
+     "answer": "free (Objective complement)",
+     "marks": 1
+    },
+    {
+     "text": "The teacher thought him unfit.",
+     "options": [],
+     "answer": "unfit (Objective complement)",
+     "marks": 1
+    },
+    {
+     "text": "My friend appears sad.",
+     "options": [],
+     "answer": "sad (Subjective complement)",
+     "marks": 1
+    },
+    {
+     "text": "Honey tastes sweet.",
+     "options": [],
+     "answer": "sweet (Subjective complement)",
+     "marks": 1
+    },
+    {
+     "text": "These cakes are good to eat.",
+     "options": [],
+     "answer": "good to eat (Subjective complement)",
+     "marks": 1
+    },
+    {
+     "text": "He found the work very difficult.",
+     "options": [],
+     "answer": "very difficult (Objective complement)",
+     "marks": 1
+    },
+    {
+     "text": "They made him the monitor.",
+     "options": [],
+     "answer": "the monitor (Objective complement)",
+     "marks": 1
+    },
+    {
+     "text": "I was thinking what to do at present.",
+     "options": [],
+     "answer": "what to do at present (Object)",
+     "marks": 1
+    },
+    {
+     "text": "These grapes are sour.",
+     "options": [],
+     "answer": "sour (Subjective complement)",
+     "marks": 1
+    },
+    {
+     "text": "I gave him a good book yesterday.",
+     "options": [],
+     "answer": "a good book (Direct object)",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 9,
+   "lesson": "Lesson 6 · Forms of Complement",
+   "label": "(b)",
+   "instruction": "Enlarge each of the following sentences into simple sentences containing at least fifteen words.",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "long_answer",
+   "difficulty": "hard",
+   "items": [
+    {
+     "text": "Boys play.",
+     "options": [],
+     "answer": "Sample: The young boys of our school play football in the large playground every evening.",
+     "marks": 1
+    },
+    {
+     "text": "The carpenter is working.",
+     "options": [],
+     "answer": "Sample: The old carpenter is working very hard in his small workshop to finish the wooden table.",
+     "marks": 1
+    },
+    {
+     "text": "Sushil tells stories.",
+     "options": [],
+     "answer": "Sample: My friend Sushil tells very interesting and funny stories to all the children in the neighborhood.",
+     "marks": 1
+    },
+    {
+     "text": "Horses run fast.",
+     "options": [],
+     "answer": "Sample: The strong Arabian horses run very fast across the vast green fields during the annual race.",
+     "marks": 1
+    },
+    {
+     "text": "Birds flew away.",
+     "options": [],
+     "answer": "Sample: A large flock of colorful birds flew away quickly when they heard the loud noise of crackers.",
+     "marks": 1
+    },
+    {
+     "text": "The king died.",
+     "options": [],
+     "answer": "Sample: The brave and kind king of this ancient kingdom died peacefully in his royal palace last night.",
+     "marks": 1
+    },
+    {
+     "text": "The Prime Minister delivers speech.",
+     "options": [],
+     "answer": "Sample: The honorable Prime Minister delivers an inspiring speech to the citizens of the country on Independence Day.",
+     "marks": 1
+    },
+    {
+     "text": "The teacher will teach.",
+     "options": [],
+     "answer": "Sample: Our English teacher will teach us a new and difficult lesson about complex sentences tomorrow morning.",
+     "marks": 1
+    },
+    {
+     "text": "Dhruba will sing.",
+     "options": [],
+     "answer": "Sample: My younger sister Dhruba will sing a beautiful classical song at the school's annual cultural function.",
+     "marks": 1
+    },
+    {
+     "text": "Students became furious.",
+     "options": [],
+     "answer": "Sample: The students of the senior class became furious when they heard about the sudden change in schedule.",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 10,
+   "lesson": "Lesson 7 · Complex sentence",
+   "label": "(i)",
+   "instruction": "Separate the main and subordinate (or dependent) clauses from the exercise given above.",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "I told him to go home.",
+     "options": [],
+     "answer": "Main: I told him; Subordinate: None",
+     "marks": 1
+    },
+    {
+     "text": "He requested me to do his work.",
+     "options": [],
+     "answer": "Main: He requested me; Subordinate: None",
+     "marks": 1
+    },
+    {
+     "text": "My father told me that I should labour hard.",
+     "options": [],
+     "answer": "Main: My father told me; Subordinate: that I should labour hard.",
+     "marks": 1
+    },
+    {
+     "text": "The boy who came here on Monday last and whom you may have seen, is my brother.",
+     "options": [],
+     "answer": "Main: The boy is my brother; Subordinate: who came here on Monday last, whom you may have seen.",
+     "marks": 1
+    },
+    {
+     "text": "I know that Jaishanker Prasad is the writer of the epic Kamayani.",
+     "options": [],
+     "answer": "Main: I know; Subordinate: that Jaishanker Prasad is the writer of the epic Kamayani.",
+     "marks": 1
+    },
+    {
+     "text": "This is the good book which Mohan has read.",
+     "options": [],
+     "answer": "Main: This is the good book; Subordinate: which Mohan has read.",
+     "marks": 1
+    },
+    {
+     "text": "This is the same book which you had given me yesterday.",
+     "options": [],
+     "answer": "Main: This is the same book; Subordinate: which you had given me yesterday.",
+     "marks": 1
+    },
+    {
+     "text": "As you will sow, so you will reap.",
+     "options": [],
+     "answer": "Main: so you will reap; Subordinate: As you will sow.",
+     "marks": 1
+    },
+    {
+     "text": "Since you are weak you need not play.",
+     "options": [],
+     "answer": "Main: you need not play; Subordinate: Since you are weak.",
+     "marks": 1
+    },
+    {
+     "text": "He came here after I had gone away.",
+     "options": [],
+     "answer": "Main: He came here; Subordinate: after I had gone away.",
+     "marks": 1
+    },
+    {
+     "text": "As he is ill, he cannot go to school.",
+     "options": [],
+     "answer": "Main: he cannot go to school; Subordinate: As he is ill.",
+     "marks": 1
+    },
+    {
+     "text": "The poet who wrote the Ramayana and whom you may have known is Balmiki.",
+     "options": [],
+     "answer": "Main: The poet is Balmiki; Subordinate: who wrote the Ramayana, whom you may have known.",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 10,
+   "lesson": "Lesson 7 · Complex sentence",
+   "label": "(ii)",
+   "instruction": "Frame at least 20 sentences of your own using that, which, what, who, when, where, whom, while, how, because, in the beginning of subordinate clauses.",
+   "kind": "whole",
+   "source": "exercise",
+   "question_type": "long_answer",
+   "difficulty": "hard",
+   "items": [
+    {
+     "text": "Frame at least 20 sentences of your own using that, which, what, who, when, where, whom, while, how, because, in the beginning of subordinate clauses.",
+     "options": [],
+     "answer": "Sample: 1. I know that he is honest. 2. This is the pen which I lost. 3. I don't know what he wants. 4. The man who is standing there is my uncle. 5. I will go when he comes. 6. This is the place where I was born. 7. He is the boy whom I met yesterday. 8. He fell asleep while he was reading. 9. I know how to do it. 10. He is crying because he is hungry. 11. Tell me why you are late. 12. I will wait until you return. 13. If it rains, we shall not go out. 14. Though he is poor, he is happy. 15. He is taller than I am. 16. He worked hard so that he might pass. 17. Unless you work hard, you will fail. 18. As soon as he saw the tiger, he ran away. 19. No sooner did he see the police than he fled. 20. He behaves as if he were a king.",
+     "marks": 5
+    }
+   ]
+  },
+  {
+   "page": 11,
+   "lesson": "Lesson 8 · Compound Sentences",
+   "label": "(a)",
+   "instruction": "Pick out the different kinds of sentences :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "This is the place where he was beaten.",
+     "options": [],
+     "answer": "Complex sentence",
+     "marks": 1
+    },
+    {
+     "text": "It is too hot to go out.",
+     "options": [],
+     "answer": "Simple sentence",
+     "marks": 1
+    },
+    {
+     "text": "I have nothing that I can do.",
+     "options": [],
+     "answer": "Complex sentence",
+     "marks": 1
+    },
+    {
+     "text": "He is so tired that he cannot read.",
+     "options": [],
+     "answer": "Complex sentence",
+     "marks": 1
+    },
+    {
+     "text": "I was sleeping when my brother came.",
+     "options": [],
+     "answer": "Complex sentence",
+     "marks": 1
+    },
+    {
+     "text": "Inspite of property he is poor.",
+     "options": [],
+     "answer": "Simple sentence",
+     "marks": 1
+    },
+    {
+     "text": "He is quite sure of passing.",
+     "options": [],
+     "answer": "Simple sentence",
+     "marks": 1
+    },
+    {
+     "text": "As he is ill, he cannot read, but he will do a little work.",
+     "options": [],
+     "answer": "Compound sentence",
+     "marks": 1
+    },
+    {
+     "text": "Do it or I shall punish you.",
+     "options": [],
+     "answer": "Compound sentence",
+     "marks": 1
+    },
+    {
+     "text": "Hari as passed but his brother has failed.",
+     "options": [],
+     "answer": "Compound sentence",
+     "marks": 1
+    },
+    {
+     "text": "We believe what he says.",
+     "options": [],
+     "answer": "Complex sentence",
+     "marks": 1
+    },
+    {
+     "text": "The bird flew away before he came near the tree.",
+     "options": [],
+     "answer": "Complex sentence",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 12,
+   "lesson": "Lesson 8 · Compound Sentences",
+   "label": "(b)",
+   "instruction": "Find out coordinate clauses from the sentences, given above [in Exercise (a)].",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "As he is ill, he cannot read, but he will do a little work.",
+     "options": [],
+     "answer": "he cannot read; he will do a little work",
+     "marks": 1
+    },
+    {
+     "text": "Do it or I shall punish you.",
+     "options": [],
+     "answer": "Do it; I shall punish you",
+     "marks": 1
+    },
+    {
+     "text": "Hari as passed but his brother has failed.",
+     "options": [],
+     "answer": "Hari as passed; his brother has failed",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 12,
+   "lesson": "Lesson 8 · Compound Sentences",
+   "label": "(c)",
+   "instruction": "Frame ten compound sentences using— And, but, therefore, or, nor, else, then, however, thereafter, hereafter — as co-ordinating conjunctions.",
+   "kind": "whole",
+   "source": "exercise",
+   "question_type": "long_answer",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "Frame ten compound sentences using— And, but, therefore, or, nor, else, then, however, thereafter, hereafter — as co-ordinating conjunctions.",
+     "options": [],
+     "answer": "Sample: 1. He is poor, and he is honest. 2. He worked hard, but he failed. 3. He was late, therefore he was punished. 4. Work hard, or you will fail. 5. He is neither a fool nor a rogue. 6. Hurry up, else you will be late. 7. He finished his work, then he went home. 8. He is very rich, however he is not happy. 9. He was appointed, thereafter he started working. 10. He promised to be good hereafter.",
+     "marks": 5
+    }
+   ]
+  },
+  {
+   "page": 13,
+   "lesson": "Lesson 9 · Kinds of Sentences",
+   "label": "1. (a)",
+   "instruction": "Pick out Affirmative and Negative sentences :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "short_answer",
+   "difficulty": "easy",
+   "items": [
+    {
+     "text": "Shila goes to school daily.",
+     "options": [],
+     "answer": "Affirmative sentence",
+     "marks": 1
+    },
+    {
+     "text": "My pen is red.",
+     "options": [],
+     "answer": "Affirmative sentence",
+     "marks": 1
+    },
+    {
+     "text": "Ram is not his brother.",
+     "options": [],
+     "answer": "Negative sentence",
+     "marks": 1
+    },
+    {
+     "text": "I did not go to Banaras.",
+     "options": [],
+     "answer": "Negative sentence",
+     "marks": 1
+    },
+    {
+     "text": "I saw their books.",
+     "options": [],
+     "answer": "Affirmative sentence",
+     "marks": 1
+    },
+    {
+     "text": "The river flows on either side.",
+     "options": [],
+     "answer": "Affirmative sentence",
+     "marks": 1
+    },
+    {
+     "text": "I do not give your pen.",
+     "options": [],
+     "answer": "Negative sentence",
+     "marks": 1
+    },
+    {
+     "text": "Bela does not write a letter.",
+     "options": [],
+     "answer": "Negative sentence",
+     "marks": 1
+    },
+    {
+     "text": "Nalini gave me a ring.",
+     "options": [],
+     "answer": "Affirmative sentence",
+     "marks": 1
+    },
+    {
+     "text": "Ravi did not make a hut.",
+     "options": [],
+     "answer": "Negative sentence",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 13,
+   "lesson": "Lesson 9 · Kinds of Sentences",
+   "label": "(b)",
+   "instruction": "Turn the following into Affirmative sentences:-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "Mohan did not go to school.",
+     "options": [],
+     "answer": "Mohan went to school.",
+     "marks": 1
+    },
+    {
+     "text": "He was not a good boy.",
+     "options": [],
+     "answer": "He was a good boy.",
+     "marks": 1
+    },
+    {
+     "text": "His parents did not love him.",
+     "options": [],
+     "answer": "His parents loved him.",
+     "marks": 1
+    },
+    {
+     "text": "He did not pass.",
+     "options": [],
+     "answer": "He passed.",
+     "marks": 1
+    },
+    {
+     "text": "Sohan is not lazy.",
+     "options": [],
+     "answer": "Sohan is lazy.",
+     "marks": 1
+    },
+    {
+     "text": "He does not fear from the hard work.",
+     "options": [],
+     "answer": "He fears from the hard work.",
+     "marks": 1
+    },
+    {
+     "text": "He does not fail in the examination.",
+     "options": [],
+     "answer": "He fails in the examination.",
+     "marks": 1
+    },
+    {
+     "text": "His father does not hate him.",
+     "options": [],
+     "answer": "His father hates him.",
+     "marks": 1
+    },
+    {
+     "text": "India is not a backward country.",
+     "options": [],
+     "answer": "India is a backward country.",
+     "marks": 1
+    },
+    {
+     "text": "Ram will not play at the reading hours.",
+     "options": [],
+     "answer": "Ram will play at the reading hours.",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 13,
+   "lesson": "Lesson 9 · Kinds of Sentences",
+   "label": "2. (a)",
+   "instruction": "Convert the following into Interrogative Sentences:-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "Mina is going to school.",
+     "options": [],
+     "answer": "Is Mina going to school?",
+     "marks": 1
+    },
+    {
+     "text": "He tells the truth.",
+     "options": [],
+     "answer": "Does he tell the truth?",
+     "marks": 1
+    },
+    {
+     "text": "Sachin went to Lucknow.",
+     "options": [],
+     "answer": "Did Sachin go to Lucknow?",
+     "marks": 1
+    },
+    {
+     "text": "Hardeo was not a good man.",
+     "options": [],
+     "answer": "Was Hardeo not a good man?",
+     "marks": 1
+    },
+    {
+     "text": "Manju is not a naughty girl.",
+     "options": [],
+     "answer": "Is Manju not a naughty girl?",
+     "marks": 1
+    },
+    {
+     "text": "I shall go on Sunday.",
+     "options": [],
+     "answer": "Shall I go on Sunday?",
+     "marks": 1
+    },
+    {
+     "text": "A few people have studied the Mahabharata.",
+     "options": [],
+     "answer": "Have a few people studied the Mahabharata?",
+     "marks": 1
+    },
+    {
+     "text": "Hindi is a common language.",
+     "options": [],
+     "answer": "Is Hindi a common language?",
+     "marks": 1
+    },
+    {
+     "text": "We do not commit crimes.",
+     "options": [],
+     "answer": "Do we not commit crimes?",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 13,
+   "lesson": "Lesson 9 · Kinds of Sentences",
+   "label": "(b)",
+   "instruction": "Frame ten interrogative sentences using — what, why, where, when, which, who.",
+   "kind": "whole",
+   "source": "exercise",
+   "question_type": "long_answer",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "Frame ten interrogative sentences using — what, why, where, when, which, who.",
+     "options": [],
+     "answer": "Sample: 1. What is your name? 2. Why are you crying? 3. Where do you live? 4. When will you come? 5. Which book is yours? 6. Who is your teacher? 7. What do you want? 8. Why did he go? 9. Where is my pen? 10. When does the train arrive?",
+     "marks": 5
+    }
+   ]
+  },
+  {
+   "page": 13,
+   "lesson": "Lesson 9 · Kinds of Sentences",
+   "label": "(c)",
+   "instruction": "Frame ten interrogative sentences of your own.",
+   "kind": "whole",
+   "source": "exercise",
+   "question_type": "long_answer",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "Frame ten interrogative sentences of your own.",
+     "options": [],
+     "answer": "Sample: 1. Are you coming? 2. Can you help me? 3. Did he see you? 4. Have you finished? 5. Is it raining? 6. Do you like tea? 7. Will you go there? 8. Was he present? 9. Has she a car? 10. May I come in?",
+     "marks": 5
+    }
+   ]
+  },
+  {
+   "page": 17,
+   "lesson": "Lesson 9 · Kinds of Sentences",
+   "label": "(a)",
+   "instruction": "Pick out the Imperative; Optative and Exclamatory sentences in the following :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "Obey your parents.",
+     "options": [],
+     "answer": "Imperative sentence",
+     "marks": 1
+    },
+    {
+     "text": "God bless me to progress.",
+     "options": [],
+     "answer": "Optative sentence",
+     "marks": 1
+    },
+    {
+     "text": "Alas! Gandhi is no more.",
+     "options": [],
+     "answer": "Exclamatory sentence",
+     "marks": 1
+    },
+    {
+     "text": "Be kind to the poor.",
+     "options": [],
+     "answer": "Imperative sentence",
+     "marks": 1
+    },
+    {
+     "text": "Hush! do not make a noise.",
+     "options": [],
+     "answer": "Exclamatory sentence",
+     "marks": 1
+    },
+    {
+     "text": "What a generous man you are!",
+     "options": [],
+     "answer": "Exclamatory sentence",
+     "marks": 1
+    },
+    {
+     "text": "May you be happy.",
+     "options": [],
+     "answer": "Optative sentence",
+     "marks": 1
+    },
+    {
+     "text": "Tell the truth.",
+     "options": [],
+     "answer": "Imperative sentence",
+     "marks": 1
+    },
+    {
+     "text": "Don't make a noise.",
+     "options": [],
+     "answer": "Imperative sentence",
+     "marks": 1
+    },
+    {
+     "text": "Fie! Fie! you liar boy.",
+     "options": [],
+     "answer": "Exclamatory sentence",
+     "marks": 1
+    },
+    {
+     "text": "Ah! what a good scenery it is.",
+     "options": [],
+     "answer": "Exclamatory sentence",
+     "marks": 1
+    },
+    {
+     "text": "Long live our freedom.",
+     "options": [],
+     "answer": "Optative sentence",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 17,
+   "lesson": "Lesson 9 · Kinds of Sentences",
+   "label": "(b)",
+   "instruction": "Make five sentences of each Imperative, Optative and Exclamatory sentences of your own.",
+   "kind": "whole",
+   "source": "exercise",
+   "question_type": "long_answer",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "Make five sentences of each Imperative, Optative and Exclamatory sentences of your own.",
+     "options": [],
+     "answer": "Sample: Imperative: 1. Open the door. 2. Please sit down. 3. Don't go there. 4. Listen to me. 5. Help the poor. Optative: 1. May God bless you. 2. Long live the King. 3. Wish you a happy journey. 4. May you succeed. 5. Would that I were rich. Exclamatory: 1. How beautiful the rose is! 2. What a pity! 3. Hurrah! we have won. 4. Alas! he is dead. 5. Bravo! well done.",
+     "marks": 5
+    }
+   ]
+  }
+ ]
+}

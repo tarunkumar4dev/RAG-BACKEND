@@ -1,0 +1,754 @@
+[
+ {
+  "page": 270,
+  "lesson": "Lesson 2 · Change of Voice",
+  "label": "1",
+  "instruction": "Change the Voice in the following from Active to Passive and vice versa.",
+  "kind": "items",
+  "source": "exercise",
+  "question_type": "short_answer",
+  "difficulty": "medium",
+  "items": [
+   {
+    "text": "He explained the matter to me.",
+    "answer": "The matter was explained to me by him."
+   },
+   {
+    "text": "The cat ate the mice of the store room.",
+    "answer": "The mice of the store room were eaten by the cat."
+   },
+   {
+    "text": "The teacher turned him out of the class.",
+    "answer": "He was turned out of the class by the teacher."
+   },
+   {
+    "text": "You will find it to the left of the sun at sunset.",
+    "answer": "It will be found (by you) to the left of the sun at sunset."
+   },
+   {
+    "text": "He is teaching them to read Hindi.",
+    "answer": "They are being taught by him to read Hindi."
+   },
+   {
+    "text": "He has to do this at all costs.",
+    "answer": "This has to be done by him at all costs."
+   },
+   {
+    "text": "I offered him a chair.",
+    "answer": "He was offered a chair by me. / A chair was offered to him by me."
+   }
+  ]
+ },
+ {
+  "page": 270,
+  "lesson": "Lesson 2 · Change of Voice",
+  "label": "1",
+  "instruction": "Change the following from Passive to Active.",
+  "kind": "items",
+  "source": "exercise",
+  "question_type": "short_answer",
+  "difficulty": "medium",
+  "items": [
+   {
+    "text": "By whom was your friend saved?",
+    "answer": "Who saved your friend?"
+   },
+   {
+    "text": "Where is he being taken to?",
+    "answer": "Where are they taking him (to)?"
+   },
+   {
+    "text": "He was chosen monitor of the class.",
+    "answer": "They chose him monitor of the class."
+   }
+  ]
+ },
+ {
+  "page": 270,
+  "lesson": "Lesson 2 · Change of Voice",
+  "label": "2",
+  "instruction": "Transform the following into Passive Voice :-",
+  "kind": "items",
+  "source": "exercise",
+  "question_type": "short_answer",
+  "difficulty": "medium",
+  "items": [
+   {
+    "text": "Macbeth hoped to succeed Duncan.",
+    "answer": "It was hoped by Macbeth that he would succeed Duncan."
+   },
+   {
+    "text": "Please walk to the right.",
+    "answer": "You are requested to walk to the right."
+   },
+   {
+    "text": "He pretended to be kind.",
+    "answer": "It was pretended by him that he was kind."
+   },
+   {
+    "text": "Did you never hear that name?",
+    "answer": "Was that name never heard by you?"
+   },
+   {
+    "text": "Look up the word in the dictionary.",
+    "answer": "Let the word be looked up in the dictionary."
+   },
+   {
+    "text": "They are looking after these children.",
+    "answer": "These children are being looked after by them."
+   },
+   {
+    "text": "He has done this work sincerely.",
+    "answer": "This work has been done sincerely by him."
+   },
+   {
+    "text": "Take care of him.",
+    "answer": "Let him be taken care of. / Let care be taken of him."
+   },
+   {
+    "text": "They have done it well.",
+    "answer": "It has been done well by them."
+   },
+   {
+    "text": "I saw him climbing up the wall.",
+    "answer": "He was seen (by me) climbing up the wall."
+   }
+  ]
+ },
+ {
+  "page": 271,
+  "lesson": "Lesson 2 · Change of Voice",
+  "label": "3",
+  "instruction": "Transform the following into Active Voice :-",
+  "kind": "items",
+  "source": "exercise",
+  "question_type": "short_answer",
+  "difficulty": "medium",
+  "items": [
+   {
+    "text": "He was chosen the captain of the team.",
+    "answer": "They chose him the captain of the team."
+   },
+   {
+    "text": "Honey is made by bees.",
+    "answer": "Bees make honey."
+   },
+   {
+    "text": "The bird was killed by a cruel boy.",
+    "answer": "A cruel boy killed the bird."
+   },
+   {
+    "text": "The money has not yet been repaid.",
+    "answer": "He has not yet repaid the money."
+   },
+   {
+    "text": "The boy was being praised by the teacher.",
+    "answer": "The teacher was praising the boy."
+   },
+   {
+    "text": "Rome was not built in a day.",
+    "answer": "They did not build Rome in a day."
+   },
+   {
+    "text": "The tree will be cut by Ram.",
+    "answer": "Ram will cut the tree."
+   },
+   {
+    "text": "Why has this pen been broken by you?",
+    "answer": "Why have you broken this pen?"
+   },
+   {
+    "text": "By whom was the milk spoiled?",
+    "answer": "Who spoiled the milk?"
+   },
+   {
+    "text": "What has been given to you by the teacher?",
+    "answer": "What has the teacher given you?"
+   }
+  ]
+ },
+ {
+  "page": 271,
+  "lesson": "Lesson 2 · Change of Voice",
+  "label": "4",
+  "instruction": "Transform the following into Passive Voice (agent is not to be used)",
+  "kind": "items",
+  "source": "exercise",
+  "question_type": "short_answer",
+  "difficulty": "medium",
+  "items": [
+   {
+    "text": "Somebody must finish the work.",
+    "answer": "The work must be finished."
+   },
+   {
+    "text": "Nobody can repair this broken pot.",
+    "answer": "This broken pot cannot be repaired."
+   },
+   {
+    "text": "Nobody has answered my questions.",
+    "answer": "My questions have not been answered."
+   },
+   {
+    "text": "Somebody took my pen from my bag.",
+    "answer": "My pen was taken from my bag."
+   },
+   {
+    "text": "They turned my request down.",
+    "answer": "My request was turned down."
+   }
+  ]
+ },
+ {
+  "page": 272,
+  "lesson": "Lesson 3 · Transformation of one part of speech to another",
+  "label": "",
+  "instruction": "Re-write the following as directed within brackets (without altering the meaning)",
+  "kind": "items",
+  "source": "exercise",
+  "question_type": "short_answer",
+  "difficulty": "hard",
+  "items": [
+   {
+    "text": "The cost of this book is two rupees (using 'cost' as verb)",
+    "answer": "This book costs two rupees."
+   },
+   {
+    "text": "It is fortunate that he has been saved (using a verb form of 'fortunate')",
+    "answer": "Fortunately he has been saved."
+   },
+   {
+    "text": "They received him cordially (using noun form of 'receive' and adjective form of 'cordially')",
+    "answer": "They gave him a cordial reception."
+   },
+   {
+    "text": "He had no intention of returning (using verb form of 'intention')",
+    "answer": "He did not intend to return."
+   },
+   {
+    "text": "Your letter gave me much pleasure (using verb for 'pleasure')",
+    "answer": "Your letter pleased me much."
+   },
+   {
+    "text": "He succeeded in the long run (using noun form of 'succeed')",
+    "answer": "He met with success in the long run. / He achieved success in the long run."
+   },
+   {
+    "text": "He answered rudely (supplying a phrase for 'rudely')",
+    "answer": "He answered in a rude manner."
+   },
+   {
+    "text": "He is coming now (supplying a phrase for 'now')",
+    "answer": "He is coming at this moment. / He is coming at present."
+   },
+   {
+    "text": "He acted beautifully (supplying adjective for 'beautifully')",
+    "answer": "His acting was beautiful. / He acted in a beautiful manner."
+   },
+   {
+    "text": "They made an agreement to supply me a coat (using verb for 'agreement')",
+    "answer": "They agreed to supply me a coat."
+   },
+   {
+    "text": "He did it knowingly (using verb form of 'knowingly')",
+    "answer": "He knew what he was doing when he did it. / He did it, knowing it well."
+   },
+   {
+    "text": "He believed that you were innocent (using noun form for 'innocent')",
+    "answer": "He believed in your innocence."
+   },
+   {
+    "text": "He is careless in everything that he does (using adverb form of 'careless')",
+    "answer": "He does everything carelessly."
+   },
+   {
+    "text": "It is evident that he failed this year (using adverb form of 'evident')",
+    "answer": "Evidently he failed this year."
+   }
+  ]
+ },
+ {
+  "page": 273,
+  "lesson": "Lesson 4 · From Simple to Compound sentences",
+  "label": "",
+  "instruction": "Convert the following simple sentences into compound ones :-",
+  "kind": "items",
+  "source": "exercise",
+  "question_type": "short_answer",
+  "difficulty": "medium",
+  "items": [
+   {
+    "text": "Seeing the teacher coming, the boys went into their class.",
+    "answer": "The boys saw the teacher coming and went into their class."
+   },
+   {
+    "text": "Owing to drought the crops have failed.",
+    "answer": "There was a drought, so the crops have failed."
+   },
+   {
+    "text": "With great difficulties he killed the tiger.",
+    "answer": "He faced great difficulties, but he killed the tiger."
+   },
+   {
+    "text": "Being beaten he began to sob.",
+    "answer": "He was beaten and he began to sob."
+   },
+   {
+    "text": "Because of his illness he cannot come to school.",
+    "answer": "He is ill, so he cannot come to school."
+   }
+  ]
+ },
+ {
+  "page": 274,
+  "lesson": "Lesson 4 · From Compound to Simple",
+  "label": "",
+  "instruction": "Turn the following into Simple Sentences.",
+  "kind": "items",
+  "source": "exercise",
+  "question_type": "short_answer",
+  "difficulty": "medium",
+  "items": [
+   {
+    "text": "The man is rich, yet he is not happy.",
+    "answer": "In spite of his riches, the man is not happy."
+   },
+   {
+    "text": "Sita brought a pen and wrote with it.",
+    "answer": "Sita brought a pen to write with."
+   },
+   {
+    "text": "The hunter saw the tiger, found a tree nearby, and climbed it up.",
+    "answer": "Seeing the tiger, the hunter climbed up a tree nearby."
+   },
+   {
+    "text": "Be attentive and your life is safe.",
+    "answer": "By being attentive you can keep your life safe."
+   },
+   {
+    "text": "Life is real, but its goal is far off.",
+    "answer": "In spite of life being real, its goal is far off."
+   },
+   {
+    "text": "Be good and you will be happy.",
+    "answer": "By being good you will be happy."
+   },
+   {
+    "text": "I ordered him to stop, but he paid no heed.",
+    "answer": "He paid no heed to my order to stop."
+   },
+   {
+    "text": "Either you must help me or I shall carry out my work alone.",
+    "answer": "Without your help I shall carry out my work alone."
+   }
+  ]
+ },
+ {
+  "page": 275,
+  "lesson": "Lesson 4 · Conversion from Simple to Complex Sentence",
+  "label": "A",
+  "instruction": "Convert the following Simple Sentences to Complex Sentences, each having a Noun clause.",
+  "kind": "items",
+  "source": "exercise",
+  "question_type": "short_answer",
+  "difficulty": "medium",
+  "items": [
+   {
+    "text": "We desire to see the bridge today.",
+    "answer": "We desire that we may see the bridge today."
+   },
+   {
+    "text": "They hoped to get the first prize.",
+    "answer": "They hoped that they would get the first prize."
+   },
+   {
+    "text": "I require your help.",
+    "answer": "I require that you should help me."
+   },
+   {
+    "text": "The boy admitted his guilt.",
+    "answer": "The boy admitted that he was guilty."
+   },
+   {
+    "text": "I have informed him of my success.",
+    "answer": "I have informed him that I have succeeded."
+   },
+   {
+    "text": "They have overheard all his remarks.",
+    "answer": "They have overheard all that he remarked."
+   },
+   {
+    "text": "He wished me to be quiet.",
+    "answer": "He wished that I should be quiet."
+   },
+   {
+    "text": "Tell the truth.",
+    "answer": "Tell what is true."
+   },
+   {
+    "text": "Our friends will hear of our success.",
+    "answer": "Our friends will hear that we have succeeded."
+   },
+   {
+    "text": "He pleaded ignorance of the matter.",
+    "answer": "He pleaded that he was ignorant of the matter."
+   }
+  ]
+ },
+ {
+  "page": 276,
+  "lesson": "Lesson 4 · Conversion from Simple to Complex Sentence",
+  "label": "B",
+  "instruction": "Convert the following simple sentences into complex ones, each containing Adjective clause :-",
+  "kind": "items",
+  "source": "exercise",
+  "question_type": "short_answer",
+  "difficulty": "medium",
+  "items": [
+   {
+    "text": "The value of sports is great.",
+    "answer": "The value which sports have is great."
+   },
+   {
+    "text": "A friend in need is a friend indeed.",
+    "answer": "A friend who helps us in need is a friend indeed."
+   },
+   {
+    "text": "I saw a wounded dog.",
+    "answer": "I saw a dog which was wounded."
+   },
+   {
+    "text": "Our teacher is a man of spotless character.",
+    "answer": "Our teacher is a man whose character is spotless."
+   },
+   {
+    "text": "He soon forgot the damage.",
+    "answer": "He soon forgot the damage that had been done."
+   },
+   {
+    "text": "He was the first boy to get this prize.",
+    "answer": "He was the first boy who got this prize."
+   },
+   {
+    "text": "Hari is a boy of responsible conduct.",
+    "answer": "Hari is a boy whose conduct is responsible."
+   },
+   {
+    "text": "He made an interesting remark.",
+    "answer": "He made a remark which was interesting."
+   },
+   {
+    "text": "I have not seen his native village.",
+    "answer": "I have not seen the village where he was born."
+   },
+   {
+    "text": "Your explanation cannot be true.",
+    "answer": "The explanation that you have given cannot be true."
+   }
+  ]
+ },
+ {
+  "page": 276,
+  "lesson": "Lesson 4 · Conversion from Simple to Complex Sentence",
+  "label": "C",
+  "instruction": "Convert the following Simple Sentences into Complex ones, each having an Adverbial clause :-",
+  "kind": "items",
+  "source": "exercise",
+  "question_type": "short_answer",
+  "difficulty": "medium",
+  "items": [
+   {
+    "text": "They came back at sunset.",
+    "answer": "They came back when the sun set."
+   },
+   {
+    "text": "We eat to live.",
+    "answer": "We eat so that we may live."
+   },
+   {
+    "text": "I waited there with a view to meeting him.",
+    "answer": "I waited there so that I might meet him."
+   },
+   {
+    "text": "Does he wish me to go?",
+    "answer": "Does he wish that I should go?"
+   },
+   {
+    "text": "Some people live only to eat.",
+    "answer": "Some people live only so that they may eat."
+   },
+   {
+    "text": "He wrote according to instruction.",
+    "answer": "He wrote as he was instructed."
+   },
+   {
+    "text": "He was too dull to understand this.",
+    "answer": "He was so dull that he could not understand this."
+   },
+   {
+    "text": "He left Calcutta after the death of his father.",
+    "answer": "He left Calcutta after his father had died."
+   },
+   {
+    "text": "Mohan is too lazy to succeed.",
+    "answer": "Mohan is so lazy that he cannot succeed."
+   },
+   {
+    "text": "In the time of Aurangzeb taxes were very heavy.",
+    "answer": "When Aurangzeb ruled, taxes were very heavy."
+   }
+  ]
+ },
+ {
+  "page": 277,
+  "lesson": "Lesson 5 · Conditional Sentences",
+  "label": "(a)",
+  "instruction": "Rewrite the following sentences (expressing condition) in as many different ways as you can :-",
+  "kind": "items",
+  "source": "exercise",
+  "question_type": "short_answer",
+  "difficulty": "medium",
+  "items": [
+   {
+    "text": "If you labour hard, you will pass.",
+    "answer": "Unless you labour hard, you will not pass. / Should you labour hard, you will pass. / Provided you labour hard, you will pass. / Labour hard and you will pass.",
+    "marks": 2
+   },
+   {
+    "text": "In case you fail, your name will be struck off the roll.",
+    "answer": "If you fail, your name will be struck off the roll. / Should you fail, your name will be struck off the roll. / Supposing you fail, your name will be struck off the roll.",
+    "marks": 2
+   },
+   {
+    "text": "He gets wet when he goes out in the rain.",
+    "answer": "If he goes out in the rain, he gets wet. / Whenever he goes out in the rain, he gets wet. / Going out in the rain, he gets wet.",
+    "marks": 2
+   },
+   {
+    "text": "He will be rewarded for doing this work.",
+    "answer": "If he does this work, he will be rewarded. / Should he do this work, he will be rewarded. / Provided he does this work, he will be rewarded.",
+    "marks": 2
+   },
+   {
+    "text": "Should you get tired of working all day, go out for a change.",
+    "answer": "If you get tired of working all day, go out for a change. / In case you get tired of working all day, go out for a change. / Supposing you get tired of working all day, go out for a change.",
+    "marks": 2
+   }
+  ]
+ },
+ {
+  "page": 278,
+  "lesson": "Lesson 5 · Ways of expressing a Concession or Contrast",
+  "label": "(b)",
+  "instruction": "Rewrite the following sentences (expressing concessions) in as many ways as you can.",
+  "kind": "items",
+  "source": "exercise",
+  "question_type": "short_answer",
+  "difficulty": "medium",
+  "items": [
+   {
+    "text": "Tall as he is, he is smart.",
+    "answer": "Though he is tall, he is smart. / He is tall, but he is smart. / In spite of being tall, he is smart.",
+    "marks": 2
+   },
+   {
+    "text": "However poor he may be, he is happy.",
+    "answer": "Though he is poor, he is happy. / Poor as he is, he is happy. / In spite of his poverty, he is happy. / He is poor, yet he is happy.",
+    "marks": 2
+   },
+   {
+    "text": "Though he is wealthy, he is not proud.",
+    "answer": "Wealthy as he is, he is not proud. / In spite of his wealth, he is not proud. / He is wealthy, but he is not proud.",
+    "marks": 2
+   },
+   {
+    "text": "Although it is raining, I am going out.",
+    "answer": "In spite of the rain, I am going out. / It is raining, yet I am going out. / Though it is raining, I am going out.",
+    "marks": 2
+   },
+   {
+    "text": "He finished first though he began late.",
+    "answer": "In spite of beginning late, he finished first. / He began late, yet he finished first. / Although he began late, he finished first.",
+    "marks": 2
+   }
+  ]
+ },
+ {
+  "page": 278,
+  "lesson": "Lesson 5 · Conversion from Compound to Complex and Simple Sentences",
+  "label": "",
+  "instruction": "Convert the following sentences into Complex and Simple ones :-",
+  "kind": "items",
+  "source": "exercise",
+  "question_type": "short_answer",
+  "difficulty": "hard",
+  "items": [
+   {
+    "text": "Hold your tongue or you will be beaten.",
+    "answer": "Complex: If you do not hold your tongue, you will be beaten. Simple: In case of not holding your tongue, you will be beaten.",
+    "marks": 2
+   },
+   {
+    "text": "His father died and he stopped his studies.",
+    "answer": "Complex: When his father died, he stopped his studies. Simple: On the death of his father, he stopped his studies.",
+    "marks": 2
+   },
+   {
+    "text": "He helped me, otherwise I would have failed.",
+    "answer": "Complex: If he had not helped me, I would have failed. Simple: But for his help, I would have failed.",
+    "marks": 2
+   },
+   {
+    "text": "They were sincere, for they did not raise any objections.",
+    "answer": "Complex: They were sincere because they did not raise any objections. Simple: Raising no objections, they proved their sincerity.",
+    "marks": 2
+   },
+   {
+    "text": "I was sick, but I passed in all subjects.",
+    "answer": "Complex: Though I was sick, I passed in all subjects. Simple: In spite of my sickness, I passed in all subjects.",
+    "marks": 2
+   }
+  ]
+ },
+ {
+  "page": 279,
+  "lesson": "Lesson 5 · Conversion from Complex to Compound",
+  "label": "",
+  "instruction": "Convert the following Complex sentences into Compound ones :-",
+  "kind": "items",
+  "source": "exercise",
+  "question_type": "short_answer",
+  "difficulty": "medium",
+  "items": [
+   {
+    "text": "If he tries he will succeed.",
+    "answer": "Let him try and he will succeed."
+   },
+   {
+    "text": "He climbed up a tree as soon as he saw the bear.",
+    "answer": "He saw the bear and at once climbed up a tree."
+   },
+   {
+    "text": "If he sells his house he will get a handsome amount.",
+    "answer": "Let him sell his house and he will get a handsome amount."
+   },
+   {
+    "text": "As I am sure to fail I shall not appear at the examination this year.",
+    "answer": "I am sure to fail, therefore I shall not appear at the examination this year."
+   },
+   {
+    "text": "You cannot go there unless I permit you.",
+    "answer": "You must have my permission, otherwise you cannot go there."
+   }
+  ]
+ },
+ {
+  "page": 281,
+  "lesson": "Miscellaneous Exercises",
+  "label": "",
+  "instruction": "Transform the following as directed within brackets :-",
+  "kind": "items",
+  "source": "exercise",
+  "question_type": "short_answer",
+  "difficulty": "hard",
+  "items": [
+   {
+    "text": "The man stole my book (use 'rob')",
+    "answer": "The man robbed me of my book."
+   },
+   {
+    "text": "They came out as soon as they heard the cry (make the second clause a negative one).",
+    "answer": "They had no sooner heard the cry than they came out."
+   },
+   {
+    "text": "Every boy present saw the Prime Minister (use 'but' as a relative pronoun).",
+    "answer": "There was no boy present but saw the Prime Minister."
+   },
+   {
+    "text": "He could not but buy the book (use 'help').",
+    "answer": "He could not help buying the book."
+   },
+   {
+    "text": "He is unknown to me (use 'acquainted' for 'known').",
+    "answer": "I am not acquainted with him."
+   },
+   {
+    "text": "They had to eat bread and butter (change the voice).",
+    "answer": "Bread and butter had to be eaten by them."
+   },
+   {
+    "text": "Everyone would run from a lion (make it interrogative).",
+    "answer": "Who would not run from a lion?"
+   },
+   {
+    "text": "God helps the weak (make it interrogative).",
+    "answer": "Does God not help the weak?"
+   },
+   {
+    "text": "The teacher taught me to speak English (change the voice).",
+    "answer": "I was taught by the teacher to speak English."
+   },
+   {
+    "text": "He was chosen their leader (change the voice).",
+    "answer": "They chose him their leader."
+   },
+   {
+    "text": "He tried every plan (make it negative).",
+    "answer": "He left no plan untried."
+   },
+   {
+    "text": "It is a great problem (change into an Exclamatory sentence).",
+    "answer": "What a great problem it is!"
+   },
+   {
+    "text": "If I could only see him once (change into Assertive sentence).",
+    "answer": "I wish I could see him once."
+   },
+   {
+    "text": "Pandit Jawaharlal Nehru was one of the greatest political leaders of the world (change the degree of the adjective into comparative and positive).",
+    "answer": "Comparative: Pandit Jawaharlal Nehru was greater than most other political leaders of the world. Positive: Very few political leaders of the world were as great as Pandit Jawaharlal Nehru.",
+    "marks": 2
+   },
+   {
+    "text": "He has none here to help him (use introductory 'there').",
+    "answer": "There is none here to help him."
+   },
+   {
+    "text": "Hardly had I reached when the voice ceased (change the principal clause into subordinate clause).",
+    "answer": "The voice ceased as soon as I reached."
+   },
+   {
+    "text": "The boy is familiar to me (use noun form of 'familiar').",
+    "answer": "I have familiarity with the boy."
+   },
+   {
+    "text": "He gave me many books; besides this, he promised to buy me a watch (use not only but also).",
+    "answer": "He not only gave me many books but also promised to buy me a watch."
+   },
+   {
+    "text": "His sole income is what he earns by his pen (make the principal clause negative).",
+    "answer": "He has no income except what he earns by his pen."
+   },
+   {
+    "text": "The early riser is happy (use early as an Adverb).",
+    "answer": "He who rises early is happy."
+   },
+   {
+    "text": "I went there ‘according to your advice’ (use clause for the quoted phrase).",
+    "answer": "I went there as you advised me."
+   },
+   {
+    "text": "‘As soon as he arrived’ he got the thing (use phrase for the quoted clause).",
+    "answer": "On his arrival he got the thing."
+   },
+   {
+    "text": "He ‘expelled’ the boy (use a group verb for the quoted word).",
+    "answer": "He turned the boy out."
+   },
+   {
+    "text": "He ‘founded’ a school (use a group verb for the quoted word).",
+    "answer": "He set up a school."
+   }
+  ]
+ }
+]

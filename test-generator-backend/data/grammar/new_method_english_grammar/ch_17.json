@@ -1,0 +1,73 @@
+{
+ "book": "new_method_english_grammar",
+ "book_title": "A New Method English Grammar (Class IX & X)",
+ "chapter_number": 17,
+ "chapter": "Punctuation",
+ "pages": [
+  282,
+  289
+ ],
+ "source_pdf": "99f182ee-English_A New Method English Grammar_Hindi_Class IX-X.pdf",
+ "exercises": [
+  {
+   "page": 288,
+   "lesson": "Punctuation",
+   "label": "",
+   "instruction": "Punctuate the following Sentences using capital letters where necessary :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "long_answer",
+   "difficulty": "hard",
+   "items": [
+    {
+     "text": "The robber said to alexander i am thy captive i must therefore hear what you are pleased to say and endure what you are pleased to inflict but my soul is unconquered and if i reply at all to the reproahces i will reply to thee like a free man.",
+     "options": [],
+     "answer": "The robber said to Alexander, \"I am thy captive; I must, therefore, hear what you are pleased to say and endure what you are pleased to inflict; but my soul is unconquered, and if I reply at all to the reproaches, I will reply to thee like a free man.\"",
+     "marks": 2
+    },
+    {
+     "text": "in every way the tried to trap jean d'arc but she was unafraid if you kill me she cried i will say no other thing and if i were in the fire i would say no more and till death i will hold that what i have said is truth.",
+     "options": [],
+     "answer": "In every way they tried to trap Joan of Arc, but she was unafraid. \"If you kill me,\" she cried, \"I will say no other thing; and if I were in the fire, I would say no more; and till death, I will hold that what I have said is truth.\"",
+     "marks": 2
+    },
+    {
+     "text": "i prayed to god but was light headed and when i was not i was so ignorant that i knew not what to say only i lay and cried lord look upon me lord pity me lord have mercy upon me i suppose i did nothing else for two or three hours till the fit wearing off i fell asleep and did not awake till far in the night.",
+     "options": [],
+     "answer": "I prayed to God, but was light-headed; and when I was not, I was so ignorant that I knew not what to say; only I lay and cried, \"Lord, look upon me! Lord, pity me! Lord, have mercy upon me!\" I suppose I did nothing else for two or three hours, till, the fit wearing off, I fell asleep, and did not awake till far in the night.",
+     "marks": 2
+    },
+    {
+     "text": "the aslp discussed the current situation in the state for several hours it also reportedly decided to call on the congress workers to mobilise public opinion against the proposed railway strike some congress mla's it is learnt will meet the n.f. railway employee union leaders to persuade them not to othink in terms of strike now.",
+     "options": [],
+     "answer": "The ASLP discussed the current situation in the state for several hours. It also reportedly decided to call on the Congress workers to mobilise public opinion against the proposed railway strike. Some Congress MLAs, it is learnt, will meet the N.F. Railway employee union leaders to persuade them not to think in terms of strike now.",
+     "marks": 2
+    },
+    {
+     "text": "addressing the third annual session of the ruling united democratic front here yesterday, sri vijol said the policy of the government was to ensure equality of opportunity social justice and a clean and efficient administration.",
+     "options": [],
+     "answer": "Addressing the third annual session of the ruling United Democratic Front here yesterday, Sri Vijol said the policy of the government was to ensure equality of opportunity, social justice, and a clean and efficient administration.",
+     "marks": 2
+    },
+    {
+     "text": "princess he said i am a kings son a wicked fairy changed me into a frog she said that i should be a frog for ever unless a kings daughter would let me eat from her golden plate be my playmate and love me you have done all this my princess the wicked fairys charm is broken aftr this the frog was changed into a prince.",
+     "options": [],
+     "answer": "\"Princess,\" he said, \"I am a king's son. A wicked fairy changed me into a frog. She said that I should be a frog for ever, unless a king's daughter would let me eat from her golden plate, be my playmate, and love me. You have done all this, my princess. The wicked fairy's charm is broken.\" After this, the frog was changed into a prince.",
+     "marks": 2
+    },
+    {
+     "text": "father she-said i can explain matters i asked the cook to leave out all the salt you see father gold and precious stones are things which can be dispensed with but without salt food becomes insipid i love you more than salt for without you life to me would be dull and dreary indeed.",
+     "options": [],
+     "answer": "\"Father,\" she said, \"I can explain matters. I asked the cook to leave out all the salt. You see, Father, gold and precious stones are things which can be dispensed with; but without salt, food becomes insipid. I love you more than salt; for without you, life to me would be dull and dreary indeed.\"",
+     "marks": 2
+    },
+    {
+     "text": "the duke said to shylok how can you hope for the mercy of god if you show mercy to none shylok replied what judgement of god shall i fear having done no wrong you have your slaves shall i say to you let them be free you will answer the slaves are hours so do i answer you the proud of flesh is mine and i will have it.",
+     "options": [],
+     "answer": "The Duke said to Shylock, \"How can you hope for the mercy of God, if you show mercy to none?\" Shylock replied, \"What judgement of God shall I fear, having done no wrong? You have your slaves; shall I say to you, 'Let them be free'? You will answer, 'The slaves are ours.' So do I answer you: the pound of flesh is mine, and I will have it.\"",
+     "marks": 2
+    }
+   ]
+  }
+ ]
+}

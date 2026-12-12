@@ -1,0 +1,94 @@
+# Ch 22 Substitution of Single Words (one-word substitution), printed p338-342. "phrase | word"
+@meta {"lesson": "Part I · Substitution of Single Words", "instruction": "Give one word for the following.", "difficulty": "easy"}
+@page 338
+Having a double meaning | Ambiguous (दोहरे अर्थ का)
+One who plays for pleasure | Amateur (शौकिया खिलाड़ी); Opp. Professional (पेशेवर)
+Without the name of the writer | Anonymous (बेनामी)
+Loud enough to be heard | Audible (श्रुतिगोचर); Opp. Inaudible
+One's life-story written by one's own self | Autobiography (आत्मजीवनी)
+Land that does not grow anything | Barren (बंजर); Opp. Fertile
+One who breaks into a house to steal | Burglar (चोर)
+@page 339
+One who is one hundred years old | Centenarian (शतजीवी)
+One who lives at the same time | Contemporary (समसामयिक)
+Worthy of being believed | Credible (विश्वासयोग्य); Opp. Incredible
+Government through elected representatives | Democracy (गणतंत्र)
+Inhabitants of Holland | The Dutch (हालैण्ड के निवासी)
+Fit to be chosen | Eligible (निर्वाचनयोग्य); Opp. Ineligible
+Inhabitants of Greenland | The Eskimos
+One who wastes money for luxury | Extravagant (अमितव्ययी)
+One who is difficult to please | Fastidious
+That which ends in death | Fatal, Mortal (मारात्मक)
+An estate free of rent | Freehold (निष्कर सम्पत्ति)
+Unexpected good fortune | Godsend, windfall (देवानुग्रह)
+Without payment | Gratis (बिना मूल्य)
+A house visited by ghosts | Haunted (भूत का मकान)
+A day of rest from labour | Holiday (छुट्टी का दिन)
+A post for which no salary is paid | Honorary (अवैतनिक)
+Without life | Inanimate (अचेतन)
+According to law | Legal (वैद्य, जायज); Opp. Illegal (नाजायज, अवैद्य)
+Not knowing the alphabet | Illiterate (निरक्षर); Opp. Literate
+That which cannot be consumed by fire | Incombustible (अदाह्य)
+Bad beyond correction or reform | Incorrigible (असंशोधनीय)
+That which cannot be avoided | Inevitable (अवश्यम्भावी)
+@page 340
+That which cannot be explained | Inexplicable (जिसका स्पष्टीकरण न दिया जा सके)
+That which can be understood | Intelligible (बोधगम्य)
+One who is unable to pay debts | Insolvent (दिवालिया)
+One who saves money by starving one's own self | Miser (कृपण)
+Written by hand | Manuscript (हस्तलिपि)
+A place where historical relics are kept | Museum (अजायबघर)
+One who looks at the bright side of things | Optimist (आशावादी)
+One who looks at the dark side of things | Pessimist (निराशावादी)
+A place of good climate for the sick | Sanatorium (रोगियों का आवासगृह)
+Born after father's death | Posthumous (पिता की मृत्यु के बाद जन्म)
+One who holds shares in a company | Shareholder (साझेदार)
+At the same time | Simultaneously (एकसाथ)
+The murder of one's own self | Suicide (आत्महत्या)
+Of one opinion, e.g. They were of one opinion in the matter. | Unanimous (एकमत)
+A place where birds and beasts are kept for the public to see | Zoo (पशुशाला)
+@meta {"lesson": "Part II · Substitution of a single word for a group of words", "instruction": "Give one word for the following.", "difficulty": "easy"}
+@page 341
+A man who makes and sells bread | Baker
+A man who kills animals and sells their flesh | Butcher
+A man who makes or mends shoes | Cobbler
+A man who makes tables, benches, chairs etc. of wood | Carpenter
+A man who herds cows and buffaloes | Cowherd
+A man who performs operations | Surgeon
+A man who makes and sells sweetmeats | Confectioner
+A man who is voted to the chair | Chairman
+A man who appears at the examination | Examinee
+A man who speaks about the future | Foreteller
+A man who tells fortunes of others | Fortune-teller
+A man who makes ornaments etc. out of gold | Goldsmith
+A man who deals in spices, dry fruits, domestic stores etc. | Grocer
+A man who deals in vegetables | Green-grocer
+A man who entertains a guest | Host
+A man who deals in jewels | Jeweller
+A man who produces finished goods | Manufacturer
+A man who writes novels | Novelist
+A man who is expert in delivering lectures | Orator
+A man who cures sick people by prescribing medicines | Physician
+A man who teaches in the college | Professor
+A man who is the in-charge of the post office | Postmaster
+A man who paints pictures etc. | Painter
+A man who drives aeroplanes | Pilot
+@page 342
+A man who presides over a meeting | President
+A man who is the head of the college | Principal
+A man who conducts the business of the parliament or any state legislature | Speaker
+A man who is an expert in science | Scientist
+A man who deals in stationery | Stationer
+A man who travels from country to country | Tourist
+A man who sews clothes of different styles | Tailor
+A man who lends money at a very high rate of interest | Usurer
+A man who does not have a fixed place of dwelling | Nomad
+A man who gives dramatic performances | Actor
+A man who prepares accounts in books and firms | Accountant
+A man who examines the correctness of the accounts | Auditor
+A man who cultivates land | Farmer
+A man who sells articles from house to house | Hawker
+A man who prepares news items etc. for a newspaper or magazine | Editor
+A man who writes essays | Essayist
+A man who prepares and sells drugs | Chemist, Druggist
+A man who sells books and exercise books for students | Book-seller

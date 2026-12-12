@@ -1,0 +1,361 @@
+{
+ "book": "new_method_english_grammar",
+ "book_title": "A New Method English Grammar (Class IX & X)",
+ "chapter_number": 23,
+ "chapter": "Diminutives",
+ "pages": [
+  343,
+  344
+ ],
+ "source_pdf": "read by hand (Claude) + Gemini windows",
+ "exercises": [
+  {
+   "page": 343,
+   "label": "",
+   "kind": "items",
+   "source": "word_list",
+   "question_type": "short_answer",
+   "difficulty": "easy",
+   "lesson": "List of Diminutives",
+   "instruction": "Write the diminutive of the following noun.",
+   "items": [
+    {
+     "text": "Arm",
+     "options": [],
+     "answer": "Armlet (बाजूबन्द)",
+     "marks": 1
+    },
+    {
+     "text": "Art",
+     "options": [],
+     "answer": "Article (लेख)",
+     "marks": 1
+    },
+    {
+     "text": "Book",
+     "options": [],
+     "answer": "Booklet (पुस्तिका)",
+     "marks": 1
+    },
+    {
+     "text": "Babe",
+     "options": [],
+     "answer": "Baby (बच्चा)",
+     "marks": 1
+    },
+    {
+     "text": "Cat",
+     "options": [],
+     "answer": "Kitten (बिल्ली का बच्चा)",
+     "marks": 1
+    },
+    {
+     "text": "Dear",
+     "options": [],
+     "answer": "Darling (प्रियतम)",
+     "marks": 1
+    },
+    {
+     "text": "Duck",
+     "options": [],
+     "answer": "Duckling (हंस का बच्चा)",
+     "marks": 1
+    },
+    {
+     "text": "Eagle",
+     "options": [],
+     "answer": "Eaglet (गरुड़-शिशु)",
+     "marks": 1
+    },
+    {
+     "text": "Eye",
+     "options": [],
+     "answer": "Eyelet (छोटा छिद्र)",
+     "marks": 1
+    },
+    {
+     "text": "Goose",
+     "options": [],
+     "answer": "Gosling (राजहंस का बच्चा)",
+     "marks": 1
+    },
+    {
+     "text": "Hill",
+     "options": [],
+     "answer": "Hillock (छोटा पहाड़)",
+     "marks": 1
+    },
+    {
+     "text": "Home",
+     "options": [],
+     "answer": "Hamlet (छोटा गाँव)",
+     "marks": 1
+    },
+    {
+     "text": "Lamb",
+     "options": [],
+     "answer": "Lambkin (भेंड़ का बच्चा)",
+     "marks": 1
+    },
+    {
+     "text": "Leaf",
+     "options": [],
+     "answer": "Leaflet (पुस्तिका)",
+     "marks": 1
+    },
+    {
+     "text": "Maid",
+     "options": [],
+     "answer": "Maiden (कुमारी)",
+     "marks": 1
+    },
+    {
+     "text": "Mouth",
+     "options": [],
+     "answer": "Muzzle (बंदूक की नली)",
+     "marks": 1
+    },
+    {
+     "text": "Nose",
+     "options": [],
+     "answer": "Nozzle (नलमुख)",
+     "marks": 1
+    },
+    {
+     "text": "Nurse",
+     "options": [],
+     "answer": "Nursling (दूधपीता बच्चा)",
+     "marks": 1
+    },
+    {
+     "text": "Part",
+     "options": [],
+     "answer": "Particle (कण)",
+     "marks": 1
+    },
+    {
+     "text": "Poet",
+     "options": [],
+     "answer": "Poetaster (छोटा कवि)",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 344,
+   "label": "",
+   "kind": "items",
+   "source": "word_list",
+   "question_type": "short_answer",
+   "difficulty": "easy",
+   "lesson": "List of Diminutives",
+   "instruction": "Write the diminutive of the following noun.",
+   "items": [
+    {
+     "text": "Ring",
+     "options": [],
+     "answer": "Ringlet (छोटी अँगूठी)",
+     "marks": 1
+    },
+    {
+     "text": "Rose",
+     "options": [],
+     "answer": "Rosette (कृत्रिम गुलाब)",
+     "marks": 1
+    },
+    {
+     "text": "River",
+     "options": [],
+     "answer": "Rivulet (छोटी नदी)",
+     "marks": 1
+    },
+    {
+     "text": "Scythe",
+     "options": [],
+     "answer": "Sickle (हसिया)",
+     "marks": 1
+    },
+    {
+     "text": "Seat",
+     "options": [],
+     "answer": "Saddle (घोड़े की जीन)",
+     "marks": 1
+    },
+    {
+     "text": "Seed",
+     "options": [],
+     "answer": "Seedling (वृक्ष की कलम)",
+     "marks": 1
+    },
+    {
+     "text": "Shade",
+     "options": [],
+     "answer": "Shadow (छाया)",
+     "marks": 1
+    },
+    {
+     "text": "Sign",
+     "options": [],
+     "answer": "Signet (नाम की मोहर)",
+     "marks": 1
+    },
+    {
+     "text": "Song",
+     "options": [],
+     "answer": "Sonnet (चतुर्दशपदी कविता)",
+     "marks": 1
+    },
+    {
+     "text": "Star",
+     "options": [],
+     "answer": "Asterisk (तारा चिन्ह)",
+     "marks": 1
+    },
+    {
+     "text": "Statue",
+     "options": [],
+     "answer": "Statuette (छोटी मूर्ति)",
+     "marks": 1
+    },
+    {
+     "text": "Story",
+     "options": [],
+     "answer": "Storyette (छोटी कहानी)",
+     "marks": 1
+    },
+    {
+     "text": "Stream",
+     "options": [],
+     "answer": "Streamlet (छोटी नदी)",
+     "marks": 1
+    },
+    {
+     "text": "Table",
+     "options": [],
+     "answer": "Tablet (गोली)",
+     "marks": 1
+    },
+    {
+     "text": "Top",
+     "options": [],
+     "answer": "Tip (अँगूली का अग्रभाग)",
+     "marks": 1
+    },
+    {
+     "text": "Tower",
+     "options": [],
+     "answer": "Turret (छोटा बुर्ज)",
+     "marks": 1
+    },
+    {
+     "text": "Weak",
+     "options": [],
+     "answer": "Weakling (दुर्बल)",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 344,
+   "lesson": "Exercises",
+   "label": "",
+   "instruction": "Make sentences with the following :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "short_answer",
+   "difficulty": "easy",
+   "items": [
+    {
+     "text": "streamlet",
+     "answer": "Sample: A small streamlet flows behind our village.",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "tablet",
+     "answer": "Sample: The doctor asked him to take one tablet after every meal.",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "tip",
+     "answer": "Sample: The answer was on the tip of my tongue.",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "asterisk",
+     "answer": "Sample: Put an asterisk against the important questions.",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "sickle",
+     "answer": "Sample: The farmer cut the crop with a sickle.",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "eyelet",
+     "answer": "Sample: Pass the lace through each eyelet of the shoe.",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "hillock",
+     "answer": "Sample: The children climbed the hillock behind the school.",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "lambkin",
+     "answer": "Sample: The lambkin followed its mother everywhere.",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "leaflet",
+     "answer": "Sample: A leaflet about the health camp was given to every family.",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "booklet",
+     "answer": "Sample: Read the rules printed in this booklet.",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "maiden",
+     "answer": "Sample: The young maiden sang a sweet song.",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "nozzle",
+     "answer": "Sample: Water came out of the nozzle of the pipe with great force.",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "turret",
+     "answer": "Sample: A flag was flying on the turret of the old fort.",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "saddle",
+     "answer": "Sample: He put the saddle on the horse and rode away.",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "particle",
+     "answer": "Sample: There is not a particle of truth in his story.",
+     "options": [],
+     "marks": 1
+    }
+   ]
+  }
+ ]
+}

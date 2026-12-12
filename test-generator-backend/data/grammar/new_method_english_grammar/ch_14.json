@@ -1,0 +1,3841 @@
+{
+ "book": "new_method_english_grammar",
+ "book_title": "A New Method English Grammar (Class IX & X)",
+ "chapter_number": 14,
+ "chapter": "Prepositions",
+ "pages": [
+  214,
+  241
+ ],
+ "source_pdf": "read by hand (Claude) + Gemini windows",
+ "exercises": [
+  {
+   "page": 217,
+   "lesson": "Lesson 1 · Position of Prepositions",
+   "label": "",
+   "instruction": "Fill up the blanks with suitable Prepositions or Adverbial particles:-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "fillblank",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "I always get ____ 5 O'clock ____ the morning.",
+     "options": [],
+     "answer": "at, in",
+     "marks": 1
+    },
+    {
+     "text": "The ship will go ____ in no time.",
+     "options": [],
+     "answer": "off",
+     "marks": 1
+    },
+    {
+     "text": "We are fed ____ kind ____ work.",
+     "options": [],
+     "answer": "up with, of",
+     "marks": 1
+    },
+    {
+     "text": "They were ____ peace ____ their neighbours.",
+     "options": [],
+     "answer": "at, with",
+     "marks": 1
+    },
+    {
+     "text": "My clock has run ____ because I forgot to wind it ____.",
+     "options": [],
+     "answer": "down, up",
+     "marks": 1
+    },
+    {
+     "text": "Had you been here the day ____ yesterday?",
+     "options": [],
+     "answer": "before",
+     "marks": 1
+    },
+    {
+     "text": "I have not seen this day even once ____.",
+     "options": [],
+     "answer": "since",
+     "marks": 1
+    },
+    {
+     "text": "The barbarians fell ____ us from ____.",
+     "options": [],
+     "answer": "upon, behind",
+     "marks": 1
+    },
+    {
+     "text": "The book is ____ me.",
+     "options": [],
+     "answer": "for",
+     "marks": 1
+    },
+    {
+     "text": "Pass ____ your car please!",
+     "options": [],
+     "answer": "on",
+     "marks": 1
+    },
+    {
+     "text": "This pole differs ____ that ____ length ____ six inches.",
+     "options": [],
+     "answer": "from, in, by",
+     "marks": 1
+    },
+    {
+     "text": "Put the cap ____ the table and hurry ____!",
+     "options": [],
+     "answer": "on, up",
+     "marks": 1
+    },
+    {
+     "text": "I have told you to look ____ the word in the dictionary, but you are looking ____ in the sky.",
+     "options": [],
+     "answer": "up, up",
+     "marks": 1
+    },
+    {
+     "text": "Why did you not tell me so ____?",
+     "options": [],
+     "answer": "before",
+     "marks": 1
+    },
+    {
+     "text": "The bridge is five miles ____ from here.",
+     "options": [],
+     "answer": "away",
+     "marks": 1
+    },
+    {
+     "text": "I have been ill ____ two days but hope to be better ____ tomorrow.",
+     "options": [],
+     "answer": "for, by",
+     "marks": 1
+    },
+    {
+     "text": "The players have not yet turned ____ to the playground.",
+     "options": [],
+     "answer": "up",
+     "marks": 1
+    },
+    {
+     "text": "If you don't want to sleep here ____ the dark, you had better put the light ____.",
+     "options": [],
+     "answer": "in, out",
+     "marks": 1
+    },
+    {
+     "text": "Having disposed ____ his furniture he went ____ at once.",
+     "options": [],
+     "answer": "of, away",
+     "marks": 1
+    },
+    {
+     "text": "I am bent ____ attending the meeting but they are preventing me ____ doing so.",
+     "options": [],
+     "answer": "on, from",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 220,
+   "lesson": "Lesson 2 · Forms of Prepositional objects",
+   "label": "",
+   "instruction": "Fill up the blanks in the following with suitable Prepositions or Adverbial Particles :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "fillblank",
+   "difficulty": "hard",
+   "items": [
+    {
+     "text": "You can always look ____ me ____ help, for I look ____ you as my younger brother.",
+     "options": [],
+     "answer": "to, for, upon",
+     "marks": 1
+    },
+    {
+     "text": "Look ____, there is a car coming.",
+     "options": [],
+     "answer": "out",
+     "marks": 1
+    },
+    {
+     "text": "I looked ____ and found that he was looking ____ the picture ____ the wall.",
+     "options": [],
+     "answer": "back, at, on",
+     "marks": 1
+    },
+    {
+     "text": "The boy takes ____ his father, but he should not take ____ the bad habits ____ his father.",
+     "options": [],
+     "answer": "after, up, of",
+     "marks": 1
+    },
+    {
+     "text": "He succeeded ____ our hopes, was there anything ____?",
+     "options": [],
+     "answer": "beyond, else",
+     "marks": 1
+    },
+    {
+     "text": "There is a bridge ____ the river Brahmaputra.",
+     "options": [],
+     "answer": "across",
+     "marks": 1
+    },
+    {
+     "text": "The river is half a kilometre ____.",
+     "options": [],
+     "answer": "away",
+     "marks": 1
+    },
+    {
+     "text": "Come ____ and see me some time.",
+     "options": [],
+     "answer": "along",
+     "marks": 1
+    },
+    {
+     "text": "My bed-room is just ____ from here.",
+     "options": [],
+     "answer": "across",
+     "marks": 1
+    },
+    {
+     "text": "When I was passing ____ the house a voice from ____ shouted a welcome.",
+     "options": [],
+     "answer": "by, above",
+     "marks": 1
+    },
+    {
+     "text": "The train was rushing ____, and I looked ____ the window and enjoyed the scenery prevailing ____.",
+     "options": [],
+     "answer": "on, through, around",
+     "marks": 1
+    },
+    {
+     "text": "The aeroplane was soaring ____ ____.",
+     "options": [],
+     "answer": "high, up",
+     "marks": 1
+    },
+    {
+     "text": "After a while it passed ____ hills and valley ____.",
+     "options": [],
+     "answer": "over, below",
+     "marks": 1
+    },
+    {
+     "text": "The man is mad ____ riches.",
+     "options": [],
+     "answer": "after",
+     "marks": 1
+    },
+    {
+     "text": "He must be sent ____ from here otherwise people will make fun ____ him.",
+     "options": [],
+     "answer": "away, of",
+     "marks": 1
+    },
+    {
+     "text": "He made ____ with my bag.",
+     "options": [],
+     "answer": "off",
+     "marks": 1
+    },
+    {
+     "text": "I am laid ____ with fever.",
+     "options": [],
+     "answer": "up",
+     "marks": 1
+    },
+    {
+     "text": "He has to keep ____ with the class.",
+     "options": [],
+     "answer": "up",
+     "marks": 1
+    },
+    {
+     "text": "The meeting broke ____ at 3 P.M.",
+     "options": [],
+     "answer": "up",
+     "marks": 1
+    },
+    {
+     "text": "Yesterday we held a meeting ____ the hall.",
+     "options": [],
+     "answer": "in",
+     "marks": 1
+    },
+    {
+     "text": "At first the President was voted ____ chair.",
+     "options": [],
+     "answer": "to",
+     "marks": 1
+    },
+    {
+     "text": "An opening song was sung ____ some boys of our school.",
+     "options": [],
+     "answer": "by",
+     "marks": 1
+    },
+    {
+     "text": "If you want to live ____ happiness, live ____ your means, for if you live ____ your means you will fall ____ debt and your life will end ____ ____ misery.",
+     "options": [],
+     "answer": "in, within, beyond, into, up, in",
+     "marks": 1
+    },
+    {
+     "text": "He has a taste ____ Mathematics, so he is very good ____ ____ it.",
+     "options": [],
+     "answer": "for, at",
+     "marks": 1
+    },
+    {
+     "text": "The accused was charge ____ the murder ____ an old man but the judge gave him the benefit ____ doubt and acquitted him ____ all charges.",
+     "options": [],
+     "answer": "with, of, of, of",
+     "marks": 1
+    },
+    {
+     "text": "Students should be regular ____ their studies.",
+     "options": [],
+     "answer": "in",
+     "marks": 1
+    },
+    {
+     "text": "They should listen attentively ____ their teachers in the class.",
+     "options": [],
+     "answer": "to",
+     "marks": 1
+    },
+    {
+     "text": "They must be very particular ____ their health ____ a good health they cannot labour hard.",
+     "options": [],
+     "answer": "about, without",
+     "marks": 1
+    },
+    {
+     "text": "They should try to give ____ evil habits and climb ____ on the ladder of progress.",
+     "options": [],
+     "answer": "up, up",
+     "marks": 1
+    },
+    {
+     "text": "His clothes were marked ____ stains.",
+     "options": [],
+     "answer": "with",
+     "marks": 1
+    },
+    {
+     "text": "You should be mindful ____ your duties and move ____ to the path of progress.",
+     "options": [],
+     "answer": "of, on",
+     "marks": 1
+    },
+    {
+     "text": "Monday comes ____ Tuesday and ____ Sunday.",
+     "options": [],
+     "answer": "before, after",
+     "marks": 1
+    },
+    {
+     "text": "The boy has carried ____ all the prizes.",
+     "options": [],
+     "answer": "off",
+     "marks": 1
+    },
+    {
+     "text": "Will you draw ____ a petition for me.",
+     "options": [],
+     "answer": "up",
+     "marks": 1
+    },
+    {
+     "text": "Whom does this belong ____ ?",
+     "options": [],
+     "answer": "to",
+     "marks": 1
+    },
+    {
+     "text": "What are they waiting ____ ?",
+     "options": [],
+     "answer": "for",
+     "marks": 1
+    },
+    {
+     "text": "Which school do you read ____ ?",
+     "options": [],
+     "answer": "in",
+     "marks": 1
+    },
+    {
+     "text": "Which pen does he write ____ ?",
+     "options": [],
+     "answer": "with",
+     "marks": 1
+    },
+    {
+     "text": "Who were they talking ____ ?",
+     "options": [],
+     "answer": "to",
+     "marks": 1
+    },
+    {
+     "text": "What are they thinking ____ ?",
+     "options": [],
+     "answer": "of",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 229,
+   "lesson": "Prepositions",
+   "label": "",
+   "instruction": "Fill up the blanks in the following with suitable prepositions :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "fillblank",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "(1) The boy is weak ____ English, but very good ____ Mathematics.",
+     "options": [],
+     "answer": "in, at",
+     "marks": 1
+    },
+    {
+     "text": "(2) I sat down ____ the table and signed a cheque ____ ten rupees.",
+     "options": [],
+     "answer": "at, for",
+     "marks": 1
+    },
+    {
+     "text": "(3) Our house is ____ the main road.",
+     "options": [],
+     "answer": "on",
+     "marks": 1
+    },
+    {
+     "text": "(4) The key is ____ the lock.",
+     "options": [],
+     "answer": "to",
+     "marks": 1
+    },
+    {
+     "text": "(5) Gauhati is a long way ____ Patna.",
+     "options": [],
+     "answer": "from",
+     "marks": 1
+    },
+    {
+     "text": "(6) The boy takes delight ____ music.",
+     "options": [],
+     "answer": "in",
+     "marks": 1
+    },
+    {
+     "text": "(7) This is quite different ____ that.",
+     "options": [],
+     "answer": "from",
+     "marks": 1
+    },
+    {
+     "text": "(8) Hydrogen combines ____ oxygen.",
+     "options": [],
+     "answer": "with",
+     "marks": 1
+    },
+    {
+     "text": "(9) Some countries exchange machinery ____ food stuff.",
+     "options": [],
+     "answer": "for",
+     "marks": 1
+    },
+    {
+     "text": "(10) Mix it ____ sugar and dissolve it ____ a glass of water.",
+     "options": [],
+     "answer": "with, in",
+     "marks": 1
+    },
+    {
+     "text": "(11) We are not interested ____ modern paintings ____ all.",
+     "options": [],
+     "answer": "in, at",
+     "marks": 1
+    },
+    {
+     "text": "(12) The house consists ____ five rooms, all leading ____ the big hall.",
+     "options": [],
+     "answer": "of, to",
+     "marks": 1
+    },
+    {
+     "text": "(13) He was ill ____ fever and has no appetite ____ food.",
+     "options": [],
+     "answer": "with, for",
+     "marks": 1
+    },
+    {
+     "text": "(14) The boy is innocent ____ the crime ____ which he was charged.",
+     "options": [],
+     "answer": "of, with",
+     "marks": 1
+    },
+    {
+     "text": "(15) He supplied us ____ food and money.",
+     "options": [],
+     "answer": "with",
+     "marks": 1
+    },
+    {
+     "text": "(16) You are ____ me ____ your conduct.",
+     "options": [],
+     "answer": "angry with, for / accountable to, for",
+     "marks": 1
+    },
+    {
+     "text": "(17) The trader deals ____ cotton goods.",
+     "options": [],
+     "answer": "in",
+     "marks": 1
+    },
+    {
+     "text": "(18) You should stand ____ your friend ____ his trouble.",
+     "options": [],
+     "answer": "by, in",
+     "marks": 1
+    },
+    {
+     "text": "(19) I have a man to look ____ the cattle.",
+     "options": [],
+     "answer": "after",
+     "marks": 1
+    },
+    {
+     "text": "(20) You should be aware ____ your defects.",
+     "options": [],
+     "answer": "of",
+     "marks": 1
+    },
+    {
+     "text": "(21) The boys were jumping ____ joy at the end of the game.",
+     "options": [],
+     "answer": "with",
+     "marks": 1
+    },
+    {
+     "text": "(22) I believe ____ your honesty and acquit you ____ the blame.",
+     "options": [],
+     "answer": "in, of",
+     "marks": 1
+    },
+    {
+     "text": "(23) Don't boast ____ your wealth and power.",
+     "options": [],
+     "answer": "of",
+     "marks": 1
+    },
+    {
+     "text": "(24) He was ____ the ship, which sank ____ the sea.",
+     "options": [],
+     "answer": "on, in",
+     "marks": 1
+    },
+    {
+     "text": "(25) The prisoners were set ____ liberty.",
+     "options": [],
+     "answer": "at",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 230,
+   "lesson": "LESSON 4 A list of the uses of appropriate Prepositions",
+   "label": "",
+   "instruction": "Give the appropriate preposition used with the following word.",
+   "kind": "items",
+   "source": "word_list",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "Abide",
+     "options": [],
+     "answer": "by (decision) / with (a person)",
+     "marks": 1
+    },
+    {
+     "text": "Ability",
+     "options": [],
+     "answer": "for (a work)",
+     "marks": 1
+    },
+    {
+     "text": "Abound",
+     "options": [],
+     "answer": "in or with (fruits, animals or riches etc.)",
+     "marks": 1
+    },
+    {
+     "text": "Absent",
+     "options": [],
+     "answer": "from (a place)",
+     "marks": 1
+    },
+    {
+     "text": "Absorbed",
+     "options": [],
+     "answer": "in (study or thinking)",
+     "marks": 1
+    },
+    {
+     "text": "Abstain",
+     "options": [],
+     "answer": "from (doing wrong)",
+     "marks": 1
+    },
+    {
+     "text": "Accede",
+     "options": [],
+     "answer": "to (a request)",
+     "marks": 1
+    },
+    {
+     "text": "Accountable",
+     "options": [],
+     "answer": "to (a person) or for (an action)",
+     "marks": 1
+    },
+    {
+     "text": "Accused",
+     "options": [],
+     "answer": "of (a crime)",
+     "marks": 1
+    },
+    {
+     "text": "Accord",
+     "options": [],
+     "answer": "to (a person) with (a thing)",
+     "marks": 1
+    },
+    {
+     "text": "Accustomed",
+     "options": [],
+     "answer": "to (a habit)",
+     "marks": 1
+    },
+    {
+     "text": "Acquainted",
+     "options": [],
+     "answer": "with (a person)",
+     "marks": 1
+    },
+    {
+     "text": "Acquit (a person)",
+     "options": [],
+     "answer": "of (a blame)",
+     "marks": 1
+    },
+    {
+     "text": "Addicted",
+     "options": [],
+     "answer": "to (drinking or gambling)",
+     "marks": 1
+    },
+    {
+     "text": "Adept",
+     "options": [],
+     "answer": "in (some habit)",
+     "marks": 1
+    },
+    {
+     "text": "Adequate",
+     "options": [],
+     "answer": "to (wants or needs)",
+     "marks": 1
+    },
+    {
+     "text": "Adhere",
+     "options": [],
+     "answer": "to (a principle or a plan)",
+     "marks": 1
+    },
+    {
+     "text": "Adjacent",
+     "options": [],
+     "answer": "to (a place)",
+     "marks": 1
+    },
+    {
+     "text": "Admit",
+     "options": [],
+     "answer": "into (school) / to (class) / of (excuse)",
+     "marks": 1
+    },
+    {
+     "text": "Advantage",
+     "options": [],
+     "answer": "over (a person) / of (circumstances)",
+     "marks": 1
+    },
+    {
+     "text": "Adverse",
+     "options": [],
+     "answer": "to (one's desire)",
+     "marks": 1
+    },
+    {
+     "text": "Affection",
+     "options": [],
+     "answer": "for (a person)",
+     "marks": 1
+    },
+    {
+     "text": "Access",
+     "options": [],
+     "answer": "to (a place or a person)",
+     "marks": 1
+    },
+    {
+     "text": "Acceptable",
+     "options": [],
+     "answer": "to (a person)",
+     "marks": 1
+    },
+    {
+     "text": "Accommodate (oneself)",
+     "options": [],
+     "answer": "to (circumstances)",
+     "marks": 1
+    },
+    {
+     "text": "Accompanied",
+     "options": [],
+     "answer": "by (a person) or with (a thing)",
+     "marks": 1
+    },
+    {
+     "text": "According",
+     "options": [],
+     "answer": "to (an opinion)",
+     "marks": 1
+    },
+    {
+     "text": "Account",
+     "options": [],
+     "answer": "for (a wrong or expenditure)",
+     "marks": 1
+    },
+    {
+     "text": "Agree",
+     "options": [],
+     "answer": "with (a person) / to (a proposal) / on (a point)",
+     "marks": 1
+    },
+    {
+     "text": "Aim",
+     "options": [],
+     "answer": "at (a mark)",
+     "marks": 1
+    },
+    {
+     "text": "Alive",
+     "options": [],
+     "answer": "to (a danger)",
+     "marks": 1
+    },
+    {
+     "text": "Alternative",
+     "options": [],
+     "answer": "to (a question)",
+     "marks": 1
+    },
+    {
+     "text": "Amazed",
+     "options": [],
+     "answer": "at (happening)",
+     "marks": 1
+    },
+    {
+     "text": "Ambition",
+     "options": [],
+     "answer": "for (fame)",
+     "marks": 1
+    },
+    {
+     "text": "Angry",
+     "options": [],
+     "answer": "with (a person) for (doing something) / at (person's conduct)",
+     "marks": 1
+    },
+    {
+     "text": "Annoyed",
+     "options": [],
+     "answer": "with (a person) for (doing something) / at (a thing)",
+     "marks": 1
+    },
+    {
+     "text": "Amused",
+     "options": [],
+     "answer": "at or by or with (a person's story)",
+     "marks": 1
+    },
+    {
+     "text": "Answer",
+     "options": [],
+     "answer": "to (a question) for behaviours)",
+     "marks": 1
+    },
+    {
+     "text": "Antidote",
+     "options": [],
+     "answer": "to (a disease)",
+     "marks": 1
+    },
+    {
+     "text": "Antipathy",
+     "options": [],
+     "answer": "to (a habit)",
+     "marks": 1
+    },
+    {
+     "text": "Anxious",
+     "options": [],
+     "answer": "for (a person) about (the result)",
+     "marks": 1
+    },
+    {
+     "text": "Apart",
+     "options": [],
+     "answer": "from (others)",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 231,
+   "label": "",
+   "kind": "items",
+   "source": "word_list",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "lesson": "LESSON 4 A list of the uses of appropriate Prepositions",
+   "instruction": "Give the appropriate preposition used with the following word.",
+   "items": [
+    {
+     "text": "Affectionate",
+     "options": [],
+     "answer": "to (a person)",
+     "marks": 1
+    },
+    {
+     "text": "Afflicted",
+     "options": [],
+     "answer": "with (sorrow or pain)",
+     "marks": 1
+    },
+    {
+     "text": "Afraid",
+     "options": [],
+     "answer": "of (danger)",
+     "marks": 1
+    },
+    {
+     "text": "Applicable",
+     "options": [],
+     "answer": "to (a case)",
+     "marks": 1
+    },
+    {
+     "text": "Apply",
+     "options": [],
+     "answer": "to (an authority) for (a post)",
+     "marks": 1
+    },
+    {
+     "text": "Appointed",
+     "options": [],
+     "answer": "to (a post)",
+     "marks": 1
+    },
+    {
+     "text": "Appropriate",
+     "options": [],
+     "answer": "to (the occasion)",
+     "marks": 1
+    },
+    {
+     "text": "Approved",
+     "options": [],
+     "answer": "of (an action)",
+     "marks": 1
+    },
+    {
+     "text": "Aptitude",
+     "options": [],
+     "answer": "for (arts)",
+     "marks": 1
+    },
+    {
+     "text": "Arrive",
+     "options": [],
+     "answer": "at (a place or a decision)",
+     "marks": 1
+    },
+    {
+     "text": "Ashamed",
+     "options": [],
+     "answer": "of (one's behaviour)",
+     "marks": 1
+    },
+    {
+     "text": "Ask (a thing)",
+     "options": [],
+     "answer": "of (a person)",
+     "marks": 1
+    },
+    {
+     "text": "Ask (a person)",
+     "options": [],
+     "answer": "for (a thing)",
+     "marks": 1
+    },
+    {
+     "text": "Assent",
+     "options": [],
+     "answer": "to (a proposal)",
+     "marks": 1
+    },
+    {
+     "text": "Assign (something)",
+     "options": [],
+     "answer": "to (a person)",
+     "marks": 1
+    },
+    {
+     "text": "Assure (one)",
+     "options": [],
+     "answer": "of (something)",
+     "marks": 1
+    },
+    {
+     "text": "Atone",
+     "options": [],
+     "answer": "for (a wrong)",
+     "marks": 1
+    },
+    {
+     "text": "Attack",
+     "options": [],
+     "answer": "on (the enemy)",
+     "marks": 1
+    },
+    {
+     "text": "Attacked",
+     "options": [],
+     "answer": "with (a disease)",
+     "marks": 1
+    },
+    {
+     "text": "Attach (something)",
+     "options": [],
+     "answer": "to (something)",
+     "marks": 1
+    },
+    {
+     "text": "Attend",
+     "options": [],
+     "answer": "to (a lecture) / on (a person)",
+     "marks": 1
+    },
+    {
+     "text": "Avail (oneself)",
+     "options": [],
+     "answer": "of (an opportunity)",
+     "marks": 1
+    },
+    {
+     "text": "Burst",
+     "options": [],
+     "answer": "upon (view) / into (tears or flame)",
+     "marks": 1
+    },
+    {
+     "text": "Busy",
+     "options": [],
+     "answer": "at (work) / with (books) / in (doing something)",
+     "marks": 1
+    },
+    {
+     "text": "Capable",
+     "options": [],
+     "answer": "of (doing something)",
+     "marks": 1
+    },
+    {
+     "text": "Capacity",
+     "options": [],
+     "answer": "for (hard work)",
+     "marks": 1
+    },
+    {
+     "text": "Care (v)",
+     "options": [],
+     "answer": "for (a person, wealth)",
+     "marks": 1
+    },
+    {
+     "text": "Appeal",
+     "options": [],
+     "answer": "to (a person) for (something) / against (wrong)",
+     "marks": 1
+    },
+    {
+     "text": "Appear",
+     "options": [],
+     "answer": "in or at (an examination)",
+     "marks": 1
+    },
+    {
+     "text": "Appetite",
+     "options": [],
+     "answer": "for (food)",
+     "marks": 1
+    },
+    {
+     "text": "Aware",
+     "options": [],
+     "answer": "of (a fact)",
+     "marks": 1
+    },
+    {
+     "text": "Bar",
+     "options": [],
+     "answer": "to (progress)",
+     "marks": 1
+    },
+    {
+     "text": "Bark",
+     "options": [],
+     "answer": "at (a person)",
+     "marks": 1
+    },
+    {
+     "text": "Based",
+     "options": [],
+     "answer": "on (facts)",
+     "marks": 1
+    },
+    {
+     "text": "Beg (a thing)",
+     "options": [],
+     "answer": "of (a person)",
+     "marks": 1
+    },
+    {
+     "text": "Beg (a person)",
+     "options": [],
+     "answer": "for (a thing)",
+     "marks": 1
+    },
+    {
+     "text": "Behave",
+     "options": [],
+     "answer": "towards (a person)",
+     "marks": 1
+    },
+    {
+     "text": "Believe",
+     "options": [],
+     "answer": "in (one's honesty)",
+     "marks": 1
+    },
+    {
+     "text": "Belong",
+     "options": [],
+     "answer": "to (a person)",
+     "marks": 1
+    },
+    {
+     "text": "Bent",
+     "options": [],
+     "answer": "on or upon (a course of action)",
+     "marks": 1
+    },
+    {
+     "text": "Bestow (a thing)",
+     "options": [],
+     "answer": "upon (a person)",
+     "marks": 1
+    },
+    {
+     "text": "Beware",
+     "options": [],
+     "answer": "of (wrong doers)",
+     "marks": 1
+    },
+    {
+     "text": "Bias",
+     "options": [],
+     "answer": "against (a person or thing)",
+     "marks": 1
+    },
+    {
+     "text": "Blind",
+     "options": [],
+     "answer": "of (an eye) / to (consequences)",
+     "marks": 1
+    },
+    {
+     "text": "Boast",
+     "options": [],
+     "answer": "of (wealth or power or success)",
+     "marks": 1
+    },
+    {
+     "text": "Born",
+     "options": [],
+     "answer": "of (parents)",
+     "marks": 1
+    },
+    {
+     "text": "Borrow",
+     "options": [],
+     "answer": "of or from (a person)",
+     "marks": 1
+    },
+    {
+     "text": "Bound",
+     "options": [],
+     "answer": "for (a place) / by (contract) / in (honour)",
+     "marks": 1
+    },
+    {
+     "text": "Brood",
+     "options": [],
+     "answer": "on or over (some troubles)",
+     "marks": 1
+    },
+    {
+     "text": "Close",
+     "options": [],
+     "answer": "to or by (a place)",
+     "marks": 1
+    },
+    {
+     "text": "Clue",
+     "options": [],
+     "answer": "to (an incident or mystery)",
+     "marks": 1
+    },
+    {
+     "text": "Coincide",
+     "options": [],
+     "answer": "with (one's desire)",
+     "marks": 1
+    },
+    {
+     "text": "Commit",
+     "options": [],
+     "answer": "to (memory)",
+     "marks": 1
+    },
+    {
+     "text": "Combine",
+     "options": [],
+     "answer": "with (a person or a matter)",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 232,
+   "label": "",
+   "kind": "items",
+   "source": "word_list",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "lesson": "LESSON 4 A list of the uses of appropriate Prepositions",
+   "instruction": "Give the appropriate preposition used with the following word.",
+   "items": [
+    {
+     "text": "Care (v)",
+     "options": [],
+     "answer": "about (the result)",
+     "marks": 1
+    },
+    {
+     "text": "Care (n)",
+     "options": [],
+     "answer": "for (a person)",
+     "marks": 1
+    },
+    {
+     "text": "(to take) care",
+     "options": [],
+     "answer": "of (one's health)",
+     "marks": 1
+    },
+    {
+     "text": "Careless",
+     "options": [],
+     "answer": "of (about) consequence",
+     "marks": 1
+    },
+    {
+     "text": "Cause",
+     "options": [],
+     "answer": "of (a preceding event)",
+     "marks": 1
+    },
+    {
+     "text": "Certain",
+     "options": [],
+     "answer": "of (a thing)",
+     "marks": 1
+    },
+    {
+     "text": "Certify",
+     "options": [],
+     "answer": "to (one's character)",
+     "marks": 1
+    },
+    {
+     "text": "Charge (v) a person",
+     "options": [],
+     "answer": "with (a fault)",
+     "marks": 1
+    },
+    {
+     "text": "Charge (n)",
+     "options": [],
+     "answer": "against (a person)",
+     "marks": 1
+    },
+    {
+     "text": "(to take) charge",
+     "options": [],
+     "answer": "of (a thing)",
+     "marks": 1
+    },
+    {
+     "text": "Catch (a person)",
+     "options": [],
+     "answer": "by (the neck)",
+     "marks": 1
+    },
+    {
+     "text": "Catch",
+     "options": [],
+     "answer": "at (advantage)",
+     "marks": 1
+    },
+    {
+     "text": "Caution",
+     "options": [],
+     "answer": "against (a danger)",
+     "marks": 1
+    },
+    {
+     "text": "Condemn",
+     "options": [],
+     "answer": "to (death) for (murder)",
+     "marks": 1
+    },
+    {
+     "text": "Condole",
+     "options": [],
+     "answer": "with (a person) for (one's loss)",
+     "marks": 1
+    },
+    {
+     "text": "Condole (a thing)",
+     "options": [],
+     "answer": "upon (a person)",
+     "marks": 1
+    },
+    {
+     "text": "Confident",
+     "options": [],
+     "answer": "of (success)",
+     "marks": 1
+    },
+    {
+     "text": "Confined",
+     "options": [],
+     "answer": "in (a room) / to (a bed)",
+     "marks": 1
+    },
+    {
+     "text": "Conform",
+     "options": [],
+     "answer": "with (a person) on (views) / to (a rule)",
+     "marks": 1
+    },
+    {
+     "text": "(In) conformity",
+     "options": [],
+     "answer": "with or to (an expression)",
+     "marks": 1
+    },
+    {
+     "text": "Congenial",
+     "options": [],
+     "answer": "to (health)",
+     "marks": 1
+    },
+    {
+     "text": "Congratulate (one)",
+     "options": [],
+     "answer": "on (one's success)",
+     "marks": 1
+    },
+    {
+     "text": "Connected",
+     "options": [],
+     "answer": "with (some business)",
+     "marks": 1
+    },
+    {
+     "text": "Consent",
+     "options": [],
+     "answer": "to (a proposal)",
+     "marks": 1
+    },
+    {
+     "text": "Consign",
+     "options": [],
+     "answer": "to (a place)",
+     "marks": 1
+    },
+    {
+     "text": "Consist",
+     "options": [],
+     "answer": "of (things) / in (causes)",
+     "marks": 1
+    },
+    {
+     "text": "Comment",
+     "options": [],
+     "answer": "on (a matter)",
+     "marks": 1
+    },
+    {
+     "text": "Common",
+     "options": [],
+     "answer": "to (both)",
+     "marks": 1
+    },
+    {
+     "text": "Communicate",
+     "options": [],
+     "answer": "with (a person) on (a thing)",
+     "marks": 1
+    },
+    {
+     "text": "Compare",
+     "options": [],
+     "answer": "with (a similar thing), e.g. Japan is compared with Great Britain. / to (a dissimilar thing), e.g. Anger is compared to fire.",
+     "marks": 1
+    },
+    {
+     "text": "Compensate (a person)",
+     "options": [],
+     "answer": "for (a loss)",
+     "marks": 1
+    },
+    {
+     "text": "Competent",
+     "options": [],
+     "answer": "for (a job)",
+     "marks": 1
+    },
+    {
+     "text": "Compete",
+     "options": [],
+     "answer": "with (a person) for (a thing)",
+     "marks": 1
+    },
+    {
+     "text": "Complain",
+     "options": [],
+     "answer": "against (a person) about (a thing)",
+     "marks": 1
+    },
+    {
+     "text": "Comply",
+     "options": [],
+     "answer": "with (one's request)",
+     "marks": 1
+    },
+    {
+     "text": "Composed",
+     "options": [],
+     "answer": "of (a thing)",
+     "marks": 1
+    },
+    {
+     "text": "Concerned",
+     "options": [],
+     "answer": "about, at (a happening) / for (one's welfare)",
+     "marks": 1
+    },
+    {
+     "text": "Contrary",
+     "options": [],
+     "answer": "to (an advice or rule)",
+     "marks": 1
+    },
+    {
+     "text": "Contrast",
+     "options": [],
+     "answer": "to (this or that)",
+     "marks": 1
+    },
+    {
+     "text": "Contribute",
+     "options": [],
+     "answer": "to (a fund)",
+     "marks": 1
+    },
+    {
+     "text": "Control (n)",
+     "options": [],
+     "answer": "over (a person)",
+     "marks": 1
+    },
+    {
+     "text": "Convicted",
+     "options": [],
+     "answer": "of (a crime) / of (one's error or honesty)",
+     "marks": 1
+    },
+    {
+     "text": "Cope",
+     "options": [],
+     "answer": "with (a person or circumstances)",
+     "marks": 1
+    },
+    {
+     "text": "Correspond",
+     "options": [],
+     "answer": "with (a person) about (a thing)",
+     "marks": 1
+    },
+    {
+     "text": "Count",
+     "options": [],
+     "answer": "on or upon (one's help) / for (nothing)",
+     "marks": 1
+    },
+    {
+     "text": "Crave",
+     "options": [],
+     "answer": "for or after (riches)",
+     "marks": 1
+    },
+    {
+     "text": "Crowned",
+     "options": [],
+     "answer": "with (success)",
+     "marks": 1
+    },
+    {
+     "text": "Deaf",
+     "options": [],
+     "answer": "to (a request)",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 233,
+   "label": "",
+   "kind": "items",
+   "source": "word_list",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "lesson": "LESSON 4 A list of the uses of appropriate Prepositions",
+   "instruction": "Give the appropriate preposition used with the following word.",
+   "items": [
+    {
+     "text": "Conspire",
+     "options": [],
+     "answer": "against (the government)",
+     "marks": 1
+    },
+    {
+     "text": "Consistent",
+     "options": [],
+     "answer": "with (an action)",
+     "marks": 1
+    },
+    {
+     "text": "Contemporary",
+     "options": [],
+     "answer": "with (a person)",
+     "marks": 1
+    },
+    {
+     "text": "Contented",
+     "options": [],
+     "answer": "with (one's lot)",
+     "marks": 1
+    },
+    {
+     "text": "Depend",
+     "options": [],
+     "answer": "on (upon) something or someone",
+     "marks": 1
+    },
+    {
+     "text": "Dependent",
+     "options": [],
+     "answer": "on (some one)",
+     "marks": 1
+    },
+    {
+     "text": "Deprive (a person)",
+     "options": [],
+     "answer": "of (a thing)",
+     "marks": 1
+    },
+    {
+     "text": "Desire",
+     "options": [],
+     "answer": "for (something)",
+     "marks": 1
+    },
+    {
+     "text": "Desirous",
+     "options": [],
+     "answer": "of (fame or wealth)",
+     "marks": 1
+    },
+    {
+     "text": "Desist",
+     "options": [],
+     "answer": "from (doing something)",
+     "marks": 1
+    },
+    {
+     "text": "Despair",
+     "options": [],
+     "answer": "of (success)",
+     "marks": 1
+    },
+    {
+     "text": "Destitute",
+     "options": [],
+     "answer": "of (help or friend)",
+     "marks": 1
+    },
+    {
+     "text": "Detrimental",
+     "options": [],
+     "answer": "to (one's interest)",
+     "marks": 1
+    },
+    {
+     "text": "Devoid",
+     "options": [],
+     "answer": "of (sense)",
+     "marks": 1
+    },
+    {
+     "text": "Die",
+     "options": [],
+     "answer": "of (disease) / by (poison or violence) / for (a cause) / from (an effect)",
+     "marks": 1
+    },
+    {
+     "text": "Differ",
+     "options": [],
+     "answer": "from (a thing) / with (a person) on (a point)",
+     "marks": 1
+    },
+    {
+     "text": "Difference",
+     "options": [],
+     "answer": "between (two things)",
+     "marks": 1
+    },
+    {
+     "text": "Dispense (one)",
+     "options": [],
+     "answer": "with (one's services)",
+     "marks": 1
+    },
+    {
+     "text": "Displeased",
+     "options": [],
+     "answer": "with (a person) at (his conduct)",
+     "marks": 1
+    },
+    {
+     "text": "Dispose",
+     "options": [],
+     "answer": "of (property)",
+     "marks": 1
+    },
+    {
+     "text": "Entrust (a person)",
+     "options": [],
+     "answer": "with (a task)",
+     "marks": 1
+    },
+    {
+     "text": "Envy",
+     "options": [],
+     "answer": "at (one's success)",
+     "marks": 1
+    },
+    {
+     "text": "Envious",
+     "options": [],
+     "answer": "of (one's wealth or position)",
+     "marks": 1
+    },
+    {
+     "text": "Deal",
+     "options": [],
+     "answer": "with (a person) / in (articles)",
+     "marks": 1
+    },
+    {
+     "text": "Debar (one)",
+     "options": [],
+     "answer": "from (doing something)",
+     "marks": 1
+    },
+    {
+     "text": "Dedicated",
+     "options": [],
+     "answer": "to (service)",
+     "marks": 1
+    },
+    {
+     "text": "Delight",
+     "options": [],
+     "answer": "in (study)",
+     "marks": 1
+    },
+    {
+     "text": "Delighted",
+     "options": [],
+     "answer": "with (pleasure or attainment)",
+     "marks": 1
+    },
+    {
+     "text": "Demand (a thing)",
+     "options": [],
+     "answer": "of (a person)",
+     "marks": 1
+    },
+    {
+     "text": "Demand",
+     "options": [],
+     "answer": "for (a thing)",
+     "marks": 1
+    },
+    {
+     "text": "Dispute",
+     "options": [],
+     "answer": "with (a person)",
+     "marks": 1
+    },
+    {
+     "text": "Dissuade (one)",
+     "options": [],
+     "answer": "from (doing something)",
+     "marks": 1
+    },
+    {
+     "text": "Distinguish",
+     "options": [],
+     "answer": "between (two things)",
+     "marks": 1
+    },
+    {
+     "text": "Dream",
+     "options": [],
+     "answer": "of (happiness)",
+     "marks": 1
+    },
+    {
+     "text": "Dull",
+     "options": [],
+     "answer": "of (hearing) / at (work)",
+     "marks": 1
+    },
+    {
+     "text": "Dwell",
+     "options": [],
+     "answer": "upon (a subject)",
+     "marks": 1
+    },
+    {
+     "text": "Eager",
+     "options": [],
+     "answer": "for (attainment)",
+     "marks": 1
+    },
+    {
+     "text": "Eligible",
+     "options": [],
+     "answer": "for (a post) / to (an office)",
+     "marks": 1
+    },
+    {
+     "text": "Emerge",
+     "options": [],
+     "answer": "from (water, forest or crowd)",
+     "marks": 1
+    },
+    {
+     "text": "Encroach",
+     "options": [],
+     "answer": "upon (one's right)",
+     "marks": 1
+    },
+    {
+     "text": "Endowed",
+     "options": [],
+     "answer": "with (a faculty)",
+     "marks": 1
+    },
+    {
+     "text": "Engaged",
+     "options": [],
+     "answer": "with (a person) in (a business) / on (books) / to (a person), e.g. His daughter is engaged to my son.",
+     "marks": 1
+    },
+    {
+     "text": "Enquire",
+     "options": [],
+     "answer": "of or about (a person) / after or into (a matter)",
+     "marks": 1
+    },
+    {
+     "text": "Enter",
+     "options": [],
+     "answer": "into (an agreement) / upon (a career or business)",
+     "marks": 1
+    },
+    {
+     "text": "Entitled",
+     "options": [],
+     "answer": "to (an honour)",
+     "marks": 1
+    },
+    {
+     "text": "Feed",
+     "options": [],
+     "answer": "on (something)",
+     "marks": 1
+    },
+    {
+     "text": "Feel",
+     "options": [],
+     "answer": "for (a person)",
+     "marks": 1
+    },
+    {
+     "text": "Fight",
+     "options": [],
+     "answer": "for (the poor) / with or against (the rich)",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 234,
+   "label": "",
+   "kind": "items",
+   "source": "word_list",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "lesson": "LESSON 4 A list of the uses of appropriate Prepositions",
+   "instruction": "Give the appropriate preposition used with the following word.",
+   "items": [
+    {
+     "text": "Equal",
+     "options": [],
+     "answer": "to (something)",
+     "marks": 1
+    },
+    {
+     "text": "Escape",
+     "options": [],
+     "answer": "from (a prison)",
+     "marks": 1
+    },
+    {
+     "text": "Essential",
+     "options": [],
+     "answer": "to (success)",
+     "marks": 1
+    },
+    {
+     "text": "Excel",
+     "options": [],
+     "answer": "in (music or some art)",
+     "marks": 1
+    },
+    {
+     "text": "Exception",
+     "options": [],
+     "answer": "to (a rule)",
+     "marks": 1
+    },
+    {
+     "text": "Exempt",
+     "options": [],
+     "answer": "from (a punishment)",
+     "marks": 1
+    },
+    {
+     "text": "Exchange (a thing)",
+     "options": [],
+     "answer": "for (another)",
+     "marks": 1
+    },
+    {
+     "text": "Exile",
+     "options": [],
+     "answer": "from (land)",
+     "marks": 1
+    },
+    {
+     "text": "Expect (something)",
+     "options": [],
+     "answer": "of or from (a person)",
+     "marks": 1
+    },
+    {
+     "text": "Expel",
+     "options": [],
+     "answer": "from (a post)",
+     "marks": 1
+    },
+    {
+     "text": "Exposed",
+     "options": [],
+     "answer": "to (danger or light)",
+     "marks": 1
+    },
+    {
+     "text": "Faith",
+     "options": [],
+     "answer": "in (God or a person)",
+     "marks": 1
+    },
+    {
+     "text": "Faithful",
+     "options": [],
+     "answer": "to (one's master)",
+     "marks": 1
+    },
+    {
+     "text": "False",
+     "options": [],
+     "answer": "to (one's friend)",
+     "marks": 1
+    },
+    {
+     "text": "Familiar",
+     "options": [],
+     "answer": "to or with (a person, a subject)",
+     "marks": 1
+    },
+    {
+     "text": "Fatal",
+     "options": [],
+     "answer": "to (one's hope)",
+     "marks": 1
+    },
+    {
+     "text": "Favourable",
+     "options": [],
+     "answer": "to (a person)",
+     "marks": 1
+    },
+    {
+     "text": "Favourite",
+     "options": [],
+     "answer": "of (one's master)",
+     "marks": 1
+    },
+    {
+     "text": "Favour (a person)",
+     "options": [],
+     "answer": "with (a grant)",
+     "marks": 1
+    },
+    {
+     "text": "Hanker",
+     "options": [],
+     "answer": "after (wealth)",
+     "marks": 1
+    },
+    {
+     "text": "Happen",
+     "options": [],
+     "answer": "to (a person)",
+     "marks": 1
+    },
+    {
+     "text": "Hatred",
+     "options": [],
+     "answer": "for (a person) / of (a thing)",
+     "marks": 1
+    },
+    {
+     "text": "Hear",
+     "options": [],
+     "answer": "from (a person) / of (an incident)",
+     "marks": 1
+    },
+    {
+     "text": "Hinder",
+     "options": [],
+     "answer": "from (doing something)",
+     "marks": 1
+    },
+    {
+     "text": "Hint",
+     "options": [],
+     "answer": "at (some coming trouble)",
+     "marks": 1
+    },
+    {
+     "text": "Hinge",
+     "options": [],
+     "answer": "upon (a point)",
+     "marks": 1
+    },
+    {
+     "text": "Hit",
+     "options": [],
+     "answer": "upon (a plan)",
+     "marks": 1
+    },
+    {
+     "text": "Hope",
+     "options": [],
+     "answer": "for (success)",
+     "marks": 1
+    },
+    {
+     "text": "Fire",
+     "options": [],
+     "answer": "at (a bird or a man) / upon (a mob)",
+     "marks": 1
+    },
+    {
+     "text": "Flash",
+     "options": [],
+     "answer": "upon (one's mind)",
+     "marks": 1
+    },
+    {
+     "text": "Fond",
+     "options": [],
+     "answer": "of (some game or a thing)",
+     "marks": 1
+    },
+    {
+     "text": "Fondness",
+     "options": [],
+     "answer": "for (something)",
+     "marks": 1
+    },
+    {
+     "text": "Free",
+     "options": [],
+     "answer": "from (troubles)",
+     "marks": 1
+    },
+    {
+     "text": "Frown",
+     "options": [],
+     "answer": "at or upon (a person)",
+     "marks": 1
+    },
+    {
+     "text": "Furnished",
+     "options": [],
+     "answer": "with (equipment)",
+     "marks": 1
+    },
+    {
+     "text": "Gaze",
+     "options": [],
+     "answer": "at (sight)",
+     "marks": 1
+    },
+    {
+     "text": "Gifted",
+     "options": [],
+     "answer": "with (skill)",
+     "marks": 1
+    },
+    {
+     "text": "Glance",
+     "options": [],
+     "answer": "at (a person) / over (a letter)",
+     "marks": 1
+    },
+    {
+     "text": "Glad",
+     "options": [],
+     "answer": "at or of (one's success)",
+     "marks": 1
+    },
+    {
+     "text": "Glory",
+     "options": [],
+     "answer": "in (one's victory)",
+     "marks": 1
+    },
+    {
+     "text": "Good",
+     "options": [],
+     "answer": "for (nothing) / at (a subject)",
+     "marks": 1
+    },
+    {
+     "text": "Greedy",
+     "options": [],
+     "answer": "of or after (fame)",
+     "marks": 1
+    },
+    {
+     "text": "Grateful",
+     "options": [],
+     "answer": "to (a person) for (a thing)",
+     "marks": 1
+    },
+    {
+     "text": "Grumble",
+     "options": [],
+     "answer": "at (one's loss)",
+     "marks": 1
+    },
+    {
+     "text": "Guard",
+     "options": [],
+     "answer": "against (danger)",
+     "marks": 1
+    },
+    {
+     "text": "Guilty",
+     "options": [],
+     "answer": "of (an offence)",
+     "marks": 1
+    },
+    {
+     "text": "Habituated",
+     "options": [],
+     "answer": "to (an action)",
+     "marks": 1
+    },
+    {
+     "text": "Inculcate (an idea)",
+     "options": [],
+     "answer": "on or upon (a person)",
+     "marks": 1
+    },
+    {
+     "text": "Indebted",
+     "options": [],
+     "answer": "to (a person) for (a favour)",
+     "marks": 1
+    },
+    {
+     "text": "Independent",
+     "options": [],
+     "answer": "of (others)",
+     "marks": 1
+    },
+    {
+     "text": "Indispensable",
+     "options": [],
+     "answer": "to (one) for (doing something)",
+     "marks": 1
+    },
+    {
+     "text": "Indifferent",
+     "options": [],
+     "answer": "to (a business)",
+     "marks": 1
+    },
+    {
+     "text": "Indulge",
+     "options": [],
+     "answer": "in (evil habits)",
+     "marks": 1
+    },
+    {
+     "text": "Infected",
+     "options": [],
+     "answer": "with (disease)",
+     "marks": 1
+    },
+    {
+     "text": "Inflict a punishment",
+     "options": [],
+     "answer": "on (a person)",
+     "marks": 1
+    },
+    {
+     "text": "Influence",
+     "options": [],
+     "answer": "with or over (a person)",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 235,
+   "label": "",
+   "kind": "items",
+   "source": "word_list",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "lesson": "LESSON 4 A list of the uses of appropriate Prepositions",
+   "instruction": "Give the appropriate preposition used with the following word.",
+   "items": [
+    {
+     "text": "Hopeful",
+     "options": [],
+     "answer": "of (success)",
+     "marks": 1
+    },
+    {
+     "text": "Hostile",
+     "options": [],
+     "answer": "to (one's plan)",
+     "marks": 1
+    },
+    {
+     "text": "Ignorant",
+     "options": [],
+     "answer": "of (anything)",
+     "marks": 1
+    },
+    {
+     "text": "Identical",
+     "options": [],
+     "answer": "to (a thing)",
+     "marks": 1
+    },
+    {
+     "text": "Ill",
+     "options": [],
+     "answer": "of or with (a disease)",
+     "marks": 1
+    },
+    {
+     "text": "Impart a thing",
+     "options": [],
+     "answer": "to (a person)",
+     "marks": 1
+    },
+    {
+     "text": "Impose something",
+     "options": [],
+     "answer": "on or upon (a person)",
+     "marks": 1
+    },
+    {
+     "text": "Impress a thing",
+     "options": [],
+     "answer": "upon (a person)",
+     "marks": 1
+    },
+    {
+     "text": "Inadequate",
+     "options": [],
+     "answer": "to (the task)",
+     "marks": 1
+    },
+    {
+     "text": "Incapable",
+     "options": [],
+     "answer": "of (doing a thing)",
+     "marks": 1
+    },
+    {
+     "text": "Incentive",
+     "options": [],
+     "answer": "to (work)",
+     "marks": 1
+    },
+    {
+     "text": "Include a thing",
+     "options": [],
+     "answer": "in (the list)",
+     "marks": 1
+    },
+    {
+     "text": "Inclusive",
+     "options": [],
+     "answer": "of (the expenses)",
+     "marks": 1
+    },
+    {
+     "text": "Intoxicated",
+     "options": [],
+     "answer": "with (a drink or opium)",
+     "marks": 1
+    },
+    {
+     "text": "Introduce (one)",
+     "options": [],
+     "answer": "to (a person)",
+     "marks": 1
+    },
+    {
+     "text": "Intrude",
+     "options": [],
+     "answer": "upon (one's pleasure) / into (a place)",
+     "marks": 1
+    },
+    {
+     "text": "Invest money",
+     "options": [],
+     "answer": "in (a bank or business)",
+     "marks": 1
+    },
+    {
+     "text": "Invite (one)",
+     "options": [],
+     "answer": "to (a party)",
+     "marks": 1
+    },
+    {
+     "text": "Involved",
+     "options": [],
+     "answer": "in (debt or a matter)",
+     "marks": 1
+    },
+    {
+     "text": "Irrelevant",
+     "options": [],
+     "answer": "to (a subject)",
+     "marks": 1
+    },
+    {
+     "text": "Irrespective",
+     "options": [],
+     "answer": "of (differences)",
+     "marks": 1
+    },
+    {
+     "text": "Jealous",
+     "options": [],
+     "answer": "of (other's success)",
+     "marks": 1
+    },
+    {
+     "text": "Jest",
+     "options": [],
+     "answer": "at (sorrow)",
+     "marks": 1
+    },
+    {
+     "text": "Jeer",
+     "options": [],
+     "answer": "at (a person)",
+     "marks": 1
+    },
+    {
+     "text": "Jump",
+     "options": [],
+     "answer": "at (an offer) / to (a conclusion) / with (joy)",
+     "marks": 1
+    },
+    {
+     "text": "Key",
+     "options": [],
+     "answer": "to (success)",
+     "marks": 1
+    },
+    {
+     "text": "Knock",
+     "options": [],
+     "answer": "at (the door)",
+     "marks": 1
+    },
+    {
+     "text": "Inform a person",
+     "options": [],
+     "answer": "of (a thing) / against (another person)",
+     "marks": 1
+    },
+    {
+     "text": "Injurious",
+     "options": [],
+     "answer": "to (health)",
+     "marks": 1
+    },
+    {
+     "text": "Innocent",
+     "options": [],
+     "answer": "of (guilt)",
+     "marks": 1
+    },
+    {
+     "text": "Insist",
+     "options": [],
+     "answer": "on or upon (one's doing something)",
+     "marks": 1
+    },
+    {
+     "text": "Inspired",
+     "options": [],
+     "answer": "with (hope)",
+     "marks": 1
+    },
+    {
+     "text": "Interested",
+     "options": [],
+     "answer": "in (work)",
+     "marks": 1
+    },
+    {
+     "text": "Interfere",
+     "options": [],
+     "answer": "with (a person) in (business)",
+     "marks": 1
+    },
+    {
+     "text": "Intimate",
+     "options": [],
+     "answer": "with (a person)",
+     "marks": 1
+    },
+    {
+     "text": "Labour",
+     "options": [],
+     "answer": "for (a cause)",
+     "marks": 1
+    },
+    {
+     "text": "Lame",
+     "options": [],
+     "answer": "of (one leg)",
+     "marks": 1
+    },
+    {
+     "text": "Laden",
+     "options": [],
+     "answer": "with (fruits)",
+     "marks": 1
+    },
+    {
+     "text": "Laugh",
+     "options": [],
+     "answer": "at (a beggar or poor man)",
+     "marks": 1
+    },
+    {
+     "text": "Lavish",
+     "options": [],
+     "answer": "of (money) / in (expenditure)",
+     "marks": 1
+    },
+    {
+     "text": "Lavish (favour)",
+     "options": [],
+     "answer": "upon (a person)",
+     "marks": 1
+    },
+    {
+     "text": "Lead",
+     "options": [],
+     "answer": "into (a consequence)",
+     "marks": 1
+    },
+    {
+     "text": "Lean",
+     "options": [],
+     "answer": "against (the wall)",
+     "marks": 1
+    },
+    {
+     "text": "Liable",
+     "options": [],
+     "answer": "to (be harmed)",
+     "marks": 1
+    },
+    {
+     "text": "Liking",
+     "options": [],
+     "answer": "for (a thing)",
+     "marks": 1
+    },
+    {
+     "text": "Listen",
+     "options": [],
+     "answer": "to (one)",
+     "marks": 1
+    },
+    {
+     "text": "Live",
+     "options": [],
+     "answer": "at or in (a place) / on (a food) / by (a means) / for (an ideal) / in or beyond (one's means)",
+     "marks": 1
+    },
+    {
+     "text": "Long",
+     "options": [],
+     "answer": "for (a desire) / after (fame or happiness)",
+     "marks": 1
+    },
+    {
+     "text": "Lost",
+     "options": [],
+     "answer": "in (thought)",
+     "marks": 1
+    },
+    {
+     "text": "Made",
+     "options": [],
+     "answer": "of (a thing)",
+     "marks": 1
+    },
+    {
+     "text": "Marked",
+     "options": [],
+     "answer": "with (a stain)",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 236,
+   "label": "",
+   "kind": "items",
+   "source": "word_list",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "lesson": "LESSON 4 A list of the uses of appropriate Prepositions",
+   "instruction": "Give the appropriate preposition used with the following word.",
+   "items": [
+    {
+     "text": "Lack",
+     "options": [],
+     "answer": "in (a thing)",
+     "marks": 1
+    },
+    {
+     "text": "Labour",
+     "options": [],
+     "answer": "at (a work) / under (difficulty)",
+     "marks": 1
+    },
+    {
+     "text": "Martyr",
+     "options": [],
+     "answer": "to (a noble cause)",
+     "marks": 1
+    },
+    {
+     "text": "Marry (one person)",
+     "options": [],
+     "answer": "to (another)",
+     "marks": 1
+    },
+    {
+     "text": "Match (n)",
+     "options": [],
+     "answer": "for (some one)",
+     "marks": 1
+    },
+    {
+     "text": "Match (v)",
+     "options": [],
+     "answer": "with (something)",
+     "marks": 1
+    },
+    {
+     "text": "Meditate",
+     "options": [],
+     "answer": "upon (a subject)",
+     "marks": 1
+    },
+    {
+     "text": "Meet",
+     "options": [],
+     "answer": "with (an accident)",
+     "marks": 1
+    },
+    {
+     "text": "Mindful",
+     "options": [],
+     "answer": "of (one's duties)",
+     "marks": 1
+    },
+    {
+     "text": "Mix",
+     "options": [],
+     "answer": "with (a person) / in (a society)",
+     "marks": 1
+    },
+    {
+     "text": "Mourn",
+     "options": [],
+     "answer": "for (the dead)",
+     "marks": 1
+    },
+    {
+     "text": "Natural",
+     "options": [],
+     "answer": "to (a person)",
+     "marks": 1
+    },
+    {
+     "text": "Necessary",
+     "options": [],
+     "answer": "for or to (a purpose)",
+     "marks": 1
+    },
+    {
+     "text": "(in) Need",
+     "options": [],
+     "answer": "of (help or money)",
+     "marks": 1
+    },
+    {
+     "text": "Need",
+     "options": [],
+     "answer": "for (money)",
+     "marks": 1
+    },
+    {
+     "text": "Neglect",
+     "options": [],
+     "answer": "of or in (duty)",
+     "marks": 1
+    },
+    {
+     "text": "Negligent",
+     "options": [],
+     "answer": "of or in (duty)",
+     "marks": 1
+    },
+    {
+     "text": "Objection",
+     "options": [],
+     "answer": "to or against (a proposal)",
+     "marks": 1
+    },
+    {
+     "text": "Oblige a person",
+     "options": [],
+     "answer": "with (a loan)",
+     "marks": 1
+    },
+    {
+     "text": "Obliged",
+     "options": [],
+     "answer": "to (a person) for (a thing)",
+     "marks": 1
+    },
+    {
+     "text": "Occur",
+     "options": [],
+     "answer": "to (a person)",
+     "marks": 1
+    },
+    {
+     "text": "Offend",
+     "options": [],
+     "answer": "against (a rule)",
+     "marks": 1
+    },
+    {
+     "text": "Open",
+     "options": [],
+     "answer": "to (all)",
+     "marks": 1
+    },
+    {
+     "text": "Oppose",
+     "options": [],
+     "answer": "to (any thing)",
+     "marks": 1
+    },
+    {
+     "text": "Opposite",
+     "options": [],
+     "answer": "to (a thing)",
+     "marks": 1
+    },
+    {
+     "text": "Present (a thing)",
+     "options": [],
+     "answer": "to (a person)",
+     "marks": 1
+    },
+    {
+     "text": "Present (a person)",
+     "options": [],
+     "answer": "with (a thing)",
+     "marks": 1
+    },
+    {
+     "text": "Preside",
+     "options": [],
+     "answer": "over (a meeting)",
+     "marks": 1
+    },
+    {
+     "text": "Prevail",
+     "options": [],
+     "answer": "with or upon (a person)",
+     "marks": 1
+    },
+    {
+     "text": "Marked",
+     "options": [],
+     "answer": "by (one's honesty)",
+     "marks": 1
+    },
+    {
+     "text": "Mad",
+     "options": [],
+     "answer": "with (anger) / after (a thing) / for or about (a thing)",
+     "marks": 1
+    },
+    {
+     "text": "Overcome",
+     "options": [],
+     "answer": "with (sorrow)",
+     "marks": 1
+    },
+    {
+     "text": "Part",
+     "options": [],
+     "answer": "from (a person) / with (a thing)",
+     "marks": 1
+    },
+    {
+     "text": "Participate",
+     "options": [],
+     "answer": "with (a person)",
+     "marks": 1
+    },
+    {
+     "text": "Pass",
+     "options": [],
+     "answer": "by (a house) / over (one's wrongs)",
+     "marks": 1
+    },
+    {
+     "text": "Peculiar",
+     "options": [],
+     "answer": "to (a thing)",
+     "marks": 1
+    },
+    {
+     "text": "Persist",
+     "options": [],
+     "answer": "in (one's doing something)",
+     "marks": 1
+    },
+    {
+     "text": "Partial",
+     "options": [],
+     "answer": "to (a person)",
+     "marks": 1
+    },
+    {
+     "text": "Partiality",
+     "options": [],
+     "answer": "for (a person)",
+     "marks": 1
+    },
+    {
+     "text": "Parallel",
+     "options": [],
+     "answer": "to (a line)",
+     "marks": 1
+    },
+    {
+     "text": "Pity",
+     "options": [],
+     "answer": "for (a person)",
+     "marks": 1
+    },
+    {
+     "text": "Play",
+     "options": [],
+     "answer": "at (a game) / on (an instrument)",
+     "marks": 1
+    },
+    {
+     "text": "Plunged",
+     "options": [],
+     "answer": "in (thought) / into (water)",
+     "marks": 1
+    },
+    {
+     "text": "Popular",
+     "options": [],
+     "answer": "with (people)",
+     "marks": 1
+    },
+    {
+     "text": "Pleased",
+     "options": [],
+     "answer": "with (a person) at (one's conduct)",
+     "marks": 1
+    },
+    {
+     "text": "Plot",
+     "options": [],
+     "answer": "against (a person)",
+     "marks": 1
+    },
+    {
+     "text": "Ponder",
+     "options": [],
+     "answer": "over (a matter)",
+     "marks": 1
+    },
+    {
+     "text": "Possessed",
+     "options": [],
+     "answer": "of (wealth) / with or by (an idea or the devil)",
+     "marks": 1
+    },
+    {
+     "text": "Prefer (one thing)",
+     "options": [],
+     "answer": "to (another)",
+     "marks": 1
+    },
+    {
+     "text": "Preferable",
+     "options": [],
+     "answer": "to (a thing)",
+     "marks": 1
+    },
+    {
+     "text": "Prepare",
+     "options": [],
+     "answer": "for (a work) / against (danger)",
+     "marks": 1
+    },
+    {
+     "text": "Qualified",
+     "options": [],
+     "answer": "for (a job)",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 237,
+   "label": "",
+   "kind": "items",
+   "source": "word_list",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "lesson": "LESSON 4 A list of the uses of appropriate Prepositions",
+   "instruction": "Give the appropriate preposition used with the following word.",
+   "items": [
+    {
+     "text": "Prevail",
+     "options": [],
+     "answer": "over or against (an enemy)",
+     "marks": 1
+    },
+    {
+     "text": "Prevent (one)",
+     "options": [],
+     "answer": "from (doing something)",
+     "marks": 1
+    },
+    {
+     "text": "(take) Pride",
+     "options": [],
+     "answer": "in (success)",
+     "marks": 1
+    },
+    {
+     "text": "Proud",
+     "options": [],
+     "answer": "of (success or rank)",
+     "marks": 1
+    },
+    {
+     "text": "Prior",
+     "options": [],
+     "answer": "to (an incident)",
+     "marks": 1
+    },
+    {
+     "text": "Proceed",
+     "options": [],
+     "answer": "with (a work) / to (a place)",
+     "marks": 1
+    },
+    {
+     "text": "Proficient",
+     "options": [],
+     "answer": "in (a subject)",
+     "marks": 1
+    },
+    {
+     "text": "Profitable",
+     "options": [],
+     "answer": "to (a person)",
+     "marks": 1
+    },
+    {
+     "text": "Prohibit (one)",
+     "options": [],
+     "answer": "from (doing a thing)",
+     "marks": 1
+    },
+    {
+     "text": "Prompt",
+     "options": [],
+     "answer": "in (an action)",
+     "marks": 1
+    },
+    {
+     "text": "Prone",
+     "options": [],
+     "answer": "to (idleness)",
+     "marks": 1
+    },
+    {
+     "text": "Protest",
+     "options": [],
+     "answer": "against (a wrong)",
+     "marks": 1
+    },
+    {
+     "text": "Provide",
+     "options": [],
+     "answer": "for (a person) against (bad days)",
+     "marks": 1
+    },
+    {
+     "text": "Provide (someone)",
+     "options": [],
+     "answer": "with (a thing)",
+     "marks": 1
+    },
+    {
+     "text": "Puzzle",
+     "options": [],
+     "answer": "at (one's behaviour)",
+     "marks": 1
+    },
+    {
+     "text": "Responsible",
+     "options": [],
+     "answer": "to (a person) for (a work)",
+     "marks": 1
+    },
+    {
+     "text": "Rest",
+     "options": [],
+     "answer": "on (a bed) / upon (a promise), e.g. He rests upon your promise.",
+     "marks": 1
+    },
+    {
+     "text": "Replace (a thing)",
+     "options": [],
+     "answer": "by or with (another)",
+     "marks": 1
+    },
+    {
+     "text": "Retire",
+     "options": [],
+     "answer": "from (service) / to (bed)",
+     "marks": 1
+    },
+    {
+     "text": "Revenge",
+     "options": [],
+     "answer": "on (the enemies)",
+     "marks": 1
+    },
+    {
+     "text": "Rich",
+     "options": [],
+     "answer": "in (resources)",
+     "marks": 1
+    },
+    {
+     "text": "Rid",
+     "options": [],
+     "answer": "of (evil habits)",
+     "marks": 1
+    },
+    {
+     "text": "Rob (a person)",
+     "options": [],
+     "answer": "of (his thing)",
+     "marks": 1
+    },
+    {
+     "text": "Satisfied",
+     "options": [],
+     "answer": "with (a thing or a person)",
+     "marks": 1
+    },
+    {
+     "text": "Quarrel",
+     "options": [],
+     "answer": "with (a person) over (a matter)",
+     "marks": 1
+    },
+    {
+     "text": "Rebel",
+     "options": [],
+     "answer": "against (the ruler)",
+     "marks": 1
+    },
+    {
+     "text": "Recover",
+     "options": [],
+     "answer": "of or from (a disease)",
+     "marks": 1
+    },
+    {
+     "text": "Recovery",
+     "options": [],
+     "answer": "of (a loan)",
+     "marks": 1
+    },
+    {
+     "text": "Refer",
+     "options": [],
+     "answer": "to (a matter)",
+     "marks": 1
+    },
+    {
+     "text": "Reflect",
+     "options": [],
+     "answer": "upon (a matter)",
+     "marks": 1
+    },
+    {
+     "text": "Refrain",
+     "options": [],
+     "answer": "from (doing a thing)",
+     "marks": 1
+    },
+    {
+     "text": "Rejoice",
+     "options": [],
+     "answer": "in or at (success)",
+     "marks": 1
+    },
+    {
+     "text": "Relation",
+     "options": [],
+     "answer": "to (a matter) / with (a person) / between (two)",
+     "marks": 1
+    },
+    {
+     "text": "Relieve (a person)",
+     "options": [],
+     "answer": "of or from (service, pain or sorrow)",
+     "marks": 1
+    },
+    {
+     "text": "Rely",
+     "options": [],
+     "answer": "on (a person)",
+     "marks": 1
+    },
+    {
+     "text": "Remedy",
+     "options": [],
+     "answer": "for (a disease)",
+     "marks": 1
+    },
+    {
+     "text": "Remind (a person)",
+     "options": [],
+     "answer": "of (something)",
+     "marks": 1
+    },
+    {
+     "text": "Repent",
+     "options": [],
+     "answer": "of (a fault)",
+     "marks": 1
+    },
+    {
+     "text": "Repentance",
+     "options": [],
+     "answer": "for (the wrong done)",
+     "marks": 1
+    },
+    {
+     "text": "Resign",
+     "options": [],
+     "answer": "to (one's fate)",
+     "marks": 1
+    },
+    {
+     "text": "Respect",
+     "options": [],
+     "answer": "for (a superior)",
+     "marks": 1
+    },
+    {
+     "text": "(With) Respect",
+     "options": [],
+     "answer": "to (a matter)",
+     "marks": 1
+    },
+    {
+     "text": "Respond",
+     "options": [],
+     "answer": "to (a call)",
+     "marks": 1
+    },
+    {
+     "text": "Serve",
+     "options": [],
+     "answer": "in (an institution) / for (a cause)",
+     "marks": 1
+    },
+    {
+     "text": "Serve (an order)",
+     "options": [],
+     "answer": "upon (a person)",
+     "marks": 1
+    },
+    {
+     "text": "Sick",
+     "options": [],
+     "answer": "of (doing something)",
+     "marks": 1
+    },
+    {
+     "text": "Similar",
+     "options": [],
+     "answer": "to (a thing)",
+     "marks": 1
+    },
+    {
+     "text": "Slave",
+     "options": [],
+     "answer": "of (a passion)",
+     "marks": 1
+    },
+    {
+     "text": "Sin",
+     "options": [],
+     "answer": "against (God)",
+     "marks": 1
+    },
+    {
+     "text": "Side",
+     "options": [],
+     "answer": "with (a person)",
+     "marks": 1
+    },
+    {
+     "text": "Slow",
+     "options": [],
+     "answer": "of (learning a thing) / at (a work)",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 238,
+   "label": "",
+   "kind": "items",
+   "source": "word_list",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "lesson": "LESSON 4 A list of the uses of appropriate Prepositions",
+   "instruction": "Give the appropriate preposition used with the following word.",
+   "items": [
+    {
+     "text": "Search",
+     "options": [],
+     "answer": "for (a thing or person)",
+     "marks": 1
+    },
+    {
+     "text": "(In) Search",
+     "options": [],
+     "answer": "of (a thing or person)",
+     "marks": 1
+    },
+    {
+     "text": "Safe",
+     "options": [],
+     "answer": "from (a danger)",
+     "marks": 1
+    },
+    {
+     "text": "Seek",
+     "options": [],
+     "answer": "for (a thing or a person) / after (pleasure)",
+     "marks": 1
+    },
+    {
+     "text": "Send",
+     "options": [],
+     "answer": "for (a doctor)",
+     "marks": 1
+    },
+    {
+     "text": "Sensitive",
+     "options": [],
+     "answer": "to (touch or weather)",
+     "marks": 1
+    },
+    {
+     "text": "Serve (one)",
+     "options": [],
+     "answer": "with (an order)",
+     "marks": 1
+    },
+    {
+     "text": "Subject",
+     "options": [],
+     "answer": "to (death)",
+     "marks": 1
+    },
+    {
+     "text": "Subject (v)",
+     "options": [],
+     "answer": "to (hardships)",
+     "marks": 1
+    },
+    {
+     "text": "Submit",
+     "options": [],
+     "answer": "to (an authority)",
+     "marks": 1
+    },
+    {
+     "text": "Subordinate",
+     "options": [],
+     "answer": "to (a thing or a person)",
+     "marks": 1
+    },
+    {
+     "text": "Subscribe",
+     "options": [],
+     "answer": "to (a fund)",
+     "marks": 1
+    },
+    {
+     "text": "Substitute",
+     "options": [],
+     "answer": "for (a thing)",
+     "marks": 1
+    },
+    {
+     "text": "Suffer",
+     "options": [],
+     "answer": "from (a disease) / for (misdeeds)",
+     "marks": 1
+    },
+    {
+     "text": "Sufficient",
+     "options": [],
+     "answer": "for (the purpose)",
+     "marks": 1
+    },
+    {
+     "text": "Suitable",
+     "options": [],
+     "answer": "for (the purpose) / to (an occasion)",
+     "marks": 1
+    },
+    {
+     "text": "Suited",
+     "options": [],
+     "answer": "to (one's taste)",
+     "marks": 1
+    },
+    {
+     "text": "Supply (a person)",
+     "options": [],
+     "answer": "with (a thing)",
+     "marks": 1
+    },
+    {
+     "text": "Supply (a thing)",
+     "options": [],
+     "answer": "to (a person)",
+     "marks": 1
+    },
+    {
+     "text": "(to stand) Surety",
+     "options": [],
+     "answer": "for (a person)",
+     "marks": 1
+    },
+    {
+     "text": "Surprised",
+     "options": [],
+     "answer": "at (one's conduct)",
+     "marks": 1
+    },
+    {
+     "text": "Suspicious",
+     "options": [],
+     "answer": "of (one's activities)",
+     "marks": 1
+    },
+    {
+     "text": "Sympathy",
+     "options": [],
+     "answer": "for or with (a person)",
+     "marks": 1
+    },
+    {
+     "text": "Taste",
+     "options": [],
+     "answer": "for (music)",
+     "marks": 1
+    },
+    {
+     "text": "Talk",
+     "options": [],
+     "answer": "with or to (a person) / about or of (a person or thing)",
+     "marks": 1
+    },
+    {
+     "text": "Think",
+     "options": [],
+     "answer": "of (a person or thing)",
+     "marks": 1
+    },
+    {
+     "text": "Smile",
+     "options": [],
+     "answer": "at (a person) / upon (a person) = favour",
+     "marks": 1
+    },
+    {
+     "text": "Stare",
+     "options": [],
+     "answer": "at (a person)",
+     "marks": 1
+    },
+    {
+     "text": "Stare (a person)",
+     "options": [],
+     "answer": "in (the face)",
+     "marks": 1
+    },
+    {
+     "text": "Stick",
+     "options": [],
+     "answer": "to (a thing or point) / at (nothing)",
+     "marks": 1
+    },
+    {
+     "text": "Solicit",
+     "options": [],
+     "answer": "for (favour)",
+     "marks": 1
+    },
+    {
+     "text": "Sorry",
+     "options": [],
+     "answer": "for (one's loss)",
+     "marks": 1
+    },
+    {
+     "text": "Stained",
+     "options": [],
+     "answer": "with (a mark)",
+     "marks": 1
+    },
+    {
+     "text": "Speak",
+     "options": [],
+     "answer": "with (a person), e.g. I do not speak with him. / to (a person) about (a matter), e.g. I spoke to him about the matter. / well for, e.g. Your behaviour speaks well for you. / highly of, e.g. They speak highly of you. / on (a subject), e.g. He spoke on Gandhism.",
+     "marks": 1
+    },
+    {
+     "text": "Thirst",
+     "options": [],
+     "answer": "for (learning, happiness etc.)",
+     "marks": 1
+    },
+    {
+     "text": "Tired",
+     "options": [],
+     "answer": "of (life) / with (work)",
+     "marks": 1
+    },
+    {
+     "text": "Touch",
+     "options": [],
+     "answer": "at (a place) / upon (a subject)",
+     "marks": 1
+    },
+    {
+     "text": "Tremble",
+     "options": [],
+     "answer": "with (a cause)",
+     "marks": 1
+    },
+    {
+     "text": "Trust (a thing)",
+     "options": [],
+     "answer": "to (a person)",
+     "marks": 1
+    },
+    {
+     "text": "Trust (a person)",
+     "options": [],
+     "answer": "with (a thing)",
+     "marks": 1
+    },
+    {
+     "text": "Trust",
+     "options": [],
+     "answer": "in (God)",
+     "marks": 1
+    },
+    {
+     "text": "Unite",
+     "options": [],
+     "answer": "with (others)",
+     "marks": 1
+    },
+    {
+     "text": "Useful",
+     "options": [],
+     "answer": "to (a person) or for (a purpose)",
+     "marks": 1
+    },
+    {
+     "text": "Vain",
+     "options": [],
+     "answer": "of (riches)",
+     "marks": 1
+    },
+    {
+     "text": "Versed",
+     "options": [],
+     "answer": "in (a subject)",
+     "marks": 1
+    },
+    {
+     "text": "Vest (power)",
+     "options": [],
+     "answer": "in (a man)",
+     "marks": 1
+    },
+    {
+     "text": "Vest (a person)",
+     "options": [],
+     "answer": "with (power)",
+     "marks": 1
+    },
+    {
+     "text": "Vexed",
+     "options": [],
+     "answer": "with (a person) / at (misconduct)",
+     "marks": 1
+    },
+    {
+     "text": "(fall) Victim",
+     "options": [],
+     "answer": "to (an enemy)",
+     "marks": 1
+    },
+    {
+     "text": "Void",
+     "options": [],
+     "answer": "of (sense)",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 239,
+   "label": "",
+   "kind": "items",
+   "source": "word_list",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "lesson": "LESSON 4 A list of the uses of appropriate Prepositions",
+   "instruction": "Give the appropriate preposition used with the following word.",
+   "items": [
+    {
+     "text": "Warn (a person)",
+     "options": [],
+     "answer": "against (danger)",
+     "marks": 1
+    },
+    {
+     "text": "Worthy",
+     "options": [],
+     "answer": "of (praise or promotion)",
+     "marks": 1
+    },
+    {
+     "text": "Yearn",
+     "options": [],
+     "answer": "for (happiness, freedom)",
+     "marks": 1
+    },
+    {
+     "text": "Zealous",
+     "options": [],
+     "answer": "for (freedom)",
+     "marks": 1
+    },
+    {
+     "text": "Wait",
+     "options": [],
+     "answer": "for (a person or thing) / upon (a person)",
+     "marks": 1
+    },
+    {
+     "text": "(in) Want",
+     "options": [],
+     "answer": "of (something)",
+     "marks": 1
+    },
+    {
+     "text": "Wanting",
+     "options": [],
+     "answer": "in (strength or sense)",
+     "marks": 1
+    },
+    {
+     "text": "Yield",
+     "options": [],
+     "answer": "to (a power)",
+     "marks": 1
+    },
+    {
+     "text": "Zest",
+     "options": [],
+     "answer": "for (a work)",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 239,
+   "lesson": "Exercises",
+   "label": "(A)",
+   "instruction": "Fill up the blanks in the following with appropriate Prepositions :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "fillblank",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "You are disqualified ____ managing the affairs ____ the institution.",
+     "answer": "from, of",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "He is blessed ____ his children, but not ____ good health.",
+     "answer": "with, with",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "They were charged ____ murder, but were acquitted ____ it in the Supreme Court.",
+     "answer": "with, of",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "The rich man took advantage ____ my poverty, but ____ last gained no real advantage ____ me.",
+     "answer": "of, at, over",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "The boy stared ____ me, but he dared not look me ____ the face.",
+     "answer": "at, in",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "He is indifferent ____ good advice that I despair ____ making any impression ____ him.",
+     "answer": "to, of, on",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "He made an engagement ____ me ____ an interview.",
+     "answer": "with, for",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "I have done well ____ geography and the teacher is looking ____ the scripts.",
+     "answer": "in, over / through",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "Though I feel ____ you, yet I cannot relieve you ____ your want.",
+     "answer": "for, of",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "It is bad to stare ____ one ____ that manner.",
+     "answer": "at, in",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "He slept ____ day and rode ____ night to avoid detection.",
+     "answer": "by, by",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "Whatever you decide ____ stick ____ it.",
+     "answer": "on / upon, to",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "Truth triumphs ____ falsehood ____ the end.",
+     "answer": "over, in",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "China is ____ the north of India.",
+     "answer": "to",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "You must write answers ____ ink.",
+     "answer": "in",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "I sent a letter ____ hand, but he did not come ____ it.",
+     "answer": "by, for",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "He lives hand ____ mouth.",
+     "answer": "to",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "He shone in life ____ dint ____ hard labour.",
+     "answer": "by, of",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "The man is ____ the brink ____ ruin.",
+     "answer": "on, of",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "The captain died ____ the eve ____ victory.",
+     "answer": "on, of",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "I devoted my time ____ reading.",
+     "answer": "to",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "The boy is not confident ____ success ____ the examination.",
+     "answer": "of, in",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "They are dependent ____ me and I have to work ____ them.",
+     "answer": "on, for",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "Hari was punished ____ the teacher ____ a fine.",
+     "answer": "by, with",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "I was astonished ____ his failure.",
+     "answer": "at",
+     "options": [],
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 240,
+   "lesson": "Exercises",
+   "label": "(B)",
+   "instruction": "Fill up the blanks in the following with appropriate Prepositions :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "fillblank",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "The man is incapable ____ doing good work.",
+     "answer": "of",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "He is married ____ my cousin.",
+     "answer": "to",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "He is involved ____ difficulties.",
+     "answer": "in",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "There is no exception ____ this rule.",
+     "answer": "to",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "Everybody should rely ____ his own efforts.",
+     "answer": "on / upon",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "He exchanged ____ me his gramophone ____ a camera.",
+     "answer": "with, for",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "His views do not accord ____ mine.",
+     "answer": "with",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "Boys over sixteen are debarred ____ competing.",
+     "answer": "from",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "He is prompt ____ carrying ____ orders.",
+     "answer": "in, out",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "Hard work and perseverance are indispensable ____ success in life.",
+     "answer": "to / for",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "The patient is now free ____ danger. He is free ____ his money.",
+     "answer": "from, with",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "They supplied the poor ____ clothing; we supplied clothing ____ the poor.",
+     "answer": "with, to",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "The teacher impressed ____ us the value of discipline.",
+     "answer": "upon / on",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "Let us talk ____ something else.",
+     "answer": "about / of",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "We are all slaves ____ conventions.",
+     "answer": "to",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "No man should be a slave ____ his passions.",
+     "answer": "of / to",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "He is known ____ all ____ his riches.",
+     "answer": "to, for",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "Did you beg pardon ____ the teacher?",
+     "answer": "of",
+     "options": [],
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 240,
+   "lesson": "Exercises",
+   "label": "(C)",
+   "instruction": "Fill up the blanks in the following with appropriate Prepositions or Adverbial particles :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "fillblank",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "Hard labour will tell ____ your health.",
+     "answer": "on / upon",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "He did agree ____ me ____ this point.",
+     "answer": "with, on",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "We took a boat and rowed ____ the stream ____ the opposite bank.",
+     "answer": "across, to",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "Please give me a pen to write ____.",
+     "answer": "with",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "Forty students competed ____ one another ____ a single prize.",
+     "answer": "with, for",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "He is blind ____ one eye, but he is not blind ____ his defects.",
+     "answer": "of, to",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "We set ____ on our journey at once.",
+     "answer": "out / off",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "A naughty boy ran ____ with my watch.",
+     "answer": "away / off",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "Take ____ your shoes and put them ____ a corner of the room.",
+     "answer": "off, in",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "The bus knocked the child ____ at 8 o'clock.",
+     "answer": "down",
+     "options": [],
+     "marks": 1
+    },
+    {
+     "text": "Have you packed your luggage ____?",
+     "answer": "up",
+     "options": [],
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 241,
+   "lesson": "Exercises",
+   "label": "(D)",
+   "instruction": "Fill the blanks in the following with appropriate Prepositions :-",
+   "kind": "whole",
+   "source": "exercise",
+   "question_type": "fillblank",
+   "difficulty": "hard",
+   "items": [
+    {
+     "text": "I am not familiar ____ that subject; so I cannot fall in ____ your views, or engage ____ this controversy any longer. The man fought ____ the robber ____ life. While the cat was running ____ the mouse, the mouse ran ____ its hole and freed itself ____ danger. He loitered ____ this place ____ the greater part ____ the day, sometimes leaning ____ the wall and sometimes strolling ____ the opposite side ____ the street. The magistrate sentenced him ____ a fine ____ trespass. A man who confides ____ a friend will not conceal anything ____ him, but will confer ____ him ____ all matters ____ real importance. You cannot compete ____ a man who is superior ____ yourself ____ resources. The man is invested ____ full authority from me to invest my money ____ that speculation. One boy boasts ____ his wealth, another prides himself ____ his wisdom. He is indifferent ____ heat and cold, because he has a strong chest and there is no need ____ caution; he is sorry, however, that you need so much caution ____ every change ____ the weather.",
+     "answer": "with, with, in, with, for, after, into, from, about, for, of, against, along / on, of, to, for, in, from, with, on, of, with, to, in, with, in, of, on, to, of / for, at, of",
+     "marks": 5,
+     "options": []
+    }
+   ]
+  },
+  {
+   "page": 241,
+   "lesson": "Exercises",
+   "label": "(E)",
+   "instruction": "Fill up the blanks in the following with appropriate Prepositions :-",
+   "kind": "whole",
+   "source": "exercise",
+   "question_type": "fillblank",
+   "difficulty": "hard",
+   "items": [
+    {
+     "text": "He promised to abide ____ the contract and they relied ____ his honour ____ its fulfilment. But they were disappointed ____ their hopes and found they could never trust their work ____ him again. He lives ____ small luxury and accustoms himself ____ humble fare such as is suitable ____ a person ____ small income. The man who stood ____ the magistrate yesterday was accused ____ pelting his neighbour; but at last he was acquitted ____ the charge brought ____ him. A man ____ honour will adhere ____ his convictions, and act ____ a sense ____ duty, even if men rail ____ him and think him weak ____ understanding and wanting ____ common sense. The intentions ____ that man admit ____ no doubt; we must agree ____ his terms, whether we approve ____ them or not, and there is no reason to be anxious ____ the result. Aim ____ doing your duty ____ all risks, and do not be uneasy in mind ____ the consequences.",
+     "answer": "by, on, for, in, to, in, to, for, of, before, of, of, against, of, to, from, of, at, in, in, of, of, to, of, about, at, at, about",
+     "marks": 5,
+     "options": []
+    }
+   ]
+  }
+ ]
+}

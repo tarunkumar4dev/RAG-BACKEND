@@ -1,0 +1,421 @@
+{
+ "book": "new_method_english_grammar",
+ "book_title": "A New Method English Grammar (Class IX & X)",
+ "chapter_number": 12,
+ "chapter": "Conjunctions and Relatives",
+ "pages": [
+  194,
+  204
+ ],
+ "source_pdf": "99f182ee-English_A New Method English Grammar_Hindi_Class IX-X.pdf",
+ "exercises": [
+  {
+   "page": 196,
+   "lesson": "LESSON 1 Conjunctives and Relatives",
+   "label": "",
+   "instruction": "Pick out the different kinds of conjunctives from the following sentences :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "Our bodies are small but our minds are great.",
+     "options": [],
+     "answer": "but: Conjunction",
+     "marks": 1
+    },
+    {
+     "text": "Since you say so I must believe it.",
+     "options": [],
+     "answer": "Since: Preposition",
+     "marks": 1
+    },
+    {
+     "text": "Ashok as well as Ramesh was present there.",
+     "options": [],
+     "answer": "as well as: Conjunction",
+     "marks": 1
+    },
+    {
+     "text": "He died int he village where he was born.",
+     "options": [],
+     "answer": "where: Relative Adverb",
+     "marks": 1
+    },
+    {
+     "text": "This is the watch which I bought yesterday.",
+     "options": [],
+     "answer": "which: Relative Pronoun",
+     "marks": 1
+    },
+    {
+     "text": "Tell me the exact time when they will start.",
+     "options": [],
+     "answer": "when: Relative Adverb",
+     "marks": 1
+    },
+    {
+     "text": "She did not disclose who she was.",
+     "options": [],
+     "answer": "who: Interrogative Pronoun",
+     "marks": 1
+    },
+    {
+     "text": "Will you tell me which pen you like best?",
+     "options": [],
+     "answer": "which: Interrogative Adjective",
+     "marks": 1
+    },
+    {
+     "text": "The boy showed the reason why he left the school.",
+     "options": [],
+     "answer": "why: Relative Adverb",
+     "marks": 1
+    },
+    {
+     "text": "Hari is playing but his sister is reading.",
+     "options": [],
+     "answer": "but: Conjunction",
+     "marks": 1
+    },
+    {
+     "text": "I enquired of them who had broken the window.",
+     "options": [],
+     "answer": "who: Interrogative Pronoun",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 198,
+   "lesson": "LESSON 2 Conjunctions",
+   "label": "",
+   "instruction": "Frame sentences with the following conjunctions :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "Both ..... and",
+     "options": [],
+     "answer": "Sample: He is both wise and intelligent.",
+     "marks": 1
+    },
+    {
+     "text": "Not only ..... but .... also",
+     "options": [],
+     "answer": "Sample: He was not only beaten but was fined also.",
+     "marks": 1
+    },
+    {
+     "text": "As well as",
+     "options": [],
+     "answer": "Sample: Ashok as well as Ramesh was present there.",
+     "marks": 1
+    },
+    {
+     "text": "Neither ....... nor",
+     "options": [],
+     "answer": "Sample: He is neither intelligent nor laborious.",
+     "marks": 1
+    },
+    {
+     "text": "While",
+     "options": [],
+     "answer": "Sample: You failed, while your brother passed.",
+     "marks": 1
+    },
+    {
+     "text": "However",
+     "options": [],
+     "answer": "Sample: You are guilty, however, I excuse you this time.",
+     "marks": 1
+    },
+    {
+     "text": "Still",
+     "options": [],
+     "answer": "Sample: He is very wealthy still he is not happy.",
+     "marks": 1
+    },
+    {
+     "text": "Whereas",
+     "options": [],
+     "answer": "Sample: Wise men love truth whereas fools shun.",
+     "marks": 1
+    },
+    {
+     "text": "Otherwise",
+     "options": [],
+     "answer": "Sample: Work hard otherwise you shall fail.",
+     "marks": 1
+    },
+    {
+     "text": "Consequently.",
+     "options": [],
+     "answer": "Sample: He was caught while stealing, consequently, he was sent to jail.",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 200,
+   "lesson": "LESSON 3 Subordinating Conjunctions",
+   "label": "A.",
+   "instruction": "Point out the conjunctions in the following and state whether they are coordinating or subordinating :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "Do not go before I come.",
+     "options": [],
+     "answer": "before: subordinating",
+     "marks": 1
+    },
+    {
+     "text": "He is richer than I am.",
+     "options": [],
+     "answer": "than: subordinating",
+     "marks": 1
+    },
+    {
+     "text": "You will be late unless you hurry.",
+     "options": [],
+     "answer": "unless: subordinating",
+     "marks": 1
+    },
+    {
+     "text": "Jadu asked whether he might have a holiday.",
+     "options": [],
+     "answer": "whether: subordinating",
+     "marks": 1
+    },
+    {
+     "text": "I hear that your father is in Patna.",
+     "options": [],
+     "answer": "that: subordinating",
+     "marks": 1
+    },
+    {
+     "text": "The earth is larger than the moon.",
+     "options": [],
+     "answer": "than: subordinating",
+     "marks": 1
+    },
+    {
+     "text": "Catch me if you can.",
+     "options": [],
+     "answer": "if: subordinating",
+     "marks": 1
+    },
+    {
+     "text": "They can travel by water or land.",
+     "options": [],
+     "answer": "or: coordinating",
+     "marks": 1
+    },
+    {
+     "text": "You may ask, if you have any doubt.",
+     "options": [],
+     "answer": "if: subordinating",
+     "marks": 1
+    },
+    {
+     "text": "Bread and butter are my favourite food.",
+     "options": [],
+     "answer": "and: coordinating",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 201,
+   "lesson": "LESSON 3 Subordinating Conjunctions",
+   "label": "B.",
+   "instruction": "Fill up the missing word or words in the following :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "fillblank",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "No sooner had he arrived ____ the train steamed off.",
+     "options": [],
+     "answer": "than",
+     "marks": 1
+    },
+    {
+     "text": "Either take this ____ that.",
+     "options": [],
+     "answer": "or",
+     "marks": 1
+    },
+    {
+     "text": "He lost not only his money ____ his box.",
+     "options": [],
+     "answer": "but also",
+     "marks": 1
+    },
+    {
+     "text": "We both love ____ honour him.",
+     "options": [],
+     "answer": "and",
+     "marks": 1
+    },
+    {
+     "text": "I don't care whether you stay ____ go.",
+     "options": [],
+     "answer": "or",
+     "marks": 1
+    },
+    {
+     "text": "Wise men love truth ____ foods shun it.",
+     "options": [],
+     "answer": "whereas",
+     "marks": 1
+    },
+    {
+     "text": "He is poor ____ he is contented.",
+     "options": [],
+     "answer": "yet",
+     "marks": 1
+    },
+    {
+     "text": "Scarcely had he gone ____ a policeman arrived at the gate.",
+     "options": [],
+     "answer": "when",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 202,
+   "lesson": "LESSON 4 Relatives",
+   "label": "",
+   "instruction": "Fill up the gaps in the following with relatives :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "fillblank",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "The man ____ you want has come here.",
+     "options": [],
+     "answer": "whom",
+     "marks": 1
+    },
+    {
+     "text": "The boy ____ was here has gone away.",
+     "options": [],
+     "answer": "who",
+     "marks": 1
+    },
+    {
+     "text": "The eggs ____ I bought yesterday are not good.",
+     "options": [],
+     "answer": "which",
+     "marks": 1
+    },
+    {
+     "text": "The flowers ____ my friend gave me are lovely.",
+     "options": [],
+     "answer": "which",
+     "marks": 1
+    },
+    {
+     "text": "Smoking ____ is a bad habit, is nevertheless popular.",
+     "options": [],
+     "answer": "which",
+     "marks": 1
+    },
+    {
+     "text": "Grammar, ____ I dislike very much, is good for me.",
+     "options": [],
+     "answer": "which",
+     "marks": 1
+    },
+    {
+     "text": "Flies, ____ come mostly in the summer, carry diseases.",
+     "options": [],
+     "answer": "which",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 204,
+   "lesson": "LESSON 5 Co-relatives",
+   "label": "",
+   "instruction": "Fill up the blanks in the following :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "fillblank",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "Neither a lender ..... a borrower be.",
+     "options": [],
+     "answer": "nor",
+     "marks": 1
+    },
+    {
+     "text": "Work hard ..... you should fail.",
+     "options": [],
+     "answer": "lest",
+     "marks": 1
+    },
+    {
+     "text": "Though it was raining ...... the game was played.",
+     "options": [],
+     "answer": "yet",
+     "marks": 1
+    },
+    {
+     "text": "No sooner was the pistol fired ...... the competitors started running.",
+     "options": [],
+     "answer": "than",
+     "marks": 1
+    },
+    {
+     "text": "She is ......... intelligent nor industrious.",
+     "options": [],
+     "answer": "neither",
+     "marks": 1
+    },
+    {
+     "text": "Scarcely had I recovered from the cold ........ I had an attack of malaria.",
+     "options": [],
+     "answer": "when",
+     "marks": 1
+    },
+    {
+     "text": "The bridge must be repaired ....... it will soon collapse.",
+     "options": [],
+     "answer": "or",
+     "marks": 1
+    },
+    {
+     "text": "He must be deaf ......... he doesn't seem to hear us.",
+     "options": [],
+     "answer": "for",
+     "marks": 1
+    },
+    {
+     "text": "He gave me such help ......... he could.",
+     "options": [],
+     "answer": "as",
+     "marks": 1
+    },
+    {
+     "text": "The work was ......... difficult that no one alone could do it.",
+     "options": [],
+     "answer": "so",
+     "marks": 1
+    }
+   ]
+  }
+ ]
+}
