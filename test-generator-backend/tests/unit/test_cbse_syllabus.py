@@ -70,7 +70,7 @@ def test_every_reference_fits_one_prompt_slot_and_says_what_is_not_assessed():
 
 def test_class_10_science_has_its_own_syllabus_and_maths_keeps_maths_syllabus():
     assert cs.get("Class 10", "science") is SCI
-    assert cs.get("10", "Political Science") is not SCI and cs.get("9", "Science") is None
+    assert cs.get("10", "Political Science") is not SCI and cs.get("8", "Science") is None
     assert cs.get("10", "Mathematics") is None
 
 
