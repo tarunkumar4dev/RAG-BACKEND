@@ -207,12 +207,14 @@ def test_picker_class11_physics_returns_all_18_chapters(monkeypatch):
     assert out["groups"] is None
 
 
+# Class 9: Class 10 Economics / English / Political Science list the official CBSE syllabus instead
+# (app/services/cbse_syllabus.py, tests/unit/test_cbse_syllabus_class10.py); these test the stored-list picker.
 def test_picker_one_name_per_chapter_and_upper_case_only_chapters_shown(monkeypatch):
-    rows = (_rows("Economics", ["Development", "MONEY AND CREDIT"])
-            + _rows("Economics", ["DEVELOPMENT"], start=100))              # upper-case twin of Development
-    out = _picker(monkeypatch, rows, "Economics", "10")
+    rows = (_rows("Economics", ["Development", "MONEY AND CREDIT"], cls="9")
+            + _rows("Economics", ["DEVELOPMENT"], cls="9", start=100))     # upper-case twin of Development
+    out = _picker(monkeypatch, rows, "Economics", "9")
     assert out["chapters"] == ["Development", "MONEY AND CREDIT"]          # was [] for all-upper-case subjects
-    resolver = rag._chapter_list("Economics", "10")
+    resolver = rag._chapter_list("Economics", "9")
     assert set(resolver) == {"Development", "DEVELOPMENT", "MONEY AND CREDIT"}
     picker_keys = {rag.normalize_chapter_key(c) for c in out["chapters"]}
     for name in resolver:                          # every spelling still resolves, to a chapter the picker shows
@@ -221,10 +223,10 @@ def test_picker_one_name_per_chapter_and_upper_case_only_chapters_shown(monkeypa
 
 
 def test_picker_groups_contain_every_chapter(monkeypatch):
-    rows = (_rows("English", ["A Letter to God", "Nelson Mandela"], book="first_flight", ctype="prose")
-            + _rows("English", ["Dust of Snow"], book="first_flight", ctype="poem", start=100)
-            + _rows("English", ["Grammar Notes"], start=200))               # no book
-    out = _picker(monkeypatch, rows, "English", "10")
+    rows = (_rows("English", ["A Letter to God", "Nelson Mandela"], cls="9", book="first_flight", ctype="prose")
+            + _rows("English", ["Dust of Snow"], cls="9", book="first_flight", ctype="poem", start=100)
+            + _rows("English", ["Grammar Notes"], cls="9", start=200))      # no book
+    out = _picker(monkeypatch, rows, "English", "9")
     in_groups = sorted(c["name"] for g in out["groups"] for c in g["chapters"])
     assert in_groups == sorted(out["chapters"]) == sorted(["A Letter to God", "Nelson Mandela", "Dust of Snow", "Grammar Notes"])
     for g in out["groups"]:
@@ -233,7 +235,7 @@ def test_picker_groups_contain_every_chapter(monkeypatch):
 
 
 def test_picker_subject_with_underscore_matches(monkeypatch):
-    out = _picker(monkeypatch, _rows("Political_Science", ["Power Sharing"]), "Political_Science", "10")
+    out = _picker(monkeypatch, _rows("Political_Science", ["Power Sharing"], cls="9"), "Political_Science", "9")
     assert out["chapters"] == ["Power Sharing"]
 
 

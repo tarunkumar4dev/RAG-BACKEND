@@ -712,7 +712,8 @@ def _retrieve_with_syllabus(syllabus, chapters, topics, subject, class_grade, ma
         ch = cbse_syllabus.find_chapter(syllabus, name)
         if ch and ch["name"] not in [w["name"] for w in wanted]:
             wanted.append(ch)
-    outside = [c for c in chapters if not cbse_syllabus.find_chapter(syllabus, c)]
+    outside = [c for c in chapters
+               if not cbse_syllabus.find_chapter(syllabus, c) and not is_sourceless_chapter(subject, c)]
     if outside:
         logger.warning(f"Not in the CBSE {cbse_syllabus.SESSION} syllabus for class {class_grade} {subject}: {outside}")
 
@@ -738,7 +739,8 @@ def _retrieve_with_syllabus(syllabus, chapters, topics, subject, class_grade, ma
             continue
         text_chunks.append(dict(row, chapter=official))
 
-    syllabus_chunks = [{"id": f"cbse-syllabus:{ch['number']}", "chapter": ch["name"], "subject": syllabus["subject"],
+    # id by title: English numbers its chapters per book, so "1" is both "A Letter to God" and "Dust of Snow"
+    syllabus_chunks = [{"id": f"cbse-syllabus:{ch['name']}", "chapter": ch["name"], "subject": syllabus["subject"],
                         "class_grade": syllabus["class_grade"], "similarity": 1.0, "source": "cbse_syllabus",
                         "content": cbse_syllabus.chapter_reference(syllabus, ch["name"])} for ch in wanted]
     logger.info(f"Syllabus retrieval: {len(wanted)} chapters, {len(text_chunks)} NCERT chunks"

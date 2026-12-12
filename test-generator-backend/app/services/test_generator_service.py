@@ -373,6 +373,7 @@ ENGLISH_WRITING_TYPES = {
     "invitation": "Invitation (50-60 words) — formal/informal invitation cards for events, ceremonies, functions",
     "poster": "Poster Making (50-60 words) — awareness campaigns, social issues, school events with visual layout described",
     "any": "Either a Formal Letter, Analytical Paragraph, Notice, or Invitation (as per marks). Vary across questions.",
+    "any_class10": "Either a Formal Letter or an Analytical Paragraph (100-120 words each). Vary across questions.",
 }
 
 ENGLISH_GRAMMAR_TOPICS = [
@@ -433,6 +434,9 @@ def _build_english_writing_prompt(chapter, request, count, section_key=None, sec
         writing_type = ENGLISH_WRITING_TYPES["invitation"]
     elif "poster" in topic:
         writing_type = ENGLISH_WRITING_TYPES["poster"]
+    elif re.sub(r"\D", "", str(getattr(request, "class_grade", ""))) == "10":
+        # CBSE 2026-27 Class X (English Language & Literature, 184): writing = formal letter + analytical paragraph only
+        writing_type = ENGLISH_WRITING_TYPES["any_class10"]
     else:
         writing_type = ENGLISH_WRITING_TYPES["any"]
 
