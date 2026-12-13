@@ -43,6 +43,7 @@ import httpx
 from google import genai
 from google.genai import errors as genai_errors
 from google.genai import types as genai_types
+from app.services.math_spans import protect_math_json
 from app.core.config import settings
 from app.services.answer_checker import confidence as confidence_rules, crosscheck
 from app.services.answer_checker.usage_cost import call_cost_inr
@@ -619,7 +620,7 @@ def _generate_json(client: genai.Client, contents: list, tag: str, max_retries: 
 
 
 def _json_object(response) -> dict:
-    data = json.loads(response.text)
+    data = json.loads(protect_math_json(response.text))
     if not isinstance(data, dict):
         raise ValueError("model returned JSON that is not an object")
     return data
