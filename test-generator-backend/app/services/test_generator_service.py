@@ -31,6 +31,7 @@ import httpx
 from google import genai
 from google.genai import types as genai_types
 
+from app.services.math_spans import MATH_SPAN, protect_math_json
 from app.core.config import settings
 from app.services import dedup_gate, maths_syllabus
 from app.services.rag_service import (
@@ -972,7 +973,7 @@ Difficulty: {DIFF_INST.get(diff_val, DIFF_INST["medium"])}
 FORMAT RULES:
 {fmt_line}
 
-{MATH_FORMAT_INSTRUCTION}
+{_math_format_instruction(request.subject)}
 
 "format" must be exactly "{fmt_val}". "chapter" must be exactly "{chapter.chapter}".
 Each question must test a DIFFERENT concept ({stat_subtopic}). Vary contexts and data.
@@ -1148,6 +1149,18 @@ def _subject_family(subject: str) -> str:
         if any(k in s for k in keys):
             return family
     return "general"
+
+
+def _math_format_instruction(subject: str) -> str:
+    if _subject_family(subject) != "maths":
+        return MATH_FORMAT_INSTRUCTION
+    return r"""MATH FORMATTING RULES:
+Use inline $...$ for mathematical expressions in questions, options, answers,
+explanations and marking steps. Keep surrounding prose outside the delimiters.
+Use standard KaTeX notation. Double each LaTeX backslash in JSON strings.
+Example JSON value: "Find $\\frac{1}{\\alpha}+\\frac{1}{\\beta}$ for $p(x)=6x^2-5x-3$."
+Use simple fractions, powers, roots and Greek letters. Avoid custom macros,
+HTML and layout commands. Keep literal currency amounts outside formulas."""
 
 
 def _quality_directives(subject: str) -> str:
@@ -1425,7 +1438,7 @@ def _build_chapter_prompt(chapter, request, context_chunks, count, section_key=N
 
 {pedagogy}
 
-{MATH_FORMAT_INSTRUCTION}
+{_math_format_instruction(request.subject)}
 
 ═══ THIS REQUEST ═══
 Class {request.class_grade} {request.subject} — Chapter: {chapter.chapter}{section_ctx}
@@ -1566,7 +1579,7 @@ Difficulty: {DIFF_INST.get(diff_val, DIFF_INST["medium"])}
 FORMAT RULES:
 {fmt_line}
 
-{MATH_FORMAT_INSTRUCTION}
+{_math_format_instruction(request.subject)}
 
 "format" must be exactly "{fmt_val}". "chapter" must be exactly "{chapter.chapter}".
 
@@ -1679,6 +1692,7 @@ def _extract_json(raw: str) -> dict:
     if fence:
         text = fence.group(1).strip()
 
+    text = protect_math_json(text)
     open_braces = text.count("{")
     close_braces = text.count("}")
     open_brackets = text.count("[")
@@ -1765,10 +1779,20 @@ UNICODE_REPLACEMENTS = {
 def _clean_gemini_text(text: str) -> str:
     if not text:
         return text
-    result = text
-    result = result.replace('₹', 'Rs.')
-    result = _fix_modifier_letters(result)
-    result = re.sub(r'\$([^$]+)\$', r'\1', result)
+    # Preserve complete expressions through generation, saving and rubric creation.
+    # Only apply the legacy plain-text conversions outside math delimiters.
+    parts = []
+    start = 0
+    for match in MATH_SPAN.finditer(text):
+        parts.append(_clean_prose(text[start:match.start()]))
+        parts.append(match.group())
+        start = match.end()
+    parts.append(_clean_prose(text[start:]))
+    return "".join(parts).strip()
+
+
+def _clean_prose(text: str) -> str:
+    result = _fix_modifier_letters(text.replace('₹', 'Rs.'))
     for latex, uni in sorted(UNICODE_REPLACEMENTS.items(), key=lambda x: -len(x[0])):
         result = result.replace(latex, uni)
     for _ in range(3):
@@ -1790,9 +1814,7 @@ def _clean_gemini_text(text: str) -> str:
     result = re.sub(r'\\([a-zA-Z]+)\{([^}]*)\}', r'\2', result)
     result = re.sub(r'\\([a-zA-Z]+)', '', result)
     result = result.replace('{', '').replace('}', '')
-    lines = result.split('\n')
-    result = '\n'.join(re.sub(r' +', ' ', line).strip() for line in lines).strip()
-    return result
+    return re.sub(r' *\n *', '\n', re.sub(r' +', ' ', result))
 
 
 def _parse_question_table(raw_table: dict) -> Optional[QuestionTable]:
@@ -3497,7 +3519,7 @@ FORMAT OUTPUT RULES:
 - For "long_answer": "options": null, detailed correct_answer + "marking_scheme": [{{"step":"...","marks":1}}].
 - For "case_based": "text": rich real-world scenario + (i), (ii), (iii), "options": null, "sub_parts": [{{"label":"i","text":"...","marks":1,"answer":"..."}},{{"label":"ii","text":"...","marks":1,"answer":"..."}},{{"label":"iii","text":"...","marks":2,"answer":"..."}}].
 
-{MATH_FORMAT_INSTRUCTION}
+{_math_format_instruction(request.subject)}
 
 Each question MUST set "chapter": "{chapter.chapter}" and test a DIFFERENT sub-topic.
 
