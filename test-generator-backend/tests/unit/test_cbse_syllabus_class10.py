@@ -221,4 +221,4 @@ def test_class10_english_writing_is_letter_or_analytical_paragraph():
                                                              format="long_answer", marks_per_question=5)])
         return g._build_english_writing_prompt(req.chapters[0], req, 1)
     assert "Formal Letter or an Analytical Paragraph" in prompt("10")
-    assert "Notice, or Invitation" in prompt("11")
+    assert "Notice, or Invitation" in prompt("8")

@@ -224,7 +224,7 @@ def test_class9_writing_task_follows_the_marks(marks, task, words):
 def test_class9_named_task_wins_and_other_classes_are_unchanged():
     assert "Essay (200-250 words)" in _writing("9", 5, topic="essay")
     assert "Formal Letter or an Analytical Paragraph" in _writing("10", 5)
-    assert "CLASS IX FORMATS" not in _writing("10", 5) and "CLASS IX FORMATS" not in _writing("11", 5)
+    assert "CLASS IX FORMATS" not in _writing("10", 5) and "FORMATS (in your model answer)" not in _writing("8", 5)
 
 
 def test_class9_grammar_topics():
