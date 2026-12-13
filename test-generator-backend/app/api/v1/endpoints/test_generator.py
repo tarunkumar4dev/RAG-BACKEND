@@ -713,14 +713,14 @@ def _transform_backend_to_frontend(resp, req: FrontendGenerateRequest) -> Fronte
 # ENDPOINT: Generate from Frontend (v3.3 — hardened)
 # ═══════════════════════════════════════════════════════════════════════
 
-def _log_failed_paper(stats, req, already) -> None:
+def _log_failed_paper(stats, req, already, request_id=None) -> None:
     """A failed paper still spent money: log what it used (unless the success line was already written)."""
     if already is not None:
         return
     u = stats.as_usage()
     if u["calls"]:
         log_usage("paper_cbse" if getattr(req, "cbsePattern", False) else "paper", req.userId, u,
-                  outcome="failed", est_cost_usd=u.get("est_cost_usd"))
+                  outcome="failed", est_cost_usd=u.get("est_cost_usd"), request_id=request_id)
 
 
 # tests.status while a paper is being made: generating -> draft (delivered) | failed. /save later sets "saved".
@@ -834,12 +834,14 @@ async def generate_from_frontend(req: FrontendGenerateRequest, user: AuthUser = 
 
         if effective_cbse and is_accountancy:
             from app.services.test_generator_service import generate_cbse_accountancy_paper
-            backend_response = generate_cbse_accountancy_paper(backend_request, context_chunks)
+            backend_response = await run_in_threadpool(
+                generate_cbse_accountancy_paper, backend_request, context_chunks)
         else:
-            backend_response = generate_test(backend_request, context_chunks, cbse_pattern=effective_cbse)
+            backend_response = await run_in_threadpool(
+                generate_test, backend_request, context_chunks, cbse_pattern=effective_cbse)
         u = stats.as_usage()
         ai_usage = log_usage("paper_cbse" if effective_cbse else "paper", req.userId, u,
-                             est_cost_usd=u.get("est_cost_usd"))
+                             est_cost_usd=u.get("est_cost_usd"), request_id=test_id)
 
         frontend_response = _transform_backend_to_frontend(backend_response, req)
         if row_started:
@@ -906,24 +908,24 @@ async def generate_from_frontend(req: FrontendGenerateRequest, user: AuthUser = 
     except HTTPException:
         if rsv is not None:
             release(rsv)
-        _log_failed_paper(stats, req, ai_usage)
+        _log_failed_paper(stats, req, ai_usage, request_id=test_id)
         raise
     except ChapterContextMissing as e:
         # Raised before any LLM call: a requested chapter has no source text. Quota released, nothing was generated.
         if rsv is not None:
             release(rsv)
-        _log_failed_paper(stats, req, ai_usage)
+        _log_failed_paper(stats, req, ai_usage, request_id=test_id)
         logger.error(f"Frontend generate refused: no source text for {e.chapters} ({req.subject} {req.classGrade})")
         return JSONResponse(status_code=422, content=e.to_body())
     except ValueError as e:
         if rsv is not None:
             release(rsv)
-        _log_failed_paper(stats, req, ai_usage)
+        _log_failed_paper(stats, req, ai_usage, request_id=test_id)
         raise HTTPException(status_code=422, detail=str(e))
     except Exception as e:
         if rsv is not None:
             release(rsv)
-        _log_failed_paper(stats, req, ai_usage)
+        _log_failed_paper(stats, req, ai_usage, request_id=test_id)
         error_str = str(e)
         if getattr(e, "status_code", None) == 503:   # paid-call budget spent / provider down: fail fast, clear text
             raise HTTPException(status_code=503, detail=error_str, headers={"Retry-After": "120"})
@@ -1741,7 +1743,7 @@ def _run_verify(req: VerifyAnswersRequest, user_id: str) -> dict:
         u = stats.as_usage()
     if u["calls"]:
         log_usage("paper_verify", user_id, u, outcome="ok" if out.get("available") else "failed",
-                  est_cost_usd=u.get("est_cost_usd"))
+                  est_cost_usd=u.get("est_cost_usd"), request_id=getattr(req, "testId", None))
     for r in out.get("results") or []:
         if "correctAnswer" in r:
             r["correct_answer"] = r["correctAnswer"]
