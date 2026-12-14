@@ -38,7 +38,9 @@ def test_export_symbols():
         text = render(QUESTION)
         assert "(1/α) + (1/β)" in text
         assert "$" not in text and "\\" not in text
-        assert render(r"\(\triangle ABC\) $$\beta$$ \[\angle A\]") == "△ ABC β ∠ A"
+        # \triangle now maps to U+2206 ∆ (present in the embedded Symbol font), not U+25B3 △ (which the font
+        # does not have — it tofu'd in the Class 10 Maths demo PDF: "In △ ABC" came out as "In I ABC").
+        assert render(r"\(\triangle ABC\) $$\beta$$ \[\angle A\]") == "∆ ABC β ∠ A"
 
 
 def test_mixed_prose_and_display_math():
