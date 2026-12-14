@@ -41,6 +41,7 @@ ROUTE_LIMITS = {
     "GET /api/v1/test-generator/status/{test_id}": 120,   # progress polling
     "POST /api/v1/test-generator/export": 30,
     "POST /api/v1/test-generator/export-answer-key": 30,
+    "POST /api/v1/test-generator/preview": 180,
     "POST /api/v1/modules/process": 10,
     "POST /api/v1/modules/{module_id}/generate-test": 20,
     "POST /api/v1/modules/{module_id}/generate-worksheet": 20,

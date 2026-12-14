@@ -11,7 +11,7 @@ v3.3 changes (SECURITY):
   - Removed debug INSERT logs that printed full row data
 """
 
-from fastapi import APIRouter, Depends, Header, HTTPException
+from fastapi import APIRouter, Depends, Header, HTTPException, Request
 from fastapi.responses import JSONResponse, Response
 from pydantic import BaseModel, ConfigDict, Field, ValidationInfo, field_validator
 from typing import Dict, List, Literal, Optional
@@ -40,7 +40,7 @@ from app.services.rag_service import retrieve_context, ChapterContextMissing, ch
 from app.services.ncert_dedupe import dedupe_ncert_rows
 from app.services import cbse_syllabus, maths_syllabus, ncert_library, pyq_bilingual
 from app.services.ncert_options import decode_options, strip_option_labels
-from app.core.auth import AuthUser, require_user
+from app.core.auth import AuthUser, optional_user, require_user
 from app.core.database import get_supabase, get_supabase_admin
 from app.core.config import settings
 from app.core.sanitize import sanitize_like, sanitize_text, sanitize_uuid, validate_class_grade
@@ -324,6 +324,11 @@ class ExportRequest(BaseModel):
     @classmethod
     def _val_export_wm(cls, v):
         return _clean_optional_text(v, 60)
+
+
+class PreviewRequest(ExportRequest):
+    """Fast paper / answer-key PDF preview payload."""
+    mode: Literal["paper", "answer_key"] = "paper"
 
 
 class FrontendSaveRequest(BaseModel):
@@ -783,6 +788,7 @@ def _start_tests_row(test_id: str, req: FrontendGenerateRequest, subject: str) -
     institute_name = getattr(req, "instituteName", None) or getattr(req, "institute_name", None)
     teacher_name = getattr(req, "teacherName", None) or getattr(req, "teacher_name", None)
     payload_meta = {
+        "source": "ai_generator",
         "document_type": doc_type,
         **({"institute_name": institute_name} if institute_name else {}),
         **({"teacher_name": teacher_name} if teacher_name else {}),
@@ -903,6 +909,7 @@ async def generate_from_frontend(req: FrontendGenerateRequest, user: AuthUser = 
         try:
             class_num_for_db = _extract_class_number(req.classGrade)
             payload_meta = {
+                "source": "ai_generator",
                 "document_type": doc_type,
                 **({"institute_name": institute_name} if institute_name else {}),
                 **({"teacher_name": teacher_name} if teacher_name else {}),
@@ -1033,7 +1040,7 @@ def _older_than(created_at, seconds: int) -> bool:
 # ENDPOINT: Export PDF / DOCX (hardened)
 # ═══════════════════════════════════════════════════════════════════════
 
-def _watermark_pdf(pdf_bytes: bytes, req, logo_b64: Optional[str]) -> bytes:
+def _watermark_pdf(pdf_bytes: bytes, req, logo_b64: Optional[str], *, fast: bool = False) -> bytes:
     """Optional watermark (text and/or faded logo) on every page of an exported PDF."""
     # Drawn as PDF text (not HTML), so strip control characters instead of HTML-escaping.
     text = re.sub(r"[\x00-\x1f\x7f]", "", req.watermarkText or "").strip()[:60] or None
@@ -1041,11 +1048,202 @@ def _watermark_pdf(pdf_bytes: bytes, req, logo_b64: Optional[str]) -> bytes:
     if not text and not logo:
         return pdf_bytes
     from app.services.pdf_branding import apply_pdf_watermark
-    return apply_pdf_watermark(pdf_bytes, text=text, logo_base64=logo)
+    return apply_pdf_watermark(pdf_bytes, text=text, logo_base64=logo, fast=fast)
+
+
+def _normalize_export_questions(raw_questions: list, *, mark_manual: bool = True) -> list:
+    out = []
+    for q in pyq_bilingual.flatten_paper(raw_questions):
+        if not isinstance(q, dict):
+            continue
+        item = dict(q)
+        if "section" not in item:
+            item["section"] = None
+        if mark_manual and (
+            item.get("isManual")
+            or item.get("is_manual")
+            or item.get("validationStatus") == "manual"
+            or item.get("validation_status") == "manual"
+        ):
+            item["isManual"] = True
+            item["is_manual"] = True
+        out.append(item)
+    return out
+
+
+def _client_ip(request: Optional[Request]) -> str:
+    if request is None:
+        return "unknown"
+    forwarded = request.headers.get("x-forwarded-for", "").split(",")[0].strip()
+    return forwarded or (request.client.host if request.client else "unknown")
+
+
+def _build_pdf_preview_bytes(
+    *,
+    mode: str,
+    normalized_questions: list,
+    req,
+    class_num: str,
+    template: str,
+    doc_type: str,
+    inst_name: Optional[str],
+    tchr_name: Optional[str],
+    logo_b64: Optional[str],
+    fast_watermark: bool = False,
+) -> bytes:
+    from app.services.export_service import (
+        generate_answer_key_pdf,
+        generate_pdf,
+        prefetch_question_images,
+    )
+
+    prefetch_question_images(normalized_questions)
+    compact = _resolve_req_compact_layout(req)
+    pdf_font = _resolve_req_pdf_font(req)
+
+    if mode == "answer_key":
+        pdf_bytes = generate_answer_key_pdf(
+            questions=normalized_questions,
+            exam_title=req.examTitle,
+            board=req.board,
+            class_grade=class_num,
+            subject=req.subject,
+            include_explanations=req.includeExplanations,
+            logo_base64=logo_b64,
+            paper_date=req.paperDate,
+            template=template,
+            teacher_name=tchr_name,
+            duration=req.duration,
+            institute_name=inst_name,
+            topic=req.topic,
+            document_type=doc_type,
+            pdf_font=pdf_font,
+        )
+    else:
+        pdf_bytes = generate_pdf(
+            questions=normalized_questions,
+            exam_title=req.examTitle,
+            board=req.board,
+            class_grade=class_num,
+            subject=req.subject,
+            include_answers=req.includeAnswers,
+            include_explanations=req.includeExplanations,
+            logo_base64=logo_b64,
+            paper_date=req.paperDate,
+            template=template,
+            teacher_name=tchr_name,
+            duration=req.duration,
+            institute_name=inst_name,
+            topic=req.topic,
+            document_type=doc_type,
+            compact_layout=compact,
+            pdf_font=pdf_font,
+        )
+    return _watermark_pdf(pdf_bytes, req, logo_b64, fast=fast_watermark)
+
+
+@router.post("/preview")
+async def preview_pdf(
+    req: PreviewRequest,
+    request: Request = None,
+    user: Optional[AuthUser] = Depends(optional_user),
+):
+    """High-performance PDF preview with tenant-scoped LRU caching, single-flight coalescing,
+    threadpool offloading, cancellation guards, and overload backpressure."""
+    from app.services.preview_service import (
+        PreviewBusyError,
+        PreviewCancelledError,
+        build_preview_cache_key,
+        build_preview_scope,
+        get_or_render_preview,
+    )
+
+    class_num = _extract_class_number(req.classGrade)
+    mode = req.mode
+    default_tpl = "teal" if mode == "answer_key" else "modern"
+    template = (req.template or default_tpl).strip().lower()
+    if template not in VALID_TEMPLATES:
+        template = default_tpl
+
+    normalized_questions = _normalize_export_questions(req.questions, mark_manual=(mode != "answer_key"))
+    if mode == "answer_key" and not normalized_questions:
+        raise HTTPException(status_code=422, detail="No questions provided.")
+
+    logo_b64 = req.logoBase64 or req.logo_base64
+    doc_type = _resolve_req_document_type(req)
+    inst_name = _clean_optional_text(req.institute_name or req.instituteName, 200)
+    tchr_name = _clean_optional_text(req.teacher_name or req.teacherName, 100)
+    wm_text = _clean_optional_text(req.watermarkText, 60)
+
+    scope_key = build_preview_scope(user.id if user else None, _client_ip(request))
+    cache_key = build_preview_cache_key(
+        scope_key,
+        {
+            "mode": mode,
+            "template": template,
+            "document_type": doc_type,
+            "compact_layout": _resolve_req_compact_layout(req) if mode != "answer_key" else False,
+            "pdf_font": _resolve_req_pdf_font(req),
+            "include_answers": req.includeAnswers,
+            "include_explanations": req.includeExplanations,
+            "exam_title": req.examTitle,
+            "board": req.board,
+            "class_grade": class_num,
+            "subject": req.subject,
+            "paper_date": req.paperDate,
+            "teacher_name": tchr_name,
+            "institute_name": inst_name,
+            "duration": req.duration,
+            "topic": req.topic,
+            "watermark_text": wm_text,
+            "watermark_logo": bool(req.watermarkLogo and logo_b64),
+            "logo_base64": logo_b64 if (req.watermarkLogo or template in ("colorful", "teal", "navy", "dark_green", "orange", "modern", "classic")) else None,
+            "questions": normalized_questions,
+        },
+    )
+
+    try:
+        rendered = await get_or_render_preview(
+            cache_key,
+            lambda: _build_pdf_preview_bytes(
+                mode=mode,
+                normalized_questions=normalized_questions,
+                req=req,
+                class_num=class_num,
+                template=template,
+                doc_type=doc_type,
+                inst_name=inst_name,
+                tchr_name=tchr_name,
+                logo_b64=logo_b64,
+                fast_watermark=True,
+            ),
+            is_disconnected=request.is_disconnected if request is not None else None,
+        )
+        return Response(
+            content=rendered.pdf_bytes,
+            media_type="application/pdf",
+            headers={
+                "Cache-Control": "no-store, private",
+                "X-Preview-Cache": rendered.cache_status,
+                "X-Preview-Ms": str(round(rendered.duration_ms, 1)),
+                "X-Preview-Key": rendered.cache_key[:16],
+            },
+        )
+    except PreviewCancelledError:
+        return Response(status_code=499, content=b"")
+    except PreviewBusyError as e:
+        raise HTTPException(status_code=503, detail=str(e), headers={"Retry-After": "2"})
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.error(f"Preview render error: {e}", exc_info=True)
+        raise HTTPException(status_code=500, detail="Preview failed. Please try again.")
 
 
 @router.post("/export")
-async def export_test(req: ExportRequest):
+async def export_test(req: ExportRequest, request: Request = None):
+    from app.services.preview_service import PreviewBusyError, PreviewCancelledError, run_bounded_cpu_job
+
     try:
         class_num = _extract_class_number(req.classGrade)
 
@@ -1059,23 +1257,7 @@ async def export_test(req: ExportRequest):
         if export_format not in VALID_EXPORT_FORMATS:
             raise HTTPException(status_code=422, detail="Invalid format. Use pdf or docx.")
 
-        normalized_questions = []
-        # "Both" papers: a question with en / hi blocks → one number, English then Hindi (pyq_bilingual)
-        for q in pyq_bilingual.flatten_paper(req.questions):
-            if not isinstance(q, dict):
-                continue
-            if 'section' not in q:
-                q['section'] = None
-            is_manual = bool(
-                q.get('isManual')
-                or q.get('is_manual')
-                or q.get('validationStatus') == 'manual'
-                or q.get('validation_status') == 'manual'
-            )
-            if is_manual:
-                q['isManual'] = True
-                q['is_manual'] = True
-            normalized_questions.append(q)
+        normalized_questions = _normalize_export_questions(req.questions, mark_manual=True)
 
         logo_b64 = req.logoBase64 or req.logo_base64
         topic_val = req.topic
@@ -1083,63 +1265,64 @@ async def export_test(req: ExportRequest):
         inst_name = _clean_optional_text(req.institute_name or req.instituteName, 200)
         tchr_name = _clean_optional_text(req.teacher_name or req.teacherName, 100)
         wm_text = _clean_optional_text(req.watermarkText, 60)
-        wm_logo = logo_b64 if req.watermarkLogo else None
         filename = sanitize_export_filename(req.examTitle, document_type=doc_type, is_answer_key=False)
 
         if export_format == "docx":
-            from app.services.export_service import generate_docx
-            file_bytes = generate_docx(
-                questions=normalized_questions,
-                exam_title=req.examTitle,
-                board=req.board,
-                class_grade=class_num,
-                subject=req.subject,
-                include_answers=req.includeAnswers,
-                include_explanations=req.includeExplanations,
-                logo_base64=logo_b64,
-                paper_date=req.paperDate,
-                template=template,
-                teacher_name=tchr_name,
-                duration=req.duration,
-                institute_name=inst_name,
-                topic=topic_val,
-                document_type=doc_type,
-                watermark_text=wm_text,
-                watermark_logo=bool(req.watermarkLogo and logo_b64),
-            )
+            def _build_docx() -> bytes:
+                from app.services.export_service import generate_docx, prefetch_question_images
+                prefetch_question_images(normalized_questions)
+                return generate_docx(
+                    questions=normalized_questions,
+                    exam_title=req.examTitle,
+                    board=req.board,
+                    class_grade=class_num,
+                    subject=req.subject,
+                    include_answers=req.includeAnswers,
+                    include_explanations=req.includeExplanations,
+                    logo_base64=logo_b64,
+                    paper_date=req.paperDate,
+                    template=template,
+                    teacher_name=tchr_name,
+                    duration=req.duration,
+                    institute_name=inst_name,
+                    topic=topic_val,
+                    document_type=doc_type,
+                    watermark_text=wm_text,
+                    watermark_logo=bool(req.watermarkLogo and logo_b64),
+                )
+
+            file_bytes = await run_bounded_cpu_job(_build_docx, is_disconnected=request.is_disconnected if request is not None else None)
             return Response(
                 content=file_bytes,
                 media_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
                 headers={"Content-Disposition": f'attachment; filename="{filename}.docx"'},
             )
         else:
-            from app.services.export_service import generate_pdf
-            file_bytes = generate_pdf(
-                questions=normalized_questions,
-                exam_title=req.examTitle,
-                board=req.board,
-                class_grade=class_num,
-                subject=req.subject,
-                include_answers=req.includeAnswers,
-                include_explanations=req.includeExplanations,
-                logo_base64=logo_b64,
-                paper_date=req.paperDate,
-                template=template,
-                teacher_name=tchr_name,
-                duration=req.duration,
-                institute_name=inst_name,
-                topic=topic_val,
-                document_type=doc_type,
-                compact_layout=_resolve_req_compact_layout(req),
-                pdf_font=_resolve_req_pdf_font(req),
+            file_bytes = await run_bounded_cpu_job(
+                lambda: _build_pdf_preview_bytes(
+                    mode="paper",
+                    normalized_questions=normalized_questions,
+                    req=req,
+                    class_num=class_num,
+                    template=template,
+                    doc_type=doc_type,
+                    inst_name=inst_name,
+                    tchr_name=tchr_name,
+                    logo_b64=logo_b64,
+                    fast_watermark=False,
+                ),
+                is_disconnected=request.is_disconnected if request is not None else None,
             )
-            file_bytes = _watermark_pdf(file_bytes, req, wm_logo)
             return Response(
                 content=file_bytes,
                 media_type="application/pdf",
                 headers={"Content-Disposition": f'attachment; filename="{filename}.pdf"'},
             )
 
+    except PreviewCancelledError:
+        return Response(status_code=499, content=b"")
+    except PreviewBusyError as e:
+        raise HTTPException(status_code=503, detail=str(e), headers={"Retry-After": "2"})
     except HTTPException:
         raise
     except Exception as e:
@@ -1147,36 +1330,30 @@ async def export_test(req: ExportRequest):
         raise HTTPException(status_code=500, detail="Export failed. Please try again.")
 
 @router.post("/export-answer-key")
-async def export_answer_key(req: AnswerKeyExportRequest):
+async def export_answer_key(req: AnswerKeyExportRequest, request: Request = None):
     """
     Standalone Answer Key download (separate PDF/DOCX file).
     Matches the sample PDF's clean institute-paper style.
     """
+    from app.services.preview_service import PreviewBusyError, PreviewCancelledError, run_bounded_cpu_job
+
     try:
         class_num = _extract_class_number(req.classGrade)
- 
+
         # SECURITY: Whitelist template
         template = (req.template or "teal").strip().lower()
         if template not in VALID_TEMPLATES:
             template = "teal"
- 
+
         # SECURITY: Whitelist format
         export_format = req.format.lower().strip()
         if export_format not in VALID_EXPORT_FORMATS:
             raise HTTPException(status_code=422, detail="Invalid format. Use pdf or docx.")
- 
-        # Normalize questions (same shape as /export); "Both" papers: one entry per number (pyq_bilingual)
-        normalized_questions = []
-        for q in pyq_bilingual.flatten_paper(req.questions):
-            if not isinstance(q, dict):
-                continue
-            if 'section' not in q:
-                q['section'] = None
-            normalized_questions.append(q)
- 
+
+        normalized_questions = _normalize_export_questions(req.questions, mark_manual=False)
         if not normalized_questions:
             raise HTTPException(status_code=422, detail="No questions provided.")
- 
+
         doc_type = _resolve_req_document_type(req)
         filename_base = sanitize_export_filename(req.examTitle, document_type=doc_type, is_answer_key=True)
 
@@ -1187,56 +1364,60 @@ async def export_answer_key(req: AnswerKeyExportRequest):
         wm_text = _clean_optional_text(req.watermarkText, 60)
 
         if export_format == "docx":
-            from app.services.export_service import generate_answer_key_docx
-            file_bytes = generate_answer_key_docx(
-                questions=normalized_questions,
-                exam_title=req.examTitle,
-                board=req.board,
-                class_grade=class_num,
-                subject=req.subject,
-                include_explanations=req.includeExplanations,
-                logo_base64=logo_b64,
-                paper_date=req.paperDate,
-                template=template,
-                teacher_name=tchr_name,
-                duration=req.duration,
-                institute_name=inst_name,
-                topic=topic_val,
-                document_type=doc_type,
-                watermark_text=wm_text,
-                watermark_logo=bool(req.watermarkLogo and logo_b64),
-            )
+            def _build_ak_docx() -> bytes:
+                from app.services.export_service import generate_answer_key_docx, prefetch_question_images
+                prefetch_question_images(normalized_questions)
+                return generate_answer_key_docx(
+                    questions=normalized_questions,
+                    exam_title=req.examTitle,
+                    board=req.board,
+                    class_grade=class_num,
+                    subject=req.subject,
+                    include_explanations=req.includeExplanations,
+                    logo_base64=logo_b64,
+                    paper_date=req.paperDate,
+                    template=template,
+                    teacher_name=tchr_name,
+                    duration=req.duration,
+                    institute_name=inst_name,
+                    topic=topic_val,
+                    document_type=doc_type,
+                    watermark_text=wm_text,
+                    watermark_logo=bool(req.watermarkLogo and logo_b64),
+                )
+
+            file_bytes = await run_bounded_cpu_job(_build_ak_docx, is_disconnected=request.is_disconnected if request is not None else None)
             return Response(
                 content=file_bytes,
                 media_type="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
                 headers={"Content-Disposition": f'attachment; filename="{filename_base}.docx"'},
             )
         else:
-            from app.services.export_service import generate_answer_key_pdf
-            file_bytes = generate_answer_key_pdf(
-                questions=normalized_questions,
-                exam_title=req.examTitle,
-                board=req.board,
-                class_grade=class_num,
-                subject=req.subject,
-                include_explanations=req.includeExplanations,
-                logo_base64=logo_b64,
-                paper_date=req.paperDate,
-                template=template,
-                teacher_name=tchr_name,
-                duration=req.duration,
-                institute_name=inst_name,
-                topic=topic_val,
-                document_type=doc_type,
-                pdf_font=_resolve_req_pdf_font(req),
+            file_bytes = await run_bounded_cpu_job(
+                lambda: _build_pdf_preview_bytes(
+                    mode="answer_key",
+                    normalized_questions=normalized_questions,
+                    req=req,
+                    class_num=class_num,
+                    template=template,
+                    doc_type=doc_type,
+                    inst_name=inst_name,
+                    tchr_name=tchr_name,
+                    logo_b64=logo_b64,
+                    fast_watermark=False,
+                ),
+                is_disconnected=request.is_disconnected if request is not None else None,
             )
-            file_bytes = _watermark_pdf(file_bytes, req, logo_b64)
             return Response(
                 content=file_bytes,
                 media_type="application/pdf",
                 headers={"Content-Disposition": f'attachment; filename="{filename_base}.pdf"'},
             )
- 
+
+    except PreviewCancelledError:
+        return Response(status_code=499, content=b"")
+    except PreviewBusyError as e:
+        raise HTTPException(status_code=503, detail=str(e), headers={"Retry-After": "2"})
     except HTTPException:
         raise
     except Exception as e:
@@ -1990,6 +2171,7 @@ async def save_test(request: FrontendSaveRequest, user: AuthUser = Depends(requi
             first_q = questions[0]
             total_marks = sum(q.get("marks", 1) for q in questions)
             rec_payload = {
+                "source": "ai_generator",
                 "document_type": req_doc_type or "test",
                 **({"institute_name": req_inst} if req_inst else {}),
                 **({"teacher_name": req_tchr} if req_tchr else {}),
@@ -2013,6 +2195,8 @@ async def save_test(request: FrontendSaveRequest, user: AuthUser = Depends(requi
                 raise HTTPException(status_code=404, detail="Test not found. Please generate a new test.")
         else:
             existing_payload = dict(check_result.data[0].get("request_payload") or {})
+            if not existing_payload.get("source"):
+                existing_payload["source"] = "ai_generator"
             if req_doc_type:
                 existing_payload["document_type"] = req_doc_type
             elif "document_type" not in existing_payload:

@@ -1,6 +1,7 @@
 """
 A4AI Test Generator Backend — FastAPI (Security Hardened)
 """
+import threading
 import time
 import logging
 from collections import defaultdict
@@ -81,12 +82,25 @@ app.add_middleware(
     allow_headers=["Authorization", "Content-Type", "X-Requested-With", "X-Attempt-Id", "Idempotency-Key"],
 )
 
-app.add_middleware(GZipMiddleware, minimum_size=1000)
+class _SkipBinaryGZipMiddleware(GZipMiddleware):
+    """Avoid wasting event-loop CPU re-compressing already-deflated PDF/DOCX payloads."""
+
+    async def __call__(self, scope, receive, send):
+        if scope.get("type") == "http" and str(scope.get("path", "")).endswith(
+            ("/preview", "/export", "/export-answer-key")
+        ):
+            await self.app(scope, receive, send)
+            return
+        await super().__call__(scope, receive, send)
+
+
+app.add_middleware(_SkipBinaryGZipMiddleware, minimum_size=1000)
 
 
 # ── Rate Limiting Middleware ────────────────────────────────────────────
 
 _rate_store: dict[str, list[float]] = defaultdict(list)
+_rate_lock = threading.Lock()
 _last_rate_prune: float = 0.0
 RATE_LIMIT_WINDOW = rate_limit.WINDOW_S
 RATE_LIMIT_DEFAULT = settings.RATE_LIMIT_PER_MINUTE  # 300 req/min
@@ -115,50 +129,53 @@ async def rate_limit_middleware(request: Request, call_next):
     )
 
     now = time.time()
-
-    # Periodic background pruning of expired keys (every 60s or when store grows large)
-    if now - _last_rate_prune > 60 or len(_rate_store) > 5000:
-        _last_rate_prune = now
-        dead_keys = []
-        for k, timestamps in list(_rate_store.items()):
-            active = [t for t in timestamps if now - t < RATE_LIMIT_WINDOW]
-            if active:
-                _rate_store[k] = active
-            else:
-                dead_keys.append(k)
-        for k in dead_keys:
-            _rate_store.pop(k, None)
-
     template = rate_limit.route_template(app, request.method, path)
     buckets = rate_limit.checks(request.method, template, request.headers.get("authorization"), client_ip,
                                 request.headers.get("x-attempt-id"), RATE_LIMIT_DEFAULT)
-    for key, limit in buckets:
-        active_requests = [t for t in _rate_store[key] if now - t < RATE_LIMIT_WINDOW]
-        _rate_store[key] = active_requests
-        if len(active_requests) >= limit:
-            logger.warning(
-                f"Rate limit hit: {key.split('|')[0][:14]}… on {request.method} {template} "
-                f"({len(active_requests)}/{limit})"
-            )
-            origin = request.headers.get("origin", "*")
-            return JSONResponse(
-                status_code=429,
-                headers={
-                    "Retry-After": "60",
-                    "Access-Control-Allow-Origin": origin,
-                    "Access-Control-Allow-Credentials": "true",
-                    "X-RateLimit-Limit": str(limit),
-                    "X-RateLimit-Remaining": "0",
-                },
-                content={"detail": "Too many requests. Please wait a moment and try again."},
-            )
 
-    for key, _ in buckets:
-        _rate_store[key].append(now)
-    key, max_req = buckets[0]
+    with _rate_lock:
+        # Periodic background pruning of expired keys (every 60s or when store grows large)
+        if now - _last_rate_prune > 60 or len(_rate_store) > 5000:
+            _last_rate_prune = now
+            dead_keys = []
+            for k, timestamps in list(_rate_store.items()):
+                active = [t for t in timestamps if now - t < RATE_LIMIT_WINDOW]
+                if active:
+                    _rate_store[k] = active
+                else:
+                    dead_keys.append(k)
+            for k in dead_keys:
+                _rate_store.pop(k, None)
+
+        for key, limit in buckets:
+            active_requests = [t for t in _rate_store[key] if now - t < RATE_LIMIT_WINDOW]
+            _rate_store[key] = active_requests
+            if len(active_requests) >= limit:
+                logger.warning(
+                    f"Rate limit hit: {key.split('|')[0][:14]}… on {request.method} {template} "
+                    f"({len(active_requests)}/{limit})"
+                )
+                origin = request.headers.get("origin", "*")
+                return JSONResponse(
+                    status_code=429,
+                    headers={
+                        "Retry-After": "60",
+                        "Access-Control-Allow-Origin": origin,
+                        "Access-Control-Allow-Credentials": "true",
+                        "X-RateLimit-Limit": str(limit),
+                        "X-RateLimit-Remaining": "0",
+                    },
+                    content={"detail": "Too many requests. Please wait a moment and try again."},
+                )
+
+        for key, _ in buckets:
+            _rate_store[key].append(now)
+        key, max_req = buckets[0]
+        remaining = max(0, max_req - len(_rate_store[key]))
+
     response = await call_next(request)
     response.headers["X-RateLimit-Limit"] = str(max_req)
-    response.headers["X-RateLimit-Remaining"] = str(max(0, max_req - len(_rate_store[key])))
+    response.headers["X-RateLimit-Remaining"] = str(remaining)
     return response
 
 
