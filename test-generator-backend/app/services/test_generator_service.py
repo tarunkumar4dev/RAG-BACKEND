@@ -229,7 +229,7 @@ FORBIDDEN AR patterns:
   • A and R that are completely unrelated (makes R irrelevant)
 """,
 
-    "short_answer": """═══ SHORT ANSWER RULES (2-3 marks) ═══
+    "short_answer": """═══ SHORT ANSWER RULES ═══
 
 QUESTION:
   • Numerical: give every value the student needs, with units. Solve it yourself; use numbers that work out.
@@ -244,11 +244,11 @@ ANSWER FIELDS:
     Do not repeat the answer.
 """,
 
-    "long_answer": """═══ LONG ANSWER RULES (5 marks) ═══
+    "long_answer": """═══ LONG ANSWER RULES ═══
 
 QUESTION:
-  • Two parts, e.g. (a) explain / derive / prove [3m] + (b) apply / compare / solve [2m];
-    or one multi-step problem worth 5 marks.
+  • Size the question to the marks given in THIS REQUEST: split them over the parts, e.g. for 5 marks
+    (a) explain / derive / prove [3m] + (b) apply / compare / solve [2m], or one multi-step problem.
   • Ask for a diagram only where the chapter really uses one.
 
 ANSWER FIELDS:
@@ -1357,6 +1357,10 @@ def _build_chapter_prompt(chapter, request, context_chunks, count, section_key=N
     section_ctx = ""
     if section_key and section_info:
         section_ctx = f"\nThis is for {section_info['title']} ({section_info['subtitle']}).\nEach question: {section_info['marks_per_q']} marks. {section_info.get('instruction', '')}"
+    else:
+        m = chapter.marks_per_question
+        section_ctx = (f"\nEvery question carries exactly {m} mark{'' if m == 1 else 's'}: size the question and its "
+                       f"answer to that, and write \"marks\": {m} in the JSON.")
 
     if fmt_val == "short_answer":
         if section_info and section_info.get("marks_per_q", 2) == 2:
@@ -2645,16 +2649,11 @@ def _parse_batch(raw, chapter, request, section_key=None):
                     dropped += 1
                     continue
 
-        # Marks: enforce section marks in CBSE, else respect format defaults or teacher row marks
+        # Marks: the teacher's row decides (CBSE: the section's; a mixed-format assignment group: the marks of that
+        # question's own format). The model's own "marks" is never used: it followed the prompt's "2-3 marks" /
+        # "5 marks" wording, wrote 3 for a 2-mark row, and the paper's total came out wrong (13 Dec 2026).
         fmt_default_marks = getattr(chapter, "_format_marks", {}).get(fmt, chapter.marks_per_question) if hasattr(chapter, "_format_marks") else chapter.marks_per_question
-        if section_key:
-            marks = chapter.marks_per_question
-        else:
-            raw_marks = q.get("marks", fmt_default_marks)
-            if isinstance(raw_marks, (int, float)) and 1 <= raw_marks <= 10:
-                marks = int(raw_marks)
-            else:
-                marks = fmt_default_marks
+        marks = chapter.marks_per_question if section_key else fmt_default_marks
 
         q_section = q.get("section") or section_key
         is_or = q.get("is_or", False)
@@ -3176,6 +3175,25 @@ def _generate_for_chapter(client, chapter, request, context_chunks, models, sect
     return all_qs
 
 
+def _largest_remainder(total, weights):
+    """Split `total` whole items into len(weights) buckets in proportion to weights, summing to exactly `total`
+    (largest-remainder rounding). [] weights -> []; all-zero weights -> even split."""
+    n = len(weights)
+    if n == 0 or total <= 0:
+        return [0] * n
+    w = [max(0, x) for x in weights]
+    s = sum(w) or n
+    if sum(w) == 0:
+        w = [1] * n
+        s = n
+    exact = [total * x / s for x in w]
+    base = [int(e) for e in exact]
+    left = total - sum(base)
+    for i in sorted(range(n), key=lambda i: (exact[i] - base[i], w[i]), reverse=True)[:left]:
+        base[i] += 1
+    return base
+
+
 def _distribute_chapters_to_sections(chapters):
     """Distribute CBSE section question counts across selected chapters using a rotating remainder cursor
     so trailing chapters are never starved of questions or stuck in Section A only."""
@@ -3218,6 +3236,14 @@ def generate_cbse_paper(request, context_chunks, feedback=None):
     total_expected = sum(sec["count"] for sec in CBSE_SECTIONS.values())
     logger.info(f"CBSE Paper: {len(request.chapters)} chapters, {total_expected} questions")
 
+    # Section A must be EXACTLY 16 MCQ + 4 Assertion-Reason (CBSE SQP), whatever the chapter count. Splitting per
+    # chapter and rounding drifted to 17/3 across three chapters, so the 16 and the 4 are shared out as whole
+    # questions here (largest-remainder), summing to exactly 16 and 4.
+    a_entries = distribution.get("A", [])
+    a_weights = [e["count"] for e in a_entries]
+    a_mcq = _largest_remainder(CBSE_SECTIONS["A"].get("mcq_count", 16), a_weights)
+    a_ar = _largest_remainder(CBSE_SECTIONS["A"].get("ar_count", 4), a_weights)
+
     errors = []
     t0 = time.time()
 
@@ -3226,7 +3252,7 @@ def generate_cbse_paper(request, context_chunks, feedback=None):
     jobs = []  # (sec_key, sec_info, ChapterSection, main_count or None for "keep all")
     for sec_key, sec_info in CBSE_SECTIONS.items():
         logger.info(f"{sec_info['title']}: {sec_info['count']} × {sec_info['marks_per_q']}m")
-        for ch_entry in distribution.get(sec_key, []):
+        for ch_idx, ch_entry in enumerate(distribution.get(sec_key, [])):
             ch_name = ch_entry["chapter"]
             count = ch_entry["count"]
             orig_ch = next((c for c in request.chapters if c.chapter == ch_name), None)
@@ -3238,10 +3264,8 @@ def generate_cbse_paper(request, context_chunks, feedback=None):
             marks = sec_info["marks_per_q"]
 
             if sec_key == "A":
-                mcq_count = sec_info.get("mcq_count", 16)
-                ar_count = sec_info.get("ar_count", 4)
-                ch_mcq = max(1, round(count * mcq_count / (mcq_count + ar_count)))
-                ch_ar = count - ch_mcq
+                ch_mcq = a_mcq[ch_idx] if ch_idx < len(a_mcq) else 0
+                ch_ar = a_ar[ch_idx] if ch_idx < len(a_ar) else 0
                 if ch_mcq > 0:
                     jobs.append((sec_key, sec_info, ChapterSection(chapter=ch_name, difficulty=diff, format=QuestionFormat("mcq"), marks_per_question=marks, quantity=ch_mcq, topic=topic, subtopics=subtopics), None))
                 if ch_ar > 0:
