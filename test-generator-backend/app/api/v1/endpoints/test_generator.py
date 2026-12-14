@@ -143,6 +143,17 @@ def _normalize_document_type(raw: Optional[str]) -> Literal["test", "assignment"
     return val  # type: ignore[return-value]
 
 
+def _normalize_pdf_font(raw: Optional[str]) -> Literal["arial", "times_new_roman"]:
+    if raw is None or str(raw).strip() == "":
+        return "arial"
+    val = re.sub(r"[\s\-]+", "_", str(raw).strip().lower())
+    if val in ("arial", "cbse", "cbse_style", "cbse_style_arial", "helvetica"):
+        return "arial"
+    if val in ("times_new_roman", "times", "times_roman"):
+        return "times_new_roman"
+    raise ValueError("pdf_font must be 'arial' or 'times_new_roman'")
+
+
 def sanitize_export_filename(
     exam_title: Optional[str],
     document_type: str = "test",
@@ -290,6 +301,10 @@ class ExportRequest(BaseModel):
     # PDF/DOCX watermark: diagonal text and/or the uploaded logo faded behind every page.
     watermarkText: Optional[str] = Field(default=None, max_length=60)
     watermarkLogo: bool = False
+    compactLayout: bool = False
+    compact_layout: Optional[bool] = None
+    pdfFont: Literal["arial", "times_new_roman"] = "arial"
+    pdf_font: Optional[Literal["arial", "times_new_roman"]] = None
 
     @field_validator("documentType", "document_type", mode="before")
     @classmethod
@@ -297,6 +312,13 @@ class ExportRequest(BaseModel):
         if v is None:
             return None if info.field_name == "document_type" else "test"
         return _normalize_document_type(v)
+
+    @field_validator("pdfFont", "pdf_font", mode="before")
+    @classmethod
+    def _val_export_pdf_font(cls, v, info: ValidationInfo):
+        if v is None:
+            return None if info.field_name == "pdf_font" else "arial"
+        return _normalize_pdf_font(v)
 
     @field_validator("watermarkText", mode="before")
     @classmethod
@@ -359,6 +381,10 @@ class AnswerKeyExportRequest(BaseModel):
     # PDF/DOCX watermark: diagonal text and/or the uploaded logo faded behind every page.
     watermarkText: Optional[str] = Field(default=None, max_length=60)
     watermarkLogo: bool = False
+    compactLayout: bool = False
+    compact_layout: Optional[bool] = None
+    pdfFont: Literal["arial", "times_new_roman"] = "arial"
+    pdf_font: Optional[Literal["arial", "times_new_roman"]] = None
 
     @field_validator("documentType", "document_type", mode="before")
     @classmethod
@@ -366,6 +392,13 @@ class AnswerKeyExportRequest(BaseModel):
         if v is None:
             return None if info.field_name == "document_type" else "test"
         return _normalize_document_type(v)
+
+    @field_validator("pdfFont", "pdf_font", mode="before")
+    @classmethod
+    def _val_ak_pdf_font(cls, v, info: ValidationInfo):
+        if v is None:
+            return None if info.field_name == "pdf_font" else "arial"
+        return _normalize_pdf_font(v)
 
     @field_validator("watermarkText", mode="before")
     @classmethod
@@ -461,6 +494,18 @@ def _split_mixed(quantity: int) -> list:
 def _resolve_req_document_type(req) -> Literal["test", "assignment"]:
     raw = getattr(req, "document_type", None) or getattr(req, "documentType", None) or "test"
     return _normalize_document_type(raw)
+
+
+def _resolve_req_compact_layout(req) -> bool:
+    snk = getattr(req, "compact_layout", None)
+    if snk is not None:
+        return bool(snk)
+    return bool(getattr(req, "compactLayout", False))
+
+
+def _resolve_req_pdf_font(req) -> Literal["arial", "times_new_roman"]:
+    raw = getattr(req, "pdf_font", None) or getattr(req, "pdfFont", None) or "arial"
+    return _normalize_pdf_font(raw)
 
 
 def _transform_frontend_to_backend(req: FrontendGenerateRequest) -> TestGenerationRequest:
@@ -1085,6 +1130,8 @@ async def export_test(req: ExportRequest):
                 institute_name=inst_name,
                 topic=topic_val,
                 document_type=doc_type,
+                compact_layout=_resolve_req_compact_layout(req),
+                pdf_font=_resolve_req_pdf_font(req),
             )
             file_bytes = _watermark_pdf(file_bytes, req, wm_logo)
             return Response(
@@ -1181,6 +1228,7 @@ async def export_answer_key(req: AnswerKeyExportRequest):
                 institute_name=inst_name,
                 topic=topic_val,
                 document_type=doc_type,
+                pdf_font=_resolve_req_pdf_font(req),
             )
             file_bytes = _watermark_pdf(file_bytes, req, logo_b64)
             return Response(

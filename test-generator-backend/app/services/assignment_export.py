@@ -162,7 +162,7 @@ def _class_display(class_grade: str) -> str:
     return s if s.lower().startswith("class") else f"Class {s}"
 
 
-def _make_assignment_canvas():
+def _make_assignment_canvas(font_regular: str = "Helvetica", margin_cm: float = 1.6):
     from reportlab.lib.colors import HexColor
     from reportlab.lib.units import cm
     from reportlab.pdfgen import canvas as _rl_canvas
@@ -184,11 +184,11 @@ def _make_assignment_canvas():
                 self.saveState()
                 self.setStrokeColor(HexColor("#E2E8F0"))
                 self.setLineWidth(0.5)
-                self.line(1.6 * cm, 1.35 * cm, width - 1.6 * cm, 1.35 * cm)
+                self.line(margin_cm * cm, 1.35 * cm, width - margin_cm * cm, 1.35 * cm)
                 self.setFillColor(HexColor("#64748B"))
-                self.setFont("Helvetica", 8)
-                self.drawString(1.6 * cm, 0.9 * cm, "Generated with a4ai • www.a4ai.in")
-                self.drawRightString(width - 1.6 * cm, 0.9 * cm, f"Page {page} of {total}")
+                self.setFont(font_regular, 8)
+                self.drawString(margin_cm * cm, 0.9 * cm, "Generated with a4ai • www.a4ai.in")
+                self.drawRightString(width - margin_cm * cm, 0.9 * cm, f"Page {page} of {total}")
                 self.restoreState()
                 _rl_canvas.Canvas.showPage(self)
             _rl_canvas.Canvas.save(self)
@@ -210,6 +210,8 @@ def generate_pdf_assignment(
     teacher_name: Optional[str] = None,
     institute_name: Optional[str] = None,
     topic: Optional[str] = None,
+    compact_layout: bool = False,
+    pdf_font: str = "arial",
 ) -> bytes:
     from reportlab.lib.colors import HexColor
     from reportlab.lib.enums import TA_CENTER, TA_JUSTIFY, TA_LEFT, TA_RIGHT
@@ -227,43 +229,57 @@ def generate_pdf_assignment(
     display_date = es._format_date_for_display(paper_date)
 
     buffer = io.BytesIO()
-    left_m = right_m = 1.6
-    top_m, bottom_m = 1.4, 1.7
-    doc = SimpleDocTemplate(
-        buffer, pagesize=A4,
-        topMargin=top_m * cm, bottomMargin=bottom_m * cm,
-        leftMargin=left_m * cm, rightMargin=right_m * cm,
-        title=str(_optional_subtitle(exam_title) or "Assignment"), author="a4ai",
-    )
-    W = A4[0] - (left_m + right_m) * cm
-    NUM_W = 0.95 * cm
-    CW = W - NUM_W
-    INNER = CW - 6
+    if compact_layout:
+        W, col_w, usable_h = es._compact_page_metrics()
+        NUM_W = 0.85 * cm
+        CW = col_w - NUM_W
+        INNER = CW - 3
+    else:
+        left_m = right_m = 1.6
+        top_m, bottom_m = 1.4, 1.7
+        doc = SimpleDocTemplate(
+            buffer, pagesize=A4,
+            topMargin=top_m * cm, bottomMargin=bottom_m * cm,
+            leftMargin=left_m * cm, rightMargin=right_m * cm,
+            title=str(_optional_subtitle(exam_title) or "Assignment"), author="a4ai",
+        )
+        W = A4[0] - (left_m + right_m) * cm
+        col_w = W
+        usable_h = A4[1] - (top_m + bottom_m) * cm
+        NUM_W = 0.95 * cm
+        CW = W - NUM_W
+        INNER = CW - 6
 
     ink = HexColor("#0F172A")
     primary = HexColor(tpl.get("accent") or tpl.get("primary") or "#1E3A8A")
     muted = HexColor("#475569")
     correct_col = HexColor(tpl.get("correct", "#047857"))
-    fb = tpl.get("font_body", "Helvetica")
-    fbd = tpl.get("font_bold", "Helvetica-Bold")
+    fb, fbd, _, _ = es._resolve_pdf_font_family(pdf_font)
+
+    body_fs = 9.5 if compact_layout else 10
+    body_ld = 12.2 if compact_layout else 13.5
+    opt_fs = 9.0 if compact_layout else 9.5
+    opt_ld = 11.5 if compact_layout else 12.5
+    body_align = TA_LEFT if compact_layout else TA_JUSTIFY
+    sub_indent = 14 if compact_layout else 18
 
     styles = getSampleStyleSheet()
     for name, props in {
-        "AsgInst": dict(fontName=fbd, fontSize=14, leading=17, alignment=TA_CENTER, textColor=ink),
-        "AsgBadge": dict(fontName=fbd, fontSize=13, leading=16, alignment=TA_CENTER, textColor=primary, spaceBefore=2, spaceAfter=1),
+        "AsgInst": dict(fontName=fbd, fontSize=13 if compact_layout else 14, leading=16 if compact_layout else 17, alignment=TA_CENTER, textColor=ink),
+        "AsgBadge": dict(fontName=fbd, fontSize=12 if compact_layout else 13, leading=15 if compact_layout else 16, alignment=TA_CENTER, textColor=primary, spaceBefore=2, spaceAfter=1),
         "AsgSub": dict(fontName=fbd, fontSize=10.5, leading=14, alignment=TA_CENTER, textColor=ink, spaceBefore=1),
-        "AsgClass": dict(fontName=fb, fontSize=10, leading=13, alignment=TA_CENTER, textColor=muted),
+        "AsgClass": dict(fontName=fb, fontSize=9.5 if compact_layout else 10, leading=12.5 if compact_layout else 13, alignment=TA_CENTER, textColor=muted),
         "AsgMetaL": dict(fontName=fb, fontSize=9.5, leading=12.5, alignment=TA_LEFT, textColor=ink),
         "AsgMetaR": dict(fontName=fb, fontSize=9.5, leading=12.5, alignment=TA_RIGHT, textColor=ink),
-        "AsgGroup": dict(fontName=fbd, fontSize=11, leading=14, alignment=TA_LEFT, textColor=primary, spaceBefore=8, spaceAfter=3, keepWithNext=True),
-        "AsgNum": dict(fontName=fbd, fontSize=10, leading=13.5, textColor=ink),
-        "QText": dict(fontName=fb, fontSize=10, leading=13.5, alignment=TA_JUSTIFY, textColor=ink),
-        "AsgSubPart": dict(fontName=fb, fontSize=10, leading=13.5, alignment=TA_JUSTIFY, textColor=ink, leftIndent=18, bulletIndent=0, bulletFontName=fb, bulletFontSize=10),
-        "Option": dict(fontName=fb, fontSize=9.5, leading=12.5, textColor=ink, leftIndent=18, bulletIndent=0, bulletFontName=fb, bulletFontSize=9.5),
-        "OptCorrect": dict(fontName=fbd, fontSize=9.5, leading=12.5, textColor=correct_col, leftIndent=18, bulletIndent=0, bulletFontName=fbd, bulletFontSize=9.5),
-        "AnswerLine": dict(fontName=fbd, fontSize=9.5, leading=12.5, textColor=correct_col, spaceBefore=2),
-        "AsgExpl": dict(fontName=fb, fontSize=9, leading=12, textColor=muted, spaceBefore=1),
-        "AsgEnd": dict(fontName=fbd, fontSize=9.5, leading=12, alignment=TA_CENTER, textColor=muted, spaceBefore=12),
+        "AsgGroup": dict(fontName=fbd, fontSize=10 if compact_layout else 11, leading=13 if compact_layout else 14, alignment=TA_LEFT, textColor=primary, spaceBefore=6 if compact_layout else 8, spaceAfter=2 if compact_layout else 3, keepWithNext=True),
+        "AsgNum": dict(fontName=fbd, fontSize=body_fs, leading=body_ld, textColor=ink),
+        "QText": dict(fontName=fb, fontSize=body_fs, leading=body_ld, alignment=body_align, textColor=ink),
+        "AsgSubPart": dict(fontName=fb, fontSize=body_fs, leading=body_ld, alignment=body_align, textColor=ink, leftIndent=sub_indent, bulletIndent=0, bulletFontName=fb, bulletFontSize=body_fs),
+        "Option": dict(fontName=fb, fontSize=opt_fs, leading=opt_ld, textColor=ink, leftIndent=sub_indent, bulletIndent=0, bulletFontName=fb, bulletFontSize=opt_fs),
+        "OptCorrect": dict(fontName=fbd, fontSize=opt_fs, leading=opt_ld, textColor=correct_col, leftIndent=sub_indent, bulletIndent=0, bulletFontName=fbd, bulletFontSize=opt_fs),
+        "AnswerLine": dict(fontName=fbd, fontSize=opt_fs, leading=opt_ld, textColor=correct_col, spaceBefore=2),
+        "AsgExpl": dict(fontName=fb, fontSize=8.5 if compact_layout else 9, leading=11 if compact_layout else 12, textColor=muted, spaceBefore=1),
+        "AsgEnd": dict(fontName=fbd, fontSize=9.5, leading=12, alignment=TA_CENTER, textColor=muted, spaceBefore=8 if compact_layout else 12),
     }.items():
         if name not in styles:
             styles.add(ParagraphStyle(name=name, **props))
@@ -307,7 +323,11 @@ def generate_pdf_assignment(
     st_tbl = Table([[P("<b>Name:</b> ___________________________________", "AsgMetaL"), P("<b>Roll No.:</b> ______________", "AsgMetaR")]], colWidths=[W * 0.65, W * 0.35])
     st_tbl.setStyle(TableStyle([("LEFTPADDING", (0, 0), (-1, -1), 0), ("RIGHTPADDING", (0, 0), (-1, -1), 0)]))
     story.append(st_tbl)
-    story.append(HRFlowable(width="100%", thickness=0.4, color=HexColor("#CBD5E1"), spaceBefore=3, spaceAfter=8))
+    story.append(HRFlowable(width="100%", thickness=0.4, color=HexColor("#CBD5E1"), spaceBefore=3, spaceAfter=5 if compact_layout else 8))
+
+    header_flows = list(story) if compact_layout else None
+    if compact_layout:
+        story = []
 
     def _indent_flow(flowables, by):
         if not by or not flowables:
@@ -319,7 +339,7 @@ def generate_pdf_assignment(
     def _render_options(options, correct_answer, indent=0):
         idx = es._correct_option_index(options, correct_answer)
         avail = INNER - indent
-        cols = es._option_columns([es._latex_to_plain(es._strip_option_prefix(o)) for o in options], avail, fb, 9.5)
+        cols = es._option_columns([es._latex_to_plain(es._strip_option_prefix(o)) for o in options], avail, fb, opt_fs)
         cells = [
             P(es._latex_to_paragraph(es._strip_option_prefix(o)),
               "OptCorrect" if (include_answers and i == idx) else "Option",
@@ -331,7 +351,7 @@ def generate_pdf_assignment(
         grid = [cells[i:i + cols] for i in range(0, len(cells), cols)]
         grid[-1] += [""] * (cols - len(grid[-1]))
         ot = Table(grid, colWidths=[avail / cols] * cols)
-        ot.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"), ("RIGHTPADDING", (0, 0), (-1, -1), 6), ("LEFTPADDING", (0, 0), (-1, -1), 0), ("TOPPADDING", (0, 0), (-1, -1), 0.5), ("BOTTOMPADDING", (0, 0), (-1, -1), 0.5)]))
+        ot.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"), ("RIGHTPADDING", (0, 0), (-1, -1), 4 if compact_layout else 6), ("LEFTPADDING", (0, 0), (-1, -1), 0), ("TOPPADDING", (0, 0), (-1, -1), 0.5), ("BOTTOMPADDING", (0, 0), (-1, -1), 0.5)]))
         return _indent_flow([ot], indent)
 
     def _question_flowables(q, number):
@@ -351,9 +371,9 @@ def generate_pdf_assignment(
             body.append(P("<i>Read the following passage carefully and answer the questions that follow:</i>", "QText"))
 
         def extras():
-            out = es._render_question_table_pdf(qt, styles, INNER) if qt else []
+            out = es._render_question_table_pdf(qt, styles, INNER, compact=compact_layout) if qt else []
             url = es._get_image_url(q)
-            return out + (es._render_manual_question_image_pdf(url, INNER) if url else [])
+            return out + (es._render_manual_question_image_pdf(url, INNER, max_h_cm=5.0 if compact_layout else 8.0) if url else [])
 
         placed = False
         for seg in es._split_text_and_tables(raw):
@@ -368,7 +388,7 @@ def generate_pdf_assignment(
                     placed = True
             elif not qt:
                 hdrs, rws = seg["content"]
-                body.extend(es._render_inline_table_pdf(hdrs, rws, styles, INNER, tpl))
+                body.extend(es._render_inline_table_pdf(hdrs, rws, styles, INNER, tpl, compact=compact_layout))
         if not placed:
             body.extend(extras())
         if not body:
@@ -392,10 +412,10 @@ def generate_pdf_assignment(
                 sp_opts = sp.get("options") or []
                 sp_corr = sp.get("correctAnswer", sp.get("correct_answer", "")) or sp.get("answer", "")
                 if sp_opts:
-                    for opt_f in _render_options(sp_opts, sp_corr, indent=18):
+                    for opt_f in _render_options(sp_opts, sp_corr, indent=sub_indent):
                         rows.append(["", opt_f])
                 elif include_answers and include_explanations and sp_corr:
-                    for ans_f in _indent_flow([P(f"Ans. {es._latex_to_paragraph(str(sp_corr))}", "AnswerLine")], 18):
+                    for ans_f in _indent_flow([P(f"Ans. {es._latex_to_paragraph(str(sp_corr))}", "AnswerLine")], sub_indent):
                         rows.append(["", ans_f])
 
         if include_answers and include_explanations and not sub_parts:
@@ -415,8 +435,10 @@ def generate_pdf_assignment(
         tstyle = [
             ("VALIGN", (0, 0), (-1, -1), "TOP"),
             ("LEFTPADDING", (0, 0), (-1, -1), 0), ("RIGHTPADDING", (0, 0), (-1, -1), 0),
-            ("LEFTPADDING", (1, 0), (1, -1), 2), ("RIGHTPADDING", (1, 0), (1, -1), 2),
-            ("TOPPADDING", (0, 0), (-1, -1), 1.5), ("BOTTOMPADDING", (0, 0), (-1, -1), 1.5),
+            ("LEFTPADDING", (1, 0), (1, -1), 1 if compact_layout else 2),
+            ("RIGHTPADDING", (1, 0), (1, -1), 2),
+            ("TOPPADDING", (0, 0), (-1, -1), 1.0 if compact_layout else 1.5),
+            ("BOTTOMPADDING", (0, 0), (-1, -1), 1.0 if compact_layout else 1.5),
         ]
         # Prevent splitting short questions from their options or case-study passages from sub-part (i)
         if first_sp_row_idx is not None and len(raw) < 1200 and first_sp_row_idx < len(rows):
@@ -426,28 +448,47 @@ def generate_pdf_assignment(
 
         q_tbl = Table(rows, colWidths=[NUM_W, CW], splitInRow=1)
         q_tbl.setStyle(TableStyle(tstyle))
-        return [q_tbl, Spacer(1, 5)]
+        return [q_tbl, Spacer(1, 3 if compact_layout else 5)]
 
+    body_col_cap = usable_h * 0.72
     for block in blocks:
-        if block["heading"]:
-            story.append(P(es._esc(block["heading"]), "AsgGroup"))
+        lead = [P(es._esc(block["heading"]), "AsgGroup")] if block["heading"] else []
         for num, q in block["items"]:
             q_flows = _question_flowables(q, num)
-            if len(str(q.get("text") or "")) < 900 and not es._get_sub_parts(q):
-                story.append(KeepTogether(q_flows))
+            if compact_layout:
+                story.extend(es._wrap_compact_question(lead + q_flows, col_w, body_col_cap))
+                lead = []
             else:
-                story.extend(q_flows)
+                story.extend(lead)
+                lead = []
+                if len(str(q.get("text") or "")) < 900 and not es._get_sub_parts(q):
+                    story.append(KeepTogether(q_flows))
+                else:
+                    story.extend(q_flows)
 
     story.append(P(cfg.end_marker, "AsgEnd"))
 
+    ak_flows = []
     if include_answers and not include_explanations:
-        story.append(PageBreak())
+        ak_target = ak_flows if compact_layout else story
+        if not compact_layout:
+            ak_target.append(PageBreak())
         _append_assignment_answer_key_pdf_elements(
-            story, blocks, exam_title, class_grade, subject, display_date, teacher_name, institute_name, tpl, W,
-            include_explanations=False, standalone=False,
+            ak_target, blocks, exam_title, class_grade, subject, display_date, teacher_name, institute_name, tpl, W,
+            include_explanations=False, standalone=False, pdf_font=pdf_font,
         )
 
-    doc.build(story, canvasmaker=_make_assignment_canvas())
+    if compact_layout:
+        es._build_two_column_pdf(
+            buffer,
+            header_flows=header_flows or [],
+            body_flows=story,
+            answer_key_flows=ak_flows or None,
+            title=str(_optional_subtitle(exam_title) or "Assignment"),
+            canvasmaker=_make_assignment_canvas(fb, margin_cm=es._COMPACT_LEFT_M_CM),
+        )
+    else:
+        doc.build(story, canvasmaker=_make_assignment_canvas(fb, margin_cm=1.6))
     buffer.seek(0)
     return buffer.getvalue()
 
@@ -455,6 +496,7 @@ def generate_pdf_assignment(
 def _append_assignment_answer_key_pdf_elements(
     story, blocks, exam_title, class_grade, subject, display_date, teacher_name, institute_name, tpl, W,
     include_explanations=False, standalone=True, logo_base64=None, topic=None,
+    pdf_font: str = "arial",
 ):
     from reportlab.lib.colors import HexColor
     from reportlab.lib.enums import TA_CENTER, TA_LEFT, TA_RIGHT
@@ -467,8 +509,7 @@ def _append_assignment_answer_key_pdf_elements(
     ink = HexColor("#0F172A")
     primary = HexColor(tpl.get("accent") or tpl.get("primary") or "#047857")
     muted = HexColor("#475569")
-    fb = tpl.get("font_body", "Helvetica")
-    fbd = tpl.get("font_bold", "Helvetica-Bold")
+    fb, fbd, _, _ = es._resolve_pdf_font_family(pdf_font)
 
     for name, props in {
         "AkInst": dict(fontName=fbd, fontSize=14, leading=17, alignment=TA_CENTER, textColor=ink),
@@ -564,6 +605,7 @@ def generate_pdf_assignment_answer_key(
     teacher_name: Optional[str] = None,
     institute_name: Optional[str] = None,
     topic: Optional[str] = None,
+    pdf_font: str = "arial",
 ) -> bytes:
     from reportlab.lib.pagesizes import A4
     from reportlab.lib.units import cm
@@ -572,6 +614,7 @@ def generate_pdf_assignment_answer_key(
 
     tpl = tpl or es._get_template("modern")
     es._register_devanagari_fonts()
+    fb, _, _, _ = es._resolve_pdf_font_family(pdf_font)
     blocks = organize_assignment_blocks(questions)
     display_date = es._format_date_for_display(paper_date)
     buffer = io.BytesIO()
@@ -588,8 +631,9 @@ def generate_pdf_assignment_answer_key(
     _append_assignment_answer_key_pdf_elements(
         story, blocks, exam_title, class_grade, subject, display_date, teacher_name, institute_name, tpl, W,
         include_explanations=include_explanations, standalone=True, logo_base64=logo_base64, topic=topic,
+        pdf_font=pdf_font,
     )
-    doc.build(story, canvasmaker=_make_assignment_canvas())
+    doc.build(story, canvasmaker=_make_assignment_canvas(fb, margin_cm=1.6))
     buffer.seek(0)
     return buffer.getvalue()
 
