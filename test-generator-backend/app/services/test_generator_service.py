@@ -2519,6 +2519,17 @@ def _parse_batch(raw, chapter, request, section_key=None):
         correct = _clean_gemini_text((q.get("correct_answer") or "").strip())
         explanation = _clean_gemini_text((q.get("explanation") or "").strip())
 
+        # Strict CBSE syllabus (synced Maths classes): a question using an out-of-syllabus concept (e.g. calculus in
+        # Class 10) is dropped here, at generation, so it never reaches the paper — not only if the optional verify
+        # pass is run. Server-side, so a prompt cannot bypass it. Other subjects/classes are unaffected (returns None).
+        oos_reason = _maths_out_of_syllabus_reason(
+            {"text": text, "correct_answer": correct, "explanation": explanation},
+            request.subject, request.class_grade)
+        if oos_reason:
+            logger.info(f"  dropped (out of syllabus): {oos_reason}")
+            dropped += 1
+            continue
+
         # For writing/grammar questions, be more lenient on explanation length
         min_explanation = 10
         if is_english_writing or is_english_grammar:
@@ -3894,8 +3905,9 @@ _OUT_OF_SYLLABUS_PATTERNS = {
 }
 
 
-def _check_maths_syllabus_and_sanity(q: dict, subject: str, class_grade: str) -> Optional[str]:
-    """Deterministic CBSE 2026-27 Maths syllabus & answer-key sanity guard."""
+def _maths_out_of_syllabus_reason(q: dict, subject, class_grade) -> Optional[str]:
+    """The out-of-syllabus reason for a Maths question (CBSE 2026-27, synced classes only), or None. Shared by the
+    generator (drops such a question at generation, so it never reaches the paper) and the verify pass."""
     if not maths_syllabus.is_synced_maths_class(subject, class_grade):
         return None
     cls = maths_syllabus.normalize_class_grade(class_grade)
@@ -3903,6 +3915,16 @@ def _check_maths_syllabus_and_sanity(q: dict, subject: str, class_grade: str) ->
     for pat, msg in _OUT_OF_SYLLABUS_PATTERNS.get(cls, ()):
         if pat.search(blob):
             return msg
+    return None
+
+
+def _check_maths_syllabus_and_sanity(q: dict, subject: str, class_grade: str) -> Optional[str]:
+    """Deterministic CBSE 2026-27 Maths syllabus & answer-key sanity guard."""
+    if not maths_syllabus.is_synced_maths_class(subject, class_grade):
+        return None
+    reason = _maths_out_of_syllabus_reason(q, subject, class_grade)
+    if reason:
+        return reason
     fmt = str(q.get("format") or "").lower()
     if fmt == "mcq":
         opts = q.get("options") or []
