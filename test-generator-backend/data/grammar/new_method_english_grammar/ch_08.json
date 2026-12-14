@@ -1,0 +1,169 @@
+{
+ "book": "new_method_english_grammar",
+ "book_title": "A New Method English Grammar (Class IX & X)",
+ "chapter_number": 8,
+ "chapter": "Analysis",
+ "pages": [
+  113,
+  119
+ ],
+ "source_pdf": "99f182ee-English_A New Method English Grammar_Hindi_Class IX-X.pdf",
+ "exercises": [
+  {
+   "page": 118,
+   "lesson": "Clause Analysis",
+   "label": "1.",
+   "instruction": "Give the clause Analysis of the following sentences :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "He brought the boat to a bay where the sea was calm.",
+     "options": [],
+     "answer": "Principal clause: He brought the boat to a bay; Sub. Adjective clause: where the sea was calm (qualifying 'bay').",
+     "marks": 1
+    },
+    {
+     "text": "There lived an old merchant who had three sons.",
+     "options": [],
+     "answer": "Principal clause: There lived an old merchant; Sub. Adjective clause: who had three sons (qualifying 'merchant').",
+     "marks": 1
+    },
+    {
+     "text": "I cannot attend the school because I am ill.",
+     "options": [],
+     "answer": "Principal clause: I cannot attend the school; Sub. Adverbial clause: because I am ill (modifying 'cannot attend').",
+     "marks": 1
+    },
+    {
+     "text": "Where there is a will, there is a way.",
+     "options": [],
+     "answer": "Principal clause: there is a way; Sub. Adverbial clause: Where there is a will (modifying 'is').",
+     "marks": 1
+    },
+    {
+     "text": "Take care lest you should fall.",
+     "options": [],
+     "answer": "Principal clause: Take care; Sub. Adverbial clause: lest you should fall (modifying 'take care').",
+     "marks": 1
+    },
+    {
+     "text": "As the speaker stood up a man, who was sitting in the front row, threw a ripe tomato at his nose.",
+     "options": [],
+     "answer": "Principal clause: a man threw a ripe tomato at his nose; Sub. Adverbial clause: As the speaker stood up (modifying 'threw'); Sub. Adjective clause: who was sitting in the front row (qualifying 'man').",
+     "marks": 1
+    },
+    {
+     "text": "It is a misfortune that you could not do anything to help him when he was in trouble.",
+     "options": [],
+     "answer": "Principal clause: It is a misfortune; Sub. Noun clause: that you could not do anything to help him (in apposition to 'It'); Sub. Adverbial clause: when he was in trouble (modifying 'could not do').",
+     "marks": 1
+    },
+    {
+     "text": "The coat I brought him was exactly the one I had bought for myself.",
+     "options": [],
+     "answer": "Principal clause: The coat was exactly the one; Sub. Adjective clause: (which) I brought him (qualifying 'coat'); Sub. Adjective clause: (which) I had bought for myself (qualifying 'one').",
+     "marks": 1
+    },
+    {
+     "text": "The ass, which took fright, gave a kick which broke the rope that bound him.",
+     "options": [],
+     "answer": "Principal clause: The ass gave a kick; Sub. Adjective clause: which took fright (qualifying 'ass'); Sub. Adjective clause: which broke the rope (qualifying 'kick'); Sub. Adjective clause: that bound him (qualifying 'rope').",
+     "marks": 1
+    },
+    {
+     "text": "This is the place where I saw the man who went to his house.",
+     "options": [],
+     "answer": "Principal clause: This is the place; Sub. Adjective clause: where I saw the man (qualifying 'place'); Sub. Adjective clause: who went to his house (qualifying 'man').",
+     "marks": 1
+    },
+    {
+     "text": "The hermit lived in a wood which he never left, because there lived none but common folk.",
+     "options": [],
+     "answer": "Principal clause: The hermit lived in a wood; Sub. Adjective clause: which he never left (qualifying 'wood'); Sub. Adverbial clause: because there lived none but common folk (modifying 'lived').",
+     "marks": 1
+    },
+    {
+     "text": "As the art of life is learnt, it will be found at last that all lovely things are also necessary.",
+     "options": [],
+     "answer": "Principal clause: it will be found at last; Sub. Adverbial clause: As the art of life is learnt (modifying 'will be found'); Sub. Noun clause: that all lovely things are also necessary (object to 'will be found').",
+     "marks": 1
+    },
+    {
+     "text": "The two women, who were following a few yards behind me, came to a halt when they saw me stop.",
+     "options": [],
+     "answer": "Principal clause: The two women came to a halt; Sub. Adjective clause: who were following a few yards behind me (qualifying 'women'); Sub. Adverbial clause: when they saw me stop (modifying 'came').",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 118,
+   "lesson": "Clause Analysis",
+   "label": "2.",
+   "instruction": "Give the Clause-Analysis of the following sentences :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "short_answer",
+   "difficulty": "hard",
+   "items": [
+    {
+     "text": "Though I was ill, I tried my best; but as ill luck would have it, all my efforts ended in smoke.",
+     "options": [],
+     "answer": "Principal clause: I tried my best; Sub. Adverbial clause: Though I was ill (modifying 'tried'); Coordinate clause: but all my efforts ended in smoke (coordinate to 'I tried my best'); Sub. Adverbial clause: as ill luck would have it (modifying 'ended').",
+     "marks": 1
+    },
+    {
+     "text": "The boy thanked the gentleman heartily, dried up his tears and went home.",
+     "options": [],
+     "answer": "Principal clause: The boy thanked the gentleman heartily; Coordinate clause: (the boy) dried up his tears (coordinate to first); Coordinate clause: and (the boy) went home (coordinate to second).",
+     "marks": 1
+    },
+    {
+     "text": "Take him, and bind him hand and foot, and cast him out.",
+     "options": [],
+     "answer": "Principal clause: Take him; Coordinate clause: and bind him hand and foot (coordinate to first); Coordinate clause: and cast him out (coordinate to second).",
+     "marks": 1
+    },
+    {
+     "text": "I could not do this work, but I hope you will not mind this.",
+     "options": [],
+     "answer": "Principal clause: I could not do this work; Coordinate clause: but I hope (coordinate to first); Sub. Noun clause: (that) you will not mind this (object to 'hope').",
+     "marks": 1
+    },
+    {
+     "text": "A fox saw some grapes, took a spring, but made too short a bound.",
+     "options": [],
+     "answer": "Principal clause: A fox saw some grapes; Coordinate clause: (a fox) took a spring (coordinate to first); Coordinate clause: but (a fox) made too short a bound (coordinate to second).",
+     "marks": 1
+    },
+    {
+     "text": "Give me blood and I will give you freedom which will raise your status.",
+     "options": [],
+     "answer": "Principal clause: Give me blood; Coordinate clause: and I will give you freedom (coordinate to first); Sub. Adjective clause: which will raise your status (qualifying 'freedom').",
+     "marks": 1
+    },
+    {
+     "text": "A fox, which met a hen wanted to be friendly with her and planned to kill her.",
+     "options": [],
+     "answer": "Principal clause: A fox wanted to be friendly with her; Sub. Adjective clause: which met a hen (qualifying 'fox'); Coordinate clause: and (a fox) planned to kill her (coordinate to 'wanted to be friendly...').",
+     "marks": 1
+    },
+    {
+     "text": "God made the country and man made the town where people began to assemble in large number.",
+     "options": [],
+     "answer": "Principal clause: God made the country; Coordinate clause: and man made the town (coordinate to first); Sub. Adjective clause: where people began to assemble in large number (qualifying 'town').",
+     "marks": 1
+    },
+    {
+     "text": "I know that I am playing with fire, and if I was set free, I would still do the same.",
+     "options": [],
+     "answer": "Principal clause: I know; Sub. Noun clause: that I am playing with fire (object to 'know'); Coordinate clause: and I would still do the same (coordinate to 'I know'); Sub. Adverbial clause: if I was set free (modifying 'would do').",
+     "marks": 1
+    }
+   ]
+  }
+ ]
+}

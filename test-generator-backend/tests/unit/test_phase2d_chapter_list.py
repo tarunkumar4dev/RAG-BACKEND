@@ -191,7 +191,7 @@ def _physics_1036():
     rows, nid = [], 1
     for order, ch in enumerate(chapters, 1):
         for _ in range(57 if order < 18 else 1036 - 57 * 17):   # chapter 18 only after row 1,000
-            rows.append({"id": nid, "class_grade": "11", "subject": "Physics", "chapter": ch, "chapter_order": order,
+            rows.append({"id": nid, "class_grade": "8", "subject": "Physics", "chapter": ch, "chapter_order": order,
                          "book": None, "chapter_type": "prose", "content": "x. " * 200})
             nid += 1
     rows.reverse()
@@ -200,19 +200,21 @@ def _physics_1036():
 
 def test_picker_class11_physics_returns_all_18_chapters(monkeypatch):
     chapters, rows = _physics_1036()
-    out = _picker(monkeypatch, rows, "Physics", "11")
+    out = _picker(monkeypatch, rows, "Physics", "8")
     assert out["ok"] and out["count"] == 18 and sorted(out["chapters"]) == sorted(chapters)
-    assert sorted(out["chapters"]) == sorted(rag._chapter_list("Physics", "11"))   # same list as the resolver
+    assert sorted(out["chapters"]) == sorted(rag._chapter_list("Physics", "8"))   # same list as the resolver
     assert set(out) == {"ok", "subject", "classGrade", "chapters", "groups", "count"}  # shape unchanged
     assert out["groups"] is None
 
 
+# Class 8: Classes 9-12 Economics / English / Political Science list the official CBSE syllabus instead
+# (app/services/cbse_syllabus.py, tests/unit/test_cbse_syllabus_class10.py); these test the stored-list picker.
 def test_picker_one_name_per_chapter_and_upper_case_only_chapters_shown(monkeypatch):
-    rows = (_rows("Economics", ["Development", "MONEY AND CREDIT"])
-            + _rows("Economics", ["DEVELOPMENT"], start=100))              # upper-case twin of Development
-    out = _picker(monkeypatch, rows, "Economics", "10")
+    rows = (_rows("Economics", ["Development", "MONEY AND CREDIT"], cls="8")
+            + _rows("Economics", ["DEVELOPMENT"], cls="8", start=100))     # upper-case twin of Development
+    out = _picker(monkeypatch, rows, "Economics", "8")
     assert out["chapters"] == ["Development", "MONEY AND CREDIT"]          # was [] for all-upper-case subjects
-    resolver = rag._chapter_list("Economics", "10")
+    resolver = rag._chapter_list("Economics", "8")
     assert set(resolver) == {"Development", "DEVELOPMENT", "MONEY AND CREDIT"}
     picker_keys = {rag.normalize_chapter_key(c) for c in out["chapters"]}
     for name in resolver:                          # every spelling still resolves, to a chapter the picker shows
@@ -221,10 +223,10 @@ def test_picker_one_name_per_chapter_and_upper_case_only_chapters_shown(monkeypa
 
 
 def test_picker_groups_contain_every_chapter(monkeypatch):
-    rows = (_rows("English", ["A Letter to God", "Nelson Mandela"], book="first_flight", ctype="prose")
-            + _rows("English", ["Dust of Snow"], book="first_flight", ctype="poem", start=100)
-            + _rows("English", ["Grammar Notes"], start=200))               # no book
-    out = _picker(monkeypatch, rows, "English", "10")
+    rows = (_rows("English", ["A Letter to God", "Nelson Mandela"], cls="8", book="first_flight", ctype="prose")
+            + _rows("English", ["Dust of Snow"], cls="8", book="first_flight", ctype="poem", start=100)
+            + _rows("English", ["Grammar Notes"], cls="8", start=200))      # no book
+    out = _picker(monkeypatch, rows, "English", "8")
     in_groups = sorted(c["name"] for g in out["groups"] for c in g["chapters"])
     assert in_groups == sorted(out["chapters"]) == sorted(["A Letter to God", "Nelson Mandela", "Dust of Snow", "Grammar Notes"])
     for g in out["groups"]:
@@ -233,7 +235,7 @@ def test_picker_groups_contain_every_chapter(monkeypatch):
 
 
 def test_picker_subject_with_underscore_matches(monkeypatch):
-    out = _picker(monkeypatch, _rows("Political_Science", ["Power Sharing"]), "Political_Science", "10")
+    out = _picker(monkeypatch, _rows("Political_Science", ["Power Sharing"], cls="8"), "Political_Science", "8")
     assert out["chapters"] == ["Power Sharing"]
 
 

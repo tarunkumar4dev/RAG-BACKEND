@@ -31,6 +31,7 @@ import httpx
 from google import genai
 from google.genai import types as genai_types
 
+from app.services.math_spans import MATH_SPAN, protect_math_json
 from app.core.config import settings
 from app.services import dedup_gate, maths_syllabus
 from app.services.rag_service import (
@@ -373,6 +374,55 @@ ENGLISH_WRITING_TYPES = {
     "invitation": "Invitation (50-60 words) — formal/informal invitation cards for events, ceremonies, functions",
     "poster": "Poster Making (50-60 words) — awareness campaigns, social issues, school events with visual layout described",
     "any": "Either a Formal Letter, Analytical Paragraph, Notice, or Invitation (as per marks). Vary across questions.",
+    "any_class10": "Either a Formal Letter or an Analytical Paragraph (100-120 words each). Vary across questions.",
+}
+
+# CBSE 2026-27 writing tasks by class: marks -> (task, word limit, words in a teacher's subtopic that name the task).
+# A named task picks its row, otherwise the row nearest the question's marks.
+ENGLISH_WRITING_BY_CLASS = {
+    # Class IX (English, Kaveri)
+    "9": {
+        3: ("Notice or Informal Invitation (up to 50 words). Vary across questions.", "up to 50 words",
+            ("notice", "invitation", "invite")),
+        5: ("Either a Letter to the Editor or a Formal E-mail on a given issue presenting views and suggestions, or a "
+            "Factual Description or a Magazine Article (120-150 words each). Vary across questions.", "120-150 words",
+            ("letter", "mail", "article", "description")),
+        7: ("Descriptive or Narrative Essay (200-250 words). Vary across questions.", "200-250 words", ("essay",)),
+    },
+    # Class XI (English Core 301)
+    "11": {
+        3: ("Classified Advertisement or Poster (up to 50 words). Vary across questions.", "up to 50 words",
+            ("advert", "classified", "poster")),
+        5: ("Speech or Debate (120-150 words) on a contemporary, age-appropriate topic from verbal / visual cues. "
+            "Vary across questions.", "120-150 words", ("speech", "debate")),
+    },
+    # Class XII (English Core 301)
+    "12": {
+        4: ("Notice, or Formal / Informal Invitation and Reply (up to 50 words). Vary across questions.",
+            "up to 50 words", ("notice", "invitation", "invite", "reply")),
+        5: ("Either a Letter (job application with bio-data / resume, or letter to the editor on an issue of public "
+            "interest) or an Article / Report, descriptive and analytical (120-150 words each). Vary across "
+            "questions.", "120-150 words", ("letter", "application", "resume", "article", "report")),
+    },
+}
+
+# Format reminders for those tasks, only in that class's prompts (other classes' prompts stay as they were)
+ENGLISH_WRITING_FORMATS = {
+    "9": ("CLASS IX FORMATS (in your model answer):\n"
+          "- Formal E-mail: From / To / Subject, salutation, body, closing, name\n"
+          "- Magazine Article: title, byline, introduction, body, conclusion\n"
+          "- Factual Description: title; what / where / features in a logical order; no opinions\n"
+          "- Essay: title; introduction, body paragraphs, conclusion"),
+    "11": ("CLASS XI FORMATS (in your model answer):\n"
+           "- Classified Advertisement: heading (category), key details, contact; telegraphic style, no sentences\n"
+           "- Poster: title / slogan, key information, issuing organisation\n"
+           "- Speech: greeting the audience, introduction of the topic, points with reasons, conclusion, thanks\n"
+           "- Debate: addressing the chair, stand (for / against), arguments with rebuttal, conclusion"),
+    "12": ("CLASS XII FORMATS (in your model answer):\n"
+           "- Job application: letter with sender / receiver address, date, subject; bio-data / resume attached\n"
+           "- Letter to the editor: address, date, subject, salutation, body with suggestions, close\n"
+           "- Article: title, byline, introduction, analysis, conclusion\n"
+           "- Report: headline, byline, place and date, what / when / where / how, conclusion"),
 }
 
 ENGLISH_GRAMMAR_TOPICS = [
@@ -385,6 +435,33 @@ ENGLISH_GRAMMAR_TOPICS = [
     "Editing/Omission exercises",
     "Sentence Transformation",
 ]
+
+# CBSE 2026-27 Class IX grammar (assessed through editing / omission MCQs, sentence rearrangement, transformation)
+ENGLISH_GRAMMAR_TOPICS_CLASS9 = [
+    "Sequence of Tenses in different contexts",
+    "Modal Auxiliaries (ability, obligation, permission, possibility, advice)",
+    "Reported Speech in extended texts (statements, questions, commands, requests)",
+    "Conditional Clause - Type 1",
+    "Subject-Verb Concord",
+    "Determiners",
+    "Clauses - Noun Clause, Relative Clause",
+    "Editing / Omission exercises",
+    "Sentence Rearrangement",
+    "Sentence Transformation",
+]
+
+# CBSE 2026-27 Class XI grammar: gap filling (tenses, clauses), re-ordering / transformation of sentences
+ENGLISH_GRAMMAR_TOPICS_CLASS11 = [
+    "Gap filling - Tenses",
+    "Gap filling - Clauses",
+    "Re-ordering of sentences",
+    "Transformation of sentences",
+]
+ENGLISH_GRAMMAR_BY_CLASS = {"9": ENGLISH_GRAMMAR_TOPICS_CLASS9, "11": ENGLISH_GRAMMAR_TOPICS_CLASS11}
+
+
+def _class_num(request) -> str:
+    return re.sub(r"\D", "", str(getattr(request, "class_grade", "")))
 
 
 def _build_english_writing_prompt(chapter, request, count, section_key=None, section_info=None):
@@ -423,7 +500,13 @@ def _build_english_writing_prompt(chapter, request, count, section_key=None, sec
         raw_topic = ""
 
     topic = raw_topic.lower()
-    if "letter" in topic:
+    word_limit = None
+    class_tasks = ENGLISH_WRITING_BY_CLASS.get(_class_num(request))
+    if class_tasks:
+        named = [m for m, (_, _, words) in class_tasks.items() if any(w in topic for w in words)]
+        row = named[0] if named else min(class_tasks, key=lambda m: (abs(m - (marks or 5)), m))
+        writing_type, word_limit, _ = class_tasks[row]
+    elif "letter" in topic:
         writing_type = ENGLISH_WRITING_TYPES["letter"]
     elif "paragraph" in topic or "analytical" in topic:
         writing_type = ENGLISH_WRITING_TYPES["paragraph"]
@@ -433,19 +516,23 @@ def _build_english_writing_prompt(chapter, request, count, section_key=None, sec
         writing_type = ENGLISH_WRITING_TYPES["invitation"]
     elif "poster" in topic:
         writing_type = ENGLISH_WRITING_TYPES["poster"]
+    elif _class_num(request) == "10":
+        # CBSE 2026-27 Class X (English Language & Literature, 184): writing = formal letter + analytical paragraph only
+        writing_type = ENGLISH_WRITING_TYPES["any_class10"]
     else:
         writing_type = ENGLISH_WRITING_TYPES["any"]
 
-    if any(k in writing_type.lower() for k in ("notice", "invitation", "poster")):
-        word_limit = "50-60 words"
-    else:
-        word_limit = "100-120 words"
+    if not word_limit:
+        short = any(k in writing_type.lower() for k in ("notice", "invitation", "poster"))
+        word_limit = "50-60 words" if short else "100-120 words"
 
     section_ctx = ""
     if section_key and section_info:
         section_ctx = f"\nThis is for {section_info.get('title', '')} ({section_info.get('subtitle', '')}).\nEach question: {marks} marks."
 
     section_field = f', "section": "{section_key}"' if section_key else ''
+    class_formats = ENGLISH_WRITING_FORMATS.get(_class_num(request))
+    class_formats = f"\n\n{class_formats}" if class_formats else ""
 
     return f"""You are an expert CBSE Class {request.class_grade} English paper setter for the Writing Skills section.
 {section_ctx}
@@ -483,7 +570,7 @@ CBSE NOTICE / INVITATION / POSTER FORMAT REMINDER (in your model answer):
 - Heading / Title (e.g. NOTICE / INVITATION)
 - Date of issue
 - Event name, Date, Time, Venue, and Chief Guest / Contact Person details
-- Signatory with Name and Designation
+- Signatory with Name and Designation{class_formats}
 
 "format" must be exactly "long_answer". "options": null.
 
@@ -503,7 +590,8 @@ def _build_english_grammar_prompt(chapter, request, count, section_key=None, sec
 
     section_field = f', "section": "{section_key}"' if section_key else ''
 
-    topics_list = "\n".join(f"  • {t}" for t in ENGLISH_GRAMMAR_TOPICS)
+    topics = ENGLISH_GRAMMAR_BY_CLASS.get(_class_num(request), ENGLISH_GRAMMAR_TOPICS)
+    topics_list = "\n".join(f"  • {t}" for t in topics)
 
     if fmt_val == "mcq":
         fmt_line = '"options": 4 options labeled A) B) C) D). correct_answer = exact full option text.'
@@ -885,7 +973,7 @@ Difficulty: {DIFF_INST.get(diff_val, DIFF_INST["medium"])}
 FORMAT RULES:
 {fmt_line}
 
-{MATH_FORMAT_INSTRUCTION}
+{_math_format_instruction(request.subject)}
 
 "format" must be exactly "{fmt_val}". "chapter" must be exactly "{chapter.chapter}".
 Each question must test a DIFFERENT concept ({stat_subtopic}). Vary contexts and data.
@@ -1061,6 +1149,18 @@ def _subject_family(subject: str) -> str:
         if any(k in s for k in keys):
             return family
     return "general"
+
+
+def _math_format_instruction(subject: str) -> str:
+    if _subject_family(subject) != "maths":
+        return MATH_FORMAT_INSTRUCTION
+    return r"""MATH FORMATTING RULES:
+Use inline $...$ for mathematical expressions in questions, options, answers,
+explanations and marking steps. Keep surrounding prose outside the delimiters.
+Use standard KaTeX notation. Double each LaTeX backslash in JSON strings.
+Example JSON value: "Find $\\frac{1}{\\alpha}+\\frac{1}{\\beta}$ for $p(x)=6x^2-5x-3$."
+Use simple fractions, powers, roots and Greek letters. Avoid custom macros,
+HTML and layout commands. Keep literal currency amounts outside formulas."""
 
 
 def _quality_directives(subject: str) -> str:
@@ -1338,7 +1438,7 @@ def _build_chapter_prompt(chapter, request, context_chunks, count, section_key=N
 
 {pedagogy}
 
-{MATH_FORMAT_INSTRUCTION}
+{_math_format_instruction(request.subject)}
 
 ═══ THIS REQUEST ═══
 Class {request.class_grade} {request.subject} — Chapter: {chapter.chapter}{section_ctx}
@@ -1479,7 +1579,7 @@ Difficulty: {DIFF_INST.get(diff_val, DIFF_INST["medium"])}
 FORMAT RULES:
 {fmt_line}
 
-{MATH_FORMAT_INSTRUCTION}
+{_math_format_instruction(request.subject)}
 
 "format" must be exactly "{fmt_val}". "chapter" must be exactly "{chapter.chapter}".
 
@@ -1592,6 +1692,7 @@ def _extract_json(raw: str) -> dict:
     if fence:
         text = fence.group(1).strip()
 
+    text = protect_math_json(text)
     open_braces = text.count("{")
     close_braces = text.count("}")
     open_brackets = text.count("[")
@@ -1678,10 +1779,20 @@ UNICODE_REPLACEMENTS = {
 def _clean_gemini_text(text: str) -> str:
     if not text:
         return text
-    result = text
-    result = result.replace('₹', 'Rs.')
-    result = _fix_modifier_letters(result)
-    result = re.sub(r'\$([^$]+)\$', r'\1', result)
+    # Preserve complete expressions through generation, saving and rubric creation.
+    # Only apply the legacy plain-text conversions outside math delimiters.
+    parts = []
+    start = 0
+    for match in MATH_SPAN.finditer(text):
+        parts.append(_clean_prose(text[start:match.start()]))
+        parts.append(match.group())
+        start = match.end()
+    parts.append(_clean_prose(text[start:]))
+    return "".join(parts).strip()
+
+
+def _clean_prose(text: str) -> str:
+    result = _fix_modifier_letters(text.replace('₹', 'Rs.'))
     for latex, uni in sorted(UNICODE_REPLACEMENTS.items(), key=lambda x: -len(x[0])):
         result = result.replace(latex, uni)
     for _ in range(3):
@@ -1703,9 +1814,7 @@ def _clean_gemini_text(text: str) -> str:
     result = re.sub(r'\\([a-zA-Z]+)\{([^}]*)\}', r'\2', result)
     result = re.sub(r'\\([a-zA-Z]+)', '', result)
     result = result.replace('{', '').replace('}', '')
-    lines = result.split('\n')
-    result = '\n'.join(re.sub(r' +', ' ', line).strip() for line in lines).strip()
-    return result
+    return re.sub(r' *\n *', '\n', re.sub(r' +', ' ', result))
 
 
 def _parse_question_table(raw_table: dict) -> Optional[QuestionTable]:
@@ -3410,7 +3519,7 @@ FORMAT OUTPUT RULES:
 - For "long_answer": "options": null, detailed correct_answer + "marking_scheme": [{{"step":"...","marks":1}}].
 - For "case_based": "text": rich real-world scenario + (i), (ii), (iii), "options": null, "sub_parts": [{{"label":"i","text":"...","marks":1,"answer":"..."}},{{"label":"ii","text":"...","marks":1,"answer":"..."}},{{"label":"iii","text":"...","marks":2,"answer":"..."}}].
 
-{MATH_FORMAT_INSTRUCTION}
+{_math_format_instruction(request.subject)}
 
 Each question MUST set "chapter": "{chapter.chapter}" and test a DIFFERENT sub-topic.
 

@@ -39,6 +39,7 @@ from urllib.request import urlopen, Request
 from urllib.error import URLError, HTTPError
 
 from xml.sax.saxutils import escape as _xml_escape
+from app.services.math_spans import MATH_SPAN, unwrap_math
 from app.services.accountancy_parser import build_question_segments, infer_table_meta
 from app.services.assignment_export import (
     ASSIGNMENT_TYPE_HEADINGS,
@@ -833,7 +834,7 @@ SYMBOL_MAP = {
     r'\Gamma': 'Γ', r'\Delta': 'Δ', r'\Theta': 'Θ', r'\Lambda': 'Λ',
     r'\Sigma': 'Σ', r'\Phi': 'Φ', r'\Psi': 'Ψ', r'\Omega': 'Ω',
     r'\degree': '°', r'\circ': '°', r'\nabla': '∇',
-    r'\partial': '∂', r'\ell': 'ℓ',
+    r'\triangle': '△', r'\angle': '∠', r'\partial': '∂', r'\ell': 'ℓ',
     r'\sum': 'Σ', r'\prod': 'Π', r'\int': '∫',
     r'\left': '', r'\right': '',
     r'\bigl': '', r'\bigr': '',
@@ -870,7 +871,7 @@ def _process_latex(text: str, use_tags: bool = False) -> str:
         result = result.replace(mod, plain)
 
     result = _fix_chemical_formulas(result, use_tags)
-    result = re.sub(r'\$([^$]+)\$', r'\1', result)
+    result = MATH_SPAN.sub(unwrap_math, result)
 
     mathbb_map = {'R': 'ℝ', 'Z': 'ℤ', 'N': 'ℕ', 'Q': 'ℚ', 'C': 'ℂ'}
     for letter, symbol in mathbb_map.items():

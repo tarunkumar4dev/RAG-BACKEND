@@ -326,11 +326,18 @@ def daily_quota_spent(r: httpx.Response) -> bool:
     return any("PerDay" in (v.get("quotaId") or "") for d in details for v in d.get("violations", []))
 
 
+class ReplyTooLong(RuntimeError):
+    """The reply hit the output limit (finishReason MAX_TOKENS): ask for less, e.g. fewer pages per call."""
+
+
 def call_gemini(pdf_b64: str, text: str, body_schema: dict, models: list, keys: list,
-                max_tokens: int = 60000) -> dict:
+                max_tokens: int = 60000, media_parts: list = None, too_long_after: int = 0) -> dict:
+    """media_parts: Gemini parts to send instead of the PDF (scripts/grammar_extract.py sends page images).
+    too_long_after: raise ReplyTooLong after this many MAX_TOKENS replies (0 = retry like any other failure)."""
+    too_long = 0
+    media = media_parts or [{"inlineData": {"mimeType": "application/pdf", "data": pdf_b64}}]
     body = {
-        "contents": [{"role": "user", "parts": [
-            {"inlineData": {"mimeType": "application/pdf", "data": pdf_b64}}, {"text": text}]}],
+        "contents": [{"role": "user", "parts": [*media, {"text": text}]}],
         "generationConfig": {
             "responseMimeType": "application/json", "responseSchema": body_schema,
             "temperature": 0, "seed": 7, "maxOutputTokens": max_tokens,
@@ -362,6 +369,10 @@ def call_gemini(pdf_b64: str, text: str, body_schema: dict, models: list, keys: 
                 if cand.get("finishReason") not in (None, "STOP"):
                     last_error = f"key {k + 1} {model}: finishReason {cand.get('finishReason')}"
                     print(f"  {last_error}", flush=True)
+                    if cand.get("finishReason") == "MAX_TOKENS":
+                        too_long += 1
+                        if too_long_after and too_long >= too_long_after:
+                            raise ReplyTooLong(last_error)
                     continue
                 return json.loads(reply)
             last_error = f"key {k + 1} {model}: HTTP {r.status_code} {r.text[:200]}"
@@ -369,7 +380,9 @@ def call_gemini(pdf_b64: str, text: str, body_schema: dict, models: list, keys: 
             if daily_quota_spent(r):
                 _SPENT.add((k, model))
                 continue
-            if r.status_code == 402:  # the key's project has no prepaid credit left: no model on it will answer
+            # 402: the key's project has no prepaid credit left; 403 billing: its billing account is blocked —
+            # either way no model on that key will answer
+            if r.status_code == 402 or (r.status_code == 403 and "billing" in r.text.lower()):
                 _SPENT.update((k, m) for m in models)
                 continue
             if r.status_code not in (404, 429, 500, 503, 504):

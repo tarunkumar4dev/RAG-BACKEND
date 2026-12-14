@@ -1,0 +1,1519 @@
+{
+ "book": "new_method_english_grammar",
+ "book_title": "A New Method English Grammar (Class IX & X)",
+ "chapter_number": 19,
+ "chapter": "Antonyms",
+ "pages": [
+  296,
+  303
+ ],
+ "source_pdf": "99f182ee-English_A New Method English Grammar_Hindi_Class IX-X.pdf",
+ "exercises": [
+  {
+   "page": 296,
+   "lesson": "Antonyms",
+   "label": "",
+   "instruction": "Give the antonym of the following word.",
+   "kind": "items",
+   "source": "word_list",
+   "question_type": "short_answer",
+   "difficulty": "easy",
+   "items": [
+    {
+     "text": "Able (योग्य, समर्थ)",
+     "options": [],
+     "answer": "Unable (अयोग्य, असमर्थ)",
+     "marks": 1
+    },
+    {
+     "text": "Above (ऊपर)",
+     "options": [],
+     "answer": "Below (नीचे)",
+     "marks": 1
+    },
+    {
+     "text": "Absent (अनुपस्थित)",
+     "options": [],
+     "answer": "Present (उपस्थित)",
+     "marks": 1
+    },
+    {
+     "text": "Accept (स्वीकार करना)",
+     "options": [],
+     "answer": "Reject (अस्वीकार करना)",
+     "marks": 1
+    },
+    {
+     "text": "Acquit (रिहा या मुक्त करना)",
+     "options": [],
+     "answer": "Convict (सजा देना)",
+     "marks": 1
+    },
+    {
+     "text": "Admit (स्वीकार करना)",
+     "options": [],
+     "answer": "Deny (अस्वीकार करना)",
+     "marks": 1
+    },
+    {
+     "text": "Advantage (लाभ, सुविधा)",
+     "options": [],
+     "answer": "Disadvantage (हानि, असुविधा)",
+     "marks": 1
+    },
+    {
+     "text": "Adversity (विपत्ति)",
+     "options": [],
+     "answer": "Prosperity (उन्नति)",
+     "marks": 1
+    },
+    {
+     "text": "Affirm (पुष्टि करना, स्वीकार करना)",
+     "options": [],
+     "answer": "Negate, deny, (अस्वीकार करना)",
+     "marks": 1
+    },
+    {
+     "text": "Agree (सहमत होना)",
+     "options": [],
+     "answer": "Differ, Disagree (असहमत होना)",
+     "marks": 1
+    },
+    {
+     "text": "Advance (आगे बढ़ना)",
+     "options": [],
+     "answer": "Retreat (पीछे हटना)",
+     "marks": 1
+    },
+    {
+     "text": "Allow (अनुमति देना)",
+     "options": [],
+     "answer": "Disallow (अनुमति न देना)",
+     "marks": 1
+    },
+    {
+     "text": "Alive (जीवित)",
+     "options": [],
+     "answer": "Dead (मृत)",
+     "marks": 1
+    },
+    {
+     "text": "Always (सर्वदा)",
+     "options": [],
+     "answer": "Never (कभी नहीं)",
+     "marks": 1
+    },
+    {
+     "text": "Ample (प्रचुर)",
+     "options": [],
+     "answer": "Scanty (स्वल्प)",
+     "marks": 1
+    },
+    {
+     "text": "All (सभी)",
+     "options": [],
+     "answer": "None (कोई नहीं)",
+     "marks": 1
+    },
+    {
+     "text": "Angel (देवदूत)",
+     "options": [],
+     "answer": "Devil (शैतान)",
+     "marks": 1
+    },
+    {
+     "text": "Ancient (प्राचीन)",
+     "options": [],
+     "answer": "Modern (आधुनिक)",
+     "marks": 1
+    },
+    {
+     "text": "Appear (प्रकट होना)",
+     "options": [],
+     "answer": "Disappear (गायब होना)",
+     "marks": 1
+    },
+    {
+     "text": "Arrive (पहुँचना)",
+     "options": [],
+     "answer": "Depart (प्रस्थान करना)",
+     "marks": 1
+    },
+    {
+     "text": "Ascend (ऊपर चढ़ना)",
+     "options": [],
+     "answer": "Descend (नीचे उतरना)",
+     "marks": 1
+    },
+    {
+     "text": "Attach (जोड़ना)",
+     "options": [],
+     "answer": "Detach (अलग करना)",
+     "marks": 1
+    },
+    {
+     "text": "Attack (आक्रमण करना)",
+     "options": [],
+     "answer": "Defend (रक्षा करना)",
+     "marks": 1
+    },
+    {
+     "text": "Attentive (सावधान)",
+     "options": [],
+     "answer": "Inattentive (असावधान)",
+     "marks": 1
+    },
+    {
+     "text": "Active (क्रियाशील)",
+     "options": [],
+     "answer": "Passive (निष्क्रिय)",
+     "marks": 1
+    },
+    {
+     "text": "Bad (बुरा)",
+     "options": [],
+     "answer": "Good (अच्छा)",
+     "marks": 1
+    },
+    {
+     "text": "Barbarous (असभ्य)",
+     "options": [],
+     "answer": "Civilized (सभ्य)",
+     "marks": 1
+    },
+    {
+     "text": "Barren (बंजर)",
+     "options": [],
+     "answer": "Fertile (उर्वर)",
+     "marks": 1
+    },
+    {
+     "text": "Beautiful (सुन्दर)",
+     "options": [],
+     "answer": "Ugly (कुरूप)",
+     "marks": 1
+    },
+    {
+     "text": "Beginning (आरम्भ)",
+     "options": [],
+     "answer": "End (अन्त)",
+     "marks": 1
+    },
+    {
+     "text": "Beneficial (लाभप्रद)",
+     "options": [],
+     "answer": "Injurious (हानिकारक)",
+     "marks": 1
+    },
+    {
+     "text": "Belief (विश्वास)",
+     "options": [],
+     "answer": "Disbelief (आविश्वास)",
+     "marks": 1
+    },
+    {
+     "text": "Bitter (तीता)",
+     "options": [],
+     "answer": "Sweet (मीठा)",
+     "marks": 1
+    },
+    {
+     "text": "Blunt (भोथरा)",
+     "options": [],
+     "answer": "Sharp (तेज)",
+     "marks": 1
+    },
+    {
+     "text": "Blessing (वरदान)",
+     "options": [],
+     "answer": "Curse (अभिशाप)",
+     "marks": 1
+    },
+    {
+     "text": "Bold (साहसी)",
+     "options": [],
+     "answer": "Timid (कायर)",
+     "marks": 1
+    },
+    {
+     "text": "Bottom (पेदा, सतह)",
+     "options": [],
+     "answer": "Top (चोटी)",
+     "marks": 1
+    },
+    {
+     "text": "Bravery (वीरता)",
+     "options": [],
+     "answer": "Cowardice (कायरता)",
+     "marks": 1
+    },
+    {
+     "text": "Bright (चमकीला, चुस्त)",
+     "options": [],
+     "answer": "Dull (फीका, सुस्त)",
+     "marks": 1
+    },
+    {
+     "text": "Buy (खरीदना)",
+     "options": [],
+     "answer": "Sell (बेचना)",
+     "marks": 1
+    },
+    {
+     "text": "Broad (चौड़ा)",
+     "options": [],
+     "answer": "Narrow (संकरा)",
+     "marks": 1
+    },
+    {
+     "text": "Care (परवाह करना)",
+     "options": [],
+     "answer": "Neglect (उपेक्षा करना)",
+     "marks": 1
+    },
+    {
+     "text": "Careful (सावधान)",
+     "options": [],
+     "answer": "Negligent (असावधान)",
+     "marks": 1
+    },
+    {
+     "text": "Cheap (सस्ता)",
+     "options": [],
+     "answer": "Dear (महंगा)",
+     "marks": 1
+    },
+    {
+     "text": "Cheerful (प्रसन्न)",
+     "options": [],
+     "answer": "Cheerless (अप्रसन्न)",
+     "marks": 1
+    },
+    {
+     "text": "Clean (साफ)",
+     "options": [],
+     "answer": "Dirty (गंदा)",
+     "marks": 1
+    },
+    {
+     "text": "Clever (चालाक)",
+     "options": [],
+     "answer": "Stupid (मूर्ख)",
+     "marks": 1
+    },
+    {
+     "text": "Cold (ठंडा)",
+     "options": [],
+     "answer": "Hot (गर्म)",
+     "marks": 1
+    },
+    {
+     "text": "Come (आना)",
+     "options": [],
+     "answer": "Go (जाना)",
+     "marks": 1
+    },
+    {
+     "text": "Comedy (सुखान्त)",
+     "options": [],
+     "answer": "Tragedy (दुखान्त)",
+     "marks": 1
+    },
+    {
+     "text": "Common (साधारण)",
+     "options": [],
+     "answer": "Rare (असाधारण)",
+     "marks": 1
+    },
+    {
+     "text": "Condemn (निन्दा करना)",
+     "options": [],
+     "answer": "Approve (अनुमोदित करना)",
+     "marks": 1
+    },
+    {
+     "text": "Contract (सिकुड़ना)",
+     "options": [],
+     "answer": "Expand (फैलना)",
+     "marks": 1
+    },
+    {
+     "text": "Confess (स्वीकार करना)",
+     "options": [],
+     "answer": "Deny (इन्कार)",
+     "marks": 1
+    },
+    {
+     "text": "Confidence (विश्वास)",
+     "options": [],
+     "answer": "Diffidence (अविश्वास)",
+     "marks": 1
+    },
+    {
+     "text": "Consent (सहमति)",
+     "options": [],
+     "answer": "Dessent (असहमत)",
+     "marks": 1
+    },
+    {
+     "text": "Create (निर्माण करना)",
+     "options": [],
+     "answer": "Destroy (विनाश करना)",
+     "marks": 1
+    },
+    {
+     "text": "Credit (उधार)",
+     "options": [],
+     "answer": "Cash (नकद)",
+     "marks": 1
+    },
+    {
+     "text": "Crude (अपरिष्कृत)",
+     "options": [],
+     "answer": "Refined (परिष्कृत)",
+     "marks": 1
+    },
+    {
+     "text": "Cruel (निष्ठुर, निर्दय)",
+     "options": [],
+     "answer": "Kind (दयालु)",
+     "marks": 1
+    },
+    {
+     "text": "Death (मृत्यु)",
+     "options": [],
+     "answer": "Life (जीवन)",
+     "marks": 1
+    },
+    {
+     "text": "Debit",
+     "options": [],
+     "answer": "Credit",
+     "marks": 1
+    },
+    {
+     "text": "Debtor (ऋणी)",
+     "options": [],
+     "answer": "Creditor (महाजन, ऋणदाता)",
+     "marks": 1
+    },
+    {
+     "text": "Defeat (पराजय)",
+     "options": [],
+     "answer": "Victory (जय)",
+     "marks": 1
+    },
+    {
+     "text": "Defend (रक्षा करना)",
+     "options": [],
+     "answer": "Offend (कष्ट देना)",
+     "marks": 1
+    },
+    {
+     "text": "Defensive (रक्षात्मक)",
+     "options": [],
+     "answer": "Offensive (आक्रमणात्मक)",
+     "marks": 1
+    },
+    {
+     "text": "Decent (भद्र)",
+     "options": [],
+     "answer": "Indecent (अभद्र)",
+     "marks": 1
+    },
+    {
+     "text": "Deep (गहरा)",
+     "options": [],
+     "answer": "Shallow (छिछला)",
+     "marks": 1
+    },
+    {
+     "text": "Dependent (आश्रित)",
+     "options": [],
+     "answer": "Independent (स्वतंत्र)",
+     "marks": 1
+    },
+    {
+     "text": "Deposit (जमा करना)",
+     "options": [],
+     "answer": "Withdraw (निकालना)",
+     "marks": 1
+    },
+    {
+     "text": "Destructive (व्यंसात्मक)",
+     "options": [],
+     "answer": "Constructive (रचनात्मक)",
+     "marks": 1
+    },
+    {
+     "text": "Difficult (कठिन)",
+     "options": [],
+     "answer": "Easy (आसान)",
+     "marks": 1
+    },
+    {
+     "text": "Diligent (उद्यमी)",
+     "options": [],
+     "answer": "Idle (अनुद्यम, काहिल)",
+     "marks": 1
+    },
+    {
+     "text": "Defendant (प्रतिवादी, मुदालह)",
+     "options": [],
+     "answer": "Plaintiff (वादी, मुद्दई)",
+     "marks": 1
+    },
+    {
+     "text": "Diminish (घटना)",
+     "options": [],
+     "answer": "Increase (बढ़ना)",
+     "marks": 1
+    },
+    {
+     "text": "Domestic (पालतू)",
+     "options": [],
+     "answer": "Wild (जंगली)",
+     "marks": 1
+    },
+    {
+     "text": "Disease (रोग, बीमारी)",
+     "options": [],
+     "answer": "Health (स्वास्थ्य)",
+     "marks": 1
+    },
+    {
+     "text": "Dry (सूखा)",
+     "options": [],
+     "answer": "Wet (भीगा)",
+     "marks": 1
+    },
+    {
+     "text": "Do (करना, बनाना)",
+     "options": [],
+     "answer": "Undo (बिगाड़ना)",
+     "marks": 1
+    },
+    {
+     "text": "Dwarf (जीना)",
+     "options": [],
+     "answer": "Giant (भीमकाय, विशाल)",
+     "marks": 1
+    },
+    {
+     "text": "Deficit (कमी)",
+     "options": [],
+     "answer": "Surplus (बचत)",
+     "marks": 1
+    },
+    {
+     "text": "Democracy (प्रजातंत्र)",
+     "options": [],
+     "answer": "Autocracy (तानाशाही)",
+     "marks": 1
+    },
+    {
+     "text": "Early (पहले, सबेरे)",
+     "options": [],
+     "answer": "Late (देर से )",
+     "marks": 1
+    },
+    {
+     "text": "Empty (खाली)",
+     "options": [],
+     "answer": "Full (भरा)",
+     "marks": 1
+    },
+    {
+     "text": "Encourage (उत्साहित करना)",
+     "options": [],
+     "answer": "Discourage (निरुत्साहित करना)",
+     "marks": 1
+    },
+    {
+     "text": "Entrance (प्रवेश)",
+     "options": [],
+     "answer": "Exit (निकास)",
+     "marks": 1
+    },
+    {
+     "text": "Evil (बुरा)",
+     "options": [],
+     "answer": "Good (अच्छा)",
+     "marks": 1
+    },
+    {
+     "text": "Exterior (बाहरी)",
+     "options": [],
+     "answer": "Interior (भीतरी)",
+     "marks": 1
+    },
+    {
+     "text": "Exclude (छोड़ना)",
+     "options": [],
+     "answer": "Include (शामिल करना)",
+     "marks": 1
+    },
+    {
+     "text": "Extraordinary (असाधारण)",
+     "options": [],
+     "answer": "Ordinary (साधारण)",
+     "marks": 1
+    },
+    {
+     "text": "Extravagant (अपव्ययी)",
+     "options": [],
+     "answer": "Frugal, Thrifty (मितव्ययी)",
+     "marks": 1
+    },
+    {
+     "text": "Failure (असफलता)",
+     "options": [],
+     "answer": "Success (सफलता)",
+     "marks": 1
+    },
+    {
+     "text": "Fair (अच्छा)",
+     "options": [],
+     "answer": "Foul, Unfair (बुरा)",
+     "marks": 1
+    },
+    {
+     "text": "Faithful (विश्वासी)",
+     "options": [],
+     "answer": "Faithless (अविश्वासी)",
+     "marks": 1
+    },
+    {
+     "text": "Falsehood (असत्यता)",
+     "options": [],
+     "answer": "Truth (सत्यता)",
+     "marks": 1
+    },
+    {
+     "text": "Fall (पतन)",
+     "options": [],
+     "answer": "Rise (उत्थान)",
+     "marks": 1
+    },
+    {
+     "text": "False (झूठा)",
+     "options": [],
+     "answer": "True (सच्चा)",
+     "marks": 1
+    },
+    {
+     "text": "Far (दूर)",
+     "options": [],
+     "answer": "Near (नजदीक)",
+     "marks": 1
+    },
+    {
+     "text": "Fast (तेज)",
+     "options": [],
+     "answer": "Slow (धीमा, सुस्त)",
+     "marks": 1
+    },
+    {
+     "text": "Fat (मोटा)",
+     "options": [],
+     "answer": "Thin (पतला)",
+     "marks": 1
+    },
+    {
+     "text": "Foolish (मूर्ख)",
+     "options": [],
+     "answer": "Wise (चतुर)",
+     "marks": 1
+    },
+    {
+     "text": "Fortune (भाग्य)",
+     "options": [],
+     "answer": "Misfortune (दुर्भाग्य)",
+     "marks": 1
+    },
+    {
+     "text": "Fortunate (भाग्यवान)",
+     "options": [],
+     "answer": "Unfortunate (भाग्यहीन)",
+     "marks": 1
+    },
+    {
+     "text": "Freedom (स्वतंत्रता)",
+     "options": [],
+     "answer": "Slavery (दासता, गुलामी)",
+     "marks": 1
+    },
+    {
+     "text": "Famous (विख्यात)",
+     "options": [],
+     "answer": "Notorious (कुख्यात)",
+     "marks": 1
+    },
+    {
+     "text": "Float (उतरना)",
+     "options": [],
+     "answer": "Sink (डुबना)",
+     "marks": 1
+    },
+    {
+     "text": "Forget (भूलना)",
+     "options": [],
+     "answer": "Remember (बाद करना)",
+     "marks": 1
+    },
+    {
+     "text": "Fresh (ताजा)",
+     "options": [],
+     "answer": "Stale (बासी)",
+     "marks": 1
+    },
+    {
+     "text": "Friend (मित्र)",
+     "options": [],
+     "answer": "Foe (शत्रु), Enemy",
+     "marks": 1
+    },
+    {
+     "text": "Friendly (मंत्रीपूर्ण)",
+     "options": [],
+     "answer": "Hostile (अमंत्रीपूर्ण)",
+     "marks": 1
+    },
+    {
+     "text": "Friendship (मित्रता)",
+     "options": [],
+     "answer": "Enmity (शत्रुता)",
+     "marks": 1
+    },
+    {
+     "text": "Furnished (सजा हुआ)",
+     "options": [],
+     "answer": "Unfurnished (बिना सजा हुआ)",
+     "marks": 1
+    },
+    {
+     "text": "Gain (लाभ)",
+     "options": [],
+     "answer": "Loss (हानि)",
+     "marks": 1
+    },
+    {
+     "text": "Great (बड़ा)",
+     "options": [],
+     "answer": "Small (छोटा)",
+     "marks": 1
+    },
+    {
+     "text": "Guest (अतिथि)",
+     "options": [],
+     "answer": "Host (आतिथ्य करनेवाला)",
+     "marks": 1
+    },
+    {
+     "text": "General (सर्वसाधारण, लाभ)",
+     "options": [],
+     "answer": "Particular (खास, विशेष)",
+     "marks": 1
+    },
+    {
+     "text": "Happy (खुश )",
+     "options": [],
+     "answer": "Sorry (दुखित)",
+     "marks": 1
+    },
+    {
+     "text": "Happiness (खुशी)",
+     "options": [],
+     "answer": "Misery (दुःख)",
+     "marks": 1
+    },
+    {
+     "text": "Hard (कढ़ा, कठोर)",
+     "options": [],
+     "answer": "Soft (मुलायम)",
+     "marks": 1
+    },
+    {
+     "text": "Haste (शीघ्रता)",
+     "options": [],
+     "answer": "Delay (विलम्ब)",
+     "marks": 1
+    },
+    {
+     "text": "Heavy (भारी)",
+     "options": [],
+     "answer": "Light (हल्का)",
+     "marks": 1
+    },
+    {
+     "text": "Heaven (स्वर्ग)",
+     "options": [],
+     "answer": "Hell (नर्क)",
+     "marks": 1
+    },
+    {
+     "text": "High (ऊँचा)",
+     "options": [],
+     "answer": "Low (नीचा)",
+     "marks": 1
+    },
+    {
+     "text": "Honest (इमानदार)",
+     "options": [],
+     "answer": "Dishonest (बेईमान)",
+     "marks": 1
+    },
+    {
+     "text": "Hope (आशा)",
+     "options": [],
+     "answer": "Despair (निराशा)",
+     "marks": 1
+    },
+    {
+     "text": "Honour (आदर)",
+     "options": [],
+     "answer": "Dishonour (निरादर)",
+     "marks": 1
+    },
+    {
+     "text": "Healthy (स्वस्थ)",
+     "options": [],
+     "answer": "Diseased (रुग्ण)",
+     "marks": 1
+    },
+    {
+     "text": "Ill (बीमार)",
+     "options": [],
+     "answer": "Well (चगा)",
+     "marks": 1
+    },
+    {
+     "text": "Important (मुख्य)",
+     "options": [],
+     "answer": "Unimportant (साधारण)",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 301,
+   "lesson": "Antonyms",
+   "label": "",
+   "instruction": "Give the antonym of the following word.",
+   "kind": "items",
+   "source": "word_list",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "Import (आयात)",
+     "options": [],
+     "answer": "Export (निर्यात)",
+     "marks": 1
+    },
+    {
+     "text": "Increase (वृद्धि)",
+     "options": [],
+     "answer": "Decrease (कमी)",
+     "marks": 1
+    },
+    {
+     "text": "Inferior (छोटा)",
+     "options": [],
+     "answer": "Superior (बड़ा)",
+     "marks": 1
+    },
+    {
+     "text": "Innocent (निर्दोष)",
+     "options": [],
+     "answer": "Guilty (दोषी)",
+     "marks": 1
+    },
+    {
+     "text": "Initial (प्रारम्भिक)",
+     "options": [],
+     "answer": "Final (अन्तिम)",
+     "marks": 1
+    },
+    {
+     "text": "Joy (आनन्द)",
+     "options": [],
+     "answer": "Sorrow (दुःख )",
+     "marks": 1
+    },
+    {
+     "text": "Junior (छोटा)",
+     "options": [],
+     "answer": "Senior (बड़ा)",
+     "marks": 1
+    },
+    {
+     "text": "Justice (न्याय)",
+     "options": [],
+     "answer": "Injustice (अन्याय)",
+     "marks": 1
+    },
+    {
+     "text": "Keen (तेज)",
+     "options": [],
+     "answer": "Dull (भोथा)",
+     "marks": 1
+    },
+    {
+     "text": "Knowledge (ज्ञान)",
+     "options": [],
+     "answer": "Ignorance (अज्ञानता)",
+     "marks": 1
+    },
+    {
+     "text": "Lad (लड़का)",
+     "options": [],
+     "answer": "Lass (लड़की)",
+     "marks": 1
+    },
+    {
+     "text": "Legal (वैध)",
+     "options": [],
+     "answer": "Illegal (अवैध)",
+     "marks": 1
+    },
+    {
+     "text": "Lend (उधार देना)",
+     "options": [],
+     "answer": "Borrow (उधार लेना)",
+     "marks": 1
+    },
+    {
+     "text": "Loose (ढीला)",
+     "options": [],
+     "answer": "Tight (कसा हुआ)",
+     "marks": 1
+    },
+    {
+     "text": "Like (पसन्द करना)",
+     "options": [],
+     "answer": "Dislike (नापसन्द करना)",
+     "marks": 1
+    },
+    {
+     "text": "Literate (साक्षर)",
+     "options": [],
+     "answer": "Illiterate (निरक्षर)",
+     "marks": 1
+    },
+    {
+     "text": "Living (जीवित)",
+     "options": [],
+     "answer": "Dead (मृत)",
+     "marks": 1
+    },
+    {
+     "text": "Long (लम्बा)",
+     "options": [],
+     "answer": "Short (छोटा)",
+     "marks": 1
+    },
+    {
+     "text": "Loyal (विश्वासी)",
+     "options": [],
+     "answer": "Disloyal (अविश्वासी)",
+     "marks": 1
+    },
+    {
+     "text": "Liberal (उदार)",
+     "options": [],
+     "answer": "Conservative (अनुदार)",
+     "marks": 1
+    },
+    {
+     "text": "Like (समान)",
+     "options": [],
+     "answer": "Unlike (असमान)",
+     "marks": 1
+    },
+    {
+     "text": "Make (बनाना)",
+     "options": [],
+     "answer": "Mar (नष्ट करना)",
+     "marks": 1
+    },
+    {
+     "text": "Many (बहुत)",
+     "options": [],
+     "answer": "Few (कम)",
+     "marks": 1
+    },
+    {
+     "text": "Major (बालिग)",
+     "options": [],
+     "answer": "Minor (नाबालिग)",
+     "marks": 1
+    },
+    {
+     "text": "Masculine (पुल्लिंग)",
+     "options": [],
+     "answer": "Feminine (स्त्रीलिंग)",
+     "marks": 1
+    },
+    {
+     "text": "Maximum (अधिकतम)",
+     "options": [],
+     "answer": "Minimum (न्यूनतम)",
+     "marks": 1
+    },
+    {
+     "text": "Merit (गुण)",
+     "options": [],
+     "answer": "Demerit (अवगुण)",
+     "marks": 1
+    },
+    {
+     "text": "Motion (गति)",
+     "options": [],
+     "answer": "Rest (गतिहीनता)",
+     "marks": 1
+    },
+    {
+     "text": "Much (अधिक)",
+     "options": [],
+     "answer": "Little (थोड़ा)",
+     "marks": 1
+    },
+    {
+     "text": "Mortal (मरणशील)",
+     "options": [],
+     "answer": "Immortal (अमर)",
+     "marks": 1
+    },
+    {
+     "text": "Natural (स्वाभाविक)",
+     "options": [],
+     "answer": "Artificial (कृत्रिम)",
+     "marks": 1
+    },
+    {
+     "text": "New (नवीन)",
+     "options": [],
+     "answer": "Old (पुराना)",
+     "marks": 1
+    },
+    {
+     "text": "Negative (नकारात्मक)",
+     "options": [],
+     "answer": "Positive, Affirmative (स्वीकारात्मक)",
+     "marks": 1
+    },
+    {
+     "text": "Noble",
+     "options": [],
+     "answer": "Ignoble",
+     "marks": 1
+    },
+    {
+     "text": "Odd",
+     "options": [],
+     "answer": "Even",
+     "marks": 1
+    },
+    {
+     "text": "Obey (आज्ञा पालन करना)",
+     "options": [],
+     "answer": "Disobey (आज्ञोल्लंघन करना)",
+     "marks": 1
+    },
+    {
+     "text": "Optimist (आशावादी)",
+     "options": [],
+     "answer": "Pessimist (निराशावादी)",
+     "marks": 1
+    },
+    {
+     "text": "Oral (मौखिक)",
+     "options": [],
+     "answer": "Written (लिखित)",
+     "marks": 1
+    },
+    {
+     "text": "Optional (ऐच्छिक)",
+     "options": [],
+     "answer": "Compulsory (अनिवार्य)",
+     "marks": 1
+    },
+    {
+     "text": "Partial (पक्षपाती)",
+     "options": [],
+     "answer": "Impartial (निष्पक्ष)",
+     "marks": 1
+    },
+    {
+     "text": "Peace (शान्ति)",
+     "options": [],
+     "answer": "War (युद्ध)",
+     "marks": 1
+    },
+    {
+     "text": "Permanent (स्थायी)",
+     "options": [],
+     "answer": "Temporary (अस्थायी)",
+     "marks": 1
+    },
+    {
+     "text": "Please (प्रसन्न करना)",
+     "options": [],
+     "answer": "Displease (अप्रसन्न करना)",
+     "marks": 1
+    },
+    {
+     "text": "Pleasure (आनन्द)",
+     "options": [],
+     "answer": "Pain (कष्ट)",
+     "marks": 1
+    },
+    {
+     "text": "Permit (अनुमति देना)",
+     "options": [],
+     "answer": "Prohibit (निषेध करना)",
+     "marks": 1
+    },
+    {
+     "text": "Pleasant (रुचिकर)",
+     "options": [],
+     "answer": "Unpleasant (अरुचिकर)",
+     "marks": 1
+    },
+    {
+     "text": "Polite (नम्र)",
+     "options": [],
+     "answer": "Impolite (कटु)",
+     "marks": 1
+    },
+    {
+     "text": "Praise (प्रशंसा)",
+     "options": [],
+     "answer": "Blame (दोष)",
+     "marks": 1
+    },
+    {
+     "text": "Profit (लाभ)",
+     "options": [],
+     "answer": "Loss (हानि)",
+     "marks": 1
+    },
+    {
+     "text": "Proper (उचित)",
+     "options": [],
+     "answer": "Improper (अनुचित)",
+     "marks": 1
+    },
+    {
+     "text": "Public (सार्वजनिक)",
+     "options": [],
+     "answer": "Private (निजी)",
+     "marks": 1
+    },
+    {
+     "text": "Practical (व्यावहारिक)",
+     "options": [],
+     "answer": "Theoretical",
+     "marks": 1
+    },
+    {
+     "text": "Promote (पदोन्नति करना)",
+     "options": [],
+     "answer": "Degrade (पदअवनति करना)",
+     "marks": 1
+    },
+    {
+     "text": "Punish (दंड देना)",
+     "options": [],
+     "answer": "Reward (पुरस्कार देना)",
+     "marks": 1
+    },
+    {
+     "text": "Pure (शुद्ध)",
+     "options": [],
+     "answer": "Impure (अशुद्ध)",
+     "marks": 1
+    },
+    {
+     "text": "Regular (नियमित)",
+     "options": [],
+     "answer": "Irregular (अनियमित)",
+     "marks": 1
+    },
+    {
+     "text": "Reveal (प्रकाश में लाना)",
+     "options": [],
+     "answer": "Conceal (छिपाना)",
+     "marks": 1
+    },
+    {
+     "text": "Respectful (प्रतिष्ठित)",
+     "options": [],
+     "answer": "Disrespectful (अप्रतिष्ठित)",
+     "marks": 1
+    },
+    {
+     "text": "Rough (रुखड़)",
+     "options": [],
+     "answer": "Smooth (चिकना)",
+     "marks": 1
+    },
+    {
+     "text": "Raw (कच्चा)",
+     "options": [],
+     "answer": "Ripe (पक्का)",
+     "marks": 1
+    },
+    {
+     "text": "Thick (मोटा)",
+     "options": [],
+     "answer": "Thin (पतला)",
+     "marks": 1
+    },
+    {
+     "text": "Transparent (पारदर्शी)",
+     "options": [],
+     "answer": "Opaque (अपारदर्शी)",
+     "marks": 1
+    },
+    {
+     "text": "Unite (मिलना)",
+     "options": [],
+     "answer": "Disunite (अलग होना)",
+     "marks": 1
+    },
+    {
+     "text": "Uniform (एकरूप का)",
+     "options": [],
+     "answer": "Varied (भिन्न-भिन्न रूप का)",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 303,
+   "lesson": "Antonyms",
+   "label": "Q.1. (a)",
+   "instruction": "Put appropriate word in the blank the meaning of which is opposite to the quoted word, in each sentence :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "fillblank",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "His bed is ‘soft’ but mine is a ____ one.",
+     "options": [],
+     "answer": "hard",
+     "marks": 1
+    },
+    {
+     "text": "The tiger is a ‘wild’ animal but the cow is a ____ one.",
+     "options": [],
+     "answer": "domestic",
+     "marks": 1
+    },
+    {
+     "text": "We are quite ‘sorry’ but they are ____.",
+     "options": [],
+     "answer": "happy",
+     "marks": 1
+    },
+    {
+     "text": "Mango is ‘cheap’ but oranges are ____.",
+     "options": [],
+     "answer": "dear / expensive",
+     "marks": 1
+    },
+    {
+     "text": "Your face is ‘pretty’ but hers is an ____ one.",
+     "options": [],
+     "answer": "ugly",
+     "marks": 1
+    },
+    {
+     "text": "Like poles of magnets ‘repel’ but unlike poles ____ each other.",
+     "options": [],
+     "answer": "attract",
+     "marks": 1
+    },
+    {
+     "text": "His duty was to ‘attack’ mine was to ____.",
+     "options": [],
+     "answer": "defend",
+     "marks": 1
+    },
+    {
+     "text": "The girl was ____ but the boy was ‘timid’.",
+     "options": [],
+     "answer": "brave / bold",
+     "marks": 1
+    },
+    {
+     "text": "Mathematics is ____ but Sanskrit is ‘optional’.",
+     "options": [],
+     "answer": "compulsory",
+     "marks": 1
+    },
+    {
+     "text": "The roads of a town are ____ but those of a village are ‘narrow’.",
+     "options": [],
+     "answer": "wide / broad",
+     "marks": 1
+    },
+    {
+     "text": "They want ____ and hate ‘slavery’.",
+     "options": [],
+     "answer": "freedom",
+     "marks": 1
+    },
+    {
+     "text": "This story is ____ but mine one is ‘true’.",
+     "options": [],
+     "answer": "false",
+     "marks": 1
+    },
+    {
+     "text": "The weather today is ‘fair’ but yesterday it was ____.",
+     "options": [],
+     "answer": "foul / unfair",
+     "marks": 1
+    },
+    {
+     "text": "We wanted to ‘gain’ but there was a ____ in the business.",
+     "options": [],
+     "answer": "loss",
+     "marks": 1
+    },
+    {
+     "text": "Cotton is ‘light’ but iron is ____.",
+     "options": [],
+     "answer": "heavy",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 303,
+   "lesson": "Antonyms",
+   "label": "(b)",
+   "instruction": "Give antonyms of the following words :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "short_answer",
+   "difficulty": "easy",
+   "items": [
+    {
+     "text": "Laugh",
+     "options": [],
+     "answer": "Cry / Weep",
+     "marks": 1
+    },
+    {
+     "text": "normal",
+     "options": [],
+     "answer": "abnormal",
+     "marks": 1
+    },
+    {
+     "text": "similar",
+     "options": [],
+     "answer": "dissimilar / different",
+     "marks": 1
+    },
+    {
+     "text": "reward (N)",
+     "options": [],
+     "answer": "punishment",
+     "marks": 1
+    },
+    {
+     "text": "upstairs",
+     "options": [],
+     "answer": "downstairs",
+     "marks": 1
+    },
+    {
+     "text": "wholesome",
+     "options": [],
+     "answer": "unwholesome",
+     "marks": 1
+    },
+    {
+     "text": "popular",
+     "options": [],
+     "answer": "unpopular",
+     "marks": 1
+    },
+    {
+     "text": "ignorant",
+     "options": [],
+     "answer": "learned / knowledgeable",
+     "marks": 1
+    },
+    {
+     "text": "essential",
+     "options": [],
+     "answer": "inessential / non-essential",
+     "marks": 1
+    },
+    {
+     "text": "expert",
+     "options": [],
+     "answer": "novice / amateur",
+     "marks": 1
+    },
+    {
+     "text": "grief",
+     "options": [],
+     "answer": "joy / happiness",
+     "marks": 1
+    },
+    {
+     "text": "compound",
+     "options": [],
+     "answer": "simple",
+     "marks": 1
+    },
+    {
+     "text": "bless",
+     "options": [],
+     "answer": "curse",
+     "marks": 1
+    },
+    {
+     "text": "calm",
+     "options": [],
+     "answer": "stormy / agitated",
+     "marks": 1
+    },
+    {
+     "text": "income",
+     "options": [],
+     "answer": "expenditure",
+     "marks": 1
+    },
+    {
+     "text": "glory",
+     "options": [],
+     "answer": "shame / disgrace",
+     "marks": 1
+    },
+    {
+     "text": "deposit",
+     "options": [],
+     "answer": "withdraw",
+     "marks": 1
+    },
+    {
+     "text": "courtesy",
+     "options": [],
+     "answer": "discourtesy / rudeness",
+     "marks": 1
+    },
+    {
+     "text": "forwards",
+     "options": [],
+     "answer": "backwards",
+     "marks": 1
+    },
+    {
+     "text": "abroad",
+     "options": [],
+     "answer": "home / native",
+     "marks": 1
+    },
+    {
+     "text": "absolute",
+     "options": [],
+     "answer": "relative / limited",
+     "marks": 1
+    },
+    {
+     "text": "accurate",
+     "options": [],
+     "answer": "inaccurate",
+     "marks": 1
+    },
+    {
+     "text": "clumsy",
+     "options": [],
+     "answer": "graceful / neat",
+     "marks": 1
+    },
+    {
+     "text": "constant",
+     "options": [],
+     "answer": "variable / inconstant",
+     "marks": 1
+    },
+    {
+     "text": "mercy",
+     "options": [],
+     "answer": "cruelty / mercilessness",
+     "marks": 1
+    },
+    {
+     "text": "mighty",
+     "options": [],
+     "answer": "weak / feeble",
+     "marks": 1
+    },
+    {
+     "text": "secret",
+     "options": [],
+     "answer": "public / open",
+     "marks": 1
+    },
+    {
+     "text": "vacant",
+     "options": [],
+     "answer": "occupied / full",
+     "marks": 1
+    },
+    {
+     "text": "dead",
+     "options": [],
+     "answer": "alive / living",
+     "marks": 1
+    },
+    {
+     "text": "material",
+     "options": [],
+     "answer": "spiritual / immaterial",
+     "marks": 1
+    },
+    {
+     "text": "movable",
+     "options": [],
+     "answer": "immovable",
+     "marks": 1
+    },
+    {
+     "text": "impartial",
+     "options": [],
+     "answer": "partial",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 303,
+   "lesson": "Antonyms",
+   "label": "(c)",
+   "instruction": "Frame sentences with the following words.",
+   "kind": "whole",
+   "source": "exercise",
+   "question_type": "long_answer",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "Laugh, normal, similar, reward (N), upstairs, wholesome, popular, ignorant, essential, expert, grief, compound, bless, calm, income, glory, deposit, courtesy, forwards, abroad, absolute, accurate, clumsy, constant, mercy, mighty, secret, vacant, dead, material, movable, impartial.",
+     "options": [],
+     "answer": "Sample: 1. It is better to laugh than to cry. 2. This is a normal situation. 3. These two cases are similar. 4. He received a reward for his honesty. 5. She went upstairs to her room. 6. Fresh vegetables are wholesome food. 7. He is a popular leader. 8. He is ignorant of the facts. 9. Water is essential for life. 10. He is an expert in this field. 11. Her heart was full of grief. 12. This is a compound sentence. 13. May God bless you. 14. The sea was calm. 15. His monthly income is high. 16. He brought glory to his country. 17. I need to deposit some money. 18. He treated us with courtesy. 19. Step forwards to receive your prize. 20. He is going abroad for studies. 21. He has absolute power. 22. This is an accurate description. 23. He is a clumsy boy. 24. The speed of light is constant. 25. Have mercy on us. 26. He is a mighty king. 27. It is a secret plan. 28. The seat is vacant. 29. The tree is dead. 30. We need material support. 31. The chair is movable. 32. A judge must be impartial.",
+     "marks": 5
+    }
+   ]
+  }
+ ]
+}

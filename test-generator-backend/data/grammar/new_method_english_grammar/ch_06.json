@@ -1,0 +1,1345 @@
+{
+ "book": "new_method_english_grammar",
+ "book_title": "A New Method English Grammar (Class IX & X)",
+ "chapter_number": 6,
+ "chapter": "Determinatives and Adjectives",
+ "pages": [
+  74,
+  101
+ ],
+ "source_pdf": "99f182ee-English_A New Method English Grammar_Hindi_Class IX-X.pdf",
+ "exercises": [
+  {
+   "page": 80,
+   "lesson": "LESSON - 1 Determinatives",
+   "label": "1.",
+   "instruction": "Fill up the blanks with 'A', 'an', 'same', 'or', 'the' where necessary in the following :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "fillblank",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "There is ____ pond behind ____ school.",
+     "options": [],
+     "answer": "a, the",
+     "marks": 1
+    },
+    {
+     "text": "I have ____ pen and ____ pencils.",
+     "options": [],
+     "answer": "a, some",
+     "marks": 1
+    },
+    {
+     "text": "____ tea is very hot, I must put ____ sugar in it.",
+     "options": [],
+     "answer": "The, some",
+     "marks": 1
+    },
+    {
+     "text": "There are ____ beautiful flowers in ____ park.",
+     "options": [],
+     "answer": "some, the",
+     "marks": 1
+    },
+    {
+     "text": "I am in ____ right and you are in ____ wrong.",
+     "options": [],
+     "answer": "the, the",
+     "marks": 1
+    },
+    {
+     "text": "I want ____ glass of ____ milk.",
+     "options": [],
+     "answer": "a, -",
+     "marks": 1
+    },
+    {
+     "text": "____ pages of ____ book are torn.",
+     "options": [],
+     "answer": "The, the",
+     "marks": 1
+    },
+    {
+     "text": "Put ____ butter on ____ potatoes.",
+     "options": [],
+     "answer": "some, the",
+     "marks": 1
+    },
+    {
+     "text": "He always smokes ____ cigarette with ____ cup of ____ tea.",
+     "options": [],
+     "answer": "a, a, -",
+     "marks": 1
+    },
+    {
+     "text": "There was ____ ugly boy standing on ____ road.",
+     "options": [],
+     "answer": "an, the",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 81,
+   "lesson": "LESSON - 1 Determinatives",
+   "label": "2.",
+   "instruction": "Add 'A' or 'an' to the following where necessary :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "fillblank",
+   "difficulty": "easy",
+   "items": [
+    {
+     "text": "____ iron is ____ metal.",
+     "options": [],
+     "answer": "-, a",
+     "marks": 1
+    },
+    {
+     "text": "____ orange grown on ____ tree.",
+     "options": [],
+     "answer": "An, a",
+     "marks": 1
+    },
+    {
+     "text": "____ milk comes from ____ cow.",
+     "options": [],
+     "answer": "-, a",
+     "marks": 1
+    },
+    {
+     "text": "I can write ____ letter in ink with ____ pen.",
+     "options": [],
+     "answer": "a, a",
+     "marks": 1
+    },
+    {
+     "text": "He is ____ one eyed man.",
+     "options": [],
+     "answer": "a",
+     "marks": 1
+    },
+    {
+     "text": "Hari is ____ honest boy.",
+     "options": [],
+     "answer": "an",
+     "marks": 1
+    },
+    {
+     "text": "____ hen gives ____ egg every day.",
+     "options": [],
+     "answer": "A, an",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 81,
+   "lesson": "LESSON - 1 Determinatives",
+   "label": "3.",
+   "instruction": "Fill up the blanks with 'a', 'an' or 'the' where necessary :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "fillblank",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "____ water of ____ Brahmaputra has overflowed its banks.",
+     "options": [],
+     "answer": "The, the",
+     "marks": 1
+    },
+    {
+     "text": "____ Mount Everest is ____ highest peak in ____ world.",
+     "options": [],
+     "answer": "-, the, the",
+     "marks": 1
+    },
+    {
+     "text": "He is ____ smallest boy in ____ class.",
+     "options": [],
+     "answer": "the, the",
+     "marks": 1
+    },
+    {
+     "text": "Kamal will take ____ umbrella and ____ stick.",
+     "options": [],
+     "answer": "an, a",
+     "marks": 1
+    },
+    {
+     "text": "She always drinks ____ cup of coffee before the starts for ____ office.",
+     "options": [],
+     "answer": "a, the",
+     "marks": 1
+    },
+    {
+     "text": "He lived in ____ United States.",
+     "options": [],
+     "answer": "the",
+     "marks": 1
+    },
+    {
+     "text": "____ elephant is ____ largest animal.",
+     "options": [],
+     "answer": "The, the",
+     "marks": 1
+    },
+    {
+     "text": "____ Alsation dog can run for ____ hour at ____ stretch.",
+     "options": [],
+     "answer": "An, an, a",
+     "marks": 1
+    },
+    {
+     "text": "____ ass met ____ owl in ____ forest of Kaziranga.",
+     "options": [],
+     "answer": "An, an, the",
+     "marks": 1
+    },
+    {
+     "text": "Every morning I read ____ copy of ____ statesman.",
+     "options": [],
+     "answer": "a, the",
+     "marks": 1
+    },
+    {
+     "text": "____ Assam Tribune mainly publishes ____ news of ____ Assam.",
+     "options": [],
+     "answer": "The, the, -",
+     "marks": 1
+    },
+    {
+     "text": "____ Indian ocean is in ____ South of ____ India.",
+     "options": [],
+     "answer": "The, the, -",
+     "marks": 1
+    },
+    {
+     "text": "____ doctor came at ____ eleventh-hour.",
+     "options": [],
+     "answer": "The, the",
+     "marks": 1
+    },
+    {
+     "text": "____ news of his father's death was a bolt from ____ blue.",
+     "options": [],
+     "answer": "The, the",
+     "marks": 1
+    },
+    {
+     "text": "They will succeed in ____ long run.",
+     "options": [],
+     "answer": "the",
+     "marks": 1
+    },
+    {
+     "text": "They were at ____ loss to think of the matter.",
+     "options": [],
+     "answer": "a",
+     "marks": 1
+    },
+    {
+     "text": "Valmiki is ____ Homer of India.",
+     "options": [],
+     "answer": "the",
+     "marks": 1
+    },
+    {
+     "text": "Japan is ____ great Britain of ____ East.",
+     "options": [],
+     "answer": "the, the",
+     "marks": 1
+    },
+    {
+     "text": "He is ____ Australian but his friend is ____ Egyptian.",
+     "options": [],
+     "answer": "an, an",
+     "marks": 1
+    },
+    {
+     "text": "They have set up ____ university at ____ Jalukbari.",
+     "options": [],
+     "answer": "a, -",
+     "marks": 1
+    },
+    {
+     "text": "His brother is ____ teacher in ____ L.P. school.",
+     "options": [],
+     "answer": "a, an",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 94,
+   "lesson": "Determinatives and Adjectives",
+   "label": "(a)",
+   "instruction": "Fill up the blanks with proper forms of the Adjectives given in the brackets :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "fillblank",
+   "difficulty": "easy",
+   "items": [
+    {
+     "text": "You are ____ than your brother (tall).",
+     "options": [],
+     "answer": "taller",
+     "marks": 1
+    },
+    {
+     "text": "The Eskimoos live in the ____ part of the world (cold).",
+     "options": [],
+     "answer": "coldest",
+     "marks": 1
+    },
+    {
+     "text": "He is the ____ boys in this class (bad).",
+     "options": [],
+     "answer": "worst",
+     "marks": 1
+    },
+    {
+     "text": "Iron is ____ than gold (useful).",
+     "options": [],
+     "answer": "more useful",
+     "marks": 1
+    },
+    {
+     "text": "Hari is ____ than all other boys of the school (diligent).",
+     "options": [],
+     "answer": "more diligent",
+     "marks": 1
+    },
+    {
+     "text": "Mira is the ____ of the two girls (wise).",
+     "options": [],
+     "answer": "wiser",
+     "marks": 1
+    },
+    {
+     "text": "She is five years ____ than her brother (old).",
+     "options": [],
+     "answer": "older",
+     "marks": 1
+    },
+    {
+     "text": "No other city is so ____ as Newyork (large).",
+     "options": [],
+     "answer": "large",
+     "marks": 1
+    },
+    {
+     "text": "He was ____ than any other man of his time (great).",
+     "options": [],
+     "answer": "greater",
+     "marks": 1
+    },
+    {
+     "text": "she is the ____ of all the girls of this class (intelligent).",
+     "options": [],
+     "answer": "most intelligent",
+     "marks": 1
+    },
+    {
+     "text": "He is the ____ of all the brothers (eldest).",
+     "options": [],
+     "answer": "eldest",
+     "marks": 1
+    },
+    {
+     "text": "He is ____ to me than life (dear).",
+     "options": [],
+     "answer": "dearer",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 95,
+   "lesson": "Determinatives and Adjectives",
+   "label": "(b)",
+   "instruction": "Point out the different kinds of Adjectives in the following and state their functions :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "He gave the old man some grains and two rupees.",
+     "options": [],
+     "answer": "old: Adjective of Quality; some: Adjective of Quantity; two: Adjective of Number",
+     "marks": 1
+    },
+    {
+     "text": "What truth is there in this story?",
+     "options": [],
+     "answer": "What: Interrogative Adjective; this: Demonstrative Adjective",
+     "marks": 1
+    },
+    {
+     "text": "Every nation must work for peace.",
+     "options": [],
+     "answer": "Every: Distributive Adjective",
+     "marks": 1
+    },
+    {
+     "text": "Such questions should not be set.",
+     "options": [],
+     "answer": "Such: Demonstrative Adjective",
+     "marks": 1
+    },
+    {
+     "text": "The wise old man supported the young lady.",
+     "options": [],
+     "answer": "wise, old, young: Adjectives of Quality",
+     "marks": 1
+    },
+    {
+     "text": "He is the last boy of this class.",
+     "options": [],
+     "answer": "last: Adjective of Number; this: Demonstrative Adjective",
+     "marks": 1
+    },
+    {
+     "text": "We don't get enough exercise now-a-days.",
+     "options": [],
+     "answer": "enough: Adjective of Quantity",
+     "marks": 1
+    },
+    {
+     "text": "He is an American merchant.",
+     "options": [],
+     "answer": "American: Proper Adjective",
+     "marks": 1
+    },
+    {
+     "text": "Half a loaf is better than no bread.",
+     "options": [],
+     "answer": "Half: Adjective of Number; no: Adjective of Quantity",
+     "marks": 1
+    },
+    {
+     "text": "Neither charge has been proved.",
+     "options": [],
+     "answer": "Neither: Distributive Adjective",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 95,
+   "lesson": "Determinatives and Adjectives",
+   "label": "(c)",
+   "instruction": "Fill up the blanks in the following with suitable words selected from those given in brackets :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "fillblank",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "He is the ____ novelist in English today (first, foremost).",
+     "options": [],
+     "answer": "foremost",
+     "marks": 1
+    },
+    {
+     "text": "She is ____ than Meena (elder, older).",
+     "options": [],
+     "answer": "older",
+     "marks": 1
+    },
+    {
+     "text": "His name is the ____ in the list (latest, last).",
+     "options": [],
+     "answer": "last",
+     "marks": 1
+    },
+    {
+     "text": "This is of ____ use to me (little, a little).",
+     "options": [],
+     "answer": "little",
+     "marks": 1
+    },
+    {
+     "text": "I saw ____ boys in the class (a few, a little).",
+     "options": [],
+     "answer": "a few",
+     "marks": 1
+    },
+    {
+     "text": "I have only ____ letters to write (few, a few).",
+     "options": [],
+     "answer": "a few",
+     "marks": 1
+    },
+    {
+     "text": "As to apple and orange, I prefer the ____ (later, latter).",
+     "options": [],
+     "answer": "latter",
+     "marks": 1
+    },
+    {
+     "text": "We shall decide it only after ____ discussion (farther, further).",
+     "options": [],
+     "answer": "further",
+     "marks": 1
+    },
+    {
+     "text": "____ a man takes tea just after leaving the bed (many, a many).",
+     "options": [],
+     "answer": "a many",
+     "marks": 1
+    },
+    {
+     "text": "I was the ____ to go into the office of the Headmaster (nearest, next).",
+     "options": [],
+     "answer": "next",
+     "marks": 1
+    },
+    {
+     "text": "He is much senior ____ me (to, than).",
+     "options": [],
+     "answer": "to",
+     "marks": 1
+    },
+    {
+     "text": "He spent away ____ money he had (little, a little, the little).",
+     "options": [],
+     "answer": "the little",
+     "marks": 1
+    },
+    {
+     "text": "He spent the ____ years in his business (all, whole).",
+     "options": [],
+     "answer": "whole",
+     "marks": 1
+    },
+    {
+     "text": "Ashoka is my ____ son (oldest, eldest).",
+     "options": [],
+     "answer": "eldest",
+     "marks": 1
+    },
+    {
+     "text": "I want the former, and not ____ (later, letter).",
+     "options": [],
+     "answer": "later",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 95,
+   "lesson": "Determinatives and Adjectives",
+   "label": "(d)",
+   "instruction": "Frame at least five sentences of your own with each of the following determiners:-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "long_answer",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "name",
+     "options": [],
+     "answer": "Sample: I have no name for this feeling.",
+     "marks": 1
+    },
+    {
+     "text": "any",
+     "options": [],
+     "answer": "Sample: Do you have any money?",
+     "marks": 1
+    },
+    {
+     "text": "all",
+     "options": [],
+     "answer": "Sample: All the students were present.",
+     "marks": 1
+    },
+    {
+     "text": "every",
+     "options": [],
+     "answer": "Sample: Every child needs love.",
+     "marks": 1
+    },
+    {
+     "text": "each",
+     "options": [],
+     "answer": "Sample: Each boy was given a prize.",
+     "marks": 1
+    },
+    {
+     "text": "plenty",
+     "options": [],
+     "answer": "Sample: There is plenty of food in the kitchen.",
+     "marks": 1
+    },
+    {
+     "text": "a few",
+     "options": [],
+     "answer": "Sample: I have a few friends in this city.",
+     "marks": 1
+    },
+    {
+     "text": "a lot",
+     "options": [],
+     "answer": "Sample: He has a lot of work to do.",
+     "marks": 1
+    },
+    {
+     "text": "enough",
+     "options": [],
+     "answer": "Sample: We have enough time to finish.",
+     "marks": 1
+    },
+    {
+     "text": "much",
+     "options": [],
+     "answer": "Sample: There isn't much water in the jug.",
+     "marks": 1
+    },
+    {
+     "text": "many a",
+     "options": [],
+     "answer": "Sample: Many a man has failed in this attempt.",
+     "marks": 1
+    },
+    {
+     "text": "a good deal",
+     "options": [],
+     "answer": "Sample: He spent a good deal of money on books.",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 96,
+   "lesson": "Determinatives and Adjectives",
+   "label": "(e)",
+   "instruction": "Construct some sentences to illustrate the difference between:-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "long_answer",
+   "difficulty": "hard",
+   "items": [
+    {
+     "text": "a little and a few",
+     "options": [],
+     "answer": "Sample: There is a little milk in the cup. I have a few pens in my bag.",
+     "marks": 1
+    },
+    {
+     "text": "the little and the few",
+     "options": [],
+     "answer": "Sample: He drank the little water that was in the glass. The few friends he has are very loyal.",
+     "marks": 1
+    },
+    {
+     "text": "nearest and next",
+     "options": [],
+     "answer": "Sample: Where is the nearest hospital? My house is next to the post office.",
+     "marks": 1
+    },
+    {
+     "text": "older and elder",
+     "options": [],
+     "answer": "Sample: Ram is older than Shyam. My elder brother is a doctor.",
+     "marks": 1
+    },
+    {
+     "text": "later and latter",
+     "options": [],
+     "answer": "Sample: I will call you later. Of the two options, I prefer the latter.",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 96,
+   "lesson": "Determinatives and Adjectives",
+   "label": "(f)",
+   "instruction": "Illustrate some important use s of 'a', 'an', 'the', 'some' and 'any'.",
+   "kind": "whole",
+   "source": "exercise",
+   "question_type": "long_answer",
+   "difficulty": "hard",
+   "items": [
+    {
+     "text": "Illustrate some important use s of 'a', 'an', 'the', 'some' and 'any'.",
+     "options": [],
+     "answer": "Sample: 'a' is used before consonant sounds (a book); 'an' before vowel sounds (an apple); 'the' for specific things (the sun); 'some' in affirmative sentences (some milk); 'any' in negative or interrogative sentences (any money).",
+     "marks": 5
+    }
+   ]
+  },
+  {
+   "page": 98,
+   "lesson": "Lesson 3 Kinds of Phrases",
+   "label": "1.",
+   "instruction": "Pick out the different phrases in the following and state their functions :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "They saw me on the way.",
+     "options": [],
+     "answer": "on the way: Adverbial phrase (Place)",
+     "marks": 1
+    },
+    {
+     "text": "She has done it in a careless manner.",
+     "options": [],
+     "answer": "in a careless manner: Adverbial phrase (Manner)",
+     "marks": 1
+    },
+    {
+     "text": "There is a hotel in front of my school.",
+     "options": [],
+     "answer": "in front of my school: Adverbial phrase (Place)",
+     "marks": 1
+    },
+    {
+     "text": "He was sitting by my side.",
+     "options": [],
+     "answer": "by my side: Adverbial phrase (Place)",
+     "marks": 1
+    },
+    {
+     "text": "I don't know the time of his arrival.",
+     "options": [],
+     "answer": "of his arrival: Adjective phrase (modifying time)",
+     "marks": 1
+    },
+    {
+     "text": "The cotton market is in full swing.",
+     "options": [],
+     "answer": "in full swing: Adverbial phrase (State)",
+     "marks": 1
+    },
+    {
+     "text": "I met a traveller from an antique land.",
+     "options": [],
+     "answer": "from an antique land: Adjective phrase (modifying traveller)",
+     "marks": 1
+    },
+    {
+     "text": "I shall be with you in a short time.",
+     "options": [],
+     "answer": "in a short time: Adverbial phrase (Time)",
+     "marks": 1
+    },
+    {
+     "text": "I thanked them with all my heart.",
+     "options": [],
+     "answer": "with all my heart: Adverbial phrase (Manner)",
+     "marks": 1
+    },
+    {
+     "text": "Our country is rich in minerals.",
+     "options": [],
+     "answer": "in minerals: Adjective phrase (modifying rich)",
+     "marks": 1
+    },
+    {
+     "text": "His brow is went with honest sweat.",
+     "options": [],
+     "answer": "with honest sweat: Adverbial phrase (Manner)",
+     "marks": 1
+    },
+    {
+     "text": "We should live a life of honesty and simplicity.",
+     "options": [],
+     "answer": "of honesty and simplicity: Adjective phrase (modifying life)",
+     "marks": 1
+    },
+    {
+     "text": "I was absent on account of my brother's marriage.",
+     "options": [],
+     "answer": "on account of my brother's marriage: Adverbial phrase (Reason)",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 98,
+   "lesson": "Lesson 3 Kinds of Phrases",
+   "label": "2. (a)",
+   "instruction": "Supply Noun Phrases in the following blanks :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "fillblank",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "We shall hope ____",
+     "options": [],
+     "answer": "to win the match",
+     "marks": 1
+    },
+    {
+     "text": "My brother hates ____",
+     "options": [],
+     "answer": "telling lies",
+     "marks": 1
+    },
+    {
+     "text": "I do not expect ____",
+     "options": [],
+     "answer": "to see him today",
+     "marks": 1
+    },
+    {
+     "text": "We enjoy ____",
+     "options": [],
+     "answer": "playing football",
+     "marks": 1
+    },
+    {
+     "text": "Cats like ____",
+     "options": [],
+     "answer": "drinking milk",
+     "marks": 1
+    },
+    {
+     "text": "____ is not easy.",
+     "options": [],
+     "answer": "To climb this mountain",
+     "marks": 1
+    },
+    {
+     "text": "I promise ____",
+     "options": [],
+     "answer": "to help you",
+     "marks": 1
+    },
+    {
+     "text": "____ is my ambition.",
+     "options": [],
+     "answer": "To become a doctor",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 98,
+   "lesson": "Lesson 3 Kinds of Phrases",
+   "label": "2. (b)",
+   "instruction": "Substitute Adjective Phrases for the quoted Adjectives in the following sentences :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "I went to a ‘distant’ place.",
+     "options": [],
+     "answer": "I went to a place far away.",
+     "marks": 1
+    },
+    {
+     "text": "He had a ‘white’ dog.",
+     "options": [],
+     "answer": "He had a dog with white skin.",
+     "marks": 1
+    },
+    {
+     "text": "They sent me a ‘gold’ chain.",
+     "options": [],
+     "answer": "They sent me a chain made of gold.",
+     "marks": 1
+    },
+    {
+     "text": "The ‘front’ door was closed.",
+     "options": [],
+     "answer": "The door in the front was closed.",
+     "marks": 1
+    },
+    {
+     "text": "She lived in a ‘wooden’ hut.",
+     "options": [],
+     "answer": "She lived in a hut made of wood.",
+     "marks": 1
+    },
+    {
+     "text": "She wants ‘medical’ advice.",
+     "options": [],
+     "answer": "She wants advice from a doctor.",
+     "marks": 1
+    },
+    {
+     "text": "‘Dark’ clouds are floating in the sky.",
+     "options": [],
+     "answer": "Clouds of dark color are floating in the sky.",
+     "marks": 1
+    },
+    {
+     "text": "We should not live an ‘aimless’ life.",
+     "options": [],
+     "answer": "We should not live a life without an aim.",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 98,
+   "lesson": "Lesson 3 Kinds of Phrases",
+   "label": "2. (c)",
+   "instruction": "Substitute Adjectives for the quoted Adjective phrases in the following :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "We want a man ‘capable of hard work’.",
+     "options": [],
+     "answer": "We want a hardworking man.",
+     "marks": 1
+    },
+    {
+     "text": "We write on a board ‘made of wood’.",
+     "options": [],
+     "answer": "We write on a wooden board.",
+     "marks": 1
+    },
+    {
+     "text": "She wears a coat ‘made of wool’.",
+     "options": [],
+     "answer": "She wears a woolen coat.",
+     "marks": 1
+    },
+    {
+     "text": "He has gone to a school ‘in the village’.",
+     "options": [],
+     "answer": "He has gone to a village school.",
+     "marks": 1
+    },
+    {
+     "text": "Hari is a boy ‘of great promise’.",
+     "options": [],
+     "answer": "Hari is a promising boy.",
+     "marks": 1
+    },
+    {
+     "text": "The house ‘built long ago’ has fallen down.",
+     "options": [],
+     "answer": "The old house has fallen down.",
+     "marks": 1
+    },
+    {
+     "text": "I sent a woman ‘from a cottage’.",
+     "options": [],
+     "answer": "I sent a cottage woman.",
+     "marks": 1
+    },
+    {
+     "text": "He lived in a village ‘without any inhabitants’.",
+     "options": [],
+     "answer": "He lived in a deserted village.",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 99,
+   "lesson": "Lesson 3 Kinds of Phrases",
+   "label": "3. (a)",
+   "instruction": "Fill up the blanks in the following with suitable Adverbial phrases :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "fillblank",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "You will feel better ____.",
+     "options": [],
+     "answer": "after all",
+     "marks": 1
+    },
+    {
+     "text": "He is ____ the best boy in the class.",
+     "options": [],
+     "answer": "of course",
+     "marks": 1
+    },
+    {
+     "text": "They sought for the missing men ____.",
+     "options": [],
+     "answer": "far and near",
+     "marks": 1
+    },
+    {
+     "text": "We are sure to win ____.",
+     "options": [],
+     "answer": "in the long run",
+     "marks": 1
+    },
+    {
+     "text": "His enmity is ____ an honest man.",
+     "options": [],
+     "answer": "through and through",
+     "marks": 1
+    },
+    {
+     "text": "Be kind and polite, but ____ be honest.",
+     "options": [],
+     "answer": "above all",
+     "marks": 1
+    },
+    {
+     "text": "The sun is ____ the lamp of the universe.",
+     "options": [],
+     "answer": "as it were",
+     "marks": 1
+    },
+    {
+     "text": "We hear from him ____.",
+     "options": [],
+     "answer": "now and then",
+     "marks": 1
+    },
+    {
+     "text": "My brother failed, and was, ____, very much grieved.",
+     "options": [],
+     "answer": "to the contrary",
+     "marks": 1
+    },
+    {
+     "text": "My friend comes here ____ to play football.",
+     "options": [],
+     "answer": "off and on",
+     "marks": 1
+    },
+    {
+     "text": "I do not hate him ____. I love him much.",
+     "options": [],
+     "answer": "once for all",
+     "marks": 1
+    },
+    {
+     "text": "I have nothing to say ____.",
+     "options": [],
+     "answer": "over and above",
+     "marks": 1
+    },
+    {
+     "text": "I warn you ____ against doing such things.",
+     "options": [],
+     "answer": "by and by",
+     "marks": 1
+    },
+    {
+     "text": "____ being poor, he is lazy.",
+     "options": [],
+     "answer": "far and away",
+     "marks": 1
+    },
+    {
+     "text": "I found him walking ____ in the garden.",
+     "options": [],
+     "answer": "at once",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 99,
+   "lesson": "Lesson 3 Kinds of Phrases",
+   "label": "3. (b)",
+   "instruction": "Substitute Adverbs for the quoted Adverbial phrases:-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "They found me ‘at that place’.",
+     "options": [],
+     "answer": "They found me there.",
+     "marks": 1
+    },
+    {
+     "text": "She blessed me ‘with all her heart’.",
+     "options": [],
+     "answer": "She blessed me heartily.",
+     "marks": 1
+    },
+    {
+     "text": "She cooks ‘with great care’.",
+     "options": [],
+     "answer": "She cooks carefully.",
+     "marks": 1
+    },
+    {
+     "text": "He failed in the examination ‘through bad luck’.",
+     "options": [],
+     "answer": "He failed in the examination unfortunately.",
+     "marks": 1
+    },
+    {
+     "text": "Will you meet me ‘at this place’?",
+     "options": [],
+     "answer": "Will you meet me here?",
+     "marks": 1
+    },
+    {
+     "text": "He will come to us ‘before long’.",
+     "options": [],
+     "answer": "He will come to us soon.",
+     "marks": 1
+    },
+    {
+     "text": "She speaks ‘in a rough manner’.",
+     "options": [],
+     "answer": "She speaks roughly.",
+     "marks": 1
+    },
+    {
+     "text": "He faced the difficulties ‘in a brave manner’.",
+     "options": [],
+     "answer": "He faced the difficulties bravely.",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 100,
+   "lesson": "Lesson 3 Kinds of Phrases",
+   "label": "(c)",
+   "instruction": "Fill up the blanks in the following with suitable Prepositional phrases :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "fillblank",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "The captain died ____ victory.",
+     "options": [],
+     "answer": "on the eve of",
+     "marks": 1
+    },
+    {
+     "text": "They went out to Australia ____ of gold.",
+     "options": [],
+     "answer": "in quest of",
+     "marks": 1
+    },
+    {
+     "text": "He gave me land ____ cash.",
+     "options": [],
+     "answer": "in lieu of",
+     "marks": 1
+    },
+    {
+     "text": "I thank you all ____ my club.",
+     "options": [],
+     "answer": "on behalf of",
+     "marks": 1
+    },
+    {
+     "text": "He came to me ____ getting my consent.",
+     "options": [],
+     "answer": "with a view of",
+     "marks": 1
+    },
+    {
+     "text": "____ of coming here, he has gone home.",
+     "options": [],
+     "answer": "Instead of",
+     "marks": 1
+    },
+    {
+     "text": "He is senior to me ____ age.",
+     "options": [],
+     "answer": "in respect of",
+     "marks": 1
+    },
+    {
+     "text": "The crops failed ____ rain.",
+     "options": [],
+     "answer": "for want of",
+     "marks": 1
+    },
+    {
+     "text": "____ what you say, I pardon you this time.",
+     "options": [],
+     "answer": "In spite of",
+     "marks": 1
+    },
+    {
+     "text": "They came to power ____ treachery.",
+     "options": [],
+     "answer": "by means of",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 101,
+   "lesson": "Lesson 4 Nouns in Apposition",
+   "label": "(1)",
+   "instruction": "Construct ten sentences of your own to illustrate the proper functions of the Nouns in Apposition.",
+   "kind": "whole",
+   "source": "exercise",
+   "question_type": "long_answer",
+   "difficulty": "hard",
+   "items": [
+    {
+     "text": "Construct ten sentences of your own to illustrate the proper functions of the Nouns in Apposition.",
+     "options": [],
+     "answer": "Sample: 1. Milton, the poet, was blind. 2. Delhi, the capital of India, is a big city. 3. Mr. Das, our teacher, is very kind. 4. My brother, a doctor, lives in London. 5. Everest, the highest peak, is in Nepal. 6. We saw the Taj, a beautiful monument. 7. I know Rahul, the captain. 8. This is Mohan, the carpenter's shop. 9. They met the King, a wise ruler. 10. Shakespeare, the dramatist, wrote many plays.",
+     "marks": 5
+    }
+   ]
+  },
+  {
+   "page": 101,
+   "lesson": "Lesson 4 Nouns in Apposition",
+   "label": "(2)",
+   "instruction": "Frame sentences with the following, using Nouns in Apposition with them. Use them as subjects :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "long_answer",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "Alexander",
+     "options": [],
+     "answer": "Sample: Alexander, the Great, was a conqueror.",
+     "marks": 1
+    },
+    {
+     "text": "Kabir",
+     "options": [],
+     "answer": "Sample: Kabir, the saint, was a weaver.",
+     "marks": 1
+    },
+    {
+     "text": "Akbar",
+     "options": [],
+     "answer": "Sample: Akbar, the Mughal emperor, was wise.",
+     "marks": 1
+    },
+    {
+     "text": "Shakespeare",
+     "options": [],
+     "answer": "Sample: Shakespeare, the dramatist, wrote Hamlet.",
+     "marks": 1
+    },
+    {
+     "text": "Kalidas",
+     "options": [],
+     "answer": "Sample: Kalidas, the poet, is famous.",
+     "marks": 1
+    },
+    {
+     "text": "Newton",
+     "options": [],
+     "answer": "Sample: Newton, the scientist, discovered gravity.",
+     "marks": 1
+    },
+    {
+     "text": "Ashoka",
+     "options": [],
+     "answer": "Sample: Ashoka, the king, was great.",
+     "marks": 1
+    },
+    {
+     "text": "Kashmir",
+     "options": [],
+     "answer": "Sample: Kashmir, the paradise on earth, is beautiful.",
+     "marks": 1
+    },
+    {
+     "text": "Paris",
+     "options": [],
+     "answer": "Sample: Paris, the capital of France, is a city of lights.",
+     "marks": 1
+    },
+    {
+     "text": "Elizabeth",
+     "options": [],
+     "answer": "Sample: Elizabeth, the queen, ruled England.",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 101,
+   "lesson": "Lesson 4 Nouns in Apposition",
+   "label": "(3)",
+   "instruction": "Use the following words as objects with Nouns in Apposition.",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "long_answer",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "Alexander",
+     "options": [],
+     "answer": "Sample: I know Alexander, the Great.",
+     "marks": 1
+    },
+    {
+     "text": "Kabir",
+     "options": [],
+     "answer": "Sample: I have read Kabir, the saint.",
+     "marks": 1
+    },
+    {
+     "text": "Akbar",
+     "options": [],
+     "answer": "Sample: We remember Akbar, the Mughal emperor.",
+     "marks": 1
+    },
+    {
+     "text": "Shakespeare",
+     "options": [],
+     "answer": "Sample: I like Shakespeare, the dramatist.",
+     "marks": 1
+    },
+    {
+     "text": "Kalidas",
+     "options": [],
+     "answer": "Sample: We study Kalidas, the poet.",
+     "marks": 1
+    },
+    {
+     "text": "Newton",
+     "options": [],
+     "answer": "Sample: I admire Newton, the scientist.",
+     "marks": 1
+    },
+    {
+     "text": "Ashoka",
+     "options": [],
+     "answer": "Sample: We respect Ashoka, the king.",
+     "marks": 1
+    },
+    {
+     "text": "Kashmir",
+     "options": [],
+     "answer": "Sample: I visited Kashmir, the paradise on earth.",
+     "marks": 1
+    },
+    {
+     "text": "Paris",
+     "options": [],
+     "answer": "Sample: I love Paris, the capital of France.",
+     "marks": 1
+    },
+    {
+     "text": "Elizabeth",
+     "options": [],
+     "answer": "Sample: They saw Elizabeth, the queen.",
+     "marks": 1
+    }
+   ]
+  }
+ ]
+}

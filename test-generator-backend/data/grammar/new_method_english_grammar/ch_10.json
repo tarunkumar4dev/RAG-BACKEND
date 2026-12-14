@@ -1,0 +1,2821 @@
+{
+ "book": "new_method_english_grammar",
+ "book_title": "A New Method English Grammar (Class IX & X)",
+ "chapter_number": 10,
+ "chapter": "Special Verbs",
+ "pages": [
+  148,
+  185
+ ],
+ "source_pdf": "99f182ee-English_A New Method English Grammar_Hindi_Class IX-X.pdf",
+ "exercises": [
+  {
+   "page": 157,
+   "lesson": "Lesson 1 · Special Verbs",
+   "label": "1.",
+   "instruction": "Each of the Positive sentences given below is followed by two forms of its Negative. Point out the correct form and say why the other form is wrong :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "Boys had a meeting of their club last month.\n(i) Bous hadn't a meeting of their club last month.\n(ii) Boys didn't have a meeting of their club last month.",
+     "options": [],
+     "answer": "(ii) is correct because 'had' is used as a principal verb here, so it requires 'did' to form the negative. (i) is wrong because 'had' is not an anomalous finite in this context.",
+     "marks": 1
+    },
+    {
+     "text": "He had his book printed at Allahabad.\n(i) He hadn't his book printed at Allahabad.\n(ii) He didn't have his book printed at Allahabad.",
+     "options": [],
+     "answer": "(ii) is correct because 'had' is used as a principal verb (causative), requiring 'did' for the negative. (i) is wrong because 'had' is not an auxiliary here.",
+     "marks": 1
+    },
+    {
+     "text": "She has a walk of two miles every morning.\n(i) She doesn't a walk of two miles every morning.\n(ii) She hasn't a walk of two miles every morning.",
+     "options": [],
+     "answer": "(ii) is correct as it is a complete sentence treating 'has' as an anomalous finite. (i) is wrong because it lacks the principal verb 'have' after 'doesn't'.",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 158,
+   "lesson": "Special Verbs",
+   "label": "2",
+   "instruction": "Turn the following into Negative and Interrogative :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "I had tea at 8 o'clock in the morning.",
+     "options": [],
+     "answer": "Neg: I didn't have tea at 8 o'clock in the morning. Int: Did I have tea at 8 o'clock in the morning?",
+     "marks": 1
+    },
+    {
+     "text": "Mohan had an accident.",
+     "options": [],
+     "answer": "Neg: Mohan didn't have an accident. Int: Did Mohan have an accident?",
+     "marks": 1
+    },
+    {
+     "text": "The lady has received a telegram.",
+     "options": [],
+     "answer": "Neg: The lady hasn't received a telegram. Int: Has the lady received a telegram?",
+     "marks": 1
+    },
+    {
+     "text": "I am here to look after you.",
+     "options": [],
+     "answer": "Neg: I am not here to look after you. Int: Am I here to look after you?",
+     "marks": 1
+    },
+    {
+     "text": "We ought to go there.",
+     "options": [],
+     "answer": "Neg: We ought not to go there. Int: Ought we to go there?",
+     "marks": 1
+    },
+    {
+     "text": "We need to consult the doctor.",
+     "options": [],
+     "answer": "Neg: We don't need to consult the doctor. Int: Do we need to consult the doctor?",
+     "marks": 1
+    },
+    {
+     "text": "He used to play football every evening.",
+     "options": [],
+     "answer": "Neg: He usedn't to play football every evening. / He didn't use to play football every evening. Int: Used he to play football every evening? / Did he use to play football every evening?",
+     "marks": 1
+    },
+    {
+     "text": "He dared to climb the peak at last.",
+     "options": [],
+     "answer": "Neg: He didn't dare to climb the peak at last. Int: Did he dare to climb the peak at last?",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 158,
+   "lesson": "Special Verbs",
+   "label": "3",
+   "instruction": "Correct the tag questions in the following :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "He has a good time, has he?",
+     "options": [],
+     "answer": "He has a good time, hasn't he? / He has a good time, doesn't he?",
+     "marks": 1
+    },
+    {
+     "text": "The moon moves round the earth, isn't it?",
+     "options": [],
+     "answer": "The moon moves round the earth, doesn't it?",
+     "marks": 1
+    },
+    {
+     "text": "It is not wise to remove him, isn't it?",
+     "options": [],
+     "answer": "It is not wise to remove him, is it?",
+     "marks": 1
+    },
+    {
+     "text": "I could do it, if I tried, could I?",
+     "options": [],
+     "answer": "I could do it, if I tried, couldn't I?",
+     "marks": 1
+    },
+    {
+     "text": "They will be playing football, will they?",
+     "options": [],
+     "answer": "They will be playing football, won't they?",
+     "marks": 1
+    },
+    {
+     "text": "She should be arriving soon, isn't it?",
+     "options": [],
+     "answer": "She should be arriving soon, shouldn't she?",
+     "marks": 1
+    },
+    {
+     "text": "She will be admitted soon, won't she be?",
+     "options": [],
+     "answer": "She will be admitted soon, won't she?",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 158,
+   "lesson": "Special Verbs",
+   "label": "4",
+   "instruction": "Add question tags to the following :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "fillblank",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "He doesn't read with us ____",
+     "options": [],
+     "answer": "does he?",
+     "marks": 1
+    },
+    {
+     "text": "They ought to love their country ____",
+     "options": [],
+     "answer": "oughtn't they?",
+     "marks": 1
+    },
+    {
+     "text": "I need to help you with money ____",
+     "options": [],
+     "answer": "don't I?",
+     "marks": 1
+    },
+    {
+     "text": "I think you are ill ____",
+     "options": [],
+     "answer": "don't I? / aren't you?",
+     "marks": 1
+    },
+    {
+     "text": "The match has been put off ____",
+     "options": [],
+     "answer": "hasn't it?",
+     "marks": 1
+    },
+    {
+     "text": "We aren't very late ____",
+     "options": [],
+     "answer": "are we?",
+     "marks": 1
+    },
+    {
+     "text": "He used to walk in the morning ____",
+     "options": [],
+     "answer": "usedn't he? / didn't he?",
+     "marks": 1
+    },
+    {
+     "text": "You will write a letter today ____",
+     "options": [],
+     "answer": "won't you?",
+     "marks": 1
+    },
+    {
+     "text": "I am as strong as you ____",
+     "options": [],
+     "answer": "aren't I?",
+     "marks": 1
+    },
+    {
+     "text": "He arrived yesterday ____",
+     "options": [],
+     "answer": "didn't he?",
+     "marks": 1
+    },
+    {
+     "text": "I am very late ____",
+     "options": [],
+     "answer": "aren't I?",
+     "marks": 1
+    },
+    {
+     "text": "Let us read aloud ____",
+     "options": [],
+     "answer": "shall we?",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 160,
+   "lesson": "Non-conclusive verbs",
+   "label": "1",
+   "instruction": "Construct ten sentence of your own having Noun Clauses introduced by ten different Non-conclusive verbs.",
+   "kind": "whole",
+   "source": "exercise",
+   "question_type": "long_answer",
+   "difficulty": "hard",
+   "items": [
+    {
+     "text": "Construct ten sentence of your own having Noun Clauses introduced by ten different Non-conclusive verbs.",
+     "options": [],
+     "answer": "Sample: 1. It seems that he is happy. 2. I feel that I should go. 3. I think that you are right. 4. Do you remember what he said? 5. He knows how to swim. 6. I forgot that it was your birthday. 7. I hope that you will win. 8. I believe that he is honest. 9. I understand what you mean. 10. I suppose that he will come.",
+     "marks": 5
+    }
+   ]
+  },
+  {
+   "page": 160,
+   "lesson": "Non-conclusive verbs",
+   "label": "2 (a)",
+   "instruction": "Fill up the blanks in the following with appropriate Non-conclusive verbs which begin with letter, 'a, b, c, d, e'.",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "fillblank",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "I don't ____ with you on this point.",
+     "options": [],
+     "answer": "agree",
+     "marks": 1
+    },
+    {
+     "text": "It ____ to be a difficult lesson for them.",
+     "options": [],
+     "answer": "appears / seems",
+     "marks": 1
+    },
+    {
+     "text": "This tin ____ twenty litres of mustard oil.",
+     "options": [],
+     "answer": "contains",
+     "marks": 1
+    },
+    {
+     "text": "A brigade ____ of fifteen thousand armed soldiers.",
+     "options": [],
+     "answer": "consists",
+     "marks": 1
+    },
+    {
+     "text": "These books ____ to my friend, Mohan.",
+     "options": [],
+     "answer": "belong",
+     "marks": 1
+    },
+    {
+     "text": "The future of our country ____ upon the conduct of our youths.",
+     "options": [],
+     "answer": "depends",
+     "marks": 1
+    },
+    {
+     "text": "This girl ____ her brother in merit.",
+     "options": [],
+     "answer": "equals",
+     "marks": 1
+    },
+    {
+     "text": "These boys ____ to succeed in the examination.",
+     "options": [],
+     "answer": "deserve",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 161,
+   "lesson": "Non-conclusive verbs",
+   "label": "2 (b)",
+   "instruction": "Fill up the blanks in the following with appropriate Non-conclusive verbs which begin with letters 'f, h, i, k, l'.",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "fillblank",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "All right, I ____ you today, but don't ____ to bring your exercise book tomorrow.",
+     "options": [],
+     "answer": "forgive, forget",
+     "marks": 1
+    },
+    {
+     "text": "I ____ these boys because they ____ nothing about good manners.",
+     "options": [],
+     "answer": "hate, know",
+     "marks": 1
+    },
+    {
+     "text": "He has studied well and ____ to succeed this year in the H.S.L.C. Examination.",
+     "options": [],
+     "answer": "hopes",
+     "marks": 1
+    },
+    {
+     "text": "People ____ such boys as are very smart and intelligent.",
+     "options": [],
+     "answer": "like / love",
+     "marks": 1
+    },
+    {
+     "text": "These boys ____ French and Russian but I ____ little of them.",
+     "options": [],
+     "answer": "know, know",
+     "marks": 1
+    },
+    {
+     "text": "I don't ____ that this system will bring success.",
+     "options": [],
+     "answer": "imagine / know",
+     "marks": 1
+    },
+    {
+     "text": "Sometimes we ____ to be very popular.",
+     "options": [],
+     "answer": "hope / like",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 161,
+   "lesson": "Non-conclusive verbs",
+   "label": "2 (c)",
+   "instruction": "Fill up the blanks in the following with appropriate Non-conclusive Verbs which begin with letters 'm, p, r, s, u, w' :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "fillblank",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "Do you ____ if I open this box?",
+     "options": [],
+     "answer": "mind",
+     "marks": 1
+    },
+    {
+     "text": "Does he ____ to say so?",
+     "options": [],
+     "answer": "mean",
+     "marks": 1
+    },
+    {
+     "text": "Most of us ____ reading to writing.",
+     "options": [],
+     "answer": "prefer",
+     "marks": 1
+    },
+    {
+     "text": "I don't ____ what he says, but it ____ little.",
+     "options": [],
+     "answer": "understand, matters",
+     "marks": 1
+    },
+    {
+     "text": "Now I ____ that he had given me some advice for my betterment.",
+     "options": [],
+     "answer": "recall / remember / recognise",
+     "marks": 1
+    },
+    {
+     "text": "Do you ____ what I told you earlier?",
+     "options": [],
+     "answer": "remember / recall / recollect",
+     "marks": 1
+    },
+    {
+     "text": "Do you ____ a liar and notorious?",
+     "options": [],
+     "answer": "recognise / suppose",
+     "marks": 1
+    },
+    {
+     "text": "They ____ to learn English so that they may talk in English.",
+     "options": [],
+     "answer": "want / wish",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 161,
+   "lesson": "Non-conclusive verbs",
+   "label": "2 (d)",
+   "instruction": "Construct at least five sentences with each of the following verbs to illustrate their correct uses.\nresembles, like, recall, see, feel, differ",
+   "kind": "whole",
+   "source": "exercise",
+   "question_type": "long_answer",
+   "difficulty": "hard",
+   "items": [
+    {
+     "text": "Construct at least five sentences with each of the following verbs to illustrate their correct uses.\nresembles, like, recall, see, feel, differ",
+     "options": [],
+     "answer": "Sample: 1. She resembles her mother. 2. I like mangoes. 3. I recall meeting him last year. 4. I see what you mean. 5. I feel cold. 6. They differ in their opinions.",
+     "marks": 5
+    }
+   ]
+  },
+  {
+   "page": 163,
+   "lesson": "Inchoative Verbs",
+   "label": "1",
+   "instruction": "Make five sentences of your own from each of the Inchoative Verbs 'Get, become, grow'.",
+   "kind": "whole",
+   "source": "exercise",
+   "question_type": "long_answer",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "Make five sentences of your own from each of the Inchoative Verbs 'Get, become, grow'.",
+     "options": [],
+     "answer": "Sample: 1. It is getting dark. 2. He became a doctor. 3. The weather is growing colder. 4. I am getting tired. 5. She became famous.",
+     "marks": 5
+    }
+   ]
+  },
+  {
+   "page": 163,
+   "lesson": "Inchoative Verbs",
+   "label": "2",
+   "instruction": "Fill up the blanks in the following with proper forms of the verbs given in brackets.\nget, become, grow :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "fillblank",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "Mangoes (get) cheaper now-a-days.",
+     "options": [],
+     "answer": "are getting / get",
+     "marks": 1
+    },
+    {
+     "text": "We all (get) proper day by day.",
+     "options": [],
+     "answer": "are getting / get",
+     "marks": 1
+    },
+    {
+     "text": "The culprit (become) frightened at the sight of the police.",
+     "options": [],
+     "answer": "became / becomes",
+     "marks": 1
+    },
+    {
+     "text": "The bushes (become) green in spring.",
+     "options": [],
+     "answer": "become",
+     "marks": 1
+    },
+    {
+     "text": "The milk (become) sweeter after adding sugar to it.",
+     "options": [],
+     "answer": "becomes",
+     "marks": 1
+    },
+    {
+     "text": "Nights (grow) shorter in summer.",
+     "options": [],
+     "answer": "grow",
+     "marks": 1
+    },
+    {
+     "text": "I (grow) to know him better than before.",
+     "options": [],
+     "answer": "am growing / grew",
+     "marks": 1
+    },
+    {
+     "text": "You (grow) weak unless you take this medicine.",
+     "options": [],
+     "answer": "will grow",
+     "marks": 1
+    },
+    {
+     "text": "The boy (grow) to be more obedient.",
+     "options": [],
+     "answer": "is growing",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 164,
+   "lesson": "Inchoative Verbs",
+   "label": "1",
+   "instruction": "Frame five sentences of your own from each of the Inchoative verbs 'come, go, turn'.",
+   "kind": "whole",
+   "source": "exercise",
+   "question_type": "long_answer",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "Frame five sentences of your own from each of the Inchoative verbs 'come, go, turn'.",
+     "options": [],
+     "answer": "Sample: 1. His dreams came true. 2. The milk went sour. 3. The leaves turned yellow. 4. He went mad. 5. It came to my notice.",
+     "marks": 5
+    }
+   ]
+  },
+  {
+   "page": 164,
+   "lesson": "Inchoative Verbs",
+   "label": "2",
+   "instruction": "Pick out the Inchoative verbs from the following sentences:-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "The boy will come to school tomorrow.",
+     "options": [],
+     "answer": "(none)",
+     "marks": 1
+    },
+    {
+     "text": "His dreams have come true.",
+     "options": [],
+     "answer": "come",
+     "marks": 1
+    },
+    {
+     "text": "How did he come to hear that news?",
+     "options": [],
+     "answer": "come",
+     "marks": 1
+    },
+    {
+     "text": "They went to Calcutta by train.",
+     "options": [],
+     "answer": "(none)",
+     "marks": 1
+    },
+    {
+     "text": "She went sorrowful at the news.",
+     "options": [],
+     "answer": "went",
+     "marks": 1
+    },
+    {
+     "text": "Sometimes he goes off his head.",
+     "options": [],
+     "answer": "goes",
+     "marks": 1
+    },
+    {
+     "text": "His eyes went pale due to weakness.",
+     "options": [],
+     "answer": "went",
+     "marks": 1
+    },
+    {
+     "text": "The carpenter is turning an artist.",
+     "options": [],
+     "answer": "turning",
+     "marks": 1
+    },
+    {
+     "text": "He turned him out of the room.",
+     "options": [],
+     "answer": "(none)",
+     "marks": 1
+    },
+    {
+     "text": "The trees with their fruits turned silver.",
+     "options": [],
+     "answer": "turned",
+     "marks": 1
+    },
+    {
+     "text": "He turned a lawyer on passing the law examination.",
+     "options": [],
+     "answer": "turned",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 165,
+   "lesson": "Inchoative Verbs",
+   "label": "1",
+   "instruction": "Make five sentences of your own from each of the Inchoative verbs 'fall, run, wear'.",
+   "kind": "whole",
+   "source": "exercise",
+   "question_type": "long_answer",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "Make five sentences of your own from each of the Inchoative verbs 'fall, run, wear'.",
+     "options": [],
+     "answer": "Sample: 1. He fell ill. 2. The river ran dry. 3. The steps have worn smooth. 4. He fell asleep. 5. The supply is running short.",
+     "marks": 5
+    }
+   ]
+  },
+  {
+   "page": 165,
+   "lesson": "Inchoative Verbs",
+   "label": "2",
+   "instruction": "Pick out the Inchoative verbs from the following sentences:-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "Now-a-days most of the farmers are growing wheat in their fields.",
+     "options": [],
+     "answer": "(none)",
+     "marks": 1
+    },
+    {
+     "text": "The boy is growing to be more obedient.",
+     "options": [],
+     "answer": "growing",
+     "marks": 1
+    },
+    {
+     "text": "The man became excited on hearing the news.",
+     "options": [],
+     "answer": "became",
+     "marks": 1
+    },
+    {
+     "text": "He has become a lawyer.",
+     "options": [],
+     "answer": "become",
+     "marks": 1
+    },
+    {
+     "text": "They grew red with rage and began to shout.",
+     "options": [],
+     "answer": "grew",
+     "marks": 1
+    },
+    {
+     "text": "They got to be fast friends in no time.",
+     "options": [],
+     "answer": "got",
+     "marks": 1
+    },
+    {
+     "text": "The stone steps of the Kamakhya temple have worn smooth.",
+     "options": [],
+     "answer": "worn",
+     "marks": 1
+    },
+    {
+     "text": "They are wearing five shirts and long coats.",
+     "options": [],
+     "answer": "(none)",
+     "marks": 1
+    },
+    {
+     "text": "The supply of milk has run low in this town.",
+     "options": [],
+     "answer": "run",
+     "marks": 1
+    },
+    {
+     "text": "They are running a long race today.",
+     "options": [],
+     "answer": "(none)",
+     "marks": 1
+    },
+    {
+     "text": "Leaves are falling from the tree.",
+     "options": [],
+     "answer": "(none)",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 166,
+   "lesson": "Group Verbs",
+   "label": "",
+   "instruction": "Explain the meaning of the following phrasal verbs and use them in sentences.",
+   "kind": "items",
+   "source": "word_list",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "Act against",
+     "options": [],
+     "answer": "(work against - विरुद्ध कार्य करना) Example: You should not act against our advice",
+     "marks": 2
+    },
+    {
+     "text": "Act for",
+     "options": [],
+     "answer": "(work on behalf of - बदले में कार्य करना) Example: The Headmaster sometimes acts for the secretary of the school",
+     "marks": 2
+    },
+    {
+     "text": "Act up to",
+     "options": [],
+     "answer": "(fulfill - पूर्ण करना) Example: I hope that this boy will act up to my wishes",
+     "marks": 2
+    },
+    {
+     "text": "Bear away",
+     "options": [],
+     "answer": "(win - जीतना, बाजी मारना) Example: Did he bear away the first prize",
+     "marks": 2
+    },
+    {
+     "text": "Bear off",
+     "options": [],
+     "answer": "(win in the competition- प्रतियोगिता में जीत लेना) Example: Our boys bore off most of the prizes in the annual tournament",
+     "marks": 2
+    },
+    {
+     "text": "Bear on",
+     "options": [],
+     "answer": "(relate to- सम्बन्धित होना) Example: Your point does not bear on our problem",
+     "marks": 2
+    },
+    {
+     "text": "Bear up",
+     "options": [],
+     "answer": "(endure - सहन करना) Example: God has given strength to bear up all our sufferings",
+     "marks": 2
+    },
+    {
+     "text": "Blow away",
+     "options": [],
+     "answer": "(उड़ाने जाना - remove) Example: The wind blew away my cap",
+     "marks": 2
+    },
+    {
+     "text": "Blow over",
+     "options": [],
+     "answer": "(pass over- बहना) Example: A strong wind is blowing over the sea",
+     "marks": 2
+    },
+    {
+     "text": "Break away",
+     "options": [],
+     "answer": "(free away by force - बन्धन तोड़ कर मुक्त होना) Example: The thief broke away from the prison",
+     "marks": 2
+    },
+    {
+     "text": "Break into",
+     "options": [],
+     "answer": "(enter by breaking- सेंध मार कर घुसना) Example: Some burglars broke into my house last night",
+     "marks": 2
+    },
+    {
+     "text": "Break in upon",
+     "options": [],
+     "answer": "(enter by force- जबरदस्ती प्रवेश करना) Example: The crowd broke in upon the meeting",
+     "marks": 2
+    },
+    {
+     "text": "Break off",
+     "options": [],
+     "answer": "(stop suddenly- अचानक रुकना बात करने में) Example: The speaker broke off in the middle of his speech",
+     "marks": 2
+    },
+    {
+     "text": "Break out",
+     "options": [],
+     "answer": "(appear suddenly- सहसा प्रकट या उत्पन्न होना) Example: Small-pox has broken out in the city",
+     "marks": 2
+    },
+    {
+     "text": "Break up",
+     "options": [],
+     "answer": "(disperse भंग होना) Example: The meeting will break up at 4 P.M.",
+     "marks": 2
+    },
+    {
+     "text": "Break with",
+     "options": [],
+     "answer": "(to stop relation with- सम्बन्ध विच्छेद करना) Example: I have broken with him",
+     "marks": 2
+    },
+    {
+     "text": "Bring about",
+     "options": [],
+     "answer": "(cause- सम्पन्न करना) Example: He has brought about many changes in the society",
+     "marks": 2
+    },
+    {
+     "text": "Bring down",
+     "options": [],
+     "answer": "(reduce- घटाना) Example: This step may bring down the price of essential things",
+     "marks": 2
+    },
+    {
+     "text": "Bring out",
+     "options": [],
+     "answer": "(expose- प्रकाश में लाना) Example: Circumstances bring out the qualities of a man",
+     "marks": 2
+    },
+    {
+     "text": "Bring up",
+     "options": [],
+     "answer": "(rear, nurse- लालन-पालन होना) Example: The boy was brought up by his aunt",
+     "marks": 2
+    },
+    {
+     "text": "Burst out",
+     "options": [],
+     "answer": "(cry out- चिल्ला उठाना) Example: Hari burst out weeping like a child",
+     "marks": 2
+    },
+    {
+     "text": "Call at",
+     "options": [],
+     "answer": "(visit- घर जाकर मिलना) Example: I called at his house yesterday evening",
+     "marks": 2
+    },
+    {
+     "text": "Call forth",
+     "options": [],
+     "answer": "(आह्वान करना) Example: His bravery called forth our admiration",
+     "marks": 2
+    },
+    {
+     "text": "Call for",
+     "options": [],
+     "answer": "(demand- मांगना) Example: The manager called for the clerk's explanation",
+     "marks": 2
+    },
+    {
+     "text": "Call off",
+     "options": [],
+     "answer": "(a) (divert- हटा देना, ध्यान से हटाना) Example: The shrill cry of the people called off my attention (b) (to end - समाप्त करना, take back- वापस लेना) Example: The railway workers have called off their strike",
+     "marks": 2
+    },
+    {
+     "text": "Call over",
+     "options": [],
+     "answer": "(to read out the names - हाजिरा लेना) Example: The class teacher is calling over the roll",
+     "marks": 2
+    },
+    {
+     "text": "Call upon",
+     "options": [],
+     "answer": "(a) (visit - मुलाकात करना) Example: We shall call upon him tomorrow (b) (to order - जवाब-तलब करना) Example: I was called upon to explain my conduct",
+     "marks": 2
+    },
+    {
+     "text": "Carry about",
+     "options": [],
+     "answer": "(keep with साथ में रखना) Example: Why do you carry about so much money",
+     "marks": 2
+    },
+    {
+     "text": "Carry away",
+     "options": [],
+     "answer": "(a) (to be removed हटाया जाना) Example: The dead body was carried away by the current (b) (inspired उत्साहित होना) Example: Our students were carried away by the speech of the President",
+     "marks": 2
+    },
+    {
+     "text": "Carry on",
+     "options": [],
+     "answer": "(continue जारी रखना) Example: I carried on the work even in his absence",
+     "marks": 2
+    },
+    {
+     "text": "Carry off",
+     "options": [],
+     "answer": "(to be killed मारा जाना) Example: Many people were carried off by smallpox",
+     "marks": 2
+    },
+    {
+     "text": "Cast off (or aside, or away)",
+     "options": [],
+     "answer": "(reject रद्द करना, त्याग करना) Example: I have already cast off my old shoes",
+     "marks": 2
+    },
+    {
+     "text": "Cast down",
+     "options": [],
+     "answer": "(to be disappointed निराश होना) Example: He was cast down by his son's failure",
+     "marks": 2
+    },
+    {
+     "text": "Come about",
+     "options": [],
+     "answer": "(happen घटित होना) Example: I can't understand how it has come about",
+     "marks": 2
+    },
+    {
+     "text": "Come across",
+     "options": [],
+     "answer": "(meet by chance संयोगवश मिलना) Example: I came across an old friend of mine on my way to school",
+     "marks": 2
+    },
+    {
+     "text": "Come by",
+     "options": [],
+     "answer": "(find, get पाना) Example: How did you come by this ring?",
+     "marks": 2
+    },
+    {
+     "text": "Come down",
+     "options": [],
+     "answer": "(decrease, descend कम होना, उतरना) Example: The prices of essential articles are not coming down",
+     "marks": 2
+    },
+    {
+     "text": "Come down with",
+     "options": [],
+     "answer": "(pay चुकाना) Example: Rajesh has come down with all his dues",
+     "marks": 2
+    },
+    {
+     "text": "Come of",
+     "options": [],
+     "answer": "(descend from उत्पन्न होना) Example: The boy seems to have come of a noble family",
+     "marks": 2
+    },
+    {
+     "text": "Come off",
+     "options": [],
+     "answer": "(a) (take place होना) Example: The marriage comes off tomorrow (b) (सफल होना) Example: Sushil came off victorious",
+     "marks": 2
+    },
+    {
+     "text": "Come out",
+     "options": [],
+     "answer": "(be revealed प्रकट, जाहिर होना) Example: The secret came out",
+     "marks": 2
+    },
+    {
+     "text": "Come round",
+     "options": [],
+     "answer": "(recover चंगा होना, स्वस्थ होना) Example: He will come round very soon",
+     "marks": 2
+    },
+    {
+     "text": "Come upon",
+     "options": [],
+     "answer": "(a) (attack आक्रमण करना) Example: The barbarians came upon the civilized cities from all sides (b) (meet by chance संयोगवश मिलना) Example: I came upon my old teacher at the station",
+     "marks": 2
+    },
+    {
+     "text": "Come upto",
+     "options": [],
+     "answer": "(to be equal to कम करना, आशानुकूल) Example: Your result did not come upto my expectation",
+     "marks": 2
+    },
+    {
+     "text": "Cut down",
+     "options": [],
+     "answer": "(to curtail कम करना, कटौती करना) Example: Try to cut down your daily expenditure",
+     "marks": 2
+    },
+    {
+     "text": "Cut in",
+     "options": [],
+     "answer": "(to interpose दखल देना) Example: It is not proper to cut in when someone is speaking",
+     "marks": 2
+    },
+    {
+     "text": "Do away with",
+     "options": [],
+     "answer": "(be abolished उठा दिया जाना, प्रतिबंधित होना) Example: The old system of education should be done away with",
+     "marks": 2
+    },
+    {
+     "text": "Do for",
+     "options": [],
+     "answer": "(ruined बर्बाद हो जाना) Example: He is done for",
+     "marks": 2
+    },
+    {
+     "text": "Do up",
+     "options": [],
+     "answer": "(fatigued थका हुआ अनुभव करना) Example: Having walked a long distance we were quite done up",
+     "marks": 2
+    },
+    {
+     "text": "Draw away",
+     "options": [],
+     "answer": "(diverted विचलित हो जाना) Example: Our attention is drawn away by the sound of the whistle",
+     "marks": 2
+    },
+    {
+     "text": "Draw back",
+     "options": [],
+     "answer": "(recede पीछे होना) Example: The soldiers have to draw back from their positions",
+     "marks": 2
+    },
+    {
+     "text": "Draw on",
+     "options": [],
+     "answer": "(to near नजदीक आना) Example: The examination is drawing on",
+     "marks": 2
+    },
+    {
+     "text": "Draw out",
+     "options": [],
+     "answer": "(prolong बढ़ाना) Example: He drew out his arguments at great length",
+     "marks": 2
+    },
+    {
+     "text": "Draw up",
+     "options": [],
+     "answer": "(a) (draft मसौदा तैयार करना) Example: Please draw up a petition on my behalf (b) (be arranged सजाया जाना) Example: The boys were drawn up in a drill order",
+     "marks": 2
+    },
+    {
+     "text": "Fall away",
+     "options": [],
+     "answer": "(a) (become lean दुबला होना) Example: The boy seems to have fallen away since I met him last (b) (to desert छोड़ देना) Example: All his friends fell away in his misfortune",
+     "marks": 2
+    },
+    {
+     "text": "Fall back",
+     "options": [],
+     "answer": "(to retreat पीछे हटाना) Example: The enemies had to fall back under heavy pressure",
+     "marks": 2
+    },
+    {
+     "text": "Fall off",
+     "options": [],
+     "answer": "(decline - घट जाना) Example: The quality of diet has much fallen off due to scarcity",
+     "marks": 2
+    },
+    {
+     "text": "Fall on",
+     "options": [],
+     "answer": "(to attack आक्रमण करना) Example: The crowd of students fell on several processes",
+     "marks": 2
+    },
+    {
+     "text": "Fall through",
+     "options": [],
+     "answer": "(to fail असफल होना) Example: Any good scheme may fall through for want of public support",
+     "marks": 2
+    },
+    {
+     "text": "Fall to",
+     "options": [],
+     "answer": "(to begin eagerly सुरूचि पूर्वक आरम्भ करना) Example: The hungry boys fell to eating",
+     "marks": 2
+    },
+    {
+     "text": "Get at",
+     "options": [],
+     "answer": "(to arrive पहुँचना) Example: Inspite of best efforts we could not get at the truth",
+     "marks": 2
+    },
+    {
+     "text": "Get away",
+     "options": [],
+     "answer": "(to escape बच निकालना) Example: The thief got away from the jail",
+     "marks": 2
+    },
+    {
+     "text": "Get into",
+     "options": [],
+     "answer": "(to enter प्रवेश करना) Example: We got into the compartment first",
+     "marks": 2
+    },
+    {
+     "text": "Get off",
+     "options": [],
+     "answer": "(a) (escape बचकर निकल जाना, भागना) Example: The culprit got off unharmed (b) (to alight उतरना) Example: I am getting off at the next station",
+     "marks": 2
+    },
+    {
+     "text": "Get on",
+     "options": [],
+     "answer": "(progress प्रगति करना) Example: How are you getting on at school",
+     "marks": 2
+    },
+    {
+     "text": "Get on with",
+     "options": [],
+     "answer": "(progress प्रगति करना) Example: He is getting on well with his health",
+     "marks": 2
+    },
+    {
+     "text": "Get over",
+     "options": [],
+     "answer": "(overcome काबू में करना, नियंत्रित करना) Example: I soon managed to get over the difficulties",
+     "marks": 2
+    },
+    {
+     "text": "Get through",
+     "options": [],
+     "answer": "(succeed सफल होना) Example: You should try hard to get through this examination",
+     "marks": 2
+    },
+    {
+     "text": "Get up",
+     "options": [],
+     "answer": "(a) (rise from bed बिस्तरे से उठना) Example: I always get up at 5 A.M. (b) (to produce पेश करना) Example: The man was fined three hundred rupees for getting up false evidence (c) (prepare तैयार करना) Example: Get up your lesson attentively (d) (binding and printing etc. बंधाई और छपाई आदि) Example: The get-up of this book is not good",
+     "marks": 2
+    },
+    {
+     "text": "Give away",
+     "options": [],
+     "answer": "(a) (distribute वितरण करना) Example: The President of the meeting at last gave away the prizes (b) (give in marriage शादी कर देना) Example: Janak, king of Mithila, gave away his daughter to Ram",
+     "marks": 2
+    },
+    {
+     "text": "Give off (or forth)",
+     "options": [],
+     "answer": "(emit छोड़ना) Example: This flower gives off (forth) a nice smell",
+     "marks": 2
+    },
+    {
+     "text": "Give out",
+     "options": [],
+     "answer": "(declare घोषित कर देना) Example: They gave out that the president was ill",
+     "marks": 2
+    },
+    {
+     "text": "Go ahead",
+     "options": [],
+     "answer": "(continue जारी रखना) Example: Go ahead with your work without any delay",
+     "marks": 2
+    },
+    {
+     "text": "Go about",
+     "options": [],
+     "answer": "(move about घूमना फिरना) Example: He is too weak to go about",
+     "marks": 2
+    },
+    {
+     "text": "Go after",
+     "options": [],
+     "answer": "(follow पीछा करना) Example: The hunter went after the tiger. Don't go after riches.",
+     "marks": 2
+    },
+    {
+     "text": "Go against",
+     "options": [],
+     "answer": "(विपक्ष में जाना) Example: You should not go against the will of your father.",
+     "marks": 2
+    },
+    {
+     "text": "Go by",
+     "options": [],
+     "answer": "(is known by - जाना या समझा जाना) Example: The man went by a false name in this town",
+     "marks": 2
+    },
+    {
+     "text": "Go down",
+     "options": [],
+     "answer": "(ग्रस्त होना) Example: The sun has gone down",
+     "marks": 2
+    },
+    {
+     "text": "Go for",
+     "options": [],
+     "answer": "(a) (be spent - बीता) Example: All my efforts went for nothing (b) (be regarded - समझा जाना) Example: This man goes for a great scholar",
+     "marks": 2
+    },
+    {
+     "text": "Go off",
+     "options": [],
+     "answer": "(passed - बीता) Example: The picnic went off well",
+     "marks": 2
+    },
+    {
+     "text": "Go on",
+     "options": [],
+     "answer": "(continue - जारी रखना) Example: Go on with your own work",
+     "marks": 2
+    },
+    {
+     "text": "Go out",
+     "options": [],
+     "answer": "(be extinguished - बुझ जाना, समझ जाना) Example: The lamp went out suddenly",
+     "marks": 2
+    },
+    {
+     "text": "Go over",
+     "options": [],
+     "answer": "(examine - जचना, परीक्षण करना) Example: I have no time to go over these papers",
+     "marks": 2
+    },
+    {
+     "text": "Go with",
+     "options": [],
+     "answer": "(agree - सहमत होना) Example: I shall go with you in this matter",
+     "marks": 2
+    },
+    {
+     "text": "Hand on",
+     "options": [],
+     "answer": "(pass on - आगे बढ़ाना) Example: Hand on this book to the next boy",
+     "marks": 2
+    },
+    {
+     "text": "Hang about",
+     "options": [],
+     "answer": "(loiter near-चक्कर लगाना) Example: What makes you hang about here",
+     "marks": 2
+    },
+    {
+     "text": "Hang on",
+     "options": [],
+     "answer": "(depend on - निर्भर होना) Example: You should not hang on others for your bread",
+     "marks": 2
+    },
+    {
+     "text": "Hang over",
+     "options": [],
+     "answer": "(be postponed - आगे के लिए टालना) Example: The trial of the prisoner has been hung over",
+     "marks": 2
+    },
+    {
+     "text": "Hang up",
+     "options": [],
+     "answer": "(suspend - लटकाना) Example: Hang up this notice on the notice board",
+     "marks": 2
+    },
+    {
+     "text": "Hang upon",
+     "options": [],
+     "answer": "(listen attentively to - ध्यान से सुनना) Example: The boys hung upon the speaker's words",
+     "marks": 2
+    },
+    {
+     "text": "Hold back",
+     "options": [],
+     "answer": "(keep back - छिपाना) Example: Why do you hold back the real things from me",
+     "marks": 2
+    },
+    {
+     "text": "Hold by",
+     "options": [],
+     "answer": "(adhere to - अनुसरण करना) Example: You should hold by your leader bravely",
+     "marks": 2
+    },
+    {
+     "text": "Hold in",
+     "options": [],
+     "answer": "(control - नियंत्रित करना) Example: Try to hold in your passion while talking with others",
+     "marks": 2
+    },
+    {
+     "text": "Hold forth",
+     "options": [],
+     "answer": "(to deliver lecture - भाषण देना) Example: He held forth on female education",
+     "marks": 2
+    },
+    {
+     "text": "Hold out",
+     "options": [],
+     "answer": "(a) (extend - आगे बढ़ाना) Example: Ramesh held out his hand to me (b) (offer resistance - रूकावट खड़ा करना) Example: The rebels held out for a week",
+     "marks": 2
+    },
+    {
+     "text": "Hold over",
+     "options": [],
+     "answer": "(be postponed - टालना, स्थगित करना) Example: The meeting has been held over",
+     "marks": 2
+    }
+   ]
+  },
+  {
+   "page": 169,
+   "lesson": "Special Verbs",
+   "label": "1",
+   "instruction": "Frame sentences of your own with the following :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "Act upon",
+     "options": [],
+     "answer": "Sample: We should act upon the advice of our elders.",
+     "marks": 1
+    },
+    {
+     "text": "bear with",
+     "options": [],
+     "answer": "Sample: It is difficult to bear with his rude behavior.",
+     "marks": 1
+    },
+    {
+     "text": "break down",
+     "options": [],
+     "answer": "Sample: His health broke down due to overwork.",
+     "marks": 1
+    },
+    {
+     "text": "break forth",
+     "options": [],
+     "answer": "Sample: A tiger broke forth from the bushes.",
+     "marks": 1
+    },
+    {
+     "text": "bring forth",
+     "options": [],
+     "answer": "Sample: Spring brings forth beautiful flowers.",
+     "marks": 1
+    },
+    {
+     "text": "bring on",
+     "options": [],
+     "answer": "Sample: Dirt often brings on diseases.",
+     "marks": 1
+    },
+    {
+     "text": "bring under",
+     "options": [],
+     "answer": "Sample: The rebellion was quickly brought under control.",
+     "marks": 1
+    },
+    {
+     "text": "call in",
+     "options": [],
+     "answer": "Sample: Please call in a doctor immediately.",
+     "marks": 1
+    },
+    {
+     "text": "call out",
+     "options": [],
+     "answer": "Sample: The teacher called out the names of the students.",
+     "marks": 1
+    },
+    {
+     "text": "call up",
+     "options": [],
+     "answer": "Sample: I cannot call up his name at the moment.",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 169,
+   "lesson": "Special Verbs",
+   "label": "2",
+   "instruction": "Fill up the blanks in the following :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "fillblank",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "The school breaks ____ at 3.30 P.M.",
+     "options": [],
+     "answer": "up",
+     "marks": 1
+    },
+    {
+     "text": "The hunter go ____ from the horse.",
+     "options": [],
+     "answer": "off",
+     "marks": 1
+    },
+    {
+     "text": "A fire broke ____ last night in our locality.",
+     "options": [],
+     "answer": "out",
+     "marks": 1
+    },
+    {
+     "text": "This wine may act ____ your health.",
+     "options": [],
+     "answer": "upon",
+     "marks": 1
+    },
+    {
+     "text": "Some members of the party called ____ me last night.",
+     "options": [],
+     "answer": "on / at",
+     "marks": 1
+    },
+    {
+     "text": "The noise made by the children at play calls ____ my attention.",
+     "options": [],
+     "answer": "off",
+     "marks": 1
+    },
+    {
+     "text": "The burst ____ weeping like children.",
+     "options": [],
+     "answer": "out",
+     "marks": 1
+    },
+    {
+     "text": "Can't you call ____ the names of these books?",
+     "options": [],
+     "answer": "up",
+     "marks": 1
+    },
+    {
+     "text": "Did they call ____ your office yesterday?",
+     "options": [],
+     "answer": "at",
+     "marks": 1
+    },
+    {
+     "text": "Why did you break ____ in course of your speech?",
+     "options": [],
+     "answer": "off",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 175,
+   "lesson": "Special Verbs",
+   "label": "1",
+   "instruction": "Frame sentences of your own with the following :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "Come to",
+     "options": [],
+     "answer": "Sample: The total bill came to five hundred rupees.",
+     "marks": 1
+    },
+    {
+     "text": "cut off",
+     "options": [],
+     "answer": "Sample: He was cut off in the prime of his youth.",
+     "marks": 1
+    },
+    {
+     "text": "fall out",
+     "options": [],
+     "answer": "Sample: The two brothers fell out over a small matter.",
+     "marks": 1
+    },
+    {
+     "text": "fall in with",
+     "options": [],
+     "answer": "Sample: I cannot fall in with your views on this subject.",
+     "marks": 1
+    },
+    {
+     "text": "give up",
+     "options": [],
+     "answer": "Sample: You should give up your bad habits.",
+     "marks": 1
+    },
+    {
+     "text": "go up",
+     "options": [],
+     "answer": "Sample: The prices of essential commodities are going up.",
+     "marks": 1
+    },
+    {
+     "text": "go without",
+     "options": [],
+     "answer": "Sample: We had to go without food for two days.",
+     "marks": 1
+    },
+    {
+     "text": "hand down",
+     "options": [],
+     "answer": "Sample: These traditions have been handed down from generation to generation.",
+     "marks": 1
+    },
+    {
+     "text": "hand over",
+     "options": [],
+     "answer": "Sample: He handed over the keys to the new owner.",
+     "marks": 1
+    },
+    {
+     "text": "hold on",
+     "options": [],
+     "answer": "Sample: Please hold on to your seat during the flight.",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 175,
+   "lesson": "Special Verbs",
+   "label": "2",
+   "instruction": "Fill up the blanks in the following with appropriate prepositions or adverbs :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "fillblank",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "How did you come ____ the ring?",
+     "options": [],
+     "answer": "by",
+     "marks": 1
+    },
+    {
+     "text": "He comes ____ a respectable family.",
+     "options": [],
+     "answer": "of",
+     "marks": 1
+    },
+    {
+     "text": "We have done ____ with old customs.",
+     "options": [],
+     "answer": "away",
+     "marks": 1
+    },
+    {
+     "text": "The policy of gold-control fell ____ for want of public support.",
+     "options": [],
+     "answer": "through",
+     "marks": 1
+    },
+    {
+     "text": "The tiger attempted to get ____ me.",
+     "options": [],
+     "answer": "at",
+     "marks": 1
+    },
+    {
+     "text": "The Governor of Assam gave ____ the prizes to the winners.",
+     "options": [],
+     "answer": "away",
+     "marks": 1
+    },
+    {
+     "text": "The fire gave ____ a dense smoke.",
+     "options": [],
+     "answer": "off / forth",
+     "marks": 1
+    },
+    {
+     "text": "Why does he hang ____ the examination hall?",
+     "options": [],
+     "answer": "about",
+     "marks": 1
+    },
+    {
+     "text": "The dog went ____ the hare.",
+     "options": [],
+     "answer": "after",
+     "marks": 1
+    },
+    {
+     "text": "The processionists were held ____ by the police.",
+     "options": [],
+     "answer": "up",
+     "marks": 1
+    },
+    {
+     "text": "My brother has got ____ the H.S.L.C. Examination.",
+     "options": [],
+     "answer": "through",
+     "marks": 1
+    },
+    {
+     "text": "The taxes have come ____ to a large sum.",
+     "options": [],
+     "answer": "up",
+     "marks": 1
+    },
+    {
+     "text": "The thief got ____ with my cash-box.",
+     "options": [],
+     "answer": "away / off",
+     "marks": 1
+    },
+    {
+     "text": "The examination went ____ well.",
+     "options": [],
+     "answer": "off",
+     "marks": 1
+    },
+    {
+     "text": "The cricket match was held ____ for half an hour due to rain.",
+     "options": [],
+     "answer": "up",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 175,
+   "lesson": "Special Verbs",
+   "label": "",
+   "instruction": "Explain the meaning of the following phrasal verbs and use them in sentences.",
+   "kind": "items",
+   "source": "word_list",
+   "question_type": "exercise",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "Keep away",
+     "options": [],
+     "answer": "shun - अलग रहना. Example: The boy very often keeps away from his class",
+     "marks": 1
+    },
+    {
+     "text": "Keep back",
+     "options": [],
+     "answer": "conceal - छिपाना. Example: My son never keeps back anything from me",
+     "marks": 1
+    },
+    {
+     "text": "Keep down",
+     "options": [],
+     "answer": "be suppressed - दबा दिया जाना. Example: The rebels were kept down by the army",
+     "marks": 1
+    },
+    {
+     "text": "Keep in",
+     "options": [],
+     "answer": "control - नियंत्रित करना. Example: The groom knows how to keep the horse in",
+     "marks": 1
+    },
+    {
+     "text": "Keep to",
+     "options": [],
+     "answer": "stick to - कायम रहना. Example: You should keep your promise",
+     "marks": 1
+    },
+    {
+     "text": "Keep up",
+     "options": [],
+     "answer": "maintain - बनाये रखना. Example: This boy will keep up the reputation of his father",
+     "marks": 1
+    },
+    {
+     "text": "Keep up with",
+     "options": [],
+     "answer": "keep pace - साथ साथ चलना. Example: How can a runner keep up with a cyclist",
+     "marks": 1
+    },
+    {
+     "text": "Lay about",
+     "options": [],
+     "answer": "deliver blows - मुक्के मारना. Example: He began to lay about in anger",
+     "marks": 1
+    },
+    {
+     "text": "Lay aside",
+     "options": [],
+     "answer": "save for future - भविष्य के लिए बचाना. Example: We should lay aside a part of our income for our old age",
+     "marks": 1
+    },
+    {
+     "text": "Lay by",
+     "options": [],
+     "answer": "store up - संचय करना. Example: Wise men lay by some amount of money for their old age",
+     "marks": 1
+    },
+    {
+     "text": "Lay down",
+     "options": [],
+     "answer": "(a) frame - तैयार करना, बनाना. Example: They have laid down some rules for the smooth running of the club; (b) cease fighting - लड़ाई बन्द करना. Example: The enemies were compelled to lay down their arms",
+     "marks": 1
+    },
+    {
+     "text": "Lay out",
+     "options": [],
+     "answer": "invest - रुपये लगाना. Example: He has laid out twenty thousand rupees in business",
+     "marks": 1
+    },
+    {
+     "text": "Lay up",
+     "options": [],
+     "answer": "(a) confined to bed - आक्रान्त होना, पीड़ित होना. Example: The boy is laid up with fever; (b) store - जमा रखना. Example: He has laid up nothing for his old age",
+     "marks": 1
+    },
+    {
+     "text": "Look about",
+     "options": [],
+     "answer": "search for - खोज में रहना. Example: Hari was looking about for a house",
+     "marks": 1
+    },
+    {
+     "text": "Look after",
+     "options": [],
+     "answer": "take care of - देख भाल करना. Example: He has to look after these homeless children",
+     "marks": 1
+    },
+    {
+     "text": "Look down upon",
+     "options": [],
+     "answer": "hate, deride - घृणा करना. Example: The rich often look down upon the poor",
+     "marks": 1
+    },
+    {
+     "text": "Look for",
+     "options": [],
+     "answer": "(a) expect - उम्मीद करना, आशा करना. Example: We are looking for a better result this year at the H.S.L.C. Examination; (b) search - खोजना. Example: Let me look for the letter i the box",
+     "marks": 1
+    },
+    {
+     "text": "Look forward",
+     "options": [],
+     "answer": "expect eagerly - प्रतीक्षा करना. Example: They are looking forward to Prime Minister’s visit",
+     "marks": 1
+    },
+    {
+     "text": "Look into",
+     "options": [],
+     "answer": "investigate - छानबीन करना, जाँच पड़ताल करना. Example: I shall look into the whole matter",
+     "marks": 1
+    },
+    {
+     "text": "Look in",
+     "options": [],
+     "answer": "pay a short visit - कम समय के लिए भेंट करना. Example: While I was passing by your house I thought to look in",
+     "marks": 1
+    },
+    {
+     "text": "Look upon (on)",
+     "options": [],
+     "answer": "regard as - समझना. Example: I look upon him as my own son.",
+     "marks": 1
+    },
+    {
+     "text": "Look out for",
+     "options": [],
+     "answer": "be on the watch - ताक में रहना. Example: The tiger is looking out for its prey",
+     "marks": 1
+    },
+    {
+     "text": "Look over",
+     "options": [],
+     "answer": "examine - परीक्षण करना. Example: The examiner is looking over the answer scripts",
+     "marks": 1
+    },
+    {
+     "text": "Look through",
+     "options": [],
+     "answer": "examine carefully - सावधानी से परीक्षण करना. Example: I have looked through this book",
+     "marks": 1
+    },
+    {
+     "text": "Look to",
+     "options": [],
+     "answer": "attend to - ध्यान देना. Example: You should look to your own affairs",
+     "marks": 1
+    },
+    {
+     "text": "Look up",
+     "options": [],
+     "answer": "find out - खोजना, ढूँढ़ना. Example: Look up the word in the dictionary",
+     "marks": 1
+    },
+    {
+     "text": "Look up to",
+     "options": [],
+     "answer": "respect - आदर करना. Example: He looks up to me as his elder brother",
+     "marks": 1
+    },
+    {
+     "text": "Make after",
+     "options": [],
+     "answer": "pursue - पीछा करना. Example: The dog made after the hare",
+     "marks": 1
+    },
+    {
+     "text": "Make away with",
+     "options": [],
+     "answer": "destroy - बर्बाद करना. Example: Do not make away with your life",
+     "marks": 1
+    },
+    {
+     "text": "Make for",
+     "options": [],
+     "answer": "move towards - किसी तरफ चल पड़ना. Example: The steamer made for the harbour",
+     "marks": 1
+    },
+    {
+     "text": "Make of",
+     "options": [],
+     "answer": "(a) understand - समझना. Example: What does he make of the letter?; (b) composed - बना हुआ. Example: The chair is made of teak wood",
+     "marks": 1
+    },
+    {
+     "text": "Make off",
+     "options": [],
+     "answer": "run away - भाग निकलना. Example: The robber made off with my box",
+     "marks": 1
+    },
+    {
+     "text": "Make out",
+     "options": [],
+     "answer": "(a) understand - समझना. Example: I cannot make out what he says; (b) prepare - तैयार करना. Example: Make out a list all these books",
+     "marks": 1
+    },
+    {
+     "text": "Make over",
+     "options": [],
+     "answer": "deliver - सौंपना. Example: He made over the charge to the new officer",
+     "marks": 1
+    },
+    {
+     "text": "Make up",
+     "options": [],
+     "answer": "(a) compensate - पूर्ति करना. Example: He will make up his loss within a year; (b) settle - तय कर लेना. Example: The neighbours made up their quarrel; (c) decide - निश्चय करना. Example: I have made up my mind to study for the bar",
+     "marks": 1
+    },
+    {
+     "text": "Pass away",
+     "options": [],
+     "answer": "die - मृत्यु को प्राप्त होना. Example: The old man passed away at night",
+     "marks": 1
+    },
+    {
+     "text": "Pass by",
+     "options": [],
+     "answer": "(a) go past - चला जाना. Example: The train has passed by; (b) overlooked - ध्यान न देना. Example: They passed by our faults",
+     "marks": 1
+    },
+    {
+     "text": "Pass for",
+     "options": [],
+     "answer": "be regarded as - समझा जाना. Example: My uncle passed for a rich man in the village",
+     "marks": 1
+    },
+    {
+     "text": "Pass off",
+     "options": [],
+     "answer": "(a) be carried through - सम्पन्न होना. Example: The marriage ceremony passed off well; (b) ceased gradually. Example: The storm passed off",
+     "marks": 1
+    },
+    {
+     "text": "Pass on",
+     "options": [],
+     "answer": "proceed - अग्रसर होना. Example: Let us pass on to another topic",
+     "marks": 1
+    },
+    {
+     "text": "Pass over",
+     "options": [],
+     "answer": "be neglected - उपेक्षा किया जाना. Example: His claim for promotion was passed over",
+     "marks": 1
+    },
+    {
+     "text": "Pass through",
+     "options": [],
+     "answer": "undergo - भुगतना, अनुभव करना. Example: My father has passed through many difficulties in his life",
+     "marks": 1
+    },
+    {
+     "text": "Put by",
+     "options": [],
+     "answer": "lay aside - रख छोड़ना. Example: We must put by something for future",
+     "marks": 1
+    },
+    {
+     "text": "Put down",
+     "options": [],
+     "answer": "(a) suppressed - दबा दिया जाना. Example: The movement for separation was put down at once; (b) write - लिखना. Example: Put down your name in this register",
+     "marks": 1
+    },
+    {
+     "text": "Put forth",
+     "options": [],
+     "answer": "(a) exert - लगाना, खपत करना. Example: Ramesh put forth all his energy in the task; (b) Trees have put forth new leaves.",
+     "marks": 1
+    },
+    {
+     "text": "Put in",
+     "options": [],
+     "answer": "(a) serve - नौकरी करना. Example: I have put in twenty five years’ service in this department; (b) submit - दाखिल करना. Example: He has put in his claim to the officer",
+     "marks": 1
+    },
+    {
+     "text": "Put off",
+     "options": [],
+     "answer": "(a) postpone - टालना. Example: Don’t put off your work for the next day; (b) remove - उतरना. Example: Put off your coat",
+     "marks": 1
+    },
+    {
+     "text": "Put on",
+     "options": [],
+     "answer": "(a) wear - पहनना. Example: It is winter; put on your woollen coat; (b) मढ़ा जाना. Example: The blame was put on him indirectly",
+     "marks": 1
+    },
+    {
+     "text": "Put out",
+     "options": [],
+     "answer": "(a) extinguish - बुझा देना. Example: Put out the lamp at once; (b) stretch out - फेगना. Example: The boy put out his hand",
+     "marks": 1
+    },
+    {
+     "text": "Put up",
+     "options": [],
+     "answer": "(a) paste - चिपकाना. Example: You ought to put up the notice here; (b) stay - ठहरना. Example: I don’t know where he is putting up; (c) raise - बड़ा करना. Example: He has put up a fence round his garden",
+     "marks": 1
+    },
+    {
+     "text": "Put up with",
+     "options": [],
+     "answer": "tolerate - बर्दाश्त करना. Example: No one put up with such a rude behaviour",
+     "marks": 1
+    },
+    {
+     "text": "Run after",
+     "options": [],
+     "answer": "pursue - पीछे पड़ना. Example: Do not run after wordly pleasures",
+     "marks": 1
+    },
+    {
+     "text": "Run at",
+     "options": [],
+     "answer": "attack - आक्रमण करना. Example: The cat run at the mouse",
+     "marks": 1
+    },
+    {
+     "text": "Run away with",
+     "options": [],
+     "answer": "flee away - भाग जाना ... होना. Example: The servant ran away with my box",
+     "marks": 1
+    },
+    {
+     "text": "Run down",
+     "options": [],
+     "answer": "exhausted - दुर्बल होना. Example: He looks much run down due to over work",
+     "marks": 1
+    },
+    {
+     "text": "Run off",
+     "options": [],
+     "answer": "flee away. Example: The thief saw the police and run off",
+     "marks": 1
+    },
+    {
+     "text": "Run out",
+     "options": [],
+     "answer": "(a) come out - बाहर निकल जाना. Example: Water was running out of the tank; (b) be exhausted - समाप्त होना. Example: The provisions have run out so the soldiers may surrender very soon",
+     "marks": 1
+    },
+    {
+     "text": "Run over",
+     "options": [],
+     "answer": "(a) be crushed - कुचला जाना. Example: The dog was run over by a car; (b) overflow - ऊपर में बहना. Example: The water of the river has runover its banks",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 180,
+   "lesson": "Group Verbs",
+   "label": "1.",
+   "instruction": "Frame sentences of your own with the following :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "Keep on",
+     "options": [],
+     "answer": "Sample: He kept on working despite the noise.",
+     "marks": 1
+    },
+    {
+     "text": "lay up",
+     "options": [],
+     "answer": "Sample: He was laid up with fever for a week.",
+     "marks": 1
+    },
+    {
+     "text": "look after",
+     "options": [],
+     "answer": "Sample: She looks after her aged parents.",
+     "marks": 1
+    },
+    {
+     "text": "look for",
+     "options": [],
+     "answer": "Sample: I am looking for my lost keys.",
+     "marks": 1
+    },
+    {
+     "text": "make off",
+     "options": [],
+     "answer": "Sample: The thief made off with the jewelry.",
+     "marks": 1
+    },
+    {
+     "text": "make out",
+     "options": [],
+     "answer": "Sample: I cannot make out what he is saying.",
+     "marks": 1
+    },
+    {
+     "text": "pass on",
+     "options": [],
+     "answer": "Sample: Please pass on this message to him.",
+     "marks": 1
+    },
+    {
+     "text": "put forth",
+     "options": [],
+     "answer": "Sample: He put forth all his energy into the project.",
+     "marks": 1
+    },
+    {
+     "text": "run down",
+     "options": [],
+     "answer": "Sample: He looks run down due to overwork.",
+     "marks": 1
+    },
+    {
+     "text": "run over",
+     "options": [],
+     "answer": "Sample: The dog was run over by a car.",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 180,
+   "lesson": "Group Verbs",
+   "label": "2.",
+   "instruction": "Fill up the blanks in the following with suitable prepositions or adverbs :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "fillblank",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "The gentleman has put ____ ten years' service.",
+     "options": [],
+     "answer": "in",
+     "marks": 1
+    },
+    {
+     "text": "Put ____ the candle that is burning in the hall.",
+     "options": [],
+     "answer": "out",
+     "marks": 1
+    },
+    {
+     "text": "Old people usually pass ____ the faults of the younger generation.",
+     "options": [],
+     "answer": "by",
+     "marks": 1
+    },
+    {
+     "text": "The annual functions of the school passed ____ well.",
+     "options": [],
+     "answer": "off",
+     "marks": 1
+    },
+    {
+     "text": "One may run ____ this book within an hour.",
+     "options": [],
+     "answer": "through",
+     "marks": 1
+    },
+    {
+     "text": "I shall make ____ the charge to you.",
+     "options": [],
+     "answer": "over",
+     "marks": 1
+    },
+    {
+     "text": "You should look ____ your own affairs.",
+     "options": [],
+     "answer": "to",
+     "marks": 1
+    },
+    {
+     "text": "I have laid ____ my all in business.",
+     "options": [],
+     "answer": "out",
+     "marks": 1
+    },
+    {
+     "text": "Can you keep ____ with the boys of this class?",
+     "options": [],
+     "answer": "up",
+     "marks": 1
+    },
+    {
+     "text": "Look ____ this word in your dictionary.",
+     "options": [],
+     "answer": "up",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 180,
+   "lesson": "Group Verbs",
+   "label": "",
+   "instruction": "Explain the meaning of the following phrasal verbs and use them in sentences.",
+   "kind": "items",
+   "source": "word_list",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "Run through",
+     "options": [],
+     "answer": "(a) squander away – उड़ा देना, खर्च कर देना Example: His brother run through his whole fortune through gambling. (b) examine hurriedly – तेजी से परीक्षण कर लेना Example: He ran through the book in half an hour.",
+     "marks": 2
+    },
+    {
+     "text": "See into",
+     "options": [],
+     "answer": "discern – ध्यान देना Example: It is very difficult to see into his motive.",
+     "marks": 2
+    },
+    {
+     "text": "See off",
+     "options": [],
+     "answer": "to witness the departure – बिदा करना Example: He is going to the station to see his friend off.",
+     "marks": 2
+    },
+    {
+     "text": "See through",
+     "options": [],
+     "answer": "detect – पता लगा लेना (come to know) Example: I at once saw through his conspiracy.",
+     "marks": 2
+    },
+    {
+     "text": "See to",
+     "options": [],
+     "answer": "take responsibility – जिम्मा लेना Example: We shall see to it that the guilty does not go unpunished.",
+     "marks": 2
+    },
+    {
+     "text": "Set about",
+     "options": [],
+     "answer": "begin – प्रारम्भ करना Example: Let us set about our enquiry without delay.",
+     "marks": 2
+    },
+    {
+     "text": "Set apart",
+     "options": [],
+     "answer": "reserved – आरक्षित Example: Some seats have been set apart for ladies.",
+     "marks": 2
+    },
+    {
+     "text": "Set aside",
+     "options": [],
+     "answer": "reject – खारिज करना Example: The high court has set aside the decree of the lower court.",
+     "marks": 2
+    },
+    {
+     "text": "Set down",
+     "options": [],
+     "answer": "record – दर्ज करना Example: The magistrate set down the objection of the lawyer.",
+     "marks": 2
+    },
+    {
+     "text": "Set forth",
+     "options": [],
+     "answer": "(a) start – आरम्भ करना Example: We set forth on our journey to Simla. (b) exhibit – दिखाना Example: The writer has set forth his views clearly in this book.",
+     "marks": 2
+    },
+    {
+     "text": "Set in",
+     "options": [],
+     "answer": "begin – प्रारम्भ होना Example: The rainy season has set in.",
+     "marks": 2
+    },
+    {
+     "text": "Set off",
+     "options": [],
+     "answer": "start – प्रस्थान करना Example: They set off for Kanpur.",
+     "marks": 2
+    },
+    {
+     "text": "Set on",
+     "options": [],
+     "answer": "(a) incite – उसकाना Example: The naughty boy set his dog on the beggar. (b) to ignite – आग लगा देना Example: The house was set on fire by the mob.",
+     "marks": 2
+    },
+    {
+     "text": "Set out",
+     "options": [],
+     "answer": "(a) start – रवाना होना Example: Dhruba has set out for London. (b) spread for sale or use – बिक्री आदि के लिए फैला देना Example: He set out his articles for display.",
+     "marks": 2
+    },
+    {
+     "text": "Set to",
+     "options": [],
+     "answer": "begin – आरम्भ करना Example: Let us set to work at the machine.",
+     "marks": 2
+    },
+    {
+     "text": "Set up",
+     "options": [],
+     "answer": "(a) establish – स्थापित करना Example: He has recently set up a school in his village. (b) raised – ऊँची आवाज देना Example: The villagers set up a hue and cry when the burglars broke into a house. (c) begin work – कार्य शुरू करना Example: He will soon set up as a lawyer.",
+     "marks": 2
+    },
+    {
+     "text": "Speak on",
+     "options": [],
+     "answer": "narrate – वर्णन करना Example: The chief minister spoke on this subject at length.",
+     "marks": 2
+    },
+    {
+     "text": "Speak for",
+     "options": [],
+     "answer": "on behalf of – वास्ते Example: I am speaking for my class.",
+     "marks": 2
+    },
+    {
+     "text": "Stand against",
+     "options": [],
+     "answer": "resist – विरोध करना Example: You should stand against the injustice done to you.",
+     "marks": 2
+    },
+    {
+     "text": "Stand by",
+     "options": [],
+     "answer": "support – समर्थन करना Example: Nobody will stand by a man who has no principles.",
+     "marks": 2
+    },
+    {
+     "text": "Stand for",
+     "options": [],
+     "answer": "Represent – प्रतिनिधित्व करना Example: Let 'x' stand for (a + b).",
+     "marks": 2
+    },
+    {
+     "text": "Stand off",
+     "options": [],
+     "answer": "to remain aloof – दूर रहना, अलग रहना Example: He stood off from the quarrel.",
+     "marks": 2
+    },
+    {
+     "text": "Stand to",
+     "options": [],
+     "answer": "stick to – कायम रहना Example: You should stand to your promise.",
+     "marks": 2
+    },
+    {
+     "text": "Stand up for",
+     "options": [],
+     "answer": "defend – रक्षा करना Example: Russia and India stood up for Bangladesh.",
+     "marks": 2
+    },
+    {
+     "text": "Take down",
+     "options": [],
+     "answer": "record – लिख देना Example: The teacher told the boys to take down what he was speaking.",
+     "marks": 2
+    },
+    {
+     "text": "Take for",
+     "options": [],
+     "answer": "suppose – अनुमान करना Example: When I saw him first, I took him for an honest man.",
+     "marks": 2
+    },
+    {
+     "text": "Take in",
+     "options": [],
+     "answer": "(a) be cheated – धोखा खाना Example: I was taken in by the shopkeeper. (b) understand – समझना Example: The boy could not take in the meaning of this sentence.",
+     "marks": 2
+    },
+    {
+     "text": "Take off",
+     "options": [],
+     "answer": "(a) put off – उतारना Example: Please, take off your shoes and come in. (b) Example: The plane took off at 8 a.m. from Dumdum airport.",
+     "marks": 2
+    },
+    {
+     "text": "Take over",
+     "options": [],
+     "answer": "receive – समझ लेना Example: I shall take over the charge from him tomorrow.",
+     "marks": 2
+    },
+    {
+     "text": "Take to",
+     "options": [],
+     "answer": "resort to – आदी अभ्यस्त होना Example: This fellow has taken to wine from the young.",
+     "marks": 2
+    },
+    {
+     "text": "Take up",
+     "options": [],
+     "answer": "(a) Begin – आरम्भ करना Example: When will you take up this work. (b) Example: He took up Book-keeping in lieu of History. (c) be occupied – व्यस्त रहना Example: They were taken up with extra work.",
+     "marks": 2
+    },
+    {
+     "text": "Take upon",
+     "options": [],
+     "answer": "bear the responsibility of - जिम्मेदारी देना Example: The boy took upon himself the burden of his family after finishing his education",
+     "marks": 2
+    },
+    {
+     "text": "Tell upon",
+     "options": [],
+     "answer": "affect - असर करना Example: Don't do hard labour, for it will tell upon your health",
+     "marks": 2
+    },
+    {
+     "text": "Turn away",
+     "options": [],
+     "answer": "dismiss - निकाल देना Example: Once again I am telling you to turn away this idea from your mind",
+     "marks": 2
+    },
+    {
+     "text": "Turn in",
+     "options": [],
+     "answer": "go to bed - सो जाना Example: Young boys turn in earlier at night",
+     "marks": 2
+    },
+    {
+     "text": "Turn off",
+     "options": [],
+     "answer": "switch off - बुझाना Example: Having turned off the lights he went to bed",
+     "marks": 2
+    },
+    {
+     "text": "Turn on",
+     "options": [],
+     "answer": "switch on - जलाना Example: Will you turn on the radio",
+     "marks": 2
+    },
+    {
+     "text": "Turn out",
+     "options": [],
+     "answer": "(a) proved - प्रमाणित करना Example: He has turned out to be a good speaker (b) be expelled - निकाल दिया जाना Example: The candidate was turned out from the examination hall (c) produce - उत्पादन करना Example: This mill turns out fifty bales of cloth per day",
+     "marks": 2
+    },
+    {
+     "text": "Turn over",
+     "options": [],
+     "answer": "पलटना Example: Please turn over the page.",
+     "marks": 2
+    },
+    {
+     "text": "Turn to",
+     "options": [],
+     "answer": "सहायता के लिए झुकना Example: Turn to God and He will help you",
+     "marks": 2
+    },
+    {
+     "text": "Turn up",
+     "options": [],
+     "answer": "(a) appear - उपस्थित होना, पहुँचना Example: The players turned up at the right time in the field (b) happen - घटित होना Example: I hope that something will turn up in near future",
+     "marks": 2
+    },
+    {
+     "text": "Work at",
+     "options": [],
+     "answer": "remain busy - व्यस्त रहना Example: The carpenter was working at the chair",
+     "marks": 2
+    },
+    {
+     "text": "Work on",
+     "options": [],
+     "answer": "to continue to work - कार्य करते रहना Example: We worked on till late at night",
+     "marks": 2
+    },
+    {
+     "text": "Work out",
+     "options": [],
+     "answer": "solve - हल करना Example: Can you work out this sum?",
+     "marks": 2
+    },
+    {
+     "text": "Work up",
+     "options": [],
+     "answer": "excite - उत्तेजित करना Example: The orator worked up the feelings of his audience by his fiery speech",
+     "marks": 2
+    }
+   ]
+  },
+  {
+   "page": 184,
+   "lesson": "Group Verbs",
+   "label": "1.",
+   "instruction": "Choose the appropriate group verbs from the following list and fill up the blanks in the sentences below :- (Get up, set in, do away with, go without, stand by, make off, set off, come off, cut down, get on, give up, go out, set out, put off, get off, make out, go on, turn out, stand for, put up with, look over, set on, look after, break out, come by, fall out, turn up, call at, tell upon.)",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "fillblank",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "The examiners are ____ the scripts of the annual examination.",
+     "options": [],
+     "answer": "looking over",
+     "marks": 1
+    },
+    {
+     "text": "The teacher ____ my house yesterday.",
+     "options": [],
+     "answer": "called at",
+     "marks": 1
+    },
+    {
+     "text": "Who will ____ these orphans in these hard days.",
+     "options": [],
+     "answer": "look after",
+     "marks": 1
+    },
+    {
+     "text": "The boy ____ for adopting unfair means in the examination hall.",
+     "options": [],
+     "answer": "was turned out",
+     "marks": 1
+    },
+    {
+     "text": "The two brothers ____ with each other over their father's property.",
+     "options": [],
+     "answer": "fell out",
+     "marks": 1
+    },
+    {
+     "text": "All the candidates ____ in time took their seats.",
+     "options": [],
+     "answer": "turned up",
+     "marks": 1
+    },
+    {
+     "text": "Hard labour has ____ his health.",
+     "options": [],
+     "answer": "told upon",
+     "marks": 1
+    },
+    {
+     "text": "We cannot ____ such misbehaviour.",
+     "options": [],
+     "answer": "put up with",
+     "marks": 1
+    },
+    {
+     "text": "Mr. Sharma ____ for England.",
+     "options": [],
+     "answer": "set off",
+     "marks": 1
+    },
+    {
+     "text": "He has ____ smoking because it proved harmful to his health.",
+     "options": [],
+     "answer": "given up",
+     "marks": 1
+    },
+    {
+     "text": "The poor man often had to ____ food.",
+     "options": [],
+     "answer": "go without",
+     "marks": 1
+    },
+    {
+     "text": "I shall try to ____ my expenses from the next month.",
+     "options": [],
+     "answer": "cut down",
+     "marks": 1
+    },
+    {
+     "text": "I could not ____ what he taught in the class.",
+     "options": [],
+     "answer": "make out",
+     "marks": 1
+    },
+    {
+     "text": "They have ____ on a journey round the world.",
+     "options": [],
+     "answer": "set out",
+     "marks": 1
+    },
+    {
+     "text": "The letter \"L\" ____ fifty.",
+     "options": [],
+     "answer": "stands for",
+     "marks": 1
+    },
+    {
+     "text": "The students of the school ____ their Headmaster.",
+     "options": [],
+     "answer": "stand by",
+     "marks": 1
+    },
+    {
+     "text": "The naughty boy ____ the dog ____ the beggars.",
+     "options": [],
+     "answer": "set ... on",
+     "marks": 1
+    },
+    {
+     "text": "The ruffians have ____ with my box.",
+     "options": [],
+     "answer": "made off",
+     "marks": 1
+    },
+    {
+     "text": "I shall ____ at the next bus stand.",
+     "options": [],
+     "answer": "get off",
+     "marks": 1
+    },
+    {
+     "text": "I am very glad to ____ your letter.",
+     "options": [],
+     "answer": "come by",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 184,
+   "lesson": "Group Verbs",
+   "label": "2.",
+   "instruction": "Supply group verbs for the quoted words in the following :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "He has ‘established’ a library in his own village.",
+     "options": [],
+     "answer": "He has set up a library in his own village.",
+     "marks": 1
+    },
+    {
+     "text": "The meeting was ‘postponed’ due to this attendance of the members.",
+     "options": [],
+     "answer": "The meeting was put off due to this attendance of the members.",
+     "marks": 1
+    },
+    {
+     "text": "He has ‘supported’ his friend in the meeting.",
+     "options": [],
+     "answer": "He has stood by his friend in the meeting.",
+     "marks": 1
+    },
+    {
+     "text": "No one can ‘tolerate’ such rudeness.",
+     "options": [],
+     "answer": "No one can put up with such rudeness.",
+     "marks": 1
+    },
+    {
+     "text": "You should ‘record’ what I am speaking.",
+     "options": [],
+     "answer": "You should take down what I am speaking.",
+     "marks": 1
+    },
+    {
+     "text": "How did you ‘get’ the money?",
+     "options": [],
+     "answer": "How did you come by the money?",
+     "marks": 1
+    },
+    {
+     "text": "He ‘regards’ me as his own brother.",
+     "options": [],
+     "answer": "He looks upon me as his own brother.",
+     "marks": 1
+    },
+    {
+     "text": "I pray to God that he may ‘recover’ soon.",
+     "options": [],
+     "answer": "I pray to God that he may come round soon.",
+     "marks": 1
+    },
+    {
+     "text": "He ‘visited’ my house on Monday last.",
+     "options": [],
+     "answer": "He called at my house on Monday last.",
+     "marks": 1
+    },
+    {
+     "text": "Do you know how this has ‘happened’?",
+     "options": [],
+     "answer": "Do you know how this has come about / turned up?",
+     "marks": 1
+    },
+    {
+     "text": "They ‘maintained’ the reputation of their institution.",
+     "options": [],
+     "answer": "They kept up the reputation of their institution.",
+     "marks": 1
+    },
+    {
+     "text": "I may ‘affect’ your health sooner or later.",
+     "options": [],
+     "answer": "I may tell upon your health sooner or later.",
+     "marks": 1
+    },
+    {
+     "text": "We have already ‘abolished’ this custom.",
+     "options": [],
+     "answer": "We have already done away with this custom.",
+     "marks": 1
+    },
+    {
+     "text": "The boy failed to ‘remember’ my name.",
+     "options": [],
+     "answer": "The boy failed to call up my name.",
+     "marks": 1
+    },
+    {
+     "text": "The girl ‘resembles’ her mother.",
+     "options": [],
+     "answer": "The girl takes after her mother.",
+     "marks": 1
+    },
+    {
+     "text": "Your suggestion ‘failed’ for want of money.",
+     "options": [],
+     "answer": "Your suggestion fell through for want of money.",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 185,
+   "lesson": "Group Verbs",
+   "label": "3.",
+   "instruction": "Use the following in your own sentences :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "Put up",
+     "options": [],
+     "answer": "Sample: They put up a notice on the board.",
+     "marks": 1
+    },
+    {
+     "text": "break in",
+     "options": [],
+     "answer": "Sample: A thief tried to break in last night.",
+     "marks": 1
+    },
+    {
+     "text": "give in",
+     "options": [],
+     "answer": "Sample: The enemy finally gave in.",
+     "marks": 1
+    },
+    {
+     "text": "call on",
+     "options": [],
+     "answer": "Sample: I will call on you tomorrow.",
+     "marks": 1
+    },
+    {
+     "text": "carry out",
+     "options": [],
+     "answer": "Sample: You must carry out my orders.",
+     "marks": 1
+    },
+    {
+     "text": "set upon",
+     "options": [],
+     "answer": "Sample: The robbers set upon the travelers.",
+     "marks": 1
+    },
+    {
+     "text": "make over",
+     "options": [],
+     "answer": "Sample: He made over the property to his son.",
+     "marks": 1
+    },
+    {
+     "text": "go through",
+     "options": [],
+     "answer": "Sample: I have gone through the book.",
+     "marks": 1
+    },
+    {
+     "text": "take after",
+     "options": [],
+     "answer": "Sample: The girl takes after her mother.",
+     "marks": 1
+    },
+    {
+     "text": "look down upon",
+     "options": [],
+     "answer": "Sample: Do not look down upon the poor.",
+     "marks": 1
+    },
+    {
+     "text": "burst into",
+     "options": [],
+     "answer": "Sample: She burst into tears.",
+     "marks": 1
+    },
+    {
+     "text": "put down",
+     "options": [],
+     "answer": "Sample: The rebellion was put down.",
+     "marks": 1
+    },
+    {
+     "text": "get to",
+     "options": [],
+     "answer": "Sample: When did you get to the station?",
+     "marks": 1
+    },
+    {
+     "text": "break in on",
+     "options": [],
+     "answer": "Sample: Don't break in on our conversation.",
+     "marks": 1
+    },
+    {
+     "text": "get about",
+     "options": [],
+     "answer": "Sample: The news soon got about.",
+     "marks": 1
+    },
+    {
+     "text": "get down",
+     "options": [],
+     "answer": "Sample: Please get down from the table.",
+     "marks": 1
+    },
+    {
+     "text": "get out",
+     "options": [],
+     "answer": "Sample: Get out of the room.",
+     "marks": 1
+    },
+    {
+     "text": "act on",
+     "options": [],
+     "answer": "Sample: He acted on my advice.",
+     "marks": 1
+    },
+    {
+     "text": "blow up",
+     "options": [],
+     "answer": "Sample: The bridge was blown up.",
+     "marks": 1
+    },
+    {
+     "text": "bear out",
+     "options": [],
+     "answer": "Sample: The evidence bears out his statement.",
+     "marks": 1
+    },
+    {
+     "text": "lay aside",
+     "options": [],
+     "answer": "Sample: Lay aside some money for the future.",
+     "marks": 1
+    },
+    {
+     "text": "speak to",
+     "options": [],
+     "answer": "Sample: I spoke to him about the matter.",
+     "marks": 1
+    },
+    {
+     "text": "speak of",
+     "options": [],
+     "answer": "Sample: There is no library to speak of in this town.",
+     "marks": 1
+    },
+    {
+     "text": "get in",
+     "options": [],
+     "answer": "Sample: He got in through the window.",
+     "marks": 1
+    },
+    {
+     "text": "keep up with",
+     "options": [],
+     "answer": "Sample: He cannot keep up with the class.",
+     "marks": 1
+    }
+   ]
+  }
+ ]
+}

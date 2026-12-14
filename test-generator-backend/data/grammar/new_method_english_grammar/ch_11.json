@@ -1,0 +1,517 @@
+{
+ "book": "new_method_english_grammar",
+ "book_title": "A New Method English Grammar (Class IX & X)",
+ "chapter_number": 11,
+ "chapter": "Voice",
+ "pages": [
+  186,
+  193
+ ],
+ "source_pdf": "99f182ee-English_A New Method English Grammar_Hindi_Class IX-X.pdf",
+ "exercises": [
+  {
+   "page": 186,
+   "lesson": "LESSON 1 Voice (वाच्य)",
+   "label": "",
+   "instruction": "Say, which are in the Active voice and which are in the Passive voice in the following :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "short_answer",
+   "difficulty": "easy",
+   "items": [
+    {
+     "text": "The dog was killed by a tiger.",
+     "options": [],
+     "answer": "Passive voice",
+     "marks": 1
+    },
+    {
+     "text": "He sent me a book.",
+     "options": [],
+     "answer": "Active voice",
+     "marks": 1
+    },
+    {
+     "text": "The boy is leading his brother.",
+     "options": [],
+     "answer": "Active voice",
+     "marks": 1
+    },
+    {
+     "text": "Sita was sent a book by her father.",
+     "options": [],
+     "answer": "Passive voice",
+     "marks": 1
+    },
+    {
+     "text": "Boys have been playing for three hours.",
+     "options": [],
+     "answer": "Active voice",
+     "marks": 1
+    },
+    {
+     "text": "Gopal has been sent to America.",
+     "options": [],
+     "answer": "Passive voice",
+     "marks": 1
+    },
+    {
+     "text": "Tea is sold in the market.",
+     "options": [],
+     "answer": "Passive voice",
+     "marks": 1
+    },
+    {
+     "text": "His orders were carried out.",
+     "options": [],
+     "answer": "Passive voice",
+     "marks": 1
+    },
+    {
+     "text": "A stone struck him on the head.",
+     "options": [],
+     "answer": "Active voice",
+     "marks": 1
+    },
+    {
+     "text": "Nothing will be gained by you.",
+     "options": [],
+     "answer": "Passive voice",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 190,
+   "lesson": "LESSON 1 Voice (वाच्य)",
+   "label": "",
+   "instruction": "Change the voice of the following (agent with ‘by’ should be expressed).",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "My father saw you and him.",
+     "options": [],
+     "answer": "You and he were seen by my father.",
+     "marks": 1
+    },
+    {
+     "text": "He asks us our names.",
+     "options": [],
+     "answer": "We are asked our names by him. / Our names are asked us by him.",
+     "marks": 1
+    },
+    {
+     "text": "The teacher is giving us books.",
+     "options": [],
+     "answer": "We are being given books by the teacher. / Books are being given us by the teacher.",
+     "marks": 1
+    },
+    {
+     "text": "He has seen the aeroplane in the sky.",
+     "options": [],
+     "answer": "The aeroplane has been seen in the sky by him.",
+     "marks": 1
+    },
+    {
+     "text": "He bought the baby a doll.",
+     "options": [],
+     "answer": "A doll was bought for the baby by him. / The baby was bought a doll by him.",
+     "marks": 1
+    },
+    {
+     "text": "I plucked you a flower.",
+     "options": [],
+     "answer": "A flower was plucked for you by me. / You were plucked a flower by me.",
+     "marks": 1
+    },
+    {
+     "text": "They built us a house.",
+     "options": [],
+     "answer": "A house was built for us by them. / We were built a house by them.",
+     "marks": 1
+    },
+    {
+     "text": "The hunter will have killed the tiger before he leaps.",
+     "options": [],
+     "answer": "The tiger will have been killed by the hunter before he leaps.",
+     "marks": 1
+    },
+    {
+     "text": "How will you teach them?",
+     "options": [],
+     "answer": "How will they be taught by you?",
+     "marks": 1
+    },
+    {
+     "text": "Have you seen the boy stealing my pen?",
+     "options": [],
+     "answer": "Has the boy been seen stealing my pen by you?",
+     "marks": 1
+    },
+    {
+     "text": "Is the boy singing a sweet song?",
+     "options": [],
+     "answer": "Is a sweet song being sung by the boy?",
+     "marks": 1
+    },
+    {
+     "text": "Does he sell fruits at a cheaper rate?",
+     "options": [],
+     "answer": "Are fruits sold at a cheaper rate by him?",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 190,
+   "lesson": "LESSON 1 Voice (वाच्य)",
+   "label": "",
+   "instruction": "Change the following into Active voice :",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "He was scolded by his father.",
+     "options": [],
+     "answer": "His father scolded him.",
+     "marks": 1
+    },
+    {
+     "text": "She has been beaten by the teacher.",
+     "options": [],
+     "answer": "The teacher has beaten her.",
+     "marks": 1
+    },
+    {
+     "text": "By whom will the horse be purchased?",
+     "options": [],
+     "answer": "Who will purchase the horse?",
+     "marks": 1
+    },
+    {
+     "text": "Can it be done by you to day?",
+     "options": [],
+     "answer": "Can you do it today?",
+     "marks": 1
+    },
+    {
+     "text": "A house was being built for us by them.",
+     "options": [],
+     "answer": "They were building a house for us.",
+     "marks": 1
+    },
+    {
+     "text": "The trees had been cut by them before we arrived.",
+     "options": [],
+     "answer": "They had cut the trees before we arrived.",
+     "marks": 1
+    },
+    {
+     "text": "They are being fed by wealthy people.",
+     "options": [],
+     "answer": "Wealthy people are feeding them.",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 192,
+   "lesson": "LESSON 2 Change of Voice (Imperative Sentences)",
+   "label": "(1)",
+   "instruction": "Turn the following into Passive voice (with a personal subject in the passive)",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "People will show the ‘tourists’ the zoo.",
+     "options": [],
+     "answer": "The tourists will be shown the zoo.",
+     "marks": 1
+    },
+    {
+     "text": "They have promised ‘us’ higher salaries.",
+     "options": [],
+     "answer": "We have been promised higher salaries.",
+     "marks": 1
+    },
+    {
+     "text": "Some one ordered the ‘students’ to stand up.",
+     "options": [],
+     "answer": "The students were ordered to stand up.",
+     "marks": 1
+    },
+    {
+     "text": "They asked ‘us’ many difficult questions.",
+     "options": [],
+     "answer": "We were asked many difficult questions.",
+     "marks": 1
+    },
+    {
+     "text": "Somebody will tell ‘you’ a good news.",
+     "options": [],
+     "answer": "You will be told a good news.",
+     "marks": 1
+    },
+    {
+     "text": "We have given ‘them’ some milk to drink.",
+     "options": [],
+     "answer": "They have been given some milk to drink.",
+     "marks": 1
+    },
+    {
+     "text": "We told the ‘boys’ where to sit.",
+     "options": [],
+     "answer": "The boys were told where to sit.",
+     "marks": 1
+    },
+    {
+     "text": "They are training the ‘students’ how to change the voice.",
+     "options": [],
+     "answer": "The students are being trained how to change the voice.",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 192,
+   "lesson": "LESSON 2 Change of Voice (Imperative Sentences)",
+   "label": "(2)",
+   "instruction": "Turn the following into Passive voice -",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "Some one has stolen my purse.",
+     "options": [],
+     "answer": "My purse has been stolen.",
+     "marks": 1
+    },
+    {
+     "text": "People say that there will be shortage of food grains in the country.",
+     "options": [],
+     "answer": "It is said that there will be shortage of food grains in the country.",
+     "marks": 1
+    },
+    {
+     "text": "We hope that now they will call off the strike.",
+     "options": [],
+     "answer": "It is hoped that the strike will now be called off.",
+     "marks": 1
+    },
+    {
+     "text": "You cannot deny that he tried his best to do.",
+     "options": [],
+     "answer": "It cannot be denied that he tried his best to do.",
+     "marks": 1
+    },
+    {
+     "text": "Somebody has already shut the door.",
+     "options": [],
+     "answer": "The door has already been shut.",
+     "marks": 1
+    },
+    {
+     "text": "One praises a student when he works hard.",
+     "options": [],
+     "answer": "A student is praised when he works hard.",
+     "marks": 1
+    },
+    {
+     "text": "Has somebody done all the work?",
+     "options": [],
+     "answer": "Has all the work been done?",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 192,
+   "lesson": "LESSON 2 Change of Voice (Imperative Sentences)",
+   "label": "(3)",
+   "instruction": "Turn the following into Passive voice.",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "They fought a hard fight.",
+     "options": [],
+     "answer": "A hard fight was fought by them.",
+     "marks": 1
+    },
+    {
+     "text": "One should keep one's promises.",
+     "options": [],
+     "answer": "Promises should be kept.",
+     "marks": 1
+    },
+    {
+     "text": "Give the order.",
+     "options": [],
+     "answer": "Let the order be given.",
+     "marks": 1
+    },
+    {
+     "text": "Do not insult the poor.",
+     "options": [],
+     "answer": "Let the poor not be insulted. / The poor should not be insulted.",
+     "marks": 1
+    },
+    {
+     "text": "They must listen to his words.",
+     "options": [],
+     "answer": "His words must be listened to.",
+     "marks": 1
+    },
+    {
+     "text": "He did the work honestly.",
+     "options": [],
+     "answer": "The work was honestly done by him.",
+     "marks": 1
+    },
+    {
+     "text": "We should do our works carefully.",
+     "options": [],
+     "answer": "Our works should be done carefully.",
+     "marks": 1
+    },
+    {
+     "text": "Circumstances will oblige us to do so.",
+     "options": [],
+     "answer": "We shall be obliged to do so by circumstances.",
+     "marks": 1
+    },
+    {
+     "text": "When did you see the boy?",
+     "options": [],
+     "answer": "When was the boy seen by you?",
+     "marks": 1
+    },
+    {
+     "text": "How can you send me to that place?",
+     "options": [],
+     "answer": "How can I be sent to that place by you?",
+     "marks": 1
+    },
+    {
+     "text": "Have you finished the work?",
+     "options": [],
+     "answer": "Has the work been finished by you?",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 193,
+   "lesson": "LESSON 3",
+   "label": "",
+   "instruction": "Change the voice in the following :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "The boy is preparing his lessons.",
+     "options": [],
+     "answer": "His lessons are being prepared by the boy.",
+     "marks": 1
+    },
+    {
+     "text": "They hear the news daily in the morning.",
+     "options": [],
+     "answer": "The news is heard daily in the morning by them.",
+     "marks": 1
+    },
+    {
+     "text": "The teacher praises his students.",
+     "options": [],
+     "answer": "His students are praised by the teacher.",
+     "marks": 1
+    },
+    {
+     "text": "His success surprises us.",
+     "options": [],
+     "answer": "We are surprised at his success.",
+     "marks": 1
+    },
+    {
+     "text": "Will you send for a doctor immediately?",
+     "options": [],
+     "answer": "Will a doctor be sent for immediately?",
+     "marks": 1
+    },
+    {
+     "text": "Did he abuse you in the public?",
+     "options": [],
+     "answer": "Were you abused in the public by him?",
+     "marks": 1
+    },
+    {
+     "text": "We should not laugh at others.",
+     "options": [],
+     "answer": "Others should not be laughed at by us.",
+     "marks": 1
+    },
+    {
+     "text": "We know him since 1950.",
+     "options": [],
+     "answer": "He is known to us since 1950.",
+     "marks": 1
+    },
+    {
+     "text": "It is time to call over the names.",
+     "options": [],
+     "answer": "It is time for the names to be called over.",
+     "marks": 1
+    },
+    {
+     "text": "You must work for success in the examination.",
+     "options": [],
+     "answer": "Success in the examination must be worked for by you.",
+     "marks": 1
+    },
+    {
+     "text": "It is time they brought the horses in.",
+     "options": [],
+     "answer": "It is time for the horses to be brought in.",
+     "marks": 1
+    },
+    {
+     "text": "A car ran over my little dog.",
+     "options": [],
+     "answer": "My little dog was run over by a car.",
+     "marks": 1
+    },
+    {
+     "text": "Nobody has made any mistake.",
+     "options": [],
+     "answer": "No mistake has been made by anybody.",
+     "marks": 1
+    },
+    {
+     "text": "Some one blew a whistle in the park.",
+     "options": [],
+     "answer": "A whistle was blown in the park.",
+     "marks": 1
+    },
+    {
+     "text": "The police ought to put you in prison.",
+     "options": [],
+     "answer": "You ought to be put in prison by the police.",
+     "marks": 1
+    }
+   ]
+  }
+ ]
+}

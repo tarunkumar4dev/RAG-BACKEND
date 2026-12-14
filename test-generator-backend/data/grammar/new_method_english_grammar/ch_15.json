@@ -1,0 +1,625 @@
+{
+ "book": "new_method_english_grammar",
+ "book_title": "A New Method English Grammar (Class IX & X)",
+ "chapter_number": 15,
+ "chapter": "Reported Speech",
+ "pages": [
+  242,
+  259
+ ],
+ "source_pdf": "99f182ee-English_A New Method English Grammar_Hindi_Class IX-X.pdf",
+ "exercises": [
+  {
+   "page": 249,
+   "lesson": "LESSON 1 Reported Speech",
+   "label": "1.",
+   "instruction": "Change the following from the Direct into the Indirect form of Speech:-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "The milkman said to him, “I have no milk today.”",
+     "options": [],
+     "answer": "The milkman told him that he had no milk that day.",
+     "marks": 1
+    },
+    {
+     "text": "The hunters said to the man, “You may go this way.”",
+     "options": [],
+     "answer": "The hunters told the man that he might go that way.",
+     "marks": 1
+    },
+    {
+     "text": "He said to you, “I was much surprised at your conduct.”",
+     "options": [],
+     "answer": "He told you that he had been much surprised at your conduct.",
+     "marks": 1
+    },
+    {
+     "text": "The man said to the boy, “I shall reward you for your honesty.”",
+     "options": [],
+     "answer": "The man told the boy that he would reward him for his honesty.",
+     "marks": 1
+    },
+    {
+     "text": "He said to his brother, “You can avail yourself of the opportunity.”",
+     "options": [],
+     "answer": "He told his brother that he could avail himself of the opportunity.",
+     "marks": 1
+    },
+    {
+     "text": "My friend said to me, “I have tried my best to secure good marks.”",
+     "options": [],
+     "answer": "My friend told me that he had tried his best to secure good marks.",
+     "marks": 1
+    },
+    {
+     "text": "The farmer said, “The rainis useful for the crops.”",
+     "options": [],
+     "answer": "The farmer said that the rain is useful for the crops.",
+     "marks": 1
+    },
+    {
+     "text": "People say, “Two and two is four.”",
+     "options": [],
+     "answer": "People say that two and two is four.",
+     "marks": 1
+    },
+    {
+     "text": "The teacher said to the boys, “The Himalayas are in the north of our country.”",
+     "options": [],
+     "answer": "The teacher told the boys that the Himalayas are in the north of their country.",
+     "marks": 1
+    },
+    {
+     "text": "Bharat said to Kaikyayi, “You have not done good to me.”",
+     "options": [],
+     "answer": "Bharat told Kaikyayi that she had not done good to him.",
+     "marks": 1
+    },
+    {
+     "text": "They said to me, “We have not been playing here for a long time.”",
+     "options": [],
+     "answer": "They told me that they had not been playing there for a long time.",
+     "marks": 1
+    },
+    {
+     "text": "She said to her brother, “I was waiting for you.”",
+     "options": [],
+     "answer": "She told her brother that she had been waiting for him.",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 249,
+   "lesson": "LESSON 1 Reported Speech",
+   "label": "2.",
+   "instruction": "Change the following into Direct form of Speech:-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "short_answer",
+   "difficulty": "hard",
+   "items": [
+    {
+     "text": "He said that he was very happy there.",
+     "options": [],
+     "answer": "He said, “I am very happy here.”",
+     "marks": 1
+    },
+    {
+     "text": "I told him that I had taught him before.",
+     "options": [],
+     "answer": "I said to him, “I taught you before.”",
+     "marks": 1
+    },
+    {
+     "text": "Hari told me that he had completed his task the previous day.",
+     "options": [],
+     "answer": "Hari said to me, “I completed my task yesterday.”",
+     "marks": 1
+    },
+    {
+     "text": "She told her father that she would be glad to do that thing.",
+     "options": [],
+     "answer": "She said to her father, “I shall be glad to do this thing.”",
+     "marks": 1
+    },
+    {
+     "text": "Mohan said that he was out of pocket those days.",
+     "options": [],
+     "answer": "Mohan said, “I am out of pocket these days.”",
+     "marks": 1
+    },
+    {
+     "text": "They told us that they had gone to Calcutta that day.",
+     "options": [],
+     "answer": "They said to us, “We went to Calcutta today.”",
+     "marks": 1
+    },
+    {
+     "text": "The boy told his friend that he would help him with money.",
+     "options": [],
+     "answer": "The boy said to his friend, “I will help you with money.”",
+     "marks": 1
+    },
+    {
+     "text": "The teacher said that days and nights are equal on the equator.",
+     "options": [],
+     "answer": "The teacher said, “Days and nights are equal on the equator.”",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 251,
+   "lesson": "LESSON 2 Conversion of Interrogative Sentences from Direct to Indirect form of Speech",
+   "label": "1.",
+   "instruction": "Turn into Indirect form of speech :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "He said tome, “How will you do this?”",
+     "options": [],
+     "answer": "He asked me how I would do that.",
+     "marks": 1
+    },
+    {
+     "text": "They said to her, “Who are you and what do you want of us?”",
+     "options": [],
+     "answer": "They asked her who she was and what she wanted of them.",
+     "marks": 1
+    },
+    {
+     "text": "She said to her brother, “When will you return from the market?”",
+     "options": [],
+     "answer": "She asked her brother when he would return from the market.",
+     "marks": 1
+    },
+    {
+     "text": "The teacher said to the boys, “Who has broken the chair?”",
+     "options": [],
+     "answer": "The teacher asked the boys who had broken the chair.",
+     "marks": 1
+    },
+    {
+     "text": "They said to us, “Why did you make a noise in the class?”",
+     "options": [],
+     "answer": "They asked us why we had made a noise in the class.",
+     "marks": 1
+    },
+    {
+     "text": "The teacher said to the boy, “Do you take exercise regularly?”",
+     "options": [],
+     "answer": "The teacher asked the boy if he took exercise regularly.",
+     "marks": 1
+    },
+    {
+     "text": "“Why don’t you labour hard?” asked the doctor.",
+     "options": [],
+     "answer": "The doctor asked why I didn't labour hard.",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 251,
+   "lesson": "LESSON 2 Conversion of Interrogative Sentences from Direct to Indirect form of Speech",
+   "label": "2.",
+   "instruction": "Turn into Direct form of Speech :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "short_answer",
+   "difficulty": "hard",
+   "items": [
+    {
+     "text": "Hari asked me how I did the work.",
+     "options": [],
+     "answer": "Hari said to me, “How do you do the work?”",
+     "marks": 1
+    },
+    {
+     "text": "She enquired of me when I would meet her.",
+     "options": [],
+     "answer": "She said to me, “When will you meet me?”",
+     "marks": 1
+    },
+    {
+     "text": "They asked the man if he was going to London.",
+     "options": [],
+     "answer": "They said to the man, “Are you going to London?”",
+     "marks": 1
+    },
+    {
+     "text": "The boy enquired of me if I had taken his books.",
+     "options": [],
+     "answer": "The boy said to me, “Have you taken my books?”",
+     "marks": 1
+    },
+    {
+     "text": "You asked me whether I had been playing there for a long time.",
+     "options": [],
+     "answer": "You said to me, “Have you been playing here for a long time?”",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 253,
+   "lesson": "Changes of Commands and Requests",
+   "label": "1.",
+   "instruction": "Change the following into Indirect form of speech :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "I said to the boy, \"Go out of the class at once.\"",
+     "options": [],
+     "answer": "I ordered the boy to go out of the class at once.",
+     "marks": 1
+    },
+    {
+     "text": "The teacher said to the boy, \"Let me see your exercise book.\"",
+     "options": [],
+     "answer": "The teacher asked the boy to let him see his exercise book.",
+     "marks": 1
+    },
+    {
+     "text": "He said to me, \"Wait here till I return.\"",
+     "options": [],
+     "answer": "He told me to wait there till he returned.",
+     "marks": 1
+    },
+    {
+     "text": "The father said to his sons, \"Never tell a lie.\"",
+     "options": [],
+     "answer": "The father advised his sons never to tell a lie.",
+     "marks": 1
+    },
+    {
+     "text": "The boy said to the teacher, \"Pardon me, Sir.\"",
+     "options": [],
+     "answer": "The boy respectfully begged the teacher to pardon him.",
+     "marks": 1
+    },
+    {
+     "text": "They said to the students, \"Labour hard if you want to succeed in the examination.\"",
+     "options": [],
+     "answer": "They advised the students to labour hard if they wanted to succeed in the examination.",
+     "marks": 1
+    },
+    {
+     "text": "The teacher said to the boy, \"Obey your elders.\"",
+     "options": [],
+     "answer": "The teacher advised the boy to obey his elders.",
+     "marks": 1
+    },
+    {
+     "text": "He said, \"Boys, stand upon the bench.\"",
+     "options": [],
+     "answer": "He ordered the boys to stand upon the bench.",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 254,
+   "lesson": "Changes of Commands and Requests",
+   "label": "",
+   "instruction": "Turn into Direct form of Speech :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "He told me to go home.",
+     "options": [],
+     "answer": "He said to me, \"Go home.\"",
+     "marks": 1
+    },
+    {
+     "text": "I requested him to lend me his book.",
+     "options": [],
+     "answer": "I said to him, \"Please lend me your book.\"",
+     "marks": 1
+    },
+    {
+     "text": "She requested us to dine with her.",
+     "options": [],
+     "answer": "She said to us, \"Please dine with me.\"",
+     "marks": 1
+    },
+    {
+     "text": "The mother told her daughter not to loiter inthe street.",
+     "options": [],
+     "answer": "The mother said to her daughter, \"Don't loiter in the street.\"",
+     "marks": 1
+    },
+    {
+     "text": "The teacher told the boys not to join bad society.",
+     "options": [],
+     "answer": "The teacher said to the boys, \"Don't join bad society.\"",
+     "marks": 1
+    },
+    {
+     "text": "We requested him to let us do our work.",
+     "options": [],
+     "answer": "We said to him, \"Please let us do our work.\"",
+     "marks": 1
+    },
+    {
+     "text": "The father told his sons to be quiet andlisten to him.",
+     "options": [],
+     "answer": "The father said to his sons, \"Be quiet and listen to me.\"",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 255,
+   "lesson": "Conversion of Exclamations and wishes",
+   "label": "",
+   "instruction": "Turn the following inti Indirect form of speech :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "He said, \"May you live long!\"",
+     "options": [],
+     "answer": "He wished that I might live long.",
+     "marks": 1
+    },
+    {
+     "text": "We said, \"Long live our Prime Minister!\"",
+     "options": [],
+     "answer": "We prayed that our Prime Minister might live long.",
+     "marks": 1
+    },
+    {
+     "text": "They said to the bride, \"May you lead a happy life!\"",
+     "options": [],
+     "answer": "They wished the bride that she might lead a happy life.",
+     "marks": 1
+    },
+    {
+     "text": "He said, \"Oh! I am ruined\".",
+     "options": [],
+     "answer": "He exclaimed with sorrow that he was ruined.",
+     "marks": 1
+    },
+    {
+     "text": "You said, \"What a fool he is!\"",
+     "options": [],
+     "answer": "You exclaimed that he was a great fool.",
+     "marks": 1
+    },
+    {
+     "text": "She said, \"How clever you are!\"",
+     "options": [],
+     "answer": "She told me that I was very clever.",
+     "marks": 1
+    },
+    {
+     "text": "\"Goodbye! father\" said Hari, as he got into the train.",
+     "options": [],
+     "answer": "Hari bade his father goodbye as he got into the train.",
+     "marks": 1
+    },
+    {
+     "text": "He said, \"God! help me in this misfortune\".",
+     "options": [],
+     "answer": "He prayed to God to help him in that misfortune.",
+     "marks": 1
+    },
+    {
+     "text": "He said, \"Good Heaven! how strongly he has done this!\"",
+     "options": [],
+     "answer": "He exclaimed with surprise that he had done that very strongly.",
+     "marks": 1
+    },
+    {
+     "text": "He said, \"Good morning, my friends!\"",
+     "options": [],
+     "answer": "He wished his friends good morning.",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 256,
+   "lesson": "Change of Reported speech beginning with 'Let'",
+   "label": "",
+   "instruction": "Turn the following into Indirect form of speech :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "Socrates said to his disciples, \"Let me die in peace.\"",
+     "options": [],
+     "answer": "Socrates requested his disciples to let him die in peace.",
+     "marks": 1
+    },
+    {
+     "text": "Sunil said to his servant, \"Let the man come in.\"",
+     "options": [],
+     "answer": "Sunil ordered his servant to let the man come in.",
+     "marks": 1
+    },
+    {
+     "text": "The guests said to me, \"Let us go for a walk today.\"",
+     "options": [],
+     "answer": "The guests proposed to me that we should go for a walk that day.",
+     "marks": 1
+    },
+    {
+     "text": "The teacher said, \"Let there be a circle.\"",
+     "options": [],
+     "answer": "The teacher suggested that there should be a circle.",
+     "marks": 1
+    },
+    {
+     "text": "Ashoka said, \"Let us ring the bells.\"",
+     "options": [],
+     "answer": "Ashoka proposed that they should ring the bells.",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 259,
+   "lesson": "Reported Speech",
+   "label": "1.",
+   "instruction": "Put the following into Reported speech introducing them with verbs in the past tense :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "short_answer",
+   "difficulty": "medium",
+   "items": [
+    {
+     "text": "Where shall I see you tomorrow?",
+     "options": [],
+     "answer": "He asked where he should see me the next day.",
+     "marks": 1
+    },
+    {
+     "text": "Will you call in a doctor at once?",
+     "options": [],
+     "answer": "He asked if I would call in a doctor at once.",
+     "marks": 1
+    },
+    {
+     "text": "Let us think once more.",
+     "options": [],
+     "answer": "He proposed that they should think once more.",
+     "marks": 1
+    },
+    {
+     "text": "How far is Bombay from here?",
+     "options": [],
+     "answer": "He asked how far Bombay was from there.",
+     "marks": 1
+    },
+    {
+     "text": "When will you return my book?",
+     "options": [],
+     "answer": "He asked when I would return his book.",
+     "marks": 1
+    },
+    {
+     "text": "What a charming scenery this is!",
+     "options": [],
+     "answer": "He exclaimed that it was a very charming scenery.",
+     "marks": 1
+    },
+    {
+     "text": "May God grant you a long life.",
+     "options": [],
+     "answer": "He prayed that God might grant me a long life.",
+     "marks": 1
+    },
+    {
+     "text": "How wonderful it is !",
+     "options": [],
+     "answer": "He exclaimed that it was very wonderful.",
+     "marks": 1
+    },
+    {
+     "text": "Don't wait any longer for them.",
+     "options": [],
+     "answer": "He told me not to wait any longer for them.",
+     "marks": 1
+    }
+   ]
+  },
+  {
+   "page": 259,
+   "lesson": "Reported Speech",
+   "label": "2.",
+   "instruction": "Change the mode of speech in the following (from Direct to Indirect and vice versa) :-",
+   "kind": "items",
+   "source": "exercise",
+   "question_type": "short_answer",
+   "difficulty": "hard",
+   "items": [
+    {
+     "text": "She said, \"Raja can you tell me where Rani lives?\"",
+     "options": [],
+     "answer": "She asked Raja if he could tell her where Rani lived.",
+     "marks": 1
+    },
+    {
+     "text": "\"Go home, boy\", said the teacher.",
+     "options": [],
+     "answer": "The teacher ordered the boy to go home.",
+     "marks": 1
+    },
+    {
+     "text": "\"Yes, I have broken the cups,\" admitted the maid.",
+     "options": [],
+     "answer": "The maid admitted that she had broken the cups.",
+     "marks": 1
+    },
+    {
+     "text": "\"Shall I call the doctor?\" he asked.",
+     "options": [],
+     "answer": "He enquired if he should call the doctor.",
+     "marks": 1
+    },
+    {
+     "text": "They said, \"What is the matter?\"",
+     "options": [],
+     "answer": "They asked what the matter was.",
+     "marks": 1
+    },
+    {
+     "text": "He said he would help me.",
+     "options": [],
+     "answer": "He said, \"I will help you.\"",
+     "marks": 1
+    },
+    {
+     "text": "The teacher asked her not to come in.",
+     "options": [],
+     "answer": "The teacher said to her, \"Don't come in.\"",
+     "marks": 1
+    },
+    {
+     "text": "She told me that tshe had returned only last week.",
+     "options": [],
+     "answer": "She said to me, \"I returned only last week.\"",
+     "marks": 1
+    },
+    {
+     "text": "\"Good morning\" he said; \"how are you John?\"",
+     "options": [],
+     "answer": "He wished John good morning and asked him how he was.",
+     "marks": 1
+    },
+    {
+     "text": "\"On Tuesday\", father promised; \"I shall take the children to the zoo.\"",
+     "options": [],
+     "answer": "Father promised that on Tuesday he would take the children to the zoo.",
+     "marks": 1
+    },
+    {
+     "text": "\"Pardon me, dear master\", said the servant. \"I will obey your orders.\"",
+     "options": [],
+     "answer": "The servant begged his master to pardon him and said that he would obey his orders.",
+     "marks": 1
+    }
+   ]
+  }
+ ]
+}

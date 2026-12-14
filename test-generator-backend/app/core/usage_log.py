@@ -62,7 +62,8 @@ def usage_from_response(model: str, response) -> dict:
 
 
 def log_usage(feature: str, user_id: Optional[str], usage: dict, outcome: str = "ok",
-              est_cost_usd: Optional[float] = None, institute_id: Optional[str] = None) -> dict:
+              est_cost_usd: Optional[float] = None, institute_id: Optional[str] = None,
+              request_id: Optional[str] = None) -> dict:
     rec = {
         "feature": feature,
         "institute_id": institute_id if institute_id is not None else institute_for(user_id),
@@ -75,7 +76,25 @@ def log_usage(feature: str, user_id: Optional[str], usage: dict, outcome: str = 
         "models": usage.get("models") or {},
     }
     logger.info("AI_USAGE %s", json.dumps(rec, separators=(",", ":")))
+    _persist_event(rec, request_id, int(usage.get("extra_attempts", 0) or 0))
     return rec
+
+
+def _persist_event(rec: dict, request_id: Optional[str], extra_attempts: int) -> None:
+    """Durable copy of the usage line in public.ai_events (migration 44).
+    Best-effort: telemetry must NEVER break the paid call's response (same rule as institute_for)."""
+    try:
+        from app.core.database import get_supabase_admin
+        get_supabase_admin().table("ai_events").insert({
+            "feature": rec["feature"], "outcome": rec["outcome"],
+            "user_id": rec["user_id"], "institute_id": rec["institute_id"],
+            "request_id": request_id,
+            "calls": rec["calls"], "input_tokens": rec["input_tokens"],
+            "output_tokens": rec["output_tokens"], "extra_attempts": extra_attempts,
+            "est_cost_usd": rec["est_cost_usd"], "models": rec["models"],
+        }).execute()
+    except Exception as e:  # noqa: BLE001
+        logger.warning("ai_events insert skipped: %s", type(e).__name__)
 
 
 def clear_cache() -> None:
