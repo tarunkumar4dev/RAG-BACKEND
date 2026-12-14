@@ -32,13 +32,17 @@ import io
 import os
 import re
 import base64
+import hashlib
 import logging
+import threading
+from concurrent.futures import ThreadPoolExecutor
 from typing import List, Optional
 from datetime import date, datetime, timedelta, timezone
 from urllib.request import urlopen, Request
 from urllib.error import URLError, HTTPError
 
 from xml.sax.saxutils import escape as _xml_escape
+from app.core.cache import MemoryTTLCache
 from app.services.math_spans import MATH_SPAN, unwrap_math
 from app.services.accountancy_parser import build_question_segments, infer_table_meta
 from app.services.assignment_export import (
@@ -63,6 +67,7 @@ from app.services.pdf_branding import apply_docx_watermark
 _DEVANAGARI_FONT_REGISTERED = False
 _DEVANAGARI_FONT = "NotoSansDevanagari"
 _DEVANAGARI_FONT_BOLD = "NotoSansDevanagari-Bold"
+_FONT_REG_LOCK = threading.Lock()
 
 _DEVA = "ऀ-ॿ꣠-ꣿ᳐-᳿"
 _DEVANAGARI_RE = re.compile(f"[{_DEVA}]")
@@ -82,23 +87,26 @@ def _register_devanagari_fonts():
     global _DEVANAGARI_FONT_REGISTERED
     if _DEVANAGARI_FONT_REGISTERED:
         return
-    _DEVANAGARI_FONT_REGISTERED = True
-    try:
-        from reportlab.pdfbase import pdfmetrics
-        from reportlab.pdfbase.ttfonts import TTFont
-        fonts_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "fonts")
-        reg = os.path.join(fonts_dir, "NotoSansDevanagari-Regular.ttf")
-        bold = os.path.join(fonts_dir, "NotoSansDevanagari-Bold.ttf")
-        if os.path.exists(reg):
-            pdfmetrics.registerFont(TTFont(_DEVANAGARI_FONT, reg))
-        if os.path.exists(bold):
-            pdfmetrics.registerFont(TTFont(_DEVANAGARI_FONT_BOLD, bold))
-        if os.path.exists(reg) and os.path.exists(bold):
-            # <b> around Hindi (bold headings, answer keys) picks the bold face instead of failing over to regular
-            pdfmetrics.registerFontFamily(_DEVANAGARI_FONT, normal=_DEVANAGARI_FONT, bold=_DEVANAGARI_FONT_BOLD,
-                                          italic=_DEVANAGARI_FONT, boldItalic=_DEVANAGARI_FONT_BOLD)
-    except Exception as e:
-        logging.getLogger(__name__).warning(f"Could not register Devanagari fonts: {e}")
+    with _FONT_REG_LOCK:
+        if _DEVANAGARI_FONT_REGISTERED:
+            return
+        try:
+            from reportlab.pdfbase import pdfmetrics
+            from reportlab.pdfbase.ttfonts import TTFont
+            fonts_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "fonts")
+            reg = os.path.join(fonts_dir, "NotoSansDevanagari-Regular.ttf")
+            bold = os.path.join(fonts_dir, "NotoSansDevanagari-Bold.ttf")
+            if os.path.exists(reg):
+                pdfmetrics.registerFont(TTFont(_DEVANAGARI_FONT, reg))
+            if os.path.exists(bold):
+                pdfmetrics.registerFont(TTFont(_DEVANAGARI_FONT_BOLD, bold))
+            if os.path.exists(reg) and os.path.exists(bold):
+                # <b> around Hindi (bold headings, answer keys) picks the bold face instead of failing over to regular
+                pdfmetrics.registerFontFamily(_DEVANAGARI_FONT, normal=_DEVANAGARI_FONT, bold=_DEVANAGARI_FONT_BOLD,
+                                              italic=_DEVANAGARI_FONT, boldItalic=_DEVANAGARI_FONT_BOLD)
+        except Exception as e:
+            logging.getLogger(__name__).warning(f"Could not register Devanagari fonts: {e}")
+        _DEVANAGARI_FONT_REGISTERED = True
 
 
 def _wrap_devanagari(text: str, bold: bool = False) -> str:
@@ -1085,22 +1093,61 @@ def _get_question_table(q: dict) -> Optional[dict]:
     return qt
 
 
-def _fetch_image_bytes(url: str, timeout: int = 8) -> Optional[bytes]:
+_IMAGE_CACHE = MemoryTTLCache(max_size=256)
+_IMAGE_CACHE_TTL_S = 300
+_MAX_IMAGE_BYTES = 5 * 1024 * 1024
+_IMAGE_MISS = b"__MISS__"
+
+
+def _fetch_image_bytes(url: str, timeout: float = 4.0) -> Optional[bytes]:
     if not url or not url.startswith(("http://", "https://")):
         return None
+    cache_key = "img:" + hashlib.sha256(url.encode("utf-8")).hexdigest()
+    cached = _IMAGE_CACHE.get(cache_key)
+    if cached is not None:
+        return None if cached == _IMAGE_MISS else cached
     try:
         req = Request(url, headers={"User-Agent": "A4AI-ExportService/1.0"})
         with urlopen(req, timeout=timeout) as resp:
             if resp.status != 200:
                 logger.warning(f"Image fetch returned {resp.status} for {url}")
+                _IMAGE_CACHE.set(cache_key, _IMAGE_MISS, ttl=30)
                 return None
-            return resp.read()
+            raw = resp.read(_MAX_IMAGE_BYTES + 1)
+            if len(raw) > _MAX_IMAGE_BYTES:
+                logger.warning(f"Image exceeds max size for {url}")
+                _IMAGE_CACHE.set(cache_key, _IMAGE_MISS, ttl=60)
+                return None
+            _IMAGE_CACHE.set(cache_key, raw, ttl=_IMAGE_CACHE_TTL_S)
+            return raw
     except (URLError, HTTPError, TimeoutError) as e:
         logger.warning(f"Failed to fetch image {url}: {e}")
+        _IMAGE_CACHE.set(cache_key, _IMAGE_MISS, ttl=20)
         return None
     except Exception as e:
         logger.warning(f"Unexpected error fetching image {url}: {e}")
         return None
+
+
+def prefetch_question_images(questions: list, max_workers: int = 4) -> None:
+    """Warm `_IMAGE_CACHE` concurrently for all unique remote diagram URLs before PDF layout runs."""
+    urls = []
+    seen = set()
+    for q in questions or []:
+        if not isinstance(q, dict):
+            continue
+        url = _get_image_url(q)
+        if url and url.startswith(("http://", "https://")) and url not in seen:
+            cache_key = "img:" + hashlib.sha256(url.encode("utf-8")).hexdigest()
+            if _IMAGE_CACHE.get(cache_key) is None:
+                seen.add(url)
+                urls.append(url)
+    if len(urls) <= 1:
+        for u in urls:
+            _fetch_image_bytes(u)
+        return
+    with ThreadPoolExecutor(max_workers=min(max_workers, len(urls)), thread_name_prefix="a4ai-img") as pool:
+        list(pool.map(_fetch_image_bytes, urls))
 
 
 def _render_manual_question_image_pdf(image_url: str, W: float, max_h_cm: float = 8.0):
@@ -5851,6 +5898,14 @@ def _register_accountancy_fonts():
     global _ACCOUNTANCY_FONTS_REGISTERED, _ACCOUNTANCY_FONT_BODY, _ACCOUNTANCY_FONT_BOLD, _ACCOUNTANCY_HAS_TT
     if _ACCOUNTANCY_FONTS_REGISTERED:
         return _ACCOUNTANCY_FONT_BODY, _ACCOUNTANCY_FONT_BOLD, _ACCOUNTANCY_HAS_TT
+    with _FONT_REG_LOCK:
+        if _ACCOUNTANCY_FONTS_REGISTERED:
+            return _ACCOUNTANCY_FONT_BODY, _ACCOUNTANCY_FONT_BOLD, _ACCOUNTANCY_HAS_TT
+        return _register_accountancy_fonts_locked()
+
+
+def _register_accountancy_fonts_locked():
+    global _ACCOUNTANCY_FONTS_REGISTERED, _ACCOUNTANCY_FONT_BODY, _ACCOUNTANCY_FONT_BOLD, _ACCOUNTANCY_HAS_TT
 
     import os
     from reportlab.pdfbase import pdfmetrics

@@ -8,15 +8,21 @@ answer keys) gets the same watermark without touching each generator:
 Both are drawn semi-transparent over the content so table backgrounds can't hide them.
 """
 import base64
+import hashlib
 import io
 import logging
 import math
 import os
 import re
+import threading
 from typing import Optional
 from xml.sax.saxutils import escape as _xml_escape
 
+from app.core.cache import MemoryTTLCache
+
 logger = logging.getLogger(__name__)
+_LOGO_FADE_CACHE = MemoryTTLCache(max_size=128)
+_PYMUPDF_LOCK = threading.Lock()
 
 MAX_WATERMARK_TEXT_LEN = 60
 MAX_WATERMARK_IMAGE_BYTES = 2 * 1024 * 1024  # 2 MB
@@ -50,7 +56,11 @@ def _decode_logo(logo_base64: Optional[str]) -> Optional[bytes]:
 
 
 def _faded_png(img_bytes: bytes, opacity: float) -> Optional[bytes]:
-    """Returns the logo as a PNG whose alpha is scaled to `opacity` (a true watermark tint)."""
+    """Returns the logo as a PNG whose alpha is scaled to `opacity` (cached by hash+opacity)."""
+    cache_key = f"logo:{hashlib.sha256(img_bytes).hexdigest()}:{round(float(opacity), 3)}"
+    cached = _LOGO_FADE_CACHE.get(cache_key)
+    if cached is not None:
+        return cached
     try:
         from PIL import Image
 
@@ -60,7 +70,9 @@ def _faded_png(img_bytes: bytes, opacity: float) -> Optional[bytes]:
         img.putalpha(alpha)
         out = io.BytesIO()
         img.save(out, format="PNG")
-        return out.getvalue()
+        png_bytes = out.getvalue()
+        _LOGO_FADE_CACHE.set(cache_key, png_bytes, ttl=600)
+        return png_bytes
     except Exception as e:
         logger.warning(f"Could not prepare logo watermark: {e}")
         return None
@@ -86,6 +98,7 @@ def apply_pdf_watermark(
     logo_base64: Optional[str] = None,
     text_opacity: float = 0.08,
     logo_opacity: float = 0.08,
+    fast: bool = False,
 ) -> bytes:
     """Stamps the watermark on every page. Returns the original bytes if anything goes wrong."""
     text = clean_watermark_text(text)
@@ -102,26 +115,27 @@ def apply_pdf_watermark(
         import fitz as pymupdf  # type: ignore
 
     try:
-        doc = pymupdf.open(stream=pdf_bytes, filetype="pdf")
-        font = _select_watermark_font(pymupdf, text) if text else None
-        for page in doc:
-            r = page.rect
-            cx, cy = r.width / 2, r.height / 2
-            if logo_png:
-                side = min(r.width, r.height) * 0.55
-                box = pymupdf.Rect(cx - side / 2, cy - side / 2, cx + side / 2, cy + side / 2)
-                page.insert_image(box, stream=logo_png, keep_proportion=True, overlay=True)
-            if text and font is not None:
-                # Fit the text along ~75% of the page diagonal, capped at a readable size.
-                diag = math.hypot(r.width, r.height)
-                width_at_1 = font.text_length(text, fontsize=1) or 1
-                size = max(18, min(84, diag * 0.75 / width_at_1))
-                tw = pymupdf.TextWriter(r, opacity=text_opacity, color=(0.25, 0.25, 0.3))
-                tw.append((cx - width_at_1 * size / 2, cy + size / 3), text, font=font, fontsize=size)
-                angle = math.degrees(math.atan2(r.height, r.width))
-                tw.write_text(page, morph=(pymupdf.Point(cx, cy), pymupdf.Matrix(angle)), overlay=True)
-        out = doc.tobytes(garbage=3, deflate=True)
-        doc.close()
+        with _PYMUPDF_LOCK:
+            doc = pymupdf.open(stream=pdf_bytes, filetype="pdf")
+            font = _select_watermark_font(pymupdf, text) if text else None
+            for page in doc:
+                r = page.rect
+                cx, cy = r.width / 2, r.height / 2
+                if logo_png:
+                    side = min(r.width, r.height) * 0.55
+                    box = pymupdf.Rect(cx - side / 2, cy - side / 2, cx + side / 2, cy + side / 2)
+                    page.insert_image(box, stream=logo_png, keep_proportion=True, overlay=True)
+                if text and font is not None:
+                    # Fit the text along ~75% of the page diagonal, capped at a readable size.
+                    diag = math.hypot(r.width, r.height)
+                    width_at_1 = font.text_length(text, fontsize=1) or 1
+                    size = max(18, min(84, diag * 0.75 / width_at_1))
+                    tw = pymupdf.TextWriter(r, opacity=text_opacity, color=(0.25, 0.25, 0.3))
+                    tw.append((cx - width_at_1 * size / 2, cy + size / 3), text, font=font, fontsize=size)
+                    angle = math.degrees(math.atan2(r.height, r.width))
+                    tw.write_text(page, morph=(pymupdf.Point(cx, cy), pymupdf.Matrix(angle)), overlay=True)
+            out = doc.tobytes(garbage=1 if fast else 3, deflate=True)
+            doc.close()
         return out
     except Exception as e:
         logger.warning(f"Watermark failed, returning unwatermarked PDF: {e}")
