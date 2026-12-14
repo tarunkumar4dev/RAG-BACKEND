@@ -798,7 +798,8 @@ def _convert_matrix_brackets(text: str, use_tags: bool = False) -> str:
 
 SYMBOL_MAP = {
     r'\times': '×', r'\div': '÷', r'\pm': '±', r'\mp': '∓', r'\cdot': '·',
-    r'\leq': '≤', r'\geq': '≥', r'\neq': '≠', r'\approx': '≈',
+    r'\leq': '≤', r'\le': '≤', r'\geq': '≥', r'\ge': '≥',
+    r'\neq': '≠', r'\ne': '≠', r'\approx': '≈', r'\cong': '≅', r'\simeq': '≃',
     r'\equiv': '≡', r'\sim': '~', r'\propto': '∝',
     r'\infty': '∞', r'\therefore': '∴', r'\because': '∵',
     r'\cup': '∪', r'\cap': '∩', r'\subset': '⊂', r'\supset': '⊃',
@@ -815,13 +816,31 @@ SYMBOL_MAP = {
     r'\Gamma': 'Γ', r'\Delta': 'Δ', r'\Theta': 'Θ', r'\Lambda': 'Λ',
     r'\Sigma': 'Σ', r'\Phi': 'Φ', r'\Psi': 'Ψ', r'\Omega': 'Ω',
     r'\degree': '°', r'\circ': '°', r'\nabla': '∇',
-    r'\triangle': '△', r'\angle': '∠', r'\partial': '∂', r'\ell': 'ℓ',
+    # Triangle: ∆ (U+2206) is in the embedded Symbol font; △ (U+25B3) is NOT, so PDFs printed a tofu/box.
+    # _MATH_TOFU_NORMALIZE below also rewrites any stray U+25B3 to U+2206.
+    r'\triangle': '∆', r'\angle': '∠', r'\partial': '∂', r'\ell': 'ℓ',
+    # Geometry CBSE commonly asks: without these mappings the literal commands leaked into the PDF.
+    # ⊥ (U+22A5) is in Symbol; ∥ (U+2225) is NOT, so parallel falls back to "||" (readable, no tofu).
+    r'\parallel': '||', r'\nparallel': '∦',
+    r'\perp': '⊥',
+    r'\mid': '|', r'\nmid': '∤',
+    r'\ldots': '...', r'\cdots': '...', r'\dots': '...',
     r'\sum': 'Σ', r'\prod': 'Π', r'\int': '∫',
     r'\left': '', r'\right': '',
     r'\bigl': '', r'\bigr': '',
     r'\langle': '⟨', r'\rangle': '⟩',
     r'\lfloor': '⌊', r'\rfloor': '⌋', r'\lceil': '⌈', r'\rceil': '⌉',
     r'\setminus': ' \\ ',
+}
+
+# Characters that are not in the embedded Symbol font and so would print as a box in the PDF; mapped to the
+# closest char that IS in Symbol. Model-emitted (not via \command) → applied in _process_latex after SYMBOL_MAP.
+_MATH_TOFU_NORMALIZE = {
+    '△': '∆',  # △ (triangle) → ∆ (increment: same shape, in Symbol font)
+    '▲': '∆',  # ▲ filled triangle → ∆ (same shape)
+    '∥': '||',       # ∥ (parallel) → "||" (not in Symbol)
+    '‖': '||',       # ‖ (double vertical) → "||"
+    '⨯': '×',        # ⨯ (vector cross) → × (Symbol ok)
 }
 
 TRIG_FUNCS = {
@@ -863,13 +882,17 @@ def _process_latex(text: str, use_tags: bool = False) -> str:
     result = re.sub(r'\\(?:text|mathrm|mathbf|textbf|textit|mathit)\{([^}]*)\}', r'\1', result)
     result = re.sub(r'\\(?:overline|underline|bar|hat|tilde|vec)\{([^}]*)\}', r'\1', result)
 
+    # \dfrac / \tfrac behave the same as \frac in text output. Handle them first so later steps see \frac uniformly.
+    result = re.sub(r'\\(?:dfrac|tfrac)(\s*\{)', r'\\frac\1', result)
     for _ in range(3):
         result = re.sub(r'\\frac\{([^{}]*)\}\{([^{}]*)\}', r'(\1/\2)', result)
     for _ in range(3):
-        result = re.sub(r'(?<![a-zA-Z])frac\{([^{}]*)\}\{([^{}]*)\}', r'(\1/\2)', result)
+        result = re.sub(r'(?<![a-zA-Z])(?:d|t)?frac\{([^{}]*)\}\{([^{}]*)\}', r'(\1/\2)', result)
 
     result = re.sub(r'\\sqrt\[([^]]*)\]\{([^}]*)\}', r'\1√(\2)', result)
     result = re.sub(r'\\sqrt\{([^}]*)\}', r'√(\1)', result)
+    # \sqrt without braces, e.g. "\sqrt 5" or "\sqrt5" → "√5" (the model sometimes drops the braces)
+    result = re.sub(r'\\sqrt\s*(\d+(?:\.\d+)?|[a-zA-Z])', r'√\1', result)
 
     result = re.sub(r'\\binom\{([^}]*)\}\{([^}]*)\}', r'C(\1,\2)', result)
 
@@ -877,6 +900,12 @@ def _process_latex(text: str, use_tags: bool = False) -> str:
         result = result.replace(latex, symbol)
     for latex, func in sorted(TRIG_FUNCS.items(), key=lambda x: -len(x[0])):
         result = result.replace(latex, func)
+
+    # Normalise glyphs that would print as a tofu/box in the PDF's Symbol font (e.g. the model directly emitted
+    # △ instead of \triangle). After this, every char ReportLab writes is one Symbol or Helvetica can draw.
+    for src, dst in _MATH_TOFU_NORMALIZE.items():
+        if src in result:
+            result = result.replace(src, dst)
 
     for cmd, replacement in BARE_COMMANDS.items():
         result = re.sub(rf'(?<![a-zA-Z\\]){cmd}\{{([^}}]*)\}}', r'\1', result)
