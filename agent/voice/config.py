@@ -83,8 +83,14 @@ def _int(name: str, default: int, env=os.environ) -> int:
         return default
 
 
+TRUTHY = frozenset({"1", "true", "yes", "on"})
+
+
 def enabled(env=os.environ) -> bool:
-    return _env(VOICE_ENABLED, env) == "1"
+    """VOICE_ENABLED=1 switches voice on; true / yes / on work too, in any case, because a deploy that meant to
+    switch the mic on should not leave it off over the spelling. Anything else, unset included, stays off: a kill
+    switch fails closed."""
+    return _env(VOICE_ENABLED, env).lower() in TRUTHY
 
 
 def allowlist(env=os.environ) -> Optional[set[str]]:

@@ -70,3 +70,38 @@ def test_warmup_reports_a_bad_key_and_opens_the_connection(caplog):
 def test_silence_wav_is_a_valid_short_wav():
     w = pv._silence_wav(0.4)
     assert w[:4] == b"RIFF" and w[8:12] == b"WAVE" and len(w) == 44 + 2 * 6400
+
+
+# ── why the mic is hidden ─────────────────────────────────────────────────────
+
+def test_enabled_accepts_the_usual_spellings_of_on():
+    """A deploy that meant to switch the mic on should not leave it off over the spelling."""
+    from agent.voice import config as vc
+    for v in ("1", "true", "TRUE", "True", "yes", "on", " 1 "):
+        assert vc.enabled({"VOICE_ENABLED": v}) is True, v
+
+
+def test_enabled_fails_closed_on_anything_else():
+    from agent.voice import config as vc
+    for v in ("", "0", "false", "no", "off", "maybe"):
+        assert vc.enabled({"VOICE_ENABLED": v}) is False, v
+    assert vc.enabled({}) is False
+
+
+def test_warmup_logs_why_voice_is_off(caplog):
+    """Without this line the only way to tell 'switched off' from 'broken key' is an authenticated
+    call to /agent/voice/config, which is not reachable while debugging from the server logs."""
+    set_providers([FakeSTT()], FakeTTS())
+    with caplog.at_level(logging.WARNING, logger="agent.voice.providers"):
+        assert pv.warmup({"VOICE_ENABLED": "0"}) == {}
+    assert "voice off" in caplog.text and "VOICE_ENABLED" in caplog.text
+    set_providers(None, None)
+
+
+def test_warmup_logs_when_voice_is_on_but_no_stt_key(caplog):
+    set_providers(None, None)
+    pv._stt_chain = None
+    with caplog.at_level(logging.ERROR, logger="agent.voice.providers"):
+        assert pv.warmup({"VOICE_ENABLED": "1"}) == {}       # no SARVAM / GEMINI key in this env
+    assert "no STT provider" in caplog.text
+    pv._stt_chain = None
