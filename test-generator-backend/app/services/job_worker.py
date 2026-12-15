@@ -1081,6 +1081,9 @@ class JobWorker:
     def _advice_job(self, job: dict) -> None:
         cp = job.get("checkpoint") or {}
         if cp.get("advised"):
+            # Re-queued by z_auto_queue_advice (48), which also flipped advice_status back to 'building'.
+            # The advice is already saved, so put the flag back instead of leaving the copy "building".
+            self.store.mark_advice_ready(job["sheet_id"])
             self.store.finish(job["id"], True, usage=job.get("usage"))
             return
 

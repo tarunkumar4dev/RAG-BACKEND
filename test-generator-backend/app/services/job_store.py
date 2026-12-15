@@ -425,6 +425,15 @@ class JobStore:
             cur.execute("update check_jobs set checkpoint = %s, updated_at = now() where id = %s",
                         (Json({"advised": True}), job_id))
 
+    def mark_advice_ready(self, sheet_id: str) -> None:
+        """Put advice_status back to 'ready' on a copy whose advice is already saved. The z_auto_queue_advice
+        trigger (48) sets it to 'building' every time the copy is saved again, even when the advice is already
+        there; without this repair the copy stays "building" for ever and every report download waits the full
+        client-side timeout before giving up (15 Dec, sheet a0c6eeef)."""
+        with self._cur() as cur:
+            cur.execute("update check_sheets set advice_status = 'ready', updated_at = now()"
+                        " where id = %s and advice is not null and advice_status <> 'ready'", (sheet_id,))
+
     def advice_failed(self, sheet_id: str) -> None:
         with self._cur() as cur:
             cur.execute("update check_sheets set advice_status = 'failed', updated_at = now()"
