@@ -110,6 +110,9 @@ MSG = {
     "TEST_NO_QUESTIONS": "This test's answers were not saved. Start a new check with a photo of the paper.",
     "QP_MISSING": "Upload the question paper first.",
     "PAPER_UNREADABLE": "Could not read the question paper. Check that the photos are clear and try again.",
+    # Not a photo problem: the scheme itself did not fit one reply even after the compact retry.
+    "PAPER_TOO_LARGE": "Too many questions for one marking scheme. Split the paper into two checks.",
+    "AI_TOO_LONG": "This copy's answers are too long for one AI reply. Please check it manually.",
     "PAPER_FILE_MISSING": "A photo of the question paper or answer key is missing. Start a new check.",
     "PAGE_MISSING": "A page photo of this copy is missing. Add it again.",
     "NO_PAGES": "Add at least one page photo first.",
@@ -120,7 +123,8 @@ SHEET_EXTENSIONS = {".pdf", ".png", ".jpg", ".jpeg", ".webp"}
 SHEET_FILE_MAX_BYTES = 20 * 1024 * 1024
 _WHY = {"GEMINI_429": "AI busy", "GEMINI_5XX": "AI down", "TIMEOUT": "time limit", "UNKNOWN": "error",
         "GEMINI_CONFIG": "AI not available",
-        "KEY_MISSING": "key unreadable", "CALL_CAP": "AI call limit"}
+        "KEY_MISSING": "key unreadable", "CALL_CAP": "AI call limit",
+        "AI_TOO_LONG": "reply too long", "AI_UNREADABLE": "AI reply unreadable"}
 
 
 class JobError(Exception):
@@ -325,6 +329,8 @@ class JobWorker:
             return e.code, e.message, None
         if isinstance(e, preprocess.BadFile):
             return "BAD_FILE", upload_validation.bad_file_message(e), None
+        if isinstance(e, svc.ReplyTooLong):     # cut off at the output limit, not a legibility problem
+            return "AI_TOO_LONG", MSG["AI_TOO_LONG"], None
         if isinstance(e, svc.UnreadableReply):
             return "AI_UNREADABLE", svc.MSG_UNREADABLE, None     # final (e.final): no re-queue, no more paid calls
         if isinstance(e, svc.GeminiBusy):
@@ -561,6 +567,9 @@ class JobWorker:
             code, msg, _ = self._classify(e)
             if code in _RETRY_CODES or code == "CALL_CAP":     # Gemini's problem, not the key's
                 raise
+            if isinstance(e, svc.ReplyTooLong):   # the key reads fine; the scheme is bigger than one reply
+                logger.warning(f"[jobs] {self._job_tag} rubric too long even compact: split the paper")
+                raise JobError("KEY_MISSING", MSG["PAPER_TOO_LARGE"], final=True)
             logger.warning(f"[jobs] {self._job_tag} rubric unreadable: {type(e).__name__}")
             raise JobError("KEY_MISSING", MSG["KEY_UNREADABLE"], final=True)
         finally:
@@ -641,6 +650,9 @@ class JobWorker:
         except JobError:
             raise
         except Exception as e:
+            if isinstance(e, svc.ReplyTooLong):      # the photos are fine; the scheme is bigger than one reply
+                logger.warning(f"[jobs] {self._job_tag} session scheme too long even compact: split the paper")
+                raise JobError("KEY_MISSING", MSG["PAPER_TOO_LARGE"], final=True)
             if isinstance(e, ValueError):            # the paper itself could not be read: retrying won't help
                 logger.warning(f"[jobs] {self._job_tag} session scheme unreadable: {type(e).__name__}")
                 raise JobError("KEY_MISSING", MSG["PAPER_UNREADABLE"], final=True)

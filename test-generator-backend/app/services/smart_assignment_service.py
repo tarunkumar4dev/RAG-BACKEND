@@ -73,6 +73,12 @@ RUBRIC_CALL_TIMEOUT_S = float(os.getenv("CHECKER_RUBRIC_TIMEOUT_S", "180"))
 GRADE_CALL_TIMEOUT_S = float(os.getenv("CHECKER_GRADE_TIMEOUT_S", "150"))
 # Hard cap on generate calls for one sheet (or one rubric), fallbacks and retries included
 MAX_GEMINI_CALLS_PER_SHEET = int(os.getenv("MAX_GEMINI_CALLS_PER_SHEET", "12"))
+# Longest reply one call may produce. DeepSeek accepts 1..384K and defaults to 8K; 16384 was hardcoded here.
+# 15 Dec (prod, job 2b6c2ab4, Class 10 Science board paper): the marking scheme needed more than 16384 tokens,
+# was cut off mid-JSON, would not parse, and the whole check died with "check that the photos are clear" —
+# the photos were fine. Grading a copy needs ~5K, so only the scheme call gets the larger budget.
+MAX_OUTPUT_TOKENS = int(os.getenv("CHECKER_MAX_OUTPUT_TOKENS", "16384"))
+RUBRIC_MAX_OUTPUT_TOKENS = int(os.getenv("CHECKER_RUBRIC_MAX_OUTPUT_TOKENS", "32768"))
 # GEMINI_MOCK=1: every call returns a recorded response from GEMINI_MOCK_DIR (tests / load tests, zero cost)
 GEMINI_MOCK = os.getenv("GEMINI_MOCK") == "1"
 GEMINI_MOCK_DIR = os.getenv("GEMINI_MOCK_DIR", "")
@@ -86,6 +92,8 @@ _log_tag: contextvars.ContextVar[str] = contextvars.ContextVar("checker_log_tag"
 # time.monotonic() by which the caller must be done (the job's work budget); a retry of the primary model is only
 # started while a whole call (timeout) + its wait still fits. None = no deadline (count limit only).
 _deadline: contextvars.ContextVar[Optional[float]] = contextvars.ContextVar("checker_deadline", default=None)
+# Output budget of the stage being run (the scheme call asks for more than a grading call); None = MAX_OUTPUT_TOKENS.
+_max_output: contextvars.ContextVar[Optional[int]] = contextvars.ContextVar("checker_max_output", default=None)
 # No Gemini call is started with less than this left before the deadline (DeadlineReached instead), and a call that
 # would run past it gets a shorter HTTP timeout.
 DEADLINE_MARGIN_S = float(os.getenv("CHECKER_DEADLINE_MARGIN_S", "10"))
@@ -105,12 +113,15 @@ def _seconds_left() -> Optional[float]:
 
 
 @contextlib.contextmanager
-def call_settings(timeout_s: Optional[float] = None, log_tag: Optional[str] = None, deadline: Optional[float] = None):
+def call_settings(timeout_s: Optional[float] = None, log_tag: Optional[str] = None, deadline: Optional[float] = None,
+                  max_output_tokens: Optional[int] = None):
     tokens = [(_call_timeout, _call_timeout.set(timeout_s))] if timeout_s else []
     if log_tag is not None:
         tokens.append((_log_tag, _log_tag.set(log_tag)))
     if deadline is not None:
         tokens.append((_deadline, _deadline.set(deadline)))
+    if max_output_tokens:
+        tokens.append((_max_output, _max_output.set(int(max_output_tokens))))
     try:
         yield
     finally:
@@ -182,7 +193,7 @@ def _call_deepseek_checker(contents: list, tag: str):
                 "messages": messages,
                 "temperature": 0,
                 "response_format": {"type": "json_object"},
-                "max_tokens": 16384,
+                "max_tokens": _max_output.get() or MAX_OUTPUT_TOKENS,
             },
             timeout=timeout,
         )
@@ -255,6 +266,8 @@ def run_attempt_budget() -> int:
 
 MSG_UNREADABLE = ("AI ka jawab padha nahi ja saka; yeh copy manually check karein. / "
                   "The AI reply could not be read; please check this copy manually.")
+MSG_TOO_LONG = ("Is paper ke liye jawab bahut lamba ho gaya. / "
+                "The reply ran past the output limit for this paper.")
 _attempts_left: contextvars.ContextVar = contextvars.ContextVar("a4ai_checker_attempts", default=None)
 MAX_BILLED_PER_COPY = 3    # Gate 2 #4 (step 3): billed grading calls per copy, summed over every job run
 _billed_left: contextvars.ContextVar = contextvars.ContextVar("a4ai_checker_billed_left", default=None)
@@ -273,6 +286,12 @@ def billed_budget(left: int):
 class UnreadableReply(ValueError):
     """Two billed replies in a row were not JSON: final for this copy (the worker does not re-queue it)."""
     final = True
+
+
+class ReplyTooLong(UnreadableReply):
+    """The reply was cut off at the output limit, so the JSON is truncated — NOT a problem with the photos.
+    At temperature 0 the same call is cut off at the same place, so the caller must ask for a shorter answer
+    (see _COMPACT_NOTE) or raise the budget; repeating the call unchanged only pays twice for the same failure."""
 
 
 class GeminiBusy(RuntimeError):
@@ -634,6 +653,7 @@ def _cut_off(response) -> bool:
 
 def _generate_json_budgeted(client, contents: list, tag: str, attempts: int, budget: list) -> dict:
     last_error: Optional[Exception] = None
+    cut_off = False
     for attempt in range(1, attempts + 1):
         if budget[0] <= 0:
             break
@@ -646,7 +666,9 @@ def _generate_json_budgeted(client, contents: list, tag: str, attempts: int, bud
             last_error = e
         if _cut_off(response):
             # at temperature 0 the same call is cut off at the same place again: don't pay for it twice
-            logger.warning(f"[{tag}] reply cut off at the output limit")
+            cut_off = True
+            logger.warning(f"[{tag}] reply cut off at the output limit "
+                           f"({_max_output.get() or MAX_OUTPUT_TOKENS} tokens)")
             break
         if attempt < attempts:
             time.sleep(2.0)     # busy / timeouts never get here: _generate already retried them and raised
@@ -656,6 +678,9 @@ def _generate_json_budgeted(client, contents: list, tag: str, attempts: int, bud
                 return _json_object(_gemini_rescue(contents, tag, UnreadableReply(MSG_UNREADABLE)))
             except (json.JSONDecodeError, ValueError):
                 pass
+        # A truncated reply is not an unreadable copy: the caller can recover by asking for a shorter answer.
+        if cut_off:
+            raise ReplyTooLong(MSG_TOO_LONG)
         raise UnreadableReply(MSG_UNREADABLE)
     raise CallCapExceeded(f"[{tag}] {run_attempt_budget()} Gemini calls already made in this run")
 
@@ -1152,6 +1177,32 @@ def teacher_total_of(session: dict) -> Optional[float]:
     return t if t and 0 < t <= 1000 else None
 
 
+_COMPACT_NOTE = """
+
+YOUR PREVIOUS ANSWER WAS CUT OFF BEFORE THE JSON ENDED — this paper has too many questions to describe at
+full length. Return the SAME structure with EVERY question and sub-part, but spend the words only where they
+decide marks:
+- "question_text" and a sub-part's "text": at most 10 words, just enough to recognise the question.
+- "model_answer": the empty string "" everywhere.
+- "points": keep ALL of them, with the SAME ids and the SAME marks. Never drop, merge or re-split a point.
+- "expected": keep it, trimmed to the key words an examiner looks for (at most 15 words).
+- "accept": only where the key really lists alternatives. Leave out "paper_notes".
+The marks, the points split, "correct_option" and "final_value" decide the student's marks: do not shorten
+or change any of them."""
+
+
+def _rubric_json(client, files: list, prompt: str, max_retries: int, tag: str = "RUBRIC") -> dict:
+    """One scheme call. If the reply is cut off at the output limit, ask once more for the same scheme written
+    compactly: every question, sub-part, point and mark is kept, only the prose is trimmed, so the marks a
+    student can earn are identical. Before 15 Dec a cut-off reply failed the whole check (job 2b6c2ab4)."""
+    try:
+        return _generate_json(client, [*files, prompt], tag, max_retries)
+    except ReplyTooLong:
+        logger.warning(f"[{tag}] scheme did not fit the output limit, retrying compact "
+                       f"(every question, point and mark kept)")
+    return _generate_json(client, [*files, prompt + _COMPACT_NOTE], tag, max_retries)
+
+
 def _build_rubric_from_files(qp_files, key_files, max_retries: int = 2, teacher_total: Optional[float] = None) -> dict:
     """qp_files / key_files: one Gemini file or a list (multi-page photos). key_files may be empty.
     teacher_total: the paper's total marks as the teacher stated it (the truth when the paper doesn't print marks)."""
@@ -1164,9 +1215,13 @@ def _build_rubric_from_files(qp_files, key_files, max_retries: int = 2, teacher_
     if teacher_total:
         base += _TEACHER_TOTAL_NOTE.format(total=teacher_total)
     prompt = base
+    files = [*qp_files, *key_files]
     rubric: dict = {}
+    # A scheme is the longest reply the checker ever asks for (one entry per question AND per sub-part), so it
+    # gets its own output budget instead of the grading one.
     for attempt in range(1, max_retries + 1):
-        rubric = _validate_rubric(_generate_json(client, [*qp_files, *key_files, prompt], "RUBRIC", max_retries))
+        with call_settings(max_output_tokens=RUBRIC_MAX_OUTPUT_TOKENS):
+            rubric = _validate_rubric(_rubric_json(client, files, prompt, max_retries))
         if teacher_total:
             rubric["teacher_total"] = teacher_total
             rubric["stated_max_marks"] = teacher_total       # the teacher's number wins over a misread one
@@ -1329,7 +1384,8 @@ def build_rubric_from_test(test: dict, questions: list, max_retries: int = 2) ->
         + "\n\nKeep q_no and marks EXACTLY as given. Use the paper's max_marks as stated_max_marks. "
           "Questions marked is_or_alternative are the OR-choice of the question before them (same or_group).")
     client = _get_client()
-    rubric = _validate_rubric(_generate_json(client, [doc, prompt], "RUBRIC-TEST", max_retries))
+    with call_settings(max_output_tokens=RUBRIC_MAX_OUTPUT_TOKENS):
+        rubric = _validate_rubric(_rubric_json(client, [doc], prompt, max_retries, "RUBRIC-TEST"))
 
     # The saved marks are the truth: force each question back to its DB marks
     db_marks = {str(q.get("position") or i): _num(q.get("marks"), 1.0) for i, q in enumerate(qs, 1)}
