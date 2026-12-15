@@ -42,14 +42,18 @@ class PostgresStore:
     """Postgres-backed agent store. Requires the `agent` schema tables to exist already."""
 
     def __init__(self, conninfo: str, pool_min: int = 1, pool_max: int = 5,
-                 clock: Callable[[], float] = time.time):
+                 clock: Callable[[], float] = time.time, prepare_threshold: Optional[int] = None):
         self.clock = clock
         if ConnectionPool is None:
             raise ImportError("psycopg_pool is required for PostgresStore")
         self._pool = ConnectionPool(
             conninfo, min_size=pool_min, max_size=pool_max,
             check=ConnectionPool.check_connection,
-            kwargs={"row_factory": dict_row, "autocommit": True},
+            # prepare_threshold=None turns OFF server-side prepared statements. psycopg prepares a query after its
+            # 5th execution; a transaction-mode pooler (Supabase port 6543) runs the PREPARE on one backend and the
+            # EXECUTE on another, so the session worked for the first few turns and then failed for good. Only set
+            # a threshold when the connection goes straight to Postgres, never through the pooler.
+            kwargs={"row_factory": dict_row, "autocommit": True, "prepare_threshold": prepare_threshold},
             configure=self._configure,
             timeout=5.0, max_idle=300, max_lifetime=1800, name="agent_store",
             open=False,
@@ -110,10 +114,18 @@ class PostgresStore:
                 "title_source": r["title_source"], "_ts": r["last_message_at"]}
 
     def create_session(self, o: Owner, sid: str, role: str, title: str) -> dict:
+        # RETURNING instead of a follow-up get_session: a new session has no messages, so message_count and preview
+        # are known without asking. One round trip instead of two, which is worth real milliseconds when the
+        # database is a region away.
         with self._conn() as c:
-            c.execute("INSERT INTO agent.sessions (id, user_id, institute_id, role, title) VALUES (%s,%s,%s,%s,%s)",
-                      (sid, o.user_id, o.institute_id, role, title))
-        return self.get_session(o, sid)
+            r = c.execute(
+                "INSERT INTO agent.sessions (id, user_id, institute_id, role, title) VALUES (%s,%s,%s,%s,%s) "
+                "RETURNING id, title, title_source, pinned, role, "
+                "extract(epoch from created_at)::float8 AS created_at, "
+                "extract(epoch from last_message_at)::float8 AS last_message_at, "
+                "0 AS message_count, NULL::text AS preview",
+                (sid, o.user_id, o.institute_id, role, title)).fetchone()
+        return self._session_out(r)
 
     def get_session(self, o: Owner, sid: str) -> Optional[dict]:
         with self._conn() as c:
@@ -186,22 +198,27 @@ class PostgresStore:
                     llm: Optional[list] = None) -> Optional[int]:
         now = self.clock()
 
-        def run(c):
-            if not c.execute("SELECT 1 FROM agent.sessions WHERE id = %s AND user_id = %s AND institute_id = %s",
-                             (sid, o.user_id, o.institute_id)).fetchone():
-                return None
-            seq = c.execute("SELECT coalesce(max(seq), 0) + 1 AS next_seq FROM agent.messages WHERE session_id = %s",
-                            (sid,)).fetchone()["next_seq"]
-            ev_json = None if events is None else json.dumps(events, default=str, ensure_ascii=False)
-            llm_json = None if llm is None else json.dumps(llm, default=str, ensure_ascii=False)
-            c.execute("INSERT INTO agent.messages (session_id, seq, user_id, institute_id, role, text, events, llm, "
-                      "created_at) VALUES (%s,%s,%s,%s,%s,%s,%s::jsonb,%s::jsonb,to_timestamp(%s))",
-                      (sid, seq, o.user_id, o.institute_id, role, text, ev_json, llm_json, now))
-            c.execute("UPDATE agent.sessions SET last_message_at = to_timestamp(%s) WHERE id = %s", (now, sid))
-            return seq
-
+        ev_json = None if events is None else json.dumps(events, default=str, ensure_ascii=False)
+        llm_json = None if llm is None else json.dumps(llm, default=str, ensure_ascii=False)
+        # Ownership check, next seq and the insert in one statement. HAVING (not WHERE) carries the EXISTS: an
+        # aggregate with no GROUP BY still returns one row when WHERE matches nothing, so a WHERE here would insert
+        # seq 1 into somebody else's session. HAVING filters after aggregation, so a session the caller does not
+        # own inserts no row and RETURNING comes back empty.
         with self._tx() as c:
-            return run(c)
+            r = c.execute(
+                "INSERT INTO agent.messages (session_id, seq, user_id, institute_id, role, text, events, llm, "
+                "created_at) "
+                "SELECT %s, coalesce(max(m.seq), 0) + 1, %s, %s, %s, %s, %s::jsonb, %s::jsonb, to_timestamp(%s) "
+                "FROM agent.messages m WHERE m.session_id = %s "
+                "HAVING EXISTS (SELECT 1 FROM agent.sessions s "
+                "               WHERE s.id = %s AND s.user_id = %s AND s.institute_id = %s) "
+                "RETURNING seq",
+                (sid, o.user_id, o.institute_id, role, text, ev_json, llm_json, now,
+                 sid, sid, o.user_id, o.institute_id)).fetchone()
+            if r is None:
+                return None
+            c.execute("UPDATE agent.sessions SET last_message_at = to_timestamp(%s) WHERE id = %s", (now, sid))
+            return r["seq"]
 
     @staticmethod
     def _msg_out(r: dict, with_llm: bool = False) -> dict:
