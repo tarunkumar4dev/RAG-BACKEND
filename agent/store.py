@@ -478,15 +478,24 @@ def get_store():
     global _STORE
     with _STORE_LOCK:
         if _STORE is None:
+            import logging
+            log = logging.getLogger(__name__)
             mode = os.getenv("AGENT_STORE", "sqlite").lower()
             if mode == "memory":
                 _STORE = MemoryStore()
+                log.info("agent store: memory (in-process, non-persistent)")
             elif mode == "postgres":
                 from .store_pg import PostgresStore
-                url = os.environ["AGENT_STORE_URL"]
+                url = os.getenv("AGENT_STORE_URL")
+                if not url:
+                    raise RuntimeError(
+                        "AGENT_STORE=postgres requires AGENT_STORE_URL "
+                        "(e.g. postgresql://user:pw@host:5432/postgres)")
                 _STORE = PostgresStore(url)
+                log.info("agent store: postgres (shared, persistent)")
             else:
                 _STORE = SQLiteStore(os.getenv("AGENT_STORE_PATH") or DEFAULT_PATH)
+                log.info("agent store: sqlite (%s)", os.getenv("AGENT_STORE_PATH") or DEFAULT_PATH)
         return _STORE
 
 
