@@ -104,6 +104,25 @@ class TestStoreParity:
         other = Owner("other-user", _INST)
         assert store.get_session(other, sid) is None
 
+    def test_another_user_cannot_write_into_the_session(self, store):
+        """Refusing is not enough: the row must not land. The Postgres insert derives its seq from an aggregate,
+        and an aggregate with no GROUP BY still yields a row when nothing matches, so a mistake here writes a
+        stranger's message into someone's chat instead of returning None."""
+        sid = str(uuid.uuid4())
+        store.create_session(_O, sid, "admin", "mine")
+        store.add_message(_O, sid, "user", "mera sawal")
+        other = Owner("other-user", _INST)
+        assert store.add_message(other, sid, "user", "ghuspaith") is None
+        assert [m["text"] for m in store.all_messages(_O, sid)] == ["mera sawal"]
+        assert store.all_messages(other, sid) == []
+
+    def test_message_sequence_has_no_gaps_under_repeated_writes(self, store):
+        sid = str(uuid.uuid4())
+        store.create_session(_O, sid, "admin", "seq")
+        got = [store.add_message(_O, sid, "user", f"m{i}") for i in range(6)]
+        assert got == [1, 2, 3, 4, 5, 6]
+        assert [m["seq"] for m in store.all_messages(_O, sid)] == [1, 2, 3, 4, 5, 6]
+
     def test_approval_persistence(self, store):
         sid = str(uuid.uuid4())
         aid = str(uuid.uuid4())
@@ -176,6 +195,46 @@ class TestPostgresStoreParity(TestStoreParity):
     @pytest.fixture()
     def store(self, pg_store):
         return pg_store
+
+
+class TestPostgresPreparedStatements:
+    """psycopg prepares a query after its 5th execution. Supabase's transaction pooler runs the PREPARE on one
+    backend and the EXECUTE on another, so a prepared store works for a few turns and then fails permanently."""
+
+    def test_repeated_queries_prepare_nothing(self):
+        url = _empty_agent_schema()
+        from agent.store_pg import PostgresStore
+        s = PostgresStore(url, pool_min=1, pool_max=1)   # one connection, so every query reuses the same session
+        try:
+            o = Owner(_USER, _INST)
+            sid = str(uuid.uuid4())
+            s.create_session(o, sid, "teacher", "prepared statements")
+            for i in range(8):                            # well past psycopg's threshold of 5
+                s.get_session(o, sid)
+                s.add_message(o, sid, "user", f"q{i}")
+                s.list_messages(o, sid)
+            with s._conn() as c:
+                left = c.execute("SELECT count(*) AS n FROM pg_prepared_statements").fetchone()["n"]
+            assert left == 0, f"{left} prepared statement(s): these break on a transaction-mode pooler"
+        finally:
+            s.close()
+
+    def test_threshold_can_be_opted_into_for_a_direct_connection(self):
+        """Not the default, but a direct (non-pooler) deployment may still want prepared statements."""
+        url = _empty_agent_schema()
+        from agent.store_pg import PostgresStore
+        s = PostgresStore(url, pool_min=1, pool_max=1, prepare_threshold=1)
+        try:
+            o = Owner(_USER, _INST)
+            sid = str(uuid.uuid4())
+            s.create_session(o, sid, "teacher", "opt in")
+            for _ in range(3):
+                s.get_session(o, sid)
+            with s._conn() as c:
+                left = c.execute("SELECT count(*) AS n FROM pg_prepared_statements").fetchone()["n"]
+            assert left > 0
+        finally:
+            s.close()
 
 
 class TestPostgresStoreWithoutSearchPath(TestStoreParity):
