@@ -215,13 +215,17 @@ For every entry return:
     misread_question  — answered something other than what was asked
     not_attempted     — nothing written
     none              — full marks
-- "steps": ONLY when marks were lost: the expected answer broken into 2-5 marking steps, in order.
+- "steps": ONLY when marks were lost: the expected answer broken into 2-4 marking steps, in order.
   Each: {{"step": "what the scheme expects (short)", "status": "correct|partial|missing|wrong",
-  "note": "what the student actually did, quoting their words when possible (max 20 words)"}}.
+  "note": "what the student actually did, quoting their words when possible (max 15 words)"}}.
   Full marks or not attempted → "steps": [].
-- "fixes": 1-3 personal fixes for lost marks: what they wrote → what was needed → one concrete thing to do.
+- "fixes": 1-2 personal fixes for lost marks: what they wrote → what was needed → one concrete thing to do.
   Quote the student's own words. Full marks → [].
 - "encouragement": one short line on what was good in this answer (empty if nothing).
+
+An entry marked "full": true already has full marks and is sent in short form — there is nothing to
+fix. For those return ONLY "concept", "error_type": "none", "steps": [], "fixes": [] and a one-line
+"encouragement". Do not invent an answer or a correction for them.
 
 Paper level:
 - "strengths": 2-3 specific things the student did well (name the questions).
@@ -305,30 +309,42 @@ def _question_texts(rubric: Optional[dict]) -> dict:
 
 
 def _graded_for_advice(result: dict, solutions: dict, rubric: Optional[dict] = None) -> list:
-    """Build the per-question data the advice prompt needs."""
+    """Build the per-question data the advice prompt needs.
+
+    An advanced check spends about as much on this call as on the grading call itself, and unlike the
+    marking scheme it is paid once per COPY — it never amortises over the class. So a leaf that already
+    has full marks is sent in short form: there is nothing to coach, only a line to say well done, and
+    the points, the student's words and the model answer are all dead weight for it. Marks are decided
+    long before this call and are never sent back from it, so nothing here can change a student's result.
+    """
     sol_by_leaf = solutions.get("by_leaf", {})
     qtext = _question_texts(rubric)
     out = []
     for leaf in _leaves(result):
         g = leaf["g"]
+        full = leaf["max"] > 0 and leaf["got"] >= leaf["max"] - 0.001
         item = {
             "q_no": leaf["q_no"],
             "sub_id": leaf["sub_id"],
             "marks_got": leaf["got"],
             "marks_max": leaf["max"],
-            "not_attempted": leaf["not_attempted"],
-            "student_answer": (g.get("student_answer_summary") or "")[:600],
-            "points": [
-                {"id": p.get("id"), "text": (p.get("text") or "")[:120], "expected": (p.get("expected") or "")[:300],
-                 "marks": p.get("max_marks"), "awarded": p.get("marks_awarded"),
-                 "verdict": p.get("verdict", "none"), "evidence": (p.get("evidence") or "")[:300],
-                 "reason": (p.get("reason") or "")[:300]}
-                for p in (g.get("points") or [])
-            ],
-            "model_answer": (sol_by_leaf.get(leaf["key"], {}).get("solution") or "")[:1200],
         }
         if qtext.get(leaf["key"]):
-            item["question"] = qtext[leaf["key"]]
+            item["question"] = qtext[leaf["key"]][:300]
+        if full:
+            item["full"] = True
+            out.append(item)
+            continue
+        item["not_attempted"] = leaf["not_attempted"]
+        item["student_answer"] = (g.get("student_answer_summary") or "")[:400]
+        item["points"] = [
+            {"id": p.get("id"), "text": (p.get("text") or "")[:100], "expected": (p.get("expected") or "")[:200],
+             "marks": p.get("max_marks"), "awarded": p.get("marks_awarded"),
+             "verdict": p.get("verdict", "none"), "evidence": (p.get("evidence") or "")[:200],
+             "reason": (p.get("reason") or "")[:200]}
+            for p in (g.get("points") or [])
+        ]
+        item["model_answer"] = (sol_by_leaf.get(leaf["key"], {}).get("solution") or "")[:500]
         missed = g.get("key_concepts_missed") or []
         if missed:
             item["concepts_missed"] = [str(c)[:80] for c in missed][:5]
@@ -338,7 +354,10 @@ def _graded_for_advice(result: dict, solutions: dict, rubric: Optional[dict] = N
 
 def build_advice_prompt(result: dict, solutions: dict,
                         class_grade: str = "", language: str = "en", rubric: Optional[dict] = None) -> str:
-    graded_json = json.dumps(_graded_for_advice(result, solutions, rubric), indent=1, ensure_ascii=False)
+    # Compact separators, not indent=1: pretty-printing this payload spends thousands of tokens a copy
+    # on newlines and padding that the model does not read any better.
+    graded_json = json.dumps(_graded_for_advice(result, solutions, rubric),
+                             separators=(",", ":"), ensure_ascii=False)
     return _ADVICE_PROMPT.format(
         graded_json=graded_json,
         class_grade=class_grade or "10",
