@@ -211,6 +211,8 @@ class FrontendGenerateRequest(BaseModel):
     logoBase64: Optional[str] = Field(default=None, max_length=2_800_000)
     questionTypes: Optional[List[str]] = Field(default=None, max_length=10)
     questionTypeCounts: Optional[Dict[str, int]] = None
+    # Teacher's own free-text instructions / advice for the AI (optional). Shaped into the generation prompt.
+    customInstructions: Optional[str] = Field(default=None, max_length=500)
 
     @field_validator("documentType", "document_type", mode="before")
     @classmethod
@@ -620,6 +622,7 @@ def _transform_frontend_to_backend(req: FrontendGenerateRequest) -> TestGenerati
         document_type=doc_type,
         institute_name=institute_name,
         teacher_name=teacher_name,
+        custom_instructions=_clean_optional_text(req.customInstructions, 500),
     )
 
 
