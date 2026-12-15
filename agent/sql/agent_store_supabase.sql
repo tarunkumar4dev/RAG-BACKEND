@@ -1,10 +1,11 @@
--- a4ai Agent store on Supabase — FUTURE production deploy. NOT APPLIED anywhere. Review before running.
+-- a4ai Agent store on Supabase — DDL reference.  For one-shot deploy use deploy_agent_store.sql instead.
 --
 -- Same tables as agent/store.py (SQLite), in a separate `agent` schema so the a4ai tables stay untouched.
--- The agent's read-only role (agent_ro) gets NO access here: the agent backend would write with a separate role
--- (or with the caller's JWT through PostgREST, where RLS below applies). Every row is owned by auth.uid().
+-- The agent's read-only role (agent_ro) gets NO access here: the backend connects as `postgres` (owner),
+-- which bypasses RLS.  Row-level filtering is done in application code (every query filters by user_id +
+-- institute_id).  RLS policies protect rows when accessed through PostgREST / client-side Supabase JS.
 --
--- Apply (owner only, after review):  psql "$OWNER_URL" -f agent/sql/agent_store_supabase.sql
+-- Apply (owner only, after review):  psql "$OWNER_URL" -f agent/sql/deploy_agent_store.sql
 -- Retention (90 days) is the agent's startup purge today; in production schedule agent.purge_old() with pg_cron.
 
 begin;

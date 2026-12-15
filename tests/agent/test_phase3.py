@@ -141,13 +141,31 @@ class TestStoreParity:
 
 # ── Postgres store parity (only when AGENT_TEST_STORE_URL is set) ──
 
+def _empty_agent_schema() -> str:
+    """Create the agent schema if needed and empty it, so a Postgres run starts as clean as a fresh SQLite store.
+
+    AGENT_TEST_STORE_URL wins; otherwise reuse the embedded server the seeded_db fixture already started
+    (AGENT_DB=embedded). These tests only skip when there is no Postgres at all -- they are the only cover for
+    Postgres-only behaviour (numeric from extract(), column naming, schema qualification), so a silent skip
+    everywhere is how three such bugs once reached production.
+    """
+    url = os.getenv("AGENT_TEST_STORE_URL") or os.getenv("AGENT_DATABASE_URL")
+    if not url:
+        pytest.skip("no Postgres: set AGENT_TEST_STORE_URL, or run with AGENT_DB=embedded")
+    from pathlib import Path
+
+    import psycopg
+    ddl = Path(__file__).resolve().parents[2] / "agent" / "sql" / "agent_store_local.sql"
+    with psycopg.connect(url, autocommit=True) as c:
+        c.execute(ddl.read_text(encoding="utf-8"))
+        c.execute("TRUNCATE agent.sessions, agent.messages, agent.queries, agent.feedback, agent.voice_usage")
+    return url
+
+
 @pytest.fixture()
 def pg_store():
-    url = os.getenv("AGENT_TEST_STORE_URL")
-    if not url:
-        pytest.skip("AGENT_TEST_STORE_URL not set; Postgres store parity tests skipped")
     from agent.store_pg import PostgresStore
-    s = PostgresStore(url, pool_min=1, pool_max=2)
+    s = PostgresStore(_empty_agent_schema(), pool_min=1, pool_max=2)
     yield s
     s.close()
 
@@ -158,6 +176,25 @@ class TestPostgresStoreParity(TestStoreParity):
     @pytest.fixture()
     def store(self, pg_store):
         return pg_store
+
+
+class TestPostgresStoreWithoutSearchPath(TestStoreParity):
+    """The whole suite again on a pool whose search_path never includes `agent`.
+
+    Supabase's transaction pooler gives each transaction a different backend, so the session-level
+    `SET search_path` in PostgresStore._configure is not guaranteed to be there. Every statement must name
+    its schema; this run is what proves it.
+    """
+
+    @pytest.fixture()
+    def store(self, monkeypatch):
+        url = _empty_agent_schema()
+        from agent.store_pg import PostgresStore
+        monkeypatch.setattr(PostgresStore, "_configure",
+                            staticmethod(lambda conn: conn.execute("SET search_path = public")))
+        s = PostgresStore(url, pool_min=1, pool_max=2)
+        yield s
+        s.close()
 
 
 # ── identity cache ────────────────────────────────────────────────────────────
