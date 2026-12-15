@@ -423,8 +423,21 @@ def warmup(env=os.environ) -> dict:
     import logging
     log = logging.getLogger(__name__)
     out: dict[str, str] = {}
-    if not vc.enabled(env) or (env.get("VOICE_WARMUP") or "1") == "0":
+    if not vc.enabled(env):
+        # Say so in the logs. Voice being off is the usual reason the mic button is missing, and without this line
+        # the only way to tell that apart from a broken key is an authenticated call to /agent/voice/config.
+        got = (env.get(vc.VOICE_ENABLED) or "").strip()
+        log.warning("voice off: %s=%r is not one of %s -- the mic is hidden for every institute",
+                    vc.VOICE_ENABLED, got, sorted(vc.TRUTHY))
         return out
+    if (env.get("VOICE_WARMUP") or "1") == "0":
+        return out
+    if not stt_chain(env).providers:
+        log.error("voice on but no STT provider: set %s (or a Gemini key) -- the mic stays hidden",
+                  vc.SARVAM_KEY_ENV)
+        return out
+    allow = vc.allowlist(env)
+    log.info("voice on: institutes=%s", "all" if allow is None else f"{len(allow)} allowlisted")
     chain, tts = stt_chain(env), tts_provider(env)
     for p in chain.providers[:1]:          # the primary STT only (Gemini is the fallback; its key is checked on use)
         if type(p).__name__.startswith("Fake"):
