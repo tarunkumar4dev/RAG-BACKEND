@@ -6,9 +6,15 @@ AGENT_MODEL = os.getenv("AGENT_MODEL", "claude-sonnet-5-5")            # paper g
 AGENT_FAST_MODEL = os.getenv("AGENT_FAST_MODEL", "claude-haiku-5-5")   # insight-only turns (agent/routing.py)
 GEMINI_MODEL = os.getenv("AGENT_GEMINI_MODEL", "gemini-2.5-flash")
 GEMINI_FAST_MODEL = os.getenv("AGENT_GEMINI_FAST_MODEL", GEMINI_MODEL)
+DEEPSEEK_MODEL = os.getenv("AGENT_DEEPSEEK_MODEL", "deepseek-chat")
+DEEPSEEK_FAST_MODEL = os.getenv("AGENT_DEEPSEEK_FAST_MODEL", DEEPSEEK_MODEL)
+DEEPSEEK_BASE_URL = os.getenv("AGENT_DEEPSEEK_BASE_URL", "https://api.deepseek.com")
+# "low" keeps an insight turn short and cheap; set to "" to leave the field out (a model that rejects it 400s).
+DEEPSEEK_EFFORT = os.getenv("AGENT_DEEPSEEK_EFFORT", "low")
 ANTHROPIC_KEY_ENV = os.getenv("AGENT_ANTHROPIC_KEY_ENV", "A4AI_ANTHROPIC_API_KEY")
 GEMINI_KEY_ENV = os.getenv("AGENT_GEMINI_KEY_ENV", "GEMINI_API_KEY")
-PROVIDER = os.getenv("AGENT_PROVIDER", "anthropic")  # anthropic | gemini
+DEEPSEEK_KEY_ENV = os.getenv("AGENT_DEEPSEEK_KEY_ENV", "DEEPSEEK_API_KEY")
+PROVIDER = os.getenv("AGENT_PROVIDER", "anthropic")  # anthropic | gemini | deepseek
 
 MAX_LLM_STEPS = 10
 MAX_TOOL_CALLS = 40
@@ -19,8 +25,12 @@ TRACE_PATH = os.getenv("AGENT_TRACE_PATH", os.path.join(tempfile.gettempdir(), "
 
 # USD per 1M tokens (in, out) — for trace cost estimates only. Cache reads cost CACHE_READ_X of the input price,
 # cache writes CACHE_WRITE_X (Anthropic 5-minute cache). Gemini implicit cache reads: 0.25 x input.
-PRICES = {"claude-sonnet-5-5": (2.0, 10.0), "claude-haiku-5-5": (0.10, 0.50), "gemini-2.5-flash": (0.30, 2.50)}
-CACHE_READ_X = {"anthropic": 0.10, "gemini": 0.25}
+# DeepSeek figures are the PEAK prices the checker already prices against
+# (test-generator-backend/app/services/answer_checker/usage_cost.py, read from api-docs.deepseek.com on 7 Dec 2026);
+# off-peak is about half, so a traced estimate is an upper bound. DeepSeek caches prefixes on disk by default.
+PRICES = {"claude-sonnet-5-5": (2.0, 10.0), "claude-haiku-5-5": (0.10, 0.50), "gemini-2.5-flash": (0.30, 2.50),
+          "deepseek-chat": (0.30, 1.20), "deepseek-flash": (0.30, 1.20)}
+CACHE_READ_X = {"anthropic": 0.10, "gemini": 0.25, "deepseek": 0.10}
 CACHE_WRITE_X = 1.25
 
 

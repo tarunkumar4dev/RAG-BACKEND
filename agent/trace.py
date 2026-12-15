@@ -16,7 +16,9 @@ _WRITE_LOCK = threading.Lock()  # parallel tools trace from several threads: one
 
 
 def _family(model: str) -> str:
-    return "gemini" if model.startswith("gemini") else "anthropic"
+    if model.startswith("gemini"):
+        return "gemini"
+    return "deepseek" if model.startswith("deepseek") else "anthropic"
 
 
 def llm_cost(model: str, tokens_in: int, tokens_out: int, cache_read: int = 0, cache_write: int = 0) -> float:
