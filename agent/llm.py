@@ -1,4 +1,4 @@
-"""LLMProvider interface: AnthropicProvider (default) + GeminiProvider (fallback).
+"""LLMProvider interface: AnthropicProvider (default), GeminiProvider and DeepSeekProvider (AGENT_PROVIDER).
 
 Neutral message format:
   {"role":"user","text":str}
@@ -251,9 +251,160 @@ class GeminiProvider:
         return res
 
 
+class DeepSeekAPIError(Exception):
+    """A non-2xx from DeepSeek. `status_code` is what agent/core.py reads to decide whether to retry, and the
+    "API" in the class name is what marks it a provider error rather than an internal one."""
+
+    def __init__(self, status_code: int, message: str):
+        super().__init__(f"HTTP {status_code}: {message}")
+        self.status_code = status_code
+
+
+class DeepSeekProvider:
+    """DeepSeek via its OpenAI-compatible /chat/completions (raw httpx, the same endpoint the checker uses).
+
+    No prompt_cache plumbing: DeepSeek caches prefixes on disk by itself and reports the hit as
+    `prompt_cache_hit_tokens`, so the stable tools+system prefix is reused without cache_control breakpoints.
+    `prompt_tokens` counts cached tokens too, so tokens_in subtracts the hit to keep Anthropic's meaning
+    (tokens_in = uncached input) and the trace comparable across providers.
+    """
+
+    supports_cancel = True
+    supports_text_stream = True
+
+    def __init__(self, client: Any = None, model: Optional[str] = None):
+        self.model = model or config.DEEPSEEK_MODEL
+        if client is None:
+            import httpx
+            client = httpx.Client(base_url=config.DEEPSEEK_BASE_URL,  # one keep-alive client: saves a TLS handshake
+                                  timeout=httpx.Timeout(90.0, connect=5.0))
+        self.client = client
+
+    @staticmethod
+    def _messages(system: str, messages: list[dict]) -> list[dict]:
+        out: list[dict] = [{"role": "system", "content": system}]
+        for m in messages:
+            if m["role"] == "user":
+                out.append({"role": "user", "content": m["text"]})
+            elif m["role"] == "assistant":
+                msg: dict = {"role": "assistant", "content": m.get("text") or None}
+                if m.get("tool_calls"):
+                    msg["tool_calls"] = [{"id": tc["id"], "type": "function",
+                                          "function": {"name": tc["name"],
+                                                       "arguments": json.dumps(tc["args"], ensure_ascii=False)}}
+                                         for tc in m["tool_calls"]]
+                out.append(msg)
+            elif m["role"] == "tool":
+                # OpenAI wants one message per result, each answering its own tool_call_id
+                out += [{"role": "tool", "tool_call_id": r["id"], "content": r["content"]} for r in m["results"]]
+        return out
+
+    def request(self, system: str, messages: list[dict], tools: list[dict], max_tokens: int,
+                json_mode: bool = False, stream: bool = False) -> dict:
+        """The exact request body (no HTTP call), so tests can assert the wire shape."""
+        body: dict = {"model": self.model, "messages": self._messages(system, messages), "max_tokens": max_tokens}
+        if tools:
+            body["tools"] = [{"type": "function",
+                              "function": {"name": t["name"], "description": t["description"],
+                                           "parameters": t["parameters"]}} for t in tools]
+        if json_mode:
+            body["response_format"] = {"type": "json_object"}
+        if config.DEEPSEEK_EFFORT:
+            body["reasoning_effort"] = config.DEEPSEEK_EFFORT
+        if stream:
+            body["stream"] = True
+            body["stream_options"] = {"include_usage": True}   # usage arrives on the last chunk
+        return body
+
+    def _headers(self) -> dict:
+        return {"Authorization": f"Bearer {os.environ[config.DEEPSEEK_KEY_ENV].strip()}"}
+
+    @staticmethod
+    def _tool_calls(raw: list[dict]) -> list[ToolCall]:
+        calls = []
+        for tc in raw:
+            fn = tc.get("function") or {}
+            args = fn.get("arguments") or "{}"
+            try:
+                parsed = json.loads(args) if args.strip() else {}
+            except ValueError as e:
+                # Truncated arguments mean the reply hit max_tokens; 502 so core.py retries once rather than 500s.
+                raise DeepSeekAPIError(502, f"tool call arguments were not valid JSON ({e})") from e
+            calls.append(ToolCall(tc.get("id") or uuid.uuid4().hex, fn.get("name") or "", parsed))
+        return calls
+
+    def _usage(self, res: LLMResponse, usage: dict) -> LLMResponse:
+        hit = int(usage.get("prompt_cache_hit_tokens") or 0)
+        res.tokens_in = max(int(usage.get("prompt_tokens") or 0) - hit, 0)
+        res.tokens_out = int(usage.get("completion_tokens") or 0)
+        res.cache_read = hit
+        return res
+
+    def complete(self, system, messages, tools, max_tokens=2048, json_mode=False,
+                 cancel: Optional[threading.Event] = None,
+                 on_text: Optional[Callable[[str], None]] = None) -> LLMResponse:
+        if cancel is None and on_text is None:
+            r = self.client.post("/chat/completions", headers=self._headers(),
+                                 json=self.request(system, messages, tools, max_tokens, json_mode))
+            if r.status_code != 200:
+                raise DeepSeekAPIError(r.status_code, r.text[:600])
+            data = r.json()
+            msg = ((data.get("choices") or [{}])[0].get("message")) or {}
+            res = LLMResponse(model=self.model, text=msg.get("content") or "",
+                              tool_calls=self._tool_calls(msg.get("tool_calls") or []))
+            return self._usage(res, data.get("usage") or {})
+
+        cancel = cancel or threading.Event()
+        body = self.request(system, messages, tools, max_tokens, json_mode, stream=True)
+        text, usage, chars = "", {}, 0
+        parts: dict[int, dict] = {}
+        with self.client.stream("POST", "/chat/completions", headers=self._headers(), json=body) as r:
+            if r.status_code != 200:
+                raise DeepSeekAPIError(r.status_code, r.read().decode("utf-8", "replace")[:600])
+            for line in r.iter_lines():          # leaving the block closes the HTTP stream -> generation stops
+                if cancel.is_set():
+                    raise LLMAborted(self.model, chars // 4, max_tokens)
+                if not line.startswith("data:"):
+                    continue
+                payload = line[5:].strip()
+                if payload == "[DONE]":
+                    break
+                try:
+                    chunk = json.loads(payload)
+                except ValueError:
+                    continue
+                if chunk.get("usage"):
+                    usage = chunk["usage"]
+                delta = ((chunk.get("choices") or [{}])[0].get("delta")) or {}
+                piece = delta.get("content") or ""
+                if piece:
+                    text += piece
+                    chars += len(piece)
+                    if on_text is not None:
+                        on_text(piece)
+                for tc in delta.get("tool_calls") or []:
+                    slot = parts.setdefault(int(tc.get("index") or 0), {"id": "", "function": {"name": "",
+                                                                                               "arguments": ""}})
+                    if tc.get("id"):
+                        slot["id"] = tc["id"]
+                    fn = tc.get("function") or {}
+                    if fn.get("name"):
+                        slot["function"]["name"] = fn["name"]
+                    if fn.get("arguments"):
+                        slot["function"]["arguments"] += fn["arguments"]
+                        chars += len(fn["arguments"])
+        res = LLMResponse(model=self.model, text=text,
+                          tool_calls=self._tool_calls([parts[i] for i in sorted(parts)]))
+        return self._usage(res, usage)
+
+
 def get_provider(name: Optional[str] = None, model: Optional[str] = None) -> LLMProvider:
     name = name or config.PROVIDER
-    return GeminiProvider(model=model) if name == "gemini" else AnthropicProvider(model=model)
+    if name == "gemini":
+        return GeminiProvider(model=model)
+    if name == "deepseek":
+        return DeepSeekProvider(model=model)
+    return AnthropicProvider(model=model)
 
 
 def fast_provider_for(main: LLMProvider) -> Optional[LLMProvider]:
@@ -263,6 +414,8 @@ def fast_provider_for(main: LLMProvider) -> Optional[LLMProvider]:
         return AnthropicProvider(client=main.client, model=config.AGENT_FAST_MODEL, cache=main.cache)
     if isinstance(main, GeminiProvider) and config.GEMINI_FAST_MODEL != main.model:
         return GeminiProvider(client=main.client, model=config.GEMINI_FAST_MODEL)
+    if isinstance(main, DeepSeekProvider) and config.DEEPSEEK_FAST_MODEL != main.model:
+        return DeepSeekProvider(client=main.client, model=config.DEEPSEEK_FAST_MODEL)
     return None
 
 
