@@ -159,6 +159,8 @@ class TestGenerationRequest(BaseModel):
     document_type: DocumentType = "test"
     institute_name: Optional[str] = Field(default=None, max_length=200)
     teacher_name: Optional[str] = Field(default=None, max_length=100)
+    # Teacher's own free-text advice for the AI (optional); injected into the generation prompt.
+    custom_instructions: Optional[str] = Field(default=None, max_length=500)
 
     @validator("institute_name", "teacher_name", pre=True)
     def _clean_optional_label(cls, v):
