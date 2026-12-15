@@ -1,6 +1,8 @@
 """Monthly per-plan voice allowance (Gate 2 #5; counts in the store since phase 3). No DB, no network."""
 from __future__ import annotations
 
+import logging
+
 import pytest
 
 from _agent_ids import ADMIN, MAIN
@@ -63,3 +65,70 @@ def test_live_blocked_user_gets_403_before_stt(api, monkeypatch):  # noqa: F811
     finally:
         c.app.dependency_overrides.pop(vapi.voice_gate, None)
     assert stt.calls == []
+
+
+# ── why voice is 403 ──────────────────────────────────────────────────────────
+
+def _live_ctx():
+    from agent.schemas import SessionCtx
+    import uuid as _uuid
+    return SessionCtx(user_id=_uuid.uuid4(), role="teacher", institute_id=_uuid.uuid4(), data_source="live")
+
+
+class _RaisingConn:
+    """A connect_real() stand-in whose execute raises, so _live_fetch's handlers can be exercised without a DB."""
+
+    def __init__(self, exc):
+        self.exc = exc
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *a):
+        return False
+
+    def execute(self, *a, **k):
+        raise self.exc
+
+
+def test_missing_allowance_function_is_logged(monkeypatch, caplog):
+    """Migration 32 unapplied blocks voice for every live user. Without this line the server says nothing at all
+    and the only visible symptom is a 403 on /agent/voice/transcribe."""
+    import psycopg
+    from agent.voice import allowance
+    monkeypatch.setattr("agent.db_real.connect_real",
+                        lambda: _RaisingConn(psycopg.errors.UndefinedFunction("nope")))
+    with caplog.at_level(logging.ERROR, logger="agent.voice.allowance"):
+        assert allowance._live_fetch("u") is None
+    assert "migration 32" in caplog.text
+
+
+def test_missing_grant_is_logged_with_the_fix(monkeypatch, caplog):
+    """Migration 32 ships the agent_ro grant commented out, so the function can exist and still be unreachable."""
+    import psycopg
+    from agent.voice import allowance
+    monkeypatch.setattr("agent.db_real.connect_real",
+                        lambda: _RaisingConn(psycopg.errors.InsufficientPrivilege("denied")))
+    with caplog.at_level(logging.ERROR, logger="agent.voice.allowance"):
+        assert allowance._live_fetch("u") == {"limit": 0}
+    assert "grant execute on function public.a4_voice_allowance(uuid) to agent_ro" in caplog.text
+
+
+def test_zero_plan_limit_is_logged(monkeypatch, caplog):
+    from agent.voice import allowance
+    monkeypatch.setattr(allowance, "live_fetch", lambda uid: {"limit": 0})
+    allowance.reset()
+    with caplog.at_level(logging.WARNING, logger="agent.voice.allowance"):
+        assert allowance._monthly_limit(_live_ctx()) == 0
+    assert "voice_monthly_limit" in caplog.text
+    allowance.reset()
+
+
+def test_a_real_plan_limit_logs_nothing(monkeypatch, caplog):
+    from agent.voice import allowance
+    monkeypatch.setattr(allowance, "live_fetch", lambda uid: {"limit": 200})
+    allowance.reset()
+    with caplog.at_level(logging.WARNING, logger="agent.voice.allowance"):
+        assert allowance._monthly_limit(_live_ctx()) == 200
+    assert "voice blocked" not in caplog.text
+    allowance.reset()

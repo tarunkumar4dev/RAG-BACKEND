@@ -97,7 +97,14 @@ def _live_fetch(uid: str) -> Optional[dict]:
         a = (row or {}).get("a") or {}
         return {"limit": int(a.get("limit", 0) or 0)}
     except psycopg.errors.UndefinedFunction:
+        logger.error("voice blocked: public.a4_voice_allowance does not exist (migration 32 not applied). "
+                     "Every live user gets 403 'voice is not in your plan'.")
         return None
+    except psycopg.errors.InsufficientPrivilege:
+        logger.error("voice blocked: the agent DB role may not execute public.a4_voice_allowance. Migration 32 "
+                     "leaves that grant commented out; run: "
+                     "grant execute on function public.a4_voice_allowance(uuid) to agent_ro")
+        return {"limit": 0}
     except Exception as e:  # noqa: BLE001  (DB down: fail closed, but say why in the log)
         logger.warning("voice allowance read failed: %s", type(e).__name__)
         return {"limit": 0}
@@ -117,6 +124,11 @@ def _monthly_limit(ctx: SessionCtx) -> int:
             return hit[1]
     a = live_fetch(uid)
     limit = 0 if a is None else int(a.get("limit", 0))   # migration 32 not applied: nothing is included
+    if limit == 0 and a is not None:
+        # The function answered and said zero, so the plan's voice_monthly_limit is NULL or 0. Migration 32 ships
+        # every plan as NULL, so this is the state right after it is applied and before the numbers are filled in.
+        logger.warning("voice blocked: this user's plan has voice_monthly_limit NULL or 0 -- set it on "
+                       "public.plans (-1 = unlimited) or voice stays 403 for them")
     with _lock:
         _limit_cache[uid] = (now, limit)
     return limit
