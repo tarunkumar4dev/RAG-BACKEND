@@ -211,3 +211,40 @@ def test_the_audit_records_who_decided_and_against_which_paper():
 def test_a_question_not_on_this_copy_is_simply_skipped():
     r = _result([_leaf("1", 1.0, 3.0)])
     assert _apply(r, "99") is None
+
+
+# ── the flag, and shipping before the migration ──────────────────────
+
+class _NoDatabase:
+    """Any call here means the flag-off path reached migration 56's table or function."""
+    def __getattr__(self, name):
+        def boom(*a, **kw):
+            raise AssertionError(f"flag off must not call the database: {name}()")
+        return boom
+
+
+def test_with_the_flag_off_nothing_reaches_the_database(monkeypatch):
+    """The code may be deployed before migration 56 is applied: with the flag off, the grading path has
+    to run without ambiguity_decisions, a4_leniency_in_force or check_sheets.leniency_audit existing."""
+    monkeypatch.delenv("AMBIGUITY_LENIENCY_ENABLED", raising=False)
+    r = _result([_leaf("1", 1.0, 3.0)])
+
+    assert leniency.enabled() is False
+    assert leniency.apply_in_force(_NoDatabase(), "owner", FP, r, None) == 0
+    assert r["graded_questions"][0]["marks_awarded"] == 1.0
+    assert "leniency_audit" not in r
+
+
+def test_a_paper_with_no_fingerprint_is_skipped_even_with_the_flag_on(monkeypatch):
+    monkeypatch.setenv("AMBIGUITY_LENIENCY_ENABLED", "1")
+    r = _result([_leaf("1", 1.0, 3.0)])
+    assert leniency.apply_in_force(_NoDatabase(), "owner", "", r, None) == 0
+
+
+def test_the_flag_reads_the_usual_spellings(monkeypatch):
+    for on in ("1", "true", "TRUE", "yes", "on"):
+        monkeypatch.setenv("AMBIGUITY_LENIENCY_ENABLED", on)
+        assert leniency.enabled() is True, on
+    for off in ("", "0", "false", "no", "off", " "):
+        monkeypatch.setenv("AMBIGUITY_LENIENCY_ENABLED", off)
+        assert leniency.enabled() is False, repr(off)
