@@ -47,7 +47,7 @@ from app.routers.copy_checker_router import _compact
 from app.routers.smart_assignment_router import DAILY_LIMIT, _storage_path, day_start_ist
 from app.services import smart_assignment_service as svc
 from app.services.answer_checker import (
-    advanced, copy_check, portal_result, preprocess, reliability, upload_validation, verify,
+    advanced, copy_check, leniency, portal_result, preprocess, reliability, upload_validation, verify,
 )
 from app.services.answer_checker.usage_cost import (
     _COUNTERS, _CHECKER_PRICES_USD, INR_PER_USD, _price_inr, add_usage, emit_usage_event, est_cost_inr,
@@ -838,6 +838,14 @@ class JobWorker:
             result["sheet_flags"] = (result.get("sheet_flags") or []) + [{
                 "code": "FALLBACK_MODEL", "page": None,
                 "message": "Checked with a secondary system. Please verify the marks."}]
+        # A question the teacher already gave to the whole class is given to this copy too, before
+        # anything else reads the marks: a copy checked after that decision belongs to the same batch
+        # and must not come out lower than the ones checked before it (migration 56). Check Copies only
+        # — an assignment-link copy has its own publish flow and is not part of a teacher's batch.
+        raised = leniency.apply_in_force(self.store, job["teacher_id"],
+                                         str((rubric or {}).get("source_fingerprint") or ""), result, rubric)
+        if raised:
+            logger.info(f"[jobs] {self._job_tag} {raised} question(s) already given to the class applied here")
         portal_result.drop_unfit_language(result)      # before the line below, so it fills the gaps
         portal_result.fill_deduction_reasons(result)
         reasons, confidence, by_q = portal_result.review(result, rubric)

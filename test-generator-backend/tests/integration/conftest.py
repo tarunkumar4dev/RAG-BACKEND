@@ -152,7 +152,7 @@ def db(pg_uri):
     d = DB(pg_uri)
     d.q("""delete from check_jobs; delete from smart_assignment_checks; delete from check_sheets;
            delete from check_sessions; delete from submissions; delete from storage.objects;
-           delete from open_submitters;
+           delete from open_submitters; delete from ambiguity_decisions;
            update assignment_ai_keys set answer_key_path = %s where assignment_id = any(%s::uuid[]);
            update assignments set max_pages = 30, auto_publish = (id = %s), max_mb = 10,
                   allowed_mimes = array['application/pdf','image/jpeg','image/png','image/webp']

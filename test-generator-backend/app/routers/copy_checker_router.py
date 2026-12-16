@@ -516,3 +516,56 @@ async def override_question_marks(sheet_id: str, q_no: str, body: MarksOverride,
         logger.error(f"Marks override failed: {e}", exc_info=True)
         raise HTTPException(status_code=500, detail="Could not save the marks. Please try again.")
     return {"ok": True, "sheet": sheet}
+
+
+# ── "Give everyone full marks on this question" (migration 56) ───────────────────────────
+
+class LeniencyBody(BaseModel):
+    sub_id: str = Field(min_length=1, max_length=40)
+    undo: bool = False
+
+
+def _leniency_context(c: _Caller, session_id: str, sub_id: str) -> tuple:
+    """(store, fingerprint, points_hash) for a ruling about one sub-part of this session's paper.
+    RLS on check_sessions means another teacher's session is simply not found."""
+    from app.services.answer_checker import leniency
+    if not leniency.enabled():
+        raise HTTPException(status_code=404, detail="Not available.")
+    session = _get_session(c, session_id)
+    rubric = session.get("rubric") or {}
+    fingerprint = str(rubric.get("source_fingerprint") or "")
+    if not fingerprint or session.get("rubric_status") != "ready":
+        raise HTTPException(status_code=409, detail="The marking scheme for this paper is not ready yet.")
+    ph = leniency.points_hash(rubric, sub_id)
+    if not ph:
+        raise HTTPException(status_code=404, detail=f"{sub_id} is not in this paper's marking scheme.")
+    return _rubric_store(), fingerprint, ph
+
+
+@router.get("/sessions/{session_id}/leniency/{sub_id}/plan")
+async def leniency_plan(session_id: str, sub_id: str, c: _Caller = Depends(require_caller)):
+    """What giving this question to the class would change — copies, how many are approved, how many
+    parent links stop working — so the teacher confirms against real numbers. Changes nothing."""
+    from app.services.answer_checker import leniency
+    _uuid_or_404(session_id, "Check")
+    store, fingerprint, ph = await run_in_threadpool(_leniency_context, c, session_id, sub_id)
+    candidates = await run_in_threadpool(store.leniency_candidates, str(c.user.id), fingerprint)
+    return {"ok": True, "plan": leniency.plan(candidates, sub_id, ph)}
+
+
+@router.post("/sessions/{session_id}/leniency")
+async def leniency_apply(session_id: str, body: LeniencyBody, c: _Caller = Depends(require_caller)):
+    """Give the question to the class, or take it back. One transaction over every copy of this
+    teacher's that was graded against the same paper and the same marking points."""
+    from app.services.answer_checker import leniency
+    _uuid_or_404(session_id, "Check")
+    store, fingerprint, ph = await run_in_threadpool(_leniency_context, c, session_id, body.sub_id)
+    try:
+        out = await run_in_threadpool(leniency.apply_across_paper, store, str(c.user.id), fingerprint,
+                                      body.sub_id, ph, str(c.user.id), body.undo)
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.error(f"Leniency apply failed: {e}", exc_info=True)
+        raise HTTPException(status_code=500, detail="Could not change the marks. Please try again.")
+    return {"ok": True, **out}

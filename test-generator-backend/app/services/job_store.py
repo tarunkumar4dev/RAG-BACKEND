@@ -310,6 +310,65 @@ class JobStore:
             cur.execute("update public.check_jobs set checkpoint = %s, updated_at = now() where id = %s",
                         (Json(checkpoint), job_id))
 
+    # ── leniency ("give everyone full marks on this question", migration 56) ──────────
+    def leniency_candidates(self, owner_id: str, fingerprint: str) -> list:
+        """Every checked copy this owner graded against this paper, with its session's rubric so the
+        caller can compare marking-point hashes. The owner is part of the query, not a filter applied
+        afterwards: another teacher's byte-identical paper must never appear here."""
+        return self._all("""select json_build_object(
+                                     'sheet_id', sh.id, 'session_id', s.id, 'session_title', s.title,
+                                     'status', sh.status, 'review_blocked', sh.review_blocked,
+                                     'ai_result', sh.ai_result, 'rubric', s.rubric,
+                                     'has_link', exists (select 1 from public.parent_pdf_links l
+                                                          where l.sheet_id = sh.id and l.expires_at > now()))
+                              from public.check_sheets sh
+                              join public.check_sessions s on s.id = sh.session_id
+                             where s.teacher_id = %s and sh.teacher_id = %s
+                               and s.rubric ->> 'source_fingerprint' = %s
+                               and sh.ai_result is not null and sh.submission_id is null
+                             order by s.created_at, sh.created_at""",
+                         (owner_id, owner_id, fingerprint))
+
+    def leniency_in_force(self, owner_id: str, fingerprint: str) -> list:
+        """(sub_id, points_hash) pairs this owner has ruled lenient for this paper — newest ruling per
+        key, 'normal' rows excluded. Empty when nothing was ruled."""
+        return self._all("select json_build_object('sub_id', sub_id, 'points_hash', points_hash)"
+                         " from public.a4_leniency_in_force(%s, %s)", (owner_id, fingerprint))
+
+    def leniency_record(self, owner_id: str, fingerprint: str, sub_id: str, points_hash: str,
+                        decision: str, decided_by: str, policy_version: int) -> str:
+        """Append the ruling. Rows are never updated: undoing inserts a 'normal' row of its own, so the
+        history of what was decided and when stays readable."""
+        return self._one("""insert into public.ambiguity_decisions
+                              (owner_id, source_fingerprint, sub_id, points_hash, policy_version,
+                               decision, decided_by)
+                            values (%s, %s, %s, %s, %s, %s, %s) returning id::text""",
+                         (owner_id, fingerprint, sub_id, points_hash, policy_version, decision, decided_by))
+
+    @contextlib.contextmanager
+    def transaction(self):
+        """One transaction for a whole leniency apply: the ruling and every copy it touches commit
+        together, or nothing does. Sheets are locked as they are read, so two teachers clicking at once
+        serialise instead of racing."""
+        with self._cur(tx=True) as cur:
+            yield cur
+
+    @staticmethod
+    def lock_sheet(cur, sheet_id: str) -> Optional[dict]:
+        cur.execute("select row_to_json(sh) from public.check_sheets sh where id = %s for update", (sheet_id,))
+        row = cur.fetchone()
+        return row[0] if row else None
+
+    @staticmethod
+    def write_leniency(cur, sheet_id: str, result: dict, ai_marks: float, audit: list) -> None:
+        """The adjusted marks and the audit trail. status is NOT touched: changing ai_result is enough —
+        a4_check_sheet_final (55) sees the new result, clears any stale approval and drops the parent's
+        link, because the marks those were given for no longer exist."""
+        cur.execute("""update public.check_sheets
+                          set ai_result = %s, ai_marks = %s, leniency_audit = %s, updated_at = now()
+                        where id = %s""",
+                    (Json(result), ai_marks, Json(audit), sheet_id))
+
     def mark_sheet_failed(self, sheet_id: str, message: str) -> None:
         with self._cur() as cur:
             cur.execute("update public.check_sheets set status = 'failed', error = %s, updated_at = now() where id = %s",
