@@ -13,6 +13,8 @@ import logging
 import time
 from typing import Optional
 
+from app.services.answer_checker import report_language
+
 logger = logging.getLogger("a4ai.checker.advanced")
 
 
@@ -233,6 +235,8 @@ Paper level:
 - "study_plan": 3-4 concrete tasks for the next week, each {{"task": "...", "why": "..."}}
   (e.g. task "Write the 3 laws of refraction from memory, check against the book", why "lost 2 marks in Q4").
 - "teacher_note": one line for the teacher about this student's pattern (e.g. "Knows concepts, loses marks on units").
+  This one line is for the teacher only and is never shown to the student.
+""" + report_language.PROMPT_RULE + """
 
 GRADED QUESTIONS:
 {graded_json}
@@ -421,6 +425,51 @@ def parse_advice(raw: dict, result: Optional[dict] = None) -> dict:
     if result is not None:
         out.update(analyse(result, by_leaf))
     return out
+
+
+def unfit_language(advice: dict) -> list:
+    """Every (path, word) in this advice a student should not read. `teacher_note` is the teacher's own."""
+    return report_language.scan_tree(advice)
+
+
+def drop_unfit_language(advice: dict) -> int:
+    """Remove the text a student should not read, field by field, and return how many fields went.
+
+    Each field is dropped whole rather than edited: cutting "appears" out of "appears incomplete" leaves a
+    firmer accusation than the model made. What stays behind still tells the student everything that
+    decides marks — the marking steps, the model answer and the server's own deduction reason — so a
+    dropped line costs encouragement, never evidence. `teacher_note` is left alone; it is not on the report.
+    """
+    dropped = 0
+    for leaf in (advice.get("by_leaf") or {}).values():
+        if not isinstance(leaf, dict):
+            continue
+        for field in ("concept", "encouragement"):
+            if leaf.get(field) and not report_language.is_clean(leaf[field]):
+                leaf[field] = ""
+                dropped += 1
+        fixes = [f for f in leaf.get("fixes") or [] if report_language.is_clean(f)]
+        dropped += len(leaf.get("fixes") or []) - len(fixes)
+        leaf["fixes"] = fixes
+        for step in leaf.get("steps") or []:
+            if step.get("note") and not report_language.is_clean(step["note"]):
+                step["note"] = ""            # the step itself stays: it is what the answer needed
+                dropped += 1
+    for field in ("strengths", "focus"):
+        kept = [s for s in advice.get(field) or [] if report_language.is_clean(s)]
+        dropped += len(advice.get(field) or []) - len(kept)
+        advice[field] = kept
+    plan = []
+    for p in advice.get("study_plan") or []:
+        if not report_language.is_clean(p.get("task")):
+            dropped += 1
+            continue
+        if p.get("why") and not report_language.is_clean(p["why"]):
+            p["why"] = ""
+            dropped += 1
+        plan.append(p)
+    advice["study_plan"] = plan
+    return dropped
 
 
 def analyse(result: dict, by_leaf: dict) -> dict:
