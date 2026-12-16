@@ -806,6 +806,17 @@ question's / sub-part's marks.
   examiner would check (each fact, step, term, label), and set scheme_source = "estimated".
 - MCQ / one-word / fill-in-the-blank: one point = the correct option/word.
 - Numericals: method / formula, substitution, final answer with unit — as separate points.
+  Where the key PRINTS a step split ("formula ½ + answer ½", "1 + 1 + 1"), keep exactly those steps with
+  exactly those marks. Never merge a printed split into one "final answer" point: a student who shows the
+  right method and slips at the last step can only earn the method mark if the key's own step is a point.
+  Equally, never invent a split the key does not print — on a 1-mark question whose key gives the mark for
+  the final value alone, that is ONE point, and a wrong final value earns nothing.
+- "atomic": true on a point whose mark the key gives indivisibly — an mcq option letter, a one-word answer,
+  a single final value. Leave it out otherwise. It does not change any marks; the teacher is shown it so
+  they can see the key allowed no partial credit there.
+- "split_source": "estimated" on a point whose marks YOU divided rather than read from the key. Leave it
+  out when the key printed the split. Teachers are shown which marks were guessed, so never label a
+  guessed split as the key's own.
 - Diagrams: drawing + each required label as points.
 - "expected": what the student must write for this point, in the key's words.
 - "accept" (only when the key lists alternatives for this point, e.g. "N / newton", "accept: CO2 or carbon
@@ -875,7 +886,7 @@ def _normalize_points(item: dict, marks: float, prefix: str) -> None:
         item["points"] = [{
             "id": f"{prefix}.1", "text": "Answer",
             "expected": item.get("model_answer") or item.get("question_text") or item.get("text") or "",
-            "marks": marks,
+            "marks": marks, "split_source": "estimated",
         }]
         item["scheme_source"] = "estimated"
         return
@@ -897,6 +908,15 @@ def _normalize_points(item: dict, marks: float, prefix: str) -> None:
             p["final_value"] = str(fv).strip()[:40]
         else:
             p.pop("final_value", None)
+        # Teacher-facing scheme metadata; neither is sent to the grader or used in any arithmetic.
+        if p.get("atomic") is True:
+            p["atomic"] = True
+        else:
+            p.pop("atomic", None)
+        if p.get("split_source") == "estimated":
+            p["split_source"] = "estimated"
+        else:
+            p.pop("split_source", None)
 
     total = sum(p["marks"] for p in points)
     zero = [p for p in points if p["marks"] <= 0]
@@ -905,6 +925,9 @@ def _normalize_points(item: dict, marks: float, prefix: str) -> None:
         logger.info(f"[RUBRIC] {prefix}: points sum {total:g} != marks {marks:g}, re-splitting")
         for p, m in zip(points, _apportion(marks, [p["marks"] for p in points])):
             p["marks"] = m
+            # We did this split, not the answer key: say so, or a teacher reading the report would take
+            # a re-apportioned mark for one the key printed.
+            p["split_source"] = "estimated"
         item["scheme_source"] = "adjusted"
     item["points"] = points
 
@@ -1490,6 +1513,9 @@ do not complete unfinished answers. Write [illegible] for a word you cannot read
 "student_answer" is that transcription: for an mcq start with the option the student chose ("(b) Oxygen");
 for a numerical keep every step and the final answer with its unit as written; chemical formulas with plain
 digits (H2O, CaCO3) and arrows as "->"; a drawing as [diagram: what is drawn and its labels].
+Whenever "attempted" is true, "student_answer" must NOT be empty: write what is actually on the page, even
+a fragment, even just "[illegible]". The teacher is shown this transcription next to the marks, so an
+attempted answer with nothing transcribed leaves them no way to see why marks were lost.
 
 STEP 3 — JUDGE EVERY MARKING POINT
 STRICTNESS: {strictness.upper()} — {rule}
@@ -1512,6 +1538,11 @@ Rules:
 - "reason": one short sentence why (for the teacher).
 - "borderline": true when a careful teacher could reasonably give a different verdict (e.g. a one-word
   answer that names the right thing but not the action asked for). The teacher will review it.
+- BENEFIT OF THE DOUBT: when you are genuinely torn between two NEIGHBOURING verdicts for the same point
+  and the evidence supports either, choose the HIGHER one and set "borderline": true. This is what a board
+  examiner does with a doubtful answer. It never applies when the answer is definitely wrong — a wrong
+  final value, a wrong option letter, a statement the key contradicts — and it never moves a verdict by
+  more than one step. It cannot award a mark the point does not carry: the marks are fixed by the rubric.
 - OR-questions (same or_group): grade whichever alternative(s) the student actually attempted; mark the
   others attempted = false.
 - If you cannot read part of an answer, set legibility_issue = true and confidence = "low" for it.
@@ -1594,12 +1625,18 @@ def _score_leaf(leaf: dict, ans: Optional[dict], answer_type: str, scheme_source
         if verdict == "full":
             got = p["marks"]  # never lose marks to rounding on a fully met point
         awarded += got
-        points_out.append({
+        out = {
             "id": p["id"], "text": p.get("text", ""), "expected": p.get("expected", ""),
             "max_marks": p["marks"], "marks_awarded": got, "verdict": verdict if attempted else "none",
             "evidence": str(v.get("evidence") or ""), "reason": str(v.get("reason") or ""),
             "borderline": bool(v.get("borderline")) and attempted,
-        })
+        }
+        # Carried for the teacher only: neither changes a mark (the marks are already in `got` above).
+        if p.get("atomic"):
+            out["atomic"] = True                     # the key allowed no partial credit on this point
+        if p.get("split_source") == "estimated":
+            out["split_source"] = "estimated"        # this point's marks were divided by us, not by the key
+        points_out.append(out)
 
     if any(abs(p["marks"] * 2 - round(p["marks"] * 2)) > 1e-6 for p in leaf["points"]):
         # points of 0.43 etc. (many items sharing few marks): the answer's marks go on the 0.5 grid, ties down
