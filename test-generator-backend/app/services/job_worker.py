@@ -81,6 +81,16 @@ PARK_RECHECK_S = 600                  # a waiting long copy looks at its chunks 
 # last line of defence). Over the cap the worker claims nothing until the next IST day.
 DAILY_BUDGET_INR = float(os.getenv("CHECKER_DAILY_BUDGET_INR", "150"))
 
+# Added to the advice prompt for the one retry after the reply came back with words a student must not
+# read. Naming them back is deliberate: the first attempt had the rule in general terms and still broke it.
+_ADVICE_LANGUAGE_RETRY = """
+
+YOUR PREVIOUS ANSWER USED WORDS THIS REPORT MAY NOT CARRY. Write it again, same JSON, same marks, same
+steps, but never these: AI, grace, reliable, reliability, disputed, dispute, might, may, possibly,
+probably, likely, perhaps, appears, seems, suggests, indicates, could be, we believe, estimated.
+Not "the student seems to have misread the formula" — "the student used the wrong formula". State what
+is wrong and what the answer should have been. The marks are already decided; nothing here is in doubt."""
+
 SUBMISSIONS_BUCKET = "submissions"
 SHEETS_BUCKET = "answer-sheets"
 _RETRY_CODES = {"GEMINI_429", "GEMINI_5XX", "TIMEOUT", "GEMINI_CONFIG", "UNKNOWN"}
@@ -828,6 +838,7 @@ class JobWorker:
             result["sheet_flags"] = (result.get("sheet_flags") or []) + [{
                 "code": "FALLBACK_MODEL", "page": None,
                 "message": "Checked with a secondary system. Please verify the marks."}]
+        portal_result.drop_unfit_language(result)      # before the line below, so it fills the gaps
         portal_result.fill_deduction_reasons(result)
         reasons, confidence, by_q = portal_result.review(result, rubric)
         blocking, integrity = portal_result.copy_integrity(result, sheet.get("pages"))
@@ -874,6 +885,7 @@ class JobWorker:
             flags = flags + [{"code": "FALLBACK_MODEL", "page": None,
                               "message": "Checked with a secondary system. Please verify the marks."}]
         result["sheet_flags"] = (result.get("sheet_flags") or []) + flags
+        portal_result.drop_unfit_language(result)      # before the line below, so it fills the gaps
         portal_result.fill_deduction_reasons(result)
         reasons, confidence, by_q = portal_result.review(result, rubric)
         blocking, integrity = portal_result.copy_integrity(result, sheet.get("pages"))
@@ -1127,8 +1139,27 @@ class JobWorker:
             with svc.usage_meter() as meter:
                 raw = svc._generate_json(svc._get_client(), [prompt], "ADVICE")
                 self._run_usage = add_usage(self._run_usage, meter.as_dict())
-
         advice = advanced.parse_advice(raw, result)
+
+        # The prompt forbids hedging and the machinery words, and the model still writes them: measured on
+        # production, 7 of 43 advice records carried one. So the reply is read back, and a dirty one is
+        # asked for again — once. A second call here is a text-only call on a copy already graded, so it
+        # cannot change a mark; what it costs is a fraction of the grading call.
+        unfit = advanced.unfit_language(advice)
+        if unfit:
+            logger.warning(f"[jobs] {self._job_tag} advice language retry: "
+                           f"{sorted({w for _, w in unfit})}")
+            with self._stage("advice_ai"), svc.call_settings(timeout_s=RUBRIC_CALL_TIMEOUT_S):
+                with svc.usage_meter() as meter:
+                    raw = svc._generate_json(svc._get_client(), [prompt + _ADVICE_LANGUAGE_RETRY], "ADVICE")
+                    self._run_usage = add_usage(self._run_usage, meter.as_dict())
+            advice = advanced.parse_advice(raw, result)
+            dropped = advanced.drop_unfit_language(advice)
+            if dropped:
+                # Twice is enough. What is left still carries the marking steps, the model answer and the
+                # server's own deduction reasons, so the student loses encouragement, never evidence.
+                logger.warning(f"[jobs] {self._job_tag} advice language: {dropped} field(s) dropped after retry")
+
         advice["graded_at"] = sheet.get("checked_at") or sheet.get("updated_at")
 
         usage = self._usage_with_stages(job)

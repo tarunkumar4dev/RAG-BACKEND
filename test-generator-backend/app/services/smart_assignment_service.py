@@ -1535,7 +1535,12 @@ Rules:
   verdict is "full" regardless of the text that follows. The option letter is authoritative.
 - "evidence": the student's own words for this point, copied from your student_answer (max 20 words), ""
   if nothing written. For a drawing start with [diagram]. The server checks that the quote is in the answer.
-- "reason": one short sentence why (for the teacher).
+- "reason": one short sentence why. A student and their parent read this on the report, so write it the
+  way a teacher writes in the margin: say what is wrong and what was expected. Never hedge — not "seems
+  to have used the wrong formula" but "used the wrong formula". Never write AI, grace, reliable,
+  reliability, disputed, dispute, might, may, possibly, probably, likely, perhaps, appears, seems,
+  suggests, indicates, could be, we believe or estimated. The same applies to "feedback" and
+  "overall_remarks". The marks are settled by the time anyone reads them; nothing is in doubt.
 - "borderline": true when a careful teacher could reasonably give a different verdict (e.g. a one-word
   answer that names the right thing but not the action asked for). The teacher will review it.
 - BENEFIT OF THE DOUBT: when you are genuinely torn between two NEIGHBOURING verdicts for the same point

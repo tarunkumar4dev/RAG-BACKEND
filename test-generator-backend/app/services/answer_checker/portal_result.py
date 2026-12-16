@@ -8,10 +8,13 @@ What the job worker adds on top of grade_copy's result for an assignment-link co
   merge_chunks()   a long copy is graded in chunks of 10-12 pages; the chunk results are merged by question
 """
 
+import logging
 import os
 
 from app.routers.copy_checker_router import _apply_overrides
-from app.services.answer_checker import crosscheck, verify
+from app.services.answer_checker import crosscheck, report_language, verify
+
+logger = logging.getLogger(__name__)
 
 CONFIDENCE_VALUE = {"low": 0.4, "medium": 0.75, "high": 0.95}
 # A question whose confidence is below this needs review. A rubric question may set its own
@@ -153,6 +156,35 @@ def copy_integrity(result: dict, pages: list | None = None) -> tuple:
 def blocked(reasons, codes) -> bool:
     """True when anything in either list holds publication back (see BLOCKING)."""
     return bool((set(reasons) | set(codes)) & BLOCKING)
+
+
+def drop_unfit_language(result: dict) -> int:
+    """Clear the report text a student must not read, and return how many fields went.
+
+    Covers the three places the grading call writes prose a parent sees: each marking point's `reason`,
+    each answer's `feedback`, and the copy's `overall_remarks`. Marks, verdicts, evidence and the
+    student's own transcription are never touched — this only removes wording.
+
+    Unlike the advice call there is no retry here: re-running a grading call costs about a rupee and
+    could land on different verdicts, so a hedged sentence is dropped and fill_deduction_reasons()
+    below writes the rubric-grounded reason in its place. Run this BEFORE that function, so it sees the
+    cleared reasons and falls through to the marking point's own `expected`.
+    """
+    dropped = 0
+    if result.get("overall_remarks") and not report_language.is_clean(result["overall_remarks"]):
+        result["overall_remarks"] = ""
+        dropped += 1
+    for leaf in _counted_leaves(result):
+        if leaf.get("feedback") and not report_language.is_clean(leaf["feedback"]):
+            leaf["feedback"] = ""
+            dropped += 1
+        for p in leaf.get("points") or []:
+            if p.get("reason") and not report_language.is_clean(p["reason"]):
+                p["reason"] = ""
+                dropped += 1
+    if dropped:
+        logger.warning(f"[report] {dropped} field(s) dropped from a copy: not fit for a student report")
+    return dropped
 
 
 def _generic(missed: int, total: int) -> str:
