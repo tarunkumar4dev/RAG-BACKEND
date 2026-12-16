@@ -300,10 +300,11 @@ class JobStore:
             cur.execute("""update public.check_sheets
                               set status = 'checked', ai_result = %s, ai_marks = %s, max_marks = %s, error = null,
                                   checked_at = now(), updated_at = now(), needs_review_reasons = %s::public.a4_review_reason[],
-                                  confidence = %s, model_version = %s
+                                  confidence = %s, model_version = %s, review_blocked = %s
                             where id = %s""",
                         (Json(fields["ai_result"]), fields["ai_marks"], fields["max_marks"],
-                         list(fields["needs_review_reasons"]), fields["confidence"], fields["model_version"], sheet_id))
+                         list(fields["needs_review_reasons"]), fields["confidence"], fields["model_version"],
+                         bool(fields["review_blocked"]), sheet_id))
             if audit:
                 self._insert_audit(cur, audit)
             cur.execute("update public.check_jobs set checkpoint = %s, updated_at = now() where id = %s",

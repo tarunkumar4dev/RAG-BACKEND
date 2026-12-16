@@ -828,18 +828,22 @@ class JobWorker:
             result["sheet_flags"] = (result.get("sheet_flags") or []) + [{
                 "code": "FALLBACK_MODEL", "page": None,
                 "message": "Checked with a secondary system. Please verify the marks."}]
+        portal_result.fill_deduction_reasons(result)
         reasons, confidence, by_q = portal_result.review(result, rubric)
+        blocking, integrity = portal_result.copy_integrity(result, sheet.get("pages"))
         model = (next((m for m in graded_by if m != svc.CHECKER_MODEL), None) or self._run_usage.get("model")
                  or (job.get("usage") or {}).get("model") or svc.CHECKER_MODEL)
         compact = _compact(result)
-        compact["review"] = {"reasons": reasons, "by_question": by_q}
+        compact["review"] = {"reasons": reasons, "by_question": by_q,
+                             "blocking": blocking, "integrity": integrity}
         compact["meta"] = {**meta, "model_version": model, "strictness": strictness,
                            "models": {"rubric": rubric.get("model"), "grade": graded_by},
                            "primary_model": svc.CHECKER_MODEL}
         total = float(result.get("total_marks_awarded") or 0)
         max_marks = float(result.get("max_marks") or 0)
         fields = {"ai_result": compact, "ai_marks": total, "max_marks": max_marks, "needs_review_reasons": reasons,
-                  "confidence": confidence, "model_version": model}
+                  "confidence": confidence, "model_version": model,
+                  "review_blocked": portal_result.blocked(reasons, blocking)}
         audit = {     # = one check in the teacher's daily count, like the copy-checker route's row
             "teacher_id": job["teacher_id"], "student_name": sheet.get("student_name"),
             "student_class": session.get("class_grade"), "student_roll": sheet.get("roll_no"),
@@ -870,11 +874,14 @@ class JobWorker:
             flags = flags + [{"code": "FALLBACK_MODEL", "page": None,
                               "message": "Checked with a secondary system. Please verify the marks."}]
         result["sheet_flags"] = (result.get("sheet_flags") or []) + flags
+        portal_result.fill_deduction_reasons(result)
         reasons, confidence, by_q = portal_result.review(result, rubric)
+        blocking, integrity = portal_result.copy_integrity(result, sheet.get("pages"))
         model = (next((m for m in graded_by if m != svc.CHECKER_MODEL), None) or self._run_usage.get("model")
                  or (job.get("usage") or {}).get("model") or svc.CHECKER_MODEL)
         compact = _compact(result)
-        compact["review"] = {"reasons": reasons, "by_question": by_q}
+        compact["review"] = {"reasons": reasons, "by_question": by_q,
+                             "blocking": blocking, "integrity": integrity}
         compact["meta"] = {**meta, "answer_key_version": key.get("version"), "model_version": model,
                            "strictness": key.get("strictness") or "medium",
                            "models": {"rubric": rubric.get("model"), "grade": graded_by},
@@ -882,7 +889,8 @@ class JobWorker:
         total = float(result.get("total_marks_awarded") or 0)
         max_marks = float(result.get("max_marks") or 0)
         fields = {"ai_result": compact, "ai_marks": total, "max_marks": max_marks, "needs_review_reasons": reasons,
-                  "confidence": confidence, "model_version": model}
+                  "confidence": confidence, "model_version": model,
+                  "review_blocked": portal_result.blocked(reasons, blocking)}
         audit = {
             "teacher_id": job["teacher_id"], "student_name": sheet.get("student_name"), "student_class":
             session.get("class_grade"), "student_roll": sheet.get("roll_no"),

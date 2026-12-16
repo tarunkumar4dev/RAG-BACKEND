@@ -1,9 +1,11 @@
 """
 What the job worker adds on top of grade_copy's result for an assignment-link copy (pure functions, no I/O):
 
-  review()        per-question confidence threshold → check_sheets.needs_review_reasons (enum a4_review_reason)
-                  and check_sheets.confidence (0..1)
-  merge_chunks()  a long copy is graded in chunks of 10-12 pages; the chunk results are merged by question
+  review()         per-question confidence threshold → check_sheets.needs_review_reasons (enum a4_review_reason)
+                   and check_sheets.confidence (0..1)
+  copy_integrity() whether the copy may be published without a teacher looking at it first
+  fill_deduction_reasons()  a plain reason on every counted answer that lost marks
+  merge_chunks()   a long copy is graded in chunks of 10-12 pages; the chunk results are merged by question
 """
 
 import os
@@ -16,6 +18,24 @@ CONFIDENCE_VALUE = {"low": 0.4, "medium": 0.75, "high": 0.95}
 # ("review_min_confidence": "high" for a 10-mark derivation, say); this is the default for the rest.
 DEFAULT_MIN_CONFIDENCE = os.getenv("CHECKER_REVIEW_MIN_CONFIDENCE", "medium")
 REASON_ORDER = ("empty_answer", "illegible", "low_confidence", "key_missing", "blank_pages", "bad_scan", "fallback_model")
+
+# Reasons that hold a copy at 'checked' until a teacher approves it (migration 55 gates on
+# check_sheets.review_blocked). Everything else is shown to the teacher but never stops publication:
+# a student skipping one question (empty_answer) or one hard-to-read word (illegible) is ordinary.
+BLOCKING = frozenset({
+    "no_answers_found",              # not one answer anywhere on a copy that has questions to answer
+    "pages_have_ink_but_no_answers", # pages carry writing, none of it an answer — a wrong file, probably
+    "almost_nothing_attempted",      # under ALMOST_NOTHING of the paper attempted and nothing scored
+    "upload_incomplete",             # fewer pages reached the grader than were uploaded
+    "upload_telemetry_missing",      # we cannot tell how many pages reached it: never assume all of them
+    "fallback_model", "bad_scan", "blank_pages",
+})
+INFORMATIONAL = frozenset({"empty_answer", "illegible", "low_confidence", "key_missing", "duplicate_pages"})
+
+# Under this share of the paper attempted, with nothing scored, a teacher checks before parents see it.
+ALMOST_NOTHING = 0.15
+
+MSG_NOT_ATTEMPTED = "Nothing was written for this answer."
 
 _NOT_FOUND = "Answer not found"
 _ESTIMATED = "estimated"
@@ -35,14 +55,18 @@ def review(result: dict, rubric: dict) -> tuple:
     for gq in result.get("graded_questions") or []:
         if gq.get("counted") is False:
             continue
-        if gq.get("not_attempted"):
-            continue
         threshold = _threshold(gq.get("q_no"), rubric)
         mine = set()
         for leaf in gq.get("subpart_grades") or [gq]:
             if leaf.get("counted") is False:
                 continue
             if leaf.get("not_attempted"):
+                # An unattempted answer used to be skipped here, so `empty_answer` — documented since the
+                # first portal spec and asserted by test_review_reasons_per_question — stopped being set at
+                # all. A copy where nothing was attempted then came out with no reasons and no confidence,
+                # and the trigger published it (15 Dec: 0/86 on sheet bb03399b, which was the question paper).
+                # Its confidence is still left out of the average: a blank answer carries no grading opinion.
+                mine.add("empty_answer")
                 continue
             conf = CONFIDENCE_VALUE.get(str(leaf.get("confidence") or "medium").lower(), CONFIDENCE_VALUE["medium"])
             values.append(conf)
@@ -64,6 +88,110 @@ def review(result: dict, rubric: dict) -> tuple:
         reasons.add("bad_scan")
     confidence = round(sum(values) / len(values), 3) if values else None
     return sorted(reasons, key=REASON_ORDER.index), confidence, by_q
+
+
+def _counted_leaves(result: dict) -> list:
+    out = []
+    for gq in result.get("graded_questions") or []:
+        if gq.get("counted") is False:
+            continue
+        for leaf in gq.get("subpart_grades") or [gq]:
+            if leaf.get("counted") is False:
+                continue
+            out.append(leaf)
+    return out
+
+
+def copy_integrity(result: dict, pages: list | None = None) -> tuple:
+    """(codes, detail) — can this copy be published without a teacher looking at it first?
+
+    Reads structured signals only: how many answers were attempted, how many pages the preprocessor
+    found blank, how many pages actually reached the grader. It deliberately does NOT read a leaf's
+    confidence or reliability — those answer "how sure are we about this mark", which is a different
+    question and is exactly what went wrong: an unattempted answer scores 92/"high" on both, so a copy
+    with nothing attempted looked maximally trustworthy. It also does not read the model's prose: on
+    15 Dec a copy whose own remark said "the sheets contain only the printed question paper and answer
+    key" was published at 0/86 because no structured signal was looking (sheet bb03399b).
+
+    `pages` is check_sheets.pages — the paths uploaded for this copy.
+    """
+    leaves = _counted_leaves(result)
+    counted = len(leaves)
+    attempted = sum(1 for leaf in leaves if not leaf.get("not_attempted"))
+    blank = sum(1 for f in result.get("sheet_flags") or [] if f.get("code") == "BLANK_PAGE")
+    sent = (result.get("usage") or {}).get("pages_sent")
+    paths = [p for p in (pages or []) if p]
+    distinct = len(set(paths))
+
+    codes: list = []
+    detail = {"counted_leaves": counted, "attempted_leaves": attempted, "blank_pages": blank,
+              "pages_sent": sent, "pages_listed": len(paths), "pages_distinct": distinct}
+
+    if counted:
+        fraction = attempted / counted
+        detail["attempted_fraction"] = round(fraction, 3)
+        if attempted == 0:
+            codes.append("no_answers_found")
+            # Blank paper is an honest (if still reviewable) zero; pages full of writing that holds no
+            # answer is the fingerprint of the wrong file. Suspicious, not proof — the teacher decides.
+            if blank == 0:
+                codes.append("pages_have_ink_but_no_answers")
+        elif fraction < ALMOST_NOTHING and float(result.get("total_marks_awarded") or 0) == 0:
+            codes.append("almost_nothing_attempted")
+
+    # A blank page is held back from the grader on purpose, so pages_sent is short by exactly the
+    # blank ones on a healthy copy. Anything shorter than that means pages went missing on the way.
+    if sent is None:
+        codes.append("upload_telemetry_missing")
+    elif distinct and int(sent) + blank < distinct:
+        codes.append("upload_incomplete")
+    if paths and len(paths) != distinct:
+        codes.append("duplicate_pages")       # the same page billed twice — informational, not blocking
+    return codes, detail
+
+
+def blocked(reasons, codes) -> bool:
+    """True when anything in either list holds publication back (see BLOCKING)."""
+    return bool((set(reasons) | set(codes)) & BLOCKING)
+
+
+def _generic(missed: int, total: int) -> str:
+    if total and missed:
+        return f"{missed} of the {total} marking points for this answer were not met."
+    return "Some of the marking points for this answer were not met."
+
+
+def fill_deduction_reasons(result: dict) -> None:
+    """Put a `deduction_reason` on every counted answer that lost marks, in place.
+
+    Built only from that answer's own marking points: the grader's own `reason` where it wrote one,
+    otherwise the `expected` content the point was judged against. When a point carries neither, the
+    reason only counts the points that were missed and `deduction_reason_missing` is set, so a teacher
+    can see the explanation is generic instead of trusting a specific one that was never produced.
+
+    The student's transcription is never written to — this reads `points` and nothing else.
+    """
+    for leaf in _counted_leaves(result):
+        if leaf.get("deduction_reason"):
+            continue
+        out_of = float(leaf.get("max_marks") or 0)
+        if out_of <= 0 or float(leaf.get("marks_awarded") or 0) >= out_of - 0.001:
+            continue
+        if leaf.get("not_attempted"):
+            leaf["deduction_reason"] = MSG_NOT_ATTEMPTED
+            continue
+        pts = leaf.get("points") or []
+        missed = [p for p in pts if str(p.get("verdict") or "none") != "full"]
+        said = [str(p.get("reason")).strip() for p in missed if str(p.get("reason") or "").strip()]
+        if said:
+            leaf["deduction_reason"] = " ".join(said[:3])[:300]
+            continue
+        want = [str(p.get("expected")).strip() for p in missed if str(p.get("expected") or "").strip()]
+        if want:
+            leaf["deduction_reason"] = ("Expected: " + "; ".join(want[:3]))[:300]
+            continue
+        leaf["deduction_reason"] = _generic(len(missed), len(pts))
+        leaf["deduction_reason_missing"] = True
 
 
 def _shift(item: dict, offset: int) -> None:
