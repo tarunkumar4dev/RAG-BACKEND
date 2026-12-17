@@ -1171,7 +1171,8 @@ class JobWorker:
         advice["graded_at"] = sheet.get("checked_at") or sheet.get("updated_at")
 
         usage = self._usage_with_stages(job)
-        self.store.save_advice(job["id"], sheet["id"], advice)
+        # `result` is the marks the advice was written from; the store saves it as stale if they changed meanwhile
+        self.store.save_advice(job["id"], sheet["id"], advice, result)
         self.store.finish(job["id"], True, usage=usage)
         self._emit(job, ok=True, usage=usage)
         logger.info(f"[jobs] {self._job_tag} advice ready for sheet {str(sheet['id'])[:8]} "
