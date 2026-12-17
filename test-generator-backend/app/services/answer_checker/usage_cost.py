@@ -162,7 +162,7 @@ def without_build(rubric: Optional[dict]) -> Optional[dict]:
 
 
 # ═══════════════════════════════════════════════════════════════════════
-# Usage event log — checker_usage_events (migration 36)
+# Usage event log — checker_usage_events (migrations 45, 58)
 # ═══════════════════════════════════════════════════════════════════════
 
 _INSERT_EVENT = """\
