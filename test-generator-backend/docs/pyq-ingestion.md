@@ -4,6 +4,11 @@ First done for **Class 12 Accountancy, CBSE 2026** (papers 67/4/3, 67/2/3, 67/5/
 228 questions × English + Hindi = 456 rows, loaded 28 Nov 2026). Use this for the next subject, year or batch of
 papers. Section 9 has a ready-to-paste prompt for Claude Code.
 
+**Class 10 Mathematics Standard, CBSE 2025** (first subject with figures): batch 1 = 30/1/1, 30/1/2, 30/2/1,
+30/2/2, 30/3/1 → 159 questions × 2 = 318 rows, 58 figure PNGs, loaded 17 Dec 2026. Set 4 skipped (30/4/1 is
+Hindi-only, 30/4/2–3 English-only), 30(B) dropped. Answer keys corrected by hand: 30/1/2 Q6 (D → C), 30/2/2 Q27
+(re-copied from the PDF), 30/1/1 Q14 option B ($2\cdot32\overline{6}$).
+
 ---
 
 ## 1. How it fits together
@@ -31,12 +36,13 @@ PYQs live in the same table as the textbook questions, so a PYQ id works everywh
 |---|---|---|
 | backend | `migrations/37_ncert_pyq.sql` (+ `_rollback`) | adds `source`, `language`, `pyq_year`, `pyq_exam`, `pyq_papers`, `pair_id` — **already applied** |
 | backend | `scripts/pyq_extract.py` | PDF → JSON. Holds `CHAPTERS` (per subject/class), `RANGES`, the Gemini prompt |
-| backend | `scripts/pyq_load.py` | JSON → DB. All checks; `--apply` to write |
+| backend | `scripts/pyq_figures.py` | cuts printed figures out of the PDF (papers with diagrams / photos) → `figures/<paper>/<n>_<lang>.png` |
+| backend | `scripts/pyq_load.py` | JSON → DB. All checks; `--apply` to write (also uploads figure PNGs to bucket `ncert-diagrams`) |
 | backend | `app/services/ncert_library.py` | filters, sort, stats facets for the endpoints |
 | backend | `app/services/pyq_bilingual.py` | "Both" (`language=all`): a question = the en + hi pair (`pair_id`) — one list item, one number; the export prints English then Hindi under that number |
 | backend | `app/api/v1/endpoints/test_generator.py` | endpoints; probes for the migration columns |
 | backend | `app/services/ncert_dedupe.py` | read-time dedupe never merges PYQ↔NCERT or en↔hi |
-| backend | `tests/unit/test_ncert_library_pyq.py` | 27 tests |
+| backend | `tests/unit/test_ncert_library_pyq.py` | 39 tests |
 | frontend | `src/lib/ncert/builderQuery.ts`, `src/pages/TestBuilderPage.tsx` | builder filters, badges, Hindi font |
 | frontend | `src/lib/practiceApi.ts` | practice asks for `source=ncert` |
 
@@ -142,6 +148,37 @@ D=~/Downloads/Accountancy/Accountancy
   exists every year; `pair_id` includes the year, so years never merge or overwrite each other.
 
 Expected count for Accountancy: ~56–58 entries per paper (34 numbers + OR choices split + both Part B options).
+Mathematics 10 (2025): 44 entries per paper (38 numbers + 6 OR choices; a case study is one entry).
+
+More flags:
+
+- `--variant Standard` → section label `CBSE 2025 · Standard` (Maths Standard vs Basic are different papers).
+- `--reuse` copies questions already read from a **sibling set** (same series, e.g. 30/2/1 → 30/2/2), matched on
+  the PDF's English text layer, and sends only the rest to Gemini — about half the calls. A copy is taken only when
+  the sibling's question opens that number's segment in this PDF; check the result anyway (section 5,
+  "segment check"). Scanned PDFs (no text layer) can't reuse.
+- `--ranges 1-8,9-16,…` smaller calls: helps against `MAX_TOKENS` and `RECITATION` replies.
+
+### 4b. Figures (papers with diagrams, graphs, photos)
+
+Questions with a printed figure are extracted with `"figure": true` (the prompt for that subject says so). Then:
+
+```bash
+.venv/bin/python scripts/pyq_figures.py data/pyq/mathematics_10_2025 --pdfs ~/Downloads/Maths10_2025 --paper 30/1/1
+.venv/bin/python scripts/pyq_figures.py data/pyq/mathematics_10_2025 --pdfs … --paper 30/1/1 --sheet /tmp/sheets
+```
+
+- Gemini finds each figure on the English and on the Hindi page (2 calls per paper); the box is snapped to the
+  figure's own ink on a 200 dpi render. Output `figures/<paper>/<n>_<lang>.png`, path in `en.figure` / `hi.figure`,
+  boxes in `figure_box`.
+- **Look at every figure** (`--sheet` = figure next to its page with the box in red). Typical faults: a label cut
+  off at the box edge, an MCQ option or a text line taken in, two figures merged (photo touching a diagram).
+- Fix one by hand: `--set 30/3/1 36 en 19 198,110,356,444` (page, ymin,xmin,ymax,xmax on a 0–1000 grid; several
+  figures: `"19;19" "box1;box2"`). A `--set` box is cut exactly as given (trimmed to its ink) and marked `"manual"`.
+- `--recrop` cuts every figure again from its saved boxes without Gemini (keeps manual boxes).
+- The loader refuses a `figure: true` question without both PNGs, and uploads each PNG once on `--apply`
+  (`ncert-diagrams/pyq/<subject>_<class>_<year>/<sha256>.png`, `image_url` on both rows).
+- Merged questions (same question in several sets) use the figure of the lowest set code.
 
 ---
 
@@ -170,6 +207,20 @@ Check, against the PDF:
 - [ ] Marks as printed; difficulty sensible.
 - [ ] **Answer keys** are written by Gemini and can be wrong (e.g. 67/4/3 Q25(a): goodwill premium debited to
       Raghav's capital changes the capital base). Correct them or leave a note; teachers see them in the builder.
+
+Mathematics (first done for Class 10, 2025):
+
+- [ ] Maths in LaTeX `$…$` only (no `$$`), no markdown `**bold**` (the builder shows the stars).
+- [ ] Case study = one entry of 4 marks: intro, then each sub-part on its own line with its marks — `(i) … (1 mark)`,
+      `(ii) (a) … (2 marks)`, `OR` / `अथवा` on its own line, `(b) …` (as printed: no repeated `(ii)` before `(b)`).
+      Tables as markdown on their own lines with a `|---|---|` separator.
+- [ ] Solve every MCQ and short answer yourself — Gemini's keys were wrong in a few places (2025: 30/1/2 Q6).
+- [ ] **Segment check** after `--reuse`: each entry's English text must be the question printed under that number.
+      A copy once filled 30/2/2 Q27 with the next question (fixed by hand from the PDF).
+- [ ] Assertion–Reason options in Hindi are printed `ग़लत` (with nukta).
+- [ ] Hindi PDFs of this series have **no Hindi text layer**: compare Hindi against page images, not `pdftotext`.
+- [ ] Near-duplicate warnings across sets: open both pages; if the print is the same, copy one version (text,
+      options, answer) into the other so they merge — but keep a real wording difference ("then find" vs "find").
 
 Edit the JSON directly. Re-loading after an edit is safe (section 7).
 
@@ -242,6 +293,12 @@ The backend notices new columns within a minute; restart it if the toggle doesn'
 | Gemini `HTTP 429 … exceeded your current quota` | daily free-tier quota (20/model/day) spent on every PYQ key; add a key to `PYQ_GEMINI_API_KEYS` or re-run after ~13:30 IST |
 | Gemini `HTTP 402 … prepayment credits are depleted` | that key's AI Studio project is out of credit; the script skips the key. Top it up or remove it from `PYQ_GEMINI_API_KEYS` |
 | A call returns 20+ questions for a 4-question range | model repeated another part; dropped automatically |
+| `finishReason MAX_TOKENS` | reply too long (long answers with LaTeX); use smaller `--ranges` |
+| `finishReason RECITATION` on the same questions every time | Gemini blocks verbatim copying of some passages; the retry changes the seed — smaller `--ranges` around that number, or re-run later |
+| Gemini `HTTP 403 … billing account has a payment or verification issue` | that key's Cloud billing is blocked; fix billing or drop it from `PYQ_GEMINI_API_KEYS` |
+| `--reuse` copied the wrong question into a number | the sibling's question text ran into the next segment; fix the entry by hand from the PDF (segment check, section 5) |
+| A figure has a cut label / extra text / two figures merged | `pyq_figures.py --set` with an exact box (section 4b) |
+| `Coordinate 'right' is less than 'left'` while cutting figures | a bad box from Gemini; the boxes are saved before cropping — fix that one with `--set`, then `--recrop` |
 | Builder shows no PYQ controls | no PYQ rows for that class+subject, the frontend points at a backend without this code, or stale cache (hard refresh) |
 | Vite overlay `Unexpected token div. Expected jsx identifier` | the dev tagger breaks generic JSX `<Comp<T>>`; write `<Comp …>` and let TS infer |
 

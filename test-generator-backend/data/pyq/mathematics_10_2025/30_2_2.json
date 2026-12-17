@@ -1,0 +1,1239 @@
+{
+ "exam": "CBSE",
+ "year": 2025,
+ "subject": "Mathematics",
+ "class_grade": "10",
+ "paper": "30/2/2",
+ "source_pdf": "30_2_2_Mathematics_Standard.pdf",
+ "variant": "Standard",
+ "questions": [
+  {
+   "question_number": "1",
+   "part": "A",
+   "chapter": "Polynomials",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "The quadratic equation whose sum and product of roots are 'a' and '$\\frac{1}{a}$', respectively is :",
+    "options": [
+     "$ax^2 - ax + 1 = 0$",
+     "$ax^2 - a^2x + 1 = 0$",
+     "$ax^2 + ax + 1 = 0$",
+     "$ax^2 + a^2x - 1 = 0$"
+    ]
+   },
+   "hi": {
+    "text": "वह द्विघात समीकरण जिसके मूलों का योगफल तथा गुणनफल क्रमशः 'a' तथा '$\\frac{1}{a}$' हैं, है :",
+    "options": [
+     "$ax^2 - ax + 1 = 0$",
+     "$ax^2 - a^2x + 1 = 0$",
+     "$ax^2 + ax + 1 = 0$",
+     "$ax^2 + a^2x - 1 = 0$"
+    ]
+   },
+   "answer": "B: $x^2 - (a)x + \\frac{1}{a} = 0 \\Rightarrow ax^2 - a^2x + 1 = 0$",
+   "figure": false
+  },
+  {
+   "question_number": "2",
+   "part": "A",
+   "chapter": "Arithmetic Progressions",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "The $9^{th}$ term from the end (towards first term) of the AP 7, 11, 15, 19, ..., 147 is :",
+    "options": [
+     "135",
+     "125",
+     "115",
+     "39"
+    ]
+   },
+   "hi": {
+    "text": "समांतर श्रेढ़ी 7, 11, 15, 19, ..., 147 का अंतिम पद से (प्रथम पद की ओर) 9वाँ पद है :",
+    "options": [
+     "135",
+     "125",
+     "115",
+     "39"
+    ]
+   },
+   "answer": "C: $l - (n-1)d = 147 - (9-1)4 = 147 - 32 = 115$",
+   "figure": false
+  },
+  {
+   "question_number": "3",
+   "part": "A",
+   "chapter": "Coordinate Geometry",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "The perimeter of the triangle formed by the vertices (0, 0), (2, 0) and (0, 2) is :",
+    "options": [
+     "4 units",
+     "6 units",
+     "$6\\sqrt{2}$ units",
+     "$(4 + 2\\sqrt{2})$ units"
+    ]
+   },
+   "hi": {
+    "text": "बिंदुओं (0, 0), (2, 0) तथा (0, 2) शीर्षों वाले त्रिभुज का परिमाप है :",
+    "options": [
+     "4 इकाई",
+     "6 इकाई",
+     "$6\\sqrt{2}$ इकाई",
+     "$(4 + 2\\sqrt{2})$ इकाई"
+    ]
+   },
+   "answer": "D: $P = 2 + 2 + \\sqrt{2^2 + 2^2} = 4 + 2\\sqrt{2}$ units",
+   "figure": false
+  },
+  {
+   "question_number": "4",
+   "part": "A",
+   "chapter": "Pair of Linear Equations in Two Variables",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "The line represented by the equation $x - y = 0$ is :",
+    "options": [
+     "parallel to x-axis",
+     "parallel to y-axis",
+     "passing through the origin",
+     "passing through the point (3, 2)"
+    ]
+   },
+   "hi": {
+    "text": "समीकरण $x - y = 0$ द्वारा निरूपित सरल रेखा",
+    "options": [
+     "x-अक्ष के समांतर है",
+     "y-अक्ष के समांतर है",
+     "मूल-बिंदु से गुज़रता है",
+     "बिंदु (3, 2) से गुज़रता है"
+    ]
+   },
+   "answer": "C: The point $(0, 0)$ satisfies $0 - 0 = 0$, so the line passes through the origin.",
+   "figure": false
+  },
+  {
+   "question_number": "5",
+   "part": "A",
+   "chapter": "Polynomials",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "If $-4$ is a zero of the polynomial $p(x) = x^2 - x - (2 + 2k)$, then the value of $k$ is :",
+    "options": [
+     "3",
+     "9",
+     "6",
+     "$-9$"
+    ]
+   },
+   "hi": {
+    "text": "यदि बहुपद $p(x) = x^2 - x - (2 + 2k)$ का एक शून्यक $-4$ है, तो $k$ का मान है :",
+    "options": [
+     "3",
+     "9",
+     "6",
+     "$-9$"
+    ]
+   },
+   "answer": "B: $p(-4) = 0 \\Rightarrow (-4)^2 - (-4) - (2 + 2k) = 0 \\Rightarrow 16 + 4 - 2 - 2k = 0 \\Rightarrow 18 = 2k \\Rightarrow k = 9$",
+   "figure": false
+  },
+  {
+   "question_number": "6",
+   "part": "A",
+   "chapter": "Real Numbers",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "The HCF of 40, 110 and 360 is :",
+    "options": [
+     "40",
+     "110",
+     "360",
+     "10"
+    ]
+   },
+   "hi": {
+    "text": "40, 110 और 360 का म.स. (HCF) है :",
+    "options": [
+     "40",
+     "110",
+     "360",
+     "10"
+    ]
+   },
+   "answer": "D: $40 = 2^3 \\times 5$, $110 = 2 \\times 5 \\times 11$, $360 = 2^3 \\times 3^2 \\times 5 \\implies \\text{HCF} = 2 \\times 5 = 10$",
+   "figure": false
+  },
+  {
+   "question_number": "7",
+   "part": "A",
+   "chapter": "Areas Related to Circles",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "If a large circular pizza is divided into 5 equal sectors, then the central angle of each sector will be :",
+    "options": [
+     "$60^\\circ$",
+     "$90^\\circ$",
+     "$45^\\circ$",
+     "$72^\\circ$"
+    ]
+   },
+   "hi": {
+    "text": "यदि एक बड़े वृत्ताकार पिज़्ज़ा को पाँच बराबर त्रिज्यखण्डों में विभाजित किया जाए, तो प्रत्येक त्रिज्यखण्ड का केंद्रीय कोण होगा :",
+    "options": [
+     "$60^\\circ$",
+     "$90^\\circ$",
+     "$45^\\circ$",
+     "$72^\\circ$"
+    ]
+   },
+   "answer": "D: $\\theta = \\frac{360^\\circ}{5} = 72^\\circ$",
+   "figure": false
+  },
+  {
+   "question_number": "8",
+   "part": "A",
+   "chapter": "Real Numbers",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "The least number which is a perfect square and is divisible by each of 16, 20 and 50, is :",
+    "options": [
+     "1200",
+     "100",
+     "3600",
+     "2400"
+    ]
+   },
+   "hi": {
+    "text": "वह छोटी-से-छोटी संख्या जो एक पूर्ण वर्ग संख्या है और 16, 20 तथा 50 प्रत्येक से भाज्य है, है :",
+    "options": [
+     "1200",
+     "100",
+     "3600",
+     "2400"
+    ]
+   },
+   "answer": "C: $\\text{LCM}(16, 20, 50) = 400$, and among the given options, only 3600 is a multiple of 400 and a perfect square ($60^2$)",
+   "figure": false
+  },
+  {
+   "question_number": "9",
+   "part": "A",
+   "chapter": "Triangles",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "In the given figure, $PQ \\parallel BC$. If $\\frac{AP}{PB} = \\frac{4}{13}$ and $AC = 20.4$ cm, then the length of $AQ$ is :",
+    "options": [
+     "2.8 cm",
+     "5.8 cm",
+     "3.8 cm",
+     "4.8 cm"
+    ],
+    "figure_box": [
+     [
+      7,
+      172,
+      184,
+      353,
+      491
+     ]
+    ],
+    "figure": "figures/30_2_2/9_en.png"
+   },
+   "hi": {
+    "text": "दी गई आकृति में, $PQ \\parallel BC$ है। यदि $\\frac{AP}{PB} = \\frac{4}{13}$ तथा $AC = 20.4$ cm है, तो $AQ$ की लंबाई है :",
+    "options": [
+     "2.8 cm",
+     "5.8 cm",
+     "3.8 cm",
+     "4.8 cm"
+    ],
+    "figure_box": [
+     [
+      6,
+      124,
+      115,
+      306,
+      421
+     ]
+    ],
+    "figure": "figures/30_2_2/9_hi.png"
+   },
+   "answer": "D: Since $PQ \\parallel BC$, $\\triangle APQ \\sim \\triangle ABC$. Thus $\\frac{AQ}{AC} = \\frac{AP}{AB} = \\frac{AP}{AP+PB} = \\frac{4}{4+13} = \\frac{4}{17}$. $AQ = \\frac{4}{17} \\times 20.4 = 4.8$ cm.",
+   "figure": true
+  },
+  {
+   "question_number": "10",
+   "part": "A",
+   "chapter": "Coordinate Geometry",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "The coordinates of the end points of a diameter of a circle are $(5, -2)$ and $(5, 2)$. The length of the radius of the circle is :",
+    "options": [
+     "$\\pm 2$",
+     "$\\pm 4$",
+     "4",
+     "2"
+    ]
+   },
+   "hi": {
+    "text": "वृत्त के एक व्यास के दो छोरों के निर्देशांक $(5, -2)$ तथा $(5, 2)$ हैं। वृत्त की त्रिज्या की लंबाई है :",
+    "options": [
+     "$\\pm 2$",
+     "$\\pm 4$",
+     "4",
+     "2"
+    ]
+   },
+   "answer": "D: Diameter length $= \\sqrt{(5-5)^2 + (2 - (-2))^2} = \\sqrt{0^2 + 4^2} = 4$. Radius $= \\frac{4}{2} = 2$.",
+   "figure": false
+  },
+  {
+   "question_number": "11",
+   "part": "A",
+   "chapter": "Introduction to Trigonometry",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "If $\\sin (\\alpha + \\beta) = 1$, then the value of $\\sin \\left(\\frac{\\alpha + \\beta}{2}\\right)$ is :",
+    "options": [
+     "$\\frac{1}{\\sqrt{2}}$",
+     "$\\frac{1}{2}$",
+     "0",
+     "1"
+    ]
+   },
+   "hi": {
+    "text": "यदि $\\sin (\\alpha + \\beta) = 1$ है, तो $\\sin \\left(\\frac{\\alpha + \\beta}{2}\\right)$ का मान है :",
+    "options": [
+     "$\\frac{1}{\\sqrt{2}}$",
+     "$\\frac{1}{2}$",
+     "0",
+     "1"
+    ]
+   },
+   "answer": "A: $\\sin (\\alpha + \\beta) = 1 \\Rightarrow \\alpha + \\beta = 90^\\circ$. Then $\\sin \\left(\\frac{\\alpha + \\beta}{2}\\right) = \\sin 45^\\circ = \\frac{1}{\\sqrt{2}}$.",
+   "figure": false
+  },
+  {
+   "question_number": "12",
+   "part": "A",
+   "chapter": "Real Numbers",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "If $1080 = 2^p \\times 3^q \\times 5$, then $(p - q)$ is equal to :",
+    "options": [
+     "6",
+     "-1",
+     "1",
+     "0"
+    ]
+   },
+   "hi": {
+    "text": "यदि $1080 = 2^p \\times 3^q \\times 5$ है, तो $(p - q)$ बराबर है :",
+    "options": [
+     "6",
+     "-1",
+     "1",
+     "0"
+    ]
+   },
+   "answer": "D: Prime factorization of $1080 = 2^3 \\times 3^3 \\times 5^1$. Thus $p = 3$ and $q = 3$, so $p - q = 3 - 3 = 0$.",
+   "figure": false
+  },
+  {
+   "question_number": "13",
+   "part": "A",
+   "chapter": "Probability",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "If all the red face cards are removed from the deck of 52 playing cards, then the probability of getting a black jack from the remaining cards is :",
+    "options": [
+     "$\\frac{2}{46}$",
+     "$\\frac{2}{52}$",
+     "$\\frac{4}{48}$",
+     "$\\frac{2}{23}$"
+    ]
+   },
+   "hi": {
+    "text": "यदि 52 पत्तों की ताश की गड्डी में से सभी लाल रंग के तस्वीर वाले पत्ते निकाल दिए जाएँ, तो शेष पत्तों में से यादृच्छया एक काले रंग का गुलाम का पत्ता निकालने की प्रायिकता है :",
+    "options": [
+     "$\\frac{2}{46}$",
+     "$\\frac{2}{52}$",
+     "$\\frac{4}{48}$",
+     "$\\frac{2}{23}$"
+    ]
+   },
+   "answer": "A: Total cards $= 52$. Red face cards (2 Kings, 2 Queens, 2 Jacks) $= 6$. Remaining cards $= 52 - 6 = 46$. Number of black jacks $= 2$. Probability $= \\frac{2}{46}$.",
+   "figure": false
+  },
+  {
+   "question_number": "14",
+   "part": "A",
+   "chapter": "Coordinate Geometry",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "The equation of a line parallel to the x-axis and at a distance of 3 units below x-axis is :",
+    "options": [
+     "$x = 3$",
+     "$x = - 3$",
+     "$y = - 3$",
+     "$y = 3$"
+    ]
+   },
+   "hi": {
+    "text": "x-अक्ष के नीचे तथा 3 इकाई की दूरी पर x-अक्ष के समांतर एक रेखा का समीकरण है :",
+    "options": [
+     "$x = 3$",
+     "$x = - 3$",
+     "$y = - 3$",
+     "$y = 3$"
+    ]
+   },
+   "answer": "C: The line parallel to the x-axis at a distance of 3 units below it has equation $y = -3$.",
+   "figure": false
+  },
+  {
+   "question_number": "15",
+   "part": "A",
+   "chapter": "Circles",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "In the given figure, RS is the tangent to the circle at the point L and MN is the diameter. If $\\angle NML = 30^\\circ$, then $\\angle RLM$ is :",
+    "options": [
+     "$30^\\circ$",
+     "$60^\\circ$",
+     "$90^\\circ$",
+     "$120^\\circ$"
+    ],
+    "figure_box": [
+     [
+      9,
+      347,
+      186,
+      529,
+      479
+     ]
+    ],
+    "figure": "figures/30_2_2/15_en.png"
+   },
+   "hi": {
+    "text": "दी गई आकृति में, RS वृत्त के बिंदु L पर स्पर्श-रेखा है तथा MN वृत्त का व्यास है । यदि $\\angle NML = 30^\\circ$ है, तो $\\angle RLM$ है :",
+    "options": [
+     "$30^\\circ$",
+     "$60^\\circ$",
+     "$90^\\circ$",
+     "$120^\\circ$"
+    ],
+    "figure_box": [
+     [
+      8,
+      352,
+      116,
+      536,
+      409
+     ]
+    ],
+    "figure": "figures/30_2_2/15_hi.png"
+   },
+   "answer": "B: By the alternate segment theorem, $\\angle RLM = \\angle MNL = 90^\\circ - 30^\\circ = 60^\\circ$",
+   "figure": true
+  },
+  {
+   "question_number": "16",
+   "part": "A",
+   "chapter": "Probability",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "In a cricket match, a batsman hits the boundary 7 times out of the 42 balls he plays. The probability of his not hitting a boundary is :",
+    "options": [
+     "$\\frac{1}{7}$",
+     "$\\frac{2}{7}$",
+     "$\\frac{5}{6}$",
+     "$\\frac{1}{6}$"
+    ]
+   },
+   "hi": {
+    "text": "एक क्रिकेट मैच में, एक बल्लेबाज खेली गई 42 गेंदों में से 7 बार बाउण्ड्री हिट करता है। उसकी बाउण्ड्री हिट न करने की प्रायिकता है :",
+    "options": [
+     "$\\frac{1}{7}$",
+     "$\\frac{2}{7}$",
+     "$\\frac{5}{6}$",
+     "$\\frac{1}{6}$"
+    ]
+   },
+   "answer": "C: $P(\\text{not hitting a boundary}) = \\frac{42 - 7}{42} = \\frac{35}{42} = \\frac{5}{6}$",
+   "figure": false
+  },
+  {
+   "question_number": "17",
+   "part": "A",
+   "chapter": "Triangles",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Which of the following statements is incorrect ?",
+    "options": [
+     "Two congruent figures are always similar.",
+     "A square and a rhombus of the same area are always similar.",
+     "Two equilateral triangles are always similar.",
+     "Two similar triangles need not be congruent."
+    ]
+   },
+   "hi": {
+    "text": "निम्नलिखित में से कौन-सा कथन ग़लत है ?",
+    "options": [
+     "दो सर्वांगसम आकृतियाँ सदैव समरूप होती हैं ।",
+     "समान क्षेत्रफल का एक वर्ग तथा एक समचतुर्भुज सदैव समरूप होते हैं ।",
+     "दो समबाहु त्रिभुज सदैव समरूप होते हैं ।",
+     "दो समरूप त्रिभुजों का सर्वांगसम होना आवश्यक नहीं है ।"
+    ]
+   },
+   "answer": "B: A square and a rhombus need not have equal corresponding angles, so they are not always similar",
+   "figure": false
+  },
+  {
+   "question_number": "18",
+   "part": "A",
+   "chapter": "Introduction to Trigonometry",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "If $\\sin 30^\\circ \\tan 45^\\circ = \\frac{\\sec 60^\\circ}{k}$, then the value of $k$ is :",
+    "options": [
+     "4",
+     "3",
+     "2",
+     "1"
+    ]
+   },
+   "hi": {
+    "text": "यदि $\\sin 30^\\circ \\tan 45^\\circ = \\frac{\\sec 60^\\circ}{k}$ है, तो $k$ का मान है :",
+    "options": [
+     "4",
+     "3",
+     "2",
+     "1"
+    ]
+   },
+   "answer": "A: $\\frac{1}{2} \\times 1 = \\frac{2}{k} \\implies k = 4$",
+   "figure": false
+  },
+  {
+   "question_number": "19",
+   "part": "A",
+   "chapter": "Pair of Linear Equations in Two Variables",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Assertion (A) : The pair of linear equations $px + 3y + 59 = 0$ and $2x + 6y + 118 = 0$ will have infinitely many solutions if $p = 1$.\nReason (R): If the pair of linear equations $px + 3y + 19 = 0$ and $2x + 6y + 157 = 0$ has a unique solution, then $p \\neq 1$.",
+    "options": [
+     "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
+     "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A).",
+     "Assertion (A) is true, but Reason (R) is false.",
+     "Assertion (A) is false, but Reason (R) is true."
+    ]
+   },
+   "hi": {
+    "text": "अभिकथन (A) : रैखिक समीकरण युग्म $px + 3y + 59 = 0$ तथा $2x + 6y + 118 = 0$ के अपरिमित रूप से अनेक हल होंगे, यदि $p = 1$ है।\nतर्क (R) : यदि रैखिक समीकरण युग्म $px + 3y + 19 = 0$ तथा $2x + 6y + 157 = 0$ का एक अद्वितीय हल है, तो $p \\neq 1$ है।",
+    "options": [
+     "अभिकथन (A) और तर्क (R) दोनों सही हैं और तर्क (R), अभिकथन (A) की सही व्याख्या करता है।",
+     "अभिकथन (A) और तर्क (R) दोनों सही हैं, परन्तु तर्क (R), अभिकथन (A) की सही व्याख्या नहीं करता है।",
+     "अभिकथन (A) सही है, परन्तु तर्क (R) ग़लत है।",
+     "अभिकथन (A) ग़लत है, परन्तु तर्क (R) सही है।"
+    ]
+   },
+   "answer": "B: Both statements are true since $\\frac{p}{2} = \\frac{3}{6} = \\frac{59}{118} \\implies p = 1$ and $\\frac{p}{2} \\neq \\frac{3}{6} \\implies p \\neq 1$, but (R) is not the explanation for (A).",
+   "figure": false
+  },
+  {
+   "question_number": "20",
+   "part": "A",
+   "chapter": "Arithmetic Progressions",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Assertion (A) : Common difference of the AP : $5, 1, -3, -7, \\dots$ is 4.\nReason (R): Common difference of the AP : $a_1, a_2, a_3, \\dots, a_n$ is obtained by $d = a_n - a_{n-1}$.",
+    "options": [
+     "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
+     "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A).",
+     "Assertion (A) is true, but Reason (R) is false.",
+     "Assertion (A) is false, but Reason (R) is true."
+    ]
+   },
+   "hi": {
+    "text": "अभिकथन (A) : समांतर श्रेढ़ी : $5, 1, -3, -7, \\dots$ का सार्व अंतर 4 है।\nतर्क (R) : समांतर श्रेढ़ी : $a_1, a_2, a_3, \\dots, a_n$ का सार्व अंतर $d = a_n - a_{n-1}$ द्वारा प्राप्त किया जाता है।",
+    "options": [
+     "अभिकथन (A) और तर्क (R) दोनों सही हैं और तर्क (R), अभिकथन (A) की सही व्याख्या करता है।",
+     "अभिकथन (A) और तर्क (R) दोनों सही हैं, परन्तु तर्क (R), अभिकथन (A) की सही व्याख्या नहीं करता है।",
+     "अभिकथन (A) सही है, परन्तु तर्क (R) ग़लत है।",
+     "अभिकथन (A) ग़लत है, परन्तु तर्क (R) सही है।"
+    ]
+   },
+   "answer": "D: (A) is false as $d = 1 - 5 = -4$, whereas (R) is a true definition.",
+   "figure": false
+  },
+  {
+   "question_number": "21",
+   "part": "B",
+   "chapter": "Polynomials",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "easy",
+   "en": {
+    "text": "Find a quadratic polynomial whose zeroes are 2 and $-\\frac{7}{5}$.",
+    "options": []
+   },
+   "hi": {
+    "text": "वह द्विघात बहुपद ज्ञात कीजिए जिसके शून्यक 2 तथा $-\\frac{7}{5}$ हैं।",
+    "options": []
+   },
+   "answer": "Sum of zeroes $S = 2 + \\left(-\\frac{7}{5}\\right) = \\frac{3}{5}$, Product of zeroes $P = 2 \\times \\left(-\\frac{7}{5}\\right) = -\\frac{14}{5}$. A required quadratic polynomial is $k\\left(x^2 - Sx + P\\right) = 5x^2 - 3x - 14$ (for $k = 5$).",
+   "figure": false
+  },
+  {
+   "question_number": "22(a)",
+   "part": "B",
+   "chapter": "Triangles",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "In the given figure, $D$ is a point on the side $BC$ of $\\triangle ABC$ such that $\\angle ADC = \\angle BAC$. Show that $CA^2 = CD \\cdot CB$.",
+    "options": [],
+    "figure_box": [
+     [
+      13,
+      404,
+      252,
+      556,
+      508
+     ]
+    ],
+    "figure": "figures/30_2_2/22a_en.png"
+   },
+   "hi": {
+    "text": "दी गई आकृति में, $\\triangle ABC$ की भुजा $BC$ पर बिंदु $D$ इस प्रकार है कि $\\angle ADC = \\angle BAC$ है । दर्शाइए कि $CA^2 = CD \\cdot CB$ ।",
+    "options": [],
+    "figure_box": [
+     [
+      12,
+      381,
+      252,
+      534,
+      508
+     ]
+    ],
+    "figure": "figures/30_2_2/22a_hi.png"
+   },
+   "answer": "In $\\triangle ABC$ and $\\triangle DAC$, $\\angle BAC = \\angle ADC$ (Given) and $\\angle C = \\angle C$ (Common). By AA similarity, $\\triangle ABC \\sim \\triangle DAC$. Therefore, $\\frac{CA}{CD} = \\frac{CB}{CA} \\implies CA^2 = CD \\cdot CB$.",
+   "figure": true
+  },
+  {
+   "question_number": "22(b)",
+   "part": "B",
+   "chapter": "Triangles",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "easy",
+   "en": {
+    "text": "In the given figure, $OA \\cdot OB = OC \\cdot OD$. Show that $\\angle A = \\angle C$ and $\\angle B = \\angle D$.",
+    "options": [],
+    "figure_box": [
+     [
+      13,
+      706,
+      252,
+      888,
+      511
+     ]
+    ],
+    "figure": "figures/30_2_2/22b_en.png"
+   },
+   "hi": {
+    "text": "दी गई आकृति में, $OA \\cdot OB = OC \\cdot OD$ है। तो दर्शाइए कि $\\angle A = \\angle C$ तथा $\\angle B = \\angle D$ हैं।",
+    "options": [],
+    "figure_box": [
+     [
+      12,
+      701,
+      251,
+      883,
+      511
+     ]
+    ],
+    "figure": "figures/30_2_2/22b_hi.png"
+   },
+   "answer": "Given $OA \\cdot OB = OC \\cdot OD \\implies \\frac{OA}{OC} = \\frac{OD}{OB}$. In $\\Delta AOD$ and $\\Delta COB$, $\\frac{OA}{OC} = \\frac{OD}{OB}$ and $\\angle AOD = \\angle COB$ (vertically opposite angles). By SAS similarity criterion, $\\Delta AOD \\sim \\Delta COB$. Hence, corresponding angles are equal, i.e., $\\angle A = \\angle C$ and $\\angle D = \\angle B$.",
+   "figure": true
+  },
+  {
+   "question_number": "23(a)",
+   "part": "B",
+   "chapter": "Areas Related to Circles",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "In the given figure, the shape of the top of a table is that of a sector of a circle with centre $O$ and $\\angle AOB = 90^\\circ$. If $AO = OB = 42$ cm, then find the perimeter of the top of the table.",
+    "options": [],
+    "figure_box": [
+     [
+      15,
+      160,
+      253,
+      300,
+      460
+     ]
+    ],
+    "figure": "figures/30_2_2/23a_en.png"
+   },
+   "hi": {
+    "text": "दी गई आकृति में, एक टेबल के ऊपर का भाग दर्शाया गया है जो एक वृत्त के त्रिज्यखण्ड के आकार का है, जहाँ वृत्त का केंद्र $O$ तथा $\\angle AOB = 90^\\circ$ है । यदि $AO = OB = 42$ cm है, तो टेबल के इस ऊपरी भाग का परिमाप ज्ञात कीजिए ।",
+    "options": [],
+    "figure_box": [
+     [
+      14,
+      165,
+      253,
+      305,
+      460
+     ]
+    ],
+    "figure": "figures/30_2_2/23a_hi.png"
+   },
+   "answer": "Reflex $\\angle AOB = 360^\\circ - 90^\\circ = 270^\\circ$. Length of major arc $AB = \\frac{270}{360} \\times 2 \\times \\frac{22}{7} \\times 42 = 198$ cm. Perimeter of the top = Arc length $+ AO + OB = 198 + 42 + 42 = 282$ cm.",
+   "figure": true
+  },
+  {
+   "question_number": "23(b)",
+   "part": "B",
+   "chapter": "Areas Related to Circles",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "In the given figure, three sectors of a circle of radius 5 cm, making angles $35^\\circ$, $50^\\circ$ and $95^\\circ$ at the centre are shaded. Find the area of the shaded region. [Use $\\pi = \\frac{22}{7}$]",
+    "options": [],
+    "figure_box": [
+     [
+      15,
+      436,
+      253,
+      580,
+      457
+     ]
+    ],
+    "figure": "figures/30_2_2/23b_en.png"
+   },
+   "hi": {
+    "text": "दी गई आकृति में, 5 cm त्रिज्या वाले वृत्त के तीन त्रिज्यखण्डों को छायांकित किया गया है, जो केंद्र पर $35^\\circ$, $50^\\circ$ तथा $95^\\circ$ के कोण बना रहे हैं। छायांकित क्षेत्र का क्षेत्रफल ज्ञात कीजिए। [$\\pi = \\frac{22}{7}$ प्रयोग कीजिए]",
+    "options": [],
+    "figure_box": [
+     [
+      14,
+      458,
+      253,
+      602,
+      457
+     ]
+    ],
+    "figure": "figures/30_2_2/23b_hi.png"
+   },
+   "answer": "Total central angle of shaded sectors $\\theta = 35^\\circ + 50^\\circ + 95^\\circ = 180^\\circ$. Area of shaded region $= \\frac{180^\\circ}{360^\\circ} \\times \\pi r^2 = \\frac{1}{2} \\times \\frac{22}{7} \\times 5^2 = \\frac{275}{7}\\text{ cm}^2 \\approx 39.29\\text{ cm}^2$.",
+   "figure": true
+  },
+  {
+   "question_number": "24",
+   "part": "B",
+   "chapter": "Circles",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "hard",
+   "en": {
+    "text": "At point $A$ on the diameter $AB$ of a circle of radius 10 cm, tangent $XAY$ is drawn to the circle. Find the length of the chord $CD$ parallel to $XY$ at a distance of 16 cm from $A$.",
+    "options": [],
+    "figure_box": [
+     [
+      15,
+      691,
+      185,
+      887,
+      438
+     ]
+    ],
+    "figure": "figures/30_2_2/24_en.png"
+   },
+   "hi": {
+    "text": "10 cm त्रिज्या वाले एक वृत्त के एक व्यास $AB$ के बिंदु $A$ पर $XAY$ एक स्पर्श-रेखा खींची गई है । बिंदु $A$ से 16 cm की दूरी पर $XY$ के समांतर जीवा $CD$ की लंबाई ज्ञात कीजिए ।",
+    "options": [],
+    "figure_box": [
+     [
+      14,
+      699,
+      250,
+      895,
+      511
+     ]
+    ],
+    "figure": "figures/30_2_2/24_hi.png"
+   },
+   "answer": "Radius $r = 10$ cm. Tangent $XY \\perp OA$. Chord $CD \\parallel XY$ at distance 16 cm from $A$. Let $P$ be the point on $AB$ such that $AP = 16$ cm. Distance of chord from centre $O$ is $OP = |AP - OA| = |16 - 10| = 6$ cm. In right $\\triangle OPC$, $CP = \\sqrt{OC^2 - OP^2} = \\sqrt{10^2 - 6^2} = 8$ cm. Length of chord $CD = 2 \\times CP = 16$ cm.",
+   "figure": true
+  },
+  {
+   "question_number": "25",
+   "part": "B",
+   "chapter": "Introduction to Trigonometry",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "easy",
+   "en": {
+    "text": "If $\\tan A = \\sqrt{3}$; where A is an acute angle, then find the value of $\\frac{\\sin^2 A}{1 + \\cos^2 A}$.",
+    "options": []
+   },
+   "hi": {
+    "text": "यदि $\\tan A = \\sqrt{3}$ है; जहाँ A एक न्यून कोण है, तो $\\frac{\\sin^2 A}{1 + \\cos^2 A}$ का मान ज्ञात कीजिए।",
+    "options": []
+   },
+   "answer": "Since $\\tan A = \\sqrt{3}$ and A is acute, $A = 60^\\circ$. Then $\\sin 60^\\circ = \\frac{\\sqrt{3}}{2}$ and $\\cos 60^\\circ = \\frac{1}{2}$. $\\frac{\\sin^2 A}{1 + \\cos^2 A} = \\frac{(\\sqrt{3}/2)^2}{1 + (1/2)^2} = \\frac{3/4}{1 + 1/4} = \\frac{3/4}{5/4} = \\frac{3}{5}$.",
+   "figure": false
+  },
+  {
+   "question_number": "26(a)",
+   "part": "C",
+   "chapter": "Introduction to Trigonometry",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "If $\\tan \\theta + \\sin \\theta = m$ and $\\tan \\theta - \\sin \\theta = n$, then prove that $m^2 - n^2 = 4\\sqrt{mn}$.",
+    "options": []
+   },
+   "hi": {
+    "text": "यदि $\\tan \\theta + \\sin \\theta = m$ तथा $\\tan \\theta - \\sin \\theta = n$ है, तो सिद्ध कीजिए कि $m^2 - n^2 = 4\\sqrt{mn}$.",
+    "options": []
+   },
+   "answer": "$m^2 - n^2 = (m+n)(m-n) = (2\\tan\\theta)(2\\sin\\theta) = 4\\tan\\theta\\sin\\theta$. Also, $4\\sqrt{mn} = 4\\sqrt{(\\tan\\theta+\\sin\\theta)(\\tan\\theta-\\sin\\theta)} = 4\\sqrt{\\tan^2\\theta - \\sin^2\\theta} = 4\\sqrt{\\frac{\\sin^2\\theta}{\\cos^2\\theta} - \\sin^2\\theta} = 4\\sin\\theta\\sqrt{\\sec^2\\theta - 1} = 4\\tan\\theta\\sin\\theta$. Thus, $m^2 - n^2 = 4\\sqrt{mn}$.",
+   "figure": false
+  },
+  {
+   "question_number": "26(b)",
+   "part": "C",
+   "chapter": "Introduction to Trigonometry",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Prove that : $\\frac{\\cot A - 1}{2 - \\sec^2 A} = \\frac{\\cot A}{1 + \\tan A}$",
+    "options": []
+   },
+   "hi": {
+    "text": "सिद्ध कीजिए कि : $\\frac{\\cot A - 1}{2 - \\sec^2 A} = \\frac{\\cot A}{1 + \\tan A}$",
+    "options": []
+   },
+   "answer": "LHS $= \\frac{\\cot A - 1}{2 - (1 + \\tan^2 A)} = \\frac{\\cot A - 1}{1 - \\tan^2 A} = \\frac{\\frac{1}{\\tan A} - 1}{(1 - \\tan A)(1 + \\tan A)} = \\frac{\\frac{1 - \\tan A}{\\tan A}}{(1 - \\tan A)(1 + \\tan A)} = \\frac{1}{\\tan A(1 + \\tan A)} = \\frac{\\cot A}{1 + \\tan A} =$ RHS.",
+   "figure": false
+  },
+  {
+   "question_number": "27",
+   "part": "C",
+   "chapter": "Coordinate Geometry",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "If $(a, b)$ is the mid-point of the line segment joining the points $A(10, -6)$ and $B(k, 4)$ and $a - 2b = 18$, then find the value of $k$.",
+    "options": []
+   },
+   "hi": {
+    "text": "यदि बिंदुओं $A(10, -6)$ तथा $B(k, 4)$ को मिलाने वाले रेखाखण्ड का मध्य-बिंदु $(a, b)$ है तथा $a - 2b = 18$ है, तो $k$ का मान ज्ञात कीजिए ।",
+    "options": []
+   },
+   "answer": "Mid-point of $A(10, -6)$ and $B(k, 4)$ is $\\left(\\frac{10 + k}{2}, \\frac{-6 + 4}{2}\\right) = \\left(\\frac{10 + k}{2}, -1\\right)$, so $a = \\frac{10 + k}{2}$ and $b = -1$. Given $a - 2b = 18$: $\\frac{10 + k}{2} + 2 = 18 \\Rightarrow \\frac{10 + k}{2} = 16 \\Rightarrow k = 22$.",
+   "figure": false
+  },
+  {
+   "question_number": "28",
+   "part": "C",
+   "chapter": "Arithmetic Progressions",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "A sum of ₹ 2,000 is invested at 7% per annum simple interest. Calculate the interests at the end of 1st, 2nd and 3rd year. Do these interests form an AP ? If so, find the interest at the end of the 27th year.",
+    "options": []
+   },
+   "hi": {
+    "text": "₹ 2,000 की धनराशि साधारण ब्याज की 7% वार्षिक दर पर निवेश की गई । पहले, दूसरे और तीसरे वर्ष के अंत में ब्याज की गणना कीजिए । क्या यह ब्याज की राशियाँ एक समांतर श्रेढ़ी निर्मित करती हैं ? यदि हाँ, तो 27वें वर्ष के अन्त की ब्याज की राशि ज्ञात कीजिए ।",
+    "options": []
+   },
+   "answer": "$I_1 = \\frac{2000 \\times 7 \\times 1}{100} = 140$. $I_2 = \\frac{2000 \\times 7 \\times 2}{100} = 280$. $I_3 = \\frac{2000 \\times 7 \\times 3}{100} = 420$. Common difference $d = 140$. Yes, it forms an AP. Interest at end of 27th year $a_{27} = 140 + (27-1)140 = 27 \\times 140 = 3780$.",
+   "figure": false
+  },
+  {
+   "question_number": "29",
+   "part": "C",
+   "chapter": "Real Numbers",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Prove that $\\sqrt{3}$ is an irrational number.",
+    "options": []
+   },
+   "hi": {
+    "text": "सिद्ध कीजिए कि $\\sqrt{3}$ एक अपरिमेय संख्या है ।",
+    "options": []
+   },
+   "answer": "Assume $\\sqrt{3} = \\frac{a}{b}$ where $a, b$ are coprime integers and $b \\neq 0$. Squaring gives $3b^2 = a^2 \\implies 3$ divides $a^2 \\implies 3$ divides $a$. Let $a = 3c$, then $3b^2 = 9c^2 \\implies b^2 = 3c^2 \\implies 3$ divides $b^2 \\implies 3$ divides $b$. Thus, 3 is a common factor of $a$ and $b$, contradicting that $a$ and $b$ are coprime. Hence, $\\sqrt{3}$ is irrational.",
+   "figure": false
+  },
+  {
+   "question_number": "30",
+   "part": "C",
+   "chapter": "Areas Related to Circles",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "The length of the hour hand of a clock is 10 cm. Find the area of the minor sector swept by the hour hand of the clock between 5 a.m. to 8 a.m. Also, find the area of the major sector.",
+    "options": []
+   },
+   "hi": {
+    "text": "एक घड़ी की घंटे वाली सुई की लंबाई 10 cm है । प्रातः 5 a.m. से 8 a.m. के बीच घड़ी की घंटे वाली सुई द्वारा रचित लघु त्रिज्यखण्ड का क्षेत्रफल ज्ञात कीजिए । दीर्घ त्रिज्यखण्ड का क्षेत्रफल भी ज्ञात कीजिए ।",
+    "options": []
+   },
+   "answer": "Hour hand moves $360^\\circ$ in 12 hours. In 3 hours (5 a.m. to 8 a.m.), angle $\\theta = \\frac{3}{12} \\times 360^\\circ = 90^\\circ$. Radius $r = 10$ cm. Area of minor sector $= \\frac{90}{360} \\times \\pi \\times 10^2 = 25\\pi$ cm$^2$. Area of major sector $= \\pi \\times 10^2 - 25\\pi = 75\\pi$ cm$^2$.",
+   "figure": false
+  },
+  {
+   "question_number": "31(a)",
+   "part": "C",
+   "chapter": "Circles",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Prove that the parallelogram circumscribing a circle is a rhombus.",
+    "options": []
+   },
+   "hi": {
+    "text": "सिद्ध कीजिए कि किसी वृत्त के परिगत समांतर चतुर्भुज एक समचतुर्भुज होता है ।",
+    "options": []
+   },
+   "answer": "Let $ABCD$ be a parallelogram circumscribing a circle. Tangents from external points are equal: $AP=AS$, $BP=BQ$, $CR=CQ$, $DR=DS$. Adding these: $(AP+BP) + (CR+DR) = (AS+DS) + (BQ+CQ) \\Rightarrow AB + CD = AD + BC$. Since $AB=CD$ and $BC=AD$ in a parallelogram, $2AB = 2BC \\Rightarrow AB = BC$. Thus, $ABCD$ is a rhombus.",
+   "figure": false
+  },
+  {
+   "question_number": "31(b)",
+   "part": "C",
+   "chapter": "Circles",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Prove that the angle between the two tangents drawn from an external point to a circle is supplementary to the angle subtended by the line-segment joining the points of contact at the centre.",
+    "options": []
+   },
+   "hi": {
+    "text": "सिद्ध कीजिए कि किसी बाह्य बिंदु से किसी वृत्त पर खींची गई दो स्पर्श-रेखाओं के बीच का कोण, स्पर्श बिंदुओं को मिलाने वाले रेखाखण्ड द्वारा केंद्र पर अंतरित कोण का संपूरक होता है ।",
+    "options": []
+   },
+   "answer": "Let $P$ be the external point, $PA$ and $PB$ be tangents to circle with centre $O$. $\\angle OAP = \\angle OBP = 90^\\circ$ (radius $\\perp$ tangent). In quadrilateral $OAPB$, $\\angle AOB + \\angle OAP + \\angle APB + \\angle OBP = 360^\\circ \\Rightarrow \\angle AOB + 90^\\circ + \\angle APB + 90^\\circ = 360^\\circ \\Rightarrow \\angle AOB + \\angle APB = 180^\\circ$. Hence, they are supplementary.",
+   "figure": false
+  },
+  {
+   "question_number": "32(a)",
+   "part": "D",
+   "chapter": "Quadratic Equations",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "The sum of the areas of two squares is 52 cm$^2$ and difference of their perimeters is 8 cm. Find the lengths of the sides of the two squares.",
+    "options": []
+   },
+   "hi": {
+    "text": "दो वर्गों के क्षेत्रफलों का योगफल 52 cm$^2$ है तथा उनके परिमापों का अन्तर 8 cm है । दोनों वर्गों की भुजाओं की लंबाइयाँ ज्ञात कीजिए ।",
+    "options": []
+   },
+   "answer": "Let the sides be $x$ and $y$. $x^2 + y^2 = 52$ and $4x - 4y = 8 \\implies x - y = 2 \\implies x = y + 2$. Substituting: $(y + 2)^2 + y^2 = 52 \\implies 2y^2 + 4y - 48 = 0 \\implies y^2 + 2y - 24 = 0 \\implies (y + 6)(y - 4) = 0$. Since side length is positive, $y = 4$ cm and $x = 6$ cm.",
+   "figure": false
+  },
+  {
+   "question_number": "32(b)",
+   "part": "D",
+   "chapter": "Quadratic Equations",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "hard",
+   "en": {
+    "text": "The time taken by a person to travel an upward distance of 150 km was $2\\frac{1}{2}$ hours more than the time taken in the downward return journey. If he returned at a speed of 10 km/h more than the speed while going up, find the speeds in each direction.",
+    "options": []
+   },
+   "hi": {
+    "text": "एक व्यक्ति ऊपर की दिशा में 150 km की दूरी तय करने में, वही दूरी नीचे की दिशा में वापस आने से $2\\frac{1}{2}$ घंटे अधिक लगाता है । यदि वह नीचे आने में ऊपर जाने से 10 km/h अधिक गति से आता है, तो प्रत्येक दिशा में उसकी गति की दर ज्ञात कीजिए ।",
+    "options": []
+   },
+   "answer": "Let upward speed be $x$ km/h, then downward return speed is $(x + 10)$ km/h. $\\frac{150}{x} - \\frac{150}{x + 10} = \\frac{5}{2} \\implies 150\\left(\\frac{10}{x(x + 10)}\\right) = \\frac{5}{2} \\implies x^2 + 10x - 600 = 0 \\implies (x + 30)(x - 20) = 0$. As speed $> 0$, $x = 20$ km/h. Thus, upward speed = 20 km/h and downward speed = 30 km/h.",
+   "figure": false
+  },
+  {
+   "question_number": "33",
+   "part": "D",
+   "chapter": "Triangles",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "hard",
+   "en": {
+    "text": "Prove that a line drawn parallel to one side of a triangle to intersect the other two sides in distinct points divides the other two sides in the same ratio. Hence, in the figure given below, prove that $\\frac{AM}{MB} = \\frac{AN}{ND}$ where $LM \\parallel CB$ and $LN \\parallel CD$.",
+    "options": [],
+    "figure_box": [
+     [
+      19,
+      697,
+      176,
+      888,
+      593
+     ]
+    ],
+    "figure": "figures/30_2_2/33_en.png"
+   },
+   "hi": {
+    "text": "यदि किसी त्रिभुज की एक भुजा के समांतर अन्य दो भुजाओं को भिन्न-भिन्न बिंदुओं पर प्रतिच्छेद करने के लिए एक रेखा खींची जाए, तो सिद्ध कीजिए कि ये अन्य दो भुजाएँ एक ही अनुपात में विभाजित हो जाती हैं । अतः दी गई आकृति में, सिद्ध कीजिए कि $\\frac{AM}{MB} = \\frac{AN}{ND}$, जहाँ $LM \\parallel CB$ तथा $LN \\parallel CD$ है ।",
+    "options": [],
+    "figure_box": [
+     [
+      18,
+      678,
+      183,
+      869,
+      600
+     ]
+    ],
+    "figure": "figures/30_2_2/33_hi.png"
+   },
+   "answer": "Part 1: Proof of Basic Proportionality Theorem (BPT). Part 2: In $\\triangle ABC$, $LM \\parallel CB \\implies \\frac{AM}{MB} = \\frac{AL}{LC}$ (by BPT). In $\\triangle ADC$, $LN \\parallel CD \\implies \\frac{AN}{ND} = \\frac{AL}{LC}$ (by BPT). From both equations, $\\frac{AM}{MB} = \\frac{AN}{ND}$.",
+   "figure": true
+  },
+  {
+   "question_number": "34",
+   "part": "D",
+   "chapter": "Statistics",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "Find the mean and median for the following data :\n\n| Classes | Frequency |\n|---|---|\n| 5 – 15 | 2 |\n| 15 – 25 | 3 |\n| 25 – 35 | 5 |\n| 35 – 45 | 7 |\n| 45 – 55 | 4 |\n| 55 – 65 | 2 |\n| 65 – 75 | 2 |",
+    "options": []
+   },
+   "hi": {
+    "text": "निम्नलिखित आँकड़ों का माध्य तथा माध्यक ज्ञात कीजिए :\n\n| वर्ग | बारंबारता |\n|---|---|\n| 5 – 15 | 2 |\n| 15 – 25 | 3 |\n| 25 – 35 | 5 |\n| 35 – 45 | 7 |\n| 45 – 55 | 4 |\n| 55 – 65 | 2 |\n| 65 – 75 | 2 |",
+    "options": []
+   },
+   "answer": "$N = \\sum f_i = 25$. Class marks $x_i = 10, 20, 30, 40, 50, 60, 70$; $\\sum f_i x_i = 20 + 60 + 150 + 280 + 200 + 120 + 140 = 970$. Mean $\\bar{x} = \\frac{970}{25} = 38.8$. For Median: $\\frac{N}{2} = 12.5$. Cumulative frequencies are 2, 5, 10, 17, 21, 23, 25. Median class is $35 - 45$, where $l = 35$, $cf = 10$, $f = 7$, $h = 10$. Median $= l + \\left(\\frac{\\frac{N}{2} - cf}{f}\\right) \\times h = 35 + \\left(\\frac{12.5 - 10}{7}\\right) \\times 10 = 35 + \\frac{25}{7} = 38.57$.",
+   "figure": false
+  },
+  {
+   "question_number": "35(a)",
+   "part": "D",
+   "chapter": "Some Applications of Trigonometry",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "The angle of elevation of an airborne helicopter from a point A on the ground is $45^\\circ$. After a flight of 15 seconds, the angle of elevation of the helicopter changes to $30^\\circ$. If the helicopter is flying at a constant height of 2000 m, find the speed of the helicopter.\n(Take $\\sqrt{3} = 1\\cdot732$)",
+    "options": []
+   },
+   "hi": {
+    "text": "भूमि के एक बिंदु A से आकाश में उड़ रहे हेलीकॉप्टर का उन्नयन कोण $45^\\circ$ है । 15 सेकंड की उड़ान के बाद, हेलीकॉप्टर का उन्नयन कोण $30^\\circ$ हो जाता है । यदि हेलीकॉप्टर 2000 m की स्थिर ऊँचाई पर उड़ रहा है, तो हेलीकॉप्टर की चाल ज्ञात कीजिए ।\n($\\sqrt{3} = 1\\cdot732$ लीजिए)",
+    "options": []
+   },
+   "answer": "Let initial horizontal distance from A be $x = \\frac{2000}{\\tan 45^\\circ} = 2000\\text{ m}$. After 15 s, horizontal distance is $y = \\frac{2000}{\\tan 30^\\circ} = 2000\\sqrt{3}\\text{ m}$. Distance travelled $= y - x = 2000(\\sqrt{3}-1) = 2000(0.732) = 1464\\text{ m}$. Speed $= \\frac{1464}{15} = 97.6\\text{ m/s}$ (or $351.36\\text{ km/h}$).",
+   "figure": false
+  },
+  {
+   "question_number": "35(b)",
+   "part": "D",
+   "chapter": "Some Applications of Trigonometry",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "A girl $1\\cdot5$ m tall is standing at some distance from a 30 m high tower. The angle of elevation from her eye to the top of the tower increases from $30^\\circ$ to $60^\\circ$ as she walks towards the tower. Find the distance she walked towards the tower.",
+    "options": []
+   },
+   "hi": {
+    "text": "$1\\cdot5$ m लंबी एक लड़की 30 m ऊँची एक मीनार से कुछ दूरी पर खड़ी है । जब यह लड़की मीनार की ओर चलती है, तो मीनार के शिखर का इसकी आँख पर बना उन्नयन कोण $30^\\circ$ से बढ़कर $60^\\circ$ हो जाता है । उसके द्वारा मीनार की ओर चली गई दूरी ज्ञात कीजिए ।",
+    "options": []
+   },
+   "answer": "Height from eye level to top of tower $h = 30 - 1.5 = 28.5\\text{ m}$. Initial distance $d_1 = \\frac{28.5}{\\tan 30^\\circ} = 28.5\\sqrt{3}\\text{ m}$. Final distance $d_2 = \\frac{28.5}{\\tan 60^\\circ} = \\frac{28.5}{\\sqrt{3}} = 9.5\\sqrt{3}\\text{ m}$. Distance walked $= d_1 - d_2 = 28.5\\sqrt{3} - 9.5\\sqrt{3} = 19\\sqrt{3}\\text{ m} \\approx 32.91\\text{ m}$.",
+   "figure": false
+  },
+  {
+   "question_number": "36",
+   "part": "E",
+   "chapter": "Probability",
+   "question_type": "case_study",
+   "marks": 4,
+   "difficulty": "medium",
+   "en": {
+    "text": "Rahul is a lucky charm for his cricket team. He has a jar of cards with numbers from 10 to 74. Before each match, he draws a card from the jar. If the card bears an even number, the team wins. If the number is even and divisible by 5, they win by a big margin. If the number is an odd number less than 30, they win by a small margin. And if the number is a prime number between 50 and 74, they lose.\n\nAnswer the following questions if Rahul draws a card today :\n(i) What is the probability that Rahul draws a card with an even number ? (1 mark)\n(ii) What is the probability that Rahul draws a card with an odd number less than 30 ? (1 mark)\n(iii) (a) What is the probability that Rahul draws a card with a prime number between 50 and 74 ? (2 marks)\nOR\n(b) What is the probability that Rahul draws a card with an even number divisible by 5 ? (2 marks)",
+    "options": [],
+    "figure_box": [
+     [
+      23,
+      306,
+      153,
+      625,
+      605
+     ]
+    ],
+    "figure": "figures/30_2_2/36_en.png"
+   },
+   "hi": {
+    "text": "राहुल अपनी क्रिकेट टीम के लिए भाग्यशाली (लकी चार्म) है । उसके पास एक जार में कार्ड हैं जिन पर 10 से 74 तक की संख्याएँ अंकित हैं । हर मैच से पहले, वह इस जार में से एक कार्ड निकालता है । यदि निकाले गए कार्ड पर एक सम संख्या अंकित है, तो टीम जीत जाती है । यदि अंकित संख्या सम है तथा 5 से भाज्य है, तो टीम एक बड़े अंतर से जीतती है । यदि यह संख्या 30 से कम एक विषम संख्या है, तो टीम कम अंतर से जीतती है और यदि यह संख्या 50 तथा 74 के बीच की अभाज्य संख्या है, तो टीम हारती है ।\n\nयदि आज राहुल एक कार्ड निकालता है, तो निम्नलिखित प्रश्नों के उत्तर दीजिए :\n(i) राहुल द्वारा निकाले गए कार्ड पर एक सम संख्या आने की प्रायिकता क्या है ? (1 अंक)\n(ii) राहुल द्वारा निकाले गए कार्ड पर 30 से कम एक विषम संख्या आने की प्रायिकता क्या है ? (1 अंक)\n(iii) (क) राहुल द्वारा निकाले गए कार्ड पर 50 और 74 के बीच की एक अभाज्य संख्या आने की प्रायिकता क्या है ? (2 अंक)\nअथवा\n(ख) राहुल द्वारा निकाले गए 5 से भाज्य एक सम संख्या वाला कार्ड आने की प्रायिकता क्या है ? (2 अंक)",
+    "options": [],
+    "figure_box": [
+     [
+      22,
+      324,
+      177,
+      685,
+      679
+     ]
+    ],
+    "figure": "figures/30_2_2/36_hi.png"
+   },
+   "answer": "Total number of cards $= 74 - 10 + 1 = 65$.\n(i) Even numbers are $10, 12, \\dots, 74$; count $= \\frac{74-10}{2} + 1 = 33$. $P(\\text{even}) = \\frac{33}{65}$.\n(ii) Odd numbers less than 30 are $11, 13, 15, 17, 19, 21, 23, 25, 27, 29$; count $= 10$. $P(\\text{odd } < 30) = \\frac{10}{65} = \\frac{2}{13}$.\n(iii) (a) Prime numbers between 50 and 74 are $53, 59, 61, 67, 71, 73$; count $= 6$. $P(\\text{prime between 50 and 74}) = \\frac{6}{65}$.\nOR\n(b) Even numbers divisible by 5 are multiples of 10: $10, 20, 30, 40, 50, 60, 70$; count $= 7$. $P(\\text{even and div by 5}) = \\frac{7}{65}$.",
+   "figure": true
+  },
+  {
+   "question_number": "37",
+   "part": "E",
+   "chapter": "Surface Areas and Volumes",
+   "question_type": "case_study",
+   "marks": 4,
+   "difficulty": "medium",
+   "en": {
+    "text": "A skilled carpenter decided to craft a special rolling pin for the local baker. He carefully joined three cylindrical pieces of wood — two small ones on the ends and one larger in the centre to create a perfect tool. The baker loved the rolling pin, as it rolled out the smoothest dough for breads and pastries.\n\nThe length of the bigger cylindrical part is 12 cm and diameter is 7 cm and the length of each smaller cylindrical part is 5 cm and diameter is $2\\cdot1$ cm.\n\nBased on the above information, answer the following questions :\n(i) Find the volume of the bigger cylindrical part. (1 mark)\n(ii) Find the curved surface area of the bigger cylindrical part. (1 mark)\n(iii) (a) Find the ratio of the volume of the bigger cylindrical part to the total volume of the two smaller (identical) cylindrical parts. (2 marks)\nOR\n(b) Find the sum of the curved surface areas of the two identical smaller cylindrical parts. (2 marks)",
+    "options": [],
+    "figure_box": [
+     [
+      25,
+      220,
+      264,
+      495,
+      671,
+      "manual"
+     ],
+     [
+      25,
+      511,
+      106,
+      615,
+      886,
+      "manual"
+     ]
+    ],
+    "figure": "figures/30_2_2/37_en.png"
+   },
+   "hi": {
+    "text": "एक कुशल बढ़ई ने एक स्थानीय बेकर के लिए एक विशेष रोलिंग पिन तैयार करने का फैसला किया । वह ध्यान से लकड़ी के तीन बेलनाकार टुकड़ों को उत्तम टूल बनाने के लिए इस प्रकार जोड़ता है कि सिरों पर दो छोटे और बीच में एक बड़ा टुकड़ा रहता है । बेकर को यह रोलिंग पिन बहुत अच्छा लगा क्योंकि इससे आटे से ब्रेड तथा पेस्ट्रियों के लिए गुँधा आटा अच्छे प्रकार से बनाया जा सकता था ।\n\nबड़े बेलनाकार भाग (टुकड़े) की लम्बाई 12 cm तथा व्यास 7 cm है जबकि प्रत्येक छोटे बेलनाकार भाग की लंबाई 5 cm तथा व्यास $2\\cdot1$ cm है ।\n\nउपर्युक्त सूचना के आधार पर, निम्नलिखित प्रश्नों के उत्तर दीजिए :\n(i) बड़े बेलनाकार भाग का आयतन ज्ञात कीजिए । (1 अंक)\n(ii) बड़े बेलनाकार भाग का वक्र पृष्ठीय क्षेत्रफल ज्ञात कीजिए । (1 अंक)\n(iii) (क) बड़े बेलनाकार भाग के आयतन का दोनों छोटे बेलनाकार भागों के कुल आयतन से अनुपात ज्ञात कीजिए । (2 अंक)\nअथवा\n(ख) दो एक जैसे छोटे बेलनाकार भागों के वक्र पृष्ठीय क्षेत्रफलों का योगफल ज्ञात कीजिए । (2 अंक)",
+    "options": [],
+    "figure_box": [
+     [
+      24,
+      233,
+      287,
+      520,
+      694
+     ],
+     [
+      24,
+      533,
+      111,
+      630,
+      882
+     ]
+    ],
+    "figure": "figures/30_2_2/37_hi.png"
+   },
+   "answer": "(i) $V_{\\text{big}} = \\pi R^2 H = \\frac{22}{7} \\times \\left(\\frac{7}{2}\\right)^2 \\times 12 = 462\\text{ cm}^3$.\n(ii) $\\text{CSA}_{\\text{big}} = 2\\pi R H = 2 \\times \\frac{22}{7} \\times \\frac{7}{2} \\times 12 = 264\\text{ cm}^2$.\n(iii) (a) Total volume of two small parts $= 2 \\times \\left[\\pi \\left(\\frac{2.1}{2}\\right)^2 \\times 5\\right] = 2 \\times \\frac{22}{7} \\times \\frac{4.41}{4} \\times 5 = 34.65\\text{ cm}^3$. Ratio $= \\frac{462}{34.65} = \\frac{40}{3}$ or $40:3$.\nOR\n(b) Sum of CSAs of two small parts $= 2 \\times (2\\pi r h) = 4 \\times \\frac{22}{7} \\times \\frac{2.1}{2} \\times 5 = 66\\text{ cm}^2$.",
+   "figure": true
+  },
+  {
+   "question_number": "38",
+   "part": "E",
+   "chapter": "Pair of Linear Equations in Two Variables",
+   "question_type": "case_study",
+   "marks": 4,
+   "difficulty": "easy",
+   "en": {
+    "text": "A school is organizing a grand cultural event to show the talent of its students. To accommodate the guests, the school plans to rent chairs and tables from a local supplier. It finds that rent for each chair is ₹ 50 and for each table is ₹ 200. The school spends ₹ 30,000 for renting the chairs and tables. Also, the total number of items (chairs and tables) rented are 300.\n\nIf the school rents ‘x’ chairs and ‘y’ tables, answer the following questions :\n(i) Write down the pair of linear equations representing the given information. (1 mark)\n(ii) (a) Find the number of chairs and number of tables rented by the school. (2 marks)\nOR\n(b) If the school wants to spend a maximum of ₹ 27,000 on 300 items (tables and chairs), then find the number of chairs and tables it can rent. (2 marks)\n(iii) What is maximum number of tables that can be rented in ₹ 30,000 if no chairs are rented ? (1 mark)",
+    "options": [],
+    "figure_box": [
+     [
+      27,
+      230,
+      154,
+      570,
+      475
+     ]
+    ],
+    "figure": "figures/30_2_2/38_en.png"
+   },
+   "hi": {
+    "text": "एक स्कूल अपने विद्यार्थियों की प्रतिभा दर्शाने के लिए एक भव्य सांस्कृतिक कार्यक्रम का आयोजन कर रहा है । अतिथियों की सुविधा के लिए, स्कूल ने स्थानीय सप्लायर से कुर्सियाँ और मेजें किराए पर लेने की योजना बनाई । स्कूल को ज्ञात हुआ कि प्रत्येक कुर्सी का किराया ₹ 50 तथा प्रत्येक मेज का किराया ₹ 200 है । स्कूल ने कुर्सियों तथा मेजों के किराए पर कुल ₹ 30,000 खर्च किए । साथ ही, किराए पर ली गई मदों (कुर्सियों और मेजों) की कुल संख्या 300 है ।\n\nयदि स्कूल ने ‘x’ कुर्सियाँ तथा ‘y’ मेजें किराए पर लीं, तो निम्नलिखित प्रश्नों के उत्तर दीजिए :\n(i) दी गई सूचनाओं को निरूपित करने के लिए रैखिक समीकरण युग्म लिखिए । (1 अंक)\n(ii) (क) स्कूल द्वारा किराए पर ली गई कुर्सियों तथा मेजों की संख्या ज्ञात कीजिए । (2 अंक)\nअथवा\n(ख) यदि स्कूल 300 मदों (कुर्सियों और मेजों) पर कुल ₹ 27,000 खर्च करना चाहता है, तो किराए पर ली जा सकने वाली कुर्सियों तथा मेजों की संख्या ज्ञात कीजिए । (2 अंक)\n(iii) यदि कुर्सियाँ किराए पर न ली जाएँ, तो ₹ 30,000 में किराए पर अधिकतम कितनी मेजें ली जा सकती हैं ? (1 अंक)",
+    "options": [],
+    "figure_box": [
+     [
+      26,
+      251,
+      184,
+      592,
+      506
+     ]
+    ],
+    "figure": "figures/30_2_2/38_hi.png"
+   },
+   "answer": "(i) $x + y = 300$ and $50x + 200y = 30000$ (or $x + 4y = 600$).\n(ii) (a) Solving $x + y = 300$ and $x + 4y = 600$ gives $3y = 300 \\implies y = 100$ and $x = 200$. So, 200 chairs and 100 tables.\nOR\n(b) Solving $x + y = 300$ and $50x + 200y = 27000$ ($x + 4y = 540$) gives $3y = 240 \\implies y = 80$ and $x = 220$. So, 220 chairs and 80 tables.\n(iii) Maximum number of tables $= \\frac{30000}{200} = 150$.",
+   "figure": true
+  }
+ ]
+}

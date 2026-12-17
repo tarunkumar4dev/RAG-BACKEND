@@ -179,7 +179,8 @@ TEXT_RULES = (
 )
 
 
-def schema(chapters: list, parts: list = ("A", "B-I", "B-II")) -> dict:
+def schema(chapters: list, parts: list = ("A", "B-I", "B-II"), figures: bool = False) -> dict:
+    """figures: ask, per question, whether it has a printed figure (cut from the page by scripts/pyq_figures.py)."""
     version = {
         "type": "OBJECT",
         "properties": {
@@ -206,9 +207,10 @@ def schema(chapters: list, parts: list = ("A", "B-I", "B-II")) -> dict:
                         "en": version,
                         "hi": version,
                         "answer": {"type": "STRING"},
+                        **({"figure": {"type": "BOOLEAN"}} if figures else {}),
                     },
                     "required": ["question_number", "part", "chapter", "question_type", "marks", "difficulty",
-                                 "en", "hi", "answer"],
+                                 "en", "hi", "answer"] + (["figure"] if figures else []),
                 },
             },
         },
@@ -257,6 +259,38 @@ MATHEMATICS_RULES = """- Extract exact mathematical expressions cleanly in plain
 - Include every MCQ choice without (A)/(B) prefix in options[]; [] for subjective questions.
 - question_type: mcq (1 mark), short_answer (2 or 3 marks), long_answer (5 marks), case_study (4 marks)."""
 
+# Class 10 Mathematics (Standard), CBSE 2025: five sections, LaTeX notation like the 2026 rows, figures cut from the
+# page by scripts/pyq_figures.py (the builder and the export show image_url; figure_ref without one = "figure missing").
+MATHS_10_TEXT_RULES = (
+    "Copy the wording exactly as printed (do not paraphrase, do not translate). Write every mathematical expression "
+    "in inline LaTeX between $…$, e.g. $\\sqrt{5}$, $\\frac{1}{4}$, $x^2 + 2x = 0$, $\\sin^2 A$, $30^\\circ$, "
+    "$\\triangle ABC \\sim \\triangle PQR$, $\\angle PQR$, $PQ \\parallel BC$, $AD \\perp BC$, $10\\sqrt{3}$ m, "
+    "$\\pi = \\frac{22}{7}$; words, names, plain numbers with units (2 cm, 4.5 cm) and single letters naming points stay "
+    "plain text. Use the same LaTeX in the Hindi version. Put a data table (class intervals and frequencies) inside "
+    "the text as a markdown table at the place it appears: a header row, a |---| separator, then one row per printed "
+    "row (a table printed as two long rows stays two rows). List sub-parts (i), (ii)… on separate lines. Do not "
+    "include the question number or the marks of the whole question in the text."
+)
+
+MATHS_10_RULES = """- Five sections: A (Q1–20, 1 mark each), B (Q21–25, 2 marks), C (Q26–31, 3 marks), D (Q32–35,
+  5 marks), E (Q36–38, case study, 4 marks). part = the section letter the question is printed in.
+- Q1–18 are MCQs. Q19 and Q20 are Assertion–Reason MCQs: the text is any lead-in line printed before the assertion
+  (e.g. "In an experiment of throwing a die,"), then "Assertion (A) : …" and "Reason (R) : …" each on its own line
+  (hi: "अभिकथन (A) : …", "तर्क (R) : …"). Their four options are printed only once, in the Directions above Q19:
+  copy those four options into EACH of Q19 and Q20, in en and in hi.
+- A case-study question (Q36–38) is ONE question of type case_study, marks 4: the passage, then each sub-question on
+  its own line — "(i) … (1 mark)", "(ii) … (1 mark)", "(iii) (a) … (2 marks)", "OR", "(iii) (b) … (2 marks)"; in hi
+  "(1 अंक)", "(2 अंक)" and "अथवा". Its (iii)(a) / (iii)(b) choice stays inside this one question.
+- figure: true when the question (or its case-study passage) has a printed figure, diagram, graph or picture, false
+  otherwise. Keep every figure question. Copy its text exactly as printed ("In the adjoining figure, …") and never
+  describe the figure in words: the figure itself is cut from the page separately.
+- question_type: mcq (Q1–20), short_answer (Q21–31), long_answer (Q32–35), case_study (Q36–38).
+- answer (in English): for mcq, the letter of the correct option, a colon and one line of working in LaTeX, e.g.
+  "B: $\\frac{AP}{PB} = \\frac{AQ}{QC}$ gives $AQ = 3$ cm". For every other type, a short answer key: the key steps
+  and the final values in LaTeX; for a proof, its main steps; for a case study (i), (ii), (iii)(a) and (iii)(b), each
+  on its own line. Work every answer out carefully and check it; if the printed question is ambiguous or flawed,
+  say so in one line."""
+
 PAPERS = {
     ("accountancy", "12"): {"parts": ["A", "B-I", "B-II"], "ranges": RANGES, "rules": ACCOUNTANCY_RULES},
     ("social science", "10"): {"parts": ["A", "B", "C", "D"],
@@ -268,7 +302,7 @@ PAPERS = {
                                                 "D": "Economics"}},
     ("mathematics", "10"): {"parts": ["A", "B", "C", "D", "E"],
                             "ranges": [(1, 10), (11, 20), (21, 25), (26, 31), (32, 35), (36, 38)],
-                            "rules": MATHEMATICS_RULES},
+                            "rules": MATHS_10_RULES, "text_rules": MATHS_10_TEXT_RULES, "figures": True},
     ("mathematics", "11"): {"parts": ["A", "B", "C", "D", "E"],
                             "ranges": [(1, 10), (11, 20), (21, 25), (26, 31), (32, 35), (36, 38)],
                             "rules": MATHEMATICS_RULES},
@@ -279,7 +313,7 @@ PAPERS = {
 
 
 def prompt(first: int, last: int, chapters: dict, rules: str = ACCOUNTANCY_RULES, level: str = "Class 12",
-           only: list = None) -> str:
+           only: list = None, text_rules: str = TEXT_RULES) -> str:
     """only: ask for just these numbers (the others were copied from a sibling set, see reuse_from_siblings)."""
     asked = (f"Return only the questions numbered {', '.join(map(str, only))} — each with all its internal "
              f"choices and Visually Impaired alternatives — in paper order." if only
@@ -296,7 +330,7 @@ Rules:
 - marks: as printed on the right margin.
 - en: the English version; hi: the Hindi version (Devanagari, exactly as printed on the Hindi page).
   options: the four choices without the (A)/(B) labels, in order; [] when there are none (same for hi).
-- {TEXT_RULES}
+- {text_rules}
 - chapter: the one chapter below that the question tests:
 {chapter_lines}
 - difficulty: easy (direct recall or one-step), medium (a few steps or linking two ideas), hard (long multi-step
@@ -414,7 +448,7 @@ def paper_code(pdf: Path) -> str:
     return "/".join(m.groups())
 
 
-_EN_START = re.compile(r"^\s*(\d{1,2})\.\s+(?:\([a-z]\)\s+)?[“‘\"(]?[A-Z][a-z]+", re.M)
+_EN_START = re.compile(r"^\s*(\d{1,2})\.\s+(?:\([a-z]\)\s+)?[“‘\"(]?[A-Z](?:[a-z]+|\s+[a-z])", re.M)  # "A brooch"
 _PAGE_FURNITURE = re.compile(r"^.*(?:~\d+/\d+/\d+~|P\.T\.O\.).*$|^\s*\d*\s*$", re.M)
 _MARGIN_MARKS = re.compile(r"\s{3,}(?:\d{1,2}|\d\s*[+×x]\s*\d(?:\s*=\s*\d{1,2})?)\s*$", re.M)  # "   3", "  2×1=2"
 _REFERS_TO_A_NUMBER = re.compile(r"(?:Q(?:uestion)?\.?\s*No\.?|प्रश्न\s*संख्या)\s*\d+", re.I)
@@ -443,17 +477,37 @@ def english_segments(pdf: Path) -> dict:
     return segments
 
 
+_MARK_NOTE = re.compile(r"\(\s*\d+\s*(?:marks?|अंक)\s*\)")  # "(1 mark)" added to case-study sub-parts in review
+_SEGMENT_START = 8  # normalised chars before a question's text in its segment: the number, "(a)"
+_LATEX_COMMAND = re.compile(r"\\[A-Za-z]+")  # \circ, \text, \frac: not in the PDF's text layer
+
+
+def _plain(text: str) -> str:
+    """Question text as the text layer prints it: without sub-part mark notes and LaTeX command names."""
+    return _LATEX_COMMAND.sub("", _MARK_NOTE.sub("", text or ""))
+
+
 def _printed_in(q: dict, segment: str) -> bool:
     """The question's English text is in the segment, followed by its options in the same order (a set that
     shuffles the options would make the copied answer letter wrong)."""
-    at = segment.find(_norm(q["en"]["text"]))
+    at = segment.find(_norm(_plain(q["en"]["text"])))
     if at < 0:
         return False
     for option in q["en"].get("options") or []:
-        at = segment.find(_norm(option), at)
+        at = segment.find(_norm(_plain(option)), at)
         if at < 0:
             return False
     return True
+
+
+def _copy_for(q: dict, n: int) -> dict:
+    """A sibling's question renumbered for this paper. Its cut figure (file + boxes on the sibling's pages) is not
+    copied: "figure": true stays, so pyq_figures.py cuts it from this paper's own pages."""
+    c = dict(q, question_number=re.sub(r"^\s*\d+", str(n), q["question_number"]))
+    for lang in ("en", "hi"):
+        if isinstance(c.get(lang), dict):
+            c[lang] = {k: v for k, v in c[lang].items() if k not in ("figure", "figure_box")}
+    return c
 
 
 def reuse_from_siblings(pdf: Path, out_dir: Path, code: str) -> dict:
@@ -479,14 +533,17 @@ def reuse_from_siblings(pdf: Path, out_dir: Path, code: str) -> dict:
                  for q in group]
         if any(_REFERS_TO_A_NUMBER.search(t) or len(_norm(t)) < 20 for t in texts):
             continue
-        has_or = any("(a)" in q["question_number"] for q in group)
+        has_or = any("(a)" in q["question_number"] or re.search(r"^\s*OR\s*$", (q.get("en") or {}).get("text") or "", re.M)
+                     for q in group)  # a choice between questions, or inside a case study
         has_vi = any("VI" in q["question_number"] for q in group)
         for n, seg in segments.items():
             if n in copied or seg["or"] != has_or or seg["vi"] != has_vi:
                 continue
-            if all(_printed_in(q, seg["text"]) for q in group):
-                copied[n] = [dict(q, question_number=re.sub(r"^\s*\d+", str(n), q["question_number"]))
-                             for q in group]
+            # the group's first question must open the segment: a segment that runs on into the next question
+            # (its start not found) must not lend that next question to this number
+            if seg["text"].find(_norm(_plain(group[0]["en"]["text"]))) <= _SEGMENT_START and all(
+                    _printed_in(q, seg["text"]) for q in group):
+                copied[n] = [_copy_for(q, n) for q in group]
                 break
     return copied
 
@@ -508,6 +565,7 @@ def main() -> None:
     ap.add_argument("--class", dest="class_grade", required=True)
     ap.add_argument("--year", type=int, required=True)
     ap.add_argument("--exam", default="CBSE")
+    ap.add_argument("--variant", help='paper variant for the section label, e.g. Standard → "CBSE 2025 · Standard"')
     ap.add_argument("--force", action="store_true", help="overwrite an existing JSON")
     ap.add_argument("--reuse", action="store_true",
                     help="copy questions already read from a sibling set (matched on the English text layer) and "
@@ -528,7 +586,7 @@ def main() -> None:
     out_dir = DATA_DIR / f"{subj_key.replace(' ', '_')}_{args.class_grade}_{args.year}"
     out_dir.mkdir(parents=True, exist_ok=True)
     paper = PAPERS[(subj_key, args.class_grade)]
-    body_schema = schema(list(chapters), paper["parts"])
+    body_schema = schema(list(chapters), paper["parts"], paper.get("figures", False))
     ranges = ([tuple(int(n) for n in r.split("-")) for r in args.ranges.split(",")] if args.ranges
               else paper["ranges"])
     level = f"Class {args.class_grade}"
@@ -547,6 +605,11 @@ def main() -> None:
         calls = [(first, last, None) for first, last in ranges]
         if args.reuse:
             copied = reuse_from_siblings(pdf, out_dir, code)
+            for kept in done.values():  # read by an earlier run, whose batches may differ from this run's
+                for q in kept:
+                    n = number_order(q)[0]
+                    if n not in copied or any(c in kept for c in copied[n]):
+                        copied.setdefault(n, []).append(q)
             for n in sorted(copied):
                 questions.extend(in_range(copied[n], n, n, seen))
             last_number = max(last for _, last in ranges)
@@ -561,7 +624,7 @@ def main() -> None:
                 print(f"{code} Q{label}: kept from an earlier run")
                 continue
             t = time.time()
-            text = prompt(first, last, chapters, paper["rules"], level, only)
+            text = prompt(first, last, chapters, paper["rules"], level, only, paper.get("text_rules", TEXT_RULES))
             reply = call_gemini(pdf_b64, text, body_schema, models, keys, paper.get("max_tokens", 60000))
             got = reply.get("questions") or []
             kept = in_range(got, first, last, seen, set(only or []))
@@ -575,7 +638,8 @@ def main() -> None:
             questions.sort(key=number_order)
         out.write_text(json.dumps({
             "exam": args.exam, "year": args.year, "subject": args.subject, "class_grade": args.class_grade,
-            "paper": code, "source_pdf": pdf.name, "questions": questions,
+            "paper": code, "source_pdf": pdf.name, **({"variant": args.variant} if args.variant else {}),
+            "questions": questions,
         }, ensure_ascii=False, indent=1))
         partial.unlink()
         print(f"{code}: {len(questions)} questions → {out.relative_to(ROOT)}")
