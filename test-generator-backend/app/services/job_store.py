@@ -477,11 +477,25 @@ class JobStore:
         return self._one("select row_to_json(j) from check_jobs j where idempotency_key = %s",
                          (f"advice:{sheet['id']}",))
 
-    def save_advice(self, job_id: str, sheet_id: str, advice: dict) -> None:
-        """Save the advice and mark the job done in one transaction."""
+    def save_advice(self, job_id: str, sheet_id: str, advice: dict, graded_result: Optional[dict] = None) -> None:
+        """Save the advice and mark the job done in one transaction.
+
+        `graded_result` is the ai_result the advice was written FROM. If the copy's marks changed while the
+        advice was being generated (a re-check, a question given to the class), the advice describes marks
+        the copy no longer has, so it is saved as 'stale' instead of 'ready' and the next download rebuilds
+        it (migration 57). The comparison is done by the database, in the same statement that saves, so
+        there is no window between checking and saving. Without it (older callers) it is 'ready' as before.
+        """
         with self._cur(tx=True) as cur:
-            cur.execute("update check_sheets set advice = %s, advice_status = 'ready', updated_at = now()"
-                        " where id = %s", (Json(advice), sheet_id))
+            if graded_result is None:
+                cur.execute("update check_sheets set advice = %s, advice_status = 'ready', updated_at = now()"
+                            " where id = %s", (Json(advice), sheet_id))
+            else:
+                cur.execute("""update check_sheets
+                                  set advice = %s, updated_at = now(),
+                                      advice_status = case when ai_result = %s::jsonb
+                                                           then 'ready' else 'stale' end
+                                where id = %s""", (Json(advice), Json(graded_result), sheet_id))
             cur.execute("update check_jobs set checkpoint = %s, updated_at = now() where id = %s",
                         (Json({"advised": True}), job_id))
 
@@ -491,8 +505,11 @@ class JobStore:
         there; without this repair the copy stays "building" for ever and every report download waits the full
         client-side timeout before giving up (15 Dec, sheet a0c6eeef)."""
         with self._cur() as cur:
+            # 'stale' is left alone: that advice is saved but describes marks the copy no longer has, and
+            # putting it back to 'ready' here would draw it on the next report (migration 57).
             cur.execute("update check_sheets set advice_status = 'ready', updated_at = now()"
-                        " where id = %s and advice is not null and advice_status <> 'ready'", (sheet_id,))
+                        " where id = %s and advice is not null and advice_status not in ('ready', 'stale')",
+                        (sheet_id,))
 
     def advice_failed(self, sheet_id: str) -> None:
         with self._cur() as cur:

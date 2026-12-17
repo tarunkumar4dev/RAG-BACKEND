@@ -298,10 +298,12 @@ def test_grace_marks_add_to_the_final_marks_within_the_maximum(db, storage):
     with pytest.raises(psycopg2.Error, match="grace_marks_range"):
         as_teacher(db, T1, "update check_sheets set grace_marks = 0.3 where id = %s returning 1", (a,))
 
-    # the teacher can't type other final marks: the trigger puts AI + grace back
+    # The teacher can't type other final marks. Before migration 55 the trigger put AI + grace back; since
+    # 55 the column is not even granted to `authenticated`, so the write is refused before any trigger runs.
     grace = float(sheet(db, a)["grace_marks"])
-    assert float(as_teacher(db, T1, "update check_sheets set final_marks = 0 where id = %s returning final_marks",
-                            (a,))) == ai + grace
+    with pytest.raises(psycopg2.errors.InsufficientPrivilege):
+        as_teacher(db, T1, "update check_sheets set final_marks = 0 where id = %s returning final_marks", (a,))
+    assert float(sheet(db, a)["final_marks"]) == ai + grace
 
     # a re-check that gives more marks lowers the grace so the total stays within max_marks
     db.q("update check_sheets set grace_marks = %s where id = %s", (room, a))
