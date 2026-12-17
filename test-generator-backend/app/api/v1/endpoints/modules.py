@@ -86,6 +86,39 @@ def _validate_teacher_id(teacher_id: Optional[str]) -> str:
         raise HTTPException(400, "Invalid teacher_id format")
 
 
+def _require_self_teacher_id(user: AuthUser, requested_teacher_id: Optional[str]) -> str:
+    """Derive teacher_id from verified JWT; reject explicit mismatched teacher_id with 403."""
+    if requested_teacher_id is not None and str(requested_teacher_id).strip():
+        cleaned = _validate_teacher_id(str(requested_teacher_id))
+        if cleaned != user.id:
+            raise HTTPException(403, "teacher_id does not match authenticated user")
+    return user.id
+
+
+def _require_verified_institute_id(user: AuthUser, requested_institute_id: Optional[str]) -> Optional[str]:
+    """Verify caller has active membership in requested institute_id; reject mismatch with 403."""
+    if requested_institute_id is None or not str(requested_institute_id).strip():
+        return None
+    try:
+        inst_id = sanitize_uuid(str(requested_institute_id).strip())
+    except ValueError:
+        raise HTTPException(400, "Invalid institute_id format")
+    from app.core.database import get_supabase_admin
+    res = (
+        get_supabase_admin()
+        .table("institute_members")
+        .select("institute_id")
+        .eq("user_id", user.id)
+        .eq("institute_id", inst_id)
+        .eq("status", "active")
+        .limit(1)
+        .execute()
+    )
+    if not (res.data or []):
+        raise HTTPException(403, "institute_id does not match your active institute membership")
+    return inst_id
+
+
 def extract_teacher_id(teacher_id: Optional[str], authorization: Optional[str] = None) -> str:
     """Extract and validate teacher_id from body or authorization header."""
     if teacher_id and str(teacher_id).strip():
@@ -106,13 +139,16 @@ def _validate_file_type(file_type: str) -> str:
 
 
 @router.post("/modules/create")
-async def create_module(req: CreateModuleRequest, authorization: Optional[str] = Header(None)):
-    teacher_id = _validate_teacher_id(req.teacher_id)
+async def create_module(req: CreateModuleRequest, user: AuthUser = Depends(require_user)):
+    teacher_id = _require_self_teacher_id(user, req.teacher_id)
+    institute_id = _require_verified_institute_id(user, req.institute_id)
     file_type = _validate_file_type(req.file_type)
 
-    # SECURITY: Prevent path traversal in storage_path
+    # SECURITY: Prevent path traversal and cross-user storage references
     if ".." in req.storage_path or req.storage_path.startswith("/"):
         raise HTTPException(400, "Invalid storage path")
+    if not req.storage_path.startswith(f"{teacher_id}/"):
+        raise HTTPException(403, "storage_path must be under your own folder")
 
     module_id, error = ModuleService.create_module(
         teacher_id=teacher_id,
@@ -122,7 +158,7 @@ async def create_module(req: CreateModuleRequest, authorization: Optional[str] =
         class_level=req.class_level,
         file_type=file_type,
         file_size_bytes=req.file_size_bytes,
-        institute_id=req.institute_id,
+        institute_id=institute_id,
     )
 
     if error:
@@ -138,9 +174,11 @@ async def create_module(req: CreateModuleRequest, authorization: Optional[str] =
 
 
 @router.post("/modules/process")
-async def process_module(req: ProcessModuleRequest):
+async def process_module(req: ProcessModuleRequest, user: AuthUser = Depends(require_user)):
     if not req.module_id:
         raise HTTPException(400, "module_id required")
+    if not ModuleService.get_module(req.module_id, user.id):
+        raise HTTPException(403, "Module not found or access denied")
 
     result = ModuleService.process_module(req.module_id)
 
@@ -155,28 +193,37 @@ async def process_module(req: ProcessModuleRequest):
 
 @router.get("/modules/list")
 async def list_modules(
-    teacher_id: str = Query(..., max_length=50),
+    teacher_id: Optional[str] = Query(default=None, max_length=50),
     subject: Optional[str] = Query(None, max_length=MAX_SUBJECT_LENGTH),
     class_level: Optional[str] = Query(None, alias="class", max_length=10),
+    user: AuthUser = Depends(require_user),
 ):
-    teacher_id = _validate_teacher_id(teacher_id)
-    modules = ModuleService.list_modules(teacher_id, subject, class_level)
+    resolved_teacher_id = _require_self_teacher_id(user, teacher_id)
+    modules = ModuleService.list_modules(resolved_teacher_id, subject, class_level)
     return {"success": True, "count": len(modules), "modules": modules}
 
 
 @router.get("/modules/{module_id}")
-async def get_module(module_id: str, teacher_id: str = Query(..., max_length=50)):
-    teacher_id = _validate_teacher_id(teacher_id)
-    module = ModuleService.get_module(module_id, teacher_id)
+async def get_module(
+    module_id: str,
+    teacher_id: Optional[str] = Query(default=None, max_length=50),
+    user: AuthUser = Depends(require_user),
+):
+    resolved_teacher_id = _require_self_teacher_id(user, teacher_id)
+    module = ModuleService.get_module(module_id, resolved_teacher_id)
     if not module:
         raise HTTPException(404, "Module not found")
     return {"success": True, **module}
 
 
 @router.delete("/modules/{module_id}")
-async def delete_module(module_id: str, teacher_id: str = Query(..., max_length=50)):
-    teacher_id = _validate_teacher_id(teacher_id)
-    success, error = ModuleService.delete_module(module_id, teacher_id)
+async def delete_module(
+    module_id: str,
+    teacher_id: Optional[str] = Query(default=None, max_length=50),
+    user: AuthUser = Depends(require_user),
+):
+    resolved_teacher_id = _require_self_teacher_id(user, teacher_id)
+    success, error = ModuleService.delete_module(module_id, resolved_teacher_id)
     if success:
         return {"success": True, "message": "Module deleted"}
     raise HTTPException(404, "Module not found or access denied")
@@ -186,9 +233,11 @@ async def delete_module(module_id: str, teacher_id: str = Query(..., max_length=
 async def generate_test_from_module(
     module_id: str,
     req: GenerateTestRequest,
-    authorization: Optional[str] = Header(None),
+    user: AuthUser = Depends(require_user),
 ):
-    teacher_id = _validate_teacher_id(req.teacher_id)
+    teacher_id = _require_self_teacher_id(user, req.teacher_id)
+    if not ModuleService.get_module(module_id, teacher_id):
+        raise HTTPException(403, "Module not found or access denied")
 
     # Validate difficulty
     valid_difficulties = {"easy", "medium", "hard", "mixed"}
@@ -242,11 +291,11 @@ async def generate_worksheet(module_id: str, req: dict, user: AuthUser = Depends
 
 
 @router.post("/modules/{module_id}/download-worksheet")
-async def download_worksheet(module_id: str, req: dict, authorization: Optional[str] = Header(None)):
+async def download_worksheet(module_id: str, req: dict, user: AuthUser = Depends(require_user)):
     """Generate and download worksheet as PDF."""
-    teacher_id = _validate_teacher_id(req.get("teacher_id"))
-    if not teacher_id:
-        raise HTTPException(400, "teacher_id required")
+    teacher_id = _require_self_teacher_id(user, req.get("teacher_id"))
+    if not ModuleService.get_module(module_id, teacher_id):
+        raise HTTPException(403, "Module not found or access denied")
 
     from app.services.worksheet_service import WorksheetService
     import base64

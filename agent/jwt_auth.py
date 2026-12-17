@@ -35,10 +35,10 @@ def issuer(env=os.environ) -> str:
     return f"{base}/auth/v1"
 
 
-def _jwks_client(iss: str) -> PyJWKClient:
+def _jwks_client(iss: str, force_refresh: bool = False) -> PyJWKClient:
     with _jwks_lock:
         hit = _jwks.get(iss)
-        if hit and time.time() - hit[1] < 3600:
+        if not force_refresh and hit and time.time() - hit[1] < 3600:
             return hit[0]
         try:
             client = PyJWKClient(f"{iss}/.well-known/jwks.json", cache_keys=True, timeout=5)
@@ -71,7 +71,14 @@ def verify_supabase_jwt(token: str, env=os.environ, jwks_client: Optional[Any] =
                                 options=opts, leeway=10)
         elif alg in ASYMMETRIC:
             try:
-                key = (jwks_client or _jwks_client(iss)).get_signing_key_from_jwt(token).key
+                if jwks_client is not None:
+                    key = jwks_client.get_signing_key_from_jwt(token).key
+                else:
+                    try:
+                        key = _jwks_client(iss).get_signing_key_from_jwt(token).key
+                    except jwt.PyJWKClientError:
+                        # Unknown kid (key rotation): bypass cache once and refetch JWKS before failing
+                        key = _jwks_client(iss, force_refresh=True).get_signing_key_from_jwt(token).key
             except Exception as e:
                 logger.error(f"JWKS key fetch failed for {iss}: {type(e).__name__}: {e}")
                 raise AuthError(f"JWKS key fetch failed: {e}") from e

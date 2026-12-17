@@ -29,6 +29,7 @@ from app.core.database import get_supabase
 logger = logging.getLogger(__name__)
 
 CACHE_TTL_SECONDS = 60
+_CLOCK_SKEW_LEEWAY_SECONDS = 30
 _CACHE_MAX_ENTRIES = 10_000
 _MAX_TOKEN_LENGTH = 8192
 
@@ -75,7 +76,7 @@ def _cache_get(key: str) -> Optional[AuthUser]:
 def _cache_put(key: str, user: AuthUser, token_exp: Optional[float]) -> None:
     expires_at = time.time() + CACHE_TTL_SECONDS
     if token_exp is not None:
-        expires_at = min(expires_at, token_exp)
+        expires_at = min(expires_at, token_exp + _CLOCK_SKEW_LEEWAY_SECONDS)
     with _cache_lock:
         if len(_cache) >= _CACHE_MAX_ENTRIES:
             now = time.time()
@@ -95,7 +96,7 @@ async def verify_token(token: Optional[str]) -> Optional[AuthUser]:
     if not token or len(token) > _MAX_TOKEN_LENGTH or token.count(".") != 2:
         return None
     token_exp = _token_expiry(token)
-    if token_exp is not None and token_exp <= time.time():
+    if token_exp is not None and token_exp + _CLOCK_SKEW_LEEWAY_SECONDS <= time.time():
         return None
 
     key = _cache_key(token)
