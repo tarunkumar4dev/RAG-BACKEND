@@ -4,11 +4,13 @@ submission status triggers, quota, budget, chunks, retention, regrade.
 """
 
 import io
+import json
 import uuid
 import logging
 import threading
 import time
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 
 import pymupdf
 import pytest
@@ -378,7 +380,11 @@ def test_job_usage_carries_an_estimated_cost(db, storage):
     _, job = make_attempt(db, storage, [(SHEET, "pdf", "application/pdf")])
     worker(db, storage).run()
     u = db.job(job)["usage"]
-    assert u["gemini_calls"] == 1 and "est_cost_inr" in u              # the grade call only
+    # Two calls are attempted on a copy: the grade, then the blind second examiner over the riskiest answers.
+    # The replay has no VERIFY recording, so the examiner gets no reply: attempted (gemini_calls) but not
+    # billed (billed_calls), and the grade is saved regardless. The next test is the case where it replies.
+    assert (u["gemini_calls"], u["billed_calls"]) == (2, 1) and "est_cost_inr" in u
+    assert "verify_ai" in u["stages"]
     ru = db.one("select usage from check_jobs where idempotency_key like 'rubric:%%'")
     assert ru["gemini_calls"] == 1 and "est_cost_inr" in ru            # the rubric call, on its own job
 
@@ -733,8 +739,30 @@ def test_usage_of_a_failed_run_and_the_run_that_succeeds_add_up(db, storage, mon
     assert j["state"] == "done"
     second = seen["second"]
     assert j["usage"]["input_tokens"] == 7_000 + second["input_tokens"]
-    assert j["usage"]["gemini_calls"] == 1 + second["gemini_calls"]
+    # the failed run's call, the grade that succeeded, and the second examiner's unanswered attempt after it
+    assert j["usage"]["gemini_calls"] == 1 + second["gemini_calls"] + 1
+    assert j["usage"]["billed_calls"] == 1 + second["billed_calls"]
     assert j["usage"]["est_cost_inr"] == job_worker.est_cost_inr(j["usage"])
+
+
+def test_the_second_examiners_reply_is_billed_to_the_copy_it_checked(db, storage, monkeypatch, tmp_path):
+    for name in ("GRADE.json", "RUBRIC.json"):
+        (tmp_path / name).write_text((Path(svc.GEMINI_MOCK_DIR) / name).read_text(encoding="utf-8"),
+                                     encoding="utf-8")
+    (tmp_path / "VERIFY.json").write_text('{"_usage": {"input": 1000, "output": 200}, "answers": []}',
+                                          encoding="utf-8")
+    monkeypatch.setattr(svc, "GEMINI_MOCK_DIR", str(tmp_path))
+    monkeypatch.setattr(svc, "_mock_seen", {})
+
+    _, job = make_attempt(db, storage, [(SHEET, "pdf", "application/pdf")])
+    worker(db, storage).run()
+    u = db.job(job)["usage"]
+
+    assert (u["gemini_calls"], u["billed_calls"]) == (2, 2)
+    grade = json.loads((tmp_path / "GRADE.json").read_text(encoding="utf-8")).get("_usage", {})
+    assert u["input_tokens"] == grade.get("input", 0) + 1000           # both calls' tokens are on the job
+    assert u["output_tokens"] == grade.get("output", 0) + 200
+    assert u["est_cost_inr"] == job_worker.est_cost_inr(u)
 
 
 # ── a failed rebuild writes only rubric.build (JobStore.record_rubric_build, jsonb_set under a row lock) ──
@@ -832,34 +860,13 @@ def test_record_rubric_build_does_nothing_without_a_rubric(db, storage):
 
 from app.services.answer_checker.usage_cost import emit_usage_event
 
-_EVENTS_DDL = """\
-create table if not exists public.checker_usage_events (
-  id              uuid primary key default gen_random_uuid(),
-  created_at      timestamptz not null default now(),
-  kind            text not null check (kind in ('rubric', 'copy', 'chunk', 'shadow')),
-  route           text not null check (route in ('job', 'sync')),
-  session_id      uuid,
-  sheet_id        uuid,
-  job_id          uuid,
-  model           text,
-  input_tokens    bigint not null default 0,
-  output_tokens   bigint not null default 0,
-  thinking_tokens bigint not null default 0,
-  gemini_calls    int not null default 0,
-  billed_calls    int not null default 0,
-  est_cost_inr    numeric(10,4) not null default 0,
-  ok              boolean not null,
-  error_code      text
-);
-"""
-
 
 @pytest.fixture
 def events_table(db):
-    db.q(_EVENTS_DDL)
+    """The table the migrations create (45, 58), so its real constraints are what is tested."""
     db.q("delete from checker_usage_events")
     yield db
-    db.q("drop table if exists checker_usage_events")
+    db.q("delete from checker_usage_events")
 
 
 def test_emit_usage_event_inserts_a_row(events_table):
@@ -894,17 +901,20 @@ def test_emit_usage_event_records_a_failed_copy(events_table):
 
 
 def test_emit_returns_false_without_the_table(db):
-    db.q("drop table if exists checker_usage_events")
-    ok = emit_usage_event(
-        db.connect, kind="rubric", route="sync", ok=True,
-        usage={"input_tokens": 100},
-    )
-    assert ok is False
+    db.q("alter table checker_usage_events rename to checker_usage_events_away")
+    try:
+        ok = emit_usage_event(
+            db.connect, kind="rubric", route="sync", ok=True,
+            usage={"input_tokens": 100},
+        )
+        assert ok is False
+    finally:
+        db.q("alter table checker_usage_events_away rename to checker_usage_events")
 
 
 def test_job_worker_run_emits_usage_event(events_table, storage):
     db = events_table
-    sub, asg_id, sid, sheet_id = make_attempt(db, storage, SHEET)
+    sub_id, _ = make_attempt(db, storage, [(SHEET, "pdf", "application/pdf")])
     w = worker(db, storage)
     w.run()
     rows = db.q("select kind, route, ok, session_id, sheet_id, job_id from checker_usage_events "
