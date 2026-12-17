@@ -1078,8 +1078,10 @@ class JobWorker:
                 prompt = advanced.build_solutions_prompt(rubric, language)
                 with self._stage("solutions_ai"), svc.call_settings(timeout_s=RUBRIC_CALL_TIMEOUT_S):
                     with svc.usage_meter() as meter:
-                        raw = svc._generate_json(svc._get_client(), [prompt], "SOLUTIONS")
-                        self._run_usage = add_usage(self._run_usage, meter.as_dict())
+                        try:
+                            raw = svc._generate_json(svc._get_client(), [prompt], "SOLUTIONS")
+                        finally:                      # a reply we cannot use was still billed
+                            self._run_usage = add_usage(self._run_usage, meter.as_dict())
                 solutions = advanced.parse_solutions(raw, rubric)
                 solutions["source"] = "ai"
 
@@ -1087,8 +1089,7 @@ class JobWorker:
 
         usage = self._usage_with_stages(job)
         self.store.finish(job["id"], True, usage=usage)
-        if solutions.get("source") == "ai":
-            self._emit(job, ok=True, usage=usage)
+        self._emit(job, ok=True, usage=usage)     # zero-cost when the answers came from the scheme
         woken = self.store.wake_advice_jobs(session["id"])
         if woken:
             self.store.kick(min(woken, MAX_RUNNING_JOBS))
@@ -1145,8 +1146,10 @@ class JobWorker:
 
         with self._stage("advice_ai"), svc.call_settings(timeout_s=RUBRIC_CALL_TIMEOUT_S):
             with svc.usage_meter() as meter:
-                raw = svc._generate_json(svc._get_client(), [prompt], "ADVICE")
-                self._run_usage = add_usage(self._run_usage, meter.as_dict())
+                try:
+                    raw = svc._generate_json(svc._get_client(), [prompt], "ADVICE")
+                finally:                              # a reply we cannot use was still billed
+                    self._run_usage = add_usage(self._run_usage, meter.as_dict())
         advice = advanced.parse_advice(raw, result)
 
         # The prompt forbids hedging and the machinery words, and the model still writes them: measured on
@@ -1159,8 +1162,10 @@ class JobWorker:
                            f"{sorted({w for _, w in unfit})}")
             with self._stage("advice_ai"), svc.call_settings(timeout_s=RUBRIC_CALL_TIMEOUT_S):
                 with svc.usage_meter() as meter:
-                    raw = svc._generate_json(svc._get_client(), [prompt + _ADVICE_LANGUAGE_RETRY], "ADVICE")
-                    self._run_usage = add_usage(self._run_usage, meter.as_dict())
+                    try:
+                        raw = svc._generate_json(svc._get_client(), [prompt + _ADVICE_LANGUAGE_RETRY], "ADVICE")
+                    finally:
+                        self._run_usage = add_usage(self._run_usage, meter.as_dict())
             advice = advanced.parse_advice(raw, result)
             dropped = advanced.drop_unfit_language(advice)
             if dropped:
@@ -1171,7 +1176,8 @@ class JobWorker:
         advice["graded_at"] = sheet.get("checked_at") or sheet.get("updated_at")
 
         usage = self._usage_with_stages(job)
-        self.store.save_advice(job["id"], sheet["id"], advice)
+        # `result` is the marks the advice was written from; the store saves it as stale if they changed meanwhile
+        self.store.save_advice(job["id"], sheet["id"], advice, result)
         self.store.finish(job["id"], True, usage=usage)
         self._emit(job, ok=True, usage=usage)
         logger.info(f"[jobs] {self._job_tag} advice ready for sheet {str(sheet['id'])[:8]} "

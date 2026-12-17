@@ -71,6 +71,13 @@ def _ensure_timezones() -> None:
     shutil.copytree(pathlib.Path(tzdata.__file__).parent / "zoneinfo", tz_dir, dirs_exist_ok=True)
 
 
+def _psql_sql(uri: str, sql: str) -> None:
+    r = subprocess.run([str(PSQL), "-X", "-q", "-v", "ON_ERROR_STOP=1", "-d", uri, "-c", sql],
+                       capture_output=True, text=True, encoding="utf-8", errors="replace")
+    if r.returncode != 0:
+        raise RuntimeError(f"{sql[:60]} failed:\n{r.stdout[-1000:]}\n{r.stderr[-1000:]}")
+
+
 @pytest.fixture(scope="session")
 def pg_uri():
     _ensure_timezones()
@@ -80,6 +87,11 @@ def pg_uri():
         uri = srv.get_uri()
         for f in FILES:
             _psql(uri, f)
+        # Production has no check_jobs_kind_check, but nothing in the migrations folder removes it: 18 creates
+        # it inline (kind in check / export_zip / retention) and 46 and 48 only replace check_jobs_kind_refs.
+        # It was dropped on the live database by hand. Left in, this database refuses every 'advice' and
+        # 'solutions' job, so nothing about advice could be tested here at all. Match production.
+        _psql_sql(uri, "alter table public.check_jobs drop constraint if exists check_jobs_kind_check;")
         text = (TESTS / "18_upload_flow_test.sql").read_text(encoding="utf-8")
         marker = text.index("-- verify_access_code + rate limit + lockout")
         seed = pathlib.Path(data) / "seed.sql"
