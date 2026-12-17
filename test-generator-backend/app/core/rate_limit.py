@@ -36,6 +36,7 @@ ROUTE_LIMITS = {
     "POST /api/v1/test-generator/generate-frontend": 20,
     "POST /api/v1/test-generator/generate": 20,
     "POST /api/v1/test-generator/feedback": 30,
+    "POST /api/v1/test-generator/regenerate-question": 12,   # one question per call; also capped per paper
     # one checker pass per paper (cached per paper); a teacher needs at most a few per minute
     "POST /api/v1/test-generator/verify-answers": 6,
     "GET /api/v1/test-generator/status/{test_id}": 120,   # progress polling

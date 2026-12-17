@@ -15,6 +15,7 @@ from fastapi import APIRouter, Depends, Header, HTTPException, Request
 from fastapi.responses import JSONResponse, Response
 from pydantic import BaseModel, ConfigDict, Field, ValidationInfo, field_validator
 from typing import Dict, List, Literal, Optional
+import random
 import re
 import uuid
 import time
@@ -32,7 +33,7 @@ from app.models.test_generator import (
     QuestionFormat,
     ManualQuestionPayload,
 )
-from app.services.test_generator_service import generate_test, handle_feedback, paper_usage, verify_paper
+from app.services.test_generator_service import generate_one_question, generate_test, handle_feedback, paper_usage, verify_paper
 from app.core.usage_log import log_usage
 from app.api.v1.endpoints.chat import _SlidingWindow
 from starlette.concurrency import run_in_threadpool
@@ -758,6 +759,8 @@ def _transform_backend_to_frontend(resp, req: FrontendGenerateRequest) -> Fronte
             # No top-up rounds since Gate 2 #4: a short paper is delivered short. The UI shows both numbers.
             "requestedQuestions": _requested_questions(req),
             "deliveredQuestions": total_questions,
+            # sent back with a single-question regenerate, so the new question follows the same instructions
+            **({"customInstructions": req.customInstructions} if getattr(req, "customInstructions", None) else {}),
         },
     )
 
@@ -1004,6 +1007,110 @@ async def generate_from_frontend(req: FrontendGenerateRequest, user: AuthUser = 
         usage_ctx.__exit__(None, None, None)
         if row_started and not delivered:
             _fail_tests_row(test_id, req.userId)
+
+
+# ═══════════════════════════════════════════════════════════════════════
+# ENDPOINT: Regenerate ONE question (the ↻ button on a question card)
+# ═══════════════════════════════════════════════════════════════════════
+
+# Built to cost about 0.1 rupee: ONE LLM call for ONE question (no extra "overshoot" question, 4 source passages
+# instead of 8), no paper quota, no tests row, nothing saved (the client swaps the question in; /save stores it).
+# What keeps it bounded: the per-minute limit (app/core/rate_limit.py) and this cap per paper.
+REGEN_MAX_PER_PAPER = 30
+_REGEN_CAP_TTL_S = 24 * 3600
+
+
+class RegenerateQuestionRequest(BaseModel):
+    """The question to replace, as the paper holds it: the same chapter, type, marks and difficulty come back."""
+    model_config = ConfigDict(extra="forbid")
+
+    board: str = Field(default="CBSE", max_length=30)
+    classGrade: str = Field(default="Class 10", max_length=20)
+    subject: str = Field(default="Science", max_length=50)
+    documentType: Literal["test", "assignment"] = "test"
+    chapter: str = Field(max_length=200)
+    subtopic: Optional[str] = Field(default=None, max_length=200)
+    format: str = Field(default="mcq", max_length=30)
+    marks: int = Field(default=1, ge=1, le=10)
+    difficulty: str = Field(default="Medium", max_length=20)
+    course: Optional[str] = Field(default=None, max_length=20)
+    includeFormative: bool = False
+    customInstructions: Optional[str] = Field(default=None, max_length=500)
+    testId: Optional[str] = Field(default=None, max_length=64)       # only to count regenerations per paper
+    previousText: Optional[str] = Field(default=None, max_length=4000)
+
+    @field_validator("documentType", mode="before")
+    @classmethod
+    def _val_doc_type(cls, v):
+        return _normalize_document_type(v)
+
+
+def _same_question(a: Optional[str], b: Optional[str]) -> bool:
+    norm = lambda s: re.sub(r"\W+", "", (s or "").lower())
+    return bool(norm(a)) and norm(a) == norm(b)
+
+
+@router.post("/regenerate-question", response_model=FrontendQuestionResponse)
+async def regenerate_question(body: RegenerateQuestionRequest, user: AuthUser = Depends(require_user)):
+    """A new question for the same slot of a paper. One LLM call, no retry (a repeat is refused, not paid for again)."""
+    cap_key = f"regen:{user.id}:{body.testId or 'none'}"
+    used = int(api_cache.get(cap_key) or 0)
+    if used >= REGEN_MAX_PER_PAPER:
+        raise HTTPException(status_code=429, detail=(
+            f"You have regenerated {REGEN_MAX_PER_PAPER} questions of this paper. Generate a new paper to continue."))
+
+    req = FrontendGenerateRequest(
+        examTitle="Regenerate", board=body.board, classGrade=body.classGrade, subject=body.subject,
+        simpleData=[FrontendChapterRow(topic=body.chapter, subtopic=body.subtopic, quantity=1, marks=body.marks,
+                                       difficulty=body.difficulty, format=body.format)],
+        cbsePattern=False, documentType=body.documentType, course=body.course,
+        includeFormative=body.includeFormative, customInstructions=body.customInstructions, userId=user.id,
+    )
+    usage_ctx = paper_usage()
+    stats = usage_ctx.__enter__()
+    logged = False
+    try:
+        backend_request = _transform_frontend_to_backend(req)
+        chapters = [c.chapter for c in backend_request.chapters if not _is_english_pseudo(backend_request.subject, c.chapter)]
+        topics = [c.topic for c in backend_request.chapters if c.topic] or chapters
+        seed = str(uuid.uuid4())     # a new part of the chapter each time
+        if not chapters:
+            chunks = []
+        elif maths_syllabus.is_synced_maths_class(backend_request.subject, backend_request.class_grade):
+            chunks = retrieve_context(chapters, topics, backend_request.subject, backend_request.class_grade,
+                                      seed=seed, include_formative=body.includeFormative, warnings_out=[])
+        else:
+            chunks = retrieve_context(chapters, topics, backend_request.subject, backend_request.class_grade, seed=seed)
+        chunks = list(chunks)
+        random.shuffle(chunks)       # only a few passages are sent: a different few each time
+
+        made = await run_in_threadpool(generate_one_question, backend_request, chunks, body.previousText)
+        u = stats.as_usage()
+        log_usage("question_regen", user.id, u, est_cost_usd=u.get("est_cost_usd"), request_id=body.testId)
+        logged = True
+        question = _transform_backend_to_frontend([made], req).questions[0]
+        if _same_question(question.text, body.previousText):
+            raise HTTPException(status_code=502, detail="Got the same question again. Please try once more.")
+        api_cache.set(cap_key, used + 1, ttl=_REGEN_CAP_TTL_S)
+        return question
+    except HTTPException:
+        raise
+    except ChapterContextMissing as e:
+        return JSONResponse(status_code=422, content=e.to_body())
+    except ValueError as e:
+        raise HTTPException(status_code=422, detail=str(e))
+    except Exception as e:
+        if getattr(e, "status_code", None) == 503:
+            raise HTTPException(status_code=503, detail=str(e), headers={"Retry-After": "120"})
+        logger.error(f"Regenerate question error: {e}", exc_info=True)
+        raise HTTPException(status_code=500, detail="Could not regenerate the question. Please try again.")
+    finally:
+        if not logged:
+            u = stats.as_usage()
+            if u["calls"]:
+                log_usage("question_regen", user.id, u, outcome="failed", est_cost_usd=u.get("est_cost_usd"),
+                          request_id=body.testId)
+        usage_ctx.__exit__(None, None, None)
 
 
 @router.get("/status/{test_id}")
