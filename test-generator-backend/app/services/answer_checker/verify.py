@@ -201,7 +201,7 @@ def apply(result: dict, rubric: dict, keys: list, second: dict) -> dict:
             stats["agreed"] += 1
         else:
             stats["disagreed"] += 1
-            reason = f"{PREFIX}a second AI examiner gave {marks2:g}/{mx:g} (first: {first:g}/{mx:g}) — please look"
+            reason = f"{PREFIX}a second examiner gave {marks2:g}/{mx:g} (first: {first:g}/{mx:g}) — please look"
             leaf["review_reasons"] = list(leaf.get("review_reasons") or []) + [reason]
             leaf["needs_review"] = True
     # the parent question of re-marked sub-parts carries their review state, as _score does
