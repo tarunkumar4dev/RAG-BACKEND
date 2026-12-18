@@ -136,7 +136,7 @@ def test_disagreement_flags_review_but_never_changes_marks():
     assert stats["disagreed"] == 1
     assert q2["marks_awarded"] == before["graded_questions"][1]["marks_awarded"]
     assert [p["marks_awarded"] for p in q2["points"]] == [p["marks_awarded"] for p in before["graded_questions"][1]["points"]]
-    assert any("second AI examiner gave 0/5 (first: 3/5)" in x for x in q2["review_reasons"])
+    assert any("second examiner gave 0/5 (first: 3/5)" in x for x in q2["review_reasons"])
     assert q2["needs_review"] is True
     assert q2["second_check"]["points"][0] == {"id": "2.1", "first": "full", "second": "none", "reason": "formula wrong"}
 
@@ -228,7 +228,7 @@ def test_crosscheck_flag_and_not_found_are_low():
 
 def test_review_counts_second_check_disagreement():
     r = _result()
-    r["graded_questions"][0]["review_reasons"] = [f"{verify.PREFIX}a second AI examiner gave 0/2 (first: 2/2) — please look"]
+    r["graded_questions"][0]["review_reasons"] = [f"{verify.PREFIX}a second examiner gave 0/2 (first: 2/2) — please look"]
     _, _, by_q = portal_result.review(r, RUBRIC)
     assert "low_confidence" in by_q["1"]
 
