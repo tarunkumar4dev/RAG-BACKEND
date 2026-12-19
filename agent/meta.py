@@ -53,6 +53,12 @@ def institute_name(ctx: SessionCtx) -> Optional[str]:
         return None
 
 
+def _live_paper_gen() -> bool:
+    """Live paper generation is available when the real generator is reachable and not kill-switched."""
+    from .tools import real_paper as RP
+    return RP.enabled() and RP.base_url() is not None
+
+
 def build_meta(ctx: SessionCtx) -> dict:
     live = ctx.data_source == "live"
     enabled = features.institute_enabled(ctx.institute_id)
@@ -60,7 +66,7 @@ def build_meta(ctx: SessionCtx) -> dict:
             "read_only": live, "role": ctx.role, "first_name": ctx.first_name,
             "institute_name": institute_name(ctx) if enabled else None,
             "scope": scope_summary(ctx) if enabled else None,
-            "features": {"paper_generation": not live, "defaulters_export": True, "proctor_month_report": True,
-                         "cancel": True},
+            "features": {"paper_generation": (not live) or _live_paper_gen(), "defaulters_export": True,
+                         "proctor_month_report": True, "cancel": True},
             "limits": {"chat_turns_per_10min": features.user_turns_per_10min(),
                        "institute_daily_tokens": features.institute_daily_tokens()}}

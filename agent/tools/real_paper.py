@@ -1,0 +1,229 @@
+"""Bridge from the agent to the REAL test generator (test-generator-backend).
+
+The agent does NOT generate papers itself in live mode. It calls the existing generator over HTTP, forwarding the
+teacher's own JWT, so the paper is identical to the one the "Generate" button produces and every rail the UI already
+has is reused without duplication:
+  - quota: reserve -> generate -> consume | release (app/core/quota.py), keyed by our Idempotency-Key;
+  - persistence: the backend writes the `tests` row (status=draft) and returns its test_id;
+  - chapter resolution: the backend's resolver (multi-chapter, same-unit fallback, "did you mean" suggestions).
+
+Why HTTP and not an in-process import: the generator needs the backend's service-role Supabase key, which the agent
+service does not (and should not) hold. Forwarding the JWT runs the call strictly as the logged-in teacher — the LLM
+supplies no identity, ownership, quota or cost value.
+
+Config (env var NAMES only; values live in the deploy env):
+  AGENT_TESTGEN_URL   base URL of the test-generator backend, e.g. https://api.a4ai.in  (no trailing /api needed)
+  AGENT_PAPER_GEN     "0" turns the real path off (kill switch); anything else / unset = on in live mode
+"""
+from __future__ import annotations
+
+import hashlib
+import logging
+import os
+import re
+from typing import Optional
+
+logger = logging.getLogger(__name__)
+
+GEN_PATH = "/api/v1/test-generator/generate-frontend"
+CHAPTERS_PATH = "/api/v1/test-generator/chapters"
+GEN_TIMEOUT_S = 180.0          # a CBSE paper can take 30-120 s; the per-tool deadline (240 s) still bounds it
+CHAPTERS_TIMEOUT_S = 12.0
+
+# blueprint qtype -> the format string the backend's FORMAT_MAP understands (very_short has no backend format: it is a
+# 2-mark short answer). marks are always sent explicitly, so the backend's MARKS_MAP default never applies.
+_QTYPE_TO_FORMAT = {
+    "mcq": "mcq",
+    "assertion_reason": "assertion_reason",
+    "very_short": "short_answer",
+    "short_answer": "short_answer",
+    "long_answer": "long_answer",
+    "case_study": "case_study",
+}
+
+TRUTHY = frozenset({"1", "true", "yes", "on"})
+
+
+def enabled(env=os.environ) -> bool:
+    """On by default; AGENT_PAPER_GEN=0 (or false/no/off) is the kill switch."""
+    raw = (env.get("AGENT_PAPER_GEN") or "").strip().lower()
+    return raw == "" or raw in TRUTHY
+
+
+def base_url(env=os.environ) -> Optional[str]:
+    raw = (env.get("AGENT_TESTGEN_URL") or "").strip().rstrip("/")
+    if not raw:
+        return None
+    # accept .../api or .../api/v1 and reduce to the bare host root (the paths already carry /api/v1)
+    raw = re.sub(r"/api(/v1)?$", "", raw)
+    return raw or None
+
+
+def class_label(class_grade) -> str:
+    s = str(class_grade).strip()
+    return s if s.lower().startswith("class") else f"Class {s}"
+
+
+def split_chapters(chapter) -> list[str]:
+    """'Chapter 4 and 5' / 'Circles, Triangles' -> ['Chapter 4', '5', 'Circles', 'Triangles']. The backend resolver
+    maps each to a real chapter; we never decide a chapter does not exist here."""
+    if isinstance(chapter, (list, tuple)):
+        parts = [str(c) for c in chapter]
+    else:
+        parts = re.split(r"\s*(?:,|/|&|\band\b|\baur\b)\s*", str(chapter), flags=re.IGNORECASE)
+    out, seen = [], set()
+    for p in parts:
+        p = p.strip()
+        k = p.lower()
+        if p and k not in seen:
+            seen.add(k)
+            out.append(p)
+    return out
+
+
+def simple_data_from_blueprint(bp: dict) -> list[dict]:
+    """Map the blueprint's sections (qtype, count, marks_each) to the generator's simpleData rows, spreading each
+    section's questions round-robin across the requested chapters so the mark total is preserved."""
+    chapters = bp.get("chapters") or []
+    if not chapters:
+        return []
+    rows: list[dict] = []
+    for sec in bp.get("sections", []):
+        count = int(sec.get("count") or 0)
+        if count <= 0:
+            continue
+        fmt = _QTYPE_TO_FORMAT.get(sec.get("qtype"), "short_answer")
+        marks = int(sec.get("marks_each") or 1)
+        # distribute `count` across chapters: chapter i gets ceil/floor so the sum stays exactly `count`
+        n = len(chapters)
+        per = [count // n + (1 if i < count % n else 0) for i in range(n)]
+        for ch, q in zip(chapters, per):
+            if q > 0:
+                rows.append({"topic": ch, "quantity": q, "marks": marks, "difficulty": "Medium", "format": fmt})
+    return rows
+
+
+def idempotency_key(session_id: str, draft_id: str) -> str:
+    """Stable per (session, draft): a retry of the SAME draft's generation dedupes at the backend; a new draft
+    (including a regenerate, which makes a new draft) gets a fresh key."""
+    return hashlib.sha256(f"{session_id}:{draft_id}".encode()).hexdigest()[:40]
+
+
+def build_request(bp: dict, custom_instructions: Optional[str] = None) -> dict:
+    return {
+        "examTitle": f"{bp['subject']} — Class {str(bp['class_grade']).replace('Class', '').strip()}",
+        "board": "CBSE",
+        "classGrade": class_label(bp["class_grade"]),
+        "subject": bp["subject"],
+        "simpleData": simple_data_from_blueprint(bp),
+        "cbsePattern": True,
+        "documentType": "test",
+        "useNCERT": True,
+        **({"customInstructions": custom_instructions[:500]} if custom_instructions else {}),
+    }
+
+
+def _headers(jwt: str, idem: str) -> dict:
+    return {"Authorization": f"Bearer {jwt}", "Idempotency-Key": idem, "Content-Type": "application/json"}
+
+
+def generate(jwt: Optional[str], bp: dict, session_id: str, draft_id: str,
+             custom_instructions: Optional[str] = None, env=os.environ) -> dict:
+    """Call the real generator as the teacher. Returns a status dict the agent turns into events:
+      ok               -> {status, test_id, exam_title, total_marks, total_questions, questions, usage, warnings}
+      chapter_not_found-> {status, suggestions, message}   (422; the resolver's "did you mean")
+      limit_reached    -> {status, used, limit, message}   (403)
+      duplicate        -> {status, message}                (409; same draft already generating/generated)
+      not_configured / unauthenticated / busy / error      (clean, never a stack trace)
+    """
+    if not enabled(env):
+        return {"status": "disabled", "message": "Paper generation is turned off right now."}
+    root = base_url(env)
+    if not root:
+        logger.error("paper gen blocked: AGENT_TESTGEN_URL is not set on the agent service")
+        return {"status": "not_configured",
+                "message": "Paper generation backend URL (AGENT_TESTGEN_URL) is not configured."}
+    if not jwt:
+        return {"status": "unauthenticated", "message": "No teacher token to authorize generation."}
+
+    body = build_request(bp, custom_instructions)
+    if not body["simpleData"]:
+        return {"status": "chapter_not_found", "suggestions": [],
+                "message": "Koi chapter nahi mila. Kaun se chapter ka test banana hai?"}
+
+    import httpx
+    idem = idempotency_key(session_id, draft_id)
+    try:
+        with httpx.Client(timeout=httpx.Timeout(GEN_TIMEOUT_S, connect=5.0)) as c:
+            r = c.post(root + GEN_PATH, headers=_headers(jwt, idem), json=body)
+    except Exception as e:  # noqa: BLE001  network / timeout
+        logger.warning("paper gen HTTP error: %s", type(e).__name__)
+        return {"status": "busy", "message": "Paper abhi ban nahi paaya (connection). Thodi der baad try karein."}
+
+    return _map_response(r)
+
+
+def _map_response(r) -> dict:
+    code = r.status_code
+    try:
+        data = r.json()
+    except Exception:  # noqa: BLE001
+        data = {}
+    detail = data.get("detail") if isinstance(data, dict) else None
+
+    if code == 200 and isinstance(data, dict) and data.get("ok"):
+        qs = data.get("questions") or []
+        return {"status": "ok", "test_id": data.get("testId"), "exam_title": data.get("examTitle"),
+                "total_marks": data.get("totalMarks"), "total_questions": data.get("totalQuestions"),
+                "questions": qs, "usage": (data.get("meta") or {}).get("usage") or {},
+                "warnings": (data.get("meta") or {}).get("warnings") or []}
+
+    if code == 422:
+        # ChapterContextMissing: {chapters, suggestions:{name:[...]}, ...} or a ValueError string
+        sug = []
+        if isinstance(data, dict):
+            for names in (data.get("suggestions") or {}).values():
+                sug.extend(names)
+        sug = list(dict.fromkeys(sug))[:6]
+        msg = ("Us chapter ka NCERT source nahi mila. " +
+               (f"Kya aapka matlab tha: {', '.join(sug)}? " if sug else "Kaun sa chapter? ") +
+               "Screen par sahi chapter chuniye.")
+        return {"status": "chapter_not_found", "suggestions": sug, "message": msg}
+
+    if code == 403:
+        d = detail if isinstance(detail, dict) else {}
+        return {"status": "limit_reached", "used": d.get("used"), "limit": d.get("limit"),
+                "message": d.get("message") if isinstance(d, dict) and d.get("message")
+                else "Is plan ki paper limit poori ho gayi. Plan upgrade karein."}
+
+    if code == 409:
+        return {"status": "duplicate",
+                "message": "Yeh paper pehle hi ban raha hai / ban chuka hai. History mein dekhein."}
+
+    if code in (401,):
+        return {"status": "unauthenticated", "message": "Login dobara karein."}
+
+    if code == 503:
+        return {"status": "busy", "message": "AI abhi busy hai. Thodi der baad dobara try karein."}
+
+    logger.warning("paper gen unexpected status %s", code)
+    return {"status": "error", "message": "Paper ban nahi paaya. Thodi der baad try karein."}
+
+
+def list_chapters(subject: str, class_grade, env=os.environ) -> dict:
+    """Real chapter list for a class+subject (no auth needed; the backend /chapters route is public). Lets the agent
+    show the exact chapters as chips instead of ever claiming a chapter does not exist."""
+    root = base_url(env)
+    if not root:
+        return {"status": "not_configured", "chapters": []}
+    import httpx
+    cls = re.sub(r"\D", "", str(class_grade)) or str(class_grade)
+    try:
+        with httpx.Client(timeout=httpx.Timeout(CHAPTERS_TIMEOUT_S, connect=5.0)) as c:
+            r = c.get(root + CHAPTERS_PATH, params={"subject": subject, "class_grade": cls})
+        data = r.json() if r.status_code == 200 else {}
+    except Exception as e:  # noqa: BLE001
+        logger.warning("list_chapters HTTP error: %s", type(e).__name__)
+        return {"status": "error", "chapters": []}
+    chapters = (data or {}).get("chapters") or []
+    return {"status": "ok", "subject": subject, "class_grade": cls, "chapters": chapters[:60]}

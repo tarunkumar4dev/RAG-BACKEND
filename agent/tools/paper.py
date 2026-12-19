@@ -30,6 +30,18 @@ class BlueprintArgs(_A):
     case_study_count: int = Field(default=1, ge=0, le=3)
 
 
+class ListChaptersArgs(_A):
+    class_grade: int = Field(ge=6, le=12)
+    subject: Subject
+
+
+def list_chapters(ctx, a: ListChaptersArgs) -> dict:
+    """Real NCERT chapter list for a class + subject, from the generator backend. Use it before saying a chapter
+    does not exist, and to show the teacher the exact chapters to pick from."""
+    from . import real_paper as RP
+    return RP.list_chapters(a.subject, a.class_grade)
+
+
 class DraftArgs(_A):
     draft_id: UUID
 
@@ -71,7 +83,9 @@ def blueprint_defaults(ctx, a: BlueprintArgs) -> dict:
     secs[0] = (secs[0][0], secs[0][1], secs[0][2] + diff, 1)  # 1-mark MCQs absorb the exact remainder
     sections = [{"section": s, "qtype": t, "count": c, "marks_each": m} for s, t, c, m in secs if c > 0]
     total = sum(s["count"] * s["marks_each"] for s in sections)
-    return {"status": "ok", "class_grade": a.class_grade, "subject": a.subject, "chapters": [a.chapter],
+    from . import real_paper as RP
+    chapters = RP.split_chapters(a.chapter) or [a.chapter]
+    return {"status": "ok", "class_grade": a.class_grade, "subject": a.subject, "chapters": chapters,
             "total_marks": float(a.total_marks), "duration_min": 90 if a.total_marks <= 40 else 180,
             "sections": sections, "sum_ok": total == a.total_marks}
 

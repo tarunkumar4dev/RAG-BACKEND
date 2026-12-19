@@ -41,6 +41,9 @@ TOOLS: dict[str, ToolSpec] = {t.name: t for t in [
              "marks % over a date range (IST); returns rows plus `lowest`/`highest` names (ties included). Use for "
              "'which class has the lowest/highest attendance', 'compare classes'. Shown as a table + bar chart.",
              insights.SectionComparisonArgs, "read", insights.section_comparison),
+    ToolSpec("list_chapters", "Real NCERT chapter list for a class + subject. Call this before claiming a chapter "
+             "does not exist, or to let the teacher pick the exact chapter.",
+             paper.ListChaptersArgs, "read", paper.list_chapters),
     ToolSpec("blueprint_defaults", "CBSE-style blueprint (sections, marks) for a test paper. Show it to the user.",
              paper.BlueprintArgs, "read"),
     ToolSpec("generate_questions", "Generate the whole paper for the current blueprint in one batch (NCERT "

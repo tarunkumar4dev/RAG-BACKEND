@@ -14,7 +14,7 @@ from typing import Iterator, Optional
 
 import os
 
-from fastapi import APIRouter, Depends, FastAPI, HTTPException
+from fastapi import APIRouter, Depends, FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import Response, StreamingResponse
 
@@ -125,11 +125,17 @@ CHAT_RESPONSES = {
 
 
 @router.post("/chat", responses=CHAT_RESPONSES)
-def chat(body: ChatRequest, ctx: SessionCtx = Depends(get_session)):
-    return run_chat(body, ctx)
+def chat(request: Request, body: ChatRequest, ctx: SessionCtx = Depends(get_session)):
+    return run_chat(body, ctx, auth_token=_bearer(request))
 
 
-def run_chat(body: ChatRequest, ctx: SessionCtx, voice: bool = False, on_done=None, canned=None, speech_stream=None):
+def _bearer(request: Request) -> Optional[str]:
+    auth = request.headers.get("authorization", "")
+    return auth.split(" ", 1)[1].strip() if auth.lower().startswith("bearer ") else None
+
+
+def run_chat(body: ChatRequest, ctx: SessionCtx, voice: bool = False, on_done=None, canned=None, speech_stream=None,
+             auth_token: Optional[str] = None):
     """One chat turn (POST /agent/chat, and POST /agent/voice/chat with voice=True). `on_done(events, agent)` runs
     when the stream ends; `canned` (agent/voice/guard.Canned) answers without the model."""
     live = ctx.data_source == "live"
@@ -165,7 +171,7 @@ def run_chat(body: ChatRequest, ctx: SessionCtx, voice: bool = False, on_done=No
         agent = Agent(provider, ctx, sid, conn_rw=conn, history=hist, memory_store=DRAFTS if live else None,
                       request_id=request_id, session_title=title, cancel_event=cancel_event,
                       fast_provider=fast_provider_for(provider), voice=voice,
-                      language=getattr(body, "language", "hinglish"))
+                      language=getattr(body, "language", "hinglish"), auth_token=auth_token)
     except Exception:
         RUNS.unregister(request_id)
         if conn is not None:

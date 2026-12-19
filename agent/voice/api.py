@@ -389,7 +389,7 @@ def _speech_stream_for(body: VoiceChatRequest, ctx: SessionCtx):
 
 
 @router.post("/chat", responses={200: {"description": "SSE, as POST /agent/chat, plus `speech` and (1.5) `audio` events"}})
-def voice_chat(body: VoiceChatRequest, ctx: SessionCtx = Depends(voice_gate)):
+def voice_chat(request: Request, body: VoiceChatRequest, ctx: SessionCtx = Depends(voice_gate)):
     """The transcript becomes a normal chat message (same session, history, retention, clear-all). The only
     differences: the model is told the message was spoken (untrusted, keep it short, one-line refusals) and starts
     its answer with a SPEECH line; that line is spoken while it streams (`audio` events, agent/voice/stream_tts.py)
@@ -415,4 +415,6 @@ def voice_chat(body: VoiceChatRequest, ctx: SessionCtx = Depends(voice_gate)):
                      chars=stream.chars, cost_inr=vc.tts_cost_inr(stream.chars, getattr(tts, "model", "")),
                      chunks=stream.produced, errors=stream.errors, ttfa_ms=stream.ttfa_ms)
 
-    return run_chat(body, ctx, voice=True, on_done=on_done, canned=guarded, speech_stream=stream)
+    from ..api import _bearer
+    return run_chat(body, ctx, voice=True, on_done=on_done, canned=guarded, speech_stream=stream,
+                    auth_token=_bearer(request))
