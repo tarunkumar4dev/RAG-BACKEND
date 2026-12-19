@@ -1,0 +1,1201 @@
+{
+ "exam": "CBSE",
+ "year": 2025,
+ "subject": "Mathematics",
+ "class_grade": "10",
+ "paper": "30/5/3",
+ "source_pdf": "30_5_3_Mathematics_Standard.pdf",
+ "variant": "Standard",
+ "questions": [
+  {
+   "question_number": "1",
+   "part": "A",
+   "chapter": "Circles",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Which of the following statements is false ?",
+    "options": [
+     "Infinite number of tangents can be drawn to a circle.",
+     "Infinite number of tangents can be drawn to a circle from a point outside the circle.",
+     "Infinite number of secants can be drawn to a circle from a point outside the circle.",
+     "Angle between tangent and diameter at point of contact is $90^\\circ$."
+    ]
+   },
+   "hi": {
+    "text": "निम्न में से कौन सा कथन गलत है ?",
+    "options": [
+     "किसी वृत्त पर अनंत संख्या में स्पर्श-रेखाएँ खींची जा सकती हैं ।",
+     "एक बाह्य बिंदु से वृत्त पर अनंत संख्या में स्पर्श-रेखाएँ खींची जा सकती हैं ।",
+     "बाह्य बिंदु से वृत्त पर अनंत संख्या में छेदक रेखाएँ खींची जा सकती हैं ।",
+     "वृत्त के स्पर्श बिंदु पर स्पर्श-रेखा और व्यास के बीच का कोण $90^\\circ$ होता है ।"
+    ]
+   },
+   "answer": "B: Only two tangents can be drawn to a circle from a point outside it.",
+   "figure": false
+  },
+  {
+   "question_number": "2",
+   "part": "A",
+   "chapter": "Circles",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "In the adjoining figure, PA and PB are tangents to a circle with centre O. The measure of angle APB is",
+    "options": [
+     "$210^\\circ$",
+     "$150^\\circ$",
+     "$105^\\circ$",
+     "$30^\\circ$"
+    ],
+    "figure": "figures/30_5_3/2_en.png",
+    "figure_box": [
+     [
+      5,
+      441,
+      360,
+      584,
+      592,
+      "manual"
+     ]
+    ]
+   },
+   "hi": {
+    "text": "दी गई आकृति में, PA तथा PB वृत्त जिसका केन्द्र O है, पर दो स्पर्श-रेखाएँ हैं । कोण APB की माप है :",
+    "options": [
+     "$210^\\circ$",
+     "$150^\\circ$",
+     "$105^\\circ$",
+     "$30^\\circ$"
+    ],
+    "figure": "figures/30_5_3/2_hi.png",
+    "figure_box": [
+     [
+      4,
+      409,
+      360,
+      552,
+      592,
+      "manual"
+     ]
+    ]
+   },
+   "answer": "D: $\\angle AOB = 360^\\circ - 210^\\circ = 150^\\circ$. Since $OA \\perp PA$ and $OB \\perp PB$, $\\angle APB = 180^\\circ - 150^\\circ = 30^\\circ$.",
+   "figure": true
+  },
+  {
+   "question_number": "3",
+   "part": "A",
+   "chapter": "Introduction to Trigonometry",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "The value of $(1 - 2 \\sin^2 60^\\circ)$ is same as that of",
+    "options": [
+     "$\\sin 30^\\circ$",
+     "$-\\sin 30^\\circ$",
+     "$\\cos 60^\\circ$",
+     "$-\\cos 30^\\circ$"
+    ]
+   },
+   "hi": {
+    "text": "$(1 - 2 \\sin^2 60^\\circ)$ का मान वही है जो इसका है :",
+    "options": [
+     "$\\sin 30^\\circ$",
+     "$-\\sin 30^\\circ$",
+     "$\\cos 60^\\circ$",
+     "$-\\cos 30^\\circ$"
+    ]
+   },
+   "answer": "B: $1 - 2 \\times \\frac{3}{4} = -\\frac{1}{2} = -\\sin 30^\\circ$.",
+   "figure": false
+  },
+  {
+   "question_number": "4",
+   "part": "A",
+   "chapter": "Some Applications of Trigonometry",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "An observer 1.8 m tall stands away from a chimney at a distance of 38.2 m along the ground. The angle of elevation of top of chimney from the eyes of observer is $45^\\circ$. The height of chimney above the ground is",
+    "options": [
+     "38.2 m",
+     "36.4 m",
+     "40 m",
+     "$(38.2)\\sqrt{2}$ m"
+    ]
+   },
+   "hi": {
+    "text": "1.8 m लंबा एक प्रेक्षक एक चिमनी से 38.2 m की दूरी पर है । उसकी आँखों से चिमनी के शिखर का उन्नयन कोण $45^\\circ$ है । चिमनी की ऊँचाई है :",
+    "options": [
+     "38.2 m",
+     "36.4 m",
+     "40 m",
+     "$(38.2)\\sqrt{2}$ m"
+    ]
+   },
+   "answer": "C: Height above eye level $= 38.2 \\tan 45^\\circ = 38.2$ m. Height of the chimney $= 38.2 + 1.8 = 40$ m.",
+   "figure": false
+  },
+  {
+   "question_number": "5",
+   "part": "A",
+   "chapter": "Circles",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "In the adjoining figure, the sum of radii of two concentric circles is 16 cm. The length of chord AB which touches the inner circle at P is 16 cm. The difference of the radii of the given circles is",
+    "options": [
+     "8 cm",
+     "4 cm",
+     "2 cm",
+     "3 cm"
+    ],
+    "figure": "figures/30_5_3/5_en.png",
+    "figure_box": [
+     [
+      7,
+      164,
+      384,
+      280,
+      569,
+      "manual"
+     ]
+    ]
+   },
+   "hi": {
+    "text": "दी गई आकृति में, दो संकेन्द्रीय वृत्तों की त्रिज्याओं का योग 16 cm है । बड़े वृत्त की जीवा AB, जो छोटे वृत्त को P पर स्पर्श करती है, की लम्बाई 16 cm है । इन दोनों वृत्तों की त्रिज्याओं का अंतर है :",
+    "options": [
+     "8 cm",
+     "4 cm",
+     "2 cm",
+     "3 cm"
+    ],
+    "figure": "figures/30_5_3/5_hi.png",
+    "figure_box": [
+     [
+      6,
+      155,
+      384,
+      271,
+      569,
+      "manual"
+     ]
+    ]
+   },
+   "answer": "B: $OP \\perp AB$ and P is the mid-point of AB, so $AP = 8$ cm and $R^2 - r^2 = 8^2 = 64$. $(R + r)(R - r) = 64 \\implies 16(R - r) = 64 \\implies R - r = 4$ cm.",
+   "figure": true
+  },
+  {
+   "question_number": "6",
+   "part": "A",
+   "chapter": "Surface Areas and Volumes",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "A cone of height 12 cm and slant height 13 cm is surmounted on a hemisphere having radius equal to that of cone. The entire height of the solid is",
+    "options": [
+     "17 cm",
+     "18 cm",
+     "22 cm",
+     "23 cm"
+    ]
+   },
+   "hi": {
+    "text": "12 cm ऊँचाई तथा 13 cm तिर्यक ऊँचाई का एक शंकु, इसकी त्रिज्या के समान त्रिज्या वाले एक अर्धगोले पर अध्यारोपित है । इस ठोस की कुल ऊँचाई है :",
+    "options": [
+     "17 cm",
+     "18 cm",
+     "22 cm",
+     "23 cm"
+    ]
+   },
+   "answer": "A: $r = \\sqrt{13^2 - 12^2} = 5$ cm. Total height $= 12 + 5 = 17$ cm.",
+   "figure": false
+  },
+  {
+   "question_number": "7",
+   "part": "A",
+   "chapter": "Statistics",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "If $x$ median + $y$ mean = $z$ mode; is the empirical relationship between mean, median and mode, then the value of $x + y + z$ is",
+    "options": [
+     "6",
+     "3",
+     "2",
+     "1"
+    ]
+   },
+   "hi": {
+    "text": "यदि $x$ माध्यक + $y$ माध्य = $z$ बहुलक; माध्य, माध्यक और बहुलक के बीच का आनुभविक संबंध है, तो $x + y + z$ का मान है :",
+    "options": [
+     "6",
+     "3",
+     "2",
+     "1"
+    ]
+   },
+   "answer": "C: Empirical relation: $3$ median $- 2$ mean $=$ mode. So $x = 3$, $y = -2$, $z = 1$ and $x + y + z = 2$.",
+   "figure": false
+  },
+  {
+   "question_number": "8",
+   "part": "A",
+   "chapter": "Statistics",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Following data shows the marks obtained by 100 students in a class test :\n\n| Marks obtained | 20 | 29 | 28 | 33 | 42 | 38 | 43 | 25 |\n|---|---|---|---|---|---|---|---|---|\n| Number of students | 6 | 28 | 24 | 15 | 2 | 4 | 1 | 20 |\n\nThe median will be the average of which two observations ?",
+    "options": [
+     "29 and 33",
+     "25 and 28",
+     "28 and 29",
+     "33 and 38"
+    ]
+   },
+   "hi": {
+    "text": "निम्न आँकड़े, 100 विद्यार्थियों द्वारा एक कक्षा-परीक्षा में प्राप्त किए गए अंक दर्शाते हैं :\n\n| प्राप्तांक | 20 | 29 | 28 | 33 | 42 | 38 | 43 | 25 |\n|---|---|---|---|---|---|---|---|---|\n| विद्यार्थियों की संख्या | 6 | 28 | 24 | 15 | 2 | 4 | 1 | 20 |\n\nकिन दो आँकड़ों की औसत, माध्यक है ?",
+    "options": [
+     "29 और 33",
+     "25 और 28",
+     "28 और 29",
+     "33 और 38"
+    ]
+   },
+   "answer": "C: In ascending order the cumulative frequencies are: 20 → 6, 25 → 26, 28 → 50, 29 → 78, … With $n = 100$, the median is the average of the 50th and 51st observations, which are 28 and 29.",
+   "figure": false
+  },
+  {
+   "question_number": "9",
+   "part": "A",
+   "chapter": "Probability",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "The probability of getting a composite number greater than 3 on throwing a die is",
+    "options": [
+     "$\\frac{1}{6}$",
+     "$\\frac{1}{3}$",
+     "$\\frac{1}{2}$",
+     "$\\frac{2}{3}$"
+    ]
+   },
+   "hi": {
+    "text": "एक पाँसा फेंकने पर, 3 से बड़ी भाज्य संख्या के प्राप्त होने की प्रायिकता है :",
+    "options": [
+     "$\\frac{1}{6}$",
+     "$\\frac{1}{3}$",
+     "$\\frac{1}{2}$",
+     "$\\frac{2}{3}$"
+    ]
+   },
+   "answer": "B: Composite numbers greater than 3 on a die are 4 and 6. $P = \\frac{2}{6} = \\frac{1}{3}$.",
+   "figure": false
+  },
+  {
+   "question_number": "10",
+   "part": "A",
+   "chapter": "Real Numbers",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "$(\\sqrt{3} + 2)^2 + (\\sqrt{3} - 2)^2$ is a/an",
+    "options": [
+     "positive rational number",
+     "negative rational number",
+     "positive irrational number",
+     "negative irrational number"
+    ]
+   },
+   "hi": {
+    "text": "$(\\sqrt{3} + 2)^2 + (\\sqrt{3} - 2)^2$ एक",
+    "options": [
+     "धनात्मक परिमेय संख्या है ।",
+     "ऋणात्मक परिमेय संख्या है ।",
+     "धनात्मक अपरिमेय संख्या है ।",
+     "ऋणात्मक अपरिमेय संख्या है ।"
+    ]
+   },
+   "answer": "A: $(\\sqrt{3} + 2)^2 + (\\sqrt{3} - 2)^2 = (3 + 4 + 4\\sqrt{3}) + (3 + 4 - 4\\sqrt{3}) = 14$, which is a positive rational number.",
+   "figure": false
+  },
+  {
+   "question_number": "11",
+   "part": "A",
+   "chapter": "Real Numbers",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Let $p = x^2 y^3 z^n$ and $q = x^3 y^m z^2$, where $x, y, z$ are prime numbers. If LCM $(p, q) = x^3 y^4 z^3$, then the value of $(2m + 3n)$ is",
+    "options": [
+     "$18$",
+     "$17$",
+     "$15$",
+     "$14$"
+    ]
+   },
+   "hi": {
+    "text": "माना $p = x^2 y^3 z^n$ और $q = x^3 y^m z^2$, जहाँ $x, y, z$ अभाज्य संख्याएँ हैं । यदि LCM $(p, q) = x^3 y^4 z^3$ है, तो $(2m + 3n)$ का मान है :",
+    "options": [
+     "$18$",
+     "$17$",
+     "$15$",
+     "$14$"
+    ]
+   },
+   "answer": "B: LCM takes the highest powers, so $m = 4$ and $n = 3$. $2m + 3n = 8 + 9 = 17$.",
+   "figure": false
+  },
+  {
+   "question_number": "12",
+   "part": "A",
+   "chapter": "Real Numbers",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "For any prime number $p$, if $p$ divides $a^2$, where $a$ is any real number then $p$ also divides",
+    "options": [
+     "$a$",
+     "$a^{\\frac{1}{2}}$",
+     "$a^{\\frac{3}{2}}$",
+     "$a^{\\frac{1}{8}}$"
+    ]
+   },
+   "hi": {
+    "text": "किसी अभाज्य संख्या $p$ के लिए, यदि $p$, $a^2$ को विभाजित करती है, जहाँ $a$ कोई वास्तविक संख्या है, तो $p$ निम्न में से किसको विभाजित करेगा ?",
+    "options": [
+     "$a$",
+     "$a^{\\frac{1}{2}}$",
+     "$a^{\\frac{3}{2}}$",
+     "$a^{\\frac{1}{8}}$"
+    ]
+   },
+   "answer": "A: If a prime $p$ divides $a^2$, then $p$ divides $a$. (The paper prints 'real number'; the result holds for a positive integer $a$.)",
+   "figure": false
+  },
+  {
+   "question_number": "13",
+   "part": "A",
+   "chapter": "Quadratic Equations",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Which of the following equation is a quadratic equation ?",
+    "options": [
+     "$\\left(x + \\frac{1}{x}\\right)^2 = 2$",
+     "$(x - \\sqrt{x})^2 + 2x\\sqrt{x} = 0$",
+     "$(x + 1)^3 = (1 - x)^3$",
+     "$(\\sqrt{x} + 1)^2 = x^2$"
+    ]
+   },
+   "hi": {
+    "text": "निम्न में से कौन सा समीकरण, एक द्विघात समीकरण है ?",
+    "options": [
+     "$\\left(x + \\frac{1}{x}\\right)^2 = 2$",
+     "$(x - \\sqrt{x})^2 + 2x\\sqrt{x} = 0$",
+     "$(x + 1)^3 = (1 - x)^3$",
+     "$(\\sqrt{x} + 1)^2 = x^2$"
+    ]
+   },
+   "answer": "B: $(x - \\sqrt{x})^2 + 2x\\sqrt{x} = x^2 - 2x\\sqrt{x} + x + 2x\\sqrt{x} = x^2 + x = 0$, which is quadratic. (A) gives $x^4 + 1 = 0$, (C) gives $2x^3 + 6x = 0$ and (D) still has $\\sqrt{x}$.",
+   "figure": false
+  },
+  {
+   "question_number": "14",
+   "part": "A",
+   "chapter": "Quadratic Equations",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "If $x^2 + bx + b = 0$ has two real and distinct roots, then the value of $b$ can be",
+    "options": [
+     "0",
+     "4",
+     "3",
+     "-3"
+    ]
+   },
+   "hi": {
+    "text": "यदि $x^2 + bx + b = 0$ के दो भिन्न वास्तविक मूल हैं, तो $b$ का मान हो सकता है :",
+    "options": [
+     "0",
+     "4",
+     "3",
+     "-3"
+    ]
+   },
+   "answer": "D: For real and distinct roots, $D = b^2 - 4(1)(b) > 0 \\Rightarrow b(b - 4) > 0$. This holds if $b < 0$ or $b > 4$. Among the given options, only $-3$ satisfies this condition.",
+   "figure": false
+  },
+  {
+   "question_number": "15",
+   "part": "A",
+   "chapter": "Coordinate Geometry",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "In the following figure, P and Q are points of trisection of line segment AB :\nthe value of $\\frac{AB}{PB} =$",
+    "options": [
+     "$1$",
+     "$1.5$",
+     "$\\frac{2}{3}$",
+     "$2$"
+    ],
+    "figure": "figures/30_5_3/15_en.png",
+    "figure_box": [
+     [
+      9,
+      733,
+      272,
+      765,
+      684,
+      "manual"
+     ]
+    ]
+   },
+   "hi": {
+    "text": "निम्न आकृति में रेखा खंड AB के, P और Q त्रिभाजन बिन्दु हैं :\n$\\frac{AB}{PB}$ का मान है :",
+    "options": [
+     "$1$",
+     "$1.5$",
+     "$\\frac{2}{3}$",
+     "$2$"
+    ],
+    "figure": "figures/30_5_3/15_hi.png",
+    "figure_box": [
+     [
+      8,
+      736,
+      272,
+      770,
+      684,
+      "manual"
+     ]
+    ]
+   },
+   "answer": "B: $AP = PQ = QB$, so $AB = 3AP$ and $PB = 2AP$. $\\frac{AB}{PB} = \\frac{3}{2} = 1.5$.",
+   "figure": true
+  },
+  {
+   "question_number": "16",
+   "part": "A",
+   "chapter": "Probability",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "A bag contains red coloured, blue coloured and green coloured balls in the ratio 2 : 3 : 4. A ball is drawn at random from the given bag. The probability that the ball so drawn being not of blue colour is",
+    "options": [
+     "$\\frac{1}{9}$",
+     "$\\frac{1}{3}$",
+     "$\\frac{2}{3}$",
+     "$\\frac{8}{9}$"
+    ]
+   },
+   "hi": {
+    "text": "एक थैले में लाल रंग, नीले रंग और हरे रंग की गेंदें 2 : 3 : 4 के अनुपात में हैं । इस थैले से एक गेंद यादृच्छया निकाली जाती है । निकाली गई गेंद के नीले रंग की न होने की प्रायिकता है :",
+    "options": [
+     "$\\frac{1}{9}$",
+     "$\\frac{1}{3}$",
+     "$\\frac{2}{3}$",
+     "$\\frac{8}{9}$"
+    ]
+   },
+   "answer": "C: $P(\\text{not blue}) = \\frac{2 + 4}{2 + 3 + 4} = \\frac{6}{9} = \\frac{2}{3}$.",
+   "figure": false
+  },
+  {
+   "question_number": "17",
+   "part": "A",
+   "chapter": "Triangles",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Which of the following statements is false ?",
+    "options": [
+     "Two right triangles are always similar.",
+     "Two squares are always similar.",
+     "Two equilateral triangles are always similar.",
+     "Two circles are always similar."
+    ]
+   },
+   "hi": {
+    "text": "निम्न में से कौन सा कथन गलत है ?",
+    "options": [
+     "दो समकोण त्रिभुज सदैव समरूप होते हैं ।",
+     "दो वर्ग सदैव समरूप होते हैं ।",
+     "दो समबाहु त्रिभुज सदैव समरूप होते हैं ।",
+     "दो वृत्त सदैव समरूप होते हैं ।"
+    ]
+   },
+   "answer": "A: Two right triangles need not have their acute angles equal, so they are not always similar.",
+   "figure": false
+  },
+  {
+   "question_number": "18",
+   "part": "A",
+   "chapter": "Triangles",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "In the adjoining figure, ABCD is a trapezium in which $XY \\parallel AB \\parallel CD$. If $AX = \\frac{2}{3} AD$, then $CY : YB =$",
+    "options": [
+     "$2 : 3$",
+     "$3 : 2$",
+     "$1 : 3$",
+     "$1 : 2$"
+    ],
+    "figure": "figures/30_5_3/18_en.png",
+    "figure_box": [
+     [
+      11,
+      485,
+      335,
+      602,
+      621,
+      "manual"
+     ]
+    ]
+   },
+   "hi": {
+    "text": "दी गई आकृति में, ABCD एक समलंब है जिसमें $XY \\parallel AB \\parallel CD$ है । यदि $AX = \\frac{2}{3} AD$ है, तो $CY : YB =$",
+    "options": [
+     "$2 : 3$",
+     "$3 : 2$",
+     "$1 : 3$",
+     "$1 : 2$"
+    ],
+    "figure": "figures/30_5_3/18_hi.png",
+    "figure_box": [
+     [
+      10,
+      479,
+      332,
+      596,
+      618,
+      "manual"
+     ]
+    ]
+   },
+   "answer": "D: $AX = \\frac{2}{3}AD \\implies DX : XA = 1 : 2$. Since $XY \\parallel AB \\parallel CD$, $\\frac{CY}{YB} = \\frac{DX}{XA} = \\frac{1}{2}$.",
+   "figure": true
+  },
+  {
+   "question_number": "19",
+   "part": "A",
+   "chapter": "Introduction to Trigonometry",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Assertion (A) : For an acute angle $\\theta$, value of $\\text{cosec } \\theta$ cannot be $\\frac{1}{\\sqrt{2}}$.\nReason (R) : $\\text{cosec } \\theta \\ge 1$ for $0^\\circ \\le \\theta \\le 90^\\circ$",
+    "options": [
+     "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+     "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of (A).",
+     "Assertion (A) is true, but Reason (R) is false.",
+     "Assertion (A) is false, but Reason (R) is true."
+    ]
+   },
+   "hi": {
+    "text": "अभिकथन (A) : एक न्यूनकोण $\\theta$ के लिए, $\\text{cosec } \\theta$ का मान कभी भी $\\frac{1}{\\sqrt{2}}$ नहीं हो सकता है ।\nतर्क (R) : $0^\\circ \\le \\theta \\le 90^\\circ$ के लिए $\\text{cosec } \\theta \\ge 1$",
+    "options": [
+     "अभिकथन (A) तथा तर्क (R) दोनों सत्य हैं और तर्क (R), अभिकथन (A) की पूर्ण व्याख्या करता है ।",
+     "अभिकथन (A) तथा तर्क (R) दोनों सत्य हैं, परन्तु तर्क (R), अभिकथन (A) की पूर्ण व्याख्या नहीं करता है ।",
+     "अभिकथन (A) सत्य है, परन्तु तर्क (R) असत्य है ।",
+     "अभिकथन (A) असत्य है, परन्तु तर्क (R) सत्य है ।"
+    ]
+   },
+   "answer": "A: $\\sin \\theta \\le 1$, so $\\text{cosec } \\theta = \\frac{1}{\\sin \\theta} \\ge 1$ wherever it is defined (it is not defined at $\\theta = 0^\\circ$). Since $\\frac{1}{\\sqrt{2}} < 1$, $\\text{cosec } \\theta$ cannot be $\\frac{1}{\\sqrt{2}}$, and (R) explains (A).",
+   "figure": false
+  },
+  {
+   "question_number": "20",
+   "part": "A",
+   "chapter": "Arithmetic Progressions",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Assertion (A) : For an A.P., 3, 6, 9, …, 198, $10^{\\text{th}}$ term from the end is 168.\nReason (R) : If '$a$' and '$l$' are the first term and last term of an A.P. with common difference '$d$', then $n^{\\text{th}}$ term from the end of the given A.P. is $l - (n - 1)d$.",
+    "options": [
+     "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+     "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of (A).",
+     "Assertion (A) is true, but Reason (R) is false.",
+     "Assertion (A) is false, but Reason (R) is true."
+    ]
+   },
+   "hi": {
+    "text": "अभिकथन (A) : एक समांतर श्रेढ़ी : 3, 6, 9, …, 198 में अंतिम पद (प्रथम पद की ओर) से 10वाँ पद, 168 है ।\nतर्क (R) : यदि '$a$' और '$l$', एक समांतर श्रेढ़ी के प्रथम और अंतिम पद हों, जहाँ '$d$' समान्तर श्रेढ़ी का सार्व-अंतर है, तो अंतिम पद से $n$वाँ पद दिया जाता है $l - (n - 1)d$ से ।",
+    "options": [
+     "अभिकथन (A) तथा तर्क (R) दोनों सत्य हैं और तर्क (R), अभिकथन (A) की पूर्ण व्याख्या करता है ।",
+     "अभिकथन (A) तथा तर्क (R) दोनों सत्य हैं, परन्तु तर्क (R), अभिकथन (A) की पूर्ण व्याख्या नहीं करता है ।",
+     "अभिकथन (A) सत्य है, परन्तु तर्क (R) असत्य है ।",
+     "अभिकथन (A) असत्य है, परन्तु तर्क (R) सत्य है ।"
+    ]
+   },
+   "answer": "D: 10th term from the end $= l - (n - 1)d = 198 - 9 \\times 3 = 171$, not 168, so (A) is false. (R) is the correct formula.",
+   "figure": false
+  },
+  {
+   "question_number": "21",
+   "part": "B",
+   "chapter": "Coordinate Geometry",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "The coordinates of the end points of the line segment AB are $A(-2, -2)$ and $B(2, -4)$. P is the point on AB such that $BP = \\frac{4}{7}AB$. Find the coordinates of point P.",
+    "options": []
+   },
+   "hi": {
+    "text": "रेखा खंड AB के सिरों के निर्देशांक $A(-2, -2)$ तथा $B(2, -4)$ हैं । रेखा खंड AB पर बिन्दु P इस प्रकार स्थित है कि $BP = \\frac{4}{7}AB$ । बिंदु P के निर्देशांक ज्ञात कीजिए ।",
+    "options": []
+   },
+   "answer": "$BP = \\frac{4}{7}AB \\implies AP = \\frac{3}{7}AB$, so $AP : PB = 3 : 4$. $P = \\left(\\frac{3(2) + 4(-2)}{7}, \\frac{3(-4) + 4(-2)}{7}\\right) = \\left(-\\frac{2}{7}, -\\frac{20}{7}\\right)$.",
+   "figure": false
+  },
+  {
+   "question_number": "22(a)",
+   "part": "B",
+   "chapter": "Introduction to Trigonometry",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "It is given that $\\sin (A - B) = \\sin A \\cos B - \\cos A \\sin B$. Use it to find the value of $\\sin 15^\\circ$.",
+    "options": []
+   },
+   "hi": {
+    "text": "दिया गया है कि $\\sin (A - B) = \\sin A \\cos B - \\cos A \\sin B$; इसका प्रयोग करके, $\\sin 15^\\circ$ का मान ज्ञात कीजिए ।",
+    "options": []
+   },
+   "answer": "Put $A = 45^\\circ$, $B = 30^\\circ$: $\\sin 15^\\circ = \\sin 45^\\circ \\cos 30^\\circ - \\cos 45^\\circ \\sin 30^\\circ = \\frac{1}{\\sqrt{2}} \\times \\frac{\\sqrt{3}}{2} - \\frac{1}{\\sqrt{2}} \\times \\frac{1}{2} = \\frac{\\sqrt{3} - 1}{2\\sqrt{2}}$.",
+   "figure": false
+  },
+  {
+   "question_number": "22(b)",
+   "part": "B",
+   "chapter": "Introduction to Trigonometry",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "easy",
+   "en": {
+    "text": "If $\\sin A = y$, then express $\\cos A$ and $\\tan A$ in terms of $y$.",
+    "options": []
+   },
+   "hi": {
+    "text": "यदि $\\sin A = y$ है, तो $\\cos A$ और $\\tan A$ को $y$ के पदों में व्यक्त कीजिए ।",
+    "options": []
+   },
+   "answer": "$\\cos A = \\sqrt{1 - \\sin^2 A} = \\sqrt{1 - y^2}$ and $\\tan A = \\frac{\\sin A}{\\cos A} = \\frac{y}{\\sqrt{1 - y^2}}$.",
+   "figure": false
+  },
+  {
+   "question_number": "23",
+   "part": "B",
+   "chapter": "Triangles",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "In $\\triangle ABC$ and $\\triangle PQR$, AD and PS are altitudes such that $\\triangle ABD \\sim \\triangle PQS$ and $\\triangle ACD \\sim \\triangle PRS$. Prove that $\\triangle ABC \\sim \\triangle PQR$.",
+    "options": []
+   },
+   "hi": {
+    "text": "त्रिभुजों ABC और PQR में, AD और PS शीर्षलंब हैं जिससे $\\triangle ABD \\sim \\triangle PQS$ और $\\triangle ACD \\sim \\triangle PRS$ । सिद्ध कीजिए कि $\\triangle ABC \\sim \\triangle PQR$.",
+    "options": []
+   },
+   "answer": "$\\triangle ABD \\sim \\triangle PQS \\implies \\angle B = \\angle Q$. $\\triangle ACD \\sim \\triangle PRS \\implies \\angle C = \\angle R$. So in $\\triangle ABC$ and $\\triangle PQR$, two pairs of corresponding angles are equal. Hence $\\triangle ABC \\sim \\triangle PQR$ (AA similarity).",
+   "figure": false
+  },
+  {
+   "question_number": "24",
+   "part": "B",
+   "chapter": "Probability",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "easy",
+   "en": {
+    "text": "From a pack of 52 cards, all aces and all kings are removed. A card is drawn at random from the remaining cards. Find the probability that the card so drawn is\n(i) a face card.\n(ii) a card of red colour.",
+    "options": []
+   },
+   "hi": {
+    "text": "52 पत्तों की एक गड्डी से, सभी इक्के और सभी बादशाह हटा लिए जाते हैं । बचे हुए पत्तों से, एक पत्ता यादृच्छया निकाला जाता है । प्रायिकता ज्ञात कीजिए कि यह निकाला गया पत्ता\n(i) तस्वीर वाला पत्ता है ।\n(ii) लाल रंग का पत्ता है ।",
+    "options": []
+   },
+   "answer": "Cards left $= 52 - 8 = 44$. (i) Face cards left (jacks and queens) $= 8$. $P = \\frac{8}{44} = \\frac{2}{11}$. (ii) Red cards left $= 26 - 4 = 22$. $P = \\frac{22}{44} = \\frac{1}{2}$.",
+   "figure": false
+  },
+  {
+   "question_number": "25(a)",
+   "part": "B",
+   "chapter": "Pair of Linear Equations in Two Variables",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "easy",
+   "en": {
+    "text": "The cost of 2 kg apples and 1 kg of grapes on a day was found to be ₹ 320. The cost of 4 kg apples and 2 kg grapes was found to be ₹ 600. If cost of 1 kg of apples and 1 kg of grapes is ₹ $x$ and ₹ $y$ respectively, represent the given situation algebraically as a system of equations and check whether the system so obtained is consistent or not.",
+    "options": []
+   },
+   "hi": {
+    "text": "2 kg सेब और 1 kg अंगूर का मूल्य किसी दिन ₹ 320 था । 4 kg सेब और 2 kg अंगूर का मूल्य ₹ 600 हो जाता है । यदि 1 kg सेब और 1 kg अंगूर का मूल्य क्रमश: ₹ $x$ और ₹ $y$ है, तो इस स्थिति को बीजगणित के एक समीकरण निकाय के रूप में व्यक्त कीजिए और जाँच कीजिए कि क्या यह समीकरण निकाय संगत है या नहीं ।",
+    "options": []
+   },
+   "answer": "$2x + y = 320$ and $4x + 2y = 600$. $\\frac{a_1}{a_2} = \\frac{2}{4} = \\frac{1}{2}$, $\\frac{b_1}{b_2} = \\frac{1}{2}$, $\\frac{c_1}{c_2} = \\frac{320}{600} = \\frac{8}{15}$. Since $\\frac{a_1}{a_2} = \\frac{b_1}{b_2} \\neq \\frac{c_1}{c_2}$, the lines are parallel and the system is inconsistent.",
+   "figure": false
+  },
+  {
+   "question_number": "25(b)",
+   "part": "B",
+   "chapter": "Pair of Linear Equations in Two Variables",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "Solve for $x$ and $y$ :\n$\\sqrt{2}x + \\sqrt{3}y = 5$ and\n$\\sqrt{3}x - \\sqrt{8}y = -\\sqrt{6}$",
+    "options": []
+   },
+   "hi": {
+    "text": "$x$ और $y$ के लिए हल कीजिए :\n$\\sqrt{2}x + \\sqrt{3}y = 5$ और\n$\\sqrt{3}x - \\sqrt{8}y = -\\sqrt{6}$",
+    "options": []
+   },
+   "answer": "Multiply the first equation by $\\sqrt{3}$ and the second by $\\sqrt{2}$: $\\sqrt{6}x + 3y = 5\\sqrt{3}$ and $\\sqrt{6}x - 4y = -2\\sqrt{3}$. Subtracting, $7y = 7\\sqrt{3} \\implies y = \\sqrt{3}$. Then $\\sqrt{2}x = 5 - 3 = 2 \\implies x = \\sqrt{2}$.",
+   "figure": false
+  },
+  {
+   "question_number": "26",
+   "part": "C",
+   "chapter": "Polynomials",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Find the zeroes of the polynomial $p(x) = 6x^2 - 5x - 1$. Hence, obtain a polynomial each of whose zeroes is three times the zeroes of $p(x)$.",
+    "options": []
+   },
+   "hi": {
+    "text": "बहुपद $p(x) = 6x^2 - 5x - 1$ के शून्यक ज्ञात कीजिए । अत: एक बहुपद ज्ञात कीजिए जिसका प्रत्येक शून्यक, बहुपद $p(x)$ के शून्यकों का तीन गुना हो ।",
+    "options": []
+   },
+   "answer": "$6x^2 - 5x - 1 = (6x + 1)(x - 1) = 0 \\implies$ zeroes are $-\\frac{1}{6}$ and $1$. New zeroes are $-\\frac{1}{2}$ and $3$: sum $= \\frac{5}{2}$, product $= -\\frac{3}{2}$. Required polynomial: $2x^2 - 5x - 3$.",
+   "figure": false
+  },
+  {
+   "question_number": "27",
+   "part": "C",
+   "chapter": "Coordinate Geometry",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Find a relation between $x$ and $y$ such that $P(x, y)$ is equidistant from the points $A(3, 5)$ and $B(7, 1)$. Hence, write the coordinates of the points on x-axis and y-axis which are equidistant from points A and B.",
+    "options": []
+   },
+   "hi": {
+    "text": "$x$ और $y$ में एक ऐसा संबंध ज्ञात कीजिए कि बिंदु $P(x, y)$ बिंदुओं $A(3, 5)$ और $B(7, 1)$ से समदूरस्थ हो । अत: x-अक्ष और y-अक्ष के उन बिंदुओं के निर्देशांक ज्ञात कीजिए जो बिंदुओं A तथा B से समदूरस्थ हैं ।",
+    "options": []
+   },
+   "answer": "$PA^2 = PB^2 \\implies (x - 3)^2 + (y - 5)^2 = (x - 7)^2 + (y - 1)^2 \\implies -6x - 10y + 34 = -14x - 2y + 50 \\implies 8x - 8y = 16 \\implies x - y = 2$. On the x-axis $y = 0 \\implies x = 2$: the point is $(2, 0)$. On the y-axis $x = 0 \\implies y = -2$: the point is $(0, -2)$.",
+   "figure": false
+  },
+  {
+   "question_number": "28(a)",
+   "part": "C",
+   "chapter": "Introduction to Trigonometry",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Prove the following trigonometric identity :\n$\\frac{1 + \\text{cosec } A}{\\text{cosec } A} = \\frac{\\cos^2 A}{1 - \\sin A}$",
+    "options": []
+   },
+   "hi": {
+    "text": "निम्न त्रिकोणमितीय सर्वसमिका को सिद्ध कीजिए :\n$\\frac{1 + \\text{cosec } A}{\\text{cosec } A} = \\frac{\\cos^2 A}{1 - \\sin A}$",
+    "options": []
+   },
+   "answer": "LHS $= \\frac{1}{\\text{cosec } A} + 1 = \\sin A + 1$. RHS $= \\frac{1 - \\sin^2 A}{1 - \\sin A} = \\frac{(1 - \\sin A)(1 + \\sin A)}{1 - \\sin A} = 1 + \\sin A$. Hence LHS = RHS.",
+   "figure": false
+  },
+  {
+   "question_number": "28(b)",
+   "part": "C",
+   "chapter": "Introduction to Trigonometry",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Let $2A + B$ and $A + 2B$ be acute angles such that $\\sin(2A + B) = \\frac{\\sqrt{3}}{2}$ and $\\tan(A + 2B) = 1$. Find the value of $\\cot(4A - 7B)$.",
+    "options": []
+   },
+   "hi": {
+    "text": "माना $2A + B$ और $A + 2B$ दोनों ही न्यूनकोण हैं जिनके लिए $\\sin(2A + B) = \\frac{\\sqrt{3}}{2}$ और $\\tan(A + 2B) = 1$ है । $\\cot(4A - 7B)$ का मान ज्ञात कीजिए ।",
+    "options": []
+   },
+   "answer": "$2A + B = 60^\\circ$ and $A + 2B = 45^\\circ$. Solving, $A = 25^\\circ$ and $B = 10^\\circ$. So $\\cot(4A - 7B) = \\cot(100^\\circ - 70^\\circ) = \\cot 30^\\circ = \\sqrt{3}$.",
+   "figure": false
+  },
+  {
+   "question_number": "29",
+   "part": "C",
+   "chapter": "Circles",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "In the adjoining figure, $XY$ and $X'Y'$ are parallel tangents to a circle with centre O. Another tangent AB touches the circle at C intersecting $XY$ at A and $X'Y'$ at B. Prove that AB subtends right angle at the centre of the circle; or $\\angle AOB = 90^\\circ$.",
+    "options": [],
+    "figure": "figures/30_5_3/29_en.png",
+    "figure_box": [
+     [
+      15,
+      717,
+      316,
+      869,
+      636,
+      "manual"
+     ]
+    ]
+   },
+   "hi": {
+    "text": "दी गई आकृति में, $XY$ तथा $X'Y'$, O केंद्र वाले किसी वृत्त पर दो समांतर स्पर्श-रेखाएँ हैं । स्पर्श बिंदु C पर स्पर्श-रेखा AB, $XY$ को A तथा $X'Y'$ को B पर प्रतिच्छेद करती है । सिद्ध कीजिए कि AB, वृत्त के केंद्र पर एक समकोण बनाती है अथवा $\\angle AOB = 90^\\circ$ ।",
+    "options": [],
+    "figure": "figures/30_5_3/29_hi.png",
+    "figure_box": [
+     [
+      14,
+      716,
+      316,
+      869,
+      636,
+      "manual"
+     ]
+    ]
+   },
+   "answer": "Join OC. In $\\triangle OPA$ and $\\triangle OCA$: $OP = OC$ (radii), $AP = AC$ (tangents from A), $OA = OA$. So $\\triangle OPA \\cong \\triangle OCA$ (SSS) and $\\angle POA = \\angle COA$. Similarly, $\\triangle OQB \\cong \\triangle OCB$ and $\\angle QOB = \\angle COB$. Since $XY \\parallel X'Y'$, POQ is a diameter, so $\\angle POA + \\angle COA + \\angle COB + \\angle QOB = 180^\\circ \\implies 2(\\angle COA + \\angle COB) = 180^\\circ \\implies \\angle AOB = 90^\\circ$.",
+   "figure": true
+  },
+  {
+   "question_number": "30(a)",
+   "part": "C",
+   "chapter": "Real Numbers",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Prove that $\\sqrt{3}$ is an irrational number.",
+    "options": []
+   },
+   "hi": {
+    "text": "सिद्ध कीजिए कि $\\sqrt{3}$ एक अपरिमेय संख्या है ।",
+    "options": []
+   },
+   "answer": "Assume $\\sqrt{3} = \\frac{p}{q}$ (coprime $p, q$). $3 = \\frac{p^2}{q^2} \\Rightarrow p^2 = 3q^2 \\Rightarrow 3|p$. Let $p = 3m \\Rightarrow 9m^2 = 3q^2 \\Rightarrow q^2 = 3m^2 \\Rightarrow 3|q$. This contradicts that $p, q$ are coprime. Thus $\\sqrt{3}$ is irrational.",
+   "figure": false
+  },
+  {
+   "question_number": "30(b)",
+   "part": "C",
+   "chapter": "Real Numbers",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "State true or false for each of the following statements and justify in each case :\n(i) $2 \\times 3 \\times 5 \\times 7 + 7$ is a composite number.\n(ii) $2 \\times 3 \\times 5 \\times 7 + 1$ is a composite number.",
+    "options": []
+   },
+   "hi": {
+    "text": "नीचे दिए कथनों में, प्रत्येक के लिए सही अथवा गलत बताइए और अपने उत्तर की व्याख्या भी दीजिए :\n(i) $2 \\times 3 \\times 5 \\times 7 + 7$ एक भाज्य संख्या है ।\n(ii) $2 \\times 3 \\times 5 \\times 7 + 1$ एक भाज्य संख्या है ।",
+    "options": []
+   },
+   "answer": "(i) True. $2 \\times 3 \\times 5 \\times 7 + 7 = 7(2 \\times 3 \\times 5 + 1) = 7 \\times 31$, which has factors other than 1 and itself. (ii) False. $2 \\times 3 \\times 5 \\times 7 + 1 = 211$. It is not divisible by any prime up to $\\sqrt{211} \\approx 14.5$ (2, 3, 5, 7, 11, 13), so it is a prime number.",
+   "figure": false
+  },
+  {
+   "question_number": "31",
+   "part": "C",
+   "chapter": "Pair of Linear Equations in Two Variables",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Solve the following system of equations graphically :\n$2x + 3y = 6$\n$x + y - 1 = 0$\nAlso, find the sum of ordinates of the points where given lines meet y axis.",
+    "options": []
+   },
+   "hi": {
+    "text": "निम्न समीकरण निकाय को आलेखीय विधि से हल कीजिए :\n$2x + 3y = 6$\n$x + y - 1 = 0$\nऊपर दिए समीकरणों से निरूपित रेखाएँ, y-अक्ष को जिन-जिन बिंदुओं पर काटती हैं, उन बिंदुओं की कोटियों का योग ज्ञात कीजिए ।",
+    "options": []
+   },
+   "answer": "$2x + 3y = 6$ passes through $(0, 2), (3, 0), (-3, 4)$ and $x + y - 1 = 0$ passes through $(0, 1), (1, 0), (-3, 4)$. The lines meet at $(-3, 4)$, so $x = -3, y = 4$. They meet the y-axis at $(0, 2)$ and $(0, 1)$. Sum of the ordinates $= 2 + 1 = 3$.",
+   "figure": false
+  },
+  {
+   "question_number": "32",
+   "part": "D",
+   "chapter": "Triangles",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "State the basic proportionality theorem.\nUse the theorem to do the following :\nIn $\\triangle ABC$, AD is the angle bisector of angle A. BA is produced to E such that $CE \\parallel AD$. Prove that $\\frac{BD}{DC} = \\frac{BA}{AC}$.",
+    "options": [],
+    "figure": "figures/30_5_3/32_en.png",
+    "figure_box": [
+     [
+      17,
+      510,
+      364,
+      698,
+      587,
+      "manual"
+     ]
+    ]
+   },
+   "hi": {
+    "text": "आधारभूत समानुपातिकता प्रमेय लिखिए ।\nइस प्रमेय के प्रयोग से, निम्न कार्य करिए :\nएक त्रिभुज ABC में, AD कोण A का समद्विभाजक है । BA को E तक बढ़ाया गया है जिससे $CE \\parallel AD$ है । सिद्ध कीजिए कि $\\frac{BD}{DC} = \\frac{BA}{AC}$ ।",
+    "options": [],
+    "figure": "figures/30_5_3/32_hi.png",
+    "figure_box": [
+     [
+      16,
+      545,
+      363,
+      733,
+      587,
+      "manual"
+     ]
+    ]
+   },
+   "answer": "Basic proportionality theorem: If a line is drawn parallel to one side of a triangle to intersect the other two sides in distinct points, then the other two sides are divided in the same ratio.\nProof: $CE \\parallel AD$, so $\\angle 2 = \\angle 3$ (alternate angles) and $\\angle 1 = \\angle 4$ (corresponding angles). AD bisects $\\angle A$, so $\\angle 1 = \\angle 2$. Hence $\\angle 3 = \\angle 4$ and $AE = AC$.\nIn $\\triangle BCE$, $AD \\parallel EC$, so by the theorem $\\frac{BD}{DC} = \\frac{BA}{AE}$. Since $AE = AC$, $\\frac{BD}{DC} = \\frac{BA}{AC}$.",
+   "figure": true
+  },
+  {
+   "question_number": "33(a)",
+   "part": "D",
+   "chapter": "Surface Areas and Volumes",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "hard",
+   "en": {
+    "text": "From one of the faces of a solid wooden cube of side 14 cm, maximum number of hemispheres of diameter 1.4 cm are scooped out. Find the total number of hemispheres that can be scooped out. Also, find the total surface area of the remaining solid.",
+    "options": []
+   },
+   "hi": {
+    "text": "14 cm भुजा वाले एक ठोस लकड़ी के घन के एक फलक से 1.4 cm व्यास वाले अधिकतम गोलार्ध निकाले जाते हैं । निकाले जा सकने वाले गोलार्धों की कुल संख्या ज्ञात कीजिए । बचे ठोस का कुल पृष्ठीय क्षेत्रफल भी ज्ञात कीजिए ।",
+    "options": []
+   },
+   "answer": "Hemispheres along one edge $= \\frac{14}{1.4} = 10$, so the total number $= 10 \\times 10 = 100$. Radius $r = 0.7$ cm. Each hemisphere removes a circle $\\pi r^2$ from the face and adds a curved surface $2\\pi r^2$. Total surface area $= 6 \\times 14^2 + 100(2\\pi r^2 - \\pi r^2) = 1176 + 100 \\times \\frac{22}{7} \\times 0.49 = 1176 + 154 = 1330$ cm$^2$.",
+   "figure": false
+  },
+  {
+   "question_number": "33(b)",
+   "part": "D",
+   "chapter": "Surface Areas and Volumes",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "From a solid cylinder of height 24 cm and radius 5 cm, two cones of height 12 cm and radius 5 cm are hollowed out. Find the volume and surface area of the remaining solid.",
+    "options": []
+   },
+   "hi": {
+    "text": "24 cm ऊँचाई और 5 cm त्रिज्या वाले एक ठोस बेलन से 12 cm ऊँचाई और 5 cm त्रिज्या के दो शंकु खोद कर निकाले जाते हैं । बचे ठोस का आयतन एवं पृष्ठीय क्षेत्रफल ज्ञात कीजिए ।",
+    "options": []
+   },
+   "answer": "Volume $= \\pi r^2 h - 2 \\times \\frac{1}{3}\\pi r^2 h_1 = \\pi \\times 25 \\times 24 - \\frac{2}{3}\\pi \\times 25 \\times 12 = 600\\pi - 200\\pi = 400\\pi \\approx 1257.14$ cm$^3$. Slant height of each cone $l = \\sqrt{5^2 + 12^2} = 13$ cm. Surface area $= 2\\pi rh + 2 \\times \\pi rl = 240\\pi + 130\\pi = 370\\pi \\approx 1162.86$ cm$^2$.",
+   "figure": false
+  },
+  {
+   "question_number": "34",
+   "part": "D",
+   "chapter": "Statistics",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "The following table gives the daily income of 50 cab drivers of a particular city :\n\n| Income (₹) | 500 - 600 | 600 - 700 | 700 - 800 | 800 - 900 | 900 - 1000 |\n|---|---|---|---|---|---|\n| No. of Drivers | 12 | 14 | 8 | 6 | 10 |\n\nFind the mean income and the modal income.",
+    "options": []
+   },
+   "hi": {
+    "text": "निम्न तालिका में एक विशेष शहर के 50 कैब ड्राइवरों की दैनिक आमदनी दी गई है :\n\n| आमदनी (₹ में) | 500 - 600 | 600 - 700 | 700 - 800 | 800 - 900 | 900 - 1000 |\n|---|---|---|---|---|---|\n| ड्राइवरों की संख्या | 12 | 14 | 8 | 6 | 10 |\n\nमाध्य आमदनी और बहुलक आमदनी ज्ञात कीजिए ।",
+    "options": []
+   },
+   "answer": "Class marks: $550, 650, 750, 850, 950$. With $a = 750$ and $h = 100$, $\\sum f_i u_i = 12(-2) + 14(-1) + 8(0) + 6(1) + 10(2) = -12$. Mean $= 750 + \\frac{-12}{50} \\times 100 =$ ₹ 726. The modal class is $600 - 700$ with $l = 600$, $f_1 = 14$, $f_0 = 12$, $f_2 = 8$. Mode $= 600 + \\frac{14 - 12}{28 - 12 - 8} \\times 100 =$ ₹ 625.",
+   "figure": false
+  },
+  {
+   "question_number": "35(a)",
+   "part": "D",
+   "chapter": "Quadratic Equations",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "A 2-digit number is seven times the sum of its digits and two (2) more than 5 times the product of its digits. Find the number.",
+    "options": []
+   },
+   "hi": {
+    "text": "एक 2-अंकीय संख्या अपने अंकों के योग से सात गुना है और अंकों के गुणनफल के पाँच गुने से 2 अधिक भी है । संख्या ज्ञात कीजिए ।",
+    "options": []
+   },
+   "answer": "Let the tens digit be $x$ and the units digit $y$. $10x + y = 7(x + y) \\implies 3x = 6y \\implies x = 2y$. Also $10x + y = 5xy + 2 \\implies 21y = 10y^2 + 2 \\implies 10y^2 - 21y + 2 = 0 \\implies (10y - 1)(y - 2) = 0$. Since $y$ is a digit, $y = 2$ and $x = 4$. The number is $42$.",
+   "figure": false
+  },
+  {
+   "question_number": "35(b)",
+   "part": "D",
+   "chapter": "Quadratic Equations",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "Find the value(s) of $p$ for which the quadratic equation given as $(p + 4)x^2 - (p + 1)x + 1 = 0$ has real and equal roots. Also, find the roots of the equation(s) so obtained.",
+    "options": []
+   },
+   "hi": {
+    "text": "$p$ का (के) मान ज्ञात कीजिए जिसके लिए द्विघात समीकरण $(p + 4)x^2 - (p + 1)x + 1 = 0$ के मूल वास्तविक एवं बराबर हों । इस प्रकार प्राप्त द्विघात समीकरणों के मूल भी ज्ञात कीजिए ।",
+    "options": []
+   },
+   "answer": "For equal roots $D = 0$: $(p + 1)^2 - 4(p + 4) = 0 \\implies p^2 - 2p - 15 = 0 \\implies (p - 5)(p + 3) = 0 \\implies p = 5$ or $p = -3$. For $p = 5$: $9x^2 - 6x + 1 = 0 \\implies (3x - 1)^2 = 0$, roots $\\frac{1}{3}, \\frac{1}{3}$. For $p = -3$: $x^2 + 2x + 1 = 0 \\implies (x + 1)^2 = 0$, roots $-1, -1$.",
+   "figure": false
+  },
+  {
+   "question_number": "36",
+   "part": "E",
+   "chapter": "Some Applications of Trigonometry",
+   "question_type": "case_study",
+   "marks": 4,
+   "difficulty": "medium",
+   "en": {
+    "text": "Passenger boarding stairs, sometimes referred to as boarding ramps, stair cars or aircraft steps, provide a mobile means to travel between the aircraft doors and the ground. Larger aircraft have door sills 5 to 20 feet (1 foot = 30 cm) high. Stairs facilitate safe boarding and de-boarding.\nAn aircraft has a door sill at a height of 15 feet above the ground. A stair car is placed at a horizontal distance of 15 feet from the plane.\nBased on given information, answer the questions given in part (i) and (ii).\n(i) Find the angle at which stairs are inclined to reach the door sill 15 feet high above the ground. (1 mark)\n(ii) Find the length of stairs used to reach the door sill. (1 mark)\nFurther, answer any one of the following questions :\n(iii) (a) If the 20 feet long stairs is inclined at an angle of $60^\\circ$ to reach the door sill, then find the height of the door sill above the ground. (use $\\sqrt{3} = 1.732$) (2 marks)\nOR\n(b) What should be the shortest possible length of stairs to reach the door sill of the plane 20 feet above the ground, if the angle of elevation cannot exceed $30^\\circ$ ? Also, find the horizontal distance of base of stair car from the plane. (2 marks)",
+    "options": [],
+    "figure": "figures/30_5_3/36_en.png",
+    "figure_box": [
+     [
+      19,
+      659,
+      102,
+      844,
+      921,
+      "manual"
+     ]
+    ]
+   },
+   "hi": {
+    "text": "यात्री बोर्डिंग सीढ़ियाँ, जिन्हें कभी-कभी बोर्डिंग रैंप, सीढ़ी कार या विमान सीढ़ियाँ भी कहा जाता है, विमान के दरवाजे और जमीन के बीच यात्रा करने के लिए एक मोबाइल साधन प्रदान करती हैं । बड़े विमानों के दरवाजे की चौखट 5 से 20 फुट (1 फुट = 30 सेमी) तक ऊँची होती है । सीढ़ियाँ सुरक्षित रूप से चढ़ने और उतरने की सुविधा प्रदान करती हैं ।\nएक विमान के दरवाजे की चौखट भूमि (समतल) से 15 फुट की ऊँचाई पर है । एक सीढ़ी कार को विमान से 15 फुट की क्षैतिज दूरी पर रखा गया है ।\nउपरोक्त जानकारी के आधार पर, निम्न प्रश्नों (i) और (ii) के उत्तर दीजिए :\n(i) वह कोण ज्ञात कीजिए जिस पर सीढ़ियाँ जमीन से 15 फुट ऊपर दरवाजे की चौखट तक पहुँचने के लिए झुकी हुई हैं । (1 अंक)\n(ii) दरवाजे की चौखट तक पहुँचने के लिए उपयोग की जाने वाली सीढ़ियों की लंबाई ज्ञात कीजिए । (1 अंक)\nइसके अलावा, निम्नलिखित में से किसी एक का उत्तर दीजिए :\n(iii) (a) यदि दरवाजे की चौखट तक पहुँचने के लिए 20 फुट लंबी सीढ़ियाँ $60^\\circ$ के कोण पर झुकी हों, तो दरवाजे की चौखट की, भूमि से ऊँचाई ज्ञात कीजिए । ($\\sqrt{3} = 1.732$ का प्रयोग करें ।) (2 अंक)\nअथवा\n(b) ज़मीन से 20 फीट ऊपर विमान के दरवाजे की चौखट तक पहुँचने के लिए सीढ़ियों की न्यूनतम संभव लंबाई क्या होनी चाहिए, यदि उन्नयन कोण $30^\\circ$ से अधिक नहीं हो सकता है ? इसके अलावा, विमान से सीढ़ी कार के आधार की क्षैतिज दूरी भी ज्ञात कीजिए । (2 अंक)",
+    "options": [],
+    "figure": "figures/30_5_3/36_hi.png",
+    "figure_box": [
+     [
+      18,
+      684,
+      89,
+      869,
+      909,
+      "manual"
+     ]
+    ]
+   },
+   "answer": "(i) $\\tan \\theta = \\frac{15}{15} = 1 \\implies \\theta = 45^\\circ$.\n(ii) Length $= \\sqrt{15^2 + 15^2} = 15\\sqrt{2}$ feet.\n(iii) (a) Height $= 20 \\sin 60^\\circ = 10\\sqrt{3} = 17.32$ feet.\n(iii) (b) The stairs are shortest when the angle is $30^\\circ$: $\\sin 30^\\circ = \\frac{20}{l} \\implies l = 40$ feet. Horizontal distance $= \\frac{20}{\\tan 30^\\circ} = 20\\sqrt{3} \\approx 34.64$ feet.",
+   "figure": true
+  },
+  {
+   "question_number": "37",
+   "part": "E",
+   "chapter": "Areas Related to Circles",
+   "question_type": "case_study",
+   "marks": 4,
+   "difficulty": "medium",
+   "en": {
+    "text": "A farmer has a circular piece of land. He wishes to construct his house in the form of largest possible square within the land as shown below.\nThe radius of circular piece of land is 35 m.\nBased on given information, answer the following questions :\n(i) Find the length of wire needed to fence the entire land. (1 mark)\n(ii) Find the length of each side of the square land on which house will be constructed. (1 mark)\n(iii) (a) The farmer wishes to grow grass on the shaded region around the house. Find the cost of growing the grass at the rate of ₹ 50 per square metre. (2 marks)\nOR\n(b) Find the ratio of area of land on which house is built to remaining area of circular piece of land. (2 marks)",
+    "options": [],
+    "figure": "figures/30_5_3/37_en.png",
+    "figure_box": [
+     [
+      21,
+      624,
+      124,
+      840,
+      828,
+      "manual"
+     ]
+    ]
+   },
+   "hi": {
+    "text": "एक किसान के पास एक वृत्ताकार भूमि का टुकड़ा है । वह इस पर बड़े-से-बड़े वर्गाकार हिस्से पर अपना मकान बनवाना चाहता है, जैसा नीचे चित्र में दिखाया गया है :\nवृत्ताकार भूमि के टुकड़े की त्रिज्या 35 m है ।\nउपरोक्त जानकारी के आधार पर निम्न प्रश्नों के उत्तर दीजिए :\n(i) भूमि के पूरे टुकड़े पर बाड़ लगाने वाली तार की लंबाई ज्ञात कीजिए । (1 अंक)\n(ii) जिस वर्गाकार भूमि के टुकड़े पर घर बनना है, उसकी एक भुजा की लंबाई ज्ञात कीजिए । (1 अंक)\n(iii) (a) घर के चारों ओर छायांकित भाग पर यह किसान घास उगाना चाहता है । ₹ 50 प्रति वर्ग मीटर की दर से घास उगवाने का खर्च ज्ञात कीजिए । (2 अंक)\nअथवा\n(b) भूमि के टुकड़े का क्षेत्रफल, जिस पर घर बनना है तथा बचे हुए वृत्ताकार भूमि के टुकड़े का क्षेत्रफल से अनुपात ज्ञात कीजिए । (2 अंक)",
+    "options": [],
+    "figure": "figures/30_5_3/37_hi.png",
+    "figure_box": [
+     [
+      20,
+      630,
+      125,
+      846,
+      830,
+      "manual"
+     ]
+    ]
+   },
+   "answer": "(i) $2\\pi r = 2 \\times \\frac{22}{7} \\times 35 = 220$ m.\n(ii) Diagonal of the square $= 70$ m, so side $= \\frac{70}{\\sqrt{2}} = 35\\sqrt{2}$ m.\n(iii) (a) Area of circle $= 3850$ m$^2$ and area of square $= (35\\sqrt{2})^2 = 2450$ m$^2$; the four equal parts outside the square total $1400$ m$^2$. The figure shades two of them: $700$ m$^2$. Cost $= 700 \\times 50 =$ ₹ 35,000. (If all four parts are taken, the cost is ₹ 70,000.)\n(iii) (b) $2450 : 1400 = 7 : 4$.",
+   "figure": true
+  },
+  {
+   "question_number": "38",
+   "part": "E",
+   "chapter": "Arithmetic Progressions",
+   "question_type": "case_study",
+   "marks": 4,
+   "difficulty": "medium",
+   "en": {
+    "text": "In an equilateral triangle of side 10 cm, equilateral triangles of side 1 cm are formed as shown in the figure below, such that there is one triangle in the first row, three triangles in the second row, five triangles in the third row and so on.\nBased on given information, answer the following questions using Arithmetic Progression.\n(i) How many triangles will be there in bottom most row ? (1 mark)\n(ii) How many triangles will be there in fourth row from the bottom ? (1 mark)\n(iii) (a) Find the total number of triangles of side 1 cm each till $8^{\\text{th}}$ row. (2 marks)\nOR\n(b) How many more number of triangles are there from $5^{\\text{th}}$ row to $10^{\\text{th}}$ row than in first 4 rows ? Show working. (2 marks)",
+    "options": [],
+    "figure": "figures/30_5_3/38_en.png",
+    "figure_box": [
+     [
+      23,
+      423,
+      258,
+      672,
+      695,
+      "manual"
+     ]
+    ]
+   },
+   "hi": {
+    "text": "10 cm भुजा वाले एक समबाहु त्रिभुज में 1 cm भुजा वाले समबाहु त्रिभुज बनाए गए हैं, जैसा नीचे बने चित्र में दिखाया गया है । पहली पंक्ति में एक त्रिभुज, दूसरी पंक्ति में तीन त्रिभुज, तीसरी में पाँच त्रिभुज इत्यादि ।\nउपरोक्त जानकारी के आधार पर समांतर श्रेढ़ी का प्रयोग करते हुए निम्न प्रश्नों के उत्तर दीजिए :\n(i) सबसे निचली पंक्ति में कुल कितने त्रिभुज बने हैं ? (1 अंक)\n(ii) नीचे से चौथी पंक्ति में कुल कितने त्रिभुज बने हैं ? (1 अंक)\n(iii) (a) 8वीं पंक्ति तक प्रत्येक 1 cm भुजा वाले कुल कितने त्रिभुज बने हैं ? (2 अंक)\nअथवा\n(b) 5वीं से 10वीं पंक्ति में बने त्रिभुजों की कुल संख्या, पहली 4 पंक्तियों में बने त्रिभुजों की कुल संख्या से कितनी अधिक है ? परिकलन दर्शाइए । (2 अंक)",
+    "options": [],
+    "figure": "figures/30_5_3/38_hi.png",
+    "figure_box": [
+     [
+      22,
+      398,
+      258,
+      648,
+      694,
+      "manual"
+     ]
+    ]
+   },
+   "answer": "The numbers of triangles form the A.P. $1, 3, 5, \\dots$ with $a = 1$, $d = 2$ and 10 rows.\n(i) $a_{10} = 1 + 9 \\times 2 = 19$.\n(ii) The fourth row from the bottom is the 7th row: $a_7 = 1 + 6 \\times 2 = 13$.\n(iii) (a) $S_8 = \\frac{8}{2}[2 + 7 \\times 2] = 64$.\n(iii) (b) $S_{10} = 100$ and $S_4 = 16$. Rows 5 to 10 have $100 - 16 = 84$ triangles, which is $84 - 16 = 68$ more than the first 4 rows.",
+   "figure": true
+  }
+ ]
+}

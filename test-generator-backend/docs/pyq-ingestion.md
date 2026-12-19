@@ -4,10 +4,12 @@ First done for **Class 12 Accountancy, CBSE 2026** (papers 67/4/3, 67/2/3, 67/5/
 228 questions × English + Hindi = 456 rows, loaded 28 Nov 2026). Use this for the next subject, year or batch of
 papers. Section 9 has a ready-to-paste prompt for Claude Code.
 
-**Class 10 Mathematics Standard, CBSE 2025** (first subject with figures): batch 1 = 30/1/1, 30/1/2, 30/2/1,
-30/2/2, 30/3/1 → 159 questions × 2 = 318 rows, 58 figure PNGs, loaded 17 Dec 2026; 30/3/2, 30/2/3, 30/3/3, 30/6/1, 30/1/3 (+97 questions) 19 Dec. Set 4 skipped (30/4/1 is
-Hindi-only, 30/4/2–3 English-only), 30(B) dropped. Answer keys corrected by hand: 30/1/2 Q6 (D → C), 30/2/2 Q27
-(re-copied from the PDF), 30/1/1 Q14 option B ($2\cdot32\overline{6}$).
+**Class 10 Mathematics Standard, CBSE 2025** (first subject with figures): 15 papers = sets 1, 2, 3, 5, 6 (30/1/1 …
+30/6/3) → 346 questions × 2 = 692 rows, 118 figure PNGs, loaded 17–19 Dec 2026. Set 4 skipped (30/4/1 is Hindi-only,
+30/4/2–3 English-only), 30(B) dropped. 30/6/2 has 43 entries (5 OR choices), the rest 44. Answer keys corrected by
+hand: 30/1/2 Q6 and 30/1/3 Q6 (D → C), 30/2/2 Q27 (re-copied from the PDF), 30/1/1 Q14 option B
+($2\cdot32\overline{6}$), 30/6/1 Q36(iii)(a) (region I is a segment, not a sector). 30/5/x, 30/6/2 and 30/6/3 were typed
+from the page images. Only change from the print: 30/5/1 Q12 Hindi is just the formula and "=", written as "… का मान है :".
 
 ---
 
@@ -179,6 +181,8 @@ Questions with a printed figure are extracted with `"figure": true` (the prompt 
 - The loader refuses a `figure: true` question without both PNGs, and uploads each PNG once on `--apply`
   (`ncert-diagrams/pyq/<subject>_<class>_<year>/<sha256>.png`, `image_url` on both rows).
 - Merged questions (same question in several sets) use the figure of the lowest set code.
+- Scanned sibling sets share ~32 of 44 entries: typing the ~12 new ones from the page images and copying the rest from
+  the reviewed sibling is faster than Gemini when keys are short on quota.
 
 ---
 
@@ -217,7 +221,9 @@ Mathematics (first done for Class 10, 2025):
 - [ ] Solve every MCQ and short answer yourself — Gemini's keys were wrong in a few places (2025: 30/1/2 Q6).
 - [ ] **Segment check** after `--reuse`: each entry's English text must be the question printed under that number.
       A copy once filled 30/2/2 Q27 with the next question (fixed by hand from the PDF).
-- [ ] Assertion–Reason options in Hindi are printed `ग़लत` (with nukta).
+- [ ] Assertion–Reason options in Hindi: copy the spelling of that set (`ग़लत` with nukta in sets 1–3, `गलत` / `असत्य` in 5–6).
+- [ ] Broken Hindi: look for garbled matras / joined words in every Hindi text, not only a sample (30/2/3 Q1–5).
+- [ ] No LaTeX command outside `$…$` (`\frac`, `\sqrt`, `^\circ`) in text, options or answer.
 - [ ] Hindi PDFs of this series have **no Hindi text layer**: compare Hindi against page images, not `pdftotext`.
 - [ ] Near-duplicate warnings across sets: open both pages; if the print is the same, copy one version (text,
       options, answer) into the other so they merge — but keep a real wording difference ("then find" vs "find").
@@ -297,6 +303,7 @@ The backend notices new columns within a minute; restart it if the toggle doesn'
 | `finishReason RECITATION` on the same questions every time | Gemini blocks verbatim copying of some passages; the retry changes the seed — smaller `--ranges` around that number, or re-run later |
 | Gemini `HTTP 403 … billing account has a payment or verification issue` | that key's Cloud billing is blocked; fix billing or drop it from `PYQ_GEMINI_API_KEYS` |
 | `--reuse` copied the wrong question into a number | the sibling's question text ran into the next segment; fix the entry by hand from the PDF (segment check, section 5) |
+| `hi text has no Devanagari` on a formula-only Hindi question | the print has no Hindi word; add the shortest one ("का मान है :") in the JSON |
 | A figure has a cut label / extra text / two figures merged | `pyq_figures.py --set` with an exact box (section 4b) |
 | `Coordinate 'right' is less than 'left'` while cutting figures | a bad box from Gemini; the boxes are saved before cropping — fix that one with `--set`, then `--recrop` |
 | Builder shows no PYQ controls | no PYQ rows for that class+subject, the frontend points at a backend without this code, or stale cache (hard refresh) |
