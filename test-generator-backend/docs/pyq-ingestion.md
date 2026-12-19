@@ -5,7 +5,7 @@ First done for **Class 12 Accountancy, CBSE 2026** (papers 67/4/3, 67/2/3, 67/5/
 papers. Section 9 has a ready-to-paste prompt for Claude Code.
 
 **Class 10 Mathematics Standard, CBSE 2025** (first subject with figures): batch 1 = 30/1/1, 30/1/2, 30/2/1,
-30/2/2, 30/3/1 → 159 questions × 2 = 318 rows, 58 figure PNGs, loaded 17 Dec 2026; 30/3/2, 30/2/3, 30/3/3, 30/6/1 (+85 questions) 19 Dec. Set 4 skipped (30/4/1 is
+30/2/2, 30/3/1 → 159 questions × 2 = 318 rows, 58 figure PNGs, loaded 17 Dec 2026; 30/3/2, 30/2/3, 30/3/3, 30/6/1, 30/1/3 (+97 questions) 19 Dec. Set 4 skipped (30/4/1 is
 Hindi-only, 30/4/2–3 English-only), 30(B) dropped. Answer keys corrected by hand: 30/1/2 Q6 (D → C), 30/2/2 Q27
 (re-copied from the PDF), 30/1/1 Q14 option B ($2\cdot32\overline{6}$).
 
