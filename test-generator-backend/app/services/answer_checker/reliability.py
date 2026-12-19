@@ -16,7 +16,7 @@ HIGH, MEDIUM = 80, 60
 CEILING, FLOOR = 99, 5
 
 # (penalty, reason shown to the teacher)
-CONF = {"high": (0, None), "medium": (12, "The AI was only fairly sure"), "low": (40, "The AI was unsure")}
+CONF = {"high": (0, None), "medium": (12, "Marking was only fairly clear-cut"), "low": (40, "This answer is worth a second look")}
 ILLEGIBLE = (20, "Handwriting hard to read")
 BORDERLINE = (10, "Borderline — a teacher could reasonably mark it differently")
 CROSSCHECK = (40,"An automatic check found a mismatch")
