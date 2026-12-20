@@ -59,6 +59,20 @@ def test_chain_falls_back_to_gemini_then_fails():
     assert e.value.tried == ["sarvam", "gemini"]
 
 
+def test_chain_empty_transcript_falls_through_to_next_provider():
+    # Sarvam returns empty (no error) -> we must try Gemini, not give up with "Dobara boliye".
+    a, b = FakeSTT(text="   ", name="sarvam"), FakeSTT(text="meri classes dikhao", name="gemini")
+    r = Chain([a, b], Breaker()).transcribe(b"x", "audio/webm")
+    assert r.transcript.provider == "gemini" and r.transcript.text == "meri classes dikhao"
+    assert r.tried == ["sarvam", "gemini"]
+    # every provider empty = genuine silence -> return "" (not a 503), with the first empty kept
+    r2 = Chain([FakeSTT(text="", name="sarvam"), FakeSTT(text="  ", name="gemini")], Breaker()).transcribe(b"x", "audio/webm")
+    assert r2.transcript.text == "" and r2.tried == ["sarvam", "gemini"]
+    # single provider empty -> "" (unchanged behaviour, no fallback available)
+    r3 = Chain([FakeSTT(text="", name="sarvam")], Breaker()).transcribe(b"x", "audio/webm")
+    assert r3.transcript.text == "" and r3.tried == ["sarvam"]
+
+
 def test_breaker_opens_after_consecutive_failures_and_recovers():
     t = [0.0]
     br = Breaker(failures=2, open_s=60, clock=lambda: t[0])
