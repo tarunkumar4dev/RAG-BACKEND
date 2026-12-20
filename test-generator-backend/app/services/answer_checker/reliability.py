@@ -16,14 +16,14 @@ HIGH, MEDIUM = 80, 60
 CEILING, FLOOR = 99, 5
 
 # (penalty, reason shown to the teacher)
-CONF = {"high": (0, None), "medium": (12, "The AI was only fairly sure"), "low": (40, "The AI was unsure")}
+CONF = {"high": (0, None), "medium": (12, "Marking was only fairly clear-cut"), "low": (40, "This answer is worth a second look")}
 ILLEGIBLE = (20, "Handwriting hard to read")
 BORDERLINE = (10, "Borderline — a teacher could reasonably mark it differently")
 CROSSCHECK = (40,"An automatic check found a mismatch")
 ESTIMATED = (8, "Marking split estimated (not given in the answer key)")
 NOT_FOUND = (45, "Answer could not be located on the copy")
 DIAGRAM = (6, "Diagram marked from the image (harder to verify)")
-SECOND_DISAGREE = (30, "A second AI examiner gave different marks")
+SECOND_DISAGREE = (30, "A second examiner gave different marks")
 SECOND_AGREE_BONUS = 6
 KEY_CONFLICT = (45, "The answer key looks inconsistent for this question")
 KEY_CONFLICT_NOTE = "Answer key looks inconsistent"
@@ -53,7 +53,7 @@ def leaf_reliability(leaf: dict, answer_type: str = "") -> dict:
         conf = str(leaf.get("confidence") or "medium").lower()
         cut(CONF.get(conf, CONF["medium"]))
         if conf == "high":
-            good.append("The AI was confident")
+            good.append("Marking was clear-cut")
         if leaf.get("legibility_issue"):
             cut(ILLEGIBLE)
         if any(p.get("borderline") for p in leaf.get("points") or []):
@@ -74,7 +74,7 @@ def leaf_reliability(leaf: dict, answer_type: str = "") -> dict:
         if sc:
             if sc.get("agree"):
                 score += SECOND_AGREE_BONUS
-                good.append("A second AI examiner marked it independently and agreed")
+                good.append("A second examiner marked it independently and agreed")
             else:
                 cut(SECOND_DISAGREE)
     score = max(FLOOR, min(CEILING, int(round(score))))
