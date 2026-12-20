@@ -14,6 +14,10 @@ supplies no identity, ownership, quota or cost value.
 Config (env var NAMES only; values live in the deploy env):
   AGENT_TESTGEN_URL   base URL of the test-generator backend, e.g. https://api.a4ai.in  (no trailing /api needed)
   AGENT_PAPER_GEN     "0" turns the real path off (kill switch); anything else / unset = on in live mode
+
+If AGENT_TESTGEN_URL is unset we fall back to BACKEND_URL / VITE_BACKEND_URL / PUBLIC_API_URL, and finally — only on the
+live agent (AGENT_REAL_DB_MODE truthy) — to the production backend the frontend already uses, so paper generation works
+even if the deploy forgot to set a dedicated var. In dev/unit envs nothing defaults (real mode is off there).
 """
 from __future__ import annotations
 
@@ -43,6 +47,14 @@ _QTYPE_TO_FORMAT = {
 
 TRUTHY = frozenset({"1", "true", "yes", "on"})
 
+# Env var names we accept for the backend base URL, in priority order. A dedicated AGENT_TESTGEN_URL wins; otherwise the
+# agent service may already carry the backend / public API host under one of the common names.
+_URL_ENV_VARS = ("AGENT_TESTGEN_URL", "BACKEND_URL", "VITE_BACKEND_URL", "PUBLIC_API_URL")
+# Last-resort production host (same backend the frontend's VITE_BACKEND_URL points at; see
+# docs/audit/test-generator-architecture-2026-11.md). Used only on the live agent so a forgotten env var never silently
+# disables paper generation in production.
+PROD_FALLBACK_URL = "https://api.a4ai.in"
+
 
 def enabled(env=os.environ) -> bool:
     """On by default; AGENT_PAPER_GEN=0 (or false/no/off) is the kill switch."""
@@ -50,13 +62,25 @@ def enabled(env=os.environ) -> bool:
     return raw == "" or raw in TRUTHY
 
 
-def base_url(env=os.environ) -> Optional[str]:
-    raw = (env.get("AGENT_TESTGEN_URL") or "").strip().rstrip("/")
+def _normalize_root(raw: str) -> Optional[str]:
+    raw = (raw or "").strip().rstrip("/")
     if not raw:
         return None
     # accept .../api or .../api/v1 and reduce to the bare host root (the paths already carry /api/v1)
     raw = re.sub(r"/api(/v1)?$", "", raw)
     return raw or None
+
+
+def base_url(env=os.environ) -> Optional[str]:
+    for k in _URL_ENV_VARS:
+        root = _normalize_root(env.get(k) or "")
+        if root:
+            return root
+    # On the live agent (real DB mode) default to the known production backend so paper generation works even if no URL
+    # var was set on the service. Never defaults in dev/unit envs, where real mode is off.
+    if (env.get("AGENT_REAL_DB_MODE") or "").strip().lower() in TRUTHY:
+        return PROD_FALLBACK_URL
+    return None
 
 
 def class_label(class_grade) -> str:
