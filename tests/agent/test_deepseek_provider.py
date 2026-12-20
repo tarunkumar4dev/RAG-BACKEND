@@ -267,6 +267,29 @@ def test_get_provider_selects_deepseek():
     assert isinstance(get_provider("deepseek", model="deepseek-chat"), DeepSeekProvider)
 
 
+def test_get_provider_reuses_one_http_client_across_calls():
+    from agent.llm import reset_shared_clients
+    reset_shared_clients()
+    a = get_provider("deepseek", model="deepseek-chat")
+    b = get_provider("deepseek", model="deepseek-flash")
+    assert a.client is b.client          # same pooled connection, no fresh TLS handshake per turn
+    assert a.model == "deepseek-chat" and b.model == "deepseek-flash"  # provider object still per-call
+    reset_shared_clients()
+
+
+def test_voice_provider_off_by_default_and_env_gated(monkeypatch):
+    from agent.llm import reset_shared_clients, voice_provider
+    monkeypatch.setattr(config, "VOICE_PROVIDER", None)
+    monkeypatch.setattr(config, "VOICE_MODEL", None)
+    assert voice_provider() is None                       # unset -> normal routing
+    reset_shared_clients()
+    monkeypatch.setattr(config, "VOICE_PROVIDER", "deepseek")
+    monkeypatch.setattr(config, "VOICE_MODEL", "deepseek-chat")
+    vp = voice_provider()
+    assert isinstance(vp, DeepSeekProvider) and vp.model == "deepseek-chat"
+    reset_shared_clients()
+
+
 def test_fast_provider_shares_the_http_client(monkeypatch):
     monkeypatch.setattr(config, "DEEPSEEK_FAST_MODEL", "deepseek-flash")
     main = _provider(FakeClient())
