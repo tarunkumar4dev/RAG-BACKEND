@@ -318,7 +318,9 @@ def test_chat_live_end_to_end_no_writes_no_pii_in_trace(client, monkeypatch, rea
     v11 = {"data_source": "live", "read_only": True, "role": "admin", "first_name": "Demo",
            "institute_name": "Demo Institute of Technology"}
     assert {k: meta[k] for k in v11} == v11  # 1.3 is additive
-    assert meta["enabled"] is True and meta["features"]["paper_generation"] is False
+    # paper_generation is now on in live mode: the agent routes to the real generator, defaulting to the production
+    # backend when no AGENT_TESTGEN_URL is set on the service (agent/tools/real_paper.base_url).
+    assert meta["enabled"] is True and meta["features"]["paper_generation"] is True
     assert meta["scope"]["level"] == "institute" and meta["scope"]["batch_count"] >= 1
     assert c.get(f"/agent/sessions/{sid}", headers={"Authorization": f"Bearer {tok(sub=U['sharma'])}"}).status_code == 404
     assert c.post("/agent/approve", json={"session_id": sid, "approval_id": "x"}, headers=h).status_code == 403

@@ -18,6 +18,13 @@ def test_base_url_normalises_api_suffix():
     assert RP.base_url({"AGENT_TESTGEN_URL": "https://h/api/"}) == "https://h"
     assert RP.base_url({"AGENT_TESTGEN_URL": "https://h"}) == "https://h"
     assert RP.base_url({}) is None
+    # fallback env var names when no dedicated AGENT_TESTGEN_URL is set
+    assert RP.base_url({"BACKEND_URL": "https://b/api/v1"}) == "https://b"
+    assert RP.base_url({"VITE_BACKEND_URL": "https://v"}) == "https://v"
+    assert RP.base_url({"AGENT_TESTGEN_URL": "https://h", "BACKEND_URL": "https://b"}) == "https://h"  # dedicated wins
+    # live agent falls back to the production backend so a forgotten env var never disables paper gen
+    assert RP.base_url({"AGENT_REAL_DB_MODE": "1"}) == RP.PROD_FALLBACK_URL
+    assert RP.base_url({"AGENT_REAL_DB_MODE": "0"}) is None  # dev/non-live: no default
 
 
 def test_enabled_kill_switch():
