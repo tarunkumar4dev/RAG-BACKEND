@@ -433,7 +433,7 @@ class Agent:
             if st == "chapter_not_found" and res.get("suggestions"):
                 emit(self.ev("clarify", question=res.get("message") or "Kaun sa chapter?",
                              chips=[{"label": s, "value": s, "hint": None} for s in res["suggestions"][:5]]))
-            return {k: res[k] for k in res if k in ("status", "message", "suggestions", "used", "limit")}
+            return {k: res[k] for k in res if k in ("status", "message", "suggestions", "used", "limit", "retryable")}
         test_id = res.get("test_id")
         d["test_id"] = test_id
         d["paper"] = {"total_marks": res.get("total_marks"), "questions": res.get("questions") or []}
