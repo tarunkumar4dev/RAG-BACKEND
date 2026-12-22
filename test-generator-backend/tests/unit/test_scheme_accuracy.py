@@ -204,3 +204,61 @@ def test_mcq_correct_option_in_rubric_prompt():
     assert prompt_rubric[0]["correct_option"] == "b"
     assert prompt_rubric[1]["subparts"][0]["correct_option"] == "c"
     assert "correct_option" not in prompt_rubric[1]["subparts"][1]
+
+
+# ── Benefit of doubt on 1-mark sub-parts ──
+# "mostly" scored 0.75, which _half_floor rounded down to 0.5 — and to 0.0 when a 1-mark
+# leaf was split into two 0.5 points. CBSE examiners give the mark; so do we now.
+
+def _leaf(marks, points=None):
+    return {"q_no": "1", "marks": marks,
+            "points": points or [{"id": "1.1", "text": "", "expected": "x", "marks": marks}]}
+
+
+def _mostly(leaf, atype="short"):
+    ans = {"attempted": True, "confidence": "high",
+           "points": [{"id": p["id"], "verdict": "mostly", "evidence": "x"} for p in leaf["points"]]}
+    return svc._score_leaf(leaf, ans, atype, "key")
+
+
+def test_one_mark_mostly_earns_the_full_mark():
+    r = _mostly(_leaf(1))
+    assert r["marks_awarded"] == 1.0
+    assert r["points"][0]["verdict"] == "full"
+
+
+def test_one_mark_split_into_halves_is_no_longer_zero():
+    """0.5 * 0.75 = 0.375 floored to the 0.5 grid used to award nothing at all."""
+    leaf = _leaf(1, [{"id": "1.1", "text": "", "expected": "x", "marks": 0.5},
+                     {"id": "1.2", "text": "", "expected": "y", "marks": 0.5}])
+    assert _mostly(leaf)["marks_awarded"] == 1.0
+
+
+def test_more_than_one_mark_keeps_the_0_75_factor():
+    assert _mostly(_leaf(2))["marks_awarded"] == 1.5
+    assert _mostly(_leaf(3))["marks_awarded"] == 2.0
+    assert _mostly(_leaf(2))["points"][0]["verdict"] == "mostly"
+
+
+def test_binary_types_still_allow_only_full_or_none():
+    for atype in ("mcq", "one_word"):
+        r = _mostly(_leaf(1), atype)
+        assert r["marks_awarded"] == 0.0, atype
+        assert r["points"][0]["verdict"] == "none", atype
+
+
+def test_other_verdicts_on_a_one_mark_part_are_unchanged():
+    def score(verdict):
+        ans = {"attempted": True, "confidence": "high",
+               "points": [{"id": "1.1", "verdict": verdict, "evidence": "x"}]}
+        return svc._score_leaf(_leaf(1), ans, "short", "key")["marks_awarded"]
+    assert score("full") == 1.0
+    assert score("partial") == 0.5
+    assert score("none") == 0.0
+
+
+def test_an_unattempted_one_mark_part_scores_nothing():
+    ans = {"attempted": False, "confidence": "high",
+           "points": [{"id": "1.1", "verdict": "mostly", "evidence": ""}]}
+    r = svc._score_leaf(_leaf(1), ans, "short", "key")
+    assert r["marks_awarded"] == 0.0 and r["not_attempted"]
