@@ -71,3 +71,42 @@ The backup of this run is kept outside the repository (`backend_new/qbank_backup
 - `content_hash` / `hash_version` are not written for the rows of this run (not needed by any reader).
 - `needs_review` is visible by design; the queue (14,391) is for a person, mostly `near_duplicate`, `garbled_math`,
   `mcq_no_answer`, `short_text`, `diagram_text_no_image`.
+
+---
+
+## Stage 2 (23 Dec 2026): the semantic pass, the chain repair and the first gap filled
+
+**Semantic duplicates** (`scripts/qbank_semantic.py`). After the lexical pass, the 38,093 rows still visible were embedded and
+compared inside each chapter. Cosine ≥ 0.95 alone is not enough ("+ 80 - (- 150)" and "+ 80 + (+ 150)" are close in meaning
+space), so a pair is hidden only when the **numbers (in order), operators and signs, sub-part labels, question type,
+options and answer** also agree, a short text is also lexically almost identical, and the item a stem ends with is the same
+("... All in all" / "... All but" are two questions). Greedy star clustering: every hidden copy has a direct cosine ≥ 0.95
+with the row that is kept.
+
+- Local model (`BAAI/bge-small-en-v1.5`, fastembed, CPU, ~6 min for 38k rows) made the plan. The Gemini embedder
+  (`gemini-embedding-001`) is the independent check: its free tier allows 100 embed requests a minute, so embedding the
+  whole bank would take hours. On 40 pairs the local model hid, Gemini's cosine was ≥ 0.962 for **all 40** (median 0.996);
+  of 40 pairs just under the line, 16 were ≥ 0.95 for Gemini (kept visible: the safe side).
+- 875 rows were hidden as `semantic_95`; 247 rows lost their `near_duplicate` flag (clean / review).
+- Three rounds of reading random samples of the hidden pairs found five kinds of wrong merge (same digits other signs,
+  other sub-part, short fill-in with swapped roles, digits in another order, same stem with another item): each became a guard
+  above, and the sample was read again until it showed only formatting / OCR variants.
+
+**Chain repair.** A later pass can hide a row that earlier duplicates point at (447 did). `qbank_cleanup.py verify` found them
+and `qbank_cleanup.py heal --dump <fresh dump> --backup-dir <dir>` re-aimed each at the row that is finally kept.
+After it: **0** duplicates point at a hidden row, table-wide.
+
+**First gap filled** (`scripts/qbank_ingest_chapter.py`): the coverage audit's #1 gap, Class 10 Science *Carbon and its
+Compounds*, had no rows (no `ncert_questions`, no `ncert_chunks`). The extractor `02_extract_ncert_questions.py` works from
+chunks and its committed copy has merge-conflict markers, so the chapter PDF is read directly: Gemini 3.5 Flash with a JSON
+schema it must follow, every row validated, repeats removed, written to `docs/audit/ingest_class10_science_carbon.json`
+(read it before `--apply`). **41 questions**: 13 in-text, all 12 activities + the group activity, all 15 exercises (3 with
+options). The ids are 120279-120319; `quality_status` was set by the normal pass (37 clean, 4 needs_review). The only
+chapter PDF on the machine for a gap in the ranking was this one: the other missing chapters (Class 11 Biology, Class 11 / 12
+Economics, the new Class 9 Social Science books, 11-12 Business Studies and Geography) need their source PDFs.
+
+**State after stage 2** (23 Dec): 105,763 rows; **visible 43,615** = 37,259 textbook + 6,356 PYQ; hidden 61,985 duplicates +
+163 junk. Backups of every write are in `backend_new/qbank_backups/`.
+
+DeepSeek (the second key that was offered) answered 402 (no balance) and was not needed. Keys are never written to the
+repository: they are read from the environment (`GEMINI_EMBED_API_KEY`, `GEMINI_EXTRACT_API_KEY`, `DEEPSEEK_API_KEY`).

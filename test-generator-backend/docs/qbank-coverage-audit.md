@@ -1,6 +1,6 @@
 # Question bank coverage audit (generator plan, point 2)
 
-Built from the **visible** rows after the clean-up: 41,271 English questions (38,093 textbook, 3,178 CBSE PYQ) out of 105,722 stored. Syllabus: 2026-27 chapter lists (`cbse_syllabus`, `maths_syllabus`) for the classes they cover; other classes are judged at subject level.
+Built from the **visible** rows after the clean-up: 40,437 English questions (37,259 textbook, 3,178 CBSE PYQ) out of 105,763 stored. Syllabus: 2026-27 chapter lists (`cbse_syllabus`, `maths_syllabus`) for the classes they cover; other classes are judged at subject level.
 
 ## 1. Subjects with no coverage
 
@@ -33,44 +33,44 @@ Built from the **visible** rows after the clean-up: 41,271 English questions (38
 
 | class | subject | visible | textbook | PYQ | with options | hard | syllabus chapters | missing | thin |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| 6 | Mathematics | 1,400 | 1,400 | 0 | 33 | 114 | 0 | — | 0 | 0 |
-| 6 | Science | 1,043 | 1,043 | 0 | 36 | 67 | 0 | — | 0 | 0 |
-| 7 | Mathematics | 2,397 | 2,397 | 0 | 32 | 209 | 0 | — | 0 | 0 |
-| 9 | Mathematics | 1,598 | 1,598 | 0 | 2 | 257 | 0 | — | 0 | 2 |
-| 9 | Science | 1,856 | 1,856 | 0 | 91 | 187 | 786 | 12 | 0 | 0 |
-| 9 | English | 5,659 | 5,659 | 0 | 231 | 378 | 4,330 | 16 | 8 | 0 |
-| 9 | History | 178 | 178 | 0 | 0 | 34 | 178 | 4 | 4 | 0 |
-| 9 | Geography | 285 | 285 | 0 | 45 | 6 | 285 | 5 | 5 | 0 |
-| 9 | Political Science | 491 | 491 | 0 | 19 | 60 | 491 | 4 | 4 | 0 |
+| 6 | Mathematics | 1,362 | 1,362 | 0 | 31 | 108 | 0 | — | 0 | 0 |
+| 6 | Science | 1,027 | 1,027 | 0 | 34 | 64 | 0 | — | 0 | 0 |
+| 7 | Mathematics | 2,352 | 2,352 | 0 | 32 | 199 | 0 | — | 0 | 0 |
+| 9 | Mathematics | 1,581 | 1,581 | 0 | 2 | 251 | 0 | — | 0 | 2 |
+| 9 | Science | 1,834 | 1,834 | 0 | 88 | 186 | 776 | 12 | 0 | 0 |
+| 9 | English | 5,577 | 5,577 | 0 | 210 | 376 | 4,306 | 16 | 8 | 0 |
+| 9 | History | 174 | 174 | 0 | 0 | 32 | 174 | 4 | 4 | 0 |
+| 9 | Geography | 275 | 275 | 0 | 36 | 6 | 275 | 5 | 5 | 0 |
+| 9 | Political Science | 484 | 484 | 0 | 18 | 58 | 484 | 4 | 4 | 0 |
 | 9 | Economics | 214 | 214 | 0 | 0 | 4 | 214 | 5 | 5 | 0 |
-| 10 | Mathematics | 2,177 | 1,624 | 553 | 371 | 200 | 0 | 14 | 0 | 0 |
-| 10 | Science | 1,275 | 1,275 | 0 | 101 | 106 | 0 | 13 | 1 | 0 |
-| 10 | English | 4,122 | 4,122 | 0 | 4 | 320 | 3,617 | 28 | 0 | 20 |
-| 10 | History | 249 | 249 | 0 | 0 | 26 | 0 | 5 | 0 | 0 |
+| 10 | Mathematics | 2,066 | 1,513 | 553 | 343 | 190 | 0 | 14 | 0 | 0 |
+| 10 | Science | 1,280 | 1,280 | 0 | 100 | 105 | 0 | 13 | 0 | 0 |
+| 10 | English | 4,115 | 4,115 | 0 | 4 | 320 | 3,610 | 28 | 0 | 20 |
+| 10 | History | 247 | 247 | 0 | 0 | 26 | 0 | 5 | 0 | 0 |
 | 10 | Geography | 182 | 182 | 0 | 20 | 7 | 0 | 7 | 0 | 1 |
-| 10 | Political Science | 303 | 303 | 0 | 45 | 47 | 0 | 5 | 0 | 0 |
+| 10 | Political Science | 288 | 288 | 0 | 42 | 41 | 0 | 5 | 0 | 0 |
 | 10 | Economics | 283 | 283 | 0 | 41 | 22 | 0 | 5 | 0 | 0 |
-| 11 | Physics | 870 | 870 | 0 | 29 | 150 | 151 | 14 | 0 | 0 |
-| 11 | Chemistry | 749 | 749 | 0 | 55 | 132 | 0 | 9 | 0 | 0 |
-| 11 | Biology | 416 | 416 | 0 | 36 | 45 | 0 | 19 | 2 | 8 |
-| 11 | Mathematics | 1,825 | 1,825 | 0 | 1 | 237 | 0 | 14 | 0 | 0 |
-| 11 | Accountancy | 1,204 | 1,204 | 0 | 125 | 346 | 0 | 9 | 0 | 0 |
-| 11 | Economics | 859 | 859 | 0 | 83 | 134 | 464 | 12 | 5 | 0 |
+| 11 | Physics | 844 | 844 | 0 | 28 | 145 | 148 | 14 | 0 | 0 |
+| 11 | Chemistry | 730 | 730 | 0 | 54 | 130 | 0 | 9 | 0 | 0 |
+| 11 | Biology | 409 | 409 | 0 | 34 | 45 | 0 | 19 | 2 | 8 |
+| 11 | Mathematics | 1,752 | 1,752 | 0 | 1 | 231 | 0 | 14 | 0 | 0 |
+| 11 | Accountancy | 1,136 | 1,136 | 0 | 113 | 332 | 0 | 9 | 0 | 0 |
+| 11 | Economics | 833 | 833 | 0 | 83 | 129 | 455 | 12 | 5 | 0 |
 | 11 | History | 121 | 121 | 0 | 0 | 17 | 0 | 7 | 0 | 4 |
-| 11 | Political Science | 1,360 | 1,360 | 0 | 68 | 210 | 0 | 18 | 0 | 0 |
-| 12 | Physics | 1,295 | 612 | 683 | 330 | 176 | 78 | 14 | 0 | 4 |
-| 12 | Chemistry | 947 | 816 | 131 | 69 | 173 | 28 | 10 | 0 | 0 |
-| 12 | Biology | 1,118 | 357 | 761 | 367 | 51 | 0 | 13 | 0 | 4 |
-| 12 | Mathematics | 2,951 | 2,482 | 469 | 396 | 354 | 0 | 13 | 0 | 0 |
-| 12 | English | 413 | 413 | 0 | 6 | 33 | 0 | 19 | 0 | 9 |
-| 12 | Accountancy | 1,877 | 1,296 | 581 | 421 | 527 | 111 | 10 | 0 | 0 |
-| 12 | Economics | 302 | 302 | 0 | 0 | 56 | 182 | 14 | 8 | 3 |
-| 12 | History | 514 | 514 | 0 | 0 | 91 | 0 | 12 | 0 | 0 |
-| 12 | Political Science | 738 | 738 | 0 | 57 | 75 | 0 | 15 | 0 | 0 |
+| 11 | Political Science | 1,304 | 1,304 | 0 | 63 | 193 | 0 | 18 | 0 | 0 |
+| 12 | Physics | 1,287 | 604 | 683 | 326 | 173 | 77 | 14 | 0 | 4 |
+| 12 | Chemistry | 924 | 793 | 131 | 69 | 162 | 28 | 10 | 0 | 0 |
+| 12 | Biology | 1,116 | 355 | 761 | 367 | 50 | 0 | 13 | 0 | 4 |
+| 12 | Mathematics | 2,894 | 2,425 | 469 | 394 | 350 | 0 | 13 | 0 | 0 |
+| 12 | English | 412 | 412 | 0 | 6 | 32 | 0 | 19 | 0 | 9 |
+| 12 | Accountancy | 1,818 | 1,237 | 581 | 415 | 512 | 111 | 10 | 0 | 0 |
+| 12 | Economics | 300 | 300 | 0 | 0 | 56 | 181 | 14 | 8 | 3 |
+| 12 | History | 505 | 505 | 0 | 0 | 91 | 0 | 12 | 0 | 0 |
+| 12 | Political Science | 711 | 711 | 0 | 56 | 73 | 0 | 15 | 0 | 0 |
 
 ## 3. Chapter gaps
 
-417 syllabus chapters checked: **missing** 57, **thin** 55, **no_mcq** 212, **no_hard** 81, **no_case** 280.
+417 syllabus chapters checked: **missing** 56, **thin** 55, **no_mcq** 214, **no_hard** 83, **no_case** 281.
 
 Definitions: missing = no visible question · thin = under 20 textbook questions · no_mcq = under 5 with options · no_hard = under 3 tagged hard · no_case = no case-study question (classes 9-12).
 
@@ -108,7 +108,6 @@ Definitions: missing = no visible question · thin = under 20 textbook questions
 | 11 | English | The Tale of Melon City |
 | 11 | English | The Voice of the Rain |
 | 11 | English | We're Not Afraid to Die... if We Can All Be Together |
-| 10 | Science | Carbon and its Compounds |
 | 9 | Economics | Building Blocks in Economics: The Problem of Choice |
 | 9 | Economics | From Ideas to Startups |
 | 9 | Economics | Managing Your Personal Finances |
@@ -183,11 +182,11 @@ Definitions: missing = no visible question · thin = under 20 textbook questions
 
 ## 4. Question types and difficulty
 
-Visible rows by stored type: `exercise` 13,519, `intext` 9,047, `short_answer` 6,792, `example` 3,114, `activity` 2,810, `mcq` 2,467, `fillblank` 2,123, `long_answer` 757, `diagram` 311, `hots` 212, `case_study` 119.
+Visible rows by stored type: `exercise` 13,173, `intext` 8,888, `short_answer` 6,778, `example` 2,995, `activity` 2,746, `mcq` 2,403, `fillblank` 2,079, `long_answer` 757, `diagram` 293, `hots` 206, `case_study` 119.
 
-Choice questions (rows with options): **3,114** (7.5%). Explicit `short_answer` 6,792, `long_answer` 757, `case_study` 119 — most of the bank is textbook practice (`exercise`, `intext`, `example`, `activity`), which the builder shows as subjective questions.
+Choice questions (rows with options): **3,010** (7.4%). Explicit `short_answer` 6,778, `long_answer` 757, `case_study` 119 — most of the bank is textbook practice (`exercise`, `intext`, `example`, `activity`), which the builder shows as subjective questions.
 
-Difficulty tags: `medium` 25,627, `easy` 10,793, `hard` 4,851. The tag is assigned at ingestion, not measured; point 6 (recalibration from checker results) replaces it with real data.
+Difficulty tags: `medium` 25,202, `easy` 10,519, `hard` 4,716. The tag is assigned at ingestion, not measured; point 6 (recalibration from checker results) replaces it with real data.
 
 ## 5. Ingestion priority (what to load next)
 
@@ -195,46 +194,46 @@ Ranked for paying teachers: classes 9-12, Science / Maths / Social Science, then
 
 | # | class | subject | chapter | visible | gaps |
 |---:|---|---|---|---:|---|
-| 1 | 10 | Science | Carbon and its Compounds | 0 | missing |
-| 2 | 11 | Biology | Body Fluids and Circulation | 0 | missing |
-| 3 | 11 | Biology | Locomotion and Movement | 0 | missing |
-| 4 | 11 | Economics | Introduction (Microeconomics) | 0 | missing |
-| 5 | 11 | Economics | Market Equilibrium | 0 | missing |
-| 6 | 11 | Economics | Production and Costs | 0 | missing |
-| 7 | 11 | Economics | The Theory of the Firm under Perfect Competition | 0 | missing |
-| 8 | 11 | Economics | Theory of Consumer Behaviour | 0 | missing |
-| 9 | 12 | Economics | Comparative Development Experiences of India and its Neighbours | 0 | missing |
-| 10 | 12 | Economics | Employment: Growth, Informalisation and Other Issues | 0 | missing |
-| 11 | 12 | Economics | Environment and Sustainable Development | 0 | missing |
-| 12 | 12 | Economics | Human Capital Formation in India | 0 | missing |
-| 13 | 12 | Economics | Indian Economy (1950–1990) | 0 | missing |
-| 14 | 12 | Economics | Indian Economy on the Eve of Independence | 0 | missing |
-| 15 | 12 | Economics | Liberalisation, Privatisation and Globalisation: An Appraisal | 0 | missing |
-| 16 | 12 | Economics | Rural Development | 0 | missing |
-| 17 | 9 | Economics | Building Blocks in Economics: The Problem of Choice | 0 | missing |
-| 18 | 9 | Economics | From Ideas to Startups | 0 | missing |
-| 19 | 9 | Economics | Managing Your Personal Finances | 0 | missing |
-| 20 | 9 | Economics | The Price Puzzle: What Drives the Market | 0 | missing |
-| 21 | 9 | Economics | Understanding Social Science | 0 | missing |
-| 22 | 9 | Geography | Atmosphere and Climate | 0 | missing |
-| 23 | 9 | Geography | Life on Earth | 0 | missing |
-| 24 | 9 | Geography | Oceans and Life | 0 | missing |
-| 25 | 9 | Geography | Shaping of the Earth's Surface | 0 | missing |
-| 26 | 9 | Geography | Understanding Social Science | 0 | missing |
-| 27 | 9 | History | Early Humans and Beginning of Civilisation | 0 | missing |
-| 28 | 9 | History | Resistance and Resilience (1000-1700 CE) | 0 | missing |
-| 29 | 9 | History | State and Society up to 1000 CE | 0 | missing |
-| 30 | 9 | History | Understanding Social Science | 0 | missing |
-| 31 | 9 | Political Science | Democracy | 0 | missing |
-| 32 | 9 | Political Science | Elections | 0 | missing |
-| 33 | 9 | Political Science | Governance and Public Policy | 0 | missing |
-| 34 | 9 | Political Science | Understanding Social Science | 0 | missing |
-| 35 | 10 | Geography | Forest and Wildlife Resources | 12 | thin, no_mcq, no_hard, no_case |
-| 36 | 11 | Biology | Anatomy of Flowering Plants | 8 | thin, no_mcq, no_hard, no_case |
-| 37 | 11 | Biology | Biological Classification | 15 | thin, no_mcq, no_hard, no_case |
-| 38 | 11 | Biology | Breathing and Exchange of Gases | 17 | thin, no_mcq, no_hard, no_case |
-| 39 | 11 | Biology | Chemical Coordination and Integration | 9 | thin, no_mcq, no_hard, no_case |
-| 40 | 11 | Biology | Morphology of Flowering Plants | 11 | thin, no_mcq, no_hard, no_case |
+| 1 | 11 | Biology | Body Fluids and Circulation | 0 | missing |
+| 2 | 11 | Biology | Locomotion and Movement | 0 | missing |
+| 3 | 11 | Economics | Introduction (Microeconomics) | 0 | missing |
+| 4 | 11 | Economics | Market Equilibrium | 0 | missing |
+| 5 | 11 | Economics | Production and Costs | 0 | missing |
+| 6 | 11 | Economics | The Theory of the Firm under Perfect Competition | 0 | missing |
+| 7 | 11 | Economics | Theory of Consumer Behaviour | 0 | missing |
+| 8 | 12 | Economics | Comparative Development Experiences of India and its Neighbours | 0 | missing |
+| 9 | 12 | Economics | Employment: Growth, Informalisation and Other Issues | 0 | missing |
+| 10 | 12 | Economics | Environment and Sustainable Development | 0 | missing |
+| 11 | 12 | Economics | Human Capital Formation in India | 0 | missing |
+| 12 | 12 | Economics | Indian Economy (1950–1990) | 0 | missing |
+| 13 | 12 | Economics | Indian Economy on the Eve of Independence | 0 | missing |
+| 14 | 12 | Economics | Liberalisation, Privatisation and Globalisation: An Appraisal | 0 | missing |
+| 15 | 12 | Economics | Rural Development | 0 | missing |
+| 16 | 9 | Economics | Building Blocks in Economics: The Problem of Choice | 0 | missing |
+| 17 | 9 | Economics | From Ideas to Startups | 0 | missing |
+| 18 | 9 | Economics | Managing Your Personal Finances | 0 | missing |
+| 19 | 9 | Economics | The Price Puzzle: What Drives the Market | 0 | missing |
+| 20 | 9 | Economics | Understanding Social Science | 0 | missing |
+| 21 | 9 | Geography | Atmosphere and Climate | 0 | missing |
+| 22 | 9 | Geography | Life on Earth | 0 | missing |
+| 23 | 9 | Geography | Oceans and Life | 0 | missing |
+| 24 | 9 | Geography | Shaping of the Earth's Surface | 0 | missing |
+| 25 | 9 | Geography | Understanding Social Science | 0 | missing |
+| 26 | 9 | History | Early Humans and Beginning of Civilisation | 0 | missing |
+| 27 | 9 | History | Resistance and Resilience (1000-1700 CE) | 0 | missing |
+| 28 | 9 | History | State and Society up to 1000 CE | 0 | missing |
+| 29 | 9 | History | Understanding Social Science | 0 | missing |
+| 30 | 9 | Political Science | Democracy | 0 | missing |
+| 31 | 9 | Political Science | Elections | 0 | missing |
+| 32 | 9 | Political Science | Governance and Public Policy | 0 | missing |
+| 33 | 9 | Political Science | Understanding Social Science | 0 | missing |
+| 34 | 10 | Geography | Forest and Wildlife Resources | 12 | thin, no_mcq, no_hard, no_case |
+| 35 | 11 | Biology | Anatomy of Flowering Plants | 8 | thin, no_mcq, no_hard, no_case |
+| 36 | 11 | Biology | Biological Classification | 15 | thin, no_mcq, no_hard, no_case |
+| 37 | 11 | Biology | Breathing and Exchange of Gases | 17 | thin, no_mcq, no_hard, no_case |
+| 38 | 11 | Biology | Chemical Coordination and Integration | 9 | thin, no_mcq, no_hard, no_case |
+| 39 | 11 | Biology | Morphology of Flowering Plants | 11 | thin, no_mcq, no_hard, no_case |
+| 40 | 11 | Biology | Structural Organisation in Animals | 4 | thin, no_mcq, no_hard, no_case |
 
 ### Outside the textbook bank
 

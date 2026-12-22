@@ -604,6 +604,51 @@ def verify(plan_path: str, only: str | None = None) -> int:
     return 1 if mismatch or orphans else 0
 
 
+
+def heal(dump_path: str, backup_dir: str) -> int:
+    """Every `duplicate` must point at a row that is visible. A later pass can hide a row that earlier duplicates point
+    at; this re-aims each of them at the row that is finally kept (a chain is followed to its end). A pointer that
+    cannot be resolved (loop, junk, missing) makes the row visible again as needs_review."""
+    api = Rest()
+    rows = {x["id"]: x for x in json.load(open(dump_path, encoding="utf-8"))}
+    fixes: dict[int, tuple] = {}
+    for r in rows.values():
+        if r.get("quality_status") != "duplicate":
+            continue
+        t = rows.get(r.get("duplicate_of"))
+        if t is not None and t.get("quality_status") not in HIDDEN:
+            continue                                      # points at a visible row: fine
+        seen = {r["id"]}
+        while t is not None and t.get("quality_status") == "duplicate" and t["id"] not in seen:
+            seen.add(t["id"])
+            t = rows.get(t.get("duplicate_of"))
+        fixes[r["id"]] = ("point", t["id"]) if t is not None and t.get("quality_status") not in HIDDEN else ("visible", None)
+    print(f"{len(fixes):,} duplicates point at a hidden row: "
+          f"{sum(v[0] == 'point' for v in fixes.values()):,} re-aimed, {sum(v[0] == 'visible' for v in fixes.values()):,} made visible")
+    if not fixes:
+        return 0
+    os.makedirs(backup_dir, exist_ok=True)
+    backup = os.path.join(backup_dir, f"qbank_backup_heal_{time.strftime('%Y%m%d-%H%M%S')}.json")
+    keep = ("id", "quality_status", "duplicate_of", "quality_flags", "content_hash", "hash_version", "question_text", "answer", "options", "figure_ref")
+    with open(backup, "w", encoding="utf-8") as f:
+        json.dump([{k: rows[i].get(k) for k in keep} for i in fixes], f, ensure_ascii=False)
+    groups: dict = collections.defaultdict(list)
+    for i, (kind, target) in fixes.items():
+        if kind == "point":
+            groups[("duplicate", target, json.dumps(rows[i].get("quality_flags") or {}, sort_keys=True))].append(i)
+        else:
+            flags = dict(rows[i].get("quality_flags") or {})
+            flags["flags"] = sorted(set(flags.get("flags") or []) | {"duplicate_target_hidden"})
+            groups[("needs_review", None, json.dumps(flags, sort_keys=True))].append(i)
+    tasks = []
+    for (status_, dup_of, flags_json), ids in groups.items():
+        body = {"quality_status": status_, "duplicate_of": dup_of, "quality_flags": json.loads(flags_json)}
+        tasks += [(body, part) for part in _chunks(ids, 150)]
+    patch_many(api, tasks, label="rows healed")
+    print(f"healed; backup {backup}")
+    return 0
+
+
 def rollback(backup_path: str) -> int:
     api = Rest()
     rows = json.load(open(backup_path, encoding="utf-8"))
@@ -627,6 +672,7 @@ def main() -> int:
     a = sub.add_parser("apply"); a.add_argument("--plan", required=True); a.add_argument("--dump", required=True); a.add_argument("--backup-dir", required=True); a.add_argument("--only")
     r = sub.add_parser("rollback"); r.add_argument("--backup", required=True)
     v = sub.add_parser("verify"); v.add_argument("--plan", required=True); v.add_argument("--only")
+    h = sub.add_parser("heal"); h.add_argument("--dump", required=True); h.add_argument("--backup-dir", required=True)
     args = ap.parse_args()
     if args.cmd == "fetch":
         return fetch(args.out)
@@ -636,6 +682,8 @@ def main() -> int:
         return apply_plan(args.plan, args.dump, args.backup_dir, args.only)
     if args.cmd == "verify":
         return verify(args.plan, args.only)
+    if args.cmd == "heal":
+        return heal(args.dump, args.backup_dir)
     return rollback(args.backup)
 
 
