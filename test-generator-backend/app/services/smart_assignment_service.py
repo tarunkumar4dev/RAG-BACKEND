@@ -1617,12 +1617,23 @@ def _score_leaf(leaf: dict, ans: Optional[dict], answer_type: str, scheme_source
                 mcq_override = True
 
     points_out, awarded = [], 0.0
+    blank_but_graded = False        # model said "not attempted" yet graded a point as fully met
     for p in leaf["points"]:
         v = verdicts.get(p["id"], {})
         verdict = str(v.get("verdict") or "none").lower()
         if verdict not in VERDICT_FACTOR:
             verdict = "none"
-        if mcq_override:
+        if not attempted:
+            # A blank answer earns nothing, whatever the model said about the points. Without this
+            # the "never lose marks to rounding" line below would hand a full point back.
+            if verdict == "full":
+                blank_but_graded = True
+            verdict = "none"
+        elif mcq_override:
+            verdict = "full"
+        elif not binary and verdict == "mostly" and leaf["marks"] <= 1.0:
+            # Benefit of doubt on 1-mark sub-parts: "mostly correct" earns full marks,
+            # matching CBSE examiner practice.
             verdict = "full"
         elif binary and verdict != "full":
             verdict = "none"
@@ -1655,6 +1666,8 @@ def _score_leaf(leaf: dict, ans: Optional[dict], answer_type: str, scheme_source
         review_reasons.append("Answer not found on the sheet — please check")
     elif confidence == "low":
         review_reasons.append("Low confidence")
+    if blank_but_graded:
+        review_reasons.append("Marked not attempted but a point was graded full — check this answer")
     if legibility:
         review_reasons.append("Handwriting hard to read")
     if any(pt["borderline"] for pt in points_out):

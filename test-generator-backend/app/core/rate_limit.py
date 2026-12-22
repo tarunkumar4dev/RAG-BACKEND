@@ -67,11 +67,32 @@ ROUTE_LIMITS = {
     # payments
     "POST /api/v1/payment/create-order": 10,
     "POST /api/v1/payment/verify-payment": 20,
-    # public, read-heavy (NCERT browser) — per IP
-    "GET /api/v1/test-generator/ncert-questions": 1200,
-    "GET /api/v1/test-generator/ncert-question-stats": 1200,
-    "GET /api/v1/test-generator/chapters": 1200,
-    "GET /api/v1/test-generator/templates": 1200,
+    # NCERT library browser — tightened against bulk scraping (teacher Test Builder still has ample room)
+    "GET /api/v1/test-generator/ncert-questions": 120,
+    "GET /api/v1/test-generator/ncert-questions/by-ids": 60,
+    "GET /api/v1/test-generator/ncert-question-stats": 180,
+    "GET /api/v1/test-generator/chapters": 600,
+    "GET /api/v1/test-generator/templates": 600,
+    # Student practice engine — per authenticated user anti-scraping & integrity quotas
+    "GET /api/v1/practice/metadata": 300,
+    "GET /api/v1/practice/stats": 60,
+    "POST /api/v1/practice/sessions": 30,
+    "GET /api/v1/practice/sessions/{session_id}/questions": 60,
+    "POST /api/v1/practice/sessions/{session_id}/submit": 60,
+    "POST /api/v1/practice/sessions/{session_id}/reveal": 30,
+    "POST /api/v1/practice/sessions/{session_id}/skip": 60,
+    "PATCH /api/v1/practice/sessions/{session_id}/cursor": 120,
+    "GET /api/v1/practice/bookmarks": 60,
+    "POST /api/v1/practice/bookmarks/toggle": 60,
+    "GET /api/v1/practice/history": 60,
+    "GET /api/v1/practice/summary": 60,
+    "GET /api/v1/practice/streak": 30,
+    "POST /api/v1/practice/issues": 15,
+    # User profile & avatar management
+    "GET /api/v1/profile/me": 60,
+    "PATCH /api/v1/profile/me": 20,
+    "POST /api/v1/profile/avatar": 10,
+    "DELETE /api/v1/profile/avatar": 10,
     # students taking a contest / quiz, often a whole class behind one school IP.
     # No identity yet (join / fetch / results): per IP, high.
     "GET /api/v1/contests/{short_code}/info": 1200,

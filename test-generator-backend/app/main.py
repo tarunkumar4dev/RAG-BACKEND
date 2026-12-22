@@ -1,8 +1,10 @@
 """
 A4AI Test Generator Backend — FastAPI (Security Hardened)
 """
+import re
 import threading
 import time
+import uuid
 import logging
 from collections import defaultdict
 
@@ -20,6 +22,8 @@ from app.api.v1.endpoints.modules import router as module_router
 from app.api.v1.endpoints.whatsapp import router as whatsapp_router
 from app.api.v1.endpoints.chat import router as chat_router
 from app.api.v1.endpoints.syllabus import router as syllabus_router
+from app.api.v1.endpoints.practice import router as practice_router
+from app.api.v1.endpoints.profile import router as profile_router
 from app.core.config import settings
 from app.core import api_errors, rate_limit
 from app.routers.smart_assignment_router import router as smart_assignment_router
@@ -201,9 +205,16 @@ async def security_headers_middleware(request: Request, call_next):
 
 # ── Request Logging Middleware ──────────────────────────────────────────
 
+_CID_RE = re.compile(r"^[A-Za-z0-9._-]{8,64}$")
+
+
 @app.middleware("http")
 async def log_requests_middleware(request: Request, call_next):
-    """Log every request with timing."""
+    """Attach correlation ID and log request timing without tokens or PII."""
+    inbound_cid = request.headers.get("x-correlation-id", "").strip()
+    cid = inbound_cid if _CID_RE.match(inbound_cid) else str(uuid.uuid4())
+    request.state.correlation_id = cid
+
     start = time.time()
     response = await call_next(request)
     elapsed = round((time.time() - start) * 1000, 1)
@@ -217,10 +228,11 @@ async def log_requests_middleware(request: Request, call_next):
         )
         logger.info(
             f"{request.method} {request.url.path} → {response.status_code} "
-            f"({elapsed}ms) [IP: {client_ip}]"
+            f"({elapsed}ms) [cid:{cid}] [IP: {client_ip}]"
         )
 
     response.headers["X-Process-Time-Ms"] = str(elapsed)
+    response.headers["X-Correlation-ID"] = cid
     return response
 
 
@@ -247,6 +259,8 @@ async def global_exception_handler(request: Request, exc: Exception):
 app.include_router(test_router, prefix="/api/v1")
 app.include_router(syllabus_router, prefix="/api/v1")
 app.include_router(syllabus_router)  # Direct /syllabus/maths route alongside /api/v1/syllabus/maths
+app.include_router(practice_router, prefix="/api/v1")
+app.include_router(profile_router, prefix="/api/v1")
 app.include_router(contest_import_router, prefix="/api/v1")   # before contest_router: /contests/import-pdf
 app.include_router(contest_router, prefix="/api/v1")
 app.include_router(payment_router, prefix="/api/v1")

@@ -204,3 +204,105 @@ def test_mcq_correct_option_in_rubric_prompt():
     assert prompt_rubric[0]["correct_option"] == "b"
     assert prompt_rubric[1]["subparts"][0]["correct_option"] == "c"
     assert "correct_option" not in prompt_rubric[1]["subparts"][1]
+
+
+# ── Benefit of doubt on 1-mark sub-parts ──
+# "mostly" scored 0.75, which _half_floor rounded down to 0.5 — and to 0.0 when a 1-mark
+# leaf was split into two 0.5 points. CBSE examiners give the mark; so do we now.
+
+def _leaf(marks, points=None):
+    return {"q_no": "1", "marks": marks,
+            "points": points or [{"id": "1.1", "text": "", "expected": "x", "marks": marks}]}
+
+
+def _mostly(leaf, atype="short"):
+    ans = {"attempted": True, "confidence": "high",
+           "points": [{"id": p["id"], "verdict": "mostly", "evidence": "x"} for p in leaf["points"]]}
+    return svc._score_leaf(leaf, ans, atype, "key")
+
+
+def test_one_mark_mostly_earns_the_full_mark():
+    r = _mostly(_leaf(1))
+    assert r["marks_awarded"] == 1.0
+    assert r["points"][0]["verdict"] == "full"
+
+
+def test_one_mark_split_into_halves_is_no_longer_zero():
+    """0.5 * 0.75 = 0.375 floored to the 0.5 grid used to award nothing at all."""
+    leaf = _leaf(1, [{"id": "1.1", "text": "", "expected": "x", "marks": 0.5},
+                     {"id": "1.2", "text": "", "expected": "y", "marks": 0.5}])
+    assert _mostly(leaf)["marks_awarded"] == 1.0
+
+
+def test_more_than_one_mark_keeps_the_0_75_factor():
+    assert _mostly(_leaf(2))["marks_awarded"] == 1.5
+    assert _mostly(_leaf(3))["marks_awarded"] == 2.0
+    assert _mostly(_leaf(2))["points"][0]["verdict"] == "mostly"
+
+
+def test_binary_types_still_allow_only_full_or_none():
+    for atype in ("mcq", "one_word"):
+        r = _mostly(_leaf(1), atype)
+        assert r["marks_awarded"] == 0.0, atype
+        assert r["points"][0]["verdict"] == "none", atype
+
+
+def test_other_verdicts_on_a_one_mark_part_are_unchanged():
+    def score(verdict):
+        ans = {"attempted": True, "confidence": "high",
+               "points": [{"id": "1.1", "verdict": verdict, "evidence": "x"}]}
+        return svc._score_leaf(_leaf(1), ans, "short", "key")["marks_awarded"]
+    assert score("full") == 1.0
+    assert score("partial") == 0.5
+    assert score("none") == 0.0
+
+
+def test_an_unattempted_one_mark_part_scores_nothing():
+    ans = {"attempted": False, "confidence": "high",
+           "points": [{"id": "1.1", "verdict": "mostly", "evidence": ""}]}
+    r = svc._score_leaf(_leaf(1), ans, "short", "key")
+    assert r["marks_awarded"] == 0.0 and r["not_attempted"]
+
+
+# ── A blank answer never earns marks ──
+# "if verdict == 'full': got = p['marks']" ignored the attempted flag, so a model answer of
+# attempted:false carrying any point verdict of "full" paid out full marks on a blank answer.
+
+_BLANK_GRADED = "Marked not attempted but a point was graded full — check this answer"
+
+
+def _score(leaf, verdict, attempted, atype="short", student_answer=""):
+    ans = {"attempted": attempted, "confidence": "high", "student_answer": student_answer,
+           "points": [{"id": p["id"], "verdict": verdict, "evidence": ""} for p in leaf["points"]]}
+    return svc._score_leaf(leaf, ans, atype, "key")
+
+
+def test_not_attempted_with_a_full_verdict_scores_zero_and_asks_for_review():
+    r = _score(_leaf(3), "full", attempted=False)
+    assert r["marks_awarded"] == 0.0
+    assert r["not_attempted"]
+    assert r["points"][0]["verdict"] == "none"
+    assert r["needs_review"] and _BLANK_GRADED in r["review_reasons"]
+
+
+def test_attempted_with_a_full_verdict_is_unchanged():
+    r = _score(_leaf(3), "full", attempted=True)
+    assert r["marks_awarded"] == 3.0
+    assert r["points"][0]["verdict"] == "full"
+    assert _BLANK_GRADED not in r["review_reasons"]
+
+
+def test_mcq_safety_net_still_works_on_an_attempted_answer():
+    """Right option chosen but graded "none" — the override pays, and only when attempted."""
+    leaf = {"q_no": "1", "marks": 1, "correct_option": "b",
+            "points": [{"id": "1.1", "text": "", "expected": "(b) seven", "marks": 1}]}
+    hit = _score(leaf, "none", attempted=True, atype="mcq", student_answer="(b)")
+    assert hit["marks_awarded"] == 1.0 and hit["points"][0]["verdict"] == "full"
+    blank = _score(leaf, "full", attempted=False, atype="mcq", student_answer="(b)")
+    assert blank["marks_awarded"] == 0.0 and blank["points"][0]["verdict"] == "none"
+
+
+def test_not_attempted_with_no_graded_point_adds_no_review_reason():
+    r = _score(_leaf(2), "none", attempted=False)
+    assert r["marks_awarded"] == 0.0 and r["not_attempted"]
+    assert _BLANK_GRADED not in r["review_reasons"]
