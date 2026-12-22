@@ -101,7 +101,10 @@ def test_map_limit_reached_403():
 def test_map_duplicate_409_and_busy_503():
     assert RP._map_response(_Resp(409, {})) ["status"] == "duplicate"
     assert RP._map_response(_Resp(503, {})) ["status"] == "busy"
-    assert RP._map_response(_Resp(500, {})) ["status"] == "error"
+    assert RP._map_response(_Resp(500, {})) ["status"] == "backend_error"
+    assert RP._map_response(_Resp(500, {})).get("retryable") is True
+    assert RP._map_response(_Resp(502, {})) ["status"] == "backend_error"
+    assert RP._map_response(_Resp(404, {})) ["status"] == "chapter_not_found"
 
 
 def test_generate_blocked_when_not_configured_or_disabled():
@@ -132,3 +135,42 @@ def test_generate_posts_with_jwt_and_idempotency(monkeypatch):
     assert captured["headers"]["Authorization"] == "Bearer THEJWT"
     assert captured["headers"]["Idempotency-Key"] == RP.idempotency_key("sess", "draft")
     assert captured["body"]["cbsePattern"] is True
+
+
+def test_generate_retries_once_on_500(monkeypatch):
+    """A transient 500 is retried once; if the retry succeeds, we get ok."""
+    attempts = []
+
+    class _Client:
+        def __init__(self, *a, **k): pass
+        def __enter__(self): return self
+        def __exit__(self, *a): return False
+        def post(self, url, headers=None, json=None):
+            attempts.append(1)
+            if len(attempts) == 1:
+                return _Resp(500, {"detail": "Generation failed."})
+            return _Resp(200, {"ok": True, "testId": "T1", "examTitle": "t", "totalMarks": 10,
+                               "totalQuestions": 5, "questions": [], "meta": {}})
+
+    import httpx
+    monkeypatch.setattr(httpx, "Client", _Client)
+    monkeypatch.setattr(RP, "GEN_RETRY_DELAY_S", 0.0)
+    out = RP.generate("jwt", BP, "s", "d", env={"AGENT_TESTGEN_URL": "https://h"})
+    assert out["status"] == "ok"
+    assert len(attempts) == 2
+
+
+def test_generate_retries_exhausted_returns_error(monkeypatch):
+    """When both attempts fail, the last error is returned."""
+    class _Client:
+        def __init__(self, *a, **k): pass
+        def __enter__(self): return self
+        def __exit__(self, *a): return False
+        def post(self, url, headers=None, json=None):
+            return _Resp(500, {"detail": "oops"})
+
+    import httpx
+    monkeypatch.setattr(httpx, "Client", _Client)
+    monkeypatch.setattr(RP, "GEN_RETRY_DELAY_S", 0.0)
+    out = RP.generate("jwt", BP, "s", "d", env={"AGENT_TESTGEN_URL": "https://h"})
+    assert out["status"] == "backend_error"

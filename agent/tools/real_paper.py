@@ -151,6 +151,10 @@ def _headers(jwt: str, idem: str) -> dict:
     return {"Authorization": f"Bearer {jwt}", "Idempotency-Key": idem, "Content-Type": "application/json"}
 
 
+GEN_RETRIES = 1  # one automatic retry on transient backend errors (500/502/503/connection)
+GEN_RETRY_DELAY_S = 2.0
+
+
 def generate(jwt: Optional[str], bp: dict, session_id: str, draft_id: str,
              custom_instructions: Optional[str] = None, env=os.environ) -> dict:
     """Call the real generator as the teacher. Returns a status dict the agent turns into events:
@@ -176,15 +180,35 @@ def generate(jwt: Optional[str], bp: dict, session_id: str, draft_id: str,
                 "message": "Koi chapter nahi mila. Kaun se chapter ka test banana hai?"}
 
     import httpx
+    import time as _time
     idem = idempotency_key(session_id, draft_id)
-    try:
-        with httpx.Client(timeout=httpx.Timeout(GEN_TIMEOUT_S, connect=5.0)) as c:
-            r = c.post(root + GEN_PATH, headers=_headers(jwt, idem), json=body)
-    except Exception as e:  # noqa: BLE001  network / timeout
-        logger.warning("paper gen HTTP error: %s", type(e).__name__)
-        return {"status": "busy", "message": "Paper abhi ban nahi paaya (connection). Thodi der baad try karein."}
+    url = root + GEN_PATH
+    logger.info("paper gen POST %s subject=%s class=%s chapters=%d",
+                url, bp.get("subject"), bp.get("class_grade"), len(bp.get("chapters", [])))
 
-    return _map_response(r)
+    last_result = None
+    for attempt in range(1 + GEN_RETRIES):
+        try:
+            with httpx.Client(timeout=httpx.Timeout(GEN_TIMEOUT_S, connect=5.0)) as c:
+                r = c.post(url, headers=_headers(jwt, idem), json=body)
+        except Exception as e:  # noqa: BLE001  network / timeout
+            logger.warning("paper gen HTTP error (attempt %d): %s", attempt, type(e).__name__)
+            last_result = {"status": "busy",
+                           "message": f"Backend se connection nahi ho paaya ({type(e).__name__}). Thodi der baad try karein."}
+            if attempt < GEN_RETRIES:
+                _time.sleep(GEN_RETRY_DELAY_S)
+                continue
+            return last_result
+
+        result = _map_response(r)
+        if result["status"] in ("backend_error", "busy") and attempt < GEN_RETRIES:
+            logger.info("paper gen retrying after %s (attempt %d)", result["status"], attempt)
+            _time.sleep(GEN_RETRY_DELAY_S)
+            last_result = result
+            continue
+        return result
+
+    return last_result or {"status": "error", "message": "Paper ban nahi paaya."}
 
 
 def _map_response(r) -> dict:
@@ -227,10 +251,20 @@ def _map_response(r) -> dict:
     if code in (401,):
         return {"status": "unauthenticated", "message": "Login dobara karein."}
 
+    if code == 404:
+        return {"status": "chapter_not_found", "suggestions": [],
+                "message": "Is chapter ka content available nahi hai. Doosra chapter try karein."}
+
+    if code in (500, 502):
+        detail_str = detail if isinstance(detail, str) else ""
+        logger.error("paper gen backend error %s: %s", code, detail_str[:200])
+        return {"status": "backend_error", "retryable": True,
+                "message": "Generator backend mein error aaya. Thodi der baad dobara try karein."}
+
     if code == 503:
         return {"status": "busy", "message": "AI abhi busy hai. Thodi der baad dobara try karein."}
 
-    logger.warning("paper gen unexpected status %s", code)
+    logger.error("paper gen unexpected status %s body=%s", code, str(data)[:300])
     return {"status": "error", "message": "Paper ban nahi paaya. Thodi der baad try karein."}
 
 
@@ -242,12 +276,18 @@ def list_chapters(subject: str, class_grade, env=os.environ) -> dict:
         return {"status": "not_configured", "chapters": []}
     import httpx
     cls = re.sub(r"\D", "", str(class_grade)) or str(class_grade)
+    url = root + CHAPTERS_PATH
     try:
         with httpx.Client(timeout=httpx.Timeout(CHAPTERS_TIMEOUT_S, connect=5.0)) as c:
-            r = c.get(root + CHAPTERS_PATH, params={"subject": subject, "class_grade": cls})
-        data = r.json() if r.status_code == 200 else {}
+            r = c.get(url, params={"subject": subject, "class_grade": cls})
+        if r.status_code != 200:
+            logger.warning("list_chapters %s returned %s", url, r.status_code)
+            return {"status": "error", "chapters": []}
+        data = r.json()
     except Exception as e:  # noqa: BLE001
-        logger.warning("list_chapters HTTP error: %s", type(e).__name__)
+        logger.warning("list_chapters %s HTTP error: %s", url, type(e).__name__)
         return {"status": "error", "chapters": []}
     chapters = (data or {}).get("chapters") or []
+    if not chapters:
+        logger.info("list_chapters %s returned 0 chapters for %s class %s (ok=%s)", url, subject, cls, data.get("ok"))
     return {"status": "ok", "subject": subject, "class_grade": cls, "chapters": chapters[:60]}
