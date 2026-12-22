@@ -262,3 +262,47 @@ def test_an_unattempted_one_mark_part_scores_nothing():
            "points": [{"id": "1.1", "verdict": "mostly", "evidence": ""}]}
     r = svc._score_leaf(_leaf(1), ans, "short", "key")
     assert r["marks_awarded"] == 0.0 and r["not_attempted"]
+
+
+# ── A blank answer never earns marks ──
+# "if verdict == 'full': got = p['marks']" ignored the attempted flag, so a model answer of
+# attempted:false carrying any point verdict of "full" paid out full marks on a blank answer.
+
+_BLANK_GRADED = "Marked not attempted but a point was graded full — check this answer"
+
+
+def _score(leaf, verdict, attempted, atype="short", student_answer=""):
+    ans = {"attempted": attempted, "confidence": "high", "student_answer": student_answer,
+           "points": [{"id": p["id"], "verdict": verdict, "evidence": ""} for p in leaf["points"]]}
+    return svc._score_leaf(leaf, ans, atype, "key")
+
+
+def test_not_attempted_with_a_full_verdict_scores_zero_and_asks_for_review():
+    r = _score(_leaf(3), "full", attempted=False)
+    assert r["marks_awarded"] == 0.0
+    assert r["not_attempted"]
+    assert r["points"][0]["verdict"] == "none"
+    assert r["needs_review"] and _BLANK_GRADED in r["review_reasons"]
+
+
+def test_attempted_with_a_full_verdict_is_unchanged():
+    r = _score(_leaf(3), "full", attempted=True)
+    assert r["marks_awarded"] == 3.0
+    assert r["points"][0]["verdict"] == "full"
+    assert _BLANK_GRADED not in r["review_reasons"]
+
+
+def test_mcq_safety_net_still_works_on_an_attempted_answer():
+    """Right option chosen but graded "none" — the override pays, and only when attempted."""
+    leaf = {"q_no": "1", "marks": 1, "correct_option": "b",
+            "points": [{"id": "1.1", "text": "", "expected": "(b) seven", "marks": 1}]}
+    hit = _score(leaf, "none", attempted=True, atype="mcq", student_answer="(b)")
+    assert hit["marks_awarded"] == 1.0 and hit["points"][0]["verdict"] == "full"
+    blank = _score(leaf, "full", attempted=False, atype="mcq", student_answer="(b)")
+    assert blank["marks_awarded"] == 0.0 and blank["points"][0]["verdict"] == "none"
+
+
+def test_not_attempted_with_no_graded_point_adds_no_review_reason():
+    r = _score(_leaf(2), "none", attempted=False)
+    assert r["marks_awarded"] == 0.0 and r["not_attempted"]
+    assert _BLANK_GRADED not in r["review_reasons"]
