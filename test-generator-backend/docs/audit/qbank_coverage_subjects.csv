@@ -1,0 +1,55 @@
+class,subject,usable,textbook,pyq,mcq,hard,outside_syllabus,chapters_known,chapters_missing,chapters_thin,priority
+6,Mathematics,1400,1400,0,33,114,0,,0,0,False
+6,Science,1043,1043,0,36,67,0,,0,0,False
+6,English,0,0,0,0,0,0,,,,False
+6,History,0,0,0,0,0,0,,,,False
+6,Geography,0,0,0,0,0,0,,,,False
+6,Political Science,0,0,0,0,0,0,,,,False
+7,Mathematics,2397,2397,0,32,209,0,,0,0,False
+7,Science,0,0,0,0,0,0,,,,False
+7,English,0,0,0,0,0,0,,,,False
+7,History,0,0,0,0,0,0,,,,False
+7,Geography,0,0,0,0,0,0,,,,False
+7,Political Science,0,0,0,0,0,0,,,,False
+8,Mathematics,0,0,0,0,0,0,,,,False
+8,Science,0,0,0,0,0,0,,,,False
+8,English,0,0,0,0,0,0,,,,False
+8,History,0,0,0,0,0,0,,,,False
+8,Geography,0,0,0,0,0,0,,,,False
+8,Political Science,0,0,0,0,0,0,,,,False
+9,Mathematics,1598,1598,0,2,257,0,,0,2,True
+9,Science,1856,1856,0,91,187,786,12,0,0,True
+9,English,5659,5659,0,231,378,4330,16,8,0,False
+9,History,178,178,0,0,34,178,4,4,0,True
+9,Geography,285,285,0,45,6,285,5,5,0,True
+9,Political Science,491,491,0,19,60,491,4,4,0,True
+9,Economics,214,214,0,0,4,214,5,5,0,True
+10,Mathematics,2177,1624,553,371,200,0,14,0,0,True
+10,Science,1275,1275,0,101,106,0,13,1,0,True
+10,English,4122,4122,0,4,320,3617,28,0,20,False
+10,History,249,249,0,0,26,0,5,0,0,True
+10,Geography,182,182,0,20,7,0,7,0,1,True
+10,Political Science,303,303,0,45,47,0,5,0,0,True
+10,Economics,283,283,0,41,22,0,5,0,0,True
+11,Physics,870,870,0,29,150,151,14,0,0,True
+11,Chemistry,749,749,0,55,132,0,9,0,0,True
+11,Biology,416,416,0,36,45,0,19,2,8,True
+11,Mathematics,1825,1825,0,1,237,0,14,0,0,True
+11,English,0,0,0,0,0,0,15,15,0,False
+11,Accountancy,1204,1204,0,125,346,0,9,0,0,False
+11,Business Studies,0,0,0,0,0,0,,,,False
+11,Economics,859,859,0,83,134,464,12,5,0,True
+11,History,121,121,0,0,17,0,7,0,4,True
+11,Geography,0,0,0,0,0,0,,,,True
+11,Political Science,1360,1360,0,68,210,0,18,0,0,True
+12,Physics,1295,612,683,330,176,78,14,0,4,True
+12,Chemistry,947,816,131,69,173,28,10,0,0,True
+12,Biology,1118,357,761,367,51,0,13,0,4,True
+12,Mathematics,2951,2482,469,396,354,0,13,0,0,True
+12,English,413,413,0,6,33,0,19,0,9,False
+12,Accountancy,1877,1296,581,421,527,111,10,0,0,False
+12,Business Studies,0,0,0,0,0,0,,,,False
+12,Economics,302,302,0,0,56,182,14,8,3,True
+12,History,514,514,0,0,91,0,12,0,0,True
+12,Geography,0,0,0,0,0,0,,,,True
+12,Political Science,738,738,0,57,75,0,15,0,0,True

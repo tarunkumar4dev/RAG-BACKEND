@@ -1,0 +1,539 @@
+class,subject,chapter,in_syllabus,visible,textbook,pyq,with_options,short_answer,long_answer,case_study,easy,medium,hard,gaps
+6,Mathematics,DATA HANDLING AND PRESENTATION,,117,117,0,0,0,0,0,50,60,7,no_mcq
+6,Mathematics,Fractions,,151,151,0,0,0,0,0,81,63,7,no_mcq
+6,Mathematics,Lines and angLes,,130,130,0,0,0,0,0,52,66,12,no_mcq
+6,Mathematics,NUMBER PLAY,,161,161,0,6,0,0,0,49,89,23,
+6,Mathematics,PATTERNS IN MATHEMATICS,,33,33,0,0,0,0,0,7,23,3,no_mcq
+6,Mathematics,PERIMETER AND AREA,,132,132,0,3,0,0,0,25,86,21,no_mcq
+6,Mathematics,PLAYING WITH CONSTRUCTIONS,,100,100,0,1,0,0,0,31,65,4,no_mcq
+6,Mathematics,PRIME TIME,,224,224,0,23,0,0,0,91,116,17,
+6,Mathematics,SYMMETRY,,100,100,0,0,0,0,0,35,60,5,no_mcq
+6,Mathematics,THE OTHER SIDE OF ZERO,,252,252,0,0,0,0,0,183,54,15,no_mcq
+6,Science,A Journey through States of Water,,145,145,0,5,0,0,0,62,71,12,
+6,Science,Beyond Earth,,44,44,0,6,0,0,0,31,12,1,no_hard
+6,Science,Diversity in the Living World,,67,67,0,0,0,0,0,19,46,2,no_mcq;no_hard
+6,Science,Exploring Magnets,,81,81,0,2,0,0,0,41,37,3,no_mcq
+6,Science,Living Creatures Exploring their Characteristics,,126,126,0,0,0,0,0,21,94,11,no_mcq
+6,Science,Materials Around Us,,96,96,0,2,0,0,0,32,53,11,no_mcq
+6,Science,Measurement of Length and Motion,,77,77,0,2,0,0,0,38,34,5,no_mcq
+6,Science,Methods of Separation in Everyday Life,,79,79,0,6,0,0,0,42,33,4,
+6,Science,Mindful Eating A Path to a Healthy Body,,106,106,0,0,0,0,0,48,53,5,no_mcq
+6,Science,Nature’s Treasures,,100,100,0,4,0,0,0,49,45,6,no_mcq
+6,Science,Temperature and its Measurement,,88,88,0,9,0,0,0,46,35,7,
+6,Science,The Wonderful World of Science,,34,34,0,0,0,0,0,14,20,0,no_mcq;no_hard
+7,Mathematics,A PEEK BEYOND THE POINT,,273,273,0,2,0,0,0,102,159,12,no_mcq
+7,Mathematics,A TALE OF THREE INTERSECTING LINES,,150,150,0,0,0,0,0,29,113,8,no_mcq
+7,Mathematics,ANOTHER PEEK BEYOND THE POINT,,144,144,0,3,0,0,0,55,78,11,no_mcq
+7,Mathematics,ARITHMETIC EXPRESSIONS,,137,137,0,2,0,0,0,50,80,7,no_mcq
+7,Mathematics,CONNECTING THE DOTS...,,187,187,0,5,0,0,0,42,120,25,
+7,Mathematics,CONSTRUCTIONS AND TILINGS,,110,110,0,0,0,0,0,14,83,13,no_mcq
+7,Mathematics,EXPRESSIONS USING LETTER NUMBERS,,223,223,0,8,0,0,0,75,131,17,
+7,Mathematics,FINDING COMMON GROUND,,181,181,0,4,0,0,0,38,119,24,no_mcq
+7,Mathematics,FINDING THE UNKNOWN,,137,137,0,0,0,0,0,45,84,8,no_mcq
+7,Mathematics,GEOMETRIC TWINS,,109,109,0,0,0,0,0,19,78,12,no_mcq
+7,Mathematics,LARGE NUMBERS AROUND US,,228,228,0,0,0,0,0,74,124,30,no_mcq
+7,Mathematics,NUMBER PLAY,,90,90,0,1,0,0,0,26,58,6,no_mcq
+7,Mathematics,OPERATIONS WITH INTEGERS,,193,193,0,0,0,0,0,73,105,15,no_mcq
+7,Mathematics,PARALLEL AND INTERSECTING LINES,,96,96,0,0,0,0,0,39,52,5,no_mcq
+7,Mathematics,WORKING WITH FRACTIONS,,139,139,0,7,0,0,0,48,75,16,
+9,Economics,(not in syllabus) Food Security in India,False,55,55,0,0,0,0,0,16,37,2,
+9,Economics,(not in syllabus) People as Resource,False,55,55,0,0,0,0,0,13,42,0,
+9,Economics,(not in syllabus) Poverty as a Challenge,False,44,44,0,0,0,0,0,12,32,0,
+9,Economics,(not in syllabus) The Story of Village Palampur,False,60,60,0,0,0,0,0,6,52,2,
+9,Economics,Building Blocks in Economics: The Problem of Choice,True,0,0,0,0,0,0,0,0,0,0,missing
+9,Economics,From Ideas to Startups,True,0,0,0,0,0,0,0,0,0,0,missing
+9,Economics,Managing Your Personal Finances,True,0,0,0,0,0,0,0,0,0,0,missing
+9,Economics,The Price Puzzle: What Drives the Market,True,0,0,0,0,0,0,0,0,0,0,missing
+9,Economics,Understanding Social Science,True,0,0,0,0,0,0,0,0,0,0,missing
+9,English,(not in syllabus) A House Is Not a Home,False,13,13,0,0,0,0,0,4,9,0,
+9,English,(not in syllabus) A TRULY BEAUTIFUL MIND,False,59,59,0,21,0,0,0,24,34,1,
+9,English,(not in syllabus) Grammar: Adverbials,False,117,117,0,0,44,57,0,8,89,20,
+9,English,(not in syllabus) Grammar: Affirmative and Negative Sentences,False,111,111,0,0,104,1,0,6,104,1,
+9,English,(not in syllabus) Grammar: Analysis,False,22,22,0,0,22,0,0,0,13,9,
+9,English,(not in syllabus) Grammar: Antonyms,False,239,239,0,0,223,1,0,160,79,0,
+9,English,(not in syllabus) Grammar: Clauses,False,65,65,0,0,55,1,0,25,39,1,
+9,English,(not in syllabus) Grammar: Conjunctions and Relatives,False,56,56,0,0,31,0,0,0,56,0,
+9,English,(not in syllabus) Grammar: Determinatives and Adjectives,False,174,174,0,0,47,29,0,19,149,6,
+9,English,(not in syllabus) Grammar: Diminutives,False,52,52,0,0,52,0,0,52,0,0,
+9,English,(not in syllabus) Grammar: Homophones and Compound Words,False,210,210,0,0,196,0,0,14,196,0,
+9,English,(not in syllabus) Grammar: Nouns,False,146,146,0,0,122,2,0,15,107,24,
+9,English,(not in syllabus) Grammar: One-Word Substitution,False,86,86,0,0,86,0,0,86,0,0,
+9,English,(not in syllabus) Grammar: Phrases,False,84,84,0,0,36,16,0,20,39,25,
+9,English,(not in syllabus) Grammar: Phrases and Idioms,False,337,337,0,0,324,0,0,3,334,0,
+9,English,(not in syllabus) Grammar: Prepositions,False,578,578,0,0,437,0,0,0,536,42,
+9,English,(not in syllabus) Grammar: Pronouns,False,20,20,0,0,10,0,0,0,20,0,
+9,English,(not in syllabus) Grammar: Punctuation,False,8,8,0,0,0,8,0,0,0,8,
+9,English,(not in syllabus) Grammar: Reported Speech,False,82,82,0,0,82,0,0,0,58,24,
+9,English,(not in syllabus) Grammar: Sentence,False,175,175,0,0,158,16,0,50,114,11,
+9,English,(not in syllabus) Grammar: Special Verbs,False,411,411,0,0,252,5,0,0,409,2,
+9,English,(not in syllabus) Grammar: Synonyms,False,136,136,0,0,126,0,0,0,113,23,
+9,English,(not in syllabus) Grammar: Tense,False,222,222,0,0,163,7,0,81,111,30,
+9,English,(not in syllabus) Grammar: Transformation of Sentences,False,216,216,0,0,216,0,0,0,173,43,
+9,English,(not in syllabus) Grammar: Voice,False,70,70,0,0,70,0,0,10,60,0,
+9,English,(not in syllabus) If I Were You,False,38,38,0,0,0,0,0,10,23,5,
+9,English,(not in syllabus) In the Kingdom of Fools,False,10,10,0,0,0,0,0,2,8,0,
+9,English,(not in syllabus) Iswaran the Storyteller,False,12,12,0,0,0,0,0,3,8,1,
+9,English,(not in syllabus) Kathmandu,False,49,49,0,0,0,0,0,12,29,8,
+9,English,(not in syllabus) My Childhood,False,74,74,0,0,0,0,0,26,43,5,
+9,English,(not in syllabus) REACH FOR THE TOP,False,69,69,0,0,0,0,0,33,33,3,
+9,English,(not in syllabus) The Adventures of Toto,False,9,9,0,0,0,0,0,2,7,0,
+9,English,(not in syllabus) The Beggar,False,23,23,0,0,0,0,0,15,6,2,
+9,English,(not in syllabus) The Fun They Had,False,74,74,0,0,0,0,0,30,38,6,
+9,English,(not in syllabus) The Happy Prince,False,20,20,0,0,0,0,0,11,9,0,
+9,English,(not in syllabus) The Last Leaf,False,14,14,0,0,0,0,0,0,14,0,
+9,English,(not in syllabus) The Little Girl,False,68,68,0,0,0,0,0,27,31,10,
+9,English,(not in syllabus) The Lost Child,False,7,7,0,0,0,0,0,0,7,0,
+9,English,(not in syllabus) The Snake and the Mirror,False,100,100,0,0,0,0,0,35,59,6,
+9,English,(not in syllabus) The Sound of Music,False,65,65,0,12,0,0,0,36,24,5,
+9,English,(not in syllabus) Weathering the Storm in Ersama,False,9,9,0,0,0,0,0,2,5,2,
+9,English,A Friend Found in Music,True,0,0,0,0,0,0,0,0,0,0,missing
+9,English,Believe in Yourself,True,0,0,0,0,0,0,0,0,0,0,missing
+9,English,Bharat Our Land,True,0,0,0,0,0,0,0,0,0,0,missing
+9,English,Canvas of Soil,True,0,0,0,0,0,0,0,0,0,0,missing
+9,English,Carrier of Words,True,122,122,0,9,0,0,0,16,94,12,no_case
+9,English,Follow That Dream,True,197,197,0,31,0,0,0,68,124,5,no_case
+9,English,Gifts of Grace: Honouring Our Vocations,True,0,0,0,0,0,0,0,0,0,0,missing
+9,English,How I Taught My Grandmother to Read,True,176,176,0,21,0,0,0,70,103,3,no_case
+9,English,I Cannot Remember My Mother,True,0,0,0,0,0,0,0,0,0,0,missing
+9,English,Nine Gold Medals,True,0,0,0,0,0,0,0,0,0,0,missing
+9,English,The Pot Maker,True,158,158,0,20,0,0,0,62,90,6,no_case
+9,English,The World of Limitless Possibilities,True,163,163,0,14,0,0,0,58,97,8,no_case
+9,English,Twin Melodies,True,197,197,0,48,0,0,0,86,102,9,no_case
+9,English,Vitamin-M,True,188,188,0,28,0,0,0,77,105,6,no_case
+9,English,Winds of Change,True,128,128,0,27,0,0,0,35,87,6,no_case
+9,English,Words,True,0,0,0,0,0,0,0,0,0,0,missing
+9,Geography,(not in syllabus) CLIMATE,False,79,79,0,5,0,0,0,26,51,2,
+9,Geography,(not in syllabus) DRAINAGE,False,56,56,0,13,0,0,0,21,35,0,
+9,Geography,(not in syllabus) INDIA – SIZE AND LOCATION,False,30,30,0,5,0,0,0,18,11,1,
+9,Geography,(not in syllabus) NATURAL VEGETATION AND WILDLIFE,False,43,43,0,8,0,0,0,16,26,1,
+9,Geography,(not in syllabus) PHYSICAL FEATURES OF INDIA,False,49,49,0,8,0,0,0,21,26,2,
+9,Geography,(not in syllabus) POPULATION,False,28,28,0,6,0,0,0,12,16,0,
+9,Geography,Atmosphere and Climate,True,0,0,0,0,0,0,0,0,0,0,missing
+9,Geography,Life on Earth,True,0,0,0,0,0,0,0,0,0,0,missing
+9,Geography,Oceans and Life,True,0,0,0,0,0,0,0,0,0,0,missing
+9,Geography,Shaping of the Earth's Surface,True,0,0,0,0,0,0,0,0,0,0,missing
+9,Geography,Understanding Social Science,True,0,0,0,0,0,0,0,0,0,0,missing
+9,History,(not in syllabus) Forest Society and Colonialism,False,22,22,0,0,0,0,0,4,13,5,
+9,History,(not in syllabus) Nazism and the Rise of Hitler,False,27,27,0,0,0,0,0,1,19,7,
+9,History,(not in syllabus) Pastoralists in the Modern World,False,23,23,0,0,0,0,0,4,11,8,
+9,History,(not in syllabus) Socialism in Europe and the Russian Revolution,False,34,34,0,0,0,0,0,0,26,8,
+9,History,(not in syllabus) The French Revolution,False,72,72,0,0,0,0,0,5,61,6,
+9,History,Early Humans and Beginning of Civilisation,True,0,0,0,0,0,0,0,0,0,0,missing
+9,History,Resistance and Resilience (1000-1700 CE),True,0,0,0,0,0,0,0,0,0,0,missing
+9,History,State and Society up to 1000 CE,True,0,0,0,0,0,0,0,0,0,0,missing
+9,History,Understanding Social Science,True,0,0,0,0,0,0,0,0,0,0,missing
+9,Mathematics,Circles,,61,61,0,0,0,0,0,24,31,6,no_mcq;no_case
+9,Mathematics,Coodinate Geometry,,45,45,0,0,0,0,0,31,14,0,no_mcq;no_hard;no_case
+9,Mathematics,Exploring Algebraic Identities,,278,278,0,0,0,0,0,70,183,25,no_mcq;no_case
+9,Mathematics,Heron's Formula,,17,17,0,0,0,0,0,2,11,4,thin;no_mcq;no_case
+9,Mathematics,Introduction to Euclid's Geometry,,17,17,0,0,0,0,0,8,7,2,thin;no_mcq;no_hard;no_case
+9,Mathematics,Introduction to Polynomials,,85,85,0,0,0,0,0,15,58,12,no_mcq;no_case
+9,Mathematics,"I’m Up and Down, and Round and Round",,88,88,0,0,0,0,0,23,40,25,no_mcq;no_case
+9,Mathematics,Linear Equations in Two Variables,,21,21,0,1,0,0,0,11,10,0,no_mcq;no_hard;no_case
+9,Mathematics,Lines and Angles,,33,33,0,0,0,0,0,14,19,0,no_mcq;no_hard;no_case
+9,Mathematics,Measuring Space Perimeter and Area,,193,193,0,1,0,0,0,31,117,45,no_mcq;no_case
+9,Mathematics,Number Systems,,107,107,0,0,0,0,0,49,54,4,no_mcq;no_case
+9,Mathematics,Orienting Yourself The Use of Coordinates,,58,58,0,0,0,0,0,13,23,22,no_mcq;no_case
+9,Mathematics,Polynomials,,121,121,0,0,0,0,0,66,50,5,no_mcq;no_case
+9,Mathematics,Predicting What Comes Next Exploring Sequences and Progressions,,102,102,0,0,0,0,0,22,55,25,no_mcq;no_case
+9,Mathematics,Quadilaterals,,43,43,0,0,0,0,0,11,21,11,no_mcq;no_case
+9,Mathematics,Statistics,,52,52,0,0,0,0,0,11,27,14,no_mcq;no_case
+9,Mathematics,Surface Areas and Volumes,,85,85,0,0,0,0,0,28,38,19,no_mcq;no_case
+9,Mathematics,The Mathematics of Maybe Introduction to Probability,,49,49,0,0,0,0,0,14,22,13,no_mcq;no_case
+9,Mathematics,The World of Numbers,,84,84,0,0,0,0,0,14,48,22,no_mcq;no_case
+9,Mathematics,Triangles,,59,59,0,0,0,0,0,21,35,3,no_mcq;no_case
+9,Political Science,(not in syllabus) CONSTITUTIONAL DESIGN,False,72,72,0,3,0,0,0,9,52,11,
+9,Political Science,(not in syllabus) DEMOCRATIC RIGHTS,False,90,90,0,3,0,0,0,20,49,21,
+9,Political Science,(not in syllabus) ELECTORAL POLITICS,False,102,102,0,4,0,0,0,13,83,6,
+9,Political Science,(not in syllabus) What is Democracy Why Democracy,False,136,136,0,3,0,0,0,14,109,13,
+9,Political Science,(not in syllabus) Working of Institutions,False,91,91,0,6,0,0,0,24,58,9,
+9,Political Science,Democracy,True,0,0,0,0,0,0,0,0,0,0,missing
+9,Political Science,Elections,True,0,0,0,0,0,0,0,0,0,0,missing
+9,Political Science,Governance and Public Policy,True,0,0,0,0,0,0,0,0,0,0,missing
+9,Political Science,Understanding Social Science,True,0,0,0,0,0,0,0,0,0,0,missing
+9,Science,(not in syllabus) Atoms and Molecules,False,36,36,0,0,0,0,0,17,18,1,
+9,Science,(not in syllabus) Exploration Entering the World of Science,False,19,19,0,0,0,0,0,3,14,2,
+9,Science,(not in syllabus) Force and Laws of Motion,False,47,47,0,4,0,0,0,7,38,2,
+9,Science,(not in syllabus) Gravitation,False,69,69,0,0,0,0,0,12,43,14,
+9,Science,(not in syllabus) Improvement In Food Resources,False,33,33,0,1,0,0,0,7,24,2,
+9,Science,(not in syllabus) Is Matter Around Us Pure,False,42,42,0,1,0,0,0,13,25,4,
+9,Science,(not in syllabus) Matter In Our Surroundings,False,105,105,0,0,0,0,0,41,63,1,
+9,Science,(not in syllabus) Motion,False,96,96,0,1,0,0,0,10,74,12,
+9,Science,(not in syllabus) Sound,False,48,48,0,0,0,0,0,4,44,0,
+9,Science,(not in syllabus) Structure Of The Atom,False,55,55,0,10,0,0,0,15,34,6,
+9,Science,(not in syllabus) The Fundamental Unit Of Life,False,62,62,0,0,0,0,0,11,49,2,
+9,Science,(not in syllabus) Tissues,False,59,59,0,0,0,0,0,19,34,6,
+9,Science,(not in syllabus) Work Energy and Power,False,115,115,0,0,0,0,0,31,80,4,
+9,Science,Atomic Foundations of Matter,True,83,83,0,8,0,0,0,16,56,11,no_case
+9,Science,Cell: The Building Block of Life,True,76,76,0,7,0,0,0,19,44,13,no_case
+9,Science,Describing Motion Around Us,True,90,90,0,3,0,0,0,20,55,15,no_mcq;no_case
+9,Science,"Earth as a System: Energy, Matter, and Life",True,43,43,0,4,0,0,0,7,27,9,no_mcq;no_case
+9,Science,Exploring Mixtures and their Separation,True,129,129,0,6,0,0,0,37,73,19,no_case
+9,Science,How Forces Affect Motion,True,106,106,0,11,0,0,0,45,53,8,no_case
+9,Science,Journey Inside the Atom,True,87,87,0,6,0,0,0,16,57,14,no_case
+9,Science,Patterns in Life: Diversity and Classification,True,87,87,0,2,0,0,0,17,66,4,no_mcq;no_case
+9,Science,Reproduction: How Life Continues,True,77,77,0,2,0,0,0,5,61,11,no_mcq;no_case
+9,Science,Sound Waves: Characteristics and Applications,True,106,106,0,9,0,0,0,39,63,4,no_case
+9,Science,Tissues in Action,True,126,126,0,14,0,0,0,35,78,13,no_case
+9,Science,"Work, Energy, and Simple Machines",True,60,60,0,2,0,0,0,18,32,10,no_mcq;no_case
+10,Economics,Consumer Rights,True,62,62,0,17,0,0,0,28,32,2,no_hard;no_case
+10,Economics,Development,True,44,44,0,4,0,0,0,16,25,3,no_mcq;no_case
+10,Economics,Globalisation and the Indian Economy,True,52,52,0,4,0,0,0,16,28,8,no_mcq;no_case
+10,Economics,Money and Credit,True,52,52,0,5,0,0,0,24,25,3,no_case
+10,Economics,Sectors of the Indian Economy,True,73,73,0,11,0,0,0,22,45,6,no_case
+10,English,(not in syllabus) Grammar: Adverbials,False,117,117,0,0,44,57,0,8,89,20,
+10,English,(not in syllabus) Grammar: Affirmative and Negative Sentences,False,111,111,0,0,104,1,0,6,104,1,
+10,English,(not in syllabus) Grammar: Analysis,False,22,22,0,0,22,0,0,0,13,9,
+10,English,(not in syllabus) Grammar: Antonyms,False,239,239,0,0,223,1,0,160,79,0,
+10,English,(not in syllabus) Grammar: Clauses,False,65,65,0,0,55,1,0,25,39,1,
+10,English,(not in syllabus) Grammar: Conjunctions and Relatives,False,56,56,0,0,31,0,0,0,56,0,
+10,English,(not in syllabus) Grammar: Determinatives and Adjectives,False,174,174,0,0,47,29,0,19,149,6,
+10,English,(not in syllabus) Grammar: Diminutives,False,52,52,0,0,52,0,0,52,0,0,
+10,English,(not in syllabus) Grammar: Homophones and Compound Words,False,210,210,0,0,196,0,0,14,196,0,
+10,English,(not in syllabus) Grammar: Nouns,False,146,146,0,0,122,2,0,15,107,24,
+10,English,(not in syllabus) Grammar: One-Word Substitution,False,86,86,0,0,86,0,0,86,0,0,
+10,English,(not in syllabus) Grammar: Phrases,False,84,84,0,0,36,16,0,20,39,25,
+10,English,(not in syllabus) Grammar: Phrases and Idioms,False,337,337,0,0,324,0,0,3,334,0,
+10,English,(not in syllabus) Grammar: Prepositions,False,578,578,0,0,437,0,0,0,536,42,
+10,English,(not in syllabus) Grammar: Pronouns,False,20,20,0,0,10,0,0,0,20,0,
+10,English,(not in syllabus) Grammar: Punctuation,False,8,8,0,0,0,8,0,0,0,8,
+10,English,(not in syllabus) Grammar: Reported Speech,False,82,82,0,0,82,0,0,0,58,24,
+10,English,(not in syllabus) Grammar: Sentence,False,175,175,0,0,158,16,0,50,114,11,
+10,English,(not in syllabus) Grammar: Special Verbs,False,411,411,0,0,252,5,0,0,409,2,
+10,English,(not in syllabus) Grammar: Synonyms,False,136,136,0,0,126,0,0,0,113,23,
+10,English,(not in syllabus) Grammar: Tense,False,222,222,0,0,163,7,0,81,111,30,
+10,English,(not in syllabus) Grammar: Transformation of Sentences,False,216,216,0,0,216,0,0,0,173,43,
+10,English,(not in syllabus) Grammar: Voice,False,70,70,0,0,70,0,0,10,60,0,
+10,English,A Letter to God,True,39,39,0,0,0,0,0,12,24,3,no_mcq;no_case
+10,English,A Question of Trust,True,11,11,0,0,0,0,0,3,6,2,thin;no_mcq;no_hard;no_case
+10,English,A Tiger in the Zoo,True,5,5,0,0,0,0,0,1,4,0,thin;no_mcq;no_hard;no_case
+10,English,A Triumph of Surgery,True,16,16,0,0,0,0,0,4,10,2,thin;no_mcq;no_hard;no_case
+10,English,Amanda!,True,11,11,0,0,0,0,0,4,7,0,thin;no_mcq;no_hard;no_case
+10,English,Bholi,True,16,16,0,0,0,0,0,3,10,3,thin;no_mcq;no_case
+10,English,Dust of Snow,True,5,5,0,0,0,0,0,2,3,0,thin;no_mcq;no_hard;no_case
+10,English,Fire and Ice,True,3,3,0,0,0,0,0,1,2,0,thin;no_mcq;no_hard;no_case
+10,English,Fog,True,7,7,0,0,0,0,0,4,2,1,thin;no_mcq;no_hard;no_case
+10,English,Footprints Without Feet,True,12,12,0,0,0,0,0,4,6,2,thin;no_mcq;no_hard;no_case
+10,English,For Anne Gregory,True,6,6,0,0,0,0,0,2,2,2,thin;no_mcq;no_hard;no_case
+10,English,From the Diary of Anne Frank,True,43,43,0,0,0,0,0,12,30,1,no_mcq;no_hard;no_case
+10,English,Glimpses of India,True,47,47,0,0,0,0,0,15,25,7,no_mcq;no_case
+10,English,How to Tell Wild Animals,True,7,7,0,0,0,0,0,1,5,1,thin;no_mcq;no_hard;no_case
+10,English,Madam Rides the Bus,True,39,39,0,0,0,0,0,14,21,4,no_mcq;no_case
+10,English,Mijbil the Otter,True,43,43,0,1,0,0,0,15,26,2,no_mcq;no_hard;no_case
+10,English,Nelson Mandela - Long Walk to Freedom,True,37,37,0,2,0,0,0,14,20,3,no_mcq;no_case
+10,English,Stories About Flying,True,33,33,0,0,0,0,0,5,25,3,no_mcq;no_case
+10,English,The Ball Poem,True,7,7,0,0,0,0,0,2,5,0,thin;no_mcq;no_hard;no_case
+10,English,The Book that Saved the Earth,True,10,10,0,0,0,0,0,3,7,0,thin;no_mcq;no_hard;no_case
+10,English,The Making of a Scientist,True,10,10,0,0,0,0,0,2,7,1,thin;no_mcq;no_hard;no_case
+10,English,The Midnight Visitor,True,10,10,0,0,0,0,0,5,4,1,thin;no_mcq;no_hard;no_case
+10,English,The Necklace,True,13,13,0,0,0,0,0,4,9,0,thin;no_mcq;no_hard;no_case
+10,English,The Proposal (Play),True,19,19,0,1,0,0,0,3,12,4,thin;no_mcq;no_case
+10,English,The Sermon at Benares,True,20,20,0,0,0,0,0,5,10,5,no_mcq;no_case
+10,English,The Tale of Custard the Dragon,True,10,10,0,0,0,0,0,3,6,1,thin;no_mcq;no_hard;no_case
+10,English,The Thief's Story,True,13,13,0,0,0,0,0,6,6,1,thin;no_mcq;no_hard;no_case
+10,English,The Trees,True,13,13,0,0,0,0,0,6,5,2,thin;no_mcq;no_hard;no_case
+10,Geography,Agriculture,True,20,20,0,3,0,0,0,10,9,1,no_mcq;no_hard;no_case
+10,Geography,Forest and Wildlife Resources,True,12,12,0,1,0,0,0,3,9,0,thin;no_mcq;no_hard;no_case
+10,Geography,Lifelines of National Economy,True,29,29,0,6,0,0,0,17,11,1,no_hard;no_case
+10,Geography,Manufacturing Industries,True,40,40,0,2,0,0,0,25,15,0,no_mcq;no_hard;no_case
+10,Geography,Minerals and Energy Resources,True,34,34,0,4,0,0,0,16,17,1,no_mcq;no_hard;no_case
+10,Geography,Resources and Development,True,22,22,0,3,0,0,0,6,13,3,no_mcq;no_case
+10,Geography,Water Resources,True,25,25,0,1,0,0,0,11,13,1,no_mcq;no_hard;no_case
+10,History,Nationalism in India,True,55,55,0,0,0,0,0,12,35,8,no_mcq;no_case
+10,History,Print Culture and the Modern World,True,28,28,0,0,0,0,0,0,27,1,no_mcq;no_hard;no_case
+10,History,The Age of Industrialisation,True,64,64,0,0,0,0,0,20,41,3,no_mcq;no_case
+10,History,The Making of a Global World,True,56,56,0,0,0,0,0,20,25,11,no_mcq;no_case
+10,History,The Rise of Nationalism in Europe,True,46,46,0,0,0,0,0,6,37,3,no_mcq;no_case
+10,Mathematics,Areas Related to Circles,True,65,37,28,34,11,0,3,40,20,5,
+10,Mathematics,Arithmetic Progressions,True,280,252,28,23,4,5,4,117,126,37,
+10,Mathematics,Circles,True,132,94,38,37,16,2,0,71,51,10,no_case
+10,Mathematics,Coordinate Geometry,True,136,90,46,25,20,0,1,56,78,2,no_hard
+10,Mathematics,Introduction to Trigonometry,True,388,308,80,87,46,0,0,160,179,49,no_case
+10,Mathematics,Pair of Linear Equations in Two Variables,True,208,175,33,11,15,6,1,63,129,16,
+10,Mathematics,Polynomials,True,85,47,38,16,21,0,1,34,47,4,
+10,Mathematics,Probability,True,132,88,44,38,17,0,1,88,39,5,
+10,Mathematics,Quadratic Equations,True,194,156,38,17,2,17,2,65,122,7,
+10,Mathematics,Real Numbers,True,110,65,45,25,20,0,0,55,54,1,no_hard;no_case
+10,Mathematics,Some Applications of Trigonometry,True,51,32,19,6,0,8,5,17,28,6,
+10,Mathematics,Statistics,True,138,101,37,11,0,24,2,20,94,24,
+10,Mathematics,Surface Areas and Volumes,True,74,48,26,11,4,7,4,15,44,15,
+10,Mathematics,Triangles,True,184,131,53,30,19,15,1,74,91,19,
+10,Political Science,Federalism,True,65,65,0,14,0,0,0,20,36,9,no_case
+10,Political Science,"Gender, Religion and Caste",True,68,68,0,11,0,0,0,17,47,4,no_case
+10,Political Science,Outcomes of Democracy,True,61,61,0,8,0,0,0,17,33,11,no_case
+10,Political Science,Political Parties,True,71,71,0,7,0,0,0,14,44,13,no_case
+10,Political Science,Power-sharing,True,38,38,0,5,0,0,0,8,20,10,no_case
+10,Science,"Acids, Bases and Salts",True,186,186,0,9,0,0,0,60,114,12,no_case
+10,Science,Carbon and its Compounds,True,0,0,0,0,0,0,0,0,0,0,missing
+10,Science,Chemical Reactions and Equations,True,138,138,0,11,0,0,0,59,70,9,no_case
+10,Science,Control and Coordination,True,86,86,0,6,0,0,0,25,55,6,no_case
+10,Science,Electricity,True,95,95,0,6,0,0,0,35,50,10,no_case
+10,Science,Heredity,True,30,30,0,2,0,0,0,2,23,5,no_mcq;no_case
+10,Science,How do Organisms Reproduce?,True,80,80,0,5,0,0,0,30,44,6,no_case
+10,Science,Life Processes,True,110,110,0,8,0,0,0,41,62,7,no_case
+10,Science,Light - Reflection and Refraction,True,177,177,0,12,0,0,0,63,102,12,no_case
+10,Science,Magnetic Effects of Electric Current,True,80,80,0,18,0,0,0,33,42,5,no_case
+10,Science,Metals and Non-metals,True,170,170,0,8,0,0,0,62,84,24,no_case
+10,Science,Our Environment,True,76,76,0,8,0,0,0,24,45,7,no_case
+10,Science,The Human Eye and the Colourful World,True,47,47,0,8,0,0,0,20,24,3,no_case
+11,Accountancy,Bank Reconciliation Statement,True,122,122,0,6,0,0,0,58,45,19,no_case
+11,Accountancy,"Depreciation, Provisions and Reserves",True,159,159,0,10,0,0,0,54,52,53,no_case
+11,Accountancy,Financial Statements - I,True,97,97,0,9,0,0,0,25,43,29,no_case
+11,Accountancy,Financial Statements - II,True,214,214,0,7,0,0,0,23,47,144,no_case
+11,Accountancy,Introduction to Accounting,True,90,90,0,9,0,0,0,37,53,0,no_hard;no_case
+11,Accountancy,Recording of Transactions - I,True,179,179,0,29,0,0,0,53,83,43,no_case
+11,Accountancy,Recording of Transactions - II,True,153,153,0,14,0,0,0,69,56,28,no_case
+11,Accountancy,Theory Base of Accounting,True,70,70,0,13,0,0,0,30,36,4,no_case
+11,Accountancy,Trial Balance and Rectification of Errors,True,120,120,0,28,0,0,0,27,67,26,no_case
+11,Biology,Anatomy of Flowering Plants,True,8,8,0,0,0,0,0,2,5,1,thin;no_mcq;no_hard;no_case
+11,Biology,Animal Kingdom,True,19,19,0,6,0,0,0,8,9,2,thin;no_hard;no_case
+11,Biology,Biological Classification,True,15,15,0,0,0,0,0,3,10,2,thin;no_mcq;no_hard;no_case
+11,Biology,Biomolecules,True,24,24,0,0,0,0,0,7,13,4,no_mcq;no_case
+11,Biology,Body Fluids and Circulation,True,0,0,0,0,0,0,0,0,0,0,missing
+11,Biology,Breathing and Exchange of Gases,True,17,17,0,2,0,0,0,4,11,2,thin;no_mcq;no_hard;no_case
+11,Biology,Cell Cycle and Cell Division,True,29,29,0,0,0,0,0,5,16,8,no_mcq;no_case
+11,Biology,Cell: The Unit of Life,True,27,27,0,6,0,0,0,6,16,5,no_case
+11,Biology,Chemical Coordination and Integration,True,9,9,0,0,0,0,0,2,7,0,thin;no_mcq;no_hard;no_case
+11,Biology,Excretory Products and their Elimination,True,21,21,0,1,0,0,0,11,10,0,no_mcq;no_hard;no_case
+11,Biology,Locomotion and Movement,True,0,0,0,0,0,0,0,0,0,0,missing
+11,Biology,Morphology of Flowering Plants,True,11,11,0,0,0,0,0,2,8,1,thin;no_mcq;no_hard;no_case
+11,Biology,Neural Control and Coordination,True,33,33,0,0,0,0,0,15,15,3,no_mcq;no_case
+11,Biology,Photosynthesis in Higher Plants,True,79,79,0,16,0,0,0,30,45,4,no_case
+11,Biology,Plant Growth and Development,True,33,33,0,0,0,0,0,4,24,5,no_mcq;no_case
+11,Biology,Plant Kingdom,True,11,11,0,1,0,0,0,0,7,4,thin;no_mcq;no_case
+11,Biology,Respiration in Plants,True,43,43,0,0,0,0,0,20,22,1,no_mcq;no_hard;no_case
+11,Biology,Structural Organisation in Animals,True,4,4,0,0,0,0,0,3,1,0,thin;no_mcq;no_hard;no_case
+11,Biology,The Living World,True,33,33,0,4,0,0,0,12,18,3,no_mcq;no_case
+11,Chemistry,Chemical Bonding and Molecular Structure,True,53,53,0,0,0,0,0,9,42,2,no_mcq;no_hard;no_case
+11,Chemistry,Classification of Elements and Periodicity in Properties,True,76,76,0,22,0,0,0,12,54,10,no_case
+11,Chemistry,Equilibrium,True,153,153,0,0,0,0,0,19,86,48,no_mcq;no_case
+11,Chemistry,Hydrocarbons,True,72,72,0,0,0,0,0,13,48,11,no_mcq;no_case
+11,Chemistry,Organic Chemistry: Some Basic Principles and Techniques,True,83,83,0,12,0,0,0,11,68,4,no_case
+11,Chemistry,Redox Reactions,True,43,43,0,0,0,0,0,4,29,10,no_mcq;no_case
+11,Chemistry,Some Basic Concepts of Chemistry,True,59,59,0,2,0,0,0,19,29,11,no_mcq;no_case
+11,Chemistry,Structure of Atom,True,126,126,0,1,0,0,0,24,79,23,no_mcq;no_case
+11,Chemistry,Thermodynamics,True,84,84,0,18,0,0,0,21,50,13,no_case
+11,Economics,(not in syllabus) Comparative Development Experiences of India and its Neighbours,False,45,45,0,8,0,0,0,10,23,12,
+11,Economics,"(not in syllabus) Employment Growth, Informalisation and Other Issues",False,115,115,0,13,0,0,0,33,61,21,
+11,Economics,(not in syllabus) Environment and Sustainable Development,False,49,49,0,0,0,0,0,11,29,9,
+11,Economics,(not in syllabus) Human Capital Formation in India,False,47,47,0,0,0,0,0,9,35,3,
+11,Economics,(not in syllabus) Indian Economy (1950–1990),False,46,46,0,1,0,0,0,12,23,11,
+11,Economics,(not in syllabus) Indian Economy on the Eve of Independence,False,33,33,0,0,0,0,0,5,18,10,
+11,Economics,"(not in syllabus) Liberalisation, Privatisation and Globalisation An Appraisal",False,49,49,0,0,0,0,0,6,27,16,
+11,Economics,(not in syllabus) Rural Development,False,51,51,0,0,0,0,0,6,37,8,
+11,Economics,(not in syllabus) Use of Statistical Tools,False,29,29,0,11,0,0,0,16,12,1,
+11,Economics,Collection of Data,True,45,45,0,4,0,0,0,23,20,2,no_mcq;no_hard;no_case
+11,Economics,Correlation,True,60,60,0,8,0,0,0,13,36,11,no_case
+11,Economics,Index Numbers,True,69,69,0,12,0,0,0,30,29,10,no_case
+11,Economics,Introduction (Microeconomics),True,0,0,0,0,0,0,0,0,0,0,missing
+11,Economics,Introduction (Statistics),True,33,33,0,0,0,0,0,12,20,1,no_mcq;no_hard;no_case
+11,Economics,Market Equilibrium,True,0,0,0,0,0,0,0,0,0,0,missing
+11,Economics,Measures of Central Tendency,True,75,75,0,4,0,0,0,32,32,11,no_mcq;no_case
+11,Economics,Organisation of Data,True,74,74,0,12,0,0,0,32,37,5,no_case
+11,Economics,Presentation of Data,True,39,39,0,10,0,0,0,19,17,3,no_case
+11,Economics,Production and Costs,True,0,0,0,0,0,0,0,0,0,0,missing
+11,Economics,The Theory of the Firm under Perfect Competition,True,0,0,0,0,0,0,0,0,0,0,missing
+11,Economics,Theory of Consumer Behaviour,True,0,0,0,0,0,0,0,0,0,0,missing
+11,English,A Photograph,True,0,0,0,0,0,0,0,0,0,0,missing
+11,English,Birth,True,0,0,0,0,0,0,0,0,0,0,missing
+11,English,Childhood,True,0,0,0,0,0,0,0,0,0,0,missing
+11,English,Discovering Tut: The Saga Continues,True,0,0,0,0,0,0,0,0,0,0,missing
+11,English,Father to Son,True,0,0,0,0,0,0,0,0,0,0,missing
+11,English,Mother's Day,True,0,0,0,0,0,0,0,0,0,0,missing
+11,English,Silk Road,True,0,0,0,0,0,0,0,0,0,0,missing
+11,English,The Address,True,0,0,0,0,0,0,0,0,0,0,missing
+11,English,The Adventure,True,0,0,0,0,0,0,0,0,0,0,missing
+11,English,The Laburnum Top,True,0,0,0,0,0,0,0,0,0,0,missing
+11,English,The Portrait of a Lady,True,0,0,0,0,0,0,0,0,0,0,missing
+11,English,The Summer of the Beautiful White Horse,True,0,0,0,0,0,0,0,0,0,0,missing
+11,English,The Tale of Melon City,True,0,0,0,0,0,0,0,0,0,0,missing
+11,English,The Voice of the Rain,True,0,0,0,0,0,0,0,0,0,0,missing
+11,English,We're Not Afraid to Die... if We Can All Be Together,True,0,0,0,0,0,0,0,0,0,0,missing
+11,History,An Empire Across Three Continents,True,34,34,0,0,0,0,0,3,25,6,no_mcq;no_case
+11,History,Changing Cultural Traditions,True,13,13,0,0,0,0,0,0,12,1,thin;no_mcq;no_hard;no_case
+11,History,Displacing Indigenous Peoples,True,22,22,0,0,0,0,0,2,18,2,no_mcq;no_hard;no_case
+11,History,Nomadic Empires,True,2,2,0,0,0,0,0,0,2,0,thin;no_mcq;no_hard;no_case
+11,History,Paths to Modernisation,True,15,15,0,0,0,0,0,2,10,3,thin;no_mcq;no_case
+11,History,The Three Orders,True,10,10,0,0,0,0,0,2,5,3,thin;no_mcq;no_case
+11,History,Writing and City Life,True,25,25,0,0,0,0,0,5,18,2,no_mcq;no_hard;no_case
+11,Mathematics,BINOMIALTHEOREM,True,54,54,0,0,0,0,0,9,37,8,no_mcq;no_case
+11,Mathematics,COMPLEX NUMBERS AND QUADRATIC EQUATIONS,True,92,92,0,0,0,0,0,27,53,12,no_mcq;no_case
+11,Mathematics,CONIC SECTIONS,True,258,258,0,0,0,0,0,48,189,21,no_mcq;no_case
+11,Mathematics,INTRODUCTION TO THREE DIMENSIONAL GEOMETRY,True,48,48,0,0,0,0,0,21,21,6,no_mcq;no_case
+11,Mathematics,LIMITS AND DERIVATIVES,True,319,319,0,0,0,0,0,82,221,16,no_mcq;no_case
+11,Mathematics,LINEAR INEQUALITIES,True,117,117,0,0,0,0,0,19,91,7,no_mcq;no_case
+11,Mathematics,PERMUTATIONS AND COMBINATIONS,True,104,104,0,0,0,0,0,20,58,26,no_mcq;no_case
+11,Mathematics,PROBABILITY,True,59,59,0,0,0,0,0,11,39,9,no_mcq;no_case
+11,Mathematics,RELATIONS AND FUNCTIONS,True,90,90,0,0,0,0,0,28,56,6,no_mcq;no_case
+11,Mathematics,SEQUENCES AND SERIES,True,136,136,0,0,0,0,0,40,65,31,no_mcq;no_case
+11,Mathematics,SETS,True,144,144,0,1,0,0,0,22,114,8,no_mcq;no_case
+11,Mathematics,STATISTICS,True,73,73,0,0,0,0,0,12,44,17,no_mcq;no_case
+11,Mathematics,STRAIGHT LINES,True,115,115,0,0,0,0,0,26,61,28,no_mcq;no_case
+11,Mathematics,TRIGONOMETRIC FUNCTIONS,True,216,216,0,0,0,0,0,46,128,42,no_mcq;no_case
+11,Physics,(not in syllabus) ANSWERS,False,47,47,0,0,0,0,0,1,43,3,
+11,Physics,(not in syllabus) Answers,False,87,87,0,0,0,0,0,0,87,0,
+11,Physics,(not in syllabus) Index,False,17,17,0,0,0,0,0,0,15,2,
+11,Physics,Gravitation,True,64,64,0,14,0,0,0,10,43,11,no_case
+11,Physics,Kinetic Theory,True,42,42,0,0,0,0,0,6,27,9,no_mcq;no_case
+11,Physics,Laws of Motion,True,62,62,0,6,0,0,0,20,31,11,no_case
+11,Physics,Mechanical Properties of Fluids,True,41,41,0,0,0,0,0,10,25,6,no_mcq;no_case
+11,Physics,Mechanical Properties of Solids,True,41,41,0,0,0,0,0,2,32,7,no_mcq;no_case
+11,Physics,Motion in a Plane,True,56,56,0,0,0,0,0,11,32,13,no_mcq;no_case
+11,Physics,Motion in a Straight Line,True,40,40,0,0,0,0,0,7,26,7,no_mcq;no_case
+11,Physics,Oscillations,True,41,41,0,0,0,0,0,8,19,14,no_mcq;no_case
+11,Physics,System of Particles and Rotational Motion,True,80,80,0,0,0,0,0,19,54,7,no_mcq;no_case
+11,Physics,Thermal Properties of Matter,True,91,91,0,0,0,0,0,17,46,28,no_mcq;no_case
+11,Physics,Thermodynamics,True,28,28,0,0,0,0,0,6,19,3,no_mcq;no_case
+11,Physics,Units and Measurements,True,38,38,0,3,0,0,0,8,24,6,no_mcq;no_case
+11,Physics,Waves,True,42,42,0,0,0,0,0,11,25,6,no_mcq;no_case
+11,Physics,"Work, Energy and Power",True,53,53,0,6,0,0,0,6,30,17,no_case
+11,Political Science,Citizenship,True,51,51,0,0,0,0,0,14,30,7,no_mcq;no_case
+11,Political Science,Constitution as a Living Document,True,110,110,0,11,0,0,0,21,77,12,no_case
+11,Political Science,Constitution: Why and How?,True,156,156,0,4,0,0,0,17,119,20,no_mcq;no_case
+11,Political Science,Election and Representation,True,123,123,0,6,0,0,0,20,85,18,no_case
+11,Political Science,Equality,True,94,94,0,3,0,0,0,9,68,17,no_mcq;no_case
+11,Political Science,Executive,True,60,60,0,9,0,0,0,14,35,11,no_case
+11,Political Science,Federalism,True,41,41,0,1,0,0,0,7,26,8,no_mcq;no_case
+11,Political Science,Freedom,True,36,36,0,0,0,0,0,0,30,6,no_mcq;no_case
+11,Political Science,Judiciary,True,107,107,0,11,0,0,0,22,65,20,no_case
+11,Political Science,Legislature,True,78,78,0,1,0,0,0,12,56,10,no_mcq;no_case
+11,Political Science,Local Governments,True,59,59,0,7,0,0,0,5,43,11,no_case
+11,Political Science,Nationalism,True,45,45,0,0,0,0,0,7,30,8,no_mcq;no_case
+11,Political Science,Political Theory: An Introduction,True,87,87,0,0,0,0,0,25,59,3,no_mcq;no_case
+11,Political Science,Rights,True,26,26,0,0,0,0,0,0,18,8,no_mcq;no_case
+11,Political Science,Rights in the Indian Constitution,True,72,72,0,4,0,0,0,12,44,16,no_mcq;no_case
+11,Political Science,Secularism,True,79,79,0,3,0,0,0,9,52,18,no_mcq;no_case
+11,Political Science,Social Justice,True,38,38,0,3,0,0,0,2,33,3,no_mcq;no_case
+11,Political Science,The Philosophy of the Constitution,True,98,98,0,5,0,0,0,24,60,14,no_case
+12,Accountancy,(not in syllabus) Computerised Accounting,False,111,0,111,60,20,31,0,69,41,1,
+12,Accountancy,Accounting Ratios,True,137,100,37,30,2,17,0,22,80,35,no_case
+12,Accountancy,Accounting for Partnership: Basic Concepts,True,201,131,70,50,19,1,0,36,131,34,no_case
+12,Accountancy,Accounting for Share Capital,True,206,133,73,47,2,24,8,69,76,61,
+12,Accountancy,Analysis of Financial Statements,True,116,95,21,16,8,2,0,53,47,16,no_case
+12,Accountancy,Cash Flow Statement,True,163,122,41,48,0,11,0,41,47,75,no_case
+12,Accountancy,Dissolution of a Partnership Firm,True,215,191,24,26,0,11,0,73,60,82,no_case
+12,Accountancy,Financial Statements of a Company,True,56,43,13,1,12,0,0,21,30,5,no_mcq;no_case
+12,Accountancy,Issue and Redemption of Debentures,True,252,192,60,45,17,10,0,88,127,37,no_case
+12,Accountancy,Reconstitution of a Partnership Firm – Admission of a Partner,True,224,151,73,59,14,14,0,38,110,76,no_case
+12,Accountancy,Reconstitution of a Partnership Firm – Retirement/Death of a Partner,True,196,138,58,39,8,18,1,19,72,105,
+12,Biology,Biodiversity and its Conservation,True,67,33,34,10,17,6,1,13,49,5,
+12,Biology,Biotechnology and its Applications,True,81,26,55,23,23,11,0,30,47,4,no_case
+12,Biology,Biotechnology: Principles and Processes,True,91,18,73,31,27,13,2,31,54,6,thin
+12,Biology,Ecosystem,True,38,0,38,20,17,0,1,14,24,0,thin;no_hard
+12,Biology,Evolution,True,74,19,55,32,20,0,3,24,48,2,thin;no_hard
+12,Biology,Human Health and Disease,True,103,27,76,34,30,5,7,50,49,4,
+12,Biology,Human Reproduction,True,69,0,69,32,18,18,1,19,50,0,thin;no_hard
+12,Biology,Microbes in Human Welfare,True,75,25,50,27,17,3,3,38,34,3,
+12,Biology,Molecular Basis of Inheritance,True,127,39,88,55,17,13,3,35,80,12,
+12,Biology,Organisms and Populations,True,52,28,24,9,11,3,2,14,34,4,
+12,Biology,Principles of Inheritance and Variation,True,142,46,96,49,33,13,1,29,107,6,
+12,Biology,Reproductive Health,True,66,34,32,10,18,4,0,33,32,1,no_hard;no_case
+12,Biology,Sexual Reproduction in Flowering Plants,True,133,62,71,35,22,12,2,50,79,4,
+12,Chemistry,(not in syllabus) Chemical Coordination,False,28,28,0,3,0,0,0,4,19,5,
+12,Chemistry,"Alcohols, Phenols and Ethers",True,153,141,12,9,1,2,0,16,127,10,no_case
+12,Chemistry,"Aldehydes, Ketones and Carboxylic Acids",True,79,71,8,1,3,5,0,2,69,8,no_mcq;no_case
+12,Chemistry,Amines,True,113,102,11,8,0,0,3,9,78,26,
+12,Chemistry,Biomolecules,True,52,34,18,9,9,0,0,17,34,1,no_hard;no_case
+12,Chemistry,Chemical Kinetics,True,112,96,16,7,9,0,0,27,50,35,no_case
+12,Chemistry,Coordination Compounds,True,73,58,15,9,8,0,1,12,55,6,
+12,Chemistry,Electrochemistry,True,67,55,12,4,4,4,0,7,39,21,no_mcq;no_case
+12,Chemistry,Haloalkanes and Haloarenes,True,56,46,10,5,7,0,0,5,44,7,no_case
+12,Chemistry,Solutions,True,83,69,14,6,7,0,1,7,43,33,
+12,Chemistry,The d- and f-Block Elements,True,131,116,15,8,5,2,0,13,97,21,no_case
+12,Economics,(not in syllabus) Introduction,False,22,22,0,0,0,0,0,4,18,0,
+12,Economics,(not in syllabus) Market Equilibrium,False,37,37,0,0,0,0,0,5,27,5,
+12,Economics,(not in syllabus) Production and Costs,False,42,42,0,0,0,0,0,4,21,17,
+12,Economics,(not in syllabus) The Theory of the Firm under Perfect Competition,False,45,45,0,0,0,0,0,4,32,9,
+12,Economics,(not in syllabus) Theory of Consumer Behaviour,False,36,36,0,0,0,0,0,10,23,3,
+12,Economics,Comparative Development Experiences of India and its Neighbours,True,0,0,0,0,0,0,0,0,0,0,missing
+12,Economics,Determination of Income and Employment,True,13,13,0,0,0,0,0,3,8,2,thin;no_mcq;no_hard;no_case
+12,Economics,"Employment: Growth, Informalisation and Other Issues",True,0,0,0,0,0,0,0,0,0,0,missing
+12,Economics,Environment and Sustainable Development,True,0,0,0,0,0,0,0,0,0,0,missing
+12,Economics,Government Budget and the Economy,True,22,22,0,0,0,0,0,0,16,6,no_mcq;no_case
+12,Economics,Human Capital Formation in India,True,0,0,0,0,0,0,0,0,0,0,missing
+12,Economics,Indian Economy (1950–1990),True,0,0,0,0,0,0,0,0,0,0,missing
+12,Economics,Indian Economy on the Eve of Independence,True,0,0,0,0,0,0,0,0,0,0,missing
+12,Economics,Introduction (Macroeconomics),True,11,11,0,0,0,0,0,5,6,0,thin;no_mcq;no_hard;no_case
+12,Economics,"Liberalisation, Privatisation and Globalisation: An Appraisal",True,0,0,0,0,0,0,0,0,0,0,missing
+12,Economics,Money and Banking,True,19,19,0,0,0,0,0,8,10,1,thin;no_mcq;no_hard;no_case
+12,Economics,National Income Accounting,True,34,34,0,0,0,0,0,5,22,7,no_mcq;no_case
+12,Economics,Open Economy Macroeconomics,True,21,21,0,0,0,0,0,0,15,6,no_mcq;no_case
+12,Economics,Rural Development,True,0,0,0,0,0,0,0,0,0,0,missing
+12,English,A Roadside Stand,True,15,15,0,0,0,0,0,7,8,0,thin;no_mcq;no_hard;no_case
+12,English,A Thing of Beauty,True,9,9,0,0,0,0,0,2,7,0,thin;no_mcq;no_hard;no_case
+12,English,Aunt Jennifer's Tigers,True,11,11,0,0,0,0,0,0,11,0,thin;no_mcq;no_hard;no_case
+12,English,Deep Water,True,15,15,0,0,0,0,0,3,9,3,thin;no_mcq;no_case
+12,English,Going Places,True,23,23,0,0,0,0,0,6,15,2,no_mcq;no_hard;no_case
+12,English,Indigo,True,29,29,0,2,0,0,0,7,19,3,no_mcq;no_case
+12,English,Journey to the End of the Earth,True,12,12,0,0,0,0,0,1,10,1,thin;no_mcq;no_hard;no_case
+12,English,Keeping Quiet,True,7,7,0,0,0,0,0,1,6,0,thin;no_mcq;no_hard;no_case
+12,English,Lost Spring,True,26,26,0,0,0,0,0,8,16,2,no_mcq;no_hard;no_case
+12,English,Memories of Childhood,True,3,3,0,0,0,0,0,0,3,0,thin;no_mcq;no_hard;no_case
+12,English,My Mother at Sixty-Six,True,7,7,0,0,0,0,0,2,5,0,thin;no_mcq;no_hard;no_case
+12,English,On the Face of It,True,64,64,0,0,0,0,0,0,63,1,no_mcq;no_hard;no_case
+12,English,Poets and Pancakes,True,30,30,0,0,0,0,0,4,25,1,no_mcq;no_hard;no_case
+12,English,The Enemy,True,49,49,0,0,0,0,0,21,25,3,no_mcq;no_case
+12,English,The Interview,True,20,20,0,0,0,0,0,5,14,1,no_mcq;no_hard;no_case
+12,English,The Last Lesson,True,26,26,0,4,0,0,0,5,15,6,no_mcq;no_case
+12,English,The Rattrap,True,33,33,0,0,0,0,0,2,29,2,no_mcq;no_hard;no_case
+12,English,The Third Level,True,13,13,0,0,0,0,0,4,6,3,thin;no_mcq;no_case
+12,English,The Tiger King,True,21,21,0,0,0,0,0,1,15,5,no_mcq;no_case
+12,History,An Imperial Capital: Vijayanagara,True,53,53,0,0,0,0,0,6,41,6,no_mcq;no_case
+12,History,Bhakti-Sufi Traditions,True,33,33,0,0,0,0,0,2,28,3,no_mcq;no_case
+12,History,"Bricks, Beads and Bones",True,54,54,0,0,0,0,0,6,46,2,no_mcq;no_hard;no_case
+12,History,Colonialism and the Countryside,True,50,50,0,0,0,0,0,1,39,10,no_mcq;no_case
+12,History,Framing the Constitution,True,41,41,0,0,0,0,0,1,32,8,no_mcq;no_case
+12,History,"Kings, Farmers and Towns",True,43,43,0,0,0,0,0,5,26,12,no_mcq;no_case
+12,History,"Kinship, Caste and Class",True,38,38,0,0,0,0,0,3,27,8,no_mcq;no_case
+12,History,Mahatma Gandhi and the Nationalist Movement,True,29,29,0,0,0,0,0,1,24,4,no_mcq;no_case
+12,History,"Peasants, Zamindars and the State",True,39,39,0,0,0,0,0,1,30,8,no_mcq;no_case
+12,History,Rebels and the Raj,True,37,37,0,0,0,0,0,2,23,12,no_mcq;no_case
+12,History,"Thinkers, Beliefs and Buildings",True,56,56,0,0,0,0,0,7,43,6,no_mcq;no_case
+12,History,Through the Eyes of Travellers,True,41,41,0,0,0,0,0,5,24,12,no_mcq;no_case
+12,Mathematics,APPLICATION OF DERIVATIVES,True,246,203,43,34,17,5,8,60,144,42,
+12,Mathematics,APPLICATION OF INTEGRALS,True,41,24,17,14,1,7,3,15,26,0,no_hard
+12,Mathematics,CONTINUITY AND DIFFERENTIBILITY,True,371,320,51,17,26,7,1,93,220,58,
+12,Mathematics,DETERMINANTS,True,156,127,29,28,0,11,1,50,67,39,
+12,Mathematics,DIFFERENTIAL EQUATIONS,True,347,305,42,46,18,2,0,97,199,51,no_case
+12,Mathematics,INTEGRALS,True,764,706,58,70,35,6,0,183,526,55,no_case
+12,Mathematics,INVERSE TRIGONOMETRIC FUNCTIONS,True,154,127,27,26,13,2,1,54,76,24,
+12,Mathematics,LINEAR PROGRAMMING,True,62,36,26,12,11,3,0,15,41,6,no_case
+12,Mathematics,MATRICES,True,202,163,39,55,3,1,0,76,112,14,no_case
+12,Mathematics,PROBABILITY,True,141,110,31,22,13,0,8,30,103,8,
+12,Mathematics,RELATIONS AND FUNCTIONS,True,131,108,23,14,7,6,2,26,101,4,
+12,Mathematics,THREE DIMENSIONAL GEOMETRY,True,104,62,42,17,8,17,0,19,62,23,no_case
+12,Mathematics,VECTOR ALGEBRA,True,232,191,41,41,18,0,1,75,127,30,
+12,Physics,(not in syllabus) CURRENT AND ELECTRICITY,False,15,15,0,0,0,0,0,4,10,1,
+12,Physics,(not in syllabus) ELECTROMAGNETIC WAVE,False,7,7,0,0,0,0,0,2,5,0,
+12,Physics,(not in syllabus) ELECTROSTATIC POTENTIAL,False,12,12,0,0,0,0,0,2,9,1,
+12,Physics,(not in syllabus) RAY OPTICS,False,41,41,0,0,0,0,0,6,20,15,
+12,Physics,(not in syllabus) SEMICONDUCTORS,False,3,3,0,3,0,0,0,2,1,0,
+12,Physics,Alternating Current,True,73,38,35,24,8,7,0,21,43,9,no_case
+12,Physics,Atoms,True,93,55,38,41,16,0,1,40,47,6,
+12,Physics,Current Electricity,True,97,19,78,27,40,7,4,22,63,12,thin
+12,Physics,Dual Nature of Radiation and Matter,True,97,34,63,35,25,0,4,27,66,4,
+12,Physics,Electric Charges and Fields,True,111,84,27,17,4,6,0,23,69,19,no_case
+12,Physics,Electromagnetic Induction,True,101,44,57,30,20,7,0,23,68,10,no_case
+12,Physics,Electromagnetic Waves,True,58,19,39,21,18,0,0,29,22,7,thin;no_case
+12,Physics,Electrostatic Potential and Capacitance,True,80,33,47,17,15,9,6,7,64,9,
+12,Physics,Magnetism and Matter,True,44,30,14,13,1,0,0,11,31,2,no_hard;no_case
+12,Physics,Moving Charges and Magnetism,True,113,44,69,32,24,8,5,14,73,26,
+12,Physics,Nuclei,True,65,29,36,13,23,0,0,24,35,6,no_case
+12,Physics,Ray Optics and Optical Instruments,True,159,77,82,23,42,12,5,19,98,42,
+12,Physics,"Semiconductor Electronics: Materials, Devices and Simple Circuits",True,59,12,47,24,25,0,3,26,33,0,thin;no_hard
+12,Physics,Wave Optics,True,67,16,51,10,29,11,1,12,48,7,thin
+12,Political Science,Challenges of Nation-Building,True,47,47,0,2,0,0,0,10,33,4,no_mcq;no_case
+12,Political Science,Challenges to and Restoration of the Congress System,True,44,44,0,8,0,0,0,13,26,5,no_case
+12,Political Science,Contemporary Centres of Power,True,45,45,0,2,0,0,0,16,25,4,no_mcq;no_case
+12,Political Science,Contemporary South Asia,True,52,52,0,1,0,0,0,12,34,6,no_mcq;no_case
+12,Political Science,Environment and Natural Resources,True,57,57,0,3,0,0,0,7,48,2,no_mcq;no_hard;no_case
+12,Political Science,Era of One-Party Dominance,True,56,56,0,9,0,0,0,16,39,1,no_hard;no_case
+12,Political Science,Globalisation,True,32,32,0,4,0,0,0,17,12,3,no_mcq;no_case
+12,Political Science,India's External Relations,True,63,63,0,4,0,0,0,26,31,6,no_mcq;no_case
+12,Political Science,International Organisations,True,79,79,0,6,0,0,0,12,51,16,no_case
+12,Political Science,Politics of Planned Development,True,43,43,0,9,0,0,0,9,26,8,no_case
+12,Political Science,Recent Developments in Indian Politics,True,45,45,0,0,0,0,0,3,39,3,no_mcq;no_case
+12,Political Science,Regional Aspirations,True,25,25,0,0,0,0,0,2,18,5,no_mcq;no_case
+12,Political Science,Security in the Contemporary World,True,56,56,0,1,0,0,0,3,49,4,no_mcq;no_case
+12,Political Science,The Crisis of Democratic Order,True,53,53,0,3,0,0,0,10,40,3,no_mcq;no_case
+12,Political Science,The End of Bipolarity,True,41,41,0,5,0,0,0,10,26,5,no_case
