@@ -44,7 +44,9 @@ TOOLS: dict[str, ToolSpec] = {t.name: t for t in [
     ToolSpec("list_chapters", "Real NCERT chapter list for a class + subject. Call this before claiming a chapter "
              "does not exist, or to let the teacher pick the exact chapter.",
              paper.ListChaptersArgs, "read", paper.list_chapters),
-    ToolSpec("blueprint_defaults", "CBSE-style blueprint (sections, marks) for a test paper. Show it to the user.",
+    ToolSpec("blueprint_defaults", "CBSE-style blueprint (sections, marks) for a test paper. Show it to the user. "
+             "question_type='mcq' makes an MCQ-only paper (1 mark each); 'short_answer' / 'long_answer' likewise. "
+             "Several chapters: pass them comma-separated in `chapter`.",
              paper.BlueprintArgs, "read"),
     ToolSpec("generate_questions", "Generate the whole paper for the current blueprint in one batch (NCERT "
              "context), then run the verification gate and regenerate failed questions (max 3 rounds).",
