@@ -1624,6 +1624,10 @@ def _score_leaf(leaf: dict, ans: Optional[dict], answer_type: str, scheme_source
             verdict = "none"
         if mcq_override:
             verdict = "full"
+        elif not binary and verdict == "mostly" and leaf["marks"] <= 1.0:
+            # Benefit of doubt on 1-mark sub-parts: "mostly correct" earns full marks,
+            # matching CBSE examiner practice.
+            verdict = "full"
         elif binary and verdict != "full":
             verdict = "none"
         got = _half_floor(p["marks"] * VERDICT_FACTOR[verdict]) if attempted else 0.0
