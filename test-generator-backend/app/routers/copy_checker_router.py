@@ -11,6 +11,8 @@ uploads page photos to the private 'answer-sheets' bucket. The backend only does
   PATCH /copy-checker/sheets/{sheet_id}/questions/{q_no}/marks   teacher overrides one question's marks
         (the AI's marks stay in ai_result for comparison; every override is logged in
         smart_assignment_checks with result_json.type = "teacher_override")
+  GET /copy-checker/marked-copy/{session_id}/{sheet_index}   the checked copy as a red-pen PDF (ticks, marks,
+        total), drawn on the stored norm pages — no model call (answer_checker/marked_copy.py)
 
 Every row is read/written through a client bound to the caller's JWT (RLS = owner only). The
 service key is used only to download files, and only paths inside the caller's own folder.
@@ -31,7 +33,7 @@ from app.routers.smart_assignment_router import (
     ALLOWED_EXTENSIONS, DAILY_LIMIT, MAX_FILE_SIZE, OVERRIDE_TYPE, TABLE as HISTORY_TABLE, _Caller,
     _checks_today, _cleanup, _save_to_db, require_caller, with_retry,
 )
-from app.services.answer_checker import preprocess
+from app.services.answer_checker import preprocess, scheme_cache
 from app.services.answer_checker.copy_check import grade_copy
 from app.core.api_errors import AI_BUSY_MSG, ai_busy
 from app.services.answer_checker.usage_cost import (
@@ -39,7 +41,7 @@ from app.services.answer_checker.usage_cost import (
 )
 from app.services.smart_assignment_service import (
     CHECKER_MODEL, GRADE_CALL_TIMEOUT_S, RUBRIC_CALL_TIMEOUT_S, GeminiBusy, build_rubric, call_settings, is_timeout,
-    request_deadline, rubric_fingerprint, rubric_from_test_fast, usage_meter,
+    paper_fingerprints, request_deadline, rubric_from_test_fast, usage_meter,
     _auto_or_groups, _counted_total, repair_roman_subparts, teacher_total_of,
 )
 
@@ -134,14 +136,27 @@ def _record_failed_build(session_id: str, spent: dict) -> None:
     logger.warning(f"[checker] rubric build failed after billed calls, usage not stored: {why}: {add_usage({}, spent)}")
 
 
-def _reusable_rubric(teacher_id, fingerprint: str, session_id: str) -> dict | None:
-    """The teacher's own ready scheme for the very same paper + key files, or None (never raises)."""
+def _reusable_rubric(teacher_id, fingerprints: list, session_id: str) -> dict | None:
+    """The teacher's own ready scheme for the very same paper + key files, or None (never raises): their sessions
+    first (their edits included), then the per-paper copy in Storage that outlives a deleted session."""
     try:
-        r = _rubric_store().reusable_rubric(str(teacher_id), fingerprint, str(session_id))
+        r = _rubric_store().reusable_rubric(str(teacher_id), fingerprints, str(session_id))
     except Exception as e:     # a failed lookup only costs one scheme build
         logger.warning(f"[checker] scheme reuse lookup skipped: {type(e).__name__}")
+        r = None
+    if isinstance(r, dict) and r.get("questions"):
+        return r
+    return scheme_cache.load(_scheme_storage(), teacher_id, fingerprints)
+
+
+def _scheme_storage():
+    """Storage with the service key for the per-paper scheme copies (None when it cannot be set up)."""
+    try:
+        from app.services.job_worker import SupabaseStorage
+        return SupabaseStorage(get_supabase_admin)
+    except Exception as e:
+        logger.warning(f"[checker] scheme cache unavailable: {type(e).__name__}")
         return None
-    return r if isinstance(r, dict) and r.get("questions") else None
 
 
 def _build_session_rubric(c: _Caller, session_id: str, force: bool, deadline: float | None = None) -> dict:
@@ -179,9 +194,10 @@ def _build_session_rubric(c: _Caller, session_id: str, force: bool, deadline: fl
             key = [_download_own(c, p, "akey_") for p in (s.get("key_paths") or [])[:MAX_PAGES]]
             paths = qp + key
             total = teacher_total_of(s)
-            fingerprint = rubric_fingerprint(qp, key, total)
+            fingerprint, content_fp = paper_fingerprints(qp, key, total)
+            fps = [f for f in (fingerprint, content_fp) if f]
             reused = (None if force or prior or not s.get("teacher_id")
-                      else _reusable_rubric(s["teacher_id"], fingerprint, session_id))
+                      else _reusable_rubric(s["teacher_id"], fps, session_id))
             if reused:
                 rubric = {**reused, "reused_from_scheme": True}
                 logger.info("[checker] same paper as an earlier check: scheme reused, no AI call")
@@ -191,6 +207,8 @@ def _build_session_rubric(c: _Caller, session_id: str, force: bool, deadline: fl
                     rubric = build_rubric(qp, key, **({"teacher_total": total} if total else {}))
                 logger.info(f"[checker] rubric usage: {meter.as_dict()}")
             rubric["source_fingerprint"] = fingerprint
+            if content_fp:
+                rubric["content_fingerprint"] = content_fp
     except HTTPException as e:
         _update_session(c, session_id, {"rubric_status": "failed", "rubric_error": str(e.detail)[:300]})
         raise
@@ -215,10 +233,15 @@ def _build_session_rubric(c: _Caller, session_id: str, force: bool, deadline: fl
                          usage=meter.as_dict(), session_id=session_id)
     elif prior.get("build"):                   # rebuilt from the saved test (no Gemini call): keep the history
         rubric["build"] = prior["build"]
-    return _update_session(c, session_id, {
+    saved = _update_session(c, session_id, {
         "rubric": rubric, "rubric_status": "ready", "rubric_error": None,
         "total_marks": rubric.get("total_marks"),
     })
+    if meter is not None and not meter.as_dict().get("fallback_used") and s.get("teacher_id"):
+        # kept per paper for this teacher's next session (primary model only)
+        scheme_cache.save(_scheme_storage(), s["teacher_id"],
+                          [rubric.get("source_fingerprint"), rubric.get("content_fingerprint")], rubric)
+    return saved
 
 
 class RubricRequest(BaseModel):
@@ -516,6 +539,86 @@ async def override_question_marks(sheet_id: str, q_no: str, body: MarksOverride,
         logger.error(f"Marks override failed: {e}", exc_info=True)
         raise HTTPException(status_code=500, detail="Could not save the marks. Please try again.")
     return {"ok": True, "sheet": sheet}
+
+
+# ── Red-pen marked copy, rendered on the server ─────────────────────────────────────────────
+
+def _sheet_for_marked_copy(c: _Caller, session_id: str, sheet_ref: str) -> dict:
+    """One copy of the session, by id or by its 0-based position (oldest first, id breaks ties).
+    RLS = owner only, so another teacher's session or copy is simply "not found"."""
+    _get_session(c, session_id)
+    cols = "id, session_id, student_name, status, ai_result, final_marks, max_marks"
+    try:
+        uuid.UUID(sheet_ref)
+        r = with_retry(lambda: c.db.table("check_sheets").select(cols)
+                       .eq("session_id", session_id).eq("id", sheet_ref).limit(1).execute())
+        rows = r.data or []
+    except ValueError:
+        if not sheet_ref.isdigit() or len(sheet_ref) > 4:
+            raise HTTPException(status_code=404, detail="Student copy not found.")
+        idx = int(sheet_ref)
+        r = with_retry(lambda: c.db.table("check_sheets").select("id").eq("session_id", session_id)
+                       .order("created_at").order("id").range(idx, idx).execute())
+        if not r.data:
+            raise HTTPException(status_code=404, detail="Student copy not found.")
+        sid = r.data[0]["id"]
+        rows = with_retry(lambda: c.db.table("check_sheets").select(cols).eq("id", sid).limit(1).execute()).data or []
+    if not rows:
+        raise HTTPException(status_code=404, detail="Student copy not found.")
+    return rows[0]
+
+
+def _marked_copy_filename(student_name: str) -> tuple:
+    """(ASCII fallback, RFC 5987 UTF-8 form) for Content-Disposition — names may be in Hindi."""
+    import re
+    from urllib.parse import quote
+    clean = re.sub(r'[\\/:*?"<>|\x00-\x1f]+', "_", (student_name or "").strip())[:60] or "student"
+    name = f"Marked_Copy_{clean}.pdf"
+    ascii_name = re.sub(r"[^A-Za-z0-9._-]+", "_", name)
+    return ascii_name, quote(name)
+
+
+@router.get("/marked-copy/{session_id}/{sheet_index}")
+async def marked_copy(session_id: str, sheet_index: str, c: _Caller = Depends(require_caller)):
+    """The checked copy with a tick / cross and the marks of every question in the margin, total on page 1.
+    `sheet_index` is the copy's 0-based position in the session (oldest first) or its id. No model call."""
+    import io
+    from fastapi.responses import StreamingResponse
+    from app.services.answer_checker.marked_copy import MarkedCopyTooLarge, generate_marked_copy, total_marks_of
+
+    _uuid_or_404(session_id, "Check session")
+    sheet = await run_in_threadpool(_sheet_for_marked_copy, c, session_id, sheet_index)
+    result = sheet.get("ai_result") or {}
+    if sheet.get("status") not in ("checked", "approved") or not result.get("graded_questions"):
+        raise HTTPException(status_code=400, detail="This copy has not been checked yet.")
+    norm_pages = result.get("norm_pages") or []
+    if not norm_pages:
+        raise HTTPException(status_code=400, detail="This copy was checked before marked copies existed. Check it again to get one.")
+
+    # The pages are read with the service key, so only this copy's own folder may be read.
+    folder = f"{c.user.id}/{session_id}/{sheet['id']}/norm/"
+
+    def fetch(path: str) -> bytes:
+        if not path.startswith(folder) or ".." in path.split("/"):
+            raise PermissionError("page outside the copy's folder")
+        return with_retry(lambda: get_supabase_admin().storage.from_(BUCKET).download(path))
+
+    try:
+        pdf = await generate_marked_copy(
+            result["graded_questions"], norm_pages, total_marks_of(sheet, result),
+            result.get("max_marks") or sheet.get("max_marks") or 0, sheet.get("student_name") or None, fetch=fetch)
+    except MarkedCopyTooLarge:
+        raise HTTPException(status_code=413, detail="This copy has too many pages to download in one file.")
+    except Exception as e:
+        logger.error(f"[marked-copy] failed for sheet {sheet['id']}: {type(e).__name__}: {e}", exc_info=True)
+        raise HTTPException(status_code=500, detail="Could not make the marked copy. Please try again.")
+
+    ascii_name, utf8_name = _marked_copy_filename(sheet.get("student_name") or "")
+    return StreamingResponse(io.BytesIO(pdf), media_type="application/pdf", headers={
+        "Content-Disposition": f"attachment; filename=\"{ascii_name}\"; filename*=UTF-8''{utf8_name}",
+        "Content-Length": str(len(pdf)),
+        "Cache-Control": "private, no-store",
+    })
 
 
 # ── "Give everyone full marks on this question" (migration 56) ───────────────────────────

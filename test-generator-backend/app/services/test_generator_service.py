@@ -3110,9 +3110,13 @@ def _split_batches(total: int, size: int) -> List[int]:
     return [min(size, total - i) for i in range(0, total, size)] if total > 0 else []
 
 
-def _generate_for_chapter(client, chapter, request, context_chunks, models, section_key=None, section_info=None, errors=None):
+def _generate_for_chapter(client, chapter, request, context_chunks, models, section_key=None, section_info=None, errors=None,
+                          overshoot=None, avoid=None):
+    """overshoot: extra questions asked for beyond the target (default: settings.OVERSHOOT_PER_CHAPTER).
+    avoid: text of a question the new ones must not repeat (single-question regenerate); added at the END of the
+    prompt, so the shared cached prefix stays the same."""
     target = chapter.quantity
-    ask = target + settings.OVERSHOOT_PER_CHAPTER
+    ask = target + (settings.OVERSHOOT_PER_CHAPTER if overshoot is None else overshoot)
     batch_size = settings.BATCH_SIZE
     is_accountancy = request.subject.lower() in ACCOUNTANCY_SUBJECTS
     is_stats = _is_statistics_question(chapter.chapter, getattr(chapter, 'topic', None))
@@ -3157,6 +3161,9 @@ def _generate_for_chapter(client, chapter, request, context_chunks, models, sect
                 chapter, request, context_chunks, bc,
                 section_key, section_info
             )
+
+        if avoid:
+            prompt += f"\n\nDo NOT repeat or rephrase this existing question; write a different one on another sub-topic: {avoid}"
 
         batch_qs = []
         order = _paper_models(models)
@@ -3771,6 +3778,35 @@ def generate_questions(request, context_chunks, feedback=None, cbse_pattern: boo
     if not all_questions:
         raise _nothing_generated("All chapters failed", errors)
     return all_questions
+
+
+# One-question regenerate (the ↻ button on a question card): the cheapest call that can give one good question.
+REGEN_CONTEXT_CHUNKS = 3      # source passages sent (a paper sends settings.MAX_CONTEXT_CHUNKS = 8)
+
+
+def generate_one_question(request, context_chunks, avoid_text=None):
+    """ONE question for ONE slot (request holds a single chapter row with quantity 1): one LLM call that asks for
+    exactly one question (no overshoot) and sends only REGEN_CONTEXT_CHUNKS source passages. The question being
+    replaced is named at the end of the prompt so it is not written again. Returns the question, or raises
+    GenerationError when nothing usable came back. A paper's batch rules (dedupe, top-up) do not apply."""
+    row = next((c for c in request.chapters if c.quantity > 0), None)
+    if row is None:
+        raise GenerationError("Nothing to generate.", 422)
+    assert_chapter_context(request, context_chunks)
+    if not context_chunks:
+        raise GenerationError("No NCERT content found.", 404)
+    client = _get_gemini_client()
+    models = [settings.GEMINI_GEN_MODEL]
+    fallback = getattr(settings, "GEMINI_FALLBACK_MODEL", None)
+    if fallback and fallback not in models:
+        models.append(fallback)
+    errors: list = []
+    avoid = re.sub(r"\s+", " ", avoid_text or "").strip()[:300] or None
+    made = _generate_for_chapter(client, row, request, list(context_chunks)[:REGEN_CONTEXT_CHUNKS], models,
+                                 errors=errors, overshoot=0, avoid=avoid)
+    if not made:
+        raise _nothing_generated("The question could not be generated", errors)
+    return made[0]
 
 
 generate_test = generate_questions

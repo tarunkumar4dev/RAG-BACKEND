@@ -398,13 +398,64 @@ class DeepSeekProvider:
         return self._usage(res, usage)
 
 
+# One HTTP client per provider, reused across requests. get_provider() is called on every turn; building a fresh
+# anthropic.Anthropic / httpx.Client each time threw away the keep-alive pool, so every turn paid a new TLS handshake
+# (~100-300 ms to the LLM API). The clients are thread-safe; the provider object stays per-call so model/cache are fresh.
+_shared_clients: dict[str, Any] = {}
+_shared_clients_lock = __import__("threading").Lock()
+
+
+def _shared_client(key: str, build: Any) -> Any:
+    with _shared_clients_lock:
+        c = _shared_clients.get(key)
+        if c is None:
+            c = build()                 # may raise KeyError (missing API key): not cached, retried next call
+            _shared_clients[key] = c
+        return c
+
+
+def reset_shared_clients() -> None:
+    """Drop the pooled LLM clients (tests / after a key rotation)."""
+    with _shared_clients_lock:
+        _shared_clients.clear()
+
+
+def _build_anthropic_client() -> Any:
+    import anthropic
+    return anthropic.Anthropic(api_key=os.environ[config.ANTHROPIC_KEY_ENV], max_retries=0,
+                               timeout=anthropic.Timeout(90.0, connect=5.0))
+
+
+def _build_deepseek_client() -> Any:
+    import httpx
+    return httpx.Client(base_url=config.DEEPSEEK_BASE_URL, timeout=httpx.Timeout(90.0, connect=5.0))
+
+
+def _build_gemini_client() -> Any:
+    from google import genai
+    from google.genai import types as _gt
+    return genai.Client(api_key=os.environ[config.GEMINI_KEY_ENV].strip(),
+                        http_options=_gt.HttpOptions(api_version="v1beta"))
+
+
 def get_provider(name: Optional[str] = None, model: Optional[str] = None) -> LLMProvider:
     name = name or config.PROVIDER
     if name == "gemini":
-        return GeminiProvider(model=model)
+        return GeminiProvider(client=_shared_client("gemini", _build_gemini_client), model=model)
     if name == "deepseek":
-        return DeepSeekProvider(model=model)
-    return AnthropicProvider(model=model)
+        return DeepSeekProvider(client=_shared_client("deepseek", _build_deepseek_client), model=model)
+    return AnthropicProvider(client=_shared_client("anthropic", _build_anthropic_client), model=model)
+
+
+def voice_provider() -> Optional[LLMProvider]:
+    """A dedicated fast provider for voice turns (config.VOICE_PROVIDER / VOICE_MODEL). None = use the normal provider
+    and routing. Fail-safe: if the chosen provider's key is missing, return None so voice still works on the default."""
+    if not (config.VOICE_PROVIDER or config.VOICE_MODEL):
+        return None
+    try:
+        return get_provider(config.VOICE_PROVIDER, config.VOICE_MODEL)
+    except Exception:  # noqa: BLE001  missing key / bad config: never break voice over an optional speed-up
+        return None
 
 
 def fast_provider_for(main: LLMProvider) -> Optional[LLMProvider]:

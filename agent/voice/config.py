@@ -55,7 +55,7 @@ TTS_LANGUAGE = {"hi": "hi-IN", "hi-en": "hi-IN", "en": "en-IN"}
 STT_INR_PER_MIN = 0.49               # billed per second
 TTS_INR_PER_1000_CHARS = {"bulbul:v4-flash": 1.00, "bulbul:v3": 3.00, "bulbul:v2": 3.00}
 GEMINI_AUDIO_TOKENS_PER_S = 32       # aistudio.google.com/docs/audio
-INR_PER_USD = 84.0
+INR_PER_USD = 96.0
 # Gemini AUDIO input is priced separately from text (aistudio.google.com/docs/pricing, read 12 Nov 2026, Gate 2 #7):
 # gemini-2.5-flash $1.00/M audio (text $0.30), gemini-3-flash-preview $1.00, gemini-2.5-flash-lite $0.30.
 # The old code used the text price, undercounting Gemini STT ~3.3x. Unknown model -> $1.00 (conservative).
