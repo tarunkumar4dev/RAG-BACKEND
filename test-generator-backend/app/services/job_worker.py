@@ -47,7 +47,7 @@ from app.routers.copy_checker_router import _compact
 from app.routers.smart_assignment_router import DAILY_LIMIT, _storage_path, day_start_ist
 from app.services import smart_assignment_service as svc
 from app.services.answer_checker import (
-    advanced, copy_check, leniency, portal_result, preprocess, reliability, upload_validation, verify,
+    advanced, copy_check, leniency, portal_result, preprocess, reliability, scheme_cache, upload_validation, verify,
 )
 from app.services.answer_checker.usage_cost import (
     _COUNTERS, _CHECKER_PRICES_USD, INR_PER_USD, _price_inr, add_usage, emit_usage_event, est_cost_inr,
@@ -641,9 +641,12 @@ class JobWorker:
                 if not qp:
                     raise JobError("KEY_MISSING", MSG["QP_MISSING"], final=True)
                 total = svc.teacher_total_of(session)
-                fingerprint = svc.rubric_fingerprint(qp, key, total)
+                fingerprint, content_fp = svc.paper_fingerprints(qp, key, total)
+                fps = [f for f in (fingerprint, content_fp) if f]
                 # a session that had a scheme is being REbuilt (the teacher wants a fresh one): never reuse then
-                reused = None if prior else self._reusable_rubric(job["teacher_id"], fingerprint, session["id"])
+                reused = None if prior else self._reusable_rubric(job["teacher_id"], fps, session["id"])
+                if reused is None and not prior:     # the teacher's sessions with this paper may have been deleted
+                    reused = scheme_cache.load(getattr(self, "storage", None), job["teacher_id"], fps)
                 if reused:
                     rubric = {**reused, "reused_from_scheme": True}
                     logger.info(f"[jobs] {self._job_tag} same paper as an earlier check: scheme reused, no AI call")
@@ -657,6 +660,8 @@ class JobWorker:
                             finally:
                                 self._run_usage = add_usage(self._run_usage, meter.as_dict())
                 rubric["source_fingerprint"] = fingerprint
+                if content_fp:
+                    rubric["content_fingerprint"] = content_fp
         except JobError:
             raise
         except Exception as e:
@@ -679,6 +684,9 @@ class JobWorker:
         elif prior.get("build"):                     # rebuilt from the saved test / reused: keep earlier builds' cost
             rubric["build"] = prior["build"]
         self.store.save_rubric(session["id"], rubric)
+        if used_ai and not rubric["fallback_used"]:  # kept per paper for this teacher's next session (primary only)
+            scheme_cache.save(getattr(self, "storage", None), job["teacher_id"],
+                              [rubric.get("source_fingerprint"), rubric.get("content_fingerprint")], rubric)
         self.store.finish(job["id"], True, usage=usage)
         if used_ai:
             self._emit(job, ok=True, usage=usage)
@@ -686,7 +694,7 @@ class JobWorker:
         logger.info(f"[jobs] {self._job_tag} session scheme ready: {rubric.get('total_questions')} questions, "
                     f"{rubric.get('total_marks')} marks; {woken} waiting copies woken")
 
-    def _reusable_rubric(self, teacher_id, fingerprint: str, session_id) -> Optional[dict]:
+    def _reusable_rubric(self, teacher_id, fingerprint, session_id) -> Optional[dict]:
         try:
             r = self.store.reusable_rubric(str(teacher_id), fingerprint, str(session_id))
         except Exception as e:      # a failed lookup only costs one scheme build
