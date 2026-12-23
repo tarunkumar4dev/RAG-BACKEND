@@ -547,7 +547,7 @@ def _sheet_for_marked_copy(c: _Caller, session_id: str, sheet_ref: str) -> dict:
     """One copy of the session, by id or by its 0-based position (oldest first, id breaks ties).
     RLS = owner only, so another teacher's session or copy is simply "not found"."""
     _get_session(c, session_id)
-    cols = "id, session_id, student_name, status, ai_result, final_marks, max_marks"
+    cols = "id, session_id, student_name, status, ai_result, ai_marks, final_marks, grace_marks, max_marks"
     try:
         uuid.UUID(sheet_ref)
         r = with_retry(lambda: c.db.table("check_sheets").select(cols)
@@ -603,10 +603,11 @@ async def marked_copy(session_id: str, sheet_index: str, c: _Caller = Depends(re
             raise PermissionError("page outside the copy's folder")
         return with_retry(lambda: get_supabase_admin().storage.from_(BUCKET).download(path))
 
+    paper_max = result.get("max_marks") or sheet.get("max_marks") or 0
     try:
-        pdf = await generate_marked_copy(
-            result["graded_questions"], norm_pages, total_marks_of(sheet, result),
-            result.get("max_marks") or sheet.get("max_marks") or 0, sheet.get("student_name") or None, fetch=fetch)
+        pdf = await generate_marked_copy(    # one final total (earned + grace, capped), as everywhere else
+            result["graded_questions"], norm_pages, total_marks_of(sheet, result, paper_max),
+            paper_max, sheet.get("student_name") or None, fetch=fetch)
     except MarkedCopyTooLarge:
         raise HTTPException(status_code=413, detail="This copy has too many pages to download in one file.")
     except Exception as e:

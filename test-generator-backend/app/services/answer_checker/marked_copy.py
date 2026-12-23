@@ -19,6 +19,7 @@ page is printed at its real paper size. "px" below always means an image pixel.
 import asyncio
 import io
 import logging
+import math
 from typing import Callable, Optional
 
 logger = logging.getLogger(__name__)
@@ -338,13 +339,54 @@ async def generate_marked_copy(graded_questions: list, norm_pages: list, total_m
     return pdf
 
 
-def total_marks_of(sheet: dict, result: dict) -> float:
-    """The total the student was given: approved marks (AI + grace, migration 47) when set, else the total with the
-    teacher's overrides, else the grader's."""
-    for v in (sheet.get("final_marks"), result.get("teacher_total"), result.get("total_marks_awarded")):
-        if v is not None:
-            return float(v)
-    return float(sum(marks_of(q) for q in counted(result.get("graded_questions"))))
+def _num(v) -> Optional[float]:
+    if v is None or v == "":
+        return None
+    try:
+        f = float(v)
+    except (TypeError, ValueError):
+        return None
+    return f if math.isfinite(f) else None
 
 
-__all__ = ["generate_marked_copy", "render_marked_copy", "place", "MarkedCopyTooLarge", "total_marks_of"]
+def copy_total(sheet: dict, paper_max=None) -> Optional[dict]:
+    """A copy's final total — the SAME rule as the database trigger a4_check_sheet_final (migrations 47 / 55) and the
+    frontend's src/components/checker/copyTotal.ts. The case table tests/fixtures/copy_total_cases.json is a copy of
+    the frontend's copyTotal.cases.json and runs against both; change them together.
+
+      1. earned: approved with final_marks → final_marks − grace (the server's own total already holds the grace);
+         otherwise, once checked → teacher_total, else total_marks_awarded, else ai_marks, else counted questions.
+      2. neither (not approved and no ai_result) → None.
+      3. grace on top, lowered (half marks) so earned + grace never passes the paper maximum; earned is never cut.
+      4. total = earned + grace, one decimal.
+
+    Returns {"earned", "grace", "total", "max"} or None."""
+    result = sheet.get("ai_result") or None
+    stored = max(0.0, _num(sheet.get("grace_marks")) or 0.0)
+    final = _num(sheet.get("final_marks"))
+    if sheet.get("status") == "approved" and final is not None:
+        earned = final - stored
+    elif not result:
+        return None
+    else:
+        earned = next((v for v in (_num(result.get("teacher_total")), _num(result.get("total_marks_awarded")),
+                                   _num(sheet.get("ai_marks"))) if v is not None), None)
+        if earned is None:
+            earned = sum(marks_of(q) for q in counted(result.get("graded_questions")))
+    earned = round(earned, 1)
+
+    mx = _num(paper_max) or _num(sheet.get("max_marks")) or _num((result or {}).get("max_marks")) or None
+    grace = stored
+    if mx is not None and mx > 0 and earned + grace > mx:
+        grace = max(0.0, math.floor((mx - earned) * 2) / 2)
+    return {"earned": earned, "grace": grace, "total": round(earned + grace, 1), "max": mx}
+
+
+def total_marks_of(sheet: dict, result: dict, paper_max=None) -> float:
+    """The one number printed in the total box: copy_total()'s final total (earned + grace, capped at the maximum).
+    `result` is the copy's ai_result (kept as an argument for older callers)."""
+    t = copy_total({**sheet, "ai_result": sheet.get("ai_result") or result}, paper_max)
+    return float(t["total"]) if t else float(sum(marks_of(q) for q in counted((result or {}).get("graded_questions"))))
+
+
+__all__ = ["generate_marked_copy", "render_marked_copy", "place", "MarkedCopyTooLarge", "total_marks_of", "copy_total"]
