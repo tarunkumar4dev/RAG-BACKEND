@@ -43,11 +43,12 @@ from collections import Counter
 from typing import Callable, Optional
 
 from app.core.log_mask import PIIMaskFilter, mask_name
-from app.routers.copy_checker_router import _compact
+from app.routers.copy_checker_router import _compact, consistency_extras
 from app.routers.smart_assignment_router import DAILY_LIMIT, _storage_path, day_start_ist
 from app.services import smart_assignment_service as svc
 from app.services.answer_checker import (
-    advanced, copy_check, leniency, portal_result, preprocess, reliability, scheme_cache, upload_validation, verify,
+    advanced, answer_mapping, copy_check, leniency, name_check, portal_result, preprocess, reliability, result_fingerprint,
+    scheme_cache, upload_validation, verify,
 )
 from app.services.answer_checker.usage_cost import (
     _COUNTERS, _CHECKER_PRICES_USD, INR_PER_USD, _price_inr, add_usage, emit_usage_event, est_cost_inr,
@@ -776,7 +777,18 @@ class JobWorker:
                     self._sheet_file(path, folder, f"p{i}_", MSG["PAGE_MISSING"], temps)
             t0 = time.time()
             strictness = session.get("strictness") or "medium"
+            fp = None
+            if answer_mapping.enabled():
+                # Same pages already checked under another student of this teacher → stop, don't grade silently.
+                # (No "reuse the stored result" here: a job for an already-checked copy is always the teacher's
+                # explicit "Check again", which must grade fresh; the comparison is recorded as ai_result.recheck.)
+                fp = result_fingerprint.compute(temps, rubric, strictness)
+                dup = result_fingerprint.find_duplicate(fp, self.store.fingerprinted_sheets(job["teacher_id"], sheet["id"]))
+                if dup and not result_fingerprint.override(sheet):
+                    raise JobError("BAD_FILE", result_fingerprint.duplicate_message(
+                        dup, str(dup.get("session_id")) == str(session["id"])), final=True)
             result, ordered, gusage = self._grade(temps, rubric, strictness)
+            result["_fp"] = fp
             with self._stage("save_pages"):
                 result["norm_pages"] = self._save_pages(job, ordered, "p", 0)
             result["usage"] = gusage
@@ -838,6 +850,7 @@ class JobWorker:
 
     def _save_direct(self, job, sheet, session, rubric, result, meta, strictness) -> None:
         self._second_check(result, rubric, strictness)
+        consistency_extras(result, result.pop("_fp", None), sheet.get("ai_result"), sheet.get("student_name"))
         grade_usage = result.get("usage") or {}
         graded_by = sorted(set(grade_usage.get("models") or []) |
                            ({grade_usage["model"]} if grade_usage.get("model") else set()))

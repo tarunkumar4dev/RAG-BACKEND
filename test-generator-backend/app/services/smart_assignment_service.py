@@ -45,7 +45,7 @@ from google.genai import errors as genai_errors
 from google.genai import types as genai_types
 from app.services.math_spans import protect_math_json
 from app.core.config import settings
-from app.services.answer_checker import confidence as confidence_rules, crosscheck
+from app.services.answer_checker import answer_mapping, confidence as confidence_rules, crosscheck
 from app.services.answer_checker.usage_cost import call_cost_inr
 
 logger = logging.getLogger(__name__)
@@ -54,7 +54,16 @@ _USE_DEEPSEEK = settings.LLM_PROVIDER == "deepseek" and bool(settings.DEEPSEEK_A
 
 CHECKER_API_KEY = os.getenv("CHECKER_GEMINI_API_KEY")
 # Model ids live in app/core/config.py: settings.CHECKER_GEMINI_MODEL and CHECKER_GEMINI_FALLBACK_MODELS.
-DEEPSEEK_CHECKER_MODEL = settings.CHECKER_DEEPSEEK_MODEL
+# DeepSeek model PIN — settings.CHECKER_DEEPSEEK_PIN holds the id and the thinking mode (docs/answer-mapping.md §2.0). `deepseek-chat`
+# was announced discontinued on 2026-07-24 and only meant "deepseek-v4-flash, non-thinking". DeepSeek documents no
+# dated snapshot id (api-docs read 23 Dec 2026): `deepseek-flash` is the current name (V4.1-Flash-1214 today) and
+# its thinking mode is ON unless disabled, so the pin names it and disables thinking explicitly. Each response's
+# system_fingerprint is recorded so a backend change under the same name is visible. CHECKER_DEEPSEEK_PIN=on turns
+# the pin on; off keeps settings.CHECKER_DEEPSEEK_MODEL exactly as before (until the fixtures are verified live).
+DEEPSEEK_PIN = settings.CHECKER_DEEPSEEK_PIN
+DEEPSEEK_PIN_ON = os.getenv("CHECKER_DEEPSEEK_PIN", "off").strip().lower() == "on"
+DEEPSEEK_CHECKER_MODEL = DEEPSEEK_PIN["model"] if DEEPSEEK_PIN_ON else settings.CHECKER_DEEPSEEK_MODEL
+DEEPSEEK_THINKING = DEEPSEEK_PIN["thinking"] if DEEPSEEK_PIN_ON else None
 GEMINI_CHECKER_MODEL = settings.CHECKER_GEMINI_MODEL
 # The model that is SUPPOSED to mark copies. Any other model that answers = fallback (flagged for the teacher).
 # Until 11 Dec this stayed the Gemini id under DeepSeek, so every DeepSeek copy was flagged "backup model".
@@ -189,17 +198,20 @@ def _call_deepseek_checker(contents: list, tag: str):
     timeout = _call_timeout.get() or CHECKER_TIMEOUT_S
     _count_call(tag)
     t0 = time.time()
+    payload = {
+        "model": DEEPSEEK_CHECKER_MODEL,
+        "messages": messages,
+        "temperature": 0,
+        "response_format": {"type": "json_object"},
+        "max_tokens": _max_output.get() or MAX_OUTPUT_TOKENS,
+    }
+    if DEEPSEEK_THINKING:
+        payload["thinking"] = {"type": DEEPSEEK_THINKING}
     try:
         resp = httpx.post(
             "https://api.deepseek.com/chat/completions",
             headers={"Authorization": f"Bearer {settings.DEEPSEEK_API_KEY}"},
-            json={
-                "model": DEEPSEEK_CHECKER_MODEL,
-                "messages": messages,
-                "temperature": 0,
-                "response_format": {"type": "json_object"},
-                "max_tokens": _max_output.get() or MAX_OUTPUT_TOKENS,
-            },
+            json=payload,
             timeout=timeout,
         )
     except httpx.TimeoutException as e:
@@ -233,8 +245,16 @@ def _call_deepseek_checker(contents: list, tag: str):
         ),
         candidates=[SimpleNamespace(finish_reason=data.get("choices", [{}])[0].get("finish_reason", "STOP"))],
     )
+    meter = _meter.get()
+    if meter is not None and data.get("system_fingerprint"):
+        meter.system_fingerprints.add(str(data["system_fingerprint"])[:64])
     _log_usage(tag, DEEPSEEK_CHECKER_MODEL, response, elapsed)
     return response
+
+
+def checker_model_id() -> str:
+    """The model + mode that marks copies, as it goes into a result fingerprint."""
+    return f"{CHECKER_MODEL}|thinking={DEEPSEEK_THINKING or 'default'}" if _USE_DEEPSEEK else CHECKER_MODEL
 
 
 # 24 Oct (prod): 10 of 23 copies of one class were marked by gemini-3-flash-preview after the primary failed, and
@@ -373,14 +393,18 @@ class UsageMeter:
     models_by_tag: dict = field(default_factory=dict)   # "GRADE" → model that answered it
     fallback_used: bool = False       # some call was answered by a model other than CHECKER_MODEL
     cost_inr: float = 0.0             # each call priced by the model that answered it (DeepSeek ≠ Gemini prices)
+    system_fingerprints: set = field(default_factory=set)   # DeepSeek backend configuration(s) that answered
 
     def as_dict(self) -> dict:
-        return {"gemini_calls": self.calls, "billed_calls": self.billed_calls, "input_tokens": self.input_tokens,
-                "output_tokens": self.output_tokens, "thinking_tokens": self.thinking_tokens,
-                "cached_tokens": self.cached_tokens, "est_cost_inr": round(self.cost_inr, 4),
-                "ms_by_tag": dict(self.ms_by_tag), "model": self.model,
-                "models_by_tag": dict(self.models_by_tag), "fallback_used": self.fallback_used,
-                "primary_model": CHECKER_MODEL}
+        out = {"gemini_calls": self.calls, "billed_calls": self.billed_calls, "input_tokens": self.input_tokens,
+               "output_tokens": self.output_tokens, "thinking_tokens": self.thinking_tokens,
+               "cached_tokens": self.cached_tokens, "est_cost_inr": round(self.cost_inr, 4),
+               "ms_by_tag": dict(self.ms_by_tag), "model": self.model,
+               "models_by_tag": dict(self.models_by_tag), "fallback_used": self.fallback_used,
+               "primary_model": CHECKER_MODEL}
+        if self.system_fingerprints:
+            out["system_fingerprints"] = sorted(self.system_fingerprints)
+        return out
 
 
 _meter: contextvars.ContextVar[Optional[UsageMeter]] = contextvars.ContextVar("checker_meter", default=None)
@@ -1540,6 +1564,26 @@ def _lean_reply(prompt: str) -> str:
     return prompt[:i] + _GRADE_REPLY_LEAN if i >= 0 else prompt
 
 
+def _grading_prompt(rubric: dict, strictness: str, require_identity: bool, mapping: bool = False) -> str:
+    """The static (per-paper, cacheable) part of the grade call. The mapping rules go at the END, so the prefix the
+    copies of a session share — rubric included — is unchanged."""
+    prompt = _build_grading_prompt(rubric, strictness, require_identity)
+    if GRADE_OUTPUT == "lean":
+        prompt = _lean_reply(prompt)
+    if mapping:
+        prompt += answer_mapping.MAPPING_RULES
+    return prompt
+
+
+def grading_prompt_version(rubric: dict, strictness: str) -> str:
+    """Hash of every instruction a copy of this paper is graded with (prompt + page notes + mapping rules), for the
+    result fingerprint: any wording change → a new version, without anyone remembering to bump a constant."""
+    strictness = strictness if strictness in STRICTNESS_RULES else "medium"
+    text = (_grading_prompt(rubric, strictness, False, answer_mapping.enabled()) + _PAGE_META_NOTE
+            + (_PAGE_META_LEAN if GRADE_OUTPUT == "lean" else ""))
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
+
+
 def _build_grading_prompt(rubric: dict, strictness: str, require_identity: bool) -> str:
     rubric_json = json.dumps(_rubric_for_prompt(rubric), indent=1, ensure_ascii=False)
     rule = STRICTNESS_RULES.get(strictness, STRICTNESS_RULES["medium"])
@@ -1928,9 +1972,10 @@ def grade_sheet(
     # byte-for-byte. DeepSeek caches prompt prefixes on disk by default and bills a hit at about a tenth,
     # and the rubric alone is ~6.5k tokens — but only a *prefix* can match, so anything that varies per
     # copy (page count, page images) has to come after it.
-    prompt = _build_grading_prompt(rubric, strictness, require_identity)
-    if GRADE_OUTPUT == "lean":
-        prompt = _lean_reply(prompt)
+    # Answer mapping v2 (copy checker only): the same call also lists every handwriting block, and our resolver —
+    # not the model — decides which block answers which question (answer_checker/answer_mapping.py).
+    mapping_on = page_meta and answer_mapping.enabled()
+    prompt = _grading_prompt(rubric, strictness, require_identity, mapping_on)
     note = ""
     if len(pages) > 1:
         note = (f"The answer sheet is given as {len(pages)} page images, in order (page 1 first). "
@@ -1939,6 +1984,12 @@ def grade_sheet(
         note += _PAGE_META_NOTE + (_PAGE_META_LEAN if GRADE_OUTPUT == "lean" else "")
     try:
         grading = _generate_json(client, [prompt, *([note] if note else []), *pages], "GRADE", max_retries)
+        if mapping_on:
+            def _repair(sub_rubric: dict, page_indices: list, repair_note: str) -> dict:
+                # ONE targeted call: only the questions to re-grade, only the pages their blocks are on
+                return _generate_json(client, [_grading_prompt(sub_rubric, strictness, False, False), repair_note,
+                                               *[pages[i] for i in page_indices]], "GRADE_REPAIR", max_retries)
+            grading = answer_mapping.apply(grading, rubric, len(pages), repair=_repair)
     finally:
         if own_upload:
             delete_files(pages)
@@ -1963,6 +2014,8 @@ def grade_sheet(
     }
     if page_meta:
         base["_page_meta"] = _clean_page_meta(grading.get("pages"), len(pages))
+    if grading.get("_mapping"):
+        base["mapping"] = grading["_mapping"]
     if not is_valid:
         return {**base, "is_valid": False,
                 "invalid_reason": str(grading.get("invalid_reason") or "Student identity could not be verified."),

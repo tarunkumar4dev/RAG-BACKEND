@@ -119,6 +119,9 @@ def add_usage(total: dict, part: dict) -> dict:
         out["models"] = sorted(models)          # every model that answered a call of this job (all runs, chunks)
     if part.get("fallback_used"):
         out["fallback_used"] = True
+    fps = set(out.get("system_fingerprints") or []) | set(part.get("system_fingerprints") or [])
+    if fps:
+        out["system_fingerprints"] = sorted(fps)   # DeepSeek backend configs that answered (model pin audit)
     out["est_cost_inr"] = round(cost, 4)
     return out
 

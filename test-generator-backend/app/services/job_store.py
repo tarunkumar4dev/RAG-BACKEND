@@ -402,6 +402,17 @@ class JobStore:
             self._insert_audit(cur, audit)
 
     # ── limits ────────────────────────────────────────────────────────
+    def fingerprinted_sheets(self, teacher_id: str, exclude_id: str) -> list:
+        """The teacher's other checked copies that carry page fingerprints (CHECKER_MAPPING=v2 duplicate check),
+        oldest first. Only this teacher's rows: another teacher's students are never named."""
+        return self._all(
+            """select json_build_object('id', id, 'session_id', session_id, 'student_name', student_name,
+                                        'fingerprints', ai_result->'fingerprints')
+               from public.check_sheets
+               where teacher_id = %s and id <> %s and ai_result ? 'fingerprints'
+                 and coalesce(checked_at, created_at) > now() - interval '180 days'
+               order by created_at, id limit 2000""", (teacher_id, exclude_id))
+
     def checks_today(self, teacher_id: str, since, exclude_job_id: str) -> int:
         """AI checks the teacher used today (audit rows; publish / unpublish / override / regrade rows are not
         checks) + copies of theirs being checked right now by other runs (not saved yet)."""
