@@ -120,6 +120,12 @@ class Settings:
     BATCH_SIZE: int = int(os.getenv("BATCH_SIZE", "5"))
     BATCH_DELAY: int = int(os.getenv("BATCH_DELAY", "0"))
     OVERSHOOT_PER_CHAPTER: int = int(os.getenv("OVERSHOOT_PER_CHAPTER", "1"))
+    # Question gate (app/services/question_gate.py), run on every generated question before it enters a paper.
+    # "enforce": drop a question that reads like another chapter, is outside the syllabus or contradicts the row's
+    # chapter / format. "shadow": keep it and write the reasons into validation_notes. "off": as before the gate.
+    # Difficulty and bloom_level findings never reject (the audit's judge agreed with a human on difficulty 12/20):
+    # they are notes only. Env QUESTION_GATE_MODE.
+    QUESTION_GATE_MODE: str = os.getenv("QUESTION_GATE_MODE", "enforce")
     GENERATION_TEMPERATURE: float = 0.55
     MAX_OUTPUT_TOKENS: int = int(os.getenv("MAX_OUTPUT_TOKENS", "16384"))
 

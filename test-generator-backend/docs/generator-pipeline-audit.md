@@ -249,3 +249,62 @@ A schema removes the escape problems of section 4 (LaTeX is then a plain string)
 - One run per row at temperature 0.55: rates such as "0 of 19 JSON failures" have wide error bars (95% upper bound about 14%).
 - The judge is an LLM; difficulty labels in particular should be read with section 5.
 - Environment: google-genai 0.8.0, free tier, afternoon of 23 Dec 2026; the 503 rate in 3.5 reflects that day.
+
+## 10. After integration (T4, branch feat/generator-gate-schema)
+
+What was wired into `app/services/test_generator_service.py` (the call layer T3 changed is not rewritten):
+
+| change | where | effect |
+|---|---|---|
+| question gate in `_parse_batch(raw, chapter, request, section_key=None, context_chunks=None)` | after the format checks, before `GeneratedQuestion` is built | `QUESTION_GATE_MODE` (default `enforce`): drop a question that reads like another chapter, is outside the syllabus, or whose echoed chapter / format contradicts the row; `shadow` keeps it and writes the reasons into `validation_notes`; `off` is the code as before. A drop counts in `stats.add_drop()` and is logged (`Dropped by gate`). |
+| reply schema from the call sites | `_generate_for_chapter.run_batch` (row format, `with_question_table` for Statistics, `with_answer_table` for the accountancy table formats, `section_key` for CBSE sections), `_generate_mixed_for_chapter.run_mixed_batch` (format enum = the batch's formats), the accountancy `ask()` (`is_or` for OR calls) | `response_schema=question_reply_schema(...)` reaches `_call_gemini` |
+| regenerate | `generate_one_question` | inherits the gate; when its only question is gated out it raises `GenerationError(MSG_REGEN_GATED, 422)`; no second call |
+| fixes a-d | `_extract_json`, `_quality_issue`, `_generate_mixed_for_chapter`, `generate_questions` / `generate_one_question` | see below |
+
+**Which checks reject (design choice).** The gate rejects only on wrong chapter (b), out of syllabus (c) and an echoed chapter or format that contradicts the row.
+The difficulty check (d) and `bloom_level` never reject: section 5 shows the judge agreed with a human on difficulty in 12 of 20 items, so a rejection on that
+signal would throw away good questions on a noisy label. Their findings (`echoed difficulty ...`, `bloom_level ... not valid for ...`, the structural proxy notes) are
+written into `validation_notes` in `enforce` and `shadow` mode. `validation_notes` is not read by the frontend and is overwritten by `/verify-answers`, so the
+delivered question looks as before. Marks, difficulty, chapter, format and `validation_status` stamped on a delivered question are unchanged.
+
+**Cost.** LLM calls per paper are the same as on main: the gate is deterministic code, the schema only constrains the reply, no retry was added. One deliberate
+difference: a reply in which the gate dropped every question is not followed by the paid fallback-model call that main makes for an empty reply (the same model would
+write the same kind of question, and main would have delivered the off-chapter question); the batch ends and the teacher sees a shortfall. `OVERSHOOT_PER_CHAPTER`
+is unchanged.
+
+**The four fixes.**
+a. `_extract_json` -> `_unmangle_latex`: after parsing, a control character (form feed, tab, newline, backspace, carriage return) that is directly followed by the rest of
+   a known LaTeX command (`rac`, `heta`, `imes`, `eq`, `eta`, `ho`, `ightarrow` ...) becomes the backslash form again. Short tails (`an`, `u`, `eq`, `ho`, `ight`) need a non-letter after
+   them, so a newline before "under" or "equal" stays a newline. Applies to every string in the reply.
+b. `_quality_issue`: options are compared after removing their `A)` label (`_option_key`). `_norm_text` was not used for this because it also drops signs: in the first live run it turned
+   `$x^2+3x-10$` and `$x^2-3x+10$` into the same option and 2 of 5 good Maths questions were dropped. `_option_key` keeps operators, signs and `^`.
+c. Mixed-format back-fill removed. After the exact per-format quota the leftover questions are by construction of another format (or surplus of an already full one), so the back-fill could
+   only replace a requested format with another. A short format now stays a shortfall (asked 2 MCQ + 2 short, model wrote 5 MCQ: 2 MCQ delivered, not 4).
+d. English Grammar / Writing Skills asked alone: the 404 `No NCERT content found.` came from `generate_questions` checking `context_chunks` before the pseudo-chapter path. Chosen: make it work
+   (smaller than a new 4xx, and the pseudo-chapter prompts never use NCERT text). The 404 now applies only when at least one requested chapter is a real chapter; same rule in `generate_one_question`.
+
+**Tests.** `tests/unit/test_generation_pipeline_gate.py` (31 tests).
+
+**Live smoke run** (google-genai 0.8.0, free tier, `gemini-3.5-flash-lite`, foreground, schema sent on every call; the 0.8.0 client refuses `propertyOrdering` before sending, the call layer retries
+without it, so every reply was decoded against the schema minus the ordering hint). Counts are for the final code:
+
+| row | asked | delivered | provider calls | JSON parse failures | gate rejects |
+|---|---|---|---|---|---|
+| Science 10 Acids, Bases and Salts, MCQ medium | 4 | 4 | 1 | 0 | 0 |
+| Maths 10 Quadratic Equations, MCQ hard | 4 | 4 | 1 | 0 | 0 |
+| Physics 12 Current Electricity, case based | 4 | 4 | 2 (primary 503, fallback ok) | 0 | 0 |
+| Accountancy 12 Share Capital, journal entry | 4 | 4 | 1 | 0 | 0 |
+| Science 10 assignment, MCQ 2 + short 1 + AR 1 | 4 | 4 (mcq 2, short 1, AR 1) | 1 | 0 | 0 |
+| Regenerate, Science 10 Control and Coordination, MCQ | 1 | 1 | 1 | 0 | 0 |
+
+0 control characters in any delivered question or explanation. Total provider calls for the session: 10 (the Quadratic row was run 4 times: the first three runs showed that `_norm_text` made
+sign-only options duplicates, 4 of 5 and 2 of 5 questions dropped; fixed with `_option_key`, final run 4 of 4). The gate rejected nothing in these live replies (no off-chapter or
+out-of-syllabus question was written); its drops are shown by the unit tests with off-chapter replies.
+
+**Follow-ups, not done here.**
+- The overshoot question is asked, paid for and discarded in 22.4% of generated questions (section 2, `derived.overshoot`); `OVERSHOOT_PER_CHAPTER` was left at 1.
+- Three test doubles (`tests/unit/audit_support.py` `fake_parse_batch_factory`, `test_assignment_mode` `_fake_call_llm`, `test_regenerate_question` `fake`) take no `response_schema` / `context_chunks`.
+  `_without_kwarg` re-calls without the keyword when Python reports exactly that unexpected keyword (nothing is sent twice). Update those doubles and delete the shim.
+- `/regenerate-question` turns every `GenerationError` except 503 into a generic 500 "Could not regenerate the question. Please try again."; `MSG_REGEN_GATED` (status 422) is written for the teacher but only reaches them if the endpoint passes 4xx messages through.
+- `scripts/check_generation_parser.py` fails on main too (it calls `_strip_subparts_from_stem`, which no longer exists, and 3 of its checks fail): it needs its own fix.
+- Difficulty is still only a prompt wish (root cause 2); the gate records a note, it does not measure it.

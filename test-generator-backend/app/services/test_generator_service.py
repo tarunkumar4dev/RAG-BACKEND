@@ -33,7 +33,8 @@ from google.genai import types as genai_types
 
 from app.services.math_spans import MATH_SPAN, protect_math_json
 from app.core.config import settings
-from app.services import dedup_gate, maths_syllabus
+from app.services import dedup_gate, maths_syllabus, question_gate as _question_gate
+from app.services.generation_schema import question_reply_schema
 from app.services.rag_service import (
     ChapterContextMissing, build_context_pieces, chapters_without_context, chunks_for_chapter, is_sourceless_chapter,
     normalize_chapter_key,
@@ -1706,7 +1707,35 @@ def _extract_questions_individually(text: str) -> list:
     return questions
 
 
+# A single-backslash LaTeX command written outside "$ $" is valid JSON when its first letter is a JSON escape letter
+# (\frac -> form feed + "rac", \theta -> tab + "heta", \neq -> newline + "eq", \beta -> backspace + "eta", \rho -> CR +
+# "ho"). json.loads decodes it silently, so the text reaches the paper with a control character in it. The control
+# character is turned back into backslash + letter only when what follows is the rest of a known command name; a
+# newline before an ordinary word ("\nunder", "\nequal") is left alone (short tails need a non-letter after them).
+_LATEX_CTRL_FIX = re.compile(
+    r"\x0c(?=rac|orall)"
+    r"|\t(?=heta|imes|ilde|riangle|herefore|ext\{|au(?![A-Za-z])|an(?:h)?(?![A-Za-z]))"
+    r"|\n(?=abla|rightarrow|leftarrow|(?:eq|eg|ot|u)(?![A-Za-z]))"
+    r"|\x08(?=eta|inom|oxed|egin|ullet|igcup|igcap|(?:ar|ot|mod)(?![A-Za-z]))"
+    r"|\r(?=ightarrow|angle|ceil|floor|(?:ho|ight)(?![A-Za-z]))")
+_CTRL_LETTER = {"\x0c": "\\f", "\t": "\\t", "\n": "\\n", "\x08": "\\b", "\r": "\\r"}
+
+
+def _unmangle_latex(data):
+    if isinstance(data, str):
+        return _LATEX_CTRL_FIX.sub(lambda m: _CTRL_LETTER[m.group(0)], data)
+    if isinstance(data, list):
+        return [_unmangle_latex(v) for v in data]
+    if isinstance(data, dict):
+        return {k: _unmangle_latex(v) for k, v in data.items()}
+    return data
+
+
 def _extract_json(raw: str) -> dict:
+    return _unmangle_latex(_extract_json_raw(raw))
+
+
+def _extract_json_raw(raw: str) -> dict:
     text = raw.strip().lstrip("\ufeff\u200b")
     fence = re.search(r"```(?:json)?\s*([\s\S]*?)```", text)
     if fence:
@@ -2201,6 +2230,13 @@ def _norm_text(s) -> str:
     return re.sub(r"[^a-z0-9]", "", (s or "").lower())
 
 
+def _option_key(opt) -> str:
+    """An option without its "A)" label, for the duplicate check: "A) 2" and "B) 2" are the same option. Signs and
+    operators are kept (_norm_text drops them: "$x^2+3x-10$" and "$x^2-3x+10$" would collide)."""
+    t = _OPTION_LETTER.sub("", opt or "", count=1).lower()
+    return re.sub(r"[\s$]+", "", t).strip(".,;")
+
+
 def _quality_issue(fmt, options, correct, explanation) -> Optional[str]:
     """Cheap, model-free checks for answer-key errors. Returns why a question is unusable, or None."""
     if _REASONING_LEAK.search(f"{correct or ''} {explanation or ''}"):
@@ -2210,7 +2246,7 @@ def _quality_issue(fmt, options, correct, explanation) -> Optional[str]:
         return None
     if not isinstance(options, list) or len(options) != 4:
         return f"{len(options) if isinstance(options, list) else 0} options instead of 4"
-    if len({_norm_text(o) for o in options}) < 4:
+    if len({_option_key(o) for o in options}) < 4:
         return "duplicate options"
     ans = _norm_text(correct)
     if not ans:
@@ -2474,7 +2510,36 @@ def _balance_mcq_keys(questions: list, rng: Optional[random.Random] = None) -> l
     return questions
 
 
-def _parse_batch(raw, chapter, request, section_key=None):
+# Question gate (app/services/question_gate.py). It rejects only on wrong chapter, out of syllabus and an echoed
+# chapter / format that contradicts the row. Difficulty and bloom_level findings are notes only: the audit's judge
+# agreed with a human on difficulty in 12 of 20 items, too weak to throw a question away.
+_GATE_SOFT_PREFIXES = ("echoed difficulty", "bloom_level")
+_GATE_LAST = threading.local()      # questions the gate dropped in this thread's last _parse_batch (the caller reads it)
+
+
+def _gate_rejected_last() -> int:
+    return getattr(_GATE_LAST, "rejected", 0)
+
+
+def _gate_chunk_texts(chapter, context_chunks) -> tuple:
+    """The chapter's own source passages as plain text (the gate scores a question against them)."""
+    if not context_chunks:
+        return ()
+    own = chunks_for_chapter(context_chunks, chapter.chapter)
+    return tuple(str(c.get("content") or "") if isinstance(c, dict) else str(c) for c in own)
+
+
+def _gate_check(q_dict, ctx):
+    """(hard reasons, notes) for one question. Hard reasons reject in enforce mode; notes never do."""
+    verdict = _question_gate.gate_question(q_dict, ctx, "enforce")
+    hard = [r for r in verdict.reasons if not r.startswith(_GATE_SOFT_PREFIXES)]
+    notes = [r for r in verdict.reasons if r.startswith(_GATE_SOFT_PREFIXES)]
+    notes.extend(f"difficulty: {n}" for n in verdict.scores.get("difficulty_notes", ()))
+    return hard, notes
+
+
+def _parse_batch(raw, chapter, request, section_key=None, context_chunks=None):
+    _GATE_LAST.rejected = 0
     try:
         data = _extract_json(raw)
     except (ValueError, AttributeError) as e:
@@ -2500,6 +2565,17 @@ def _parse_batch(raw, chapter, request, section_key=None):
     is_english_writing = (request.subject or "").lower() == "english" and "writing" in chapter.chapter.lower()
     is_english_grammar = (request.subject or "").lower() == "english" and "grammar" in chapter.chapter.lower()
     last_main_id = None
+
+    gate_mode = _question_gate.mode(getattr(settings, "QUESTION_GATE_MODE", "enforce"))
+    gate_ctx = None
+    if gate_mode != "off":
+        gate_ctx = _question_gate.GateContext(
+            subject=getattr(request, "subject", None), class_grade=getattr(request, "class_grade", None),
+            chapter=chapter.chapter, difficulty=diff_val,
+            # a mixed-format group has no single row format: the gate does not compare formats there
+            fmt=None if hasattr(chapter, "_format_marks") else getattr(chapter, "format", None),
+            own_chunks=_gate_chunk_texts(chapter, context_chunks), section_key=section_key)
+    gate_rejected = 0
 
     for idx, q in enumerate(raw_qs):
         if not isinstance(q, dict):
@@ -2676,6 +2752,22 @@ def _parse_batch(raw, chapter, request, section_key=None):
                     dropped += 1
                     continue
 
+        # Question gate: wrong chapter / out of syllabus / echoed chapter or format contradicting the row.
+        gate_notes = None
+        if gate_ctx is not None:
+            hard, soft = _gate_check({**q, "text": text, "correct_answer": correct, "options": options,
+                                      "explanation": explanation}, gate_ctx)
+            if hard and gate_mode == "enforce":
+                logger.warning(f"  Dropped by gate ({chapter.chapter}/{fmt}): {'; '.join(hard)}")
+                stats = _PAPER_STATS.get()
+                if stats:
+                    stats.add_drop()
+                gate_rejected += 1
+                dropped += 1
+                continue
+            # shadow: the reasons ride along on the kept question; difficulty / bloom findings always do
+            gate_notes = "; ".join(hard + soft) or None
+
         # Marks: the teacher's row decides (CBSE: the section's; a mixed-format assignment group: the marks of that
         # question's own format). The model's own "marks" is never used: it followed the prompt's "2-3 marks" /
         # "5 marks" wording, wrote 3 for a 2-mark row, and the paper's total came out wrong (13 Dec 2026).
@@ -2752,6 +2844,7 @@ def _parse_batch(raw, chapter, request, section_key=None):
                 format=QuestionFormat(fmt),
                 # Nothing has checked this key yet. Only POST /verify-answers (verdict "ok") makes it "verified".
                 validation_status="needs_review",
+                validation_notes=gate_notes,
                 answer_table=answer_table,
                 question_table=question_table,
                 marking_scheme=marking_scheme,
@@ -2769,8 +2862,10 @@ def _parse_batch(raw, chapter, request, section_key=None):
             logger.warning(f"Q{idx} ({chapter.chapter}): {e}")
             dropped += 1
 
+    _GATE_LAST.rejected = gate_rejected
     if dropped:
         extra = f" (incl. {dropped_table_missing} missing table)" if dropped_table_missing else ""
+        extra += f" (incl. {gate_rejected} by the gate)" if gate_rejected else ""
         logger.info(f"  {chapter.chapter}: dropped {dropped}{extra}, kept {len(questions)}")
 
     # Post-parse quality validation
@@ -3173,6 +3268,47 @@ def _call_gemini_model(client, prompt, model, temperature=None, switch_on_overlo
     raise GenerationError(f"{model}: failed after {MAX_RETRIES} attempts: {str(last_exc)[:150]}", 503)
 
 
+def _without_kwarg(call, name):
+    """Run call(with_kwarg); if the callee has no such parameter (a test double written before it existed) run
+    call(without). The TypeError is raised while binding the arguments, before the callee does anything, so nothing
+    is sent twice. Any other TypeError is not touched."""
+    try:
+        return call(True)
+    except TypeError as e:
+        if f"unexpected keyword argument '{name}'" not in str(e):
+            raise
+        return call(False)
+
+
+def _generate_call(client, prompt, model, schema):
+    """_call_gemini for a generation batch, with the reply schema (None: exactly the call as before)."""
+    if schema is None:
+        return _call_gemini(client, prompt, model)
+    return _without_kwarg(
+        lambda with_kw: _call_gemini(client, prompt, model, response_schema=schema) if with_kw
+        else _call_gemini(client, prompt, model), "response_schema")
+
+
+def _parse_with_gate(raw, chapter, request, section_key, context_chunks):
+    """_parse_batch with the chapter's source passages for the gate; resets what the caller reads afterwards
+    (_gate_rejected_last) so a stand-in parser never leaves a stale count."""
+    _GATE_LAST.rejected = 0
+    return _without_kwarg(
+        lambda with_kw: _parse_batch(raw, chapter, request, section_key, context_chunks=context_chunks) if with_kw
+        else _parse_batch(raw, chapter, request, section_key), "context_chunks")
+
+
+GATE_ERROR = "every generated question was outside the requested chapter or syllabus"
+
+
+def _batch_failed_on_gate(errors, tag) -> None:
+    """A reply that held only questions the gate dropped: the same model would write the same kind of question and a
+    fallback model is a paid call main did not make, so the batch ends here (the teacher sees a shortfall)."""
+    logger.warning(f"    {tag}: every question in the reply was dropped by the gate; no second call")
+    if errors is not None:
+        errors.append(f"{tag}: {GATE_ERROR}")
+
+
 def _split_batches(total: int, size: int) -> List[int]:
     """[17, 5] -> [5, 5, 5, 2]"""
     size = max(1, size)
@@ -3205,6 +3341,10 @@ def _generate_for_chapter(client, chapter, request, context_chunks, models, sect
         routing_tag = " [ENG-GRAMMAR]"
 
     logger.info(f"  '{chapter.chapter}': target={target}, fmt={fmt_val}, diff={chapter.difficulty}, marks={chapter.marks_per_question}" + (f", section={section_key}" if section_key else "") + routing_tag)
+
+    reply_schema = question_reply_schema(
+        [fmt_val], section_key=section_key,
+        with_answer_table=is_accountancy and fmt_val in ACCOUNTANCY_TABLE_FORMATS, with_question_table=is_stats)
 
     def run_batch(bc: int, batch_num: int) -> list:
         if is_accountancy and fmt_val in ACCOUNTANCY_TABLE_FORMATS:
@@ -3240,10 +3380,13 @@ def _generate_for_chapter(client, chapter, request, context_chunks, models, sect
             try:
                 if i:
                     _spend_extra()        # a fallback model is an extra paid attempt
-                raw = _call_gemini(client, prompt, m)
-                batch_qs = _parse_batch(raw, chapter, request, section_key)
+                raw = _generate_call(client, prompt, m, reply_schema)
+                batch_qs = _parse_with_gate(raw, chapter, request, section_key, context_chunks)
                 if batch_qs:
                     logger.info(f"    Batch {batch_num}: {len(batch_qs)}/{bc} [{m}]")
+                    break
+                if _gate_rejected_last():
+                    _batch_failed_on_gate(errors, chapter.chapter)
                     break
                 _spend_extra()            # billed reply, nothing usable in it
             except GenerationError as e:
@@ -3535,13 +3678,22 @@ def generate_cbse_accountancy_paper(request, context_chunks, feedback=None):
         def ask(count, with_or):
             # with_or: `count` main questions, each with its OR alternative.
             prompt = make_prompt(count=count, generate_or=with_or)
+            # the OR alternatives carry "is_or": the schema adds that field for section "D" / "E" only, and the
+            # parser takes the real section tag from the reply's own "section" (the prompt asks for section_tag)
+            reply_schema = question_reply_schema(
+                [chapter_section.format.value], section_key="D" if with_or else section_tag,
+                with_answer_table=chapter_section.format.value in ACCOUNTANCY_TABLE_FORMATS)
             for i, m in enumerate(_paper_models(models)):
                 try:
                     if i:
                         _spend_extra()
-                    qs = _parse_batch(_call_gemini(client, prompt, m), chapter_section, request, section_tag)
+                    raw = _generate_call(client, prompt, m, reply_schema)
+                    qs = _parse_with_gate(raw, chapter_section, request, section_tag, context_chunks)
                     if qs:
                         return qs
+                    if _gate_rejected_last():
+                        _batch_failed_on_gate(errors, error_tag)
+                        return []
                     _spend_extra()
                 except GenerationError as e:
                     errors.append(f"{error_tag}: {str(e)}")
@@ -3703,10 +3855,13 @@ def _generate_mixed_for_chapter(client, group_rows, request, context_chunks, mod
             try:
                 if i:
                     _spend_extra()
-                raw = _call_gemini(client, prompt, m)
-                batch_qs = _parse_batch(raw, parse_chapter, request, None)
+                raw = _generate_call(client, prompt, m, question_reply_schema(list(counts)))
+                batch_qs = _parse_with_gate(raw, parse_chapter, request, None, context_chunks)
                 if batch_qs:
                     logger.info(f"    Mixed batch {batch_num}: {len(batch_qs)}/{sum(counts.values())} [{m}]")
+                    break
+                if _gate_rejected_last():
+                    _batch_failed_on_gate(errors, f"{rep.chapter}/mixed")
                     break
                 _spend_extra()
             except GenerationError as e:
@@ -3741,11 +3896,8 @@ def _generate_mixed_for_chapter(client, group_rows, request, context_chunks, mod
             used_ids.add(q.id)
         selected.extend(take)
 
-    if len(selected) < total_target:
-        for q in all_qs:
-            if q.id not in used_ids and len(selected) < total_target:
-                selected.append(q)
-                used_ids.add(q.id)
+    # No back-fill from other formats: a format that fell short stays short (asked 2 MCQ + 2 short answer, the model
+    # wrote 5 MCQ: the paper shows 2 MCQ + the short-answer shortfall, not 4 MCQ).
     return selected[:total_target]
 
 
@@ -3762,7 +3914,10 @@ def generate_questions(request, context_chunks, feedback=None, cbse_pattern: boo
         return generate_cbse_paper(request, context_chunks, feedback)
 
     assert_chapter_context(request, context_chunks)
-    if not context_chunks:
+    valid_chapters = [c for c in request.chapters if c.quantity > 0]
+    # English Grammar / Writing Skills have no NCERT text by design: asked alone they have no chunks and still work
+    only_sourceless = bool(valid_chapters) and all(_is_sourceless_chapter(request.subject, c.chapter) for c in valid_chapters)
+    if not context_chunks and not only_sourceless:
         raise GenerationError("No NCERT content found.", 404)
 
     client = _get_gemini_client()
@@ -3772,7 +3927,6 @@ def generate_questions(request, context_chunks, feedback=None, cbse_pattern: boo
     if fallback and fallback != model:
         models.append(fallback)
 
-    valid_chapters = [c for c in request.chapters if c.quantity > 0]
     total = sum(s.quantity for s in valid_chapters)
     logger.info(f"Generation: {len(valid_chapters)} rows, {total} questions (type={getattr(request, 'document_type', 'test')})")
 
@@ -3850,6 +4004,8 @@ def generate_questions(request, context_chunks, feedback=None, cbse_pattern: boo
 
 
 # One-question regenerate (the ↻ button on a question card): the cheapest call that can give one good question.
+MSG_REGEN_GATED = ("The new question did not fit this chapter's syllabus, so it was not used. "
+                   "Please press the button again to get another one.")
 REGEN_CONTEXT_CHUNKS = 3      # source passages sent (a paper sends settings.MAX_CONTEXT_CHUNKS = 8)
 
 
@@ -3862,7 +4018,7 @@ def generate_one_question(request, context_chunks, avoid_text=None):
     if row is None:
         raise GenerationError("Nothing to generate.", 422)
     assert_chapter_context(request, context_chunks)
-    if not context_chunks:
+    if not context_chunks and not _is_sourceless_chapter(request.subject, row.chapter):
         raise GenerationError("No NCERT content found.", 404)
     client = _get_gemini_client()
     models = [settings.GEMINI_GEN_MODEL]
@@ -3874,6 +4030,9 @@ def generate_one_question(request, context_chunks, avoid_text=None):
     made = _generate_for_chapter(client, row, request, list(context_chunks)[:REGEN_CONTEXT_CHUNKS], models,
                                  errors=errors, overshoot=0, avoid=avoid)
     if not made:
+        if any(GATE_ERROR in e for e in errors):
+            # the one question written was off-chapter / out of syllabus and was not shown; no second call is made
+            raise GenerationError(MSG_REGEN_GATED, 422)
         raise _nothing_generated("The question could not be generated", errors)
     return made[0]
 
