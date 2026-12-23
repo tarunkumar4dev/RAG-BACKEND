@@ -1,0 +1,240 @@
+"""Contest proctor events: store what the student's browser reports, tell the teacher live, summarise on request.
+
+Students have no login on the events route: the device session token (contest_session) is the credential, checked
+with one select on contest_attempts.device_session_hash. Events land in contest_proctor_events (contest_id, attempt_id,
+type, at, detail jsonb; `id` bigint identity primary key, used to page stably). Alert-type events are pushed to the
+teacher through the Supabase Realtime broadcast REST endpoint, throttled per instance so a mass event (a whole class
+losing the camera at once) cannot flood Realtime or this server.
+"""
+from __future__ import annotations
+
+import collections
+import logging
+import os
+import threading
+import time
+from datetime import datetime, timezone
+from typing import Callable, Dict, List, Optional, Tuple
+
+import httpx
+
+from app.core.config import settings
+from app.core.database import get_supabase_admin
+from app.services import contest_service, contest_session
+
+logger = logging.getLogger(__name__)
+
+# What a browser may report. device_switch is written by the server only (a takeover on /start).
+CLIENT_TYPES = frozenset({
+    "tab_hidden", "window_blur", "fullscreen_exit", "camera_lost", "face_away", "face_back",
+    "multiple_faces", "face_check_unavailable", "paste_blocked", "copy_blocked", "print_attempt",
+})
+SERVER_TYPES = frozenset({contest_session.DEVICE_SWITCH})
+ALERT_TYPES = frozenset({"face_away", "multiple_faces", "tab_hidden", "fullscreen_exit", "camera_lost",
+                         contest_session.DEVICE_SWITCH})
+MAX_EVENTS = 20
+MAX_DETAIL = 200
+EVENT_LIMIT = 200          # newest events returned by the summary
+PAGE = 1000                # PostgREST caps a response at 1000 rows
+MAX_PAGES = 200            # runaway guard: 200k rows
+
+BROADCAST_PER_S = 20
+BROADCAST_EVENT = "alert"
+
+
+class SessionReplaced(Exception):
+    """The token does not match the attempt's current device_session_hash (another device took over)."""
+
+
+class AttemptNotFound(Exception):
+    """No such attempt in this contest."""
+
+
+# ── event validation ─────────────────────────────────────────
+
+def parse_at(value) -> datetime:
+    """An ISO-8601 timestamp (naive means UTC) as an aware UTC datetime. ValueError if it is not one."""
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError("at must be an ISO-8601 timestamp")
+    text = value.strip()
+    if "T" in text and " " in text:           # a "+05:30" offset in a query string arrives as " 05:30"
+        head, _, tail = text.rpartition(" ")
+        text = f"{head}+{tail}"
+    when = datetime.fromisoformat(text)
+    if when.tzinfo is None:
+        when = when.replace(tzinfo=timezone.utc)
+    return when.astimezone(timezone.utc)
+
+
+def iso_z(when: datetime) -> str:
+    """JS toISOString style: UTC, milliseconds, trailing Z."""
+    return when.strftime("%Y-%m-%dT%H:%M:%S.") + f"{when.microsecond // 1000:03d}Z"
+
+
+def check_type(value: str) -> str:
+    """The type itself when a client may send it; ValueError for an unknown type or the server-only device_switch."""
+    if value not in CLIENT_TYPES:
+        raise ValueError(f"unknown event type {value!r}")
+    return value
+
+
+# ── store ────────────────────────────────────────────────────
+
+def record_events(contest_id: str, attempt_id: str, token: str, events: List[dict]) -> Tuple[int, str]:
+    """Check the session token (one select) and insert the events (one insert). Returns (accepted, student_name).
+    SessionReplaced when the token does not verify; AttemptNotFound for an unknown attempt."""
+    if not (contest_service._is_uuid(contest_id) and contest_service._is_uuid(attempt_id)):
+        raise AttemptNotFound()
+    db = get_supabase_admin()
+    rows = (db.table("contest_attempts").select("id,student_name,device_session_hash")
+            .eq("id", attempt_id).eq("contest_id", contest_id).execute().data)
+    if not rows:
+        raise AttemptNotFound()
+    if not contest_session.verify(token, rows[0].get("device_session_hash")):
+        raise SessionReplaced()
+    if events:
+        db.table("contest_proctor_events").insert([{
+            "contest_id": contest_id, "attempt_id": attempt_id, "type": e["type"], "at": e["at"],
+            "detail": e.get("detail"),
+        } for e in events]).execute()
+    return len(events), rows[0].get("student_name") or ""
+
+
+# ── live broadcast to the teacher ────────────────────────────
+
+_sent: "collections.deque[float]" = collections.deque()   # send times inside the last second
+_lock = threading.Lock()
+_clock: Callable[[], float] = time.monotonic
+_dropped = 0
+_drop_logged_at = -1e9
+
+
+def broadcast_enabled() -> bool:
+    return os.getenv("CONTEST_BROADCAST", "1").strip().lower() not in ("0", "false", "no", "off", "")
+
+
+def _admit(n: int) -> int:
+    """How many of n messages fit under BROADCAST_PER_S in the last second (sliding window); the rest are dropped."""
+    global _dropped, _drop_logged_at
+    with _lock:
+        now = _clock()
+        while _sent and now - _sent[0] >= 1.0:
+            _sent.popleft()
+        take = max(0, min(n, BROADCAST_PER_S - len(_sent)))
+        _sent.extend([now] * take)
+        if take < n:
+            _dropped += n - take
+            if now - _drop_logged_at >= 1.0:       # one line per second, not one per dropped alert
+                _drop_logged_at = now
+                logger.warning("contest proctor broadcast over %d/s: %d alerts dropped so far", BROADCAST_PER_S, _dropped)
+        return take
+
+
+async def broadcast_alerts(contest_id: str, attempt_id: str, student_name: str, events: List[dict]) -> int:
+    """Push the alert-type events to the teacher's private channel `contest-proctor:{contest_id}`. Never raises
+    (it runs as a background task). Returns how many messages were sent."""
+    if not broadcast_enabled():
+        return 0
+    alerts = [e for e in events if e.get("type") in ALERT_TYPES]
+    if not alerts:
+        return 0
+    alerts = alerts[:_admit(len(alerts))]
+    if not alerts:
+        return 0
+    topic = f"contest-proctor:{contest_id}"
+    messages = [{
+        "topic": topic, "event": BROADCAST_EVENT, "private": True,
+        "payload": {"attempt_id": attempt_id, "student_name": student_name, "type": e["type"], "at": e["at"]},
+    } for e in alerts]
+    key = settings.SUPABASE_SERVICE_KEY
+    try:
+        async with httpx.AsyncClient(timeout=5.0) as client:
+            resp = await client.post(
+                f"{settings.SUPABASE_URL.rstrip('/')}/realtime/v1/api/broadcast",
+                headers={"apikey": key, "Authorization": f"Bearer {key}", "Content-Type": "application/json"},
+                json={"messages": messages},
+            )
+        if resp.status_code >= 300:
+            logger.warning("contest proctor broadcast failed: HTTP %s", resp.status_code)
+            return 0
+    except Exception as e:
+        logger.warning("contest proctor broadcast failed: %s", type(e).__name__)
+        return 0
+    return len(messages)
+
+
+# ── teacher summary ──────────────────────────────────────────
+
+AGG_TTL_S = 3.0       # several teacher tabs polling share one scan
+_agg_clock: Callable[[], float] = time.monotonic
+_agg_cache: Dict[str, Tuple[float, list]] = {}
+
+
+def _fetch_all(build: Callable[[int, int], object]) -> list:
+    """Every row of a query, page by page: build(lo, hi) returns the query limited with .range(lo, hi)."""
+    out: list = []
+    for page in range(MAX_PAGES):
+        rows = build(page * PAGE, page * PAGE + PAGE - 1).execute().data or []
+        out.extend(rows)
+        if len(rows) < PAGE:
+            break
+    return out
+
+
+def _aggregate(db, contest_id: str) -> list:
+    attempts = _fetch_all(lambda lo, hi: db.table("contest_attempts").select("id,student_name,status,warning_count")
+                          .eq("contest_id", contest_id).order("id").range(lo, hi))
+    by_id = {str(a["id"]): {
+        "attempt_id": str(a["id"]), "student_name": a.get("student_name"), "status": a.get("status"),
+        "warning_count": a.get("warning_count") or 0, "device_switches": 0, "last_event_at": None, "counts": {},
+    } for a in attempts}
+    events = _fetch_all(lambda lo, hi: db.table("contest_proctor_events").select("attempt_id,type,at")
+                        .eq("contest_id", contest_id).order("id").range(lo, hi))
+    for e in events:
+        row = by_id.get(str(e.get("attempt_id")))
+        if row is None:
+            continue
+        row["counts"][e["type"]] = row["counts"].get(e["type"], 0) + 1
+        at = _at_key(e.get("at"))
+        if at is not None and (row["last_event_at"] is None or at > row["last_event_at"][0]):
+            row["last_event_at"] = (at, e.get("at"))
+    out = list(by_id.values())
+    for row in out:
+        row["device_switches"] = row["counts"].get(contest_session.DEVICE_SWITCH, 0)
+        row["last_event_at"] = row["last_event_at"][1] if row["last_event_at"] else None
+    return out
+
+
+def _at_key(value) -> Optional[datetime]:
+    try:
+        return parse_at(value)
+    except (ValueError, TypeError):
+        return None
+
+
+def proctor_summary(contest_id: str, user_id: Optional[str], since: Optional[str] = None) -> Optional[dict]:
+    """Teacher view: per-attempt proctor counts plus the newest events (<= EVENT_LIMIT, oldest first) after `since`.
+    None = contest not found; contest_service.NotTeacher = caller is not the contest's teacher; ValueError = bad since.
+    Per-attempt counts and last_event_at cover the whole contest, not just `since`."""
+    since_iso = iso_z(parse_at(since)) if since else None
+    db = get_supabase_admin()
+    if contest_service._teacher_contest(db, contest_id, user_id) is None:
+        return None
+    now = _agg_clock()
+    cached = _agg_cache.get(contest_id)
+    if cached and cached[0] > now:
+        attempts = cached[1]
+    else:
+        attempts = _aggregate(db, contest_id)
+        for k in [k for k, v in _agg_cache.items() if v[0] <= now]:
+            _agg_cache.pop(k, None)
+        if AGG_TTL_S > 0:
+            _agg_cache[contest_id] = (now + AGG_TTL_S, attempts)
+    q = (db.table("contest_proctor_events").select("attempt_id,type,at,detail").eq("contest_id", contest_id))
+    if since_iso:
+        q = q.gt("at", since_iso)
+    latest = q.order("at", desc=True).range(0, EVENT_LIMIT - 1).execute().data or []
+    names = {a["attempt_id"]: a["student_name"] for a in attempts}
+    events = [{"attempt_id": str(e["attempt_id"]), "student_name": names.get(str(e["attempt_id"])), "type": e["type"],
+               "at": e["at"], "detail": e.get("detail")} for e in reversed(latest)]
+    return {"contest_id": contest_id, "attempts": attempts, "events": events}
