@@ -251,9 +251,11 @@ def install_hooks(real_client):
         lg.setLevel(logging.INFO)
     orig = svc._parse_batch
 
-    def wrapped(raw, chapter, request, section_key=None):
+    def wrapped(raw, chapter, request, section_key=None, context_chunks=None, **kw):
+        # context_chunks (the gate's own-chapter passages) and any later keyword go through to the real parser
         ev = {"call_idx": getattr(TL, "last_call", None), "row": ROW.get(), "chapter": chapter.chapter,
               "raw_chars": len(raw or ""), "n_raw": None, "json_ok": True, "json_error": None, "shadow": [],
+              "gate_drops": 0,
               "self_chapter_mismatch": 0, "self_difficulty_mismatch": 0, "self_format_mismatch": 0}
         try:
             sh = shadow_parse(raw, chapter, request)
@@ -262,7 +264,8 @@ def install_hooks(real_client):
             ev["shadow_error"] = str(e)[:200]
         TL.buf = []
         try:
-            res = orig(raw, chapter, request, section_key)
+            res = orig(raw, chapter, request, section_key, context_chunks=context_chunks, **kw)
+            ev["gate_drops"] = svc._gate_rejected_last()     # questions the gate dropped in this reply
         finally:
             ev["logs"] = list(TL.buf)
             TL.buf = None
@@ -1304,6 +1307,7 @@ def summarize(label):
             for qr in e.get("quality_rejects") or []:
                 qrej[qr.split(":")[0].strip()] += 1
         passed_parse = sum(1 for e in pev for s in (e.get("shadow") or []) if s == "passed_parse")
+        gate_drops = sum(e.get("gate_drops") or 0 for e in pev)       # dropped by the question gate (wrong chapter / syllabus)
         delivered = r.get("delivered") or []
         asked = r.get("asked_total") or 0
         fm_mismatch = 0
@@ -1388,8 +1392,8 @@ def summarize(label):
             "replies": len(pev), "raw_questions": n_raw, "json_failures": json_failures,
             "truncation_recovered": sum(1 for e in pev if e.get("truncated_flag")),
             "parse_drops": dict(reasons), "parse_drops_total": sum(reasons.values()), "passed_parse": passed_parse,
-            "quality_rejects": dict(qrej), "kept_after_quality": n_kept_after_quality,
-            "shadow_consistent": (passed_parse == n_kept_after_quality + sum(qrej.values())),
+            "quality_rejects": dict(qrej), "gate_drops": gate_drops, "kept_after_quality": n_kept_after_quality,
+            "shadow_consistent": (passed_parse == n_kept_after_quality + sum(qrej.values()) + gate_drops),
             "trimmed_after_parse": max(0, n_kept_after_quality - len(delivered)),
             "self_label_mismatch": {"chapter": sum(e.get("self_chapter_mismatch", 0) for e in pev),
                                     "difficulty": sum(e.get("self_difficulty_mismatch", 0) for e in pev),
@@ -1420,7 +1424,7 @@ def summarize(label):
                 keys = {x["difficulty"] for x in ro["asked"]}
             for k in keys:
                 a = aggs[dim].setdefault(k, {"rows": 0, "asked": 0, "delivered": 0, "replies": 0, "json_failures": 0,
-                                             "raw_questions": 0, "parse_drops": 0, "quality_rejects": 0, "stray_or_wrong_chunks": 0,
+                                             "raw_questions": 0, "parse_drops": 0, "quality_rejects": 0, "gate_drops": 0, "stray_or_wrong_chunks": 0,
                                              "judged": 0, "judge_chapter_mismatch": 0, "judge_difficulty_mismatch": 0,
                                              "judge_out_of_syllabus": 0, "judge_answer_wrong": 0, "rows_counted_for_drops": 0})
                 if dim == "format":
@@ -1440,6 +1444,7 @@ def summarize(label):
                     a["raw_questions"] += ro["raw_questions"]
                     a["parse_drops"] += ro["parse_drops_total"]
                     a["quality_rejects"] += sum(ro["quality_rejects"].values())
+                    a["gate_drops"] += ro["gate_drops"]
                     a["stray_or_wrong_chunks"] += (ro["retrieval"]["wrong_chapter_after_own"] or 0) + (ro["retrieval"]["wrong_chapter_after_retrieve"] or 0)
                     for fld, src in (("judged", "judged"), ("judge_chapter_mismatch", "chapter_mismatch"),
                                      ("judge_difficulty_mismatch", "difficulty_mismatch"), ("judge_out_of_syllabus", "out_of_syllabus"),
@@ -1482,24 +1487,24 @@ def stage_tables(label):
     L = []
     nz = lambda d: " ; ".join(f"{k.replace('quality_issue:', '')}={v}" for k, v in d.items()) or "0"
     L.append("#### Per row")
-    L.append("| row | asked | delivered | replies | JSON fails | raw q | parse drops | quality rejects | trimmed | stray / wrong chunks | judged | chapter != req | difficulty != req | out of syllabus | answer wrong | probe raw/deliv |")
-    L.append("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|")
+    L.append("| row | asked | delivered | replies | JSON fails | raw q | parse drops | quality rejects | gate drops | trimmed | stray / wrong chunks | judged | chapter != req | difficulty != req | out of syllabus | answer wrong | probe raw/deliv |")
+    L.append("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|")
     for r in s["rows"]:
         j, pr = r["judge"], r["probe"]
         jf = ", ".join(str(x["finish_reason"]) for x in r["json_failures"]) or "0"
         L.append(f"| {r['id']} | {r['asked_total']} | {r['delivered']} | {r['replies']} | {len(r['json_failures'])} ({jf}) | {r['raw_questions']} | "
-                 f"{nz(r['parse_drops'])} | {nz(r['quality_rejects'])} | {r['trimmed_after_parse']} | "
+                 f"{nz(r['parse_drops'])} | {nz(r['quality_rejects'])} | {r.get('gate_drops', 0)} | {r['trimmed_after_parse']} | "
                  f"{r['retrieval']['wrong_chapter_after_retrieve']} / {r['retrieval']['wrong_chapter_after_own']} | {j['judged']} | {j['chapter_mismatch']} | "
                  f"{j['difficulty_mismatch']} | {j['out_of_syllabus']} | {j['answer_wrong']} | "
                  f"{(str(pr['hits_in_raw_reply']) + '/' + str(pr['hits_delivered'])) if pr else '-'} |")
     for dim in ("subject", "format", "difficulty"):
         L.append("")
         L.append(f"#### By {dim}")
-        L.append(f"| {dim} | rows | asked | delivered | replies | JSON fails | raw q | parse drops | quality rejects | stray/wrong chunks | judged | chapter != req | difficulty != req | out of syllabus | answer wrong |")
-        L.append("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|")
+        L.append(f"| {dim} | rows | asked | delivered | replies | JSON fails | raw q | parse drops | quality rejects | gate drops | stray/wrong chunks | judged | chapter != req | difficulty != req | out of syllabus | answer wrong |")
+        L.append("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|")
         for k, a_ in s["aggregates"][dim].items():
             L.append(f"| {k} | {a_['rows']} | {a_['asked']} | {a_['delivered']} | {a_['replies']} | {a_['json_failures']} | {a_['raw_questions']} | "
-                     f"{a_['parse_drops']} | {a_['quality_rejects']} | {a_['stray_or_wrong_chunks']} | {a_['judged']} | {a_['judge_chapter_mismatch']} | "
+                     f"{a_['parse_drops']} | {a_['quality_rejects']} | {a_.get('gate_drops', 0)} | {a_['stray_or_wrong_chunks']} | {a_['judged']} | {a_['judge_chapter_mismatch']} | "
                      f"{a_['judge_difficulty_mismatch']} | {a_['judge_out_of_syllabus']} | {a_['judge_answer_wrong']} |")
     L.append("")
     L.append("#### Tokens and calls per row")

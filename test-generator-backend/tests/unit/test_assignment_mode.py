@@ -299,7 +299,7 @@ class TestMixedBatchSpeedAndCallParity:
         timings = {}
 
         def make_llm_caller(bucket_key: str):
-            def _fake_call_llm(_client, prompt, _model):
+            def _fake_call_llm(_client, prompt, _model, **_kw):
                 call_counts[bucket_key] += 1
                 return self._mock_gemini_response(str(prompt)).text
             return _fake_call_llm

@@ -1101,8 +1101,13 @@ async def regenerate_question(body: RegenerateQuestionRequest, user: AuthUser = 
     except ValueError as e:
         raise HTTPException(status_code=422, detail=str(e))
     except Exception as e:
-        if getattr(e, "status_code", None) == 503:
+        from app.services.test_generator_service import GenerationError
+        status = getattr(e, "status_code", None)
+        if status == 503:
             raise HTTPException(status_code=503, detail=str(e), headers={"Retry-After": "120"})
+        if isinstance(e, GenerationError) and isinstance(status, int) and 400 <= status < 500:
+            # a message written for the teacher (e.g. the gate's "did not fit this chapter's syllabus"): pass it on
+            raise HTTPException(status_code=status, detail=str(e))
         logger.error(f"Regenerate question error: {e}", exc_info=True)
         raise HTTPException(status_code=500, detail="Could not regenerate the question. Please try again.")
     finally:

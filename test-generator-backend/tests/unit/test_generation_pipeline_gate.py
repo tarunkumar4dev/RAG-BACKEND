@@ -405,3 +405,68 @@ def test_a_real_chapter_without_any_text_is_still_a_404(monkeypatch):
     with pytest.raises(g.GenerationError) as err:
         g.generate_questions(_request(_row(LIGHT, 2)), [])
     assert err.value.status_code == 404
+
+
+# ── the audit script's _parse_batch wrapper ──────────────────────────────────────────
+
+def test_the_audit_wrapper_passes_context_chunks_to_the_gate_and_counts_its_drops(monkeypatch):
+    import importlib.util
+    import logging
+    import types
+    from pathlib import Path
+    path = Path(__file__).resolve().parents[2] / "scripts" / "audit_generation_pipeline.py"
+    spec = importlib.util.spec_from_file_location("audit_generation_pipeline_under_test", path)
+    audit = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(audit)
+    monkeypatch.setattr(g, "_get_gemini_client", g._get_gemini_client)      # restored after install_hooks
+    monkeypatch.setattr(g, "_parse_batch", g._parse_batch)
+    seen = []
+    real_texts = g._gate_chunk_texts
+    monkeypatch.setattr(g, "_gate_chunk_texts", lambda chapter, chunks: seen.append(chunks) or real_texts(chapter, chunks))
+    audit.PARSE_EVENTS.clear()
+    audit.install_hooks(types.SimpleNamespace(models=object()))
+    try:
+        row = _row()
+        got = g._parse_with_gate(_raw(_short(LIGHT_STEMS[0]), _short(OHM)), row, _request(row), None, CHUNKS)
+    finally:
+        for name in ("app.services.test_generator_service", "app.services.rag_service"):
+            lg = logging.getLogger(name)
+            for h in [h for h in lg.handlers if isinstance(h, audit._Handler)]:
+                lg.removeHandler(h)
+    assert [q.text for q in got] == [LIGHT_STEMS[0]]
+    assert seen == [CHUNKS]                                                  # the gate got the chapter's own passages
+    ev = audit.PARSE_EVENTS[-1]
+    assert ev["gate_drops"] == 1 and ev["n_kept_after_quality"] == 1
+    assert [e for e in audit.PARSE_EVENTS if e is ev]
+
+
+def test_the_audit_tables_show_gate_drops_per_row_and_per_group(tmp_path, monkeypatch, capsys):
+    import importlib.util
+    from pathlib import Path
+    path = Path(__file__).resolve().parents[2] / "scripts" / "audit_generation_pipeline.py"
+    spec = importlib.util.spec_from_file_location("audit_generation_pipeline_tables", path)
+    audit = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(audit)
+    row = {"id": "r1", "asked_total": 4, "delivered": 3, "replies": 1, "json_failures": [], "raw_questions": 5,
+           "parse_drops": {}, "quality_rejects": {}, "gate_drops": 2, "trimmed_after_parse": 0,
+           "retrieval": {"wrong_chapter_after_retrieve": 0, "wrong_chapter_after_own": 0},
+           "judge": {"judged": 3, "chapter_mismatch": 0, "difficulty_mismatch": 0, "out_of_syllabus": 0, "answer_wrong": 0},
+           "probe": None, "calls_ok": 1, "calls_failed": 0, "models": ["gemini-x"], "token_split": {},
+           "tokens": {"prompt": 1, "candidates": 1}, "calls_detail": []}
+    agg = {"rows": 1, "asked": 4, "delivered": 3, "replies": 1, "json_failures": 0, "raw_questions": 5, "parse_drops": 0,
+           "quality_rejects": 0, "gate_drops": 2, "stray_or_wrong_chunks": 0, "judged": 3, "judge_chapter_mismatch": 0,
+           "judge_difficulty_mismatch": 0, "judge_out_of_syllabus": 0, "judge_answer_wrong": 0}
+    (tmp_path / "audit-t.json").write_text(json.dumps(
+        {"rows": [row], "aggregates": {"subject": {"Science 10": agg}, "format": {"mcq": agg}, "difficulty": {"medium": agg}}}),
+        encoding="utf-8")
+    monkeypatch.setattr(audit, "OUT_DIR", tmp_path)
+    monkeypatch.setattr(audit, "STATE", tmp_path)
+    audit.stage_tables("t")
+    out = capsys.readouterr().out.splitlines()
+    heads = [l for l in out if l.startswith("| ") and "gate drops" in l]
+    assert len(heads) == 4                                                   # per row + subject + format + difficulty
+    for h in heads:
+        cols = [c.strip() for c in h.strip("|").split("|")]
+        i = cols.index("gate drops")
+        body = next(l for l in out[out.index(h) + 2:] if l.startswith("| "))
+        assert [c.strip() for c in body.strip("|").split("|")][i] == "2" and len(cols) == body.count("|") - 1

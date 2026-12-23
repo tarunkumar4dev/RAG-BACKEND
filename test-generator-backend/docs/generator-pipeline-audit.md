@@ -283,7 +283,24 @@ c. Mixed-format back-fill removed. After the exact per-format quota the leftover
 d. English Grammar / Writing Skills asked alone: the 404 `No NCERT content found.` came from `generate_questions` checking `context_chunks` before the pseudo-chapter path. Chosen: make it work
    (smaller than a new 4xx, and the pseudo-chapter prompts never use NCERT text). The 404 now applies only when at least one requested chapter is a real chapter; same rule in `generate_one_question`.
 
-**Tests.** `tests/unit/test_generation_pipeline_gate.py` (31 tests).
+**Switches.** There is one setting, and it controls only the gate.
+
+| what | switch | values / behaviour |
+|---|---|---|
+| question gate (wrong chapter, out of syllabus, contradicting echo) | `QUESTION_GATE_MODE` | `off` (code as before), `shadow` (keep, reasons in `validation_notes`), `enforce` (default; drop) |
+| reply schema (`response_schema`) | none, always on | the only fallback is the automatic one: when the provider answers 400 to a call with the schema, that call is repeated without it, and later calls of that model start without it |
+| LaTeX repair (`_unmangle_latex`) | none, always on | |
+| duplicate-option check (`_option_key`) | none, always on | |
+| mixed-format assignment without back-fill | none, always on | a short format stays a shortfall |
+
+Setting `QUESTION_GATE_MODE=off` therefore does not return the schema, the LaTeX repair, the option check or the mixed-assignment rule to their old behaviour.
+
+**Watch items after rollout (from the verifier).**
+- JSON-failure rate on google-genai 1.14.0 in production. The live smoke here ran on 0.8.0; in the verifier's smoke one reply of about 16k characters was unparseable and was not reproduced. Count replies that end in the JSON-failure path per day for the first week.
+- Statistics: the verifier saw "reasoning leaked" drops (`_REASONING_LEAK` in `_quality_issue`). That is the existing quality check, not the gate; if a Statistics paper comes back short, read that count first.
+- `validation_notes` is not shown anywhere in the frontend yet, so the gate's `shadow` findings and the difficulty / bloom notes are visible only in the stored paper and the logs.
+
+**Tests.** `tests/unit/test_generation_pipeline_gate.py` (33 tests).
 
 **Live smoke run** (google-genai 0.8.0, free tier, `gemini-3.5-flash-lite`, foreground, schema sent on every call; the 0.8.0 client refuses `propertyOrdering` before sending, the call layer retries
 without it, so every reply was decoded against the schema minus the ordering hint). Counts are for the final code:
@@ -303,8 +320,7 @@ out-of-syllabus question was written); its drops are shown by the unit tests wit
 
 **Follow-ups, not done here.**
 - The overshoot question is asked, paid for and discarded in 22.4% of generated questions (section 2, `derived.overshoot`); `OVERSHOOT_PER_CHAPTER` was left at 1.
-- Three test doubles (`tests/unit/audit_support.py` `fake_parse_batch_factory`, `test_assignment_mode` `_fake_call_llm`, `test_regenerate_question` `fake`) take no `response_schema` / `context_chunks`.
-  `_without_kwarg` re-calls without the keyword when Python reports exactly that unexpected keyword (nothing is sent twice). Update those doubles and delete the shim.
-- `/regenerate-question` turns every `GenerationError` except 503 into a generic 500 "Could not regenerate the question. Please try again."; `MSG_REGEN_GATED` (status 422) is written for the teacher but only reaches them if the endpoint passes 4xx messages through.
+- `_without_kwarg` (service, `_generate_call` / `_parse_with_gate`) is still there. The three doubles it was written for (`tests/unit/audit_support.py` `fake_parse_batch_factory`, `test_assignment_mode` `_fake_call_llm`, `test_regenerate_question` `fake`) now take `**kwargs`, but deleting the shim also breaks doubles in three more files that were not in scope: `test_maths_generation_integration.py` (`_fake_call_gemini`), `test_p0_paper_dedup.py` (a `_parse_batch` stand-in) and `test_audit_retry_amplification.py` (`parse` in `test_generator_no_top_up_rounds`), and it is an edit of `test_generator_service.py`. Give each of those one `**_kw`, delete `_without_kwarg`, and replace `test_a_call_function_without_response_schema_is_still_called`.
+- `/regenerate-question` now passes a 4xx `GenerationError` (the gate's 422 `MSG_REGEN_GATED`, 404, 422) to the teacher with its own message; 503 keeps its `Retry-After`, every other error is still the generic 500.
 - `scripts/check_generation_parser.py` fails on main too (it calls `_strip_subparts_from_stem`, which no longer exists, and 3 of its checks fail): it needs its own fix.
 - Difficulty is still only a prompt wish (root cause 2); the gate records a note, it does not measure it.
