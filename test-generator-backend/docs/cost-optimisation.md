@@ -5,9 +5,10 @@ Status 23 Dec 2026. Branch `perf/checker-cost-reduction`.
 - **Stage 1 (measurement) is done.**
 - **Per-paper scheme reuse is extended** (part 1 below). It adds a content key for re-exported PDFs and a 90-day
   copy in Storage that outlives deleted sessions. It does not change marks, so it needs no shadow run.
-- **H8 (lean GRADE reply) is built behind a flag that is off** (`CHECKER_GRADE_OUTPUT=lean`). It waits for its
-  shadow run: the local credentials are stale, so the owner runs it.
-- **No change to how marks are given has shipped.**
+- **H8 (lean GRADE reply) is deferred, like H3.** The code is on the branch behind a flag that defaults to off
+  (`CHECKER_GRADE_OUTPUT`, default `full`). No environment variable is set in production, and no shadow run was made.
+- **No change to how marks are given has shipped.** The conclusion is at the end: model-level optimisation is
+  exhausted, and the real lever is batch size.
 
 Target in the brief: advanced check from ~Rs 2.5 to under Rs 0.50 per copy with no accuracy regression.
 **Short answer: Rs 0.50 is not reachable for an advanced copy on DeepSeek's current prices without cutting what the
@@ -76,7 +77,7 @@ that one copy, plus advice.
 | H5 | Retries and malformed output | `response_format: json_object` is already on every DeepSeek call. 0 of 93 saved grades took more than one call. Retries cost Rs 0.03 per copy. 5 copies were graded twice; in 3 of them the two runs were hours or days apart, so the teacher re-checked them. | under Rs 0.03 per copy | Rejected: already done. |
 | H6 | Prompt bloat | Static GRADE prompt about 1,870 tokens; scheme JSON about 2,020 tokens (indent=1, compact would be about 1,610). Within a session both are a shared prefix that DeepSeek caches at a tenth of the price. A 25% trim of the static part saves about 470 tokens. | **about Rs 0.01 per copy** | Rejected: too small to justify a shadow run. The CBSE, leniency and position-hint instructions stay as they are. |
 | H7 | Model tiering | `deepseek-chat` is already the cheapest model the checker uses. A cheaper first pass would mean a different provider. | unknown | Not started. Highest accuracy risk; only worth doing if the levers below are not enough. |
-| H8 (new) | Grade output is half JSON structure | About 2,100 output tokens per copy are structure. The lean reply removes only the default-valued fields and the whitespace; the key names stay. | **about Rs 0.05–0.09 per copy** (estimate; the run will measure it) | **Built, flag off, waiting for its shadow run.** See part 2. |
+| H8 (new) | Grade output is half JSON structure | About 2,100 output tokens per copy are structure. The lean reply removes only the default-valued fields and the whitespace; the key names stay. | **about Rs 0.05–0.09 per copy** (estimated from production results, not measured by a run) | **Deferred**, like H3. The code is on the branch, flag off. See part 2. |
 
 ## Stage 3 — validation gate
 
@@ -110,8 +111,7 @@ prompt change since the copy was first marked does not count against the variant
 the model's own run-to-run noise at temperature 0. If that noise is itself 2% or more, the compare output says so,
 because the bar is then below what the model can reproduce.
 
-Results so far: **none.** The runs need the production DeepSeek key, the service key and the DB password. The
-local `.env` (4 Dec) predates the 27 Nov credential rotation: its DB password is refused. So the owner runs them.
+Results so far: **none, and none are planned at today's volume.** H3 and H8 are both deferred (see part 2).
 
 With `--noise`, the gate also requires the variant to stay **within the noise floor**: its change rate must not be
 significantly above the control-vs-control rate (one-sided two-proportion test, p < 0.05 fails). The brief's rule
@@ -203,9 +203,23 @@ That comes to about 500 tokens of defaults per copy, plus whitespace if DeepSeek
 500–900 output tokens, Rs 0.05–0.09 per copy.** The whole 2,100-token structure would need renamed keys, which is
 riskier and was not done.
 
-**Shadow run, prepared.** The fixed set is picked: `C:/Users/login/Downloads/cost-shadow/set.json`, 100 copies,
-all graded on DeepSeek, page bands 36 / 32 / 32, 665 pages, about Rs 63 per run. With a working `.env`, run the
-three runs at the same time so they share the time of day:
+**Decision (23 Dec): deferred, together with H3.** The shadow run was cancelled before it started.
+
+- Expected saving: Rs 0.05–0.09 per copy.
+- Validating it costs about Rs 190 (control, a second control for the noise floor, the variant; 100 copies each).
+- Payback is about 2,700 copies at Rs 0.07 per copy (2,100–3,800 across the range).
+- Production has graded 163 copies in all so far.
+
+So the validation would cost more than the saving returns for a long time. `CHECKER_GRADE_OUTPUT` stays `full` and
+no environment variable is set in production.
+
+**Revisit H3 and H8 together when volume is about 10x today.** One shadow set of about Rs 190 can validate both:
+one control, one second control, and a variant each. That costs about Rs 63 more than validating one of them, and
+it splits the control runs over both.
+
+The fixed set picked on 23 Dec, kept for that day: `C:/Users/login/Downloads/cost-shadow/set.json`. It has 100
+copies, all graded on DeepSeek, in page bands 36 / 32 / 32. Re-pick it then, so it reflects the copies of that
+time. The commands, for when it is revisited:
 
 ```
 python scripts/cost_shadow.py run --set C:/Users/login/Downloads/cost-shadow/set.json --variant control        --out C:/Users/login/Downloads/cost-shadow/control.jsonl
@@ -214,15 +228,16 @@ python scripts/cost_shadow.py run --set C:/Users/login/Downloads/cost-shadow/set
 python scripts/cost_shadow.py compare --base C:/Users/login/Downloads/cost-shadow/control.jsonl --new C:/Users/login/Downloads/cost-shadow/lean.jsonl --noise C:/Users/login/Downloads/cost-shadow/control2.jsonl
 ```
 
-**Ship / no ship: not decided.** There is no run yet. If it passes, shipping is one env var on the backend
-(`CHECKER_GRADE_OUTPUT=lean`), with no deploy of code. Rolling back is removing that env var.
+If it passes then, shipping is one environment variable on the backend (`CHECKER_GRADE_OUTPUT=lean`), with no code
+deploy. Rolling back means removing it.
 
 ## Final cost per copy and the gap to Rs 0.50
 
-Nothing has shipped, so the cost is unchanged: **simple about Rs 0.68 and advanced about Rs 1.28 per copy in a real
-batch.** Advanced costs Rs 1.7–2.5 in one-copy sessions.
+No change to grading has shipped, so the cost is unchanged: **simple about Rs 0.68 and advanced about Rs 1.28 per
+copy in a real batch.** Advanced costs Rs 1.7–2.5 in one-copy sessions. The per-paper scheme reuse (part 1) saves
+Rs 0.016 per copy measured, and up to Rs 0.26 if the deleted-session builds were repeats.
 
-If every remaining lever passed the gate:
+If every remaining lever later passed the gate:
 
 | | simple | advanced |
 |---|---|---|
@@ -244,6 +259,28 @@ Getting advanced under Rs 0.50 would need one of these:
   Check the current pricing page before relying on it. Advice is a background job, so it could wait for the
   off-peak window, at the price of a later report.
 - pricing advanced separately from the included quota
+
+## Conclusion
+
+**Model-level optimisation is exhausted.**
+
+- **Already in production:** the scheme per paper, the solutions from the scheme, JSON mode, and compact advice
+  input.
+- **The remaining model levers are each under Rs 0.10 per copy.**
+  - H3 lower resolution: Rs 0.03–0.06.
+  - H8 lean reply: Rs 0.05–0.09.
+  - Together about Rs 0.08–0.15.
+  - At today's volume, neither repays the Rs 190 it costs to prove it does not move marks.
+- **H6** (prompt trim, Rs 0.01) and **H4** (verify, which is finding real disagreements) are not worth cutting.
+- **What is left is content** the student reads or the accuracy checks need.
+
+**The real lever is batch size.** An advanced copy costs about **Rs 2.5 in a one-copy session** and about
+**Rs 1.28 in a 30-copy batch**: the Rs 1.08 scheme build is paid once per session. Today the median session has
+one graded copy (35 of 41 sessions have two or fewer). Getting teachers to check a whole class in one session
+saves more than every model lever above put together, and it touches no marks. Examples:
+- upload many copies into one check
+- reuse one check for the whole class
+- reuse one check across sections, with the per-paper reuse from part 1
 
 ## Reproduce
 
