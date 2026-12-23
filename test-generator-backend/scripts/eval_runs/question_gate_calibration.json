@@ -1,0 +1,24 @@
+{
+  "sample": 2000,
+  "evaluated_b": 1534,
+  "b_rejects": 18,
+  "c_rejects": 1,
+  "bc_rate_pct": 0.95,
+  "d_flagged": {
+    "easy_mcq": 1,
+    "hard": 1
+  },
+  "d_applicable": {
+    "hard": 622,
+    "easy_mcq": 103
+  },
+  "d_rate_pct": 0.276,
+  "thresholds": {
+    "CHAPTER_MIN_SIBLING": 7.0,
+    "CHAPTER_RATIO": 2.0,
+    "CHAPTER_OWN_FLOOR": 2.5,
+    "HARD_RECALL_MAX_WORDS": 13,
+    "EASY_MCQ_MAX_WORDS": 70
+  },
+  "seed": 7
+}
