@@ -8,7 +8,7 @@ from concurrent.futures import ThreadPoolExecutor
 from typing import Literal, Optional
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from .. import config
 from ..llm import LLMProvider, complete_json
@@ -25,11 +25,21 @@ class BlueprintArgs(_A):
     class_grade: int = Field(ge=6, le=12)
     subject: Subject
     chapter: str = Field(max_length=120, pattern=r"^[A-Za-z0-9 ,&\-()']+$")
-    total_marks: int = Field(ge=10, le=100)
+    total_marks: Optional[int] = Field(default=None, ge=10, le=100)
+    # "20 questions" instead of "40 marks": the CBSE mix is scaled to exactly this many questions, marks follow from it.
+    # When both are given, question_count wins and total_marks is derived from the mix.
+    question_count: Optional[int] = Field(default=None, ge=5, le=50)
+    difficulty: Optional[Literal["easy", "medium", "hard", "mixed"]] = "medium"
     assertion_reason_count: int = Field(default=2, ge=0, le=4)
     case_study_count: int = Field(default=1, ge=0, le=3)
     # One question type only ("sirf MCQ"): every question of that type, marks split exactly to total_marks.
     question_type: Optional[Literal["mcq", "short_answer", "long_answer"]] = None
+
+    @model_validator(mode="after")
+    def _needs_size(self):
+        if self.total_marks is None and self.question_count is None:
+            raise ValueError("give total_marks or question_count")
+        return self
 
 
 # marks per question for a single-type paper (CBSE: MCQ 1, short answer 3, long answer 5)
@@ -47,6 +57,31 @@ def _single_type_sections(qtype: str, total: int) -> list[dict]:
     out = [{"section": sec, "qtype": qtype, "count": n, "marks_each": m},
            {"section": sec, "qtype": qtype, "count": (total - n * m) // 2, "marks_each": 2}]
     return [s for s in out if s["count"] > 0]
+
+
+# CBSE mix by question count (80-mark paper: 20 MCQ + A-R, 5 VSA, 6 SA, 4 LA, 3 case study = 38 questions)
+_COUNT_MIX = (("mcq_ar", 20), ("very_short", 5), ("short_answer", 6), ("long_answer", 4), ("case_study", 3))
+_MIX_MARKS = {"mcq": 1, "assertion_reason": 1, "very_short": 2, "short_answer": 3, "long_answer": 5, "case_study": 4}
+_MIX_SECTION = {"mcq": "A", "assertion_reason": "A", "very_short": "B", "short_answer": "C", "long_answer": "D",
+                "case_study": "E"}
+
+
+def _count_sections(n: int, ar: Optional[int] = None, cs: Optional[int] = None) -> list[dict]:
+    """The CBSE-proportional mix scaled to exactly `n` questions (largest-remainder rounding, so the counts always
+    sum to n). `ar` / `cs` pin the assertion-reason / case-study counts when the teacher asked for them; the
+    difference comes out of the MCQ group, so the sum stays n."""
+    base = sum(w for _, w in _COUNT_MIX)
+    counts = {k: n * w // base for k, w in _COUNT_MIX}
+    order = sorted(_COUNT_MIX, key=lambda kw: (-(n * kw[1] % base), _COUNT_MIX.index(kw)))
+    for k, _ in order[: n - sum(counts.values())]:
+        counts[k] += 1
+    n_cs = counts["case_study"] if cs is None else min(cs, counts["case_study"] + counts["mcq_ar"])
+    group = counts["mcq_ar"] + counts["case_study"] - n_cs   # MCQ + A-R absorb what case studies gave up / took
+    n_ar = round(group * 0.2) if ar is None else min(ar, group)  # CBSE: 4 of every 20 are assertion-reason
+    out = {"mcq": group - n_ar, "assertion_reason": n_ar, "very_short": counts["very_short"],
+           "short_answer": counts["short_answer"], "long_answer": counts["long_answer"], "case_study": n_cs}
+    return [{"section": _MIX_SECTION[t], "qtype": t, "count": c, "marks_each": _MIX_MARKS[t]}
+            for t, c in out.items() if c > 0]
 
 
 class ListChaptersArgs(_A):
@@ -76,7 +111,15 @@ class AssignArgs(_A):
 
 
 def blueprint_defaults(ctx, a: BlueprintArgs) -> dict:
-    """CBSE-style split. Sum is enforced exactly to total_marks."""
+    """CBSE-style split. Sum is enforced exactly to total_marks (or, with question_count, to that many questions)."""
+    if a.question_count:
+        if a.question_type:
+            return _blueprint(a, [{"section": _MIX_SECTION[a.question_type], "qtype": a.question_type,
+                                   "count": a.question_count, "marks_each": _SINGLE_TYPE_MARKS[a.question_type]}])
+        given = a.model_fields_set
+        return _blueprint(a, _count_sections(a.question_count,
+                                             a.assertion_reason_count if "assertion_reason_count" in given else None,
+                                             a.case_study_count if "case_study_count" in given else None))
     if a.question_type:
         return _blueprint(a, _single_type_sections(a.question_type, a.total_marks))
     ar, cs = a.assertion_reason_count, a.case_study_count
@@ -107,11 +150,13 @@ def blueprint_defaults(ctx, a: BlueprintArgs) -> dict:
 
 def _blueprint(a: BlueprintArgs, sections: list[dict]) -> dict:
     total = sum(s["count"] * s["marks_each"] for s in sections)
+    want = total if a.question_count else a.total_marks   # question_count: the marks follow from the mix
     from . import real_paper as RP
     chapters = RP.split_chapters(a.chapter) or [a.chapter]
     return {"status": "ok", "class_grade": a.class_grade, "subject": a.subject, "chapters": chapters,
-            "total_marks": float(a.total_marks), "duration_min": 90 if a.total_marks <= 40 else 180,
-            "sections": sections, "sum_ok": total == a.total_marks}
+            "total_marks": float(want), "duration_min": 90 if want <= 40 else 180,
+            "sections": sections, "sum_ok": total == want,
+            "difficulty": a.difficulty or "medium", "question_count": sum(s["count"] for s in sections)}
 
 
 def ncert_retrieve(class_grade: int, subject: str, chapter: str) -> dict:
