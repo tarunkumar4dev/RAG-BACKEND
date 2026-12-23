@@ -12,7 +12,10 @@ from uuid import UUID
 
 from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, model_validator
 
-CONTRACT_VERSION = "1.5"  # 1.1: stat_card.period/delta, thinking_status tool.<name> steps
+CONTRACT_VERSION = "1.6"  # 1.1: stat_card.period/delta, thinking_status tool.<name> steps
+# 1.6 (additive, voice paper): blueprint.draft_id/question_count/difficulty/chapter_number/needs_confirmation,
+#     paper_preview.test_id, ChatRequest.confirm_draft_id/blueprint_edits (confirm flow, docs/AGENT_API_V2.md),
+#     ui_action.action "highlight_generate". Every new field is optional; a 1.5 payload still validates.
 # 1.4 (additive, voice): `speech` event (voice turns), `ui_action` event (navigate / highlight_confirm); new
 #     endpoints under /agent/voice/* (docs/VOICE_PLAN.md). No existing event or field changed.
 # 1.2 (additive): `session` event first in every stream, final.cancelled, clarify chip.hint (docs/AGENT_API_V2.md)
@@ -105,6 +108,13 @@ class Blueprint(_Base):
     total_marks: float
     duration_min: int
     sections: list[BlueprintSection]
+    # 1.6 (all optional): the confirm flow. needs_confirmation=true means nothing is generated yet; the client shows
+    # Confirm and then sends ChatRequest{session_id, confirm_draft_id=draft_id[, blueprint_edits]}.
+    draft_id: Optional[str] = None
+    question_count: Optional[int] = Field(default=None, ge=0)
+    difficulty: Optional[str] = None
+    chapter_number: Optional[int] = Field(default=None, ge=0)
+    needs_confirmation: bool = False
 
 
 class PreviewQuestion(BaseModel):
@@ -128,6 +138,7 @@ class PaperPreview(_Base):
     total_marks: float
     duration_min: int
     questions: list[PreviewQuestion]
+    test_id: Optional[str] = None  # 1.6: id of the saved test the paper was generated into
 
 
 class VerificationSummary(_Base):
@@ -221,9 +232,10 @@ class SpeechAudio(_Base):
 class UiAction(_Base):
     """1.4: a UI instruction, never a data write. `navigate` opens a registry route (agent/routes/registry.json —
     the frontend executes only keys in its copy, with the typed params); `highlight_confirm` points at the on-screen
-    Confirm/Approve button after an approve-by-voice attempt (voice never approves)."""
+    Confirm/Approve button after an approve-by-voice attempt (voice never approves); 1.6 `highlight_generate` points at
+    the Confirm / Generate button of a blueprint that needs_confirmation."""
     type: Literal["ui_action"] = "ui_action"
-    action: Literal["navigate", "highlight_confirm"]
+    action: Literal["navigate", "highlight_confirm", "highlight_generate"]
     route_key: Optional[str] = Field(default=None, max_length=64, pattern=r"^[a-z0-9_.]+$")
     params: dict[str, str] = Field(default_factory=dict)
     label: Optional[str] = None  # human label of the target ("Attendance kholi"), for the status line
@@ -268,8 +280,9 @@ DEFAULT_AGENT_LANG: AgentLang = "hinglish"
 
 
 class ChatRequest(BaseModel):
-    """message is required, except with regenerate_from_seq (the stored user message is re-run).
-    regenerate_from_seq / edit_of_seq need session_id and are mutually exclusive (docs/AGENT_API_V2.md)."""
+    """message is required, except with regenerate_from_seq (the stored user message is re-run) or confirm_draft_id
+    (1.6: the teacher tapped Confirm on a blueprint). regenerate_from_seq / edit_of_seq / confirm_draft_id need
+    session_id; regenerate_from_seq and edit_of_seq are mutually exclusive (docs/AGENT_API_V2.md)."""
     model_config = ConfigDict(extra="forbid")
     session_id: Optional[str] = None
     message: Optional[str] = Field(default=None, min_length=1, max_length=4000)
@@ -278,14 +291,19 @@ class ChatRequest(BaseModel):
     # 1.5 barge-in: stop this user's run that is still going (LLM stream closed, pending TTS dropped) before this one
     cancel_current: bool = False
     language: AgentLang = DEFAULT_AGENT_LANG
+    # 1.6 confirm flow: the blueprint's draft_id (uuid) plus optional edits the teacher made before tapping Confirm
+    confirm_draft_id: Optional[UUID] = None
+    blueprint_edits: Optional[list[BlueprintSection]] = Field(default=None, max_length=6)
 
     @model_validator(mode="after")
     def _check(self):
+        if self.confirm_draft_id is not None and not self.session_id:
+            raise ValueError("confirm_draft_id needs session_id")
         if self.regenerate_from_seq is not None and self.edit_of_seq is not None:
             raise ValueError("regenerate_from_seq and edit_of_seq are mutually exclusive")
         if (self.regenerate_from_seq is not None or self.edit_of_seq is not None) and not self.session_id:
             raise ValueError("regenerate_from_seq / edit_of_seq need session_id")
-        if self.regenerate_from_seq is None and not (self.message or "").strip():
+        if self.regenerate_from_seq is None and self.confirm_draft_id is None and not (self.message or "").strip():
             raise ValueError("message is required")
         return self
 
