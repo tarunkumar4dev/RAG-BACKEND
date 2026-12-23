@@ -33,7 +33,7 @@ from app.routers.smart_assignment_router import (
     ALLOWED_EXTENSIONS, DAILY_LIMIT, MAX_FILE_SIZE, OVERRIDE_TYPE, TABLE as HISTORY_TABLE, _Caller,
     _checks_today, _cleanup, _save_to_db, require_caller, with_retry,
 )
-from app.services.answer_checker import preprocess, scheme_cache
+from app.services.answer_checker import answer_mapping, name_check, preprocess, result_fingerprint, scheme_cache
 from app.services.answer_checker.copy_check import grade_copy
 from app.core.api_errors import AI_BUSY_MSG, ai_busy
 from app.services.answer_checker.usage_cost import (
@@ -269,9 +269,35 @@ async def session_rubric(session_id: str, body: RubricRequest = RubricRequest(),
 
 
 def _compact(result: dict) -> dict:
+    # mapping / name_check / fingerprints / recheck: teacher-facing diagnostics of CHECKER_MAPPING=v2 — no report,
+    # marked copy or parent message reads them.
     keep = ("graded_questions", "total_marks_awarded", "max_marks", "percentage", "overall_remarks",
-            "readability_score", "needs_review_count", "norm_pages", "sheet_flags", "usage", "reliability")
+            "readability_score", "needs_review_count", "norm_pages", "sheet_flags", "usage", "reliability",
+            "mapping", "name_on_sheet", "name_check", "fingerprints", "recheck")
     return {k: result.get(k) for k in keep if k in result}
+
+
+def consistency_extras(result: dict, fp: dict | None, prior: dict | None, roster_name) -> None:
+    """CHECKER_MAPPING=v2 additions to a fresh result, shared by the sync route and the job worker: the inputs'
+    fingerprint, the name written on the sheet vs the roster, and — after a forced re-check of unchanged inputs —
+    what moved (the production measure of run-to-run variance)."""
+    if not answer_mapping.enabled():
+        return
+    result.update(name_check.for_result(result, roster_name))
+    if fp:
+        result["fingerprints"] = fp
+        if result_fingerprint.reusable(prior, fp) and (prior or {}).get("graded_questions"):
+            result["recheck"] = result_fingerprint.compare(prior, result)
+
+
+def _duplicate_sync(c: _Caller, sheet: dict, fp: dict) -> dict | None:
+    """The teacher's other checked copy holding the same pages (RLS: only the caller's own rows)."""
+    rows = with_retry(lambda: c.db.table("check_sheets")
+                      .select("id,session_id,student_name,fingerprints:ai_result->fingerprints")
+                      .eq("teacher_id", c.user.id).neq("id", sheet["id"])
+                      .not_.is_("ai_result->fingerprints", "null")
+                      .order("created_at").order("id").limit(2000).execute()).data or []
+    return result_fingerprint.find_duplicate(fp, rows)
 
 
 def _save_norm_pages(c: _Caller, session_id: str, sheet_id: str, ordered: list) -> list:
@@ -292,7 +318,7 @@ def _save_norm_pages(c: _Caller, session_id: str, sheet_id: str, ordered: list) 
     return out
 
 
-def _check_sheet(c: _Caller, sheet_id: str) -> dict:
+def _check_sheet(c: _Caller, sheet_id: str, force: bool = False) -> dict:
     # One budget for the whole request (Vercel kills it at 300 s): an inline rubric (≤ 180 s) + the grade (150 s)
     # could need 330 s, more with retries. Every Gemini call checks this deadline before it starts.
     deadline = request_deadline()
@@ -319,8 +345,21 @@ def _check_sheet(c: _Caller, sheet_id: str) -> dict:
                .eq("id", sheet_id).execute())
     files = []
     usage = None
+    fp = None
     try:
         files = [_download_own(c, p, "ssheet_") for p in pages]
+        if answer_mapping.enabled():
+            fp = result_fingerprint.compute(files, session["rubric"], session.get("strictness") or "medium")
+            dup = _duplicate_sync(c, sheet, fp)
+            if dup and not result_fingerprint.override(sheet):     # never grade a duplicate copy silently
+                raise HTTPException(status_code=409, detail=result_fingerprint.duplicate_message(
+                    dup, str(dup.get("session_id")) == str(sheet["session_id"])))
+            if not force and result_fingerprint.reusable(sheet.get("ai_result"), fp):
+                # same pages, scheme, prompt, model and config as the stored result: no model call
+                prev = sheet.get("status") if sheet.get("status") in ("checked", "approved") else "checked"
+                upd = with_retry(lambda: c.db.table("check_sheets").update({"status": prev, "error": None})
+                                 .eq("id", sheet_id).execute())
+                return upd.data[0] if upd.data else sheet
         start = time.time()
         with call_settings(timeout_s=GRADE_CALL_TIMEOUT_S, deadline=deadline):
             result, ordered, usage = grade_copy(files, session["rubric"], session.get("strictness") or "medium")
@@ -356,6 +395,7 @@ def _check_sheet(c: _Caller, sheet_id: str) -> dict:
     finally:
         _cleanup(*files)
 
+    consistency_extras(result, fp, sheet.get("ai_result"), sheet.get("student_name"))
     compact = _compact(result)
     now = datetime.now(timezone.utc).isoformat()
     upd = with_retry(lambda: c.db.table("check_sheets").update({
@@ -375,7 +415,8 @@ def _check_sheet(c: _Caller, sheet_id: str) -> dict:
 
 
 @router.post("/sheets/{sheet_id}/check")
-async def check_sheet(sheet_id: str, c: _Caller = Depends(require_caller)):
+async def check_sheet(sheet_id: str, force: bool = False, c: _Caller = Depends(require_caller)):
+    """force=true: the teacher's explicit "Check again" — grade fresh even when nothing changed (CHECKER_MAPPING=v2)."""
     _uuid_or_404(sheet_id, "Student copy")
     try:
         used = await run_in_threadpool(_checks_today, c.user.id)
@@ -385,7 +426,7 @@ async def check_sheet(sheet_id: str, c: _Caller = Depends(require_caller)):
     if used >= DAILY_LIMIT:
         raise HTTPException(status_code=429, detail=f"Daily limit reached ({DAILY_LIMIT} copies). Try again tomorrow.")
     try:
-        sheet = await run_in_threadpool(_check_sheet, c, sheet_id)
+        sheet = await run_in_threadpool(_check_sheet, c, sheet_id, force)
     except HTTPException:
         raise
     except preprocess.BadFile as e:
@@ -538,6 +579,36 @@ async def override_question_marks(sheet_id: str, q_no: str, body: MarksOverride,
     except Exception as e:
         logger.error(f"Marks override failed: {e}", exc_info=True)
         raise HTTPException(status_code=500, detail="Could not save the marks. Please try again.")
+    return {"ok": True, "sheet": sheet}
+
+
+# ── Name written on the sheet ≠ the student row (CHECKER_MAPPING=v2) ──────────────────────
+
+def _confirm_name(c: _Caller, sheet_id: str) -> dict:
+    r = with_retry(lambda: c.db.table("check_sheets").select("id, ai_result, student_name")
+                   .eq("id", sheet_id).limit(1).execute())
+    if not r.data:
+        raise HTTPException(status_code=404, detail="Student copy not found.")
+    sheet = r.data[0]
+    result = sheet.get("ai_result") or {}
+    nc = result.get("name_check")
+    if not isinstance(nc, dict):
+        raise HTTPException(status_code=400, detail="There is nothing to confirm on this copy.")
+    now = datetime.now(timezone.utc).isoformat()
+    # The confirmation holds for this student row only: moving the copy to another student asks again.
+    result["name_check"] = {**nc, "confirmed_at": now, "confirmed_by": c.user.id,
+                            "confirmed_roster": sheet.get("student_name") or ""}
+    upd = with_retry(lambda: c.db.table("check_sheets").update({"ai_result": result, "updated_at": now})
+                     .eq("id", sheet_id).execute())
+    return upd.data[0] if upd.data else {**sheet, "ai_result": result}
+
+
+@router.post("/sheets/{sheet_id}/name-check/confirm")
+async def confirm_sheet_name(sheet_id: str, c: _Caller = Depends(require_caller)):
+    """The teacher confirms that a copy whose written name differs from its student row is this student's.
+    Until then the copy can't be shared with a parent."""
+    _uuid_or_404(sheet_id, "Student copy")
+    sheet = await run_in_threadpool(_confirm_name, c, sheet_id)
     return {"ok": True, "sheet": sheet}
 
 
