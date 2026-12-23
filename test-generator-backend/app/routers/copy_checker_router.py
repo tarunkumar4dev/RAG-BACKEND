@@ -11,6 +11,8 @@ uploads page photos to the private 'answer-sheets' bucket. The backend only does
   PATCH /copy-checker/sheets/{sheet_id}/questions/{q_no}/marks   teacher overrides one question's marks
         (the AI's marks stay in ai_result for comparison; every override is logged in
         smart_assignment_checks with result_json.type = "teacher_override")
+  GET /copy-checker/marked-copy/{session_id}/{sheet_index}   the checked copy as a red-pen PDF (ticks, marks,
+        total), drawn on the stored norm pages — no model call (answer_checker/marked_copy.py)
 
 Every row is read/written through a client bound to the caller's JWT (RLS = owner only). The
 service key is used only to download files, and only paths inside the caller's own folder.
@@ -516,6 +518,86 @@ async def override_question_marks(sheet_id: str, q_no: str, body: MarksOverride,
         logger.error(f"Marks override failed: {e}", exc_info=True)
         raise HTTPException(status_code=500, detail="Could not save the marks. Please try again.")
     return {"ok": True, "sheet": sheet}
+
+
+# ── Red-pen marked copy, rendered on the server ─────────────────────────────────────────────
+
+def _sheet_for_marked_copy(c: _Caller, session_id: str, sheet_ref: str) -> dict:
+    """One copy of the session, by id or by its 0-based position (oldest first, id breaks ties).
+    RLS = owner only, so another teacher's session or copy is simply "not found"."""
+    _get_session(c, session_id)
+    cols = "id, session_id, student_name, status, ai_result, final_marks, max_marks"
+    try:
+        uuid.UUID(sheet_ref)
+        r = with_retry(lambda: c.db.table("check_sheets").select(cols)
+                       .eq("session_id", session_id).eq("id", sheet_ref).limit(1).execute())
+        rows = r.data or []
+    except ValueError:
+        if not sheet_ref.isdigit() or len(sheet_ref) > 4:
+            raise HTTPException(status_code=404, detail="Student copy not found.")
+        idx = int(sheet_ref)
+        r = with_retry(lambda: c.db.table("check_sheets").select("id").eq("session_id", session_id)
+                       .order("created_at").order("id").range(idx, idx).execute())
+        if not r.data:
+            raise HTTPException(status_code=404, detail="Student copy not found.")
+        sid = r.data[0]["id"]
+        rows = with_retry(lambda: c.db.table("check_sheets").select(cols).eq("id", sid).limit(1).execute()).data or []
+    if not rows:
+        raise HTTPException(status_code=404, detail="Student copy not found.")
+    return rows[0]
+
+
+def _marked_copy_filename(student_name: str) -> tuple:
+    """(ASCII fallback, RFC 5987 UTF-8 form) for Content-Disposition — names may be in Hindi."""
+    import re
+    from urllib.parse import quote
+    clean = re.sub(r'[\\/:*?"<>|\x00-\x1f]+', "_", (student_name or "").strip())[:60] or "student"
+    name = f"Marked_Copy_{clean}.pdf"
+    ascii_name = re.sub(r"[^A-Za-z0-9._-]+", "_", name)
+    return ascii_name, quote(name)
+
+
+@router.get("/marked-copy/{session_id}/{sheet_index}")
+async def marked_copy(session_id: str, sheet_index: str, c: _Caller = Depends(require_caller)):
+    """The checked copy with a tick / cross and the marks of every question in the margin, total on page 1.
+    `sheet_index` is the copy's 0-based position in the session (oldest first) or its id. No model call."""
+    import io
+    from fastapi.responses import StreamingResponse
+    from app.services.answer_checker.marked_copy import MarkedCopyTooLarge, generate_marked_copy, total_marks_of
+
+    _uuid_or_404(session_id, "Check session")
+    sheet = await run_in_threadpool(_sheet_for_marked_copy, c, session_id, sheet_index)
+    result = sheet.get("ai_result") or {}
+    if sheet.get("status") not in ("checked", "approved") or not result.get("graded_questions"):
+        raise HTTPException(status_code=400, detail="This copy has not been checked yet.")
+    norm_pages = result.get("norm_pages") or []
+    if not norm_pages:
+        raise HTTPException(status_code=400, detail="This copy was checked before marked copies existed. Check it again to get one.")
+
+    # The pages are read with the service key, so only this copy's own folder may be read.
+    folder = f"{c.user.id}/{session_id}/{sheet['id']}/norm/"
+
+    def fetch(path: str) -> bytes:
+        if not path.startswith(folder) or ".." in path.split("/"):
+            raise PermissionError("page outside the copy's folder")
+        return with_retry(lambda: get_supabase_admin().storage.from_(BUCKET).download(path))
+
+    try:
+        pdf = await generate_marked_copy(
+            result["graded_questions"], norm_pages, total_marks_of(sheet, result),
+            result.get("max_marks") or sheet.get("max_marks") or 0, sheet.get("student_name") or None, fetch=fetch)
+    except MarkedCopyTooLarge:
+        raise HTTPException(status_code=413, detail="This copy has too many pages to download in one file.")
+    except Exception as e:
+        logger.error(f"[marked-copy] failed for sheet {sheet['id']}: {type(e).__name__}: {e}", exc_info=True)
+        raise HTTPException(status_code=500, detail="Could not make the marked copy. Please try again.")
+
+    ascii_name, utf8_name = _marked_copy_filename(sheet.get("student_name") or "")
+    return StreamingResponse(io.BytesIO(pdf), media_type="application/pdf", headers={
+        "Content-Disposition": f"attachment; filename=\"{ascii_name}\"; filename*=UTF-8''{utf8_name}",
+        "Content-Length": str(len(pdf)),
+        "Cache-Control": "private, no-store",
+    })
 
 
 # ── "Give everyone full marks on this question" (migration 56) ───────────────────────────
