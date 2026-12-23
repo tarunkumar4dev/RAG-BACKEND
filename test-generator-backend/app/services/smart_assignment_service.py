@@ -78,6 +78,11 @@ MAX_GEMINI_CALLS_PER_SHEET = int(os.getenv("MAX_GEMINI_CALLS_PER_SHEET", "12"))
 # was cut off mid-JSON, would not parse, and the whole check died with "check that the photos are clear" —
 # the photos were fine. Grading a copy needs ~5K, so only the scheme call gets the larger budget.
 MAX_OUTPUT_TOKENS = int(os.getenv("CHECKER_MAX_OUTPUT_TOKENS", "16384"))
+# Shape of the GRADE reply. "full" (default) = every field on every answer and point, as the prompt's example shows.
+# "lean" = compact one-line JSON that leaves out fields holding their default (borderline false, attempted true, ...):
+# about half of a grade reply was JSON structure, not content (docs/cost-optimisation.md, H8). _score_leaf reads a
+# missing field as exactly that default, so both shapes give the same marks. Off until the shadow gate passes.
+GRADE_OUTPUT = os.getenv("CHECKER_GRADE_OUTPUT", "full").strip().lower()
 RUBRIC_MAX_OUTPUT_TOKENS = int(os.getenv("CHECKER_RUBRIC_MAX_OUTPUT_TOKENS", "32768"))
 # GEMINI_MOCK=1: every call returns a recorded response from GEMINI_MOCK_DIR (tests / load tests, zero cost)
 GEMINI_MOCK = os.getenv("GEMINI_MOCK") == "1"
@@ -1302,6 +1307,20 @@ def rubric_fingerprint(qp_paths: list, key_paths: list, teacher_total: Optional[
     return h.hexdigest()
 
 
+def paper_fingerprints(qp_paths: list, key_paths: list, teacher_total: Optional[float]) -> tuple:
+    """(source, content): the files' bytes, and what a PDF draws (an exported-again PDF keeps the second one).
+    Both carry the builder version and the model, so either changing starts a fresh scheme."""
+    from app.services.answer_checker import scheme_cache
+    source = rubric_fingerprint(qp_paths, key_paths, teacher_total)
+    try:
+        content = scheme_cache.content_fingerprint(qp_paths, key_paths, teacher_total,
+                                                   RUBRIC_BUILDER_VERSION, CHECKER_MODEL)
+    except Exception as e:          # a missing content key only costs a scheme build
+        logger.warning(f"[checker] content fingerprint skipped: {type(e).__name__}")
+        content = None
+    return source, content
+
+
 import re as _re
 
 _STEP_SPLIT = _re.compile(r"(?:^|\s)(?:Step\s*\d+\s*[:.)-]|\(\s*[a-h]\s*\)|\(\s*(?:i|ii|iii|iv|v|vi)\s*\))\s*", _re.I)
@@ -1480,6 +1499,45 @@ def _rubric_for_prompt(rubric: dict) -> list:
             item["points"] = [_prompt_point(p) for p in q["points"]]
         out.append(item)
     return out
+
+
+_GRADE_REPLY_HEAD = "Respond ONLY with JSON (no markdown):"
+
+# Replaces everything from _GRADE_REPLY_HEAD to the end of the full prompt. The rules above it are unchanged; only
+# the reply's layout differs. Nothing the student or the teacher reads may be shortened.
+_GRADE_REPLY_LEAN = """Respond ONLY with JSON (no markdown), written COMPACTLY: one line, no indentation, no spaces or line
+breaks between fields. Leave a field OUT when it holds its default; the server reads a missing field as:
+  "attempted": true, "sub_id": null, "borderline": false, "legibility_issue": false, "confidence": "high",
+  "evidence": "" (nothing written for that point), "page_index": null, "y_start": null,
+  "invalid_reason": "", "missing_fields": [].
+Write every other field every time. Never shorten "student_answer", "reason", "feedback" or "overall_remarks"
+to save space: write them exactly as the rules above ask.
+Example (split over lines here only so you can read it; your reply is ONE line):
+{"is_valid":true,"student_info":{"name":"Rahul Verma","class":"10-A","roll_no":"23"},"answers":[
+{"q_no":"4","page_index":0,"y_start":320,"student_answer":"Refraction is the bending of light when it goes from one medium to another. Law: sin i / sin r = constant.","points":[
+{"id":"4.1","verdict":"mostly","evidence":"bending of light when it goes from one medium to another","reason":"Correct idea, 'obliquely' missing.","borderline":true},
+{"id":"4.2","verdict":"none","reason":"First law not stated."},
+{"id":"4.3","verdict":"full","evidence":"sin i / sin r = constant","reason":"Snell's law correct."}],
+"feedback":"Good definition; state both laws of refraction."},
+{"q_no":"5","sub_id":"5a","page_index":1,"y_start":150,"student_answer":"haemoglobin carries oxygen","points":[
+{"id":"5a.1","verdict":"full","evidence":"carries oxygen","reason":"Correct."}],"feedback":"Correct.","confidence":"medium"},
+{"q_no":"6","attempted":false,"points":[{"id":"6.1","verdict":"none","reason":"Not attempted."}],"feedback":"Not attempted."}],
+"overall_remarks":"2-3 sentences for the student: strengths, what to fix.","readability_score":"good"}
+One entry in "answers" per question without sub-parts, and one per SUB-PART (with sub_id) — never one
+for a parent question that has sub-parts. Include unattempted ones with "attempted": false.
+missing_fields values: "name" | "class" | "roll_no". confidence: "high" | "medium" | "low".
+readability_score: "good" | "average" | "poor".
+"""
+
+_PAGE_META_LEAN = """
+In "pages" too, leave out "student_page_number" when there is none, "rotation_needed" when it is 0 and "blank" when
+it is false."""
+
+
+def _lean_reply(prompt: str) -> str:
+    """The full grading prompt with its reply layout swapped for the lean one (the rules are untouched)."""
+    i = prompt.rfind(_GRADE_REPLY_HEAD)
+    return prompt[:i] + _GRADE_REPLY_LEAN if i >= 0 else prompt
 
 
 def _build_grading_prompt(rubric: dict, strictness: str, require_identity: bool) -> str:
@@ -1871,12 +1929,14 @@ def grade_sheet(
     # and the rubric alone is ~6.5k tokens — but only a *prefix* can match, so anything that varies per
     # copy (page count, page images) has to come after it.
     prompt = _build_grading_prompt(rubric, strictness, require_identity)
+    if GRADE_OUTPUT == "lean":
+        prompt = _lean_reply(prompt)
     note = ""
     if len(pages) > 1:
         note = (f"The answer sheet is given as {len(pages)} page images, in order (page 1 first). "
                 f"An answer may continue onto the next page.")
     if page_meta:
-        note += _PAGE_META_NOTE
+        note += _PAGE_META_NOTE + (_PAGE_META_LEAN if GRADE_OUTPUT == "lean" else "")
     try:
         grading = _generate_json(client, [prompt, *([note] if note else []), *pages], "GRADE", max_retries)
     finally:

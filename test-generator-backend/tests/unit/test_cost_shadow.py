@@ -139,7 +139,12 @@ def test_variant_settings_apply_and_restore():
             assert copy_check.LONG_EDGES == (1600, 1280)
             raise RuntimeError
     assert (preprocess.RENDER_DPI, copy_check.LONG_EDGES) == before
-    assert cs.VARIANTS["control"] == {"dpi": preprocess.RENDER_DPI, "long_edge": preprocess.MAX_LONG_EDGE}
+    assert cs.VARIANTS["control"] == {"dpi": preprocess.RENDER_DPI, "long_edge": preprocess.MAX_LONG_EDGE,
+                                      "grade_output": "full"}
+    from app.services import smart_assignment_service as svc
+    with cs.settings_for("h8_lean_schema"):
+        assert svc.GRADE_OUTPUT == "lean" and preprocess.RENDER_DPI == before[0]
+    assert svc.GRADE_OUTPUT == "full"
 
 
 class _Storage:
@@ -180,3 +185,21 @@ def test_grade_one_reads_only_the_own_folder_and_grades_under_the_variant():
         cs.grade_one(_row(["t1/s1/a.jpg"], session_teacher="t9"), "control", st, grade=fake_grade)
     with pytest.raises(ValueError, match="missing"):
         cs.grade_one(_row(["t1/s1/zz.jpg"]), "control", _Storage({}), grade=fake_grade)
+
+
+def test_gate_requires_the_variant_to_stay_within_the_noise_floor():
+    base = {f"s{i}": _rec(f"s{i}", {str(q): [0.5, 1] for q in range(100)}) for i in range(10)}   # 1000 questions
+
+    def changed(n):
+        new = {k: json.loads(json.dumps(v)) for k, v in base.items()}
+        flat = [(s, q) for s in sorted(new) for q in sorted(new[s]["leaves"], key=int)]
+        for i, (s, q) in enumerate(flat[:n]):
+            new[s]["leaves"][q] = [0, 1] if i % 2 else [1, 1]          # balanced up / down: no drift
+        return new
+
+    noise = cs.diff(base, changed(4))                                   # 0.4% run-to-run
+    within = cs.gate(cs.diff(base, changed(6)), noise)                  # 0.6%: not significantly above 0.4%
+    assert within["ship"] and within["above_noise_p"] > 0.05
+    beyond = cs.gate(cs.diff(base, changed(18)), noise)                 # 1.8%: under 2% but well above the noise
+    assert not beyond["ship"] and "beyond its noise" in beyond["why"][0]
+    assert cs.two_proportion_p(0, 0, 1, 10) == 1.0

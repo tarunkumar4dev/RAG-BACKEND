@@ -37,16 +37,20 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))     # the backend, for `app`
 EPS = 1e-9
 GATE_CHANGE_RATE = 0.02
 DRIFT_P = 0.05
 
-# Render settings per variant. control = production today (preprocess.RENDER_DPI / MAX_LONG_EDGE).
+# Settings per variant. control = production today (preprocess.RENDER_DPI / MAX_LONG_EDGE, full GRADE reply).
 # A photo has no DPI: only the long-edge cap applies to it. A PDF page renders at dpi, capped at the long edge.
+# grade_output: the GRADE reply's shape (smart_assignment_service.GRADE_OUTPUT), "lean" = H8.
+# The dpi variants are H3, deferred (docs/cost-optimisation.md): the run would cost more than it can save.
 VARIANTS = {
-    "control": {"dpi": 150, "long_edge": 2000},
-    "dpi120": {"dpi": 120, "long_edge": 1600},
-    "dpi110": {"dpi": 110, "long_edge": 1400},
+    "control": {"dpi": 150, "long_edge": 2000, "grade_output": "full"},
+    "h8_lean_schema": {"dpi": 150, "long_edge": 2000, "grade_output": "lean"},
+    "dpi120": {"dpi": 120, "long_edge": 1600, "grade_output": "full"},
+    "dpi110": {"dpi": 110, "long_edge": 1400, "grade_output": "full"},
 }
 
 # 'pages' = page images the grader saw last time (an uploaded PDF is one file but many pages); the filter on
@@ -204,7 +208,21 @@ def diff(base: dict, new: dict) -> dict:
             "errors_new": sum(1 for r in new.values() if "error" in r)}
 
 
+def two_proportion_p(x1: int, n1: int, x2: int, n2: int) -> float:
+    """One-sided p that rate 1 (x1/n1) exceeds rate 2 (x2/n2) by chance (pooled z-test, normal tail)."""
+    if not n1 or not n2:
+        return 1.0
+    p = (x1 + x2) / (n1 + n2)
+    se = math.sqrt(p * (1 - p) * (1 / n1 + 1 / n2))
+    if se == 0:
+        return 1.0 if x1 / n1 <= x2 / n2 else 0.0
+    z = (x1 / n1 - x2 / n2) / se
+    return 0.5 * math.erfc(z / math.sqrt(2))
+
+
 def gate(d: dict, noise: dict = None) -> dict:
+    """Ship = under 2% of questions changed, no downward drift, and (given a second control run) a change rate
+    within the model's own noise: not above it, or not significantly above it (p >= 0.05)."""
     ok = d["copies"] > 0 and d["change_rate"] < GATE_CHANGE_RATE and not d["downward_drift"]
     out = {"ship": ok, "why": []}
     if not d["copies"]:
@@ -215,6 +233,12 @@ def gate(d: dict, noise: dict = None) -> dict:
         out["why"].append(f"downward drift: {d['down']} down vs {d['up']} up (p={d['drift_p']:.3f})")
     if noise is not None:
         out["noise_rate"] = noise["change_rate"]
+        p = two_proportion_p(d["changed"], d["questions"], noise["changed"], noise["questions"])
+        out["above_noise_p"] = p
+        if d["change_rate"] > noise["change_rate"] and p < DRIFT_P:
+            out["ship"] = False
+            out["why"].append(f"{d['change_rate'] * 100:.2f}% changed vs the model's own {noise['change_rate'] * 100:.2f}% "
+                              f"(p={p:.3f}): the variant moves marks beyond its noise")
         if noise["change_rate"] >= GATE_CHANGE_RATE:
             out["why"].append(f"note: the current settings re-run against themselves change {noise['change_rate'] * 100:.1f}% "
                               f"of questions - the 2% bar is below the model's own noise; read the variant against it")
@@ -246,22 +270,25 @@ def folder_ok(path: str, teacher_id: str, session_id: str) -> bool:
 
 
 class settings_for:
-    """Apply a variant's render settings for the duration of a block; always restored."""
+    """Apply a variant's settings for the duration of a block; always restored."""
 
     def __init__(self, variant: str):
         self.v = VARIANTS[variant]
 
     def __enter__(self):
+        from app.services import smart_assignment_service as svc
         from app.services.answer_checker import copy_check, preprocess
-        self._saved = (preprocess.RENDER_DPI, copy_check.LONG_EDGES)
+        self._saved = (preprocess.RENDER_DPI, copy_check.LONG_EDGES, svc.GRADE_OUTPUT)
         preprocess.RENDER_DPI = self.v["dpi"]
         edge = self.v["long_edge"]
         copy_check.LONG_EDGES = (edge,) + tuple(e for e in (1600, 1280) if e < edge)
+        svc.GRADE_OUTPUT = self.v["grade_output"]
         return self
 
     def __exit__(self, *exc):
+        from app.services import smart_assignment_service as svc
         from app.services.answer_checker import copy_check, preprocess
-        preprocess.RENDER_DPI, copy_check.LONG_EDGES = self._saved
+        preprocess.RENDER_DPI, copy_check.LONG_EDGES, svc.GRADE_OUTPUT = self._saved
         return False
 
 
