@@ -166,12 +166,22 @@ def split_chapters(chapter) -> list[str]:
     return out
 
 
+_DIFFICULTY = {"easy": "Easy", "medium": "Medium", "hard": "Hard", "mixed": "Mixed"}
+
+
+def generator_difficulty(bp: dict) -> str:
+    """The blueprint's difficulty as the generator spells it. "Mixed" is passed through: the generator splits it into
+    about 40% easy / 40% medium / 20% hard itself (_split_mixed), per row. Anything unknown is Medium."""
+    return _DIFFICULTY.get(str(bp.get("difficulty") or "").strip().lower(), "Medium")
+
+
 def simple_data_from_blueprint(bp: dict) -> list[dict]:
     """Map the blueprint's sections (qtype, count, marks_each) to the generator's simpleData rows, spreading each
     section's questions round-robin across the requested chapters so the mark total is preserved."""
     chapters = bp.get("chapters") or []
     if not chapters:
         return []
+    difficulty = generator_difficulty(bp)
     rows: list[dict] = []
     for sec in bp.get("sections", []):
         count = int(sec.get("count") or 0)
@@ -185,7 +195,7 @@ def simple_data_from_blueprint(bp: dict) -> list[dict]:
         for ch, q in zip(chapters, per):
             while q > 0:   # the generator accepts at most ROW_MAX_QUANTITY questions per row (a 100-mark MCQ paper)
                 take = min(q, ROW_MAX_QUANTITY)
-                rows.append({"topic": ch, "quantity": take, "marks": marks, "difficulty": "Medium", "format": fmt})
+                rows.append({"topic": ch, "quantity": take, "marks": marks, "difficulty": difficulty, "format": fmt})
                 q -= take
     return rows
 
@@ -203,7 +213,9 @@ def build_request(bp: dict, custom_instructions: Optional[str] = None) -> dict:
         "classGrade": class_label(bp["class_grade"]),
         "subject": bp["subject"],
         "simpleData": simple_data_from_blueprint(bp),
-        "cbsePattern": True,
+        # False: with True the backend ignores simpleData and builds its fixed 38-question, 80-mark CBSE paper, so the
+        # blueprint's own counts and marks would never be honoured.
+        "cbsePattern": False,
         "documentType": "test",
         "useNCERT": True,
         **({"customInstructions": custom_instructions[:500]} if custom_instructions else {}),
@@ -345,6 +357,147 @@ def _map_response(r) -> dict:
 
     logger.error("paper gen unexpected status %s body=%s", code, str(data)[:300])
     return {"status": "error", "message": "Paper ban nahi paaya. Thodi der baad try karein."}
+
+
+# --- reply -> schemas.PreviewQuestion --------------------------------------------------------------------------------
+# /generate-frontend answers in the backend's own vocabulary (format "case_based", validationStatus "needs_review",
+# section None when cbsePattern is off). schemas.PreviewQuestion is strict (extra=forbid, Literal enums), so the reply
+# must be translated, never copied: copying it raised ValidationError on every real paper.
+_FORMAT_TO_QTYPE = {
+    "mcq": "mcq", "numeric": "numeric", "very_short": "very_short",
+    "short_answer": "short_answer", "short": "short_answer",
+    "long_answer": "long_answer", "long": "long_answer", "essay": "long_answer",
+    "assertion_reason": "assertion_reason", "assertionreason": "assertion_reason",
+    "case_based": "case_study", "case_study": "case_study", "casestudy": "case_study",
+    # accounting formats are multi-mark, table style answers: the closest preview type is long_answer
+    "journal_entry": "long_answer", "journalentry": "long_answer", "ledger": "long_answer",
+    "trial_balance": "long_answer", "trialbalance": "long_answer",
+}
+_STATUS_TO_VERIFY = {"verified": "verified", "failed": "failed", "rubric_ok": "rubric_ok"}   # all else: manual_review
+
+
+def _qtype_of(fmt) -> str:
+    key = re.sub(r"[\s-]+", "_", str(fmt or "").strip().lower())
+    return _FORMAT_TO_QTYPE.get(key, _FORMAT_TO_QTYPE.get(key.replace("_", ""), "short_answer"))
+
+
+def _blueprint_section(bp: dict, qtype: str, marks) -> Optional[str]:
+    """The blueprint section a question belongs to: same qtype and marks first, then same qtype, then same marks."""
+    secs = [s for s in (bp.get("sections") or []) if s.get("section")]
+    same_type = [s for s in secs if (_qtype_of(_QTYPE_TO_FORMAT.get(s.get("qtype"), s.get("qtype"))) == qtype
+                                     or s.get("qtype") == qtype)]
+    for pool in ([s for s in same_type if s.get("marks_each") == marks], same_type,
+                 [s for s in secs if s.get("marks_each") == marks]):
+        if pool:
+            return str(pool[0]["section"])
+    return str(secs[0]["section"]) if secs else None
+
+
+def _preview_question(q: dict, bp: dict, idx: int = 0, section: Optional[str] = None) -> dict:
+    qtype = _qtype_of(q.get("format") or q.get("qtype"))
+    try:
+        marks = float(q.get("marks"))
+    except (TypeError, ValueError):
+        marks = None
+    sec = q.get("section") or section or _blueprint_section(bp, qtype, marks)
+    if marks is None:
+        marks = float(next((s.get("marks_each") for s in (bp.get("sections") or [])
+                            if s.get("section") == sec and s.get("marks_each")), 1))
+    raw_status = str(q.get("validationStatus") or q.get("status") or "").strip().lower()
+    answer = q.get("correctAnswer", q.get("answer"))
+    scheme = [m.get("step", str(m)) if isinstance(m, dict) else str(m)
+              for m in (q.get("markingScheme") or q.get("marking_scheme") or [])]
+    subs = [s for s in (q.get("subParts") or q.get("sub_questions") or []) if isinstance(s, dict)]
+    return {"id": str(q.get("id") or f"q{idx + 1}"), "section": str(sec or "A"), "qtype": qtype, "marks": marks,
+            "text": str(q.get("text") or ""),
+            "options": [str(o) for o in q["options"]] if q.get("options") else None,
+            "answer": str(answer) if answer not in (None, "") else None,
+            "marking_scheme": scheme or None, "sub_questions": subs or None,
+            "status": _STATUS_TO_VERIFY.get(raw_status, "manual_review")}
+
+
+def preview_questions(res_questions, bp: dict) -> list[dict]:
+    """The generator's reply questions as dicts valid for schemas.PreviewQuestion (every field, nothing extra).
+    validationStatus is mapped conservatively: only an explicit "verified" counts as verified; "needs_review", "manual",
+    unknown or missing all become manual_review, so the teacher is never told an unchecked question was verified."""
+    return [_preview_question(q, bp, i) for i, q in enumerate(res_questions or []) if isinstance(q, dict)]
+
+
+# --- regenerate one question ------------------------------------------------------------------------------------------
+REGEN_PATH = "/api/v1/test-generator/regenerate-question"
+REGEN_TIMEOUT_S = 90.0   # one LLM call for one question
+
+
+def regenerate_body(q: dict, bp: dict, test_id: Optional[str] = None) -> dict:
+    """RegenerateQuestionRequest for the slot `q` occupies: same chapter, format, marks and difficulty come back.
+    `q` is a reply question (format/chapter/difficulty) or a preview question (qtype); either works."""
+    chapters = bp.get("chapters") or []
+    fmt = q.get("format") or _QTYPE_TO_FORMAT.get(q.get("qtype")) or "mcq"
+    try:
+        marks = min(10, max(1, int(round(float(q.get("marks"))))))
+    except (TypeError, ValueError):
+        marks = 1
+    diff = str(q.get("difficulty") or "").strip().lower().replace("_", " ")
+    difficulty = {"very hard": "Very Hard"}.get(diff) or _DIFFICULTY.get(diff) or generator_difficulty(bp)
+    body = {"board": "CBSE", "classGrade": class_label(bp["class_grade"]), "subject": bp["subject"],
+            "documentType": "test", "chapter": str(q.get("chapter") or (chapters[0] if chapters else ""))[:200],
+            "format": str(fmt)[:30], "marks": marks, "difficulty": difficulty}
+    if q.get("topic"):
+        body["subtopic"] = str(q["topic"])[:200]
+    if test_id:
+        body["testId"] = str(test_id)[:64]
+    if q.get("text"):
+        body["previousText"] = str(q["text"])[:4000]
+    return body
+
+
+def _map_regen_response(r, q: dict, bp: dict) -> dict:
+    code = r.status_code
+    try:
+        data = r.json()
+    except Exception:  # noqa: BLE001
+        data = {}
+    if code == 200 and isinstance(data, dict) and data.get("text"):
+        return {"status": "ok", "question": _preview_question(data, bp, section=q.get("section")), "raw": data}
+    if code == 429:
+        detail = data.get("detail") if isinstance(data, dict) else None
+        msg = detail if isinstance(detail, str) and detail else (
+            detail.get("message") if isinstance(detail, dict) and detail.get("message") else None)
+        return {"status": "limit_reached",
+                "message": msg or "Is paper ke liye question badalne ki limit poori ho gayi. Naya paper banayein."}
+    out = _map_response(r)
+    if out["status"] == "ok":   # a 200 without a question body is not a result
+        return {"status": "error", "message": "Question dobara nahi ban paaya. Thodi der baad try karein."}
+    return out
+
+
+def regenerate_question(jwt: Optional[str], q: dict, bp: dict, test_id: Optional[str] = None,
+                        env=os.environ) -> dict:
+    """Replace ONE question as the teacher (the same endpoint as the editor's regenerate button: one LLM call, no paper
+    quota, nothing saved by the backend). Returns {status:"ok", question:<PreviewQuestion dict>, raw} or a status dict
+    like generate(): limit_reached (429, per-paper cap or per-minute limit) / chapter_not_found / busy / error ..."""
+    if not enabled(env):
+        return {"status": "disabled", "message": "Paper generation is turned off right now."}
+    root = base_url(env)
+    if not root:
+        return {"status": "not_configured",
+                "message": "Paper generation backend URL (AGENT_TESTGEN_URL) is not configured."}
+    if not jwt:
+        return {"status": "unauthenticated", "message": "No teacher token to authorize generation."}
+    import httpx
+    root = resolve_root(env) or root
+    try:
+        with httpx.Client(timeout=httpx.Timeout(REGEN_TIMEOUT_S, connect=5.0)) as c:
+            r = c.post(root + REGEN_PATH, headers={"Authorization": f"Bearer {jwt}", "Content-Type": "application/json"},
+                       json=regenerate_body(q, bp, test_id))
+    except Exception as e:  # noqa: BLE001  network / timeout; never resent: a second call would be a second LLM spend
+        logger.warning("regenerate question HTTP error: %s", type(e).__name__)
+        return {"status": "busy", "retryable": True,
+                "message": "Generator se connection nahi ho paaya. Thodi der baad try karein."}
+    res = _map_regen_response(r, q, bp)
+    if res["status"] == "not_configured":
+        forget_resolved()
+    return res
 
 
 def list_chapters(subject: str, class_grade, env=os.environ) -> dict:
