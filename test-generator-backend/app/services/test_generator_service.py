@@ -2982,8 +2982,22 @@ DEEPSEEK_TIMEOUT_SECONDS = 180
 DEEPSEEK_RETRYABLE_STATUS = {429, 500, 502, 503, 504}
 
 
-def _call_deepseek(prompt, temperature=None):
-    """DeepSeek chat completion in JSON mode; same contract as the Gemini call (returns raw JSON text)."""
+def _check_reply_shape(tag, raw, response_schema):
+    """DeepSeek has only json_object mode, so a reply that breaks the generation schema is found here, after the
+    call: logged, never raised (the parser decides what to keep). Same parse path as _parse_batch."""
+    from app.services.generation_schema import check_reply
+    try:
+        data = _extract_json(raw)
+    except (ValueError, AttributeError):
+        return      # _parse_batch logs the parse failure
+    problems = check_reply(data, response_schema)
+    if problems:
+        logger.warning(f"[{tag}] reply breaks the schema ({len(problems)}): {'; '.join(problems[:5])}")
+
+
+def _call_deepseek(prompt, temperature=None, response_schema=None):
+    """DeepSeek chat completion in JSON mode; same contract as the Gemini call (returns raw JSON text).
+    response_schema: only used to check the reply afterwards (the request itself is unchanged)."""
     last_err = ""
     for attempt in range(MAX_RETRIES):
         t0 = time.time()
@@ -3018,6 +3032,11 @@ def _call_deepseek(prompt, temperature=None):
                     f"({len(raw)} chars, {usage.get('prompt_tokens', 0)} in "
                     f"({usage.get('prompt_cache_hit_tokens', 0)} cached) / {usage.get('completion_tokens', 0)} out tokens)"
                 )
+                if ((data.get("choices") or [{}])[0].get("finish_reason")) == "length":
+                    logger.warning(f"[deepseek:{settings.DEEPSEEK_MODEL}] reply cut off at max_tokens "
+                                   f"({settings.MAX_OUTPUT_TOKENS}): truncated JSON")
+                if response_schema is not None:
+                    _check_reply_shape(f"deepseek:{settings.DEEPSEEK_MODEL}", raw, response_schema)
                 return raw
             last_err = f"HTTP {resp.status_code}: {resp.text[:200]}"
             if resp.status_code not in DEEPSEEK_RETRYABLE_STATUS:
@@ -3030,45 +3049,95 @@ def _call_deepseek(prompt, temperature=None):
     raise GenerationError(f"deepseek: failed after {MAX_RETRIES} attempts: {last_err[:150]}", 503)
 
 
-def _call_gemini(client, prompt, model):
+def _call_gemini(client, prompt, model, response_schema=None):
     # Sections and batches run in parallel; this caps how many LLM calls are in flight
     # per server instance so a burst of teachers cannot trip provider rate limits.
     with _LLM_SLOTS:
-        return _call_llm(client, prompt, model)
+        if response_schema is None:
+            return _call_llm(client, prompt, model)
+        return _call_llm(client, prompt, model, response_schema=response_schema)
 
 
-def _call_llm(client, prompt, model):
+def _call_llm(client, prompt, model, response_schema=None):
     # Every test-generation path (normal, CBSE, accountancy) calls this function, so the
     # provider switch lives here. DeepSeek failures fall back to the Gemini model asked for.
+    # response_schema (generation_schema.question_reply_schema): Gemini decodes against it; DeepSeek checks the reply.
     if settings.LLM_PROVIDER == "deepseek" and settings.DEEPSEEK_API_KEY:
         try:
-            return _call_deepseek(prompt)
+            if response_schema is None:
+                return _call_deepseek(prompt)
+            return _call_deepseek(prompt, response_schema=response_schema)
         except GenerationError as e:
             if e.status_code == 503 and str(e) == MSG_PAPER_FAILED:
                 raise
             _spend_extra()                      # the Gemini fallback is one more paid attempt
             logger.warning(f"DeepSeek failed, falling back to Gemini {model}: {e}")
-    return _call_gemini_model(client, prompt, model, switch_on_overload=True)
+    return _call_gemini_model(client, prompt, model, switch_on_overload=True, response_schema=response_schema)
 
 
-def _call_gemini_model(client, prompt, model, temperature=None, switch_on_overload=False):
+# Models whose API refused a response_schema (400 INVALID_ARGUMENT) in this process: later calls skip the schema.
+_SCHEMA_REJECTED_MODELS = set()
+
+
+_SDK_NO_PROPERTY_ORDERING = []   # non-empty once the installed google-genai refused propertyOrdering
+
+
+def _schema_for_sdk(schema):
+    if not _SDK_NO_PROPERTY_ORDERING:
+        return schema
+    from app.services.generation_schema import without_property_ordering
+    return without_property_ordering(schema)
+
+
+def _is_schema_rejection(err: str) -> bool:
+    up = err.upper()
+    return "INVALID_ARGUMENT" in up and "API KEY" not in up and "API_KEY" not in up
+
+
+def _call_gemini_model(client, prompt, model, temperature=None, switch_on_overload=False, response_schema=None):
     """switch_on_overload (generation): an overload error is raised at once (GenerationError.overloaded) for the
     caller to move to the fallback model; only 429 / timeouts are retried here. Off (the answer checker, which has
-    no fallback model): the older rule, every retryable error gets one more try on the same model."""
+    no fallback model): the older rule, every retryable error gets one more try on the same model.
+    response_schema: dict for GenerateContentConfig(response_schema=...). None = the config is exactly as before."""
     last_exc = None
     for attempt in range(MAX_RETRIES):
         try:
             t0 = time.time()
-            resp = client.models.generate_content(
-                model=model,
-                contents=prompt,
-                config=genai_types.GenerateContentConfig(
+            use_schema = response_schema is not None and model not in _SCHEMA_REJECTED_MODELS
+
+            def _generate(with_schema):
+                cfg = dict(
                     temperature=settings.GENERATION_TEMPERATURE if temperature is None else temperature,
                     top_p=0.92,
                     max_output_tokens=settings.MAX_OUTPUT_TOKENS,
                     response_mime_type="application/json",
-                ),
-            )
+                )
+                if with_schema:
+                    cfg["response_schema"] = _schema_for_sdk(response_schema)
+                return client.models.generate_content(
+                    model=model, contents=prompt, config=genai_types.GenerateContentConfig(**cfg))
+
+            try:
+                try:
+                    resp = _generate(use_schema)
+                except ValueError as ordering_err:
+                    # google-genai 0.8.0 refuses propertyOrdering before sending anything; 1.14.0 (pinned) sends it.
+                    if not (use_schema and "property_ordering parameter is not supported" in str(ordering_err)):
+                        raise
+                    _SDK_NO_PROPERTY_ORDERING.append(True)
+                    logger.warning(f"[{model}] this google-genai refuses propertyOrdering: sending the schema without it")
+                    resp = _generate(True)
+            except Exception as schema_err:
+                # 400 INVALID_ARGUMENT is not billed: send the same call once without the schema, and remember
+                # it for this model only if that worked (a bad key or prompt would fail the second call too).
+                if not (use_schema and _is_schema_rejection(str(schema_err))):
+                    raise
+                logger.warning(f"[{model}] schema refused ({str(schema_err)[:120]}), retrying once without it")
+                resp = _generate(False)
+                _SCHEMA_REJECTED_MODELS.add(model)
+            for cand in (getattr(resp, "candidates", None) or [])[:1]:
+                if "MAX_TOKENS" in str(getattr(cand, "finish_reason", "") or "").upper():
+                    logger.warning(f"[{model}] finish_reason=MAX_TOKENS: reply cut off at {settings.MAX_OUTPUT_TOKENS} tokens")
             raw = (resp.text or "").strip()
             if not raw:
                 raise GenerationError("Empty response from model", 502)
