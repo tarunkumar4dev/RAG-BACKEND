@@ -3282,7 +3282,7 @@ def _without_kwarg(call, name):
 
 def _generate_call(client, prompt, model, schema):
     """_call_gemini for a generation batch, with the reply schema (None: exactly the call as before)."""
-    if schema is None:
+    if schema is None or str(getattr(settings, "GENERATION_SCHEMA", "on")).strip().lower() == "off":
         return _call_gemini(client, prompt, model)
     return _without_kwarg(
         lambda with_kw: _call_gemini(client, prompt, model, response_schema=schema) if with_kw

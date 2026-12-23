@@ -126,6 +126,9 @@ class Settings:
     # Difficulty and bloom_level findings never reject (the audit's judge agreed with a human on difficulty 12/20):
     # they are notes only. Env QUESTION_GATE_MODE.
     QUESTION_GATE_MODE: str = os.getenv("QUESTION_GATE_MODE", "enforce")
+    # "off": no response_schema is sent on any generation call (the prompt-only behaviour of main). Read per call, so
+    # changing the env value needs no redeploy of code. Env GENERATION_SCHEMA.
+    GENERATION_SCHEMA: str = os.getenv("GENERATION_SCHEMA", "on")
     GENERATION_TEMPERATURE: float = 0.55
     MAX_OUTPUT_TOKENS: int = int(os.getenv("MAX_OUTPUT_TOKENS", "16384"))
 

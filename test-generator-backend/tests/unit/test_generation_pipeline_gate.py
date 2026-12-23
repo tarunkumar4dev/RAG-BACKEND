@@ -470,3 +470,86 @@ def test_the_audit_tables_show_gate_drops_per_row_and_per_group(tmp_path, monkey
         i = cols.index("gate drops")
         body = next(l for l in out[out.index(h) + 2:] if l.startswith("| "))
         assert [c.strip() for c in body.strip("|").split("|")][i] == "2" and len(cols) == body.count("|") - 1
+
+
+# ── GENERATION_SCHEMA switch and the schema's answer descriptions ────────────────────
+
+def _run_the_three_call_sites():
+    g.generate_questions(_request(_row(LIGHT, 3)), CHUNKS)                                    # custom paper
+    rows = [_row(LIGHT, 2, "mcq", 1), _row(LIGHT, 2, "short_answer", 3)]
+    g.generate_questions(_request(*rows, doc="assignment"), CHUNKS)                           # mixed assignment
+    chapter = "Accounting for Share Capital"
+    chunks = [{"id": i, "class_grade": "12", "subject": "Accountancy", "chapter": chapter, "request_chapters": [chapter],
+               "content": "Shares are issued at par, premium or discount; calls in advance and arrears."}
+              for i in range(3)]
+    req = TestGenerationRequest(
+        exam_title="t", subject="Accountancy", class_grade="12", teacher_id="u",
+        chapters=[ChapterSection(chapter=chapter, quantity=20, difficulty=DifficultyLevel.MEDIUM,
+                                 format=QuestionFormat.MCQ, marks_per_question=1)])
+    with g.paper_usage():
+        try:
+            g.generate_cbse_accountancy_paper(req, chunks)                                    # accountancy paper
+        except g.GenerationError:
+            pass
+
+
+def test_generation_schema_off_sends_no_schema_from_any_call_site(llm, monkeypatch):
+    monkeypatch.setattr(settings, "GENERATION_SCHEMA", "off")
+    _run_the_three_call_sites()
+    assert len(llm.schemas) >= 3 and all(s is None for s in llm.schemas)
+
+
+def test_generation_schema_on_is_the_default_and_sends_it_from_every_call_site(llm, monkeypatch):
+    assert settings.GENERATION_SCHEMA == "on"
+    _run_the_three_call_sites()
+    assert len(llm.schemas) >= 3 and all(s is not None for s in llm.schemas)
+
+
+def test_generation_schema_is_read_per_call(llm, monkeypatch):
+    monkeypatch.setattr(settings, "GENERATION_SCHEMA", "off")
+    g.generate_questions(_request(_row(LIGHT, 3)), CHUNKS)
+    monkeypatch.setattr(settings, "GENERATION_SCHEMA", "on")
+    g.generate_questions(_request(_row(LIGHT, 3)), CHUNKS)
+    assert llm.schemas[0] is None and llm.schemas[-1] is not None
+
+
+STAT_STEM = "The mean of five observations is 18 and four of them are 15, 20, 17 and 22. Find the fifth observation and state the median of all five."
+
+
+def _stat_reply(answer):
+    return _raw(_short(STAT_STEM, correct_answer=answer, explanation="Sum of the five is 90, four add to 74, so the fifth is 16."))
+
+
+def test_a_full_sentence_answer_from_the_schema_is_kept_and_a_bare_value_is_not():
+    """The rule the schema descriptions are written for: under 10 characters is dropped, so the schema asks for the
+    result as a statement ('f = 9' was dropped for 8 of 10 Statistics questions in the judge's run)."""
+    row = _row("Statistics", 1, "short_answer", 3)
+    req = _request(row, subject="Mathematics")
+    kept = g._parse_batch(_stat_reply("The missing frequency is f = 9."), row, req, None, [])
+    dropped = g._parse_batch(_stat_reply("f = 9"), row, req, None, [])
+    assert len(kept) == 1 and dropped == []
+
+
+def test_the_schema_tells_the_model_to_write_a_statement_and_the_working_first():
+    from app.services import generation_schema as gs
+    s = gs.question_reply_schema(["short_answer"])
+    item = s["properties"]["questions"]["items"]
+    p = item["properties"]
+    assert "at least 10 characters" in p["correct_answer"]["description"] and "full statement" in p["correct_answer"]["description"]
+    assert "step by step" in p["explanation"]["description"]
+    order = item["propertyOrdering"]
+    assert order.index("explanation") < order.index("correct_answer")
+    mcq = gs.question_reply_schema(["mcq"])["properties"]["questions"]["items"]["properties"]["correct_answer"]["description"]
+    assert "copied exactly" in mcq
+    case = gs.question_reply_schema(["case_based"])["properties"]["questions"]["items"]["properties"]["correct_answer"]["description"]
+    assert "at least 15 characters" in case
+
+
+def test_every_format_keeps_what_its_schema_description_asks_for():
+    """A reply that follows the descriptions passes the parser's minimum-length rules for each format."""
+    row = _row("Light - Reflection and Refraction", 1, "long_answer", 5)
+    long_ = _short(LIGHT_STEMS[0], format="long_answer",
+                   correct_answer="Step 1: draw the ray diagram. Step 2: apply the mirror formula. Step 3: state the nature of the image.")
+    assert len(g._parse_batch(_raw(long_), row, _request(row), None, CHUNKS)) == 1
+    mrow = _row(LIGHT, 1, "mcq", 1)
+    assert len(g._parse_batch(_raw(_mcq(LIGHT_STEMS[1])), mrow, _request(mrow), None, CHUNKS)) == 1

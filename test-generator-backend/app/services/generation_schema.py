@@ -18,6 +18,21 @@ _MCQ_LIKE = {"mcq", "assertion_reason"}
 _ACCOUNTANCY = {"journal_entry", "ledger", "trial_balance"}
 
 _STR = {"type": "STRING"}
+
+_EXPLANATION_HELP = ("the working, step by step (at least 10 characters); for a marking-scheme question the marks "
+                     "split, for a fill-in the rule applied")
+
+
+def _answer_help(fset: set) -> str:
+    """What "correct_answer" must hold. The parser drops an answer shorter than 10 characters (15 for case_based),
+    so a bare value ("f = 9") is not acceptable: the description asks for a full statement."""
+    if fset <= _MCQ_LIKE:
+        return "the correct option copied exactly, with its letter"
+    text = ("the final answer as a full statement with the value and unit, at least 10 characters "
+            "(for a numerical: the result sentence; for an MCQ: the correct option copied exactly)")
+    if "case_based" in fset:
+        text += "; for a case-based question a labelled summary (i) ... (ii) ..., at least 15 characters"
+    return text
 _STR_ROW = {"type": "ARRAY", "items": {"type": "STRING"}}
 
 
@@ -58,9 +73,12 @@ def question_reply_schema(formats: Iterable[str], *, section_key: Optional[str] 
         props["options"] = {"type": "ARRAY", "items": {"type": "STRING"}, "minItems": 4, "maxItems": 4,
                             "nullable": True}
         order.append("options")
-    props["correct_answer"] = _STR
-    props["explanation"] = _STR
-    order += ["correct_answer", "explanation"]
+    # Descriptions reach the model on every google-genai version (propertyOrdering does not on 0.8.0). Without them a
+    # schema-shaped reply wrote "f = 9" for a Statistics answer and the parser's 10-character minimum dropped it.
+    # The working comes first so the answer is written after it (audit section 8).
+    props["explanation"] = {"type": "STRING", "description": _EXPLANATION_HELP}
+    props["correct_answer"] = {"type": "STRING", "description": _answer_help(fset)}
+    order += ["explanation", "correct_answer"]
     if with_sub_parts or "case_based" in fset:
         props["sub_parts"] = {
             "type": "ARRAY", "nullable": True,

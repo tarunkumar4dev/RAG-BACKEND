@@ -5,6 +5,9 @@ no network, no import of test_generator_service (that module will import this on
 
 Checks (each fails open: a missing field, an unknown subject / class / chapter, a stub request object -> pass):
   (a) echoed fields  chapter / difficulty / format / bloom_level that the model sent back must not contradict the request.
+                     On the Gemini path with the reply schema the model is not asked for chapter or difficulty (and the format
+                     is an enum of the asked formats), so only replies without the schema (DeepSeek, GENERATION_SCHEMA=off, the
+                     400 fallback) can trip the echo checks; bloom_level is a note. The live rejects are (b) and (c).
   (b) wrong chapter  lexical score against the own chapter's vocabulary versus every sibling chapter of the same class +
                      subject (CBSE syllabus text, Maths syllabus topics, own retrieved chunks). Reject only when a sibling
                      wins clearly AND the own chapter barely matches.

@@ -267,6 +267,10 @@ signal would throw away good questions on a noisy label. Their findings (`echoed
 written into `validation_notes` in `enforce` and `shadow` mode. `validation_notes` is not read by the frontend and is overwritten by `/verify-answers`, so the
 delivered question looks as before. Marks, difficulty, chapter, format and `validation_status` stamped on a delivered question are unchanged.
 
+**What actually rejects on the main path.** With the reply schema the model is no longer asked for `chapter` or `difficulty`, and `format` is an enum of the asked formats, so the echo checks of the gate (`echoed chapter`, `echoed difficulty`, `echoed format`) cannot fire on a Gemini reply with the schema. They are kept because they still protect the replies that carry those fields: DeepSeek (json_object mode, the prompt template asks for them), `GENERATION_SCHEMA=off`, and a call that fell back to no schema after a 400. They cost nothing when the fields are absent (fail open). On the main path the checks that reject are the wording check (b, wrong chapter) and the syllabus check (c, out of syllabus, with the Maths regexes). `bloom_level` and difficulty findings are notes only, and so is an echoed difficulty.
+
+**Answer length under the schema (Statistics regression).** The first schema listed `correct_answer` and `explanation` without a description. The model then wrote bare values ("f = 9", "127 units", 5 to 10 characters) and the parser's existing rule (`correct_answer` under 10 characters is dropped; 15 for case-based) dropped 8 of 10 Statistics questions in the judge's run (delivered 1/4 and 0/4 against 3/4 on main; an all-dropped reply then also started the paid fallback call). Fix in `question_reply_schema`: `correct_answer` has a description that asks for the final answer as a full statement with the value and unit, at least 10 characters (MCQ / assertion-reason only: the correct option copied exactly, with its letter; case-based: a labelled summary of at least 15 characters), `explanation` asks for the working step by step, and `explanation` comes before `correct_answer` in `propertyOrdering`. The ordering reaches the model only on google-genai 1.14.0 (0.8.0 strips it), so the descriptions are what works on every version. The parser rules were not changed. Live, `mat10_statistics_short_medium`, 0.8.0, `gemini-3.5-flash-lite`: 4/4, 4/4, 4/4 in three runs that reached the model with 1 provider call each; one further attempt got 503 from the primary and 429 from the fallback and delivered nothing (provider, not parser). Re-checks: `sci10_electricity_mcq_easy` 4/4; `mat12_derivatives_long_hard` 4/4 (its first attempt hit the same 503 / 429).
+
 **Cost.** LLM calls per paper are the same as on main: the gate is deterministic code, the schema only constrains the reply, no retry was added. One deliberate
 difference: a reply in which the gate dropped every question is not followed by the paid fallback-model call that main makes for an empty reply (the same model would
 write the same kind of question, and main would have delivered the off-chapter question); the batch ends and the teacher sees a shortfall. `OVERSHOOT_PER_CHAPTER`
@@ -283,24 +287,24 @@ c. Mixed-format back-fill removed. After the exact per-format quota the leftover
 d. English Grammar / Writing Skills asked alone: the 404 `No NCERT content found.` came from `generate_questions` checking `context_chunks` before the pseudo-chapter path. Chosen: make it work
    (smaller than a new 4xx, and the pseudo-chapter prompts never use NCERT text). The 404 now applies only when at least one requested chapter is a real chapter; same rule in `generate_one_question`.
 
-**Switches.** There is one setting, and it controls only the gate.
+**Switches.** Two settings, read on every call (no redeploy of code; the environment value is read at process start).
 
 | what | switch | values / behaviour |
 |---|---|---|
 | question gate (wrong chapter, out of syllabus, contradicting echo) | `QUESTION_GATE_MODE` | `off` (code as before), `shadow` (keep, reasons in `validation_notes`), `enforce` (default; drop) |
-| reply schema (`response_schema`) | none, always on | the only fallback is the automatic one: when the provider answers 400 to a call with the schema, that call is repeated without it, and later calls of that model start without it |
+| reply schema (`response_schema`) | `GENERATION_SCHEMA` (`on` default, `off`) | `off`: no `response_schema` is sent from any call site (custom paper, mixed assignment, accountancy paper, regenerate): the prompt-only behaviour of main; the echo checks of the gate then see chapter / difficulty again. `on`: the only fallback is the automatic one: when the provider answers 400 to a call with the schema, that call is repeated without it, and later calls of that model start without it |
 | LaTeX repair (`_unmangle_latex`) | none, always on | |
 | duplicate-option check (`_option_key`) | none, always on | |
 | mixed-format assignment without back-fill | none, always on | a short format stays a shortfall |
 
-Setting `QUESTION_GATE_MODE=off` therefore does not return the schema, the LaTeX repair, the option check or the mixed-assignment rule to their old behaviour.
+`QUESTION_GATE_MODE` controls only the gate; `GENERATION_SCHEMA` controls only the schema. Neither returns the LaTeX repair, the option check or the mixed-assignment rule to their old behaviour (those are always on).
 
 **Watch items after rollout (from the verifier).**
 - JSON-failure rate on google-genai 1.14.0 in production. The live smoke here ran on 0.8.0; in the verifier's smoke one reply of about 16k characters was unparseable and was not reproduced. Count replies that end in the JSON-failure path per day for the first week.
 - Statistics: the verifier saw "reasoning leaked" drops (`_REASONING_LEAK` in `_quality_issue`). That is the existing quality check, not the gate; if a Statistics paper comes back short, read that count first.
 - `validation_notes` is not shown anywhere in the frontend yet, so the gate's `shadow` findings and the difficulty / bloom notes are visible only in the stored paper and the logs.
 
-**Tests.** `tests/unit/test_generation_pipeline_gate.py` (33 tests).
+**Tests.** `tests/unit/test_generation_pipeline_gate.py` (39 tests).
 
 **Live smoke run** (google-genai 0.8.0, free tier, `gemini-3.5-flash-lite`, foreground, schema sent on every call; the 0.8.0 client refuses `propertyOrdering` before sending, the call layer retries
 without it, so every reply was decoded against the schema minus the ordering hint). Counts are for the final code:
