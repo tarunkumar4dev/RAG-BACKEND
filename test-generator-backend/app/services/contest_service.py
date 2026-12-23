@@ -21,6 +21,7 @@ import string
 import random
 import json
 import logging
+import threading
 import time
 import uuid
 
@@ -298,17 +299,10 @@ def get_contest_info(short_code: str) -> Optional[ContestInfoResponse]:
 
     db = get_supabase_admin()
 
-    result = db.table("contests").select(
-        "id, title, subject, class_grade, board, logo_base64, "
-        "duration_minutes, total_questions, total_marks, "
-        "enable_camera, enable_tab_detection, allow_back_navigation, "
-        "max_warnings, status, scheduled_at, expires_at"
-    ).eq("short_code", short_code).execute()
-
-    if not result.data:
+    row = _contest_by_code(db, short_code, logo=True)          # cached CONTEST_TTL_S: the landing page is hit by every student
+    if not row:
         return None
 
-    row = result.data[0]
     _check_started(row)
 
     if _expired(row):
@@ -413,7 +407,119 @@ def _expired(contest: dict) -> bool:
     return bool(expires and expires < _now())
 
 
+# ── scale (2-3k students on one link): per-instance caches, bounded sweeps, atomic counter ─────────────────────
+# Tests zero the TTLs (the fake clock and the fake tables change between steps).
+QUESTIONS_TTL_S = 300       # contest_questions is write-revoked since migration 28: a contest's questions never change
+QUESTIONS_CACHE_MAX = 256   # contests kept per instance
+CONTEST_TTL_S = 5           # the contest row by short_code: a pause / status change reaches every instance in 5 s
+CONTEST_CACHE_MAX = 256
+SWEEP_BATCH = 200           # stale attempts finalized per sweep; the rest go on the next one (oldest first)
+MISSING_RETRY_S = 60        # after "function / column is missing", look again (the migration may land) after this
+_questions_cache: dict = {}         # contest_id -> (monotonic, questions)   read-only: never mutate what it returns
+_contest_cache: dict = {}           # short_code -> (monotonic, contests row)
+_cache_lock = threading.Lock()      # writers only; a read is one dict.get
+_bump_rpc_missing_until = 0.0       # monotonic: use today's read-modify-write for total_attempts until then
+_count_cols_missing_until = 0.0     # monotonic: leave correct_count / wrong_count / left_count out of _finalize until then
+
+
+def _cache_get(cache: dict, key: str, ttl: float):
+    hit = cache.get(key)
+    return hit[1] if hit and time.monotonic() - hit[0] < ttl else None
+
+
+def _cache_put(cache: dict, key: str, value, max_n: int) -> None:
+    with _cache_lock:
+        if key not in cache and len(cache) >= max_n:
+            cache.pop(min(cache, key=lambda k: cache[k][0]), None)       # drop the oldest entry
+        cache[key] = (time.monotonic(), value)
+
+
+def _is_missing_function(e: Exception) -> bool:
+    """PostgREST: the RPC does not exist (PGRST202, or a 404 on /rpc)."""
+    text = str(e).lower()
+    return str(getattr(e, "code", "")) in ("PGRST202", "404") or "pgrst202" in text \
+        or "could not find the function" in text
+
+
+def _is_missing_column(e: Exception) -> bool:
+    """Postgres 42703 ("column ... does not exist") / PostgREST PGRST204 (column not in the schema cache)."""
+    text = str(e).lower()
+    return str(getattr(e, "code", "")) in ("42703", "PGRST204") or "42703" in text or "pgrst204" in text \
+        or ("column" in text and ("does not exist" in text or "could not find" in text))
+
+
+# every contests column /start, grading and the sweep read; logo_base64 (up to 300 KB) only for /info
+_CONTEST_COLS = ("id, teacher_id, title, subject, class_grade, board, short_code, duration_minutes, answer_mode, "
+                 "show_explanation, enable_camera, enable_tab_detection, allow_back_navigation, max_warnings, "
+                 "max_attempts, scheduled_at, expires_at, total_questions, total_marks, status, total_attempts, "
+                 "results_published_at, allow_technical_retry")
+
+
+def _contest_by_code(db, short_code: str, logo: bool = False) -> Optional[dict]:
+    """The contests row of a short code (any status; the caller checks it), cached CONTEST_TTL_S. A copy: callers
+    may change it. logo=False leaves out logo_base64 (every /start would otherwise read up to 300 KB)."""
+    key = f"{short_code}|logo" if logo else short_code
+    hit = _cache_get(_contest_cache, key, CONTEST_TTL_S)
+    if hit is not None:
+        return dict(hit)
+    cols = _CONTEST_COLS + (", logo_base64" if logo else "")
+    try:
+        rows = db.table("contests").select(cols).eq("short_code", short_code).execute().data
+    except Exception as e:
+        if not _is_missing_column(e):
+            raise
+        rows = db.table("contests").select("*").eq("short_code", short_code).execute().data    # a column is absent
+    if not rows:
+        return None
+    _cache_put(_contest_cache, key, rows[0], CONTEST_CACHE_MAX)
+    return dict(rows[0])
+
+
+PAGE_ROWS = 1000        # PostgREST returns at most 1000 rows per request (206 Partial Content): bigger sets are paged
+
+
+def _all_rows(build) -> list:
+    """Every row of a select, 1000 at a time. build() returns a FRESH query that is already ordered by a unique
+    key (paging an unordered query can skip or repeat rows)."""
+    out: list = []
+    while True:
+        page = build().range(len(out), len(out) + PAGE_ROWS - 1).execute().data or []
+        out.extend(page)
+        if len(page) < PAGE_ROWS:
+            return out
+
+
+def _bump_attempts(db, contest_id) -> None:
+    """contests.total_attempts + 1: the contest_bump_attempts RPC (one atomic UPDATE, no lost counts under load).
+    Until that migration is applied PostgREST says the function is missing (PGRST202 / 404): then today's
+    read-modify-write, and the RPC is not asked again for MISSING_RETRY_S. Any other error is raised."""
+    global _bump_rpc_missing_until
+    if time.monotonic() >= _bump_rpc_missing_until:
+        try:
+            db.rpc("contest_bump_attempts", {"p_contest_id": str(contest_id)}).execute()
+            return
+        except Exception as e:
+            if not _is_missing_function(e):
+                raise
+            _bump_rpc_missing_until = time.monotonic() + MISSING_RETRY_S
+            logger.warning("contest_bump_attempts is missing: counting total_attempts the old way")
+    rows = db.table("contests").select("total_attempts").eq("id", contest_id).execute().data
+    total = (rows[0].get("total_attempts") if rows else 0) or 0       # read fresh: the cached row can be 5 s old
+    db.table("contests").update({"total_attempts": total + 1}).eq("id", contest_id).execute()
+
+
 def _load_questions(db, contest_id: str) -> list:
+    """The contest's questions in order, cached per instance (QUESTIONS_TTL_S). Treat the result as read-only."""
+    cached = _cache_get(_questions_cache, str(contest_id), QUESTIONS_TTL_S)
+    if cached is not None:
+        return cached
+    out = _read_questions(db, contest_id)
+    if out:                                    # never remember "no questions" (a contest still being created)
+        _cache_put(_questions_cache, str(contest_id), out, QUESTIONS_CACHE_MAX)
+    return out
+
+
+def _read_questions(db, contest_id: str) -> list:
     rows = db.table("contest_questions").select("*").eq("contest_id", contest_id).order("question_number").execute()
     out = []
     for q in rows.data:
@@ -514,8 +620,23 @@ def _finalize(db, attempt: dict, contest: dict, questions: list, answers: list, 
         "client_time_taken_seconds": client_time,
         **(extra or {}),
     }
-    won = db.table("contest_attempts").update(update_data).eq("id", attempt["id"]) \
-        .eq("status", "in_progress").execute()
+    correct, wrong, left = _answer_counts(answers, questions)      # stored so the board need not read every answers blob
+    counts = {"correct_count": correct, "wrong_count": wrong, "left_count": left}
+
+    def write(fields):
+        return db.table("contest_attempts").update(fields).eq("id", attempt["id"]).eq("status", "in_progress").execute()
+    global _count_cols_missing_until
+    if time.monotonic() < _count_cols_missing_until:
+        won = write(update_data)
+    else:
+        try:
+            won = write({**update_data, **counts})
+        except Exception as e:                       # the migration that adds the count columns is not applied yet
+            if not _is_missing_column(e):
+                raise
+            _count_cols_missing_until = time.monotonic() + MISSING_RETRY_S
+            logger.warning("contest_attempts count columns are missing: finalizing without them")
+            won = write(update_data)
     if not won.data:
         stored = db.table("contest_attempts").select("*").eq("id", attempt["id"]).execute().data[0]
         return _result_response(stored, contest, questions)
@@ -555,7 +676,8 @@ def sweep_stale(db, contest: dict, force: bool = False) -> int:
         if not _expired(contest):
             cutoff = _now() - timedelta(minutes=int(contest["duration_minutes"]), seconds=GRACE_S)
             q = q.lt("started_at", cutoff.isoformat())
-        rows = [r for r in (q.execute().data or []) if _stale(r, contest)]
+        # oldest first, one bounded batch per call (a request must not finalize thousands of rows); the rest next call
+        rows = [r for r in (q.order("started_at").limit(SWEEP_BATCH).execute().data or []) if _stale(r, contest)]
         if not rows:
             return 0
         questions = _load_questions(db, key)
@@ -716,14 +838,10 @@ def start_attempt(
 
     db = get_supabase_admin()
 
-    contest_result = db.table("contests").select("*").eq(
-        "short_code", short_code
-    ).eq("status", "active").execute()
-
-    if not contest_result.data:
+    contest = _contest_by_code(db, short_code)
+    if not contest or contest.get("status") != "active":
         return None
 
-    contest = contest_result.data[0]
     _check_started(contest)
     if _expired(contest):
         raise ContestExpired()
@@ -799,9 +917,7 @@ def start_attempt(
     if questions is None:
         questions = _load_questions(db, contest["id"])
 
-    db.table("contests").update({
-        "total_attempts": (contest.get("total_attempts") or 0) + 1
-    }).eq("id", contest["id"]).execute()
+    _bump_attempts(db, contest["id"])
 
     return _contest_data(contest, attempt, questions, resumed=False)
 
@@ -936,6 +1052,25 @@ def _rank_key(r: dict) -> tuple:
     return (-(r.get("score") or 0), t is None, t or 0, r.get("warning_count") or 0)
 
 
+_BOARD_COLS = ("id, student_id, student_name, student_email, status, score, total_marks, percentage, "
+               "time_taken_seconds, warning_count, submitted_at, submitted_via, late, started_at, retry_of")
+
+
+def _board_attempts(db, key: str, with_counts: bool) -> tuple:
+    """(rows, rows_carry_counts). with_counts: the stored correct/wrong/left counts instead of the `answers` blobs
+    (the biggest column); if those columns do not exist yet (Postgres 42703) it falls back to the answers select."""
+    if with_counts:
+        try:
+            return _all_rows(lambda: db.table("contest_attempts")
+                             .select(_BOARD_COLS + ", correct_count, wrong_count, left_count")
+                             .eq("contest_id", key).order("id")), True
+        except Exception as e:
+            if not _is_missing_column(e):
+                raise
+    return _all_rows(lambda: db.table("contest_attempts").select(_BOARD_COLS + ", answers")
+                     .eq("contest_id", key).order("id")), False
+
+
 def _board(db, contest: dict) -> dict:
     """Every row with every field (teacher view), ranked; per-viewer filtering happens in get_leaderboard."""
     key = str(contest["id"])
@@ -943,10 +1078,11 @@ def _board(db, contest: dict) -> dict:
     if hit and time.monotonic() - hit[0] < BOARD_TTL_S:
         return hit[1]
     sweep_stale(db, contest, force=True)
-    attempts = db.table("contest_attempts").select(
-        "id, student_id, student_name, student_email, status, score, total_marks, percentage, time_taken_seconds, "
-        "warning_count, submitted_at, submitted_via, late, started_at, retry_of, answers"
-    ).eq("contest_id", key).execute().data or []
+    attempts, has_counts = _board_attempts(db, key, with_counts=True)
+    latest = _latest_per_chain(attempts)
+    if has_counts and any(a["status"] != "in_progress" and a.get("correct_count") is None for a in latest):
+        attempts, has_counts = _board_attempts(db, key, with_counts=False)      # old rows: count from their answers
+        latest = _latest_per_chain(attempts)
     questions = _load_questions(db, key)
 
     by_id = {str(a["id"]): a for a in attempts}
@@ -959,7 +1095,6 @@ def _board(db, contest: dict) -> dict:
         return str(a["id"])
 
     roots = {str(a["id"]): root(a) for a in attempts}
-    latest = _latest_per_chain(attempts)
     nameless = [str(a["student_id"]) for a in latest
                 if a.get("student_id") and not clean_name(a.get("student_name")) and not email_name(a.get("student_email"))]
     profiles = {}
@@ -973,7 +1108,10 @@ def _board(db, contest: dict) -> dict:
     rows = []
     for a in latest:
         prof = profiles.get(str(a.get("student_id")), {})
-        correct, wrong, left = _answer_counts(a.get("answers"), questions)
+        if has_counts and a.get("correct_count") is not None:
+            correct, wrong, left = a["correct_count"], a["wrong_count"], a["left_count"]
+        else:                    # unfinished (answers still empty), or the old select that carries the answers
+            correct, wrong, left = _answer_counts(a.get("answers"), questions)
         rows.append({
             "attempt_id": str(a["id"]),
             "student_id": str(a["student_id"]) if a.get("student_id") else None,
@@ -1107,7 +1245,8 @@ def list_attempts(contest_id: str, user_id: Optional[str]) -> Optional[dict]:
     if contest is None:
         return None
     sweep_stale(db, contest, force=True)
-    rows = db.table("contest_attempts").select("*").eq("contest_id", contest_id).order("started_at").execute().data
+    rows = _all_rows(lambda: db.table("contest_attempts").select("*").eq("contest_id", contest_id)
+                     .order("started_at").order("id"))
     used = {str(r["retry_of"]) for r in rows if r.get("retry_of")}
     return {
         "contest_id": contest_id,
@@ -1194,7 +1333,8 @@ def list_teacher_contests(teacher_id: str) -> List[dict]:
     counts: dict = {}
     ids = [str(r["id"]) for r in result.data or []]
     if ids:
-        for a in db.table("contest_attempts").select("contest_id").in_("contest_id", ids).execute().data or []:
+        for a in _all_rows(lambda: db.table("contest_attempts").select("id, contest_id").in_("contest_id", ids)
+                           .order("id")):
             counts[str(a["contest_id"])] = counts.get(str(a["contest_id"]), 0) + 1
 
     return [

@@ -86,6 +86,33 @@ def test_attempt_identity_and_ip_fallback():
     assert rl.attempt_id("bad id with spaces") is None
 
 
+def test_contest_scale_route_limits():
+    """bundle 120, events 30, proctor 120; /start 30 per identity but 1,200 for an IP with no identity (the first
+    /start of a class behind one WiFi has no attempt id); submit stays 30 / 1,200."""
+    bundle, events, proctor = ("/api/v1/contests/{short_code}/bundle",
+                               "/api/v1/contests/{contest_id}/attempts/{attempt_id}/events",
+                               "/api/v1/contests/{contest_id}/proctor")
+    assert rl.limit_for("GET", bundle, 300, "ip:1.2.3.4") == 120
+    assert rl.limit_for("POST", events, 300, "att:x") == 30
+    assert rl.limit_for("GET", proctor, 300, "u:teacher") == 120
+    start = "/api/v1/contests/{short_code}/start"
+    assert rl.limit_for("POST", start, 300, "u:stu") == 30
+    assert rl.limit_for("POST", start, 300, "att:abc") == 30
+    assert rl.limit_for("POST", start, 300, "ip:1.2.3.4") == 1200
+    submit = "/api/v1/contests/{contest_id}/submit"
+    assert rl.limit_for("POST", submit, 300, "att:x") == 30 and rl.limit_for("POST", submit, 300, "ip:1.1.1.1") == 1200
+    # end to end through the key builder: 40 logged-in students behind one IP each get their own /start bucket
+    keys = {rl.checks("POST", start, _token({"sub": f"s{i}"}), "9.9.9.9", None, 300)[0] for i in range(40)}
+    assert len(keys) == 40 and {limit for _, limit in keys} == {30}
+    assert rl.checks("POST", start, None, "9.9.9.9", None, 300) == [("ip:9.9.9.9|POST " + start, 1200)]
+
+
+def test_start_route_in_the_real_app_matches_the_configured_template():
+    """The /start limit is keyed by the real route template, so a rename of the path parameter would drop it."""
+    from app.main import app as real_app
+    assert rl.route_template(real_app, "POST", "/api/v1/contests/abc123/start") == "/api/v1/contests/{short_code}/start"
+
+
 def _client_with_limit(monkeypatch, limit: int, ceiling: int = None):
     from fastapi.testclient import TestClient
     from app import main
@@ -125,7 +152,10 @@ def test_every_configured_limit_is_a_real_route():
     """A typo in ROUTE_LIMITS would silently fall back to the default limit."""
     from app.main import app as real_app
     real = {f"{m} {r.path}" for r in real_app.router.routes if isinstance(r, APIRoute) for m in r.methods}
-    future = {"GET /r/{token}"}                # G6 share page
+    future = {"GET /r/{token}",                # G6 share page
+              "GET /api/v1/contests/{short_code}/bundle",                        # contest scale routes, built later
+              "POST /api/v1/contests/{contest_id}/attempts/{attempt_id}/events",
+              "GET /api/v1/contests/{contest_id}/proctor"}
     missing = (set(rl.ROUTE_LIMITS) | set(rl.IP_FALLBACK_LIMITS)) - real - future
     assert not missing, missing
 

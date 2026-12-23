@@ -96,7 +96,7 @@ ROUTE_LIMITS = {
     # students taking a contest / quiz, often a whole class behind one school IP.
     # No identity yet (join / fetch / results): per IP, high.
     "GET /api/v1/contests/{short_code}/info": 1200,
-    "POST /api/v1/contests/{short_code}/start": 1200,
+    "POST /api/v1/contests/{short_code}/start": 30,    # per identity (logged-in student / X-Attempt-Id); no identity = IP_FALLBACK_LIMITS
     "GET /api/v1/contests/{contest_id}/leaderboard": 1200,
     "GET /api/v1/community-quizzes/q/{slug}": 1200,
     "POST /api/v1/community-quizzes/q/{slug}/start": 1200,
@@ -104,6 +104,10 @@ ROUTE_LIMITS = {
     # submit: per attempt (X-Attempt-Id) — one student, a few tries; per IP (old clients without the header): high
     "POST /api/v1/contests/{contest_id}/submit": 30,
     "POST /api/v1/community-quizzes/q/{slug}/submit": 30,
+    # contest scale routes (not built yet; a typo here would silently fall back to the default limit)
+    "GET /api/v1/contests/{short_code}/bundle": 120,                        # info + questions in one call; refresh / retry
+    "POST /api/v1/contests/{contest_id}/attempts/{attempt_id}/events": 30,  # proctoring event batches, per attempt
+    "GET /api/v1/contests/{contest_id}/proctor": 120,                       # the teacher's live view polls it
     # progress autosave every ~15 s: ~1 per 3 s per attempt allowed (a resumed tab + retries)
     "PUT /api/v1/contests/{contest_id}/attempts/{attempt_id}/progress": 20,
     # public share page (G6): token guessing protection
@@ -112,6 +116,7 @@ ROUTE_LIMITS = {
 
 # Requests keyed by IP on routes whose per-identity limit is low (old clients that don't send X-Attempt-Id)
 IP_FALLBACK_LIMITS = {
+    "POST /api/v1/contests/{short_code}/start": 1200,       # first /start has no attempt id: a class shares one IP
     "POST /api/v1/contests/{contest_id}/submit": 1200,
     "PUT /api/v1/contests/{contest_id}/attempts/{attempt_id}/progress": 3000,
     "POST /api/v1/community-quizzes/q/{slug}/submit": 1200,
