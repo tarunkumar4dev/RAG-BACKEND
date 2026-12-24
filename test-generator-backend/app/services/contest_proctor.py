@@ -33,6 +33,7 @@ SERVER_TYPES = frozenset({contest_session.DEVICE_SWITCH})
 ALERT_TYPES = frozenset({"face_away", "multiple_faces", "tab_hidden", "fullscreen_exit", "camera_lost",
                          contest_session.DEVICE_SWITCH})
 MAX_EVENTS = 20
+MAX_CLOCK_SKEW_S = 24 * 3600   # a browser clock further than this from the server's is not believed (see clamp_at)
 MAX_DETAIL = 200
 EVENT_LIMIT = 200          # newest events returned by the summary
 PAGE = 1000                # PostgREST caps a response at 1000 rows
@@ -63,7 +64,10 @@ def parse_at(value) -> datetime:
     when = datetime.fromisoformat(text)
     if when.tzinfo is None:
         when = when.replace(tzinfo=timezone.utc)
-    return when.astimezone(timezone.utc)
+    try:
+        return when.astimezone(timezone.utc)
+    except OverflowError:                     # 0001-01-01T00:00:00+05:00 / 9999-12-31T23:59:59-05:00 leave the datetime range in UTC
+        raise ValueError("at is out of range")
 
 
 def iso_z(when: datetime) -> str:
@@ -76,6 +80,16 @@ def check_type(value: str) -> str:
     if value not in CLIENT_TYPES:
         raise ValueError(f"unknown event type {value!r}")
     return value
+
+
+def clamp_at(at: str, now: datetime) -> str:
+    """The browser's own timestamp, unless it is more than MAX_CLOCK_SKEW_S away from the server clock: then the server's
+    time (a wrong phone clock or a forged year must not put events years away from the exam they belong to)."""
+    try:
+        when = parse_at(at)
+    except ValueError:
+        return iso_z(now)
+    return at if abs((when - now).total_seconds()) <= MAX_CLOCK_SKEW_S else iso_z(now)
 
 
 # ── store ────────────────────────────────────────────────────
@@ -93,6 +107,9 @@ def record_events(contest_id: str, attempt_id: str, token: str, events: List[dic
     if not contest_session.verify(token, rows[0].get("device_session_hash")):
         raise SessionReplaced()
     if events:
+        now = contest_service._now().astimezone(timezone.utc)
+        for e in events:
+            e["at"] = clamp_at(e["at"], now)         # the broadcast to the teacher uses the same corrected value
         db.table("contest_proctor_events").insert([{
             "contest_id": contest_id, "attempt_id": attempt_id, "type": e["type"], "at": e["at"],
             "detail": e.get("detail"),

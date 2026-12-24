@@ -385,6 +385,9 @@ def non_contest_scenario(env):
     out["submit_again"] = submit(env, att, answers=[]).json()
     out["leaderboard"] = leaderboard(env, S1, att).json()
     out["start_after_done"] = start(env, S1).json()
+    env.who["id"] = TEACHER
+    out["my"] = env.client.get("/api/v1/contests/my").json()
+    env.who["id"] = None
     return out
 
 
@@ -410,12 +413,18 @@ ALL_TEXTS = QTEXT + [f"{w} {i}" for i in range(6) for w in ("alpha", "bravo", "c
 NEW_START_KEYS = {"question_order": None, "option_order": None, "bundle_key": None, "session_token": None,
                   "save_every_s": 15, "contest_mode": False, "face_check": False}
 NEW_INFO_KEYS = {"contest_mode": False, "face_check": False, "single_device": False, "bundle_version": None}
+NEW_MY_KEYS = {"contest_mode": False, "single_device": False, "face_check": False}      # on each row of /contests/my
 
 
 def _assert_matches_snapshot(got):
     want = json.loads(SNAPSHOT.read_text(encoding="utf-8"))
     assert set(got) == set(want)
     for step, snap in want.items():
+        if step == "my":
+            rows = got[step]["contests"]
+            assert [{k: v for k, v in r.items() if k not in NEW_MY_KEYS} for r in rows] == snap["contests"]
+            assert all({k: r[k] for k in NEW_MY_KEYS} == NEW_MY_KEYS for r in rows)
+            continue
         extra = NEW_INFO_KEYS if step == "info" else NEW_START_KEYS if step in ("start", "resume") else {}
         assert {k: v for k, v in got[step].items() if k not in extra} == snap, step       # every old field byte for byte
         assert {k: got[step][k] for k in extra} == extra, step                            # the new ones are neutral
@@ -725,7 +734,7 @@ def test_an_early_submitter_gets_no_score_or_answers_until_expires_at_also_on_th
     again = submit(env, a["attempt_id"], a["session_token"]).json()          # asking again changes nothing
     assert again["results_pending"] is True and again["score"] is None
     # the contest closes
-    env.db.now = T0 + timedelta(hours=3, seconds=1)
+    env.db.now = T0 + timedelta(hours=3, seconds=cs.GRACE_S + 1)       # results wait for expires_at + grace
     after = submit(env, a["attempt_id"], a["session_token"]).json()
     board = leaderboard(env, S1, a["attempt_id"]).json()
     if answer_mode == "teacher_release":                                     # teacher_release still waits for the teacher
@@ -935,3 +944,152 @@ def test_contest_mode_start_always_returns_a_session_token(env):
     nobundle = start(env, S2).json()                                              # new attempt, no bundle
     for d in (first, refresh, takeover, nobundle):
         assert isinstance(d["session_token"], str) and len(d["session_token"]) >= 20
+
+
+# ── verifier round 1 ────────────────────────────────────────────────────────────────────────────────────
+
+def _jwt_for(sub):
+    body = base64.urlsafe_b64encode(json.dumps({"sub": sub}).encode()).decode().rstrip("=")
+    return f"Bearer h.{body}.s"
+
+
+def test_my_contests_returns_contest_mode_single_device_and_face_check(env):
+    make_contest_mode(env)
+    env.who["id"] = TEACHER
+    row = env.client.get("/api/v1/contests/my").json()["contests"][0]
+    assert (row["contest_mode"], row["single_device"], row["face_check"]) == (True, True, True)
+    env.db.tables["contests"][0].update(single_device=False, face_check=False)
+    row = env.client.get("/api/v1/contests/my").json()["contests"][0]
+    assert (row["contest_mode"], row["single_device"], row["face_check"]) == (True, False, False)
+
+
+def test_my_contests_before_the_migration_reads_false_and_leaves_the_columns_out_for_a_minute(env):
+    env.db.mode_cols_missing = True
+    create(env)
+    env.who["id"] = TEACHER
+    for _ in range(2):
+        r = env.client.get("/api/v1/contests/my")
+        assert r.status_code == 200
+        row = r.json()["contests"][0]
+        assert (row["contest_mode"], row["single_device"], row["face_check"]) == (False, False, False)
+    asked = [t for t in env.db.log if t[0] == "contests" and t[1] == "select" and "contest_mode" in t[2]]
+    assert len(asked) == 1 and cs._mode_cols_missing_until > 0
+
+
+def _late_setup(env):
+    make_contest_mode(env)
+    open_contest(env)
+    a = start(env, S1, student_name="Asha").json()
+    b = start(env, S2, student_name="Ravi").json()
+    some = right_answers(env)[:2]
+    assert progress(env, a["attempt_id"], a["session_token"], answers=some).status_code == 200
+    assert progress(env, b["attempt_id"], b["session_token"], answers=some).status_code == 200
+    return a, b, some
+
+
+def test_a_contest_mode_submit_long_after_expires_at_is_graded_from_saved_progress_not_the_body(env):
+    a, b, some = _late_setup(env)
+    env.db.now = T0 + timedelta(hours=1, minutes=30)                        # Ravi: on time, same saved answers
+    assert submit(env, b["attempt_id"], b["session_token"], answers=some).status_code == 200
+    env.db.now = T0 + timedelta(hours=3, minutes=30)                        # expires_at + 30 min
+    r = submit(env, a["attempt_id"], a["session_token"], answers=right_answers(env))   # claims 6/6
+    assert r.status_code == 200
+    body = r.json()
+    assert body["score"] == 2 and body["late"] is True and body["status"] == "auto_submitted"
+    assert body["submitted_via"] == "auto_timeout"
+    assert body["time_taken_seconds"] == 3600                                # capped at the duration: no speed advantage
+    board = leaderboard(env, S1, a["attempt_id"]).json()
+    ranks = {x["student_name"]: x["rank"] for x in board["attempts"]}
+    assert ranks == {"Ravi": 1, "Asha": 2}                                   # same score: the on-time one ranks first
+    again = submit(env, a["attempt_id"], a["session_token"], answers=right_answers(env)).json()
+    assert again["score"] == 2                                               # idempotent
+
+
+def test_a_plain_contest_late_submit_is_still_graded_from_the_body(env):
+    create(env, expires_at=(T0 + timedelta(hours=3)).isoformat())
+    a = start(env, S1).json()
+    env.db.now = T0 + timedelta(hours=2)                                    # past the 60 min duration + grace
+    r = submit(env, a["attempt_id"], answers=right_answers(env)).json()
+    assert r["score"] == 6 and r["late"] is True and r["status"] == "submitted"
+
+
+def test_open_attempts_past_the_deadline_are_finalized_before_the_board_or_results_show(env):
+    a, b, some = _late_setup(env)
+    env.db.now = T0 + timedelta(hours=3, minutes=30)
+    board = leaderboard(env, S1, a["attempt_id"]).json()                     # nobody has submitted
+    assert board["results_pending"] is False and board["total_participants"] == 2
+    assert {x["status"] for x in board["attempts"]} == {"auto_submitted"} and {x["score"] for x in board["attempts"]} == {2}
+    assert {x["status"] for x in env.db.attempts()} == {"auto_submitted"}
+
+
+def test_results_are_released_at_expires_at_plus_the_grace_not_at_expires_at(env):
+    make_contest_mode(env)
+    open_contest(env)
+    a = start(env, S1).json()
+    submit(env, a["attempt_id"], a["session_token"], answers=right_answers(env))
+    expires = T0 + timedelta(hours=3)
+    for now, pending in ((expires, True), (expires + timedelta(seconds=cs.GRACE_S - 1), True),
+                         (expires + timedelta(seconds=cs.GRACE_S + 1), False)):
+        env.db.now = now
+        body = submit(env, a["attempt_id"], a["session_token"]).json()
+        board = leaderboard(env, S1, a["attempt_id"]).json()
+        assert body["results_pending"] is pending and board["results_pending"] is pending, now
+        assert (body["questions_with_answers"] is None) is pending and (board["attempts"] == []) is pending
+
+
+@pytest.mark.parametrize("at", ["0001-01-01T00:00:00+05:00", "9999-12-31T23:59:59-05:00"])
+def test_events_with_an_out_of_range_timestamp_are_422_not_500(env, at):
+    make_contest_mode(env)
+    open_contest(env)
+    a = start(env, S1).json()
+    r = post_events(env, a["attempt_id"], a["session_token"], [{"type": "tab_hidden", "at": at}])
+    assert r.status_code == 422
+    assert env.db.tables["contest_proctor_events"] == []
+    env.who["id"] = TEACHER
+    assert env.client.get(f"/api/v1/contests/{env.db.contest()['id']}/proctor", params={"since": at}).status_code == 422
+
+
+def test_an_event_time_far_from_the_server_clock_is_replaced_by_server_time(env):
+    make_contest_mode(env)
+    open_contest(env)
+    a = start(env, S1).json()
+    fine = "2026-12-01T11:00:30.000Z"
+    r = post_events(env, a["attempt_id"], a["session_token"], [
+        {"type": "tab_hidden", "at": fine}, {"type": "face_away", "at": "2020-01-01T00:00:00Z"},
+        {"type": "tab_hidden", "at": "2031-01-01T00:00:00Z"}])
+    assert r.status_code == 202
+    stored = [e["at"] for e in env.db.tables["contest_proctor_events"] if e["type"] != "device_switch"]
+    now_iso = contest_proctor.iso_z(env.db.now)
+    assert stored == [fine, now_iso, now_iso]
+    sent = [e["at"] for b in env.broadcasts for e in b["events"] if e["type"] != "device_switch"]
+    assert sent == [fine, now_iso, now_iso]                                  # the teacher sees the corrected time too
+
+
+def test_bundle_is_not_limited_to_120_a_minute_per_ip_but_wrong_versions_are_limited(env):
+    make_contest_mode(env)
+    version = cs._bundle_version(env.db, env.db.contest()["id"])
+    nat = {"X-Forwarded-For": "203.0.113.9"}
+    codes = [env.client.get(f"/api/v1/contests/{CODE}/bundle", params={"v": version}, headers=nat).status_code
+             for _ in range(500)]
+    assert set(codes) == {200}
+    n = endpoints.BAD_BUNDLE_PER_MIN
+    bad = [env.client.get(f"/api/v1/contests/{CODE}/bundle", params={"v": f"{i:016x}"}, headers=nat).status_code
+           for i in range(n + 10)]
+    assert bad[:n] == [404] * n and set(bad[n:]) == {429}
+    assert env.client.get(f"/api/v1/contests/{CODE}/bundle", params={"v": version}, headers=nat).status_code == 200
+    endpoints._bad_bundle.clear()
+    main._rate_store.clear()
+
+
+def test_contest_start_with_forged_user_ids_still_meets_a_per_ip_ceiling(env):
+    env.monkeypatch.setattr(rl, "START_IP_CEILING", 20)
+
+    def nat(i):
+        return {"X-Forwarded-For": "203.0.113.50", "Authorization": _jwt_for(f"forged{i}")}
+    codes = [env.client.post("/api/v1/contests/nosuch/start", json={}, headers=nat(i)).status_code for i in range(25)]
+    assert codes[:20] == [404] * 20 and codes[20:] == [429] * 5
+    main._rate_store.clear()
+    env.monkeypatch.undo()
+    assert rl.START_IP_CEILING >= 6000                                       # above a 3,000-student class
+    keys = rl.checks("POST", rl.START_TEMPLATE, _jwt_for("s1"), "9.9.9.9", None, 300)
+    assert [k for k, _ in keys] == [f"u:s1|POST {rl.START_TEMPLATE}", f"startip:9.9.9.9|POST {rl.START_TEMPLATE}"]

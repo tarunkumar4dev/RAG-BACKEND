@@ -684,14 +684,16 @@ def _answered(answers) -> int:
 def _results_pending(contest: dict) -> bool:
     """Score / answers / board rows are withheld: teacher_release until the teacher publishes; contest mode (whatever
     the answer mode) until the contest closes (expires_at), unless the teacher published earlier. Without this an early
-    submitter would see the answer key while the rest of the class is still writing."""
+    submitter would see the answer key while the rest of the class is still writing. "Closes" = expires_at + GRACE_S:
+    the last save or submit is still accepted until then."""
     if contest.get("results_published_at"):
         return False
     if contest.get("answer_mode") == "teacher_release":
         return True
     if contest.get("contest_mode"):
         expires = _ts(contest.get("expires_at"))
-        return expires is None or _now() < expires
+        # saves and submits are still accepted until expires_at + GRACE_S: nothing is released before that
+        return expires is None or _now() < expires + timedelta(seconds=GRACE_S)
     return False
 
 
@@ -798,9 +800,11 @@ def _saved(attempt: dict) -> tuple:
             attempt.get("warning_log") or [])
 
 
-def _finalize_from_progress(db, attempt: dict, contest: dict, questions: list, via: str) -> SubmitContestResponse:
+def _finalize_from_progress(db, attempt: dict, contest: dict, questions: list, via: str,
+                            extra: Optional[dict] = None) -> SubmitContestResponse:
     answers, warnings, log = _saved(attempt)
-    return _finalize(db, attempt, contest, questions, answers, via=via, warning_count=warnings, warning_log=log)
+    return _finalize(db, attempt, contest, questions, answers, via=via, warning_count=warnings, warning_log=log,
+                     extra=extra)
 
 
 def _stale(attempt: dict, contest: dict) -> bool:
@@ -1209,10 +1213,20 @@ def submit_attempt(
     questions = _load_questions(db, contest_id)
 
     if attempt["status"] != "in_progress":
+        if contest.get("contest_mode"):
+            sweep_stale(db, contest)            # open attempts past their deadline are finalized before results show
         return _result_response(attempt, contest, questions)       # idempotent: same stored result
 
     if not _device_matches(contest, attempt, session_token or getattr(request, "session_token", None)):
         raise SessionReplaced()
+
+    if contest.get("contest_mode") and _stale(attempt, contest):
+        # past deadline + grace (the deadline is capped by expires_at): the body is not trusted. Grade what the server
+        # saved before the deadline (what the stale sweep would store), marked late; time taken is capped at the
+        # duration, so it ranks behind on-time submitters with the same score.
+        result = _finalize_from_progress(db, attempt, contest, questions, "auto_timeout", extra={"late": True})
+        sweep_stale(db, contest)
+        return result
 
     stored_log = attempt.get("warning_log") or []
     names = {}                       # SubmitContestRequest always had student_name / email; they were dropped
@@ -1603,12 +1617,24 @@ def list_teacher_contests(teacher_id: str) -> List[dict]:
 
     db = get_supabase_admin()
 
-    result = db.table("contests").select(
-        "id, title, subject, class_grade, short_code, "
-        "total_questions, total_marks, total_attempts, "
-        "duration_minutes, answer_mode, status, "
-        "created_at, updated_at, scheduled_at, expires_at, results_published_at"
-    ).eq("teacher_id", teacher_id).order("created_at", desc=True).execute()
+    global _mode_cols_missing_until
+    base_cols = ("id, title, subject, class_grade, short_code, "
+                 "total_questions, total_marks, total_attempts, "
+                 "duration_minutes, answer_mode, status, "
+                 "created_at, updated_at, scheduled_at, expires_at, results_published_at")
+
+    def read(cols):
+        return db.table("contests").select(cols).eq("teacher_id", teacher_id).order("created_at", desc=True).execute()
+    result = None
+    if time.monotonic() >= _mode_cols_missing_until:
+        try:
+            result = read(base_cols + _MODE_COLS)
+        except Exception as e:
+            if not _is_missing_column(e):
+                raise
+            _mode_cols_missing_until = time.monotonic() + MISSING_RETRY_S      # migration 67 not applied: all false
+    if result is None:
+        result = read(base_cols)
 
     counts: dict = {}
     ids = [str(r["id"]) for r in result.data or []]
@@ -1637,6 +1663,10 @@ def list_teacher_contests(teacher_id: str) -> List[dict]:
             "scheduled_at": _iso_z(r.get("scheduled_at")),
             "expires_at": _iso_z(r.get("expires_at")),
             "results_published_at": _iso_z(r.get("results_published_at")),
+            # added with contest mode (false before migration 67)
+            "contest_mode": bool(r.get("contest_mode")),
+            "single_device": bool(r.get("contest_mode")) and bool(r.get("single_device")),
+            "face_check": bool(r.get("contest_mode")) and bool(r.get("face_check")),
         }
         for r in result.data
     ]

@@ -92,7 +92,7 @@ def test_contest_scale_route_limits():
     bundle, events, proctor = ("/api/v1/contests/{short_code}/bundle",
                                "/api/v1/contests/{contest_id}/attempts/{attempt_id}/events",
                                "/api/v1/contests/{contest_id}/proctor")
-    assert rl.limit_for("GET", bundle, 300, "ip:1.2.3.4") == 120
+    assert rl.limit_for("GET", bundle, 300, "ip:1.2.3.4") == 3000      # public cached ciphertext: a whole school, one IP
     assert rl.limit_for("POST", events, 300, "att:x") == 30
     assert rl.limit_for("GET", proctor, 300, "u:teacher") == 120
     start = "/api/v1/contests/{short_code}/start"

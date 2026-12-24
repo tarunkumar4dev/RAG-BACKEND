@@ -16,6 +16,7 @@
 # ──────────────────────────────────────────────────────────
 
 import logging
+import time
 from datetime import timezone
 from typing import Optional
 from fastapi import APIRouter, BackgroundTasks, HTTPException, Depends, Request
@@ -183,10 +184,26 @@ async def get_contest_info(short_code: str):
 # ═══════════════════════════════════════════════════════════
 
 BUNDLE_CACHE_CONTROL = "public, s-maxage=86400, immutable"
+BAD_BUNDLE_PER_MIN = 60          # wrong / missing versions per IP per minute (valid ones are not counted)
+_bad_bundle: dict = {}           # ip -> [window start (monotonic), count]
+
+
+def _too_many_bad_bundle_requests(request: Request) -> bool:
+    ip = (request.headers.get("x-forwarded-for", "").split(",")[0].strip()
+          or (request.client.host if request.client else "unknown"))
+    now = time.monotonic()
+    if len(_bad_bundle) > 5000:
+        for k in [k for k, v in _bad_bundle.items() if now - v[0] >= 60]:
+            _bad_bundle.pop(k, None)
+    window = _bad_bundle.get(ip)
+    if not window or now - window[0] >= 60:
+        window = _bad_bundle[ip] = [now, 0]
+    window[1] += 1
+    return window[1] > BAD_BUNDLE_PER_MIN
 
 
 @router.get("/{short_code}/bundle")
-async def get_contest_bundle(short_code: str, v: Optional[str] = None):
+async def get_contest_bundle(short_code: str, request: Request, v: Optional[str] = None):
     """{v, alg: "AES-256-GCM", iv, ct} (ct has the GCM tag appended). Ciphertext only, no login, allowed before the
     start time: the key comes from /start after it. The same bytes for everyone, so a CDN / browser may keep them for a
     day; 404 (never cached) when the contest is not in contest mode or `v` is not its current version."""
@@ -196,6 +213,9 @@ async def get_contest_bundle(short_code: str, v: Optional[str] = None):
         logger.error(f"Contest bundle error: {type(e).__name__}")
         raise HTTPException(status_code=500, detail="Failed to load the question bundle")
     if bundle is None:
+        if _too_many_bad_bundle_requests(request):
+            raise HTTPException(status_code=429, detail="Too many requests. Please wait a moment and try again.",
+                                headers={"Retry-After": "60"})
         raise HTTPException(status_code=404, detail="Bundle not found")
     return JSONResponse(content=bundle, headers={"Cache-Control": BUNDLE_CACHE_CONTROL})
 

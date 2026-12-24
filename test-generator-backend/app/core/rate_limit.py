@@ -108,7 +108,9 @@ ROUTE_LIMITS = {
     "POST /api/v1/contests/{contest_id}/submit": 30,
     "POST /api/v1/community-quizzes/q/{slug}/submit": 30,
     # contest scale routes (not built yet; a typo here would silently fall back to the default limit)
-    "GET /api/v1/contests/{short_code}/bundle": 120,                        # info + questions in one call; refresh / retry
+    # public, identical ciphertext for the whole class (CDN-cached, immutable): a school behind one NAT must all get it.
+    # Wrong / missing versions are limited separately, per IP, by the route itself.
+    "GET /api/v1/contests/{short_code}/bundle": 3000,
     "POST /api/v1/contests/{contest_id}/attempts/{attempt_id}/events": 30,  # proctoring event batches, per attempt
     "GET /api/v1/contests/{contest_id}/proctor": 120,                       # the teacher's live view polls it
     # progress autosave every ~15 s: ~1 per 3 s per attempt allowed (a resumed tab + retries)
@@ -135,6 +137,10 @@ _SUB_RE = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
 # route_template (called by the middleware just before checks, in the same task) leaves the path here.
 EVENTS_TEMPLATE = "/api/v1/contests/{contest_id}/attempts/{attempt_id}/events"
 EVENTS_PATH_RE = re.compile(r"^/api/v1/contests/[^/]+/attempts/([A-Za-z0-9_-]{1,64})/events/?$")
+# Contest /start with a login: all students of one school share an IP, but forged user ids must not each get a fresh
+# bucket forever. Above the biggest class (2-3k) with room for retries.
+START_TEMPLATE = "/api/v1/contests/{short_code}/start"
+START_IP_CEILING = 6000
 EVENTS_IP_CEILING = 60000       # all events routes from one IP per minute: a whole school at once fits, made-up ids don't
 _current_path: ContextVar[str] = ContextVar("rate_limit_path", default="")
 
@@ -221,4 +227,6 @@ def checks(method: str, template: str, authorization: Optional[str], client_ip: 
     out = [(f"{who}|{method} {template}", limit_for(method, template, default, who))]
     if who.startswith("att:"):
         out.append((f"attip:{client_ip}|{method} {template}", ATTEMPT_IP_CEILING))
+    elif who.startswith("u:") and template == START_TEMPLATE:
+        out.append((f"startip:{client_ip}|{method} {template}", START_IP_CEILING))
     return out
