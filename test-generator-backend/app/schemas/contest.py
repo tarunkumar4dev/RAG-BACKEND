@@ -196,6 +196,8 @@ class ContestInfoResponse(BaseModel):
     contest_mode: bool = False
     face_check: bool = False
     single_device: bool = False
+    shuffle_questions: bool = False             # the lobby explains "different order for everyone" when either is true
+    shuffle_options: bool = False
     bundle_version: Optional[str] = None        # ?v= of GET /contests/{code}/bundle; None outside contest mode
 
 
@@ -274,6 +276,37 @@ class AttemptSummary(BaseModel):
     is_me: bool = False
     retry: bool = False                         # the row is a retry (latest submitted attempt of its chain)
     retry_of: Optional[str] = None
+
+
+class ProctorEventsAccepted(BaseModel):
+    """POST /contests/{id}/attempts/{attempt_id}/events (202)."""
+    accepted: int
+
+
+class ProctorAttemptSummary(BaseModel):
+    """One row of the teacher's live panel: counts per event type for one attempt."""
+    attempt_id: str
+    student_name: Optional[str] = None
+    status: Optional[str] = None
+    warning_count: int = 0
+    device_switches: int = 0
+    last_event_at: Optional[str] = None
+    counts: Dict[str, int] = {}
+
+
+class ProctorEventOut(BaseModel):
+    attempt_id: str
+    student_name: Optional[str] = None
+    type: str
+    at: str
+    detail: Optional[Any] = None
+
+
+class ProctorSummaryResponse(BaseModel):
+    """GET /contests/{id}/proctor[?since=ISO]: attempts = whole contest; events = newest 200 after `since`, oldest first."""
+    contest_id: str
+    attempts: List[ProctorAttemptSummary]
+    events: List[ProctorEventOut]
 
 
 class ContestLeaderboardResponse(BaseModel):

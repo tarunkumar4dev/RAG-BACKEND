@@ -363,6 +363,8 @@ def get_contest_info(short_code: str) -> Optional[ContestInfoResponse]:
         contest_mode=contest_mode,
         face_check=contest_mode and bool(row.get("face_check")),
         single_device=contest_mode and bool(row.get("single_device")),
+        shuffle_questions=contest_mode and bool(row.get("shuffle_questions")),
+        shuffle_options=contest_mode and bool(row.get("shuffle_options")),
         bundle_version=_bundle_version(db, str(row["id"])) if contest_mode else None,
     )
 

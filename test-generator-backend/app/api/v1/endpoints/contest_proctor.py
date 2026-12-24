@@ -13,6 +13,7 @@ from pydantic import BaseModel, Field, field_validator
 from starlette.concurrency import run_in_threadpool
 
 from app.api.v1.endpoints.contest import NOT_TEACHER, get_required_user_id
+from app.schemas.contest import ProctorEventsAccepted, ProctorSummaryResponse
 from app.services import contest_proctor as svc
 from app.services import contest_service
 
@@ -42,7 +43,7 @@ class ProctorEventsRequest(BaseModel):
     events: List[ProctorEvent] = Field(max_length=svc.MAX_EVENTS)
 
 
-@router.post("/{contest_id}/attempts/{attempt_id}/events", status_code=202)
+@router.post("/{contest_id}/attempts/{attempt_id}/events", status_code=202, response_model=ProctorEventsAccepted)
 async def post_proctor_events(contest_id: str, attempt_id: str, body: ProctorEventsRequest,
                               background: BackgroundTasks):
     events = [e.model_dump() for e in body.events]
@@ -64,7 +65,7 @@ async def post_proctor_events(contest_id: str, attempt_id: str, body: ProctorEve
     return {"accepted": accepted}
 
 
-@router.get("/{contest_id}/proctor")
+@router.get("/{contest_id}/proctor", response_model=ProctorSummaryResponse)
 async def get_proctor_summary(contest_id: str, since: Optional[str] = Query(default=None),
                               teacher_id: str = Depends(get_required_user_id)):
     try:

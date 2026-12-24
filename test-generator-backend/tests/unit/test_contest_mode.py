@@ -412,7 +412,8 @@ ALL_TEXTS = QTEXT + [f"{w} {i}" for i in range(6) for w in ("alpha", "bravo", "c
 
 NEW_START_KEYS = {"question_order": None, "option_order": None, "bundle_key": None, "session_token": None,
                   "save_every_s": 15, "contest_mode": False, "face_check": False}
-NEW_INFO_KEYS = {"contest_mode": False, "face_check": False, "single_device": False, "bundle_version": None}
+NEW_INFO_KEYS = {"contest_mode": False, "face_check": False, "single_device": False, "shuffle_questions": False,
+                 "shuffle_options": False, "bundle_version": None}
 NEW_MY_KEYS = {"contest_mode": False, "single_device": False, "face_check": False}      # on each row of /contests/my
 
 
@@ -1093,3 +1094,43 @@ def test_contest_start_with_forged_user_ids_still_meets_a_per_ip_ceiling(env):
     assert rl.START_IP_CEILING >= 6000                                       # above a 3,000-student class
     keys = rl.checks("POST", rl.START_TEMPLATE, _jwt_for("s1"), "9.9.9.9", None, 300)
     assert [k for k, _ in keys] == [f"u:s1|POST {rl.START_TEMPLATE}", f"startip:9.9.9.9|POST {rl.START_TEMPLATE}"]
+
+
+# ── verifier round 2: info shuffle flags, exact proctor response shapes ──────────────────────────────────
+
+@pytest.mark.parametrize("sq,so", [(True, False), (False, True), (True, True), (False, False)])
+def test_info_carries_the_shuffle_switches_in_contest_mode(env, sq, so):
+    make_contest_mode(env, shuffle_questions=sq, shuffle_options=so)
+    open_contest(env)
+    info = env.client.get(f"/api/v1/contests/{CODE}/info").json()
+    assert (info["shuffle_questions"], info["shuffle_options"]) == (sq, so)
+
+
+def test_info_shuffle_switches_are_false_for_a_plain_contest_even_if_the_row_says_true(env):
+    create(env)
+    env.db.contest().update(shuffle_questions=True, shuffle_options=True)       # not read outside contest mode
+    info = env.client.get(f"/api/v1/contests/{CODE}/info").json()
+    assert (info["shuffle_questions"], info["shuffle_options"]) == (False, False)
+
+
+def test_proctor_response_shapes_are_exactly_these(env):
+    make_contest_mode(env)
+    open_contest(env)
+    a = start(env, S1, student_name="Asha").json()
+    r = post_events(env, a["attempt_id"], a["session_token"],
+                    [{"type": "tab_hidden", "at": "2026-12-01T11:01:30.000Z", "detail": "left the page"},
+                     {"type": "face_back", "at": "2026-12-01T11:01:40.000Z"}])
+    assert r.status_code == 202 and r.json() == {"accepted": 2}
+    env.who["id"] = TEACHER
+    p = env.client.get(f"/api/v1/contests/{env.db.contest()['id']}/proctor")
+    assert p.status_code == 200
+    assert p.json() == {
+        "contest_id": env.db.contest()["id"],
+        "attempts": [{"attempt_id": a["attempt_id"], "student_name": "Asha", "status": "in_progress",
+                      "warning_count": 0, "device_switches": 0, "last_event_at": "2026-12-01T11:01:40.000Z",
+                      "counts": {"tab_hidden": 1, "face_back": 1}}],
+        "events": [{"attempt_id": a["attempt_id"], "student_name": "Asha", "type": "tab_hidden",
+                    "at": "2026-12-01T11:01:30.000Z", "detail": "left the page"},
+                   {"attempt_id": a["attempt_id"], "student_name": "Asha", "type": "face_back",
+                    "at": "2026-12-01T11:01:40.000Z", "detail": None}],
+    }
