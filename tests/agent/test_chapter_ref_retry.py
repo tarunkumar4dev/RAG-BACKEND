@@ -30,9 +30,10 @@ class _Http:
     """httpx.Client stand-in: each call pops the next scripted outcome (an exception to raise, a status, or "ok")."""
     script: list = []
     calls: list = []
+    timeouts: list = []          # the httpx.Timeout each client was built with, one per request made
 
     def __init__(self, *a, **k):
-        pass
+        _Http.timeouts.append(k.get("timeout"))
 
     def __enter__(self):
         return self
@@ -54,7 +55,7 @@ class _Http:
 
 @pytest.fixture(autouse=True)
 def backend(monkeypatch):
-    _Http.script, _Http.calls = [], []
+    _Http.script, _Http.calls, _Http.timeouts = [], [], []
     for k in ("AGENT_TESTGEN_URL", "BACKEND_URL", "VITE_BACKEND_URL", "PUBLIC_API_URL", "AGENT_REAL_DB_MODE"):
         monkeypatch.delenv(k, raising=False)
     monkeypatch.setenv("AGENT_TESTGEN_URL", "https://backend.test")
@@ -73,6 +74,23 @@ def test_a_read_timeout_is_retried_once_and_the_answer_is_cached(backend):
     assert len(_Http.calls) == 2 and backend == [CR.RETRY_BACKOFF_S] and 0 < CR.RETRY_BACKOFF_S <= 1
     CR.resolve(10, "Mathematics", "chapter 4")                       # served from the cache: no new request
     assert len(_Http.calls) == 2
+
+
+def test_first_try_waits_12_s_the_retry_6_s_and_a_cached_hit_makes_no_call():
+    assert (CR.FIRST_TIMEOUT_S, CR.RETRY_TIMEOUT_S, CR.CONNECT_TIMEOUT_S) == (12.0, 6.0, 3.0)
+    _Http.script = [httpx.ReadTimeout("cold start")]
+    assert CR.resolve(10, "Mathematics", "chapter 3")["status"] == "ok"
+    first, retry = _Http.timeouts
+    assert (first.read, first.connect) == (12.0, 3.0)                  # the first call gets 12 s to answer
+    assert (retry.read, retry.connect) == (6.0, 3.0)                   # a retry after a timeout gets 6 s, connect unchanged
+    n = len(_Http.timeouts)
+    assert CR.resolve(10, "Mathematics", "chapter 5")["status"] == "ok"
+    assert len(_Http.timeouts) == len(_Http.calls) == n                # a cached hit builds no client and makes no call
+
+
+def test_a_first_try_that_works_uses_the_12_s_timeout_only():
+    assert CR.resolve(10, "Science", 5)["status"] == "ok"
+    assert [t.read for t in _Http.timeouts] == [12.0] and len(_Http.calls) == 1
 
 
 @pytest.mark.parametrize("exc", [httpx.ConnectError("refused"), httpx.ConnectTimeout("slow connect"),

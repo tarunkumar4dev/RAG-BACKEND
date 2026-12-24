@@ -10,7 +10,8 @@ test-generator-backend's cbse_syllabus / maths_syllabus (the import pattern of p
 
 resolve() never raises: a network error, a 404, a bad body or a missing syllabus returns status "unavailable", so the
 caller can say "I cannot check the chapters right now" instead of guessing a chapter. Lists are cached per process per
-(class, subject) for 10 minutes; only a successful list is cached. A timeout or connect error is retried once (0.3 s later).
+(class, subject) for 10 minutes; only a successful list is cached. A timeout or connect error is retried once (0.3 s
+later); the first try waits 12 s for an answer (cold start), the retry 6 s, the connect timeout is 3 s for both.
 """
 from __future__ import annotations
 
@@ -30,7 +31,8 @@ from agent.tools import real_paper
 logger = logging.getLogger(__name__)
 
 CACHE_TTL_S = 600.0
-HTTP_TIMEOUT_S = 6.0
+FIRST_TIMEOUT_S = 12.0       # first try: a cold production backend can take over 6 s to answer
+RETRY_TIMEOUT_S = 6.0        # the one retry: the backend is warm by then
 CONNECT_TIMEOUT_S = 3.0
 RETRY_BACKOFF_S = 0.3        # one retry after a timeout / connect error
 MAX_SUGGESTIONS = 5
@@ -91,11 +93,14 @@ def _from_payload(data) -> Optional[list]:
 
 def _fetch_http(root: str, class_grade, subject) -> Optional[list]:
     """One GET of the chapter list; ONE retry after a short backoff when the first try timed out or could not connect
-    (a transient blip must not push a complete request to the paid model path). Any other failure answers None at once."""
+    (a transient blip must not push a complete request to the paid model path). The first try waits FIRST_TIMEOUT_S for
+    an answer (cold start), the retry RETRY_TIMEOUT_S; the connect timeout is the same for both. Any other failure
+    answers None at once."""
     import httpx
     for attempt in (1, 2):
+        read_s = FIRST_TIMEOUT_S if attempt == 1 else RETRY_TIMEOUT_S
         try:
-            with httpx.Client(timeout=httpx.Timeout(HTTP_TIMEOUT_S, connect=CONNECT_TIMEOUT_S)) as c:
+            with httpx.Client(timeout=httpx.Timeout(read_s, connect=CONNECT_TIMEOUT_S)) as c:
                 r = c.get(root + real_paper.CHAPTERS_PATH,
                           params={"subject": str(subject), "class_grade": _class_digits(class_grade)})
             if r.status_code != 200:

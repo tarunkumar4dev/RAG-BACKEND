@@ -92,14 +92,17 @@ def test_short_name_untouched_and_house_example():
         "Class 10 Maths, Chapter 3 Pair of Linear Equations in Two Variables, 20 questions, medium, 80 marks. "
         "If this is right, press 'Generate paper'.")
     hi = pm.confirm_text(BP, "hi")
-    assert hi.startswith("क्लास 10 Maths, चैप्टर 3 " + CHAPTER + ", 20 सवाल, मीडियम, 80 मार्क्स। ठीक है तो")
+    assert hi.startswith("कक्षा 10 गणित, चैप्टर 3 " + CHAPTER + ", 20 सवाल, मीडियम, 80 मार्क्स। ठीक है तो")
     assert "'पेपर बनाओ'" in hi
 
 
 def test_names_stay_as_in_data():
+    """The chapter name is the book's, in every language; the subject too, except in Hindi (agent/paper_messages
+    _HI_SUBJECT, tests/agent/test_paper_messages_hindi.py)."""
     for lang in LANGS:
         for out in (pm.confirm_text(BP, lang), pm.confirm_speech(BP, lang)):
-            assert CHAPTER in out and "Maths" in out
+            assert CHAPTER in out
+            assert ("गणित" in out and "Maths" not in out) if lang == "hi" else "Maths" in out
     out = pm.not_found_text(["Real Numbers", "Polynomials"], "hi")
     assert "Real Numbers" in out and "Polynomials" in out
 

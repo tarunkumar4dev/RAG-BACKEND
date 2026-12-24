@@ -2,9 +2,12 @@
 
 Pure functions: no network, no LLM, no state. Three reply languages, the same keys as core.LANGUAGE_LINES:
   en        English
-  hi        Hindi in Devanagari with the English loanwords teachers use (क्लास, चैप्टर, सवाल, मार्क्स), always 'aap'
+  hi        Hindi in Devanagari with the English loanwords teachers use (चैप्टर, सवाल, मार्क्स), always 'aap'; the class
+            is "कक्षा 10" and the subject is written in Hindi ("गणित", see _HI_SUBJECT; a subject not in that table
+            stays as given)
   hinglish  Hindi in Roman script with English nouns, never Devanagari
-Subject and chapter names are inserted exactly as they are in the data (never translated or transliterated).
+Chapter names are inserted exactly as they are in the data (never translated or transliterated), in every language;
+subject names too, except in "hi" (above).
 `*_speech` strings are read aloud, so they stay within SPEECH_MAX characters; an over-long chapter name is cut at a
 word boundary in speech only (the `*_text` string always carries the full name).
 """
@@ -26,10 +29,36 @@ _DIFFICULTY = {
 _W = {
     "en": {"class": "Class", "chapter": "Chapter", "q": "questions", "marks": "marks", "diff": "difficulty",
            "and": "and"},
-    "hi": {"class": "क्लास", "chapter": "चैप्टर", "q": "सवाल", "marks": "मार्क्स", "diff": "डिफिकल्टी",
+    "hi": {"class": "कक्षा", "chapter": "चैप्टर", "q": "सवाल", "marks": "मार्क्स", "diff": "डिफिकल्टी",
            "and": "और"},
     "hinglish": {"class": "Class", "chapter": "Chapter", "q": "sawaal", "marks": "marks", "diff": "difficulty",
                  "and": "aur"},
+}
+
+# Hindi names of the school subjects, for the Hindi confirm line only. The key is the English name as a teacher or the
+# blueprint writes it, folded by _subject_key (case, spaces, "_", "-", "&"); a name that is not here is shown as given.
+_HI_SUBJECT = {
+    "mathematics": "गणित", "maths": "गणित", "math": "गणित",
+    "science": "विज्ञान", "general science": "विज्ञान",
+    "english": "अंग्रेज़ी",
+    "hindi": "हिंदी",
+    "social science": "सामाजिक विज्ञान", "social studies": "सामाजिक विज्ञान", "sst": "सामाजिक विज्ञान",
+    "physics": "भौतिकी",
+    "chemistry": "रसायन विज्ञान",
+    "biology": "जीव विज्ञान",
+    "accountancy": "लेखाशास्त्र", "accounts": "लेखाशास्त्र", "accounting": "लेखाशास्त्र",
+    "economics": "अर्थशास्त्र",
+    "history": "इतिहास",
+    "geography": "भूगोल",
+    "political science": "राजनीति विज्ञान", "politics": "राजनीति विज्ञान",
+    "sanskrit": "संस्कृत",
+    "computer science": "कंप्यूटर विज्ञान",
+    "business studies": "व्यवसाय अध्ययन",
+    "environmental science": "पर्यावरण विज्ञान", "evs": "पर्यावरण विज्ञान",
+    "sociology": "समाजशास्त्र",
+    "psychology": "मनोविज्ञान",
+    "urdu": "उर्दू",
+    "punjabi": "पंजाबी",
 }
 
 _CONFIRM_TAIL = {
@@ -102,10 +131,21 @@ def _cut(name: str, limit: int) -> str:
     return cut.rstrip(" ,;:-–(/&").strip()
 
 
+def _subject_key(name: str) -> str:
+    return re.sub(r"[^a-z0-9]+", " ", name.casefold()).strip()
+
+
+def _subject_name(subject: Any, lang: str) -> Any:
+    """The subject as it is written in the confirm line: in Hindi its Hindi name when it has one, else exactly as given."""
+    if lang == "hi" and isinstance(subject, str):
+        return _HI_SUBJECT.get(_subject_key(subject), subject)
+    return subject
+
+
 def _confirm_parts(bp: Any, lang: str, chapter_name: str | None, with_marks: bool) -> str:
     w = _W[lang]
     parts: list[str] = []
-    grade, subject = _get(bp, "class_grade"), _get(bp, "subject")
+    grade, subject = _get(bp, "class_grade"), _subject_name(_get(bp, "subject"), lang)
     head = " ".join(str(x) for x in ((f"{w['class']} {grade}" if grade is not None else None), subject) if x)
     if head:
         parts.append(head)
