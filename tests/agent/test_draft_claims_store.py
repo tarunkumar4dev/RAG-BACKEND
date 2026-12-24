@@ -100,3 +100,11 @@ def test_simultaneous_claims_have_exactly_one_winner(store, n):
         with ThreadPoolExecutor(n) as pool:
             states = [r["state"] for r in pool.map(go, range(n))]
         assert states.count("won") == 1 and states.count("busy") == n - 1, states
+
+
+def test_deploy_file_creates_the_claim_table_and_the_standalone_file_matches():
+    sql = Path(__file__).resolve().parents[2] / "agent" / "sql"
+    deploy = (sql / "deploy_agent_store.sql").read_text(encoding="utf-8").replace("\r\n", "\n")
+    alone = (sql / "draft_claims.sql").read_text(encoding="utf-8").replace("\r\n", "\n")
+    assert alone.strip() in deploy
+    assert deploy.index("agent.draft_claims") < deploy.index("4. VERIFY")

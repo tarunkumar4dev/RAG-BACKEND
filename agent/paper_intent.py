@@ -141,11 +141,11 @@ class _Span:
 _CLASS_M = _words("class cls grade std standard kaksha kakshaa कक्षा क्लास कलास ग्रेड")
 _CHAPTER_M = _words(NW.CHAPTER_WORDS)
 _NUMBER_W = _words("number no num nambar नंबर संख्या sankhya क्रमांक")
-_Q_WORDS = _words("question ques que qs qn mcq sawal sawaal savaal sawalon prashn prashan prashna प्रश्न प्रश्नों सवाल सवालों सवालो")
-_MARK_WORDS = _words("marks mark ank अंक अंकों मार्क्स मार्क मार्कस")
+_Q_WORDS = _words(NW.QUESTION_WORDS)
+_MARK_WORDS = _words(NW.MARK_WORDS)
 _Q_OR_MARK = _Q_WORDS | _MARK_WORDS
 _EACH_W = _words("each per har pratyek prati प्रत्येक हर प्रति")
-_PAPER_NOUNS = _words("paper test exam examination quiz assessment worksheet pepar qp पेपर टेस्ट परीक्षा प्रश्नपत्र क्विज")
+_PAPER_NOUNS = _words(NW.PAPER_WORDS)
 _PAPER_WORD_HI = _words("patra पत्र")
 _SINGULAR_NOUNS = {"paper", "test", "exam", "quiz", "assessment", "worksheet", "pepar", "qp", "पेपर", "टेस्ट", "परीक्षा",
                    "प्रश्नपत्र", "क्विज"}
@@ -475,7 +475,10 @@ def _unit_after(s: _Span, keys: list, n: int, by_start: dict, stop: set) -> Opti
         k = keys[j]
         if k in _Q_WORDS:
             nxt = keys[j + 1] if j + 1 < n else ""
-            return None if nxt in _PAPER_NOUNS or nxt in _PAPER_WORD_HI else "count"   # "ek prashn patra" = one paper
+            # "ek prashn patra" / "a question paper" = one paper; "20 question paper", "20 qs test" = twenty questions
+            if nxt in _PAPER_WORD_HI or (nxt in _PAPER_NOUNS and s.value == 1):
+                return None
+            return "count"
         if k in stop:
             return None
         j += 1

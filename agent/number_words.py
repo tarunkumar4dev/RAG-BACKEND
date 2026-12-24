@@ -214,3 +214,17 @@ def number_of(token: str) -> Optional[tuple]:
     if k in CARDINAL:
         return CARDINAL[k], False
     return None
+
+
+# ------------------------------------------------------------------ words that name what a number counts
+# Shared with paper_intent: question / marks / paper words, including the Devanagari and Roman spellings a speech-to-text
+# engine writes for the English words ("क्वेश्चन", "क्वेश्चंस", "kweshchan").
+QUESTION_WORDS = ("question ques que qs qn mcq mcqs sawal sawaal savaal sawalon prashn prashan prashna "
+                  "kweshchan kweschan kwestion kveshchan "
+                  "प्रश्न प्रश्नों सवाल सवालों सवालो क्वेश्चन क्वेश्चंस क्वेश्चन्स क्वेश्चनस क्वेस्चन क्वेस्चन्स क्वेशन क्वेशंस "
+                  "क्वैश्चन क्वेश्चेन क्यूएस एमसीक्यू")
+MARK_WORDS = "marks mark ank अंक अंकों मार्क्स मार्क मार्कस मार्कस्"
+PAPER_WORDS = ("paper test exam examination quiz assessment worksheet pepar qp papers tests "
+               "पेपर पेपर्स पेपरस टेस्ट टेस्ट्स टेस्टस परीक्षा प्रश्नपत्र क्विज क्विज़ वर्कशीट")
+CHAPTER_WORDS += " चैप्टर्स चैप्टरस चैपटर्स चेप्टर्स chapters"
+CHAPTER_KEYS = frozenset(word_key(w) for w in CHAPTER_WORDS.split())

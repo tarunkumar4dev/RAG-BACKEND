@@ -156,3 +156,28 @@ def test_word_counts_up_to_fifty():
 def test_no_word_is_both_a_cardinal_and_an_ordinal():
     assert not set(NW.CARDINAL) & set(NW.ORDINAL)
     assert len(list(itertools.chain(NW.CARDINAL, NW.ORDINAL))) > 400
+
+
+# ---- a count before a question word that is followed by paper / test; transliterated question words -------------------
+@pytest.mark.parametrize("text,count", [
+    ("Can you make a 20 question paper for Class 10 Maths chapter 3", 20),
+    ("make me a 40 question test, class 10 science, chapter 1, hard", 40),
+    ("create fifteen question test for class 10 maths chapter 2", 15),
+    ("class 10 maths chapter 3, make a 20-question paper", 20),
+    ("class 10 maths chapter 3 make a 25 qs paper", 25),
+    ("class 10 maths chapter 3 make a 20 mcq paper", 20),
+    ("class 10 maths chapter 3 bees sawal ka paper banao", 20),
+    ("कक्षा 10 गणित अध्याय 3 20 प्रश्नों का पेपर बनाओ", 20),
+    ("कक्षा 10 गणित अध्याय 3 तीस क्वेश्चन का पेपर बनाओ", 30),
+    ("कक्षा 10 गणित अध्याय 3 पच्चीस क्वेश्चंस का टेस्ट बनाओ", 25),
+    ("कक्षा 10 गणित अध्याय 3 चालीस क्वेश्चन्स", 40),
+    ("क्लास 10 मैथ्स चैप्टर्स 3 बीस क्वेश्चन टेस्ट बनाओ", 20),
+])
+def test_count_before_a_question_word_followed_by_paper(text, count):
+    got = p(text)
+    assert got.question_count == count and got.chapter_ref in (1, 2, 3) and got.is_paper_request, got
+
+
+def test_one_question_paper_is_one_paper_not_one_question():
+    assert p("class 10 maths chapter 3 ek prashn patra banao").question_count is None
+    assert p("make a question paper for class 10 maths chapter 3, 20 marks").question_count is None
