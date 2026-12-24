@@ -1343,9 +1343,12 @@ def _answer_counts(answers, questions: list) -> tuple:
     return correct, wrong, left
 
 
-def _rank_key(r: dict) -> tuple:
+def _rank_key(r: dict, contest_mode: bool = False) -> tuple:
     t = r.get("time_taken_seconds")
-    return (-(r.get("score") or 0), t is None, t or 0, r.get("warning_count") or 0)
+    key = (-(r.get("score") or 0), t is None, t or 0, r.get("warning_count") or 0)
+    if contest_mode:        # same score and time: a late / auto-submitted attempt ranks behind an on-time one
+        key = key[:3] + (bool(r.get("late")) or r.get("status") == "auto_submitted",) + key[3:]
+    return key
 
 
 _BOARD_COLS = ("id, student_id, student_name, student_email, status, score, total_marks, percentage, "
@@ -1429,9 +1432,13 @@ def _board(db, contest: dict) -> dict:
             "correct": correct, "wrong": wrong, "left": left,
             "rank": None,
         })
-    finished = sorted((r for r in rows if r["status"] != "in_progress"), key=_rank_key)
+    cm = bool(contest.get("contest_mode"))
+
+    def rank_of(r):
+        return _rank_key(r, cm)
+    finished = sorted((r for r in rows if r["status"] != "in_progress"), key=rank_of)
     for i, r in enumerate(finished):
-        r["rank"] = finished[i - 1]["rank"] if i and _rank_key(r) == _rank_key(finished[i - 1]) else i + 1
+        r["rank"] = finished[i - 1]["rank"] if i and rank_of(r) == rank_of(finished[i - 1]) else i + 1
     board = {"rows": finished + [r for r in rows if r["status"] == "in_progress"], "roots": roots,
              "participants": len(finished)}
     _board_cache[key] = (time.monotonic(), board)

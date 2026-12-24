@@ -5,7 +5,7 @@ POST /api/v1/contests/:id/attempts/:attempt_id/events   -> student browser repor
 GET  /api/v1/contests/:id/proctor?since=ISO              -> per-attempt counts + newest events (contest's teacher)
 """
 import logging
-from typing import List, Optional
+from typing import Any, List, Optional
 
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query
 from fastapi.responses import JSONResponse
@@ -24,8 +24,8 @@ router = APIRouter(prefix="/contests", tags=["Contest proctor"])
 
 class ProctorEvent(BaseModel):
     type: str
-    at: str
-    detail: Optional[str] = Field(default=None, max_length=svc.MAX_DETAIL)
+    at: Any                          # ISO string, or a number (JS Date.now(): epoch ms, seconds if below 1e11)
+    detail: Any = None               # string, object (stored as compact JSON text) or null
 
     @field_validator("type")
     @classmethod
@@ -34,8 +34,13 @@ class ProctorEvent(BaseModel):
 
     @field_validator("at")
     @classmethod
-    def _at(cls, v: str) -> str:
+    def _at(cls, v) -> str:
         return svc.iso_z(svc.parse_at(v))
+
+    @field_validator("detail")
+    @classmethod
+    def _detail(cls, v) -> Optional[str]:
+        return svc.detail_text(v)
 
 
 class ProctorEventsRequest(BaseModel):

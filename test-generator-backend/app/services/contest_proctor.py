@@ -9,7 +9,9 @@ losing the camera at once) cannot flood Realtime or this server.
 from __future__ import annotations
 
 import collections
+import json
 import logging
+import math
 import os
 import threading
 import time
@@ -54,9 +56,20 @@ class AttemptNotFound(Exception):
 # ── event validation ─────────────────────────────────────────
 
 def parse_at(value) -> datetime:
-    """An ISO-8601 timestamp (naive means UTC) as an aware UTC datetime. ValueError if it is not one."""
+    """An ISO-8601 timestamp (naive means UTC) as an aware UTC datetime. ValueError if it is not one.
+    A number is a JS Date.now(): epoch milliseconds, or epoch seconds when it is below 1e11."""
+    if isinstance(value, bool):
+        raise ValueError("at must be an ISO-8601 timestamp or a number")
+    if isinstance(value, (int, float)):
+        if not math.isfinite(value):
+            raise ValueError("at must be a finite number")
+        seconds = value / 1000 if abs(value) >= 1e11 else value
+        try:
+            return datetime.fromtimestamp(seconds, tz=timezone.utc)
+        except (OverflowError, OSError, ValueError):
+            raise ValueError("at is out of range")
     if not isinstance(value, str) or not value.strip():
-        raise ValueError("at must be an ISO-8601 timestamp")
+        raise ValueError("at must be an ISO-8601 timestamp or a number")
     text = value.strip()
     if "T" in text and " " in text:           # a "+05:30" offset in a query string arrives as " 05:30"
         head, _, tail = text.rpartition(" ")
@@ -79,6 +92,23 @@ def check_type(value: str) -> str:
     """The type itself when a client may send it; ValueError for an unknown type or the server-only device_switch."""
     if value not in CLIENT_TYPES:
         raise ValueError(f"unknown event type {value!r}")
+    return value
+
+
+def detail_text(value) -> Optional[str]:
+    """A client's `detail` as stored text: a string as is, an object as compact JSON, null as null. ValueError when it is
+    anything else or longer than MAX_DETAIL characters."""
+    if value is None:
+        return None
+    if isinstance(value, dict):
+        try:
+            value = json.dumps(value, separators=(",", ":"), ensure_ascii=False, allow_nan=False)
+        except (TypeError, ValueError):
+            raise ValueError("detail must be a string or a plain JSON object")
+    if not isinstance(value, str):
+        raise ValueError("detail must be a string, an object or null")
+    if len(value) > MAX_DETAIL:
+        raise ValueError(f"detail is longer than {MAX_DETAIL} characters")
     return value
 
 
@@ -161,7 +191,8 @@ async def broadcast_alerts(contest_id: str, attempt_id: str, student_name: str, 
     topic = f"contest-proctor:{contest_id}"
     messages = [{
         "topic": topic, "event": BROADCAST_EVENT, "private": True,
-        "payload": {"attempt_id": attempt_id, "student_name": student_name, "type": e["type"], "at": e["at"]},
+        "payload": {"attempt_id": attempt_id, "student_name": student_name, "type": e["type"], "at": e["at"],
+                    **({"detail": e["detail"]} if e.get("detail") is not None else {})},
     } for e in alerts]
     key = settings.SUPABASE_SERVICE_KEY
     try:

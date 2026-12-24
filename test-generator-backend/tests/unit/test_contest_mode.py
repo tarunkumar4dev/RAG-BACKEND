@@ -1134,3 +1134,95 @@ def test_proctor_response_shapes_are_exactly_these(env):
                    {"attempt_id": a["attempt_id"], "student_name": "Asha", "type": "face_back",
                     "at": "2026-12-01T11:01:40.000Z", "detail": None}],
     }
+
+
+# ── verifier round 2b: the real frontend's event payloads ───────────────────────────────────────────────
+
+FRONTEND_PAYLOADS = Path(__file__).resolve().parents[1] / "fixtures" / "contest_mode" / "frontend_event_payloads.json"
+
+
+def test_the_exact_frontend_event_payloads_are_accepted_stored_and_broadcast(env):
+    payloads = json.loads(FRONTEND_PAYLOADS.read_text(encoding="utf-8"))
+    make_contest_mode(env)
+    open_contest(env)                                                       # server clock 2026-12-01T11:01:00Z
+    a = start(env, S1, student_name="Asha").json()
+    sent = []
+    for event in payloads["events"]:                                        # one at a time, then all together
+        r = env.client.post(f"/api/v1/contests/{env.db.contest()['id']}/attempts/{a['attempt_id']}/events",
+                            json={"session_token": a["session_token"], "events": [event]})
+        assert r.status_code == 202 and r.json() == {"accepted": 1}, (event, r.text)
+        sent.append(event)
+    r = env.client.post(f"/api/v1/contests/{env.db.contest()['id']}/attempts/{a['attempt_id']}/events",
+                        json={"session_token": a["session_token"], "events": payloads["events"]})
+    assert r.status_code == 202 and r.json() == {"accepted": 3}
+    stored = [e for e in env.db.tables["contest_proctor_events"] if e["type"] != "device_switch"]
+    assert [e["type"] for e in stored] == ["tab_hidden", "face_away", "paste_blocked"] * 2
+    assert stored[0]["at"] == "2026-12-01T11:01:00.000Z" and stored[0]["detail"] is None       # epoch ms, kept
+    assert stored[1]["detail"] == '{"faces":0}'                                                  # object -> compact JSON text
+    assert stored[2]["detail"] == "ctrl+v"
+    assert stored[2]["at"] == contest_proctor.iso_z(env.db.now)                                  # 23 days off the clock: server time
+    handed = [e for b in env.broadcasts for e in b["events"] if e["type"] != "device_switch"]
+    assert [e["type"] for e in handed] == ["tab_hidden", "face_away", "tab_hidden", "face_away", "paste_blocked"]   # a lone paste_blocked post has nothing to alert
+    assert [e.get("detail") for e in handed] == [None, '{"faces":0}', None, '{"faces":0}', "ctrl+v"]
+    # the number is epoch milliseconds; below 1e11 it is seconds
+    secs = env.client.post(f"/api/v1/contests/{env.db.contest()['id']}/attempts/{a['attempt_id']}/events",
+                           json={"session_token": a["session_token"], "events": [{"type": "tab_hidden", "at": 1796122860}]})
+    assert secs.status_code == 202
+    assert env.db.tables["contest_proctor_events"][-1]["at"] == "2026-12-01T11:01:00.000Z"
+    # the real broadcaster sends the alert types only, with the detail text, to the teacher's channel
+    posted = []
+
+    class FakeHttp:
+        def __init__(self, *a, **k):
+            pass
+
+        async def __aenter__(self):
+            return self
+
+        async def __aexit__(self, *a):
+            return False
+
+        async def post(self, url, headers=None, json=None):
+            posted.append(json)
+            return SimpleNamespace(status_code=200)
+    import asyncio
+    env.monkeypatch.undo()                                                                       # real broadcast_alerts
+    env.monkeypatch.setattr(contest_proctor.httpx, "AsyncClient", FakeHttp)
+    asyncio.run(contest_proctor.broadcast_alerts("cid", a["attempt_id"], "Asha", handed[2:]))
+    payloads = [m["payload"] for m in posted[0]["messages"]]
+    assert [p["type"] for p in payloads] == ["tab_hidden", "face_away"]
+    assert "detail" not in payloads[0] and payloads[1]["detail"] == '{"faces":0}'
+
+
+@pytest.mark.parametrize("bad", [
+    {"type": "tab_hidden", "at": 1e300}, {"type": "tab_hidden", "at": -1e300}, {"type": "tab_hidden", "at": True},
+    {"type": "tab_hidden", "at": None}, {"type": "tab_hidden", "at": [1]},
+    {"type": "face_away", "at": 1796122860000, "detail": 5}, {"type": "face_away", "at": 1796122860000, "detail": [1]},
+    {"type": "face_away", "at": 1796122860000, "detail": {"x": "y" * 300}},
+    {"type": "face_away", "at": 1796122860000, "detail": "z" * 201},
+])
+def test_unusable_event_times_and_details_are_422_never_500(env, bad):
+    make_contest_mode(env)
+    open_contest(env)
+    a = start(env, S1).json()
+    r = post_events(env, a["attempt_id"], a["session_token"], [bad])
+    assert r.status_code == 422 and env.db.tables["contest_proctor_events"] == []
+
+
+def test_a_detail_object_at_the_size_limit_is_kept(env):
+    make_contest_mode(env)
+    open_contest(env)
+    a = start(env, S1).json()
+    limit = contest_proctor.MAX_DETAIL
+    obj = {"k": "y" * (limit - len('{"k":""}'))}
+    assert len(json.dumps(obj, separators=(",", ":"))) == limit
+    r = post_events(env, a["attempt_id"], a["session_token"], [{"type": "paste_blocked", "at": 1796122860000, "detail": obj}])
+    assert r.status_code == 202 and len(env.db.tables["contest_proctor_events"][-1]["detail"]) == limit
+
+
+def test_contest_mode_ranks_a_late_attempt_behind_an_on_time_one_with_the_same_score_and_time(env):
+    on_time = {"score": 3, "time_taken_seconds": 600, "warning_count": 0, "late": False, "status": "submitted"}
+    late = {**on_time, "late": True, "status": "auto_submitted"}
+    assert cs._rank_key(on_time, True) < cs._rank_key(late, True)
+    assert cs._rank_key(on_time) == cs._rank_key(late)                       # plain contests: unchanged
+    assert cs._rank_key(late, True) < cs._rank_key({**on_time, "score": 2}, True)   # score still decides first
