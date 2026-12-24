@@ -223,9 +223,17 @@ def test_pages_are_fetched_concurrently_and_a_failure_is_none():
 
 def test_total_prefers_approved_then_teacher_then_ai():
     r = {"total_marks_awarded": 20, "teacher_total": 22, "graded_questions": []}
-    assert mc.total_marks_of({"final_marks": 25}, r) == 25
-    assert mc.total_marks_of({"final_marks": None}, r) == 22
+    assert mc.total_marks_of({"status": "approved", "final_marks": 25}, r) == 25
+    assert mc.total_marks_of({"status": "approved", "final_marks": None}, r) == 22
+    assert mc.total_marks_of({"status": "checked", "final_marks": 25}, r) == 22   # final_marks counts only once approved
     assert mc.total_marks_of({}, {"total_marks_awarded": 20}) == 20
+
+
+def test_total_adds_grace_even_before_approval():
+    """A copy held back for review stays 'checked' with no final_marks: the old rule printed 19, dropping the grace."""
+    r = {"total_marks_awarded": 19, "max_marks": 40, "graded_questions": []}
+    assert mc.total_marks_of({"status": "checked", "final_marks": None, "grace_marks": 2}, r, 40) == 21
+    assert mc.total_marks_of({"status": "checked", "grace_marks": 2}, {**r, "total_marks_awarded": 39.5}, 40) == 40
 
 
 # ── the endpoint ─────────────────────────────────────────────────────────────────────────────────────────
@@ -273,6 +281,22 @@ def test_endpoint_returns_the_pdf_with_a_safe_filename(client):
     assert cd.encode("latin-1")                      # the header itself stays ASCII-safe
     texts = [t for t, _, _ in _spans(pymupdf.open(stream=r.content, filetype="pdf")[0])]
     assert "Total: 3/5" in texts and "3/5" in texts
+
+
+def test_endpoint_prints_one_final_total_with_grace(client):
+    """19 checked + 2 grace on a 40-mark paper: the box says "Total: 21/40" — never 19, never "19+2*"."""
+    c, ccr, mp = client
+    folder = f"teacher-1/{SESSION}/{SHEET}/norm"
+    sheet = _sheet(status="checked", final_marks=None, grace_marks=2, max_marks=40, ai_result={
+        "graded_questions": [_q("1", 10, 15), _q("2", 9, 25)], "max_marks": 40, "total_marks_awarded": 19,
+        "norm_pages": [{"index": 0, "path": f"{folder}/p0.jpg", "w": W_PX, "h": H_PX}]})
+    mp.setattr(ccr, "_sheet_for_marked_copy", lambda caller, sid, ref: sheet)
+    _storage(mp, ccr, {f"{folder}/p0.jpg": _jpeg()})
+    r = c.get(f"/api/v1/copy-checker/marked-copy/{SESSION}/0")
+    assert r.status_code == 200
+    texts = " ".join(t for t, _, _ in _spans(pymupdf.open(stream=r.content, filetype="pdf")[0]))
+    assert "Total: 21/40" in texts
+    assert "19+2" not in texts and "*" not in texts and "grace" not in texts.lower()
 
 
 def test_endpoint_never_reads_a_page_outside_the_copys_folder(client):

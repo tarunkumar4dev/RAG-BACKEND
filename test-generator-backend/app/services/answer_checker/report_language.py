@@ -26,15 +26,22 @@ import re
 
 logger = logging.getLogger(__name__)
 
-BANNED = ("grace", "ai", "reliable", "reliability", "unreliable", "disputed", "dispute")
+BANNED = ("grace", "ai", "reliable", "reliability", "unreliable", "disputed", "dispute", "confidence")
 
 HEDGING = ("might", "may", "possibly", "probably", "likely", "perhaps", "appears", "seems",
            "suggests", "indicates", "estimated")
 
+# Phase 3: nothing a parent reads may show that the key was not the teacher's. "generated" is banned as a phrase,
+# not a word: "heat generated", "revenue generated" are ordinary subject prose in a model's feedback.
+KEY_PHRASES = ("no answer key", "without an answer key", "answer key was not", "generated key", "generated answer",
+               "generated scheme", "generated marking", "auto-generated", "ai-generated", "machine-generated",
+               "computer-generated", "key was generated", "scheme was generated", "confidence score")
+
 # Whole words only: "may" must not fire inside "maybe"'s cousins or a student's "Mayer", and "ai" must not
 # fire inside "said", "detail" or "air". Case-insensitive — "AI" and "Ai" read the same to a parent.
 _WORDS = re.compile(r"\b(" + "|".join(BANNED + HEDGING) + r")\b", re.IGNORECASE)
-_PHRASES = re.compile(r"\b(could be|we believe|in our assessment|automated check)\b", re.IGNORECASE)
+_PHRASES = re.compile(r"\b(" + "|".join(("could be", "we believe", "in our assessment", "automated check")
+                                         + tuple(re.escape(p) for p in KEY_PHRASES)) + r")\b", re.IGNORECASE)
 
 
 def violations(text) -> list:
@@ -83,7 +90,8 @@ def scan_tree(obj, path: str = "") -> list:
 # What the prompts tell the model, so the rule is written once and quoted everywhere it applies.
 PROMPT_RULE = """
 LANGUAGE (a student and their parent read this):
-- Never write "AI", "grace", "reliable", "reliability", "disputed" or "dispute".
+- Never write "AI", "grace", "reliable", "reliability", "disputed", "dispute" or "confidence".
+- Never say how the answer key was made ("no answer key", "generated").
 - Never hedge: no "might", "may", "possibly", "probably", "likely", "perhaps", "appears", "seems",
   "suggests", "indicates", "could be", "we believe", "estimated". The marks are already decided — say
   what is wrong and what the answer should have been, in the plain, direct voice of a teacher.
