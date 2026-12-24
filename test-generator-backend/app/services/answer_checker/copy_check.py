@@ -10,7 +10,7 @@ import os
 import tempfile
 
 from app.services import smart_assignment_service as svc
-from app.services.answer_checker import preprocess
+from app.services.answer_checker import answer_mapping, preprocess
 
 # Long edge per attempt when the pages don't fit Gemini's inline request budget
 LONG_EDGES = (preprocess.MAX_LONG_EDGE, 1600, 1280)
@@ -63,6 +63,7 @@ def grade_copy(source_paths: list, rubric: dict, strictness: str = "medium") -> 
                 pass
     ordered, old_to_new, sheet_flags = preprocess.finalize_pages(norm, graded_index, result.pop("_page_meta", []))
     preprocess.remap_positions(result, old_to_new)
+    answer_mapping.remap(result.get("mapping"), old_to_new)
     result["sheet_flags"] = sheet_flags
     result.pop("_grade_time_s", None)
     return result, ordered, {**meter.as_dict(), "pages": len(norm), "pages_sent": len(graded_index),

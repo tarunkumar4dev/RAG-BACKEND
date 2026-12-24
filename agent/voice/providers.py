@@ -349,6 +349,7 @@ class Chain:
     def transcribe(self, audio: bytes, mime: str, keyterms: Optional[list[str]] = None) -> ChainResult:
         tried: list[str] = []
         skipped: list[str] = []
+        empty: Optional[Transcript] = None   # first successful-but-empty transcript, kept as the last resort
         for p in self.providers:
             if not self.breaker.allows(p.name):
                 skipped.append(p.name)
@@ -361,7 +362,17 @@ class Chain:
                     self.breaker.fail(p.name)
                 continue
             self.breaker.ok(p.name)
+            if not t.text.strip():
+                # Empty but no error: the provider heard nothing usable. Sarvam frequently returns an empty transcript
+                # on short / accented / noisy Hinglish that Gemini still catches, so we DON'T stop here — we try the
+                # next provider instead of immediately telling the teacher "Dobara boliye". Keep this one so that if
+                # every provider comes back empty (genuine silence) we still return "", not a 503.
+                if empty is None:
+                    empty = t
+                continue
             return ChainResult(transcript=t, tried=tried, skipped=skipped)
+        if empty is not None:
+            return ChainResult(transcript=empty, tried=tried, skipped=skipped)
         raise ProviderDown(tried + skipped)
 
 

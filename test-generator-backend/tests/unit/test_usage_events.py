@@ -152,7 +152,7 @@ PRIOR = {"questions": [{"q_no": "1"}], "total_marks": 5, "build": PRIOR_BUILD}
 
 @pytest.fixture(autouse=True)
 def _fingerprint_without_files(monkeypatch):
-    monkeypatch.setattr(ccr, "rubric_fingerprint", lambda *a: "fp")      # the faked downloads are not real files
+    monkeypatch.setattr(ccr, "paper_fingerprints", lambda *a: ("fp", None))      # the faked downloads are not real files
 
 
 class FakeStoreSimple:

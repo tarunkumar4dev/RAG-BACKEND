@@ -43,11 +43,12 @@ from collections import Counter
 from typing import Callable, Optional
 
 from app.core.log_mask import PIIMaskFilter, mask_name
-from app.routers.copy_checker_router import _compact
+from app.routers.copy_checker_router import _compact, consistency_extras, key_recheck_merge
 from app.routers.smart_assignment_router import DAILY_LIMIT, _storage_path, day_start_ist
 from app.services import smart_assignment_service as svc
 from app.services.answer_checker import (
-    advanced, copy_check, leniency, portal_result, preprocess, reliability, upload_validation, verify,
+    advanced, answer_mapping, copy_check, key_confirm, leniency, name_check, portal_result, preprocess, reliability,
+    result_fingerprint, scheme_cache, upload_validation, verify,
 )
 from app.services.answer_checker.usage_cost import (
     _COUNTERS, _CHECKER_PRICES_USD, INR_PER_USD, _price_inr, add_usage, emit_usage_event, est_cost_inr,
@@ -621,6 +622,8 @@ class JobWorker:
         self.store.rubric_building(session["id"])
         prior = session.get("rubric") or {}
         temps, used_ai = [], False
+        keyed = key_confirm.generator_on()       # Phase 3: checked answers, a pinned + versioned key
+        reused = None
         try:
             if session.get("source") == "test":
                 with self._stage("rubric_test"):
@@ -631,6 +634,8 @@ class JobWorker:
                     if not questions:
                         raise JobError("KEY_MISSING", MSG["TEST_NO_QUESTIONS"], final=True)
                     rubric = svc.rubric_from_test_fast(test, questions)      # no AI call
+                    if keyed:                        # the saved test's answers are the teacher's key
+                        rubric["answers_from"] = "saved_test"
             else:
                 folder = f"{job['teacher_id']}/{session['id']}/"
                 with self._stage("rubric_download"):
@@ -641,22 +646,36 @@ class JobWorker:
                 if not qp:
                     raise JobError("KEY_MISSING", MSG["QP_MISSING"], final=True)
                 total = svc.teacher_total_of(session)
-                fingerprint = svc.rubric_fingerprint(qp, key, total)
+                fingerprint, content_fp = svc.paper_fingerprints(qp, key, total)
+                fps = [f for f in (fingerprint, content_fp) if f]
                 # a session that had a scheme is being REbuilt (the teacher wants a fresh one): never reuse then
-                reused = None if prior else self._reusable_rubric(job["teacher_id"], fingerprint, session["id"])
+                reused = None if prior else self._reusable_rubric(job["teacher_id"], fps, session["id"])
+                if reused is None and not prior:     # the teacher's sessions with this paper may have been deleted
+                    reused = scheme_cache.load(getattr(self, "storage", None), job["teacher_id"], fps)
                 if reused:
                     rubric = {**reused, "reused_from_scheme": True}
                     logger.info(f"[jobs] {self._job_tag} same paper as an earlier check: scheme reused, no AI call")
+                    if keyed and not rubric.get("key_generation") and not key:
+                        used_ai = True               # built before the checks: solved once more, then cached
+                        with self._stage("rubric_keycheck"), svc.call_settings(timeout_s=RUBRIC_CALL_TIMEOUT_S):
+                            with svc.usage_meter() as meter:
+                                try:
+                                    svc.strengthen_key(rubric, qp)
+                                finally:
+                                    self._run_usage = add_usage(self._run_usage, meter.as_dict())
                 else:
                     used_ai = True
                     with self._stage("rubric_gemini"), svc.call_settings(timeout_s=RUBRIC_CALL_TIMEOUT_S):
                         with svc.usage_meter() as meter:
                             try:
                                 rubric = svc.build_rubric(qp, key or None,
-                                                          **({"teacher_total": total} if total else {}))
+                                                          **({"teacher_total": total} if total else {}),
+                                                          **({"strengthen": True} if keyed else {}))
                             finally:
                                 self._run_usage = add_usage(self._run_usage, meter.as_dict())
                 rubric["source_fingerprint"] = fingerprint
+                if content_fp:
+                    rubric["content_fingerprint"] = content_fp
         except JobError:
             raise
         except Exception as e:
@@ -669,6 +688,7 @@ class JobWorker:
             raise                                    # Gemini busy / down / timeout → retried by the queue
         finally:
             _cleanup(temps)
+        solves = rubric.get("_key_solves")
         rubric = {k: v for k, v in rubric.items() if not k.startswith("_") and k != "build"}
         usage = self._usage_with_stages(job)
         if used_ai:
@@ -678,7 +698,20 @@ class JobWorker:
             rubric["build"] = rubric_build_record(usage, prior.get("build"), "job")
         elif prior.get("build"):                     # rebuilt from the saved test / reused: keep earlier builds' cost
             rubric["build"] = prior["build"]
+        key_rows = []
+        if keyed:
+            try:
+                key_rows = key_confirm.pin_build(session, rubric, prior or None, solves,
+                                                 self.store.max_key_version(session["id"]),
+                                                 reused_pin=(reused or {}).get("key_pin"))
+            except Exception as e:       # noqa: BLE001 — the scheme itself is fine; only its history is missing
+                logger.warning(f"[jobs] {self._job_tag} key version not prepared: {type(e).__name__}")
         self.store.save_rubric(session["id"], rubric)
+        if key_rows:                                 # flag off: no rows, and nothing of the store's new API touched
+            key_confirm.insert_rows(self.store.insert_key_version, key_rows)
+        if used_ai and not rubric["fallback_used"]:  # kept per paper for this teacher's next session (primary only)
+            scheme_cache.save(getattr(self, "storage", None), job["teacher_id"],
+                              [rubric.get("source_fingerprint"), rubric.get("content_fingerprint")], rubric)
         self.store.finish(job["id"], True, usage=usage)
         if used_ai:
             self._emit(job, ok=True, usage=usage)
@@ -686,7 +719,7 @@ class JobWorker:
         logger.info(f"[jobs] {self._job_tag} session scheme ready: {rubric.get('total_questions')} questions, "
                     f"{rubric.get('total_marks')} marks; {woken} waiting copies woken")
 
-    def _reusable_rubric(self, teacher_id, fingerprint: str, session_id) -> Optional[dict]:
+    def _reusable_rubric(self, teacher_id, fingerprint, session_id) -> Optional[dict]:
         try:
             r = self.store.reusable_rubric(str(teacher_id), fingerprint, str(session_id))
         except Exception as e:      # a failed lookup only costs one scheme build
@@ -768,7 +801,18 @@ class JobWorker:
                     self._sheet_file(path, folder, f"p{i}_", MSG["PAGE_MISSING"], temps)
             t0 = time.time()
             strictness = session.get("strictness") or "medium"
+            fp = None
+            if answer_mapping.enabled():
+                # Same pages already checked under another student of this teacher → stop, don't grade silently.
+                # (No "reuse the stored result" here: a job for an already-checked copy is always the teacher's
+                # explicit "Check again", which must grade fresh; the comparison is recorded as ai_result.recheck.)
+                fp = result_fingerprint.compute(temps, rubric, strictness)
+                dup = result_fingerprint.find_duplicate(fp, self.store.fingerprinted_sheets(job["teacher_id"], sheet["id"]))
+                if dup and not result_fingerprint.override(sheet):
+                    raise JobError("BAD_FILE", result_fingerprint.duplicate_message(
+                        dup, str(dup.get("session_id")) == str(session["id"])), final=True)
             result, ordered, gusage = self._grade(temps, rubric, strictness)
+            result["_fp"] = fp
             with self._stage("save_pages"):
                 result["norm_pages"] = self._save_pages(job, ordered, "p", 0)
             result["usage"] = gusage
@@ -829,7 +873,11 @@ class JobWorker:
             logger.warning(f"[jobs] {self._job_tag} reliability skipped: {type(e).__name__}")
 
     def _save_direct(self, job, sheet, session, rubric, result, meta, strictness) -> None:
+        keyed = key_confirm.generator_on()
+        if keyed:          # a re-check because the answer key changed: only the changed questions move
+            key_recheck_merge(sheet.get("ai_result"), result, rubric)
         self._second_check(result, rubric, strictness)
+        consistency_extras(result, result.pop("_fp", None), sheet.get("ai_result"), sheet.get("student_name"))
         grade_usage = result.get("usage") or {}
         graded_by = sorted(set(grade_usage.get("models") or []) |
                            ({grade_usage["model"]} if grade_usage.get("model") else set()))
@@ -863,6 +911,9 @@ class JobWorker:
         fields = {"ai_result": compact, "ai_marks": total, "max_marks": max_marks, "needs_review_reasons": reasons,
                   "confidence": confidence, "model_version": model,
                   "review_blocked": portal_result.blocked(reasons, blocking)}
+        if keyed:          # which answer-key version this copy was graded with (stale detection, migration 67)
+            k = key_confirm.stamp_result(compact, rubric)
+            fields["key_version"], fields["scheme_hash"] = k["version"], k["hash"]
         audit = {     # = one check in the teacher's daily count, like the copy-checker route's row
             "teacher_id": job["teacher_id"], "student_name": sheet.get("student_name"),
             "student_class": session.get("class_grade"), "student_roll": sheet.get("roll_no"),

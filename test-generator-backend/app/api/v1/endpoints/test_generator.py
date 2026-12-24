@@ -39,7 +39,8 @@ from app.api.v1.endpoints.chat import _SlidingWindow
 from starlette.concurrency import run_in_threadpool
 from app.services.rag_service import retrieve_context, ChapterContextMissing, chapter_choices
 from app.services.ncert_dedupe import dedupe_ncert_rows
-from app.services import cbse_syllabus, maths_syllabus, ncert_library, pyq_bilingual
+from app.services import cbse_syllabus, maths_syllabus, ncert_library, practice_security, pyq_bilingual
+from app.api.v1.endpoints.practice import is_verified_staff
 from app.services.ncert_options import decode_options, strip_option_labels
 from app.core.auth import AuthUser, optional_user, require_user
 from app.core.database import get_supabase, get_supabase_admin
@@ -2494,14 +2495,17 @@ async def add_manual_question(test_id: str, req: AddManualQuestionRequest, user:
 
 
 @router.post("/quiz/create")
-async def create_quiz(settings_req: QuizSettings):
+async def create_quiz(settings_req: QuizSettings, user: AuthUser = Depends(require_user)):
+    # Derive owner strictly from verified JWT; reject cross-teacher spoofing.
+    if settings_req.teacher_id and str(settings_req.teacher_id).strip() != user.id:
+        raise HTTPException(status_code=403, detail="Cannot create a quiz for another teacher.")
     supabase = get_supabase()
     try:
         quiz_id = str(uuid.uuid4())
         supabase.table("quizzes").insert({
             "id": quiz_id,
             "test_id": settings_req.test_id,
-            "teacher_id": settings_req.teacher_id,
+            "teacher_id": user.id,
             "duration_minutes": settings_req.duration_minutes,
             "max_marks": settings_req.max_marks,
             "passing_marks": settings_req.passing_marks,
@@ -2512,6 +2516,8 @@ async def create_quiz(settings_req: QuizSettings):
             "status": "active",
         }).execute()
         return {"success": True, "quiz_id": quiz_id, "quiz_link": f"/quiz/{quiz_id}"}
+    except HTTPException:
+        raise
     except Exception as e:
         logger.error(f"Quiz create error: {e}")
         raise HTTPException(status_code=500, detail="Quiz creation failed.")
@@ -2560,6 +2566,7 @@ _NCERT_CACHE_CONTROL = "private, no-store"
 
 @router.get("/ncert-questions")
 async def get_ncert_questions(
+    request: Request,
     response: Response,
     subject: str = "Science",
     class_grade: str = "10",
@@ -2577,7 +2584,13 @@ async def get_ncert_questions(
     difficulty: Optional[str] = None,  # easy | medium | hard
     marks: Optional[str] = None,
     sort: Optional[str] = None,        # default | chapter | marks_asc | marks_desc | difficulty_asc | difficulty_desc | year_desc
+    user: Optional[AuthUser] = Depends(optional_user),
 ):
+    staff = await is_verified_staff(request, user)
+    if not staff:
+        # Anti-scraping & answer-protection gate for anonymous or student callers.
+        limit = max(1, min(limit, 25))
+        offset = max(0, min(offset, 500))
     figure = figure if figure in ("missing", "hide") else None
     filters = ncert_library.normalize_filters(source, language, year, difficulty, marks, sort)
     key = "ncertq:" + json.dumps([subject, class_grade, chapter, question_type, section, search, limit, offset, figure]
@@ -2590,24 +2603,44 @@ async def get_ncert_questions(
             api_cache.set(key, data, ttl=600)
     if data.get("ok"):
         response.headers["Cache-Control"] = _NCERT_CACHE_CONTROL
+    if not staff and isinstance(data, dict) and isinstance(data.get("questions"), list):
+        return {
+            **data,
+            "answers_redacted": True,
+            "questions": practice_security.strip_answers_from_library_rows(data["questions"]),
+        }
     return data
 
 
 _NCERT_BY_IDS_MAX = 200  # the builder's paper cap
+_NCERT_STUDENT_BY_IDS_MAX = 25
 
 
 @router.get("/ncert-questions/by-ids")
-async def get_ncert_questions_by_ids(response: Response, ids: str = ""):
+async def get_ncert_questions_by_ids(
+    request: Request,
+    response: Response,
+    ids: str = "",
+    user: Optional[AuthUser] = Depends(optional_user),
+):
     """The builder's saved paper (localStorage keeps ids only): the visible rows among `ids` (comma-separated).
     An id that is missing from the answer was deleted or is now hidden (duplicate / junk)."""
     response.headers["Cache-Control"] = "private, no-store"
-    wanted = list(dict.fromkeys(int(i) for i in ids.split(",") if i.strip().isdigit()))[:_NCERT_BY_IDS_MAX]
+    staff = await is_verified_staff(request, user)
+    cap = _NCERT_BY_IDS_MAX if staff else _NCERT_STUDENT_BY_IDS_MAX
+    wanted = list(dict.fromkeys(int(i) for i in ids.split(",") if i.strip().isdigit()))[:cap]
     if not wanted:
         return {"ok": True, "questions": []}
     try:
         result = get_supabase().table("ncert_questions").select("*")             .in_("id", wanted).or_(_NCERT_VISIBLE_OR).execute()
         questions = result.data or []
         _prepare_ncert_rows(questions)
+        if not staff:
+            return {
+                "ok": True,
+                "answers_redacted": True,
+                "questions": practice_security.strip_answers_from_library_rows(questions),
+            }
         return {"ok": True, "questions": questions}
     except Exception as e:
         logger.error(f"NCERT questions by-ids fetch error: {e}", exc_info=True)

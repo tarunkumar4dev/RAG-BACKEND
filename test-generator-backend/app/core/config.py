@@ -88,6 +88,10 @@ class Settings:
     # With LLM_PROVIDER=deepseek this is the copy checker's primary (vision); CHECKER_GEMINI_MODEL is then only the
     # rescue after DeepSeek fails (CHECKER_GEMINI_RESCUE). Changing it changes the price row usage_cost applies.
     CHECKER_DEEPSEEK_MODEL: str = os.getenv("CHECKER_DEEPSEEK_MODEL", "deepseek-chat")
+    # The copy checker's model PIN — id and thinking mode in ONE place (CHECKER_DEEPSEEK_PIN=on uses it instead of
+    # CHECKER_DEEPSEEK_MODEL). DeepSeek documents no dated snapshot id; "deepseek-flash" is the current name and its
+    # thinking mode defaults to ON, so it is disabled explicitly. See docs/answer-mapping.md §2.0.
+    CHECKER_DEEPSEEK_PIN: dict = {"model": "deepseek-flash", "thinking": "disabled"}
     # Fallbacks: only with CHECKER_ALLOW_FALLBACK=true, tried in order when the primary is gone (404) or
     # overloaded (503) after its own attempts; a copy marked by one is flagged for review (fallback_model).
     # 18 Nov 2026 (aistudio.google.com/docs/deprecations): gemini-3.6-flash is GA with no shutdown date and is
