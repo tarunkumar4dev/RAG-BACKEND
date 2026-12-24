@@ -108,3 +108,21 @@ def test_deploy_file_creates_the_claim_table_and_the_standalone_file_matches():
     alone = (sql / "draft_claims.sql").read_text(encoding="utf-8").replace("\r\n", "\n")
     assert alone.strip() in deploy
     assert deploy.index("agent.draft_claims") < deploy.index("4. VERIFY")
+
+
+def test_purge_old_clears_old_claims_and_keeps_live_ones():
+    """The pg_cron purge: claims hold the full paper JSON, so agent.purge_old() removes them after the retention days."""
+    url = _pg_url()
+    import psycopg
+    sql = Path(__file__).resolve().parents[2] / "agent" / "sql" / "draft_claims.sql"
+    with psycopg.connect(url, autocommit=True) as c:
+        c.execute(sql.read_text(encoding="utf-8"))                      # the purge_old that includes draft_claims
+        c.execute("TRUNCATE agent.draft_claims")
+        old, new = str(uuid.uuid4()), str(uuid.uuid4())
+        for did, age in ((old, 120), (new, 1)):
+            c.execute("INSERT INTO agent.draft_claims (draft_id, user_id, institute_id, session_id, token, status, "
+                      "claimed_at, result) VALUES (%s,'u','i','s','t','done', now() - make_interval(days => %s), '{}')",
+                      (did, age))
+        c.execute("select agent.purge_old(90)")
+        left = {r[0] for r in c.execute("select draft_id from agent.draft_claims").fetchall()}
+    assert left == {new}

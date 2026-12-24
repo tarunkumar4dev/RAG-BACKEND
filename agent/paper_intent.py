@@ -166,6 +166,13 @@ _BLOCK_ALL = _words("""attendance attendence result summary report scorecard per
 _BLOCK_WEAK = _words("""see view check show open display list download delete remove edit share send print what which who
     when why where dekho dekhna dekh dikhao dikha dikhaiye kholo kholna khol batao bata bataiye kya kaun kon kab kyun kahan
     दिखाओ दिखा देखो देखना देख खोलो खोलिए खोल बताओ बताइए बता क्या कौन कब क्यों कहाँ""")
+# a statement or a question ABOUT a test, not an order for one: reminders / schedules block even a make-verb ("set reminder");
+# past, future-statement and "when" markers block the verbless reading ("... wala test kal hai", "paper liya tha").
+_REMIND = _words("reminder remind reminders schedule scheduled schedules calendar रिमाइंडर शेड्यूल")
+_STATEMENT = _words("tha thi hua hui huya liya liye diya diye dia hoga hogi hoga tha था थी हुआ हुई लिया दिया होगा होगी "
+                    "kab कब was were did had")
+_TOMORROW_IS = _words("kal aaj parso कल आज परसों")
+_IS_W = _words("hai hain है हैं")
 _DO_PREV = _words("bana banao de kar karo banado बना दे कर करो")
 
 _SUBJECT_ALIASES = {
@@ -571,6 +578,8 @@ def _is_request(toks: list, keys: list, spans: list, it: PaperIntent) -> bool:
         return False
     if ks & _HOW_W or ks & _BLOCK_ALL:                         # "how to make a test", "how many tests", attendance, results
         return False
+    if ks & _REMIND:
+        return False
     strong, weak, past = bool(ks & _STRONG_VERBS), bool(ks & _WEAK_VERBS), bool(ks & _PAST_VERBS)
     if "like" in ks:                                           # "I would like a paper"; bare "like" is not a request
         weak = weak or any(keys[i - 1] == "vould" for i in range(1, len(keys)) if keys[i] == "like")
@@ -585,7 +594,10 @@ def _is_request(toks: list, keys: list, spans: list, it: PaperIntent) -> bool:
         return True
     if strong or weak or blocked_weak:
         return False
-    # no verb at all ("class 10 maths chapter 3, 20 questions, medium"): enough slots, no look-up / question wording
+    # no verb at all ("class 10 maths chapter 3, 20 questions, medium"): enough slots, no look-up / question wording,
+    # and no statement marker ("... test kal hai", "... paper liya tha", "... test kab hai")
+    if ks & _STATEMENT or any(keys[i] in _TOMORROW_IS and keys[i + 1] in _IS_W for i in range(len(keys) - 1)):
+        return False
     said = sum(x is not None for x in (it.class_grade, it.subject, it.chapter_ref, it.question_count, it.total_marks))
     singular = any(t in _SINGULAR_NOUNS for t in toks)
     return said >= 3 or (said >= 2 and singular)

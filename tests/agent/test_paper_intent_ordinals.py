@@ -181,3 +181,43 @@ def test_count_before_a_question_word_followed_by_paper(text, count):
 def test_one_question_paper_is_one_paper_not_one_question():
     assert p("class 10 maths chapter 3 ek prashn patra banao").question_count is None
     assert p("make a question paper for class 10 maths chapter 3, 20 marks").question_count is None
+
+
+# ---- a statement or a question about a test is not an order for one -------------------------------------------------
+@pytest.mark.parametrize("text", [
+    "class 10 maths chapter 3 ka 20 question wala test kal hai",
+    "class 10 maths chapter 3 ka paper liya tha",
+    "set reminder for chapter 4 test on monday, class 10 maths 20 questions",
+    "class 10 maths chapter 3 test kab hai",
+    "class 10 maths chapter 3 20 questions ka test kab hai",
+    "class 10 science chapter 2 ka 30 question paper hua tha",
+    "class 10 science chapter 2 ka 30 question test aaj hai",
+    "class 10 maths chapter 5 20 questions paper kal hai",
+    "class 10 maths chapter 5 ka test parso hai 20 questions",
+    "remind me about the class 10 maths chapter 3 test, 20 questions",
+    "schedule the class 10 maths chapter 3 20 questions test for friday",
+    "the class 10 maths chapter 3 20 question test was hard",
+    "class 10 maths chapter 3 ka 20 question test diya tha",
+    "कक्षा 10 गणित अध्याय 3 का 20 प्रश्न का टेस्ट कल है",
+    "कक्षा 10 गणित अध्याय 3 का टेस्ट कब है 20 प्रश्न",
+    "कक्षा 10 गणित अध्याय 3 का 20 प्रश्न का पेपर लिया था",
+    "set a reminder for class 10 science chapter 1 test 20 questions",
+])
+def test_statements_and_questions_about_a_test_are_not_requests(text):
+    assert not p(text).is_paper_request, text
+
+
+@pytest.mark.parametrize("text", [
+    "class 10 maths chapter 3 20 questions medium",
+    "class 10 maths chapter 3 20 questions",
+    "class 10 science chapter 2 30 marks test hard",
+    "10th maths chapter 4 25 questions easy",
+    "class 10 maths teesra adhyay 20 questions",
+    "class 10 maths chapter 3 bees sawal medium",
+    "कक्षा 10 गणित अध्याय 3 20 प्रश्न",
+    "दसवीं गणित तीसरा अध्याय बीस प्रश्न मध्यम",
+    "class 10 maths chapter 3 20 question paper",
+    "class 10 science chapter 1 40 marks test",
+])
+def test_terse_requests_without_a_verb_still_count(text):
+    assert p(text).is_paper_request, text
