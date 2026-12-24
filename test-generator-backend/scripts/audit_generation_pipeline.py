@@ -991,11 +991,12 @@ Return ONLY JSON: {{"results":[{{"id":"...","chapter":"...","difficulty":"easy|m
 
 
 def judge_view(q):
+    # long answers (5-mark solutions run 1000-1300 chars) must reach the judge whole: a cut answer is judged wrong
     v = {"id": q["jid"], "class": q["class"], "subject": q["subject"], "format": q["format"], "marks": q.get("marks"),
          "question": (q.get("text") or "")[:1500], "options": q.get("options") or None,
-         "marked_answer": (q.get("correct_answer") or "")[:900], "explanation": (q.get("explanation") or "")[:700]}
+         "marked_answer": (q.get("correct_answer") or "")[:3000], "explanation": (q.get("explanation") or "")[:1500]}
     if q.get("sub_parts"):
-        v["sub_parts"] = [{"label": s.get("label"), "text": (s.get("text") or "")[:300], "answer": (s.get("answer") or "")[:200]}
+        v["sub_parts"] = [{"label": s.get("label"), "text": (s.get("text") or "")[:300], "answer": (s.get("answer") or "")[:600]}
                           for s in q["sub_parts"]][:5]
     if q.get("answer_table"):
         t = q["answer_table"]
