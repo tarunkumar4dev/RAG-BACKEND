@@ -1,0 +1,89 @@
+{
+  "_comment": "Scheme call reply with NO answer key, reconstructed from the 23 Dec 2026 production scheme for the public CBSE Class 12 Macro paper (same questions as tests/unit/test_answer_mapping.py). Q1(a) carries the production error: net factor income TO abroad (70) added instead of subtracted, 9,770 instead of 9,630. No student data.",
+  "questions": [
+    {"q_no": "1", "section": null, "marks": 6, "answer_type": "numerical", "or_group": null, "attempt_count": null,
+     "scheme_source": "estimated", "model_answer": "See sub-parts",
+     "question_text": "From the following data, calculate (a) Net National Product at market price and (b) Gross Domestic Product at factor cost (₹ crore): [CBSE 2018 · Board]",
+     "points": [],
+     "subparts": [
+       {"sub_id": "1a", "text": "Net National Product at market price", "marks": 3, "answer_type": "numerical",
+        "scheme_source": "estimated", "split_basis": "cbse_convention",
+        "model_answer": "NDP_MP = COE (1,800 + 200) + OS (6,000 + 400 + 120 + 80) + MI (1,000) + NIT (100) = 9,700; NNP_MP = NDP_MP + Net factor income from abroad = 9,700 + 70 = ₹9,770 crore.",
+        "points": [
+          {"id": "1a.1", "text": "Formula for NNP at market price", "marks": 1, "split_source": "estimated",
+           "expected": "NNP_MP = NDP_MP + Net factor income from abroad, where NDP_MP = Compensation of employees + Operating surplus + Mixed income + Net indirect taxes"},
+          {"id": "1a.2", "text": "Correct computation of NDP at market price", "marks": 1, "split_source": "estimated",
+           "expected": "Compensation of employees = 1,800 + 200 = 2,000; Operating surplus = 6,000 + 400 + 120 + 80 = 6,600; NDP_MP = 2,000 + 6,600 + 1,000 + 100 = 9,700"},
+          {"id": "1a.3", "text": "Final answer with unit", "marks": 1, "split_source": "estimated",
+           "expected": "NNP_MP = 9,700 + 70 = ₹9,770 crore", "final_value": "₹9,770 crore"}
+        ]},
+       {"sub_id": "1b", "text": "Gross Domestic Product at factor cost", "marks": 3, "answer_type": "numerical",
+        "scheme_source": "estimated", "split_basis": "cbse_convention",
+        "model_answer": "GDP_FC = NDP_MP + Consumption of fixed capital − Net indirect taxes = 9,700 + 50 − 100 = ₹9,650 crore.",
+        "points": [
+          {"id": "1b.1", "text": "Formula for GDP at factor cost", "marks": 1, "split_source": "estimated",
+           "expected": "GDP_FC = NDP_MP + Consumption of fixed capital − Net indirect taxes"},
+          {"id": "1b.2", "text": "Substitution of values", "marks": 1, "split_source": "estimated", "expected": "9,700 + 50 − 100"},
+          {"id": "1b.3", "text": "Final answer with unit", "marks": 1, "split_source": "estimated",
+           "expected": "GDP_FC = ₹9,650 crore", "final_value": "₹9,650 crore"}
+        ]}
+     ]},
+    {"q_no": "2", "section": null, "marks": 2, "answer_type": "short", "or_group": null, "attempt_count": null,
+     "scheme_source": "estimated", "split_basis": "cbse_convention", "subparts": [],
+     "question_text": "State two causes of a deficit in the balance of payments.",
+     "model_answer": "Imports exceed exports; capital outflow exceeds inflow.",
+     "points": [
+       {"id": "2.1", "text": "First cause", "marks": 1, "split_source": "estimated", "expected": "Imports of goods and services exceed exports"},
+       {"id": "2.2", "text": "Second cause", "marks": 1, "split_source": "estimated", "expected": "Outflow of capital exceeds inflow"}
+     ]},
+    {"q_no": "3", "section": null, "marks": 3, "answer_type": "numerical", "or_group": null, "attempt_count": null,
+     "scheme_source": "estimated", "split_basis": "cbse_convention", "subparts": [],
+     "question_text": "Calculate net value added at factor cost (₹ lakh).",
+     "model_answer": "Value of output = 20 + 2 = 22; NVA_FC = 22 − 5 − 1 − 1 = ₹15 lakh.",
+     "points": [
+       {"id": "3.1", "text": "Value of output", "marks": 1, "split_source": "estimated", "expected": "Value of output = Sales + Change in stock = 20 + 2 = 22"},
+       {"id": "3.2", "text": "Formula", "marks": 1, "split_source": "estimated", "expected": "NVA at FC = Value of output − Intermediate consumption − Depreciation − NIT"},
+       {"id": "3.3", "text": "Final answer", "marks": 1, "split_source": "estimated", "expected": "= 22 − 5 − 1 − 1 = ₹15 lakh", "final_value": "₹15 lakh"}
+     ]},
+    {"q_no": "4", "section": null, "marks": 3, "answer_type": "numerical", "or_group": null, "attempt_count": null,
+     "scheme_source": "estimated", "split_basis": "cbse_convention", "subparts": [],
+     "question_text": "From the following data, calculate Net Domestic Product at factor cost (₹ crore): [CBSE 2023 · Board]",
+     "model_answer": "GDP_MP = 2,000 + 1,500 + (1,000 + 300) + (700 − 200) = 5,300; NDP_FC = 5,300 − 250 − 350 = ₹4,700 crore.",
+     "points": [
+       {"id": "4.1", "text": "GDP at market price", "marks": 1, "split_source": "estimated", "expected": "Household consumption + Govt. final consumption + (GFCF + Net addition to stock) + (Exports − Imports) = 2,000 + 1,500 + (1,000 + 300) + (700 − 200) = 5,300"},
+       {"id": "4.2", "text": "Formula for NDP at FC", "marks": 1, "split_source": "estimated", "expected": "NDP at FC = GDP at MP − Depreciation − Net indirect taxes"},
+       {"id": "4.3", "text": "Final answer", "marks": 1, "split_source": "estimated", "expected": "= 5,300 − 250 − 350 = ₹4,700 crore", "final_value": "₹4,700 crore"}
+     ]},
+    {"q_no": "5", "section": null, "marks": 4, "answer_type": "numerical", "or_group": null, "attempt_count": null,
+     "scheme_source": "estimated", "split_basis": "cbse_convention", "subparts": [],
+     "question_text": "The following table gives the output and prices of four goods. Calculate the real GDP and the nominal GDP for the current year.",
+     "model_answer": "Real GDP = 80 + 150 + 70 + 120 = ₹420; Nominal GDP = 100 + 270 + 100 + 180 = ₹650.",
+     "points": [
+       {"id": "5.1", "text": "Real GDP working", "marks": 1, "split_source": "estimated", "expected": "(20×4) + (30×5) + (10×7) + (15×8)"},
+       {"id": "5.2", "text": "Real GDP", "marks": 1, "split_source": "estimated", "expected": "= 80 + 150 + 70 + 120 = ₹420", "final_value": "₹420"},
+       {"id": "5.3", "text": "Nominal GDP working", "marks": 1, "split_source": "estimated", "expected": "(20×5) + (30×9) + (10×10) + (15×12)"},
+       {"id": "5.4", "text": "Nominal GDP", "marks": 1, "split_source": "estimated", "expected": "= 100 + 270 + 100 + 180 = ₹650", "final_value": "₹650"}
+     ]},
+    {"q_no": "7", "section": null, "marks": 4, "answer_type": "numerical", "or_group": null, "attempt_count": null,
+     "scheme_source": "estimated", "split_basis": "cbse_convention", "subparts": [],
+     "question_text": "From the following data, calculate National Income (NNP at factor cost) (₹ crore): [CBSE 2025 · Board]",
+     "model_answer": "GDP_MP = 2,000 + 1,500 + (1,000 + 400) + 700 = 5,600; NNP_FC = 5,600 − 50 − 200 + 100 = ₹5,450 crore.",
+     "points": [
+       {"id": "7.1", "text": "GDP at market price", "marks": 1, "split_source": "estimated", "expected": "PFCE + GFCE + (Gross fixed capital formation + Addition to stock) + Net exports = 2,000 + 1,500 + (1,000 + 400) + 700 = 5,600"},
+       {"id": "7.2", "text": "Formula for national income", "marks": 1, "split_source": "estimated", "expected": "NNP at FC = GDP at MP − Depreciation − Net indirect taxes + NFIA"},
+       {"id": "7.3", "text": "Substitution", "marks": 1, "split_source": "estimated", "expected": "5,600 − 50 − 200 + 100"},
+       {"id": "7.4", "text": "Final answer", "marks": 1, "split_source": "estimated", "expected": "= ₹5,450 crore", "final_value": "₹5,450 crore"}
+     ]},
+    {"q_no": "11", "section": null, "marks": 1, "answer_type": "numerical", "or_group": null, "attempt_count": null,
+     "scheme_source": "estimated", "split_basis": "estimate", "subparts": [],
+     "question_text": "Calculate real GDP.", "model_answer": "840/120 × 100 = ₹700 crore",
+     "points": [{"id": "11.1", "text": "Real GDP", "marks": 1, "split_source": "estimated", "expected": "Real GDP = Nominal GDP / Price index × 100 = 840/120 × 100 = ₹700 crore", "final_value": "₹700 crore"}]},
+    {"q_no": "12", "section": null, "marks": 1, "answer_type": "numerical", "or_group": null, "attempt_count": null,
+     "scheme_source": "estimated", "split_basis": "estimate", "subparts": [],
+     "question_text": "Calculate the price index.", "model_answer": "650/520 × 100 = 125",
+     "points": [{"id": "12.1", "text": "Price index", "marks": 1, "split_source": "estimated", "expected": "Price index = Nominal GDP / Real GDP × 100 = 650/520 × 100 = 125", "final_value": "125"}]}
+  ],
+  "stated_max_marks": 22,
+  "paper_notes": "No answer key provided.",
+  "_usage": {"input": 9200, "output": 5400}
+}

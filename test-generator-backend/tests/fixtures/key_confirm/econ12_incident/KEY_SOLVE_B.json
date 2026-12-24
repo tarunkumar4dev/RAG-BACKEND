@@ -1,0 +1,46 @@
+{
+  "_comment": "Route B (a different route + self-check), synthetic. Q1(a) goes domestic → national at factor cost first, then market price, as the teacher's key does.",
+  "solves": [
+    {"id": "1a", "kind": "numerical", "method": "factor cost first: NDPfc → NNPfc → NNPmp", "unit": "₹ crore",
+     "steps": [
+       {"name": "COE", "expr": "1800 + 200"},
+       {"name": "Profits", "expr": "CT + DIV + UP", "values": {"CT": {"value": "120", "from": "Corporate tax"}, "DIV": {"value": "80", "from": "Dividends"}, "UP": {"value": "400", "from": "Undistributed profits"}}},
+       {"name": "OS", "expr": "RI + Profits", "values": {"RI": {"value": "6000", "from": "Rent and interest"}}},
+       {"name": "NDPfc", "expr": "COE + OS + MI", "values": {"MI": {"value": "1000", "from": "Mixed income of self-employed"}}},
+       {"name": "NNPfc", "expr": "NDPfc - NFIP", "values": {"NFIP": {"value": "70", "from": "Net factor income to abroad (paid out, subtracted)"}}},
+       {"name": "NNPmp", "expr": "NNPfc + NIT", "values": {"NIT": {"value": "100", "from": "Net indirect taxes"}}}
+     ],
+     "final": "NNPmp", "stated_result": "9,630"},
+    {"id": "1b", "kind": "numerical", "method": "from NDP at factor cost", "unit": "₹ crore",
+     "steps": [
+       {"name": "NDPfc", "expr": "(1800 + 200) + (6000 + 120 + 80 + 400) + 1000"},
+       {"name": "GDPfc", "expr": "NDPfc + CFC", "values": {"CFC": {"value": "50", "from": "Consumption of fixed capital"}}}
+     ], "final": "GDPfc", "stated_result": "9,650"},
+    {"id": "2", "kind": "theory", "key_points": ["Value of imports is greater than value of exports", "More capital flows out of the country than flows in"]},
+    {"id": "3", "kind": "numerical", "method": "net value of output first", "unit": "₹ lakh",
+     "steps": [
+       {"name": "NVAmp", "expr": "(20 + 2) - 5 - 1"},
+       {"name": "NVAfc", "expr": "NVAmp - 1"}
+     ], "final": "NVAfc", "stated_result": "15"},
+    {"id": "4", "kind": "numerical", "method": "NDP at market price first", "unit": "₹ crore",
+     "steps": [
+       {"name": "NDPmp", "expr": "(2000 + 1500 + 1000 + 300 + (700 - 200)) - 250"},
+       {"name": "NDPfc", "expr": "NDPmp - 350"}
+     ], "final": "NDPfc", "stated_result": "4,700"},
+    {"id": "5", "kind": "numerical", "method": "good by good", "unit": "₹",
+     "steps": [
+       {"name": "Nominal", "expr": "100 + 270 + 100 + 180"},
+       {"name": "Real", "expr": "80 + 150 + 70 + 120"}
+     ], "finals": ["Nominal", "Real"], "stated_result": "650, 420"},
+    {"id": "7", "kind": "numerical", "method": "NDP at factor cost first", "unit": "₹ crore",
+     "steps": [
+       {"name": "NDPfc", "expr": "(2000 + 1500 + 1400 + 700) - 50 - 200"},
+       {"name": "NNPfc", "expr": "NDPfc + 100"}
+     ], "final": "NNPfc", "stated_result": "5,450"},
+    {"id": "11", "kind": "numerical", "method": "check: real × index / 100 = nominal", "unit": "₹ crore",
+     "steps": [{"name": "Real", "expr": "840 * 100 / 120"}], "final": "Real", "stated_result": "700"},
+    {"id": "12", "kind": "numerical", "method": "ratio of nominal to real", "unit": "",
+     "steps": [{"name": "PI", "expr": "(650 / 520) * 100"}], "final": "PI", "stated_result": "125"}
+  ],
+  "_usage": {"input": 9800, "output": 2300}
+}
