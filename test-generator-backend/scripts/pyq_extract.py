@@ -161,6 +161,49 @@ CHAPTERS = {
 }
 CHAPTERS.update(_load_maths_chapters_from_syllabus())
 
+# Class 10 Science (CBSE 086): the chapters of the rationalised NCERT Class X book (the paper has had only these since
+# 2023-24). Names are copied byte for byte from ncert_questions (read-only query, 17 Dec 2026), except "Carbon and its
+# Compounds": the textbook rows of that chapter are not in the table, so it is a PYQ-only chapter named like the
+# official syllabus (cbse_syllabus._SCIENCE_10). Hints come from the CBSE syllabus topics.
+CHAPTERS[("science", "10")] = {
+    "Chemical Reactions and Equations":
+        "balanced chemical equations, types of reactions (combination, decomposition, displacement, double "
+        "displacement, precipitation), exothermic/endothermic, oxidation and reduction, corrosion and rancidity",
+    "Acids, Bases and Salts":
+        "indicators, pH scale, neutralisation, acid/base reactions with metals and carbonates, sodium hydroxide, "
+        "bleaching powder, baking soda, washing soda, plaster of Paris, water of crystallisation",
+    "Metals and Non-metals":
+        "properties of metals and non-metals, reactivity series, ionic compounds, metallurgy (extraction, refining), "
+        "corrosion and its prevention, alloys",
+    "Carbon and its Compounds":
+        "covalent bonds, versatile nature of carbon, hydrocarbons, homologous series, nomenclature, functional groups, "
+        "combustion/oxidation/addition/substitution, ethanol and ethanoic acid, esterification, soaps and detergents",
+    "Life Processes":
+        "nutrition, respiration, transportation (blood, heart, xylem, phloem), excretion in plants and animals",
+    "Control and Coordination":
+        "tropic movements, plant hormones, nervous system, reflex action, brain, endocrine glands and animal hormones",
+    "How do Organisms Reproduce":
+        "asexual and sexual reproduction, flower, fertilisation, human reproductive system, reproductive health, "
+        "contraception, STDs",
+    "Heredity":
+        "Mendel's experiments, dominant and recessive traits, inheritance, sex determination, DNA",
+    "Light Reflection and Refraction":
+        "mirrors (concave, convex), image formation, mirror formula, magnification, refraction, refractive index, "
+        "lenses, lens formula, power of a lens, ray diagrams",
+    "The Human Eye and Colorful World":
+        "structure of the eye, power of accommodation, defects of vision and correction, prism, dispersion, "
+        "rainbow, atmospheric refraction, scattering, Tyndall effect",
+    "Electricity":
+        "current, potential difference, Ohm's law, resistance and resistivity, series and parallel circuits, heating "
+        "effect, electric power and energy",
+    "Magnetic Effects of Electric Current":
+        "magnetic field and field lines, field of a straight wire/loop/solenoid, force on a conductor, Fleming's "
+        "left-hand rule, electric motor, electromagnetic induction, generator, AC and DC, domestic circuits",
+    "Our Environment":
+        "ecosystem, food chains and webs, trophic levels, 10% law, ozone depletion, biodegradable and "
+        "non-biodegradable waste",
+}
+
 # The subject a chapter is stored under, where a paper spans several subjects (Class 10 Social Science).
 SUBJECT_OF_CHAPTER = {
     ("social science", "10"): {name: hint.split(":", 1)[0]
@@ -257,6 +300,35 @@ MATHEMATICS_RULES = """- Extract exact mathematical expressions cleanly in plain
 - Include every MCQ choice without (A)/(B) prefix in options[]; [] for subjective questions.
 - question_type: mcq (1 mark), short_answer (2 or 3 marks), long_answer (5 marks), case_study (4 marks)."""
 
+SCIENCE_RULES = """- The paper has five sections: A (questions 1-20, 1-mark multiple choice; the last four, 17-20, are
+  assertion-reason), B (21-26, very short answer, 2 marks), C (27-33, short answer, 3 marks), D (34-36, long
+  answer, 5 marks), E (37-39, case-based / source-based, 4 marks each). part = the section letter the question is
+  printed in ("A", "B", "C", "D" or "E").
+- A question printed for Visually Impaired candidates only ("Note: The following question is for the Visually
+  Impaired Candidates only in lieu of Q. No. 25") is its own question: question_number "25(VI)" (or "30(a)(VI)" if it
+  replaces one choice), same part and chapter rules as any other question.
+- Leave OUT a question that cannot be answered without seeing its figure (a circuit, a ray diagram, a graph, a
+  photograph, a labelled diagram to read): its Visually Impaired alternative, if printed, covers it. Keep a
+  question that only asks the student to DRAW or LABEL something, and keep data given as a table or as numbers
+  (write it as a markdown table).
+- Chemical formulae and equations as plain text exactly as in a textbook row: digits written inline (H2O, CO2,
+  Na2CO3), state symbols in brackets (s) (l) (g) (aq), the arrow as →, charges as Ca2+ / Cl-, superscripts as ^
+  (10^6), and the symbols Ω, °, μ as printed. Never use LaTeX.
+- Assertion-reason: the text is "Assertion (A): …" on one line and "Reason (R): …" on the next, and the four
+  standard choices (Both A and R are true and R is the correct explanation of A, …) are the options, in order.
+- Statements to arrange or compare (I., II., III.; Statement I / II; Column I / II as a markdown table) go on
+  their own lines, in en and in hi.
+- A source-based or case-based question (sub-questions like (i), (ii), (iii) with their own marks, one of them
+  sometimes with an internal choice) is ONE question of type case_study: the passage, then each sub-question on
+  its own line with its number and marks. Its marks are the total (4). An internal choice INSIDE a case study stays
+  inside its text as "(iii) (a) … OR (b) …".
+- question_type: mcq (1-mark choice questions, including assertion-reason), short_answer (2 or 3 marks),
+  long_answer (5 marks), case_study.
+- answer: for mcq, the letter of the correct option, a colon, and one short line of working. For every other type,
+  the points a CBSE marking scheme would accept, one point per mark as short lines (the final value with its unit
+  for a numerical; for a case_study the answer to each sub-question). Work it out carefully; if the printed
+  question is ambiguous say so."""
+
 PAPERS = {
     ("accountancy", "12"): {"parts": ["A", "B-I", "B-II"], "ranges": RANGES, "rules": ACCOUNTANCY_RULES},
     ("social science", "10"): {"parts": ["A", "B", "C", "D"],
@@ -266,6 +338,11 @@ PAPERS = {
                                "max_tokens": 16000,
                                "part_subject": {"A": "History", "B": "Geography", "C": "Political Science",
                                                 "D": "Economics"}},
+    ("science", "10"): {"parts": ["A", "B", "C", "D", "E"],
+                        "ranges": [(1, 10), (11, 20), (21, 26), (27, 30), (31, 33), (34, 36), (37, 39)],
+                        "rules": SCIENCE_RULES,
+                        # a bilingual long answer with an internal choice is long: a longer reply is a repetition loop
+                        "max_tokens": 16000},
     ("mathematics", "10"): {"parts": ["A", "B", "C", "D", "E"],
                             "ranges": [(1, 10), (11, 20), (21, 25), (26, 31), (32, 35), (36, 38)],
                             "rules": MATHEMATICS_RULES},
