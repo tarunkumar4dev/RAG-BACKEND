@@ -29,6 +29,7 @@ from typing import Optional, List
 from datetime import datetime, timedelta, timezone
 
 from app.core.database import get_supabase_admin
+from app.services import contest_bundle, contest_session, contest_shuffle
 
 from app.schemas.contest import (
     CreateContestRequest,
@@ -61,9 +62,10 @@ def _generate_short_code(length: int = 8) -> str:
 class ContestNotStarted(Exception):
     """now < contests.scheduled_at: /info and /start answer 403 CONTEST_NOT_STARTED with the start time."""
 
-    def __init__(self, scheduled_at: datetime):
+    def __init__(self, scheduled_at: datetime, extra: Optional[dict] = None):
         super().__init__("This contest has not started yet")
         self.scheduled_at = scheduled_at
+        self.extra = extra or {}        # contest mode: {contest_mode, bundle_version} so the browser can prefetch the bundle
 
 
 def _check_started(row: dict) -> None:
@@ -71,6 +73,20 @@ def _check_started(row: dict) -> None:
     starts = _ts(row.get("scheduled_at"))      # aware UTC (a naive DB text is UTC: timestamptz, UTC session)
     if starts and _now() < starts:
         raise ContestNotStarted(starts)
+
+
+def _check_started_for(db, row: dict) -> None:
+    """_check_started; in contest mode the refusal also carries the bundle version (ciphertext is public before the
+    start, so the browser can download it during the countdown). Nothing else about the questions leaves."""
+    try:
+        _check_started(row)
+    except ContestNotStarted as e:
+        if row.get("contest_mode"):
+            try:
+                e.extra = {"contest_mode": True, "bundle_version": _bundle_version(db, str(row["id"]))}
+            except Exception as err:             # the countdown must still show
+                logger.warning(f"bundle version unavailable before the start: {type(err).__name__}")
+        raise
 
 
 # ── scoring helpers ────────────────────────────────────────
@@ -250,8 +266,22 @@ def create_contest(
         "total_marks": total_marks,
         "status": "active",
     }
+    if request.contest_mode:      # a plain contest sends exactly the columns it always did
+        contest_data.update({
+            "contest_mode": True,
+            "shuffle_questions": request.shuffle_questions,
+            "shuffle_options": request.shuffle_options,
+            "single_device": request.single_device,
+            "face_check": request.face_check,
+        })
 
-    result = db.table("contests").insert(contest_data).execute()
+    try:
+        result = db.table("contests").insert(contest_data).execute()
+    except Exception as e:
+        if request.contest_mode and _is_missing_column(e):
+            raise ContestModeUnavailable("Contest mode is not available yet: the database update for it "
+                                         "(migration 67_contest_mode) has not been applied.") from e
+        raise
 
     if not result.data:
         raise Exception("Failed to insert contest")
@@ -275,6 +305,12 @@ def create_contest(
 
     if questions_to_insert:
         db.table("contest_questions").insert(questions_to_insert).execute()
+
+    if request.contest_mode:      # make the bundle key now, so 3,000 first /start calls do not race to create it
+        try:
+            contest_bundle.get_or_create_key(db, str(contest_id))
+        except Exception as e:
+            logger.warning(f"Contest {contest_id}: bundle key not created yet ({type(e).__name__}); made on first use")
 
     share_link = f"https://a4ai.in/contest/{short_code}"
 
@@ -303,11 +339,12 @@ def get_contest_info(short_code: str) -> Optional[ContestInfoResponse]:
     if not row:
         return None
 
-    _check_started(row)
+    _check_started_for(db, row)
 
     if _expired(row):
         row["status"] = "ended"
 
+    contest_mode = bool(row.get("contest_mode"))
     return ContestInfoResponse(
         contest_id=str(row["id"]),
         title=row["title"],
@@ -323,6 +360,10 @@ def get_contest_info(short_code: str) -> Optional[ContestInfoResponse]:
         allow_back_navigation=row["allow_back_navigation"],
         max_warnings=row["max_warnings"],
         status=row["status"],
+        contest_mode=contest_mode,
+        face_check=contest_mode and bool(row.get("face_check")),
+        single_device=contest_mode and bool(row.get("single_device")),
+        bundle_version=_bundle_version(db, str(row["id"])) if contest_mode else None,
     )
 
 
@@ -373,6 +414,19 @@ class AttemptRunning(Exception):
     """allow-retry on an attempt that is still running."""
 
 
+class SessionReplaced(Exception):
+    """Contest mode, one device per student: the token does not match the attempt's current device (another device took
+    it over, or no token was sent). 409 SESSION_REPLACED."""
+
+
+class LoginRequired(Exception):
+    """Contest mode needs a logged-in student (one attempt per account, one device per attempt): 401 LOGIN_REQUIRED."""
+
+
+class ContestModeUnavailable(Exception):
+    """Contest mode was asked for but the database has no contest-mode columns yet (migration 67 not applied)."""
+
+
 MAX_WITH_TECHNICAL_RETRY = 2
 
 
@@ -420,6 +474,11 @@ _contest_cache: dict = {}           # short_code -> (monotonic, contests row)
 _cache_lock = threading.Lock()      # writers only; a read is one dict.get
 _bump_rpc_missing_until = 0.0       # monotonic: use today's read-modify-write for total_attempts until then
 _count_cols_missing_until = 0.0     # monotonic: leave correct_count / wrong_count / left_count out of _finalize until then
+_mode_cols_missing_until = 0.0      # monotonic: leave the contest-mode columns out of the contests select until then
+_v2_rpc_missing_until = 0.0         # monotonic: contest_save_progress_v2 is missing; check the device in Python until then
+BUNDLE_VERSION_TTL_S = 300
+_key_cache: dict = {}               # contest_id -> bundle key (base64); never changes once created, so no TTL
+_bundle_version_cache: dict = {}    # contest_id -> (monotonic, (questions list it was computed from, version))
 
 
 def _cache_get(cache: dict, key: str, ttl: float):
@@ -453,6 +512,32 @@ _CONTEST_COLS = ("id, teacher_id, title, subject, class_grade, board, short_code
                  "show_explanation, enable_camera, enable_tab_detection, allow_back_navigation, max_warnings, "
                  "max_attempts, scheduled_at, expires_at, total_questions, total_marks, status, total_attempts, "
                  "results_published_at, allow_technical_retry")
+# contest mode (migration 67); until it is applied they are left out of the select and read as false
+_MODE_COLS = ", contest_mode, shuffle_questions, shuffle_options, single_device, face_check"
+
+
+def _select_contest(db, column: str, value: str, logo: bool = False) -> list:
+    """contests rows where column = value. Asks for the contest-mode columns too; a database without migration 67
+    says "column does not exist": then they are left out (and not asked for again for MISSING_RETRY_S)."""
+    global _mode_cols_missing_until
+    tail = ", logo_base64" if logo else ""
+
+    def read(cols):
+        return db.table("contests").select(cols).eq(column, value).execute().data
+    if time.monotonic() >= _mode_cols_missing_until:
+        try:
+            return read(_CONTEST_COLS + _MODE_COLS + tail)
+        except Exception as e:
+            if not _is_missing_column(e):
+                raise
+            _mode_cols_missing_until = time.monotonic() + MISSING_RETRY_S
+            logger.warning("contests contest-mode columns are missing (migration 67 not applied): reading without them")
+    try:
+        return read(_CONTEST_COLS + tail)
+    except Exception as e:
+        if not _is_missing_column(e):
+            raise
+    return db.table("contests").select("*").eq(column, value).execute().data       # some other column is absent
 
 
 def _contest_by_code(db, short_code: str, logo: bool = False) -> Optional[dict]:
@@ -462,13 +547,24 @@ def _contest_by_code(db, short_code: str, logo: bool = False) -> Optional[dict]:
     hit = _cache_get(_contest_cache, key, CONTEST_TTL_S)
     if hit is not None:
         return dict(hit)
-    cols = _CONTEST_COLS + (", logo_base64" if logo else "")
-    try:
-        rows = db.table("contests").select(cols).eq("short_code", short_code).execute().data
-    except Exception as e:
-        if not _is_missing_column(e):
-            raise
-        rows = db.table("contests").select("*").eq("short_code", short_code).execute().data    # a column is absent
+    rows = _select_contest(db, "short_code", short_code, logo)
+    if not rows:
+        return None
+    _cache_put(_contest_cache, key, rows[0], CONTEST_CACHE_MAX)
+    return dict(rows[0])
+
+
+def contest_by_id(contest_id: str) -> Optional[dict]:
+    """The contests row of an id (cached CONTEST_TTL_S), so progress can tell whether the caller must be logged in
+    or is identified by the device token. None for a malformed or unknown id."""
+    if not _is_uuid(contest_id):
+        return None
+    db = get_supabase_admin()
+    key = f"id:{contest_id}"
+    hit = _cache_get(_contest_cache, key, CONTEST_TTL_S)
+    if hit is not None:
+        return dict(hit)
+    rows = _select_contest(db, "id", contest_id)
     if not rows:
         return None
     _cache_put(_contest_cache, key, rows[0], CONTEST_CACHE_MAX)
@@ -541,13 +637,62 @@ def _read_questions(db, contest_id: str) -> list:
     return out
 
 
+# ── contest mode: bundle version / key (both immutable per contest, so cached per instance) ───────────────────
+def _bundle_version(db, contest_id: str) -> str:
+    """Version string of the contest's encrypted bundle (hash of the allow-listed questions)."""
+    questions = _load_questions(db, contest_id)
+    hit = _bundle_version_cache.get(str(contest_id))        # (monotonic, (the questions list it was computed from, version))
+    if hit and hit[1][0] is questions and time.monotonic() - hit[0] < BUNDLE_VERSION_TTL_S:
+        return hit[1][1]
+    version, _ = contest_bundle.build_plaintext(questions)
+    _cache_put(_bundle_version_cache, str(contest_id), (questions, version), QUESTIONS_CACHE_MAX)
+    return version
+
+
+def _bundle_key_b64(db, contest_id: str) -> str:
+    key = _key_cache.get(str(contest_id))
+    if key is None:
+        key = contest_bundle.get_key_b64(db, str(contest_id))
+        with _cache_lock:
+            if len(_key_cache) >= QUESTIONS_CACHE_MAX:
+                _key_cache.pop(next(iter(_key_cache)), None)
+            _key_cache[str(contest_id)] = key
+    return key
+
+
+def get_contest_bundle(short_code: str, version: Optional[str]) -> Optional[dict]:
+    """GET /bundle: the encrypted question bundle {v, alg, iv, ct}. None (404) when the contest is not in contest mode
+    or `version` is not its current bundle version. Ciphertext only: the key leaves through /start after the start."""
+    db = get_supabase_admin()
+    contest = _contest_by_code(db, short_code)
+    if not contest or not contest.get("contest_mode") or not version:
+        return None
+    cid = str(contest["id"])
+    if version != _bundle_version(db, cid):
+        return None
+    hit = contest_bundle._cache.get(cid, version)
+    if hit:                                   # no need to rebuild the plaintext: same questions, same version
+        return {"v": hit[0], "alg": contest_bundle.ALG, "iv": hit[1], "ct": hit[2]}
+    return contest_bundle.get_bundle(db, cid, _load_questions(db, cid))
+
+
 def _answered(answers) -> int:
     return sum(1 for a in answers or [] if isinstance(a, dict)
                and (a.get("selected") or a.get("selectedOption") or a.get("textAnswer")))
 
 
 def _results_pending(contest: dict) -> bool:
-    return contest.get("answer_mode") == "teacher_release" and not contest.get("results_published_at")
+    """Score / answers / board rows are withheld: teacher_release until the teacher publishes; contest mode (whatever
+    the answer mode) until the contest closes (expires_at), unless the teacher published earlier. Without this an early
+    submitter would see the answer key while the rest of the class is still writing."""
+    if contest.get("results_published_at"):
+        return False
+    if contest.get("answer_mode") == "teacher_release":
+        return True
+    if contest.get("contest_mode"):
+        expires = _ts(contest.get("expires_at"))
+        return expires is None or _now() < expires
+    return False
 
 
 def _result_response(attempt: dict, contest: dict, questions: list) -> SubmitContestResponse:
@@ -696,7 +841,8 @@ def _progress_view(attempt: dict) -> dict:
             "warning_count": int(attempt.get("warning_count") or 0), "warning_log": attempt.get("warning_log") or []}
 
 
-def _contest_data(contest: dict, attempt: dict, questions: list, resumed: bool) -> ContestDataResponse:
+def _contest_data(contest: dict, attempt: dict, questions: list, resumed: bool,
+                  extra: Optional[dict] = None) -> ContestDataResponse:
     return ContestDataResponse(
         contest_id=str(contest["id"]),
         attempt_id=str(attempt["id"]),
@@ -729,6 +875,7 @@ def _contest_data(contest: dict, attempt: dict, questions: list, resumed: bool) 
         resumed=resumed,
         progress=_progress_view(attempt) if resumed else None,
         retry_of=str(attempt["retry_of"]) if attempt.get("retry_of") else None,
+        **(extra or {}),
     )
 
 
@@ -827,14 +974,90 @@ def _retry_grant(contest: dict, history: list) -> Optional[str]:
 # START ATTEMPT (student clicks "Start Test")
 # ═══════════════════════════════════════════════════════════
 
+def _unique_violation(e: Exception) -> bool:
+    """Postgres 23505: the one-running-attempt-per-student index (migration 67) refused a second in_progress row."""
+    text = str(e).lower()
+    return str(getattr(e, "code", "")) == "23505" or "23505" in text or "duplicate key" in text
+
+
+def _record_takeover(db, contest: dict, attempt: dict, entry: dict, notes: Optional[list]) -> None:
+    """A second device took the attempt over: store a device_switch proctor event and hand it to the caller (notes) so the
+    route can tell the teacher live. Best effort: the takeover itself is already saved."""
+    try:
+        db.table("contest_proctor_events").insert({
+            "contest_id": str(contest["id"]), "attempt_id": str(attempt["id"]), "type": contest_session.DEVICE_SWITCH,
+            "at": entry["at"], "detail": entry.get("detail"),
+        }).execute()
+    except Exception as e:
+        logger.warning(f"Contest {contest['id']}: device_switch event not stored: {type(e).__name__}")
+    if notes is not None:
+        notes.append({"contest_id": str(contest["id"]), "attempt_id": str(attempt["id"]),
+                      "student_name": attempt.get("student_name") or "",
+                      "events": [{"type": contest_session.DEVICE_SWITCH, "at": entry["at"]}]})
+
+
+def _issue_session(db, contest: dict, attempt: dict, request, notes: Optional[list]) -> str:
+    """Contest mode: the device token for a /start of an attempt that already exists. A browser that sends the token it
+    holds (a refresh) keeps it. Otherwise this device takes the attempt: a new token replaces the stored hash, and in a
+    single_device contest that is logged (device_switches + 1, a warning_log entry, warning_count + 1, a device_switch
+    proctor event, a live alert) while the old device's token stops working."""
+    presented = getattr(request, "session_token", None)
+    if presented and contest_session.verify(presented, attempt.get("device_session_hash")):
+        return presented
+    token, token_hash, takeover = contest_session.on_start(attempt)
+    now = _now()
+    fields = {"device_session_hash": token_hash, "device_session_at": now.isoformat()}
+    entry = None
+    if takeover and contest.get("single_device"):
+        entry = contest_session.warning_entry_for_takeover(now)
+        fields.update(device_switches=int(attempt.get("device_switches") or 0) + 1,
+                      warning_count=int(attempt.get("warning_count") or 0) + 1,
+                      warning_log=list(attempt.get("warning_log") or []) + [entry])
+    db.table("contest_attempts").update(fields).eq("id", attempt["id"]).eq("status", "in_progress").execute()
+    attempt.update(fields)                      # the response carries the new warning
+    if entry is not None:
+        _record_takeover(db, contest, attempt, entry, notes)
+    return token
+
+
+def _start_response(db, contest: dict, attempt: dict, questions: list, resumed: bool, request,
+                    notes: Optional[list], token: Optional[str] = None) -> ContestDataResponse:
+    """The /start body. A plain contest: exactly what it always was. Contest mode: + the attempt's question / option
+    order, the device token, and, once the server clock has passed scheduled_at AND the browser holds the current bundle
+    (bundle_version), the key to open it (then `questions` is empty: the browser reads them from the bundle). A browser
+    without the bundle gets the questions in the clear, which is allowed here: this student has started."""
+    if not contest.get("contest_mode"):
+        return _contest_data(contest, attempt, questions, resumed)
+    if token is None:
+        token = _issue_session(db, contest, attempt, request, notes)
+    cid = str(contest["id"])
+    order = contest_shuffle.order_for(cid, attempt["id"], questions, bool(contest.get("shuffle_questions")),
+                                     bool(contest.get("shuffle_options")))
+    key = None
+    wanted = getattr(request, "bundle_version", None)
+    starts = _ts(contest.get("scheduled_at"))
+    if wanted and starts and _now() >= starts:
+        try:
+            if wanted == _bundle_version(db, cid):
+                key = _bundle_key_b64(db, cid)
+        except Exception as e:
+            logger.warning(f"Contest {cid}: bundle key unavailable, sending the questions instead: {type(e).__name__}")
+    return _contest_data(contest, attempt, [] if key else questions, resumed, extra={
+        "question_order": order["question_order"], "option_order": order["option_order"], "bundle_key": key,
+        "session_token": token, "save_every_s": 30, "contest_mode": True, "face_check": bool(contest.get("face_check")),
+    })
+
+
 def start_attempt(
     short_code: str,
     request: StartAttemptRequest,
     student_id: Optional[str] = None,
     resume_attempt_id: Optional[str] = None,
+    notes: Optional[list] = None,
 ) -> Optional[ContestDataResponse]:
     """Start an attempt, or resume the caller's unsubmitted one (same attempt_id + saved progress).
-    Caller = resume_attempt_id (X-Attempt-Id of an earlier /start, newer clients) or the logged-in student."""
+    Caller = resume_attempt_id (X-Attempt-Id of an earlier /start, newer clients) or the logged-in student.
+    notes: a list the route passes in; a device takeover appends {contest_id, attempt_id, student_name, events} to it."""
 
     db = get_supabase_admin()
 
@@ -842,9 +1065,11 @@ def start_attempt(
     if not contest or contest.get("status") != "active":
         return None
 
-    _check_started(contest)
+    _check_started_for(db, contest)
     if _expired(contest):
         raise ContestExpired()
+    if contest.get("contest_mode") and not student_id:
+        raise LoginRequired()
     sweep_stale(db, contest)
 
     mine = None
@@ -870,7 +1095,8 @@ def start_attempt(
                         if v and not mine.get(k)}
                 if fill:
                     db.table("contest_attempts").update(fill).eq("id", mine["id"]).execute()
-            return _contest_data(contest, mine, questions, resumed=True)
+                    mine = {**mine, **fill}
+            return _start_response(db, contest, mine, questions, True, request, notes)
         _finalize_from_progress(db, mine, contest, questions, "auto_timeout")
         mine = {**mine, "status": "auto_submitted", "submitted_via": "auto_timeout"}
 
@@ -905,8 +1131,25 @@ def start_attempt(
     }
     if retry_of:
         attempt_data["retry_of"] = retry_of
+    token = None
+    if contest.get("contest_mode"):         # the first device holds the attempt from its first moment
+        token, token_hash, _ = contest_session.on_start(None)
+        attempt_data.update(device_session_hash=token_hash, device_session_at=_now().isoformat())
 
-    attempt_result = db.table("contest_attempts").insert(attempt_data).execute()
+    try:
+        attempt_result = db.table("contest_attempts").insert(attempt_data).execute()
+    except Exception as e:
+        # a parallel /start of the same student won the unique index (one running attempt per student): use theirs
+        if not (student_id and _unique_violation(e)):
+            raise
+        rows = db.table("contest_attempts").select("*").eq("contest_id", contest["id"]) \
+            .eq("student_id", student_id).eq("status", "in_progress").execute().data
+        if not rows:
+            raise
+        logger.info(f"Contest {contest['id']}: parallel start by one student, resuming their attempt")
+        winner = max(rows, key=lambda r: str(r.get("started_at") or ""))
+        return _start_response(db, contest, winner, questions or _load_questions(db, contest["id"]), True,
+                               request, notes)
 
     if not attempt_result.data:
         raise Exception("Failed to create attempt")
@@ -919,20 +1162,31 @@ def start_attempt(
 
     _bump_attempts(db, contest["id"])
 
-    return _contest_data(contest, attempt, questions, resumed=False)
+    return _start_response(db, contest, attempt, questions, False, request, notes, token=token)
 
 
 # ═══════════════════════════════════════════════════════════
 # SUBMIT ATTEMPT
 # ═══════════════════════════════════════════════════════════
 
+def _device_matches(contest: dict, attempt: dict, token: Optional[str]) -> bool:
+    """False when this is a single_device contest-mode attempt held by another device (or the caller sent no token).
+    Same rule as the contest_save_progress_v2 SQL: an attempt without a device hash accepts anyone."""
+    if not (contest.get("contest_mode") and contest.get("single_device")) or not attempt.get("device_session_hash"):
+        return True
+    return contest_session.verify(token, attempt["device_session_hash"])
+
+
 def submit_attempt(
     contest_id: str,
     attempt_id: str,
     request: SubmitContestRequest,
+    session_token: Optional[str] = None,
 ) -> SubmitContestResponse:
     """Grade and store once; a repeated submit returns the stored result. Late (after deadline + grace) is still
-    graded from the request and marked late. time_taken is measured by the server."""
+    graded from the request and marked late. time_taken is measured by the server. In a single_device contest-mode
+    contest the device token must be the attempt's current one (SessionReplaced otherwise); session_token is the
+    route's value, falling back to the request body's."""
 
     db = get_supabase_admin()
     if not _is_uuid(attempt_id) or not _is_uuid(contest_id):
@@ -957,6 +1211,9 @@ def submit_attempt(
     if attempt["status"] != "in_progress":
         return _result_response(attempt, contest, questions)       # idempotent: same stored result
 
+    if not _device_matches(contest, attempt, session_token or getattr(request, "session_token", None)):
+        raise SessionReplaced()
+
     stored_log = attempt.get("warning_log") or []
     names = {}                       # SubmitContestRequest always had student_name / email; they were dropped
     if not clean_name(attempt.get("student_name")) and clean_name(request.student_name):
@@ -977,20 +1234,43 @@ def submit_attempt(
 # SAVE PROGRESS (every ~15 s per student)
 # ═══════════════════════════════════════════════════════════
 
-def save_progress(contest_id: str, attempt_id: str, request: ProgressRequest, user_id: Optional[str] = None) -> dict:
-    """One RPC in the normal case. Raises ValueError (not found), AttemptForbidden, AlreadySubmitted.
-    Returns {"saved", "finalized", ...}; finalized=True also carries the submit response fields."""
+def _save_progress_rpc(db, contest: Optional[dict], params: dict, session_token: Optional[str]) -> dict:
+    """contest_save_progress (v1), or v2 for a single_device contest-mode contest: v2 also answers 'session_replaced'
+    when the token is not this attempt's device. Until migration 67's v2 exists the device is checked here, then v1."""
+    global _v2_rpc_missing_until
+    if contest and contest.get("contest_mode") and contest.get("single_device"):
+        if time.monotonic() >= _v2_rpc_missing_until:
+            try:
+                return db.rpc("contest_save_progress_v2", {**params, "p_session": session_token}).execute().data or {}
+            except Exception as e:
+                if not _is_missing_function(e):
+                    raise
+                _v2_rpc_missing_until = time.monotonic() + MISSING_RETRY_S
+                logger.warning("contest_save_progress_v2 is missing: checking the device in Python, then the v1 RPC")
+        rows = db.table("contest_attempts").select("device_session_hash").eq("id", params["p_attempt_id"]).execute().data
+        if rows and not _device_matches(contest, rows[0], session_token):
+            return {"ok": False, "reason": "session_replaced"}
+    return db.rpc("contest_save_progress", params).execute().data or {}
+
+
+def save_progress(contest_id: str, attempt_id: str, request: ProgressRequest, user_id: Optional[str] = None,
+                  session_token: Optional[str] = None, contest: Optional[dict] = None) -> dict:
+    """One RPC in the normal case. Raises ValueError (not found), AttemptForbidden, AlreadySubmitted, SessionReplaced.
+    Returns {"saved", "finalized", ...}; finalized=True also carries the submit response fields.
+    Contest mode (`contest` = the row from contest_by_id): the device token authenticates the save, user_id is None."""
     if not _is_uuid(attempt_id) or not _is_uuid(contest_id):
         raise ValueError("Attempt not found")
     db = get_supabase_admin()
-    r = db.rpc("contest_save_progress", {
+    r = _save_progress_rpc(db, contest, {
         "p_contest_id": contest_id, "p_attempt_id": attempt_id, "p_user_id": user_id,
         "p_progress": {"answers": request.answers, "current_index": request.current_index},
         "p_warning_count": request.warning_count, "p_warning_log": request.warning_log,
-    }).execute().data or {}
+    }, session_token or getattr(request, "session_token", None))
     reason = r.get("reason")
     if reason == "not_found":
         raise ValueError("Attempt not found")
+    if reason == "session_replaced":
+        raise SessionReplaced()
     if reason == "forbidden":
         raise AttemptForbidden()
     if reason == "submitted":

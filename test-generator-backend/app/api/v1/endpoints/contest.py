@@ -4,6 +4,7 @@
 #
 # POST   /api/v1/contests              → Create contest (teacher)
 # GET    /api/v1/contests/:code/info   → Get contest info (student landing)
+# GET    /api/v1/contests/:code/bundle → Encrypted question bundle (contest mode; ciphertext only)
 # POST   /api/v1/contests/:code/start  → Start attempt (student)
 # POST   /api/v1/contests/:id/submit   → Submit answers (student)
 # PUT    /api/v1/contests/:id/attempts/:attempt_id/progress → Save progress (student, every ~15 s)
@@ -17,8 +18,9 @@
 import logging
 from datetime import timezone
 from typing import Optional
-from fastapi import APIRouter, HTTPException, Depends, Request
+from fastapi import APIRouter, BackgroundTasks, HTTPException, Depends, Request
 from fastapi.responses import JSONResponse
+from starlette.concurrency import run_in_threadpool
 
 from app.schemas.contest import (
     CreateContestRequest,
@@ -31,7 +33,7 @@ from app.schemas.contest import (
     ProgressRequest,
     ContestLeaderboardResponse,
 )
-from app.services import contest_service
+from app.services import contest_proctor, contest_service
 
 # If you have auth dependency, import it:
 # from app.core.auth import get_current_user_id
@@ -56,6 +58,20 @@ def _not_started(e: contest_service.ContestNotStarted) -> JSONResponse:
         "detail": "This contest has not started yet.",
         # count down against the server clock, not the phone's (a fast phone clock looked like a late opening)
         "server_now": contest_service._now().astimezone(timezone.utc).isoformat(),
+        **e.extra,                              # contest mode: {contest_mode, bundle_version} for the early download
+    })
+
+
+def _session_replaced() -> JSONResponse:
+    """409 for a device whose attempt another device took over (contest mode, one device per student)."""
+    return JSONResponse(status_code=409, content={
+        "code": "SESSION_REPLACED", "detail": "This attempt is open on another device.",
+    })
+
+
+def _login_required() -> JSONResponse:
+    return JSONResponse(status_code=401, content={
+        "code": "LOGIN_REQUIRED", "detail": "Please log in to join this contest.",
     })
 
 
@@ -112,7 +128,8 @@ async def create_contest(
         if not body.questions or len(body.questions) == 0:
             raise HTTPException(status_code=400, detail="At least 1 question is required")
 
-        result = contest_service.create_contest(
+        result = await run_in_threadpool(
+            contest_service.create_contest,
             request=body,
             teacher_id=teacher_id,
         )
@@ -122,6 +139,8 @@ async def create_contest(
 
     except HTTPException:
         raise
+    except contest_service.ContestModeUnavailable as e:
+        return JSONResponse(status_code=503, content={"code": "CONTEST_MODE_UNAVAILABLE", "detail": str(e)})
     except Exception as e:
         logger.error(f"Create contest error: {e}")
         raise HTTPException(status_code=500, detail=f"Failed to create contest: {str(e)}")
@@ -138,7 +157,7 @@ async def get_contest_info(short_code: str):
     No authentication required.
     """
     try:
-        info = contest_service.get_contest_info(short_code)
+        info = await run_in_threadpool(contest_service.get_contest_info, short_code)
         if not info:
             raise HTTPException(status_code=404, detail="Contest not found")
 
@@ -160,6 +179,28 @@ async def get_contest_info(short_code: str):
 
 
 # ═══════════════════════════════════════════════════════════
+# GET /contests/:code/bundle?v= — Encrypted question bundle (contest mode)
+# ═══════════════════════════════════════════════════════════
+
+BUNDLE_CACHE_CONTROL = "public, s-maxage=86400, immutable"
+
+
+@router.get("/{short_code}/bundle")
+async def get_contest_bundle(short_code: str, v: Optional[str] = None):
+    """{v, alg: "AES-256-GCM", iv, ct} (ct has the GCM tag appended). Ciphertext only, no login, allowed before the
+    start time: the key comes from /start after it. The same bytes for everyone, so a CDN / browser may keep them for a
+    day; 404 (never cached) when the contest is not in contest mode or `v` is not its current version."""
+    try:
+        bundle = await run_in_threadpool(contest_service.get_contest_bundle, short_code, v)
+    except Exception as e:
+        logger.error(f"Contest bundle error: {type(e).__name__}")
+        raise HTTPException(status_code=500, detail="Failed to load the question bundle")
+    if bundle is None:
+        raise HTTPException(status_code=404, detail="Bundle not found")
+    return JSONResponse(content=bundle, headers={"Cache-Control": BUNDLE_CACHE_CONTROL})
+
+
+# ═══════════════════════════════════════════════════════════
 # POST /contests/:code/start — Start an attempt
 # ═══════════════════════════════════════════════════════════
 
@@ -168,30 +209,42 @@ async def start_contest_attempt(
     short_code: str,
     body: StartAttemptRequest,
     request: Request,
+    background: BackgroundTasks,
 ):
     """
     Student starts a contest attempt.
     Creates attempt record and returns questions (without answers).
     Resumes the caller's unsubmitted attempt instead (X-Attempt-Id of an earlier start, or the logged-in
     student's own): same attempt_id, resumed=true, saved progress, deadline_at / server_now.
+    Contest mode (login required): also the attempt's question / option order, the device token, and the bundle key
+    once the start time has passed (body.bundle_version = the version the browser downloaded); a second device's /start
+    takes the attempt over and the first device's token stops working.
     """
     try:
         student_id = await get_optional_user_id(request)
+        notes: list = []
 
-        result = contest_service.start_attempt(
+        result = await run_in_threadpool(
+            contest_service.start_attempt,
             short_code=short_code,
             request=body,
             student_id=student_id,
             resume_attempt_id=request.headers.get("X-Attempt-Id"),
+            notes=notes,
         )
 
         if not result:
             raise HTTPException(status_code=404, detail="Contest not found or not active")
 
+        for n in notes:                          # a device takeover: tell the teacher's live panel
+            background.add_task(contest_proctor.broadcast_alerts, n["contest_id"], n["attempt_id"],
+                                n["student_name"], n["events"])
         return result
 
     except contest_service.ContestNotStarted as e:
         return _not_started(e)
+    except contest_service.LoginRequired:
+        return _login_required()
     except contest_service.ContestExpired:
         raise HTTPException(status_code=410, detail="This contest has ended")
     except contest_service.AlreadySubmitted as e:
@@ -228,14 +281,18 @@ async def submit_contest(
                 detail="X-Attempt-Id header is required"
             )
 
-        result = contest_service.submit_attempt(
+        result = await run_in_threadpool(
+            contest_service.submit_attempt,
             contest_id=contest_id,
             attempt_id=attempt_id,
             request=body,
+            session_token=body.session_token,
         )
 
         return result
 
+    except contest_service.SessionReplaced:
+        return _session_replaced()
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
     except HTTPException:
@@ -267,8 +324,17 @@ async def save_attempt_progress(
     if header != attempt_id:
         raise HTTPException(status_code=403, detail="This is not your attempt")
     try:
-        user_id = await get_optional_user_id(request)
-        return contest_service.save_progress(contest_id, attempt_id, body, user_id)
+        try:
+            contest = await run_in_threadpool(contest_service.contest_by_id, contest_id)
+        except Exception as e:                  # not knowing the mode must not stop a save: treat as a plain contest
+            logger.warning(f"Progress: contest lookup failed ({type(e).__name__})")
+            contest = None
+        # contest mode: the device token authenticates the save (no login check, so no auth round trip per save)
+        user_id = None if contest and contest.get("contest_mode") else await get_optional_user_id(request)
+        return await run_in_threadpool(contest_service.save_progress, contest_id, attempt_id, body, user_id,
+                                       body.session_token, contest)
+    except contest_service.SessionReplaced:
+        return _session_replaced()
     except contest_service.AlreadySubmitted as e:
         return _already_submitted(e)
     except contest_service.AttemptForbidden:
@@ -291,7 +357,7 @@ NOT_TEACHER = "Only the teacher who created this contest can do this"
 async def list_contest_attempts(contest_id: str, request: Request):
     teacher_id = await get_required_user_id(request)
     try:
-        result = contest_service.list_attempts(contest_id, teacher_id)
+        result = await run_in_threadpool(contest_service.list_attempts, contest_id, teacher_id)
     except contest_service.NotTeacher:
         raise HTTPException(status_code=403, detail=NOT_TEACHER)
     if result is None:
@@ -303,7 +369,7 @@ async def list_contest_attempts(contest_id: str, request: Request):
 async def allow_attempt_retry(contest_id: str, attempt_id: str, request: Request):
     teacher_id = await get_required_user_id(request)
     try:
-        result = contest_service.allow_retry(contest_id, attempt_id, teacher_id)
+        result = await run_in_threadpool(contest_service.allow_retry, contest_id, attempt_id, teacher_id)
     except contest_service.NotTeacher:
         raise HTTPException(status_code=403, detail=NOT_TEACHER)
     except contest_service.AttemptRunning:
@@ -320,7 +386,7 @@ async def allow_attempt_retry(contest_id: str, attempt_id: str, request: Request
 async def publish_contest_results(contest_id: str, request: Request):
     teacher_id = await get_required_user_id(request)
     try:
-        result = contest_service.publish_results(contest_id, teacher_id)
+        result = await run_in_threadpool(contest_service.publish_results, contest_id, teacher_id)
     except contest_service.NotTeacher:
         raise HTTPException(status_code=403, detail=NOT_TEACHER)
     if result is None:
@@ -345,7 +411,8 @@ async def get_contest_leaderboard(
     try:
         viewer_id = await get_optional_user_id(request)
 
-        result = contest_service.get_leaderboard(
+        result = await run_in_threadpool(
+            contest_service.get_leaderboard,
             contest_id=contest_id,
             viewer_id=viewer_id,
             attempt_id=request.headers.get("X-Attempt-Id"),
@@ -373,7 +440,7 @@ async def list_my_contests(request: Request):
     try:
         teacher_id = await get_required_user_id(request)
 
-        contests = contest_service.list_teacher_contests(teacher_id)
+        contests = await run_in_threadpool(contest_service.list_teacher_contests, teacher_id)
         return {"contests": contests}
 
     except HTTPException:

@@ -75,6 +75,12 @@ def test_contest_board_cache_is_per_contest(monkeypatch):
         def eq(self, _col, val):
             return Q(val)
 
+        def order(self, *_a, **_k):          # the board pages its select: .order() then .range()
+            return self
+
+        def range(self, _lo, _hi):
+            return self
+
         def execute(self):
             loaded.append(self.cid)
             return SimpleNamespace(data=[{"id": f"att-{self.cid}", "student_id": f"stu-{self.cid}",

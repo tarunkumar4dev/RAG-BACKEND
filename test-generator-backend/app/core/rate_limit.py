@@ -5,6 +5,8 @@ Key  = route TEMPLATE (e.g. /api/v1/copy-checker/sheets/{sheet_id}/check, never 
        ids gave every id its own bucket, i.e. no limit at all)
      + WHO, first match wins (school WiFi = one IP for a whole class, so a student or teacher identity always
        beats the IP):
+         0. the contest events route (students have no login there): the attempt id from the PATH, whatever else
+            is sent, so 2-3k students behind one school NAT each get their own bucket
          1. the user id of a bearer JWT
          2. the X-Attempt-Id header (students without a login: contest / community-quiz attempt) — these
             requests ALSO count against a per-IP ceiling (ATTEMPT_IP_CEILING) so made-up ids can't flood
@@ -19,6 +21,7 @@ checker quota, generator plan quota — live in the database).
 import base64
 import json
 import re
+from contextvars import ContextVar
 from functools import lru_cache, partial
 from typing import Optional
 
@@ -127,9 +130,18 @@ ATTEMPT_IP_CEILING = 3000
 UNMATCHED = "<unmatched>"
 _SUB_RE = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
 
+# Contest proctor events: students report them with the device token in the body (no login, no X-Attempt-Id), so the only
+# identity in the request is the attempt id in the path. The middleware hands `checks` a route template, not the path;
+# route_template (called by the middleware just before checks, in the same task) leaves the path here.
+EVENTS_TEMPLATE = "/api/v1/contests/{contest_id}/attempts/{attempt_id}/events"
+EVENTS_PATH_RE = re.compile(r"^/api/v1/contests/[^/]+/attempts/([A-Za-z0-9_-]{1,64})/events/?$")
+EVENTS_IP_CEILING = 60000       # all events routes from one IP per minute: a whole school at once fits, made-up ids don't
+_current_path: ContextVar[str] = ContextVar("rate_limit_path", default="")
+
 
 def route_template(app, method: str, path: str) -> str:
     """The matched route's path template, or UNMATCHED (404s share one bucket per client). Cached per app."""
+    _current_path.set(path)
     cache = getattr(app.state, "route_template_cache", None)
     if cache is None:
         cache = app.state.route_template_cache = lru_cache(maxsize=4096)(partial(_match, app))
@@ -195,9 +207,16 @@ def bucket_key(method: str, template: str, authorization: Optional[str], client_
 
 
 def checks(method: str, template: str, authorization: Optional[str], client_ip: str,
-           attempt_header: Optional[str], default: int) -> list:
+           attempt_header: Optional[str], default: int, path: Optional[str] = None) -> list:
     """(bucket key, limit) pairs a request must pass: its identity bucket, plus the per-IP ceiling for
-    attempt-keyed requests."""
+    attempt-keyed requests. The contest events route is counted per attempt id from its path (path, else the one
+    route_template saw last), with a high per-IP ceiling instead of the IP bucket."""
+    if template == EVENTS_TEMPLATE:
+        m = EVENTS_PATH_RE.match(path if path is not None else _current_path.get())
+        if m:
+            who = f"att:{m.group(1)}"
+            return [(f"{who}|{method} {template}", limit_for(method, template, default, who)),
+                    (f"attip:{client_ip}|{method} {template}", EVENTS_IP_CEILING)]
     who = identity(authorization, attempt_header, client_ip)
     out = [(f"{who}|{method} {template}", limit_for(method, template, default, who))]
     if who.startswith("att:"):
