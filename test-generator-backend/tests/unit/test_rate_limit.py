@@ -152,10 +152,7 @@ def test_every_configured_limit_is_a_real_route():
     """A typo in ROUTE_LIMITS would silently fall back to the default limit."""
     from app.main import app as real_app
     real = {f"{m} {r.path}" for r in real_app.router.routes if isinstance(r, APIRoute) for m in r.methods}
-    future = {"GET /r/{token}",                # G6 share page
-              "GET /api/v1/contests/{short_code}/bundle",                        # contest scale routes, built later
-              "POST /api/v1/contests/{contest_id}/attempts/{attempt_id}/events",
-              "GET /api/v1/contests/{contest_id}/proctor"}
+    future = {"GET /r/{token}"}                # G6 share page; the contest routes (bundle, events, proctor) are live now
     missing = (set(rl.ROUTE_LIMITS) | set(rl.IP_FALLBACK_LIMITS)) - real - future
     assert not missing, missing
 
