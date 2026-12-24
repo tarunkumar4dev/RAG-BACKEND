@@ -729,11 +729,11 @@
    "marks": 2,
    "difficulty": "medium",
    "en": {
-    "text": "If $p$ and $q$ are zeroes of the polynomial $p(y) = 21y^2 - y - 2$, then find the value of $(1 - p) \times (1 - q)$.",
+    "text": "If $p$ and $q$ are zeroes of the polynomial $p(y) = 21y^2 - y - 2$, then find the value of $(1 - p) \\times (1 - q)$.",
     "options": []
    },
    "hi": {
-    "text": "यदि $p$ तथा $q$, बहुपद $p(y) = 21y^2 - y - 2$ के शून्यक हैं, तो $(1 - p) \times (1 - q)$ का मान ज्ञात कीजिए ।",
+    "text": "यदि $p$ तथा $q$, बहुपद $p(y) = 21y^2 - y - 2$ के शून्यक हैं, तो $(1 - p) \\times (1 - q)$ का मान ज्ञात कीजिए ।",
     "options": []
    },
    "answer": "Sum of zeroes $p + q = \\frac{1}{21}$, Product of zeroes $pq = -\\frac{2}{21}$. $(1 - p)(1 - q) = 1 - (p + q) + pq = 1 - \\frac{1}{21} - \\frac{2}{21} = \\frac{18}{21} = \\frac{6}{7}$.",

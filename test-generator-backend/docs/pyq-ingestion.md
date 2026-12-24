@@ -11,6 +11,19 @@ hand: 30/1/2 Q6 and 30/1/3 Q6 (D → C), 30/2/2 Q27 (re-copied from the PDF), 30
 ($2\cdot32\overline{6}$), 30/6/1 Q36(iii)(a) (region I is a segment, not a sector). 30/5/x, 30/6/2 and 30/6/3 were typed
 from the page images. Only change from the print: 30/5/1 Q12 Hindi is just the formula and "=", written as "… का मान है :".
 
+**Class 10 Mathematics Basic, CBSE 2025**: 15 papers = sets 1, 2, 3, 5, 6 (430/1/1 … 430/6/3), all 44 entries /
+80 marks → 338 new questions (684 with Standard, 1,368 rows; 126 questions with a figure), loaded 24 Dec 2026. Same
+skips as Standard (set 4, 30(B)). Answer keys corrected by hand: 430/1/1 Q13 (B → C), 430/6/1 Q23(i) (3/4),
+430/5/1 Q37(i) and 430/5/2 Q38(i) (15°), 430/3/2 Q23 (labels). Typed from the page images: 430/6/2 (shared questions
+copied from 6/1, the 11 others typed), 430/6/3 Q31–38, 430/5/3 (shared from 5/1, 12 typed), 430/3/3 Q30–32, 34–36, 38.
+Hindi that is only a formula, written as "… का मान है :" / "… का मान :": 430/2/2 Q5, 430/2/3 Q16, 430/5/1 Q1,
+430/5/2 Q3. Figures of 3/3, 5/3, 6/2, 6/3 were cut without Gemini (quota spent): a question shared with another set
+was found on its own page by matching the other set's cut PNG (box = that PNG's ink, not its size — a cut PNG keeps
+the white where nearby text was painted out), the 5 unique ones boxed by hand with `--set`. The same load fixed 4
+Standard rows whose JSON had a tab/newline instead of `\t`/`\n` (30/2/1 Q21 = 30/2/3 Q23, 30/6/1 Q11 = 30/6/2 Q14);
+their old rows are `duplicate` of the new ones. 3 questions print in both 2025 and 2026 (√5 irrational, BPT,
+quadrilateral circumscribing a circle): the builder shows one copy, so its 2025 count is 681, not 684.
+
 ---
 
 ## 1. How it fits together
@@ -227,6 +240,9 @@ Mathematics (first done for Class 10, 2025):
 - [ ] Hindi PDFs of this series have **no Hindi text layer**: compare Hindi against page images, not `pdftotext`.
 - [ ] Near-duplicate warnings across sets: open both pages; if the print is the same, copy one version (text,
       options, answer) into the other so they merge — but keep a real wording difference ("then find" vs "find").
+- [ ] No JSON control characters inside LaTeX: a single `\t` / `\n` in the JSON turns `\times`, `\text`, `\neq` into a
+      tab / newline + "imes" (2025: 30/2/1 Q21, 30/2/3 Q23, 30/6/1 Q11, 30/6/2 Q14, 430/1/2 Q16). Search the JSON for
+      `\t` and `\n` followed by a letter that isn't a real line break.
 
 Edit the JSON directly. Re-loading after an edit is safe (section 7).
 
@@ -304,6 +320,8 @@ The backend notices new columns within a minute; restart it if the toggle doesn'
 | Gemini `HTTP 403 … billing account has a payment or verification issue` | that key's Cloud billing is blocked; fix billing or drop it from `PYQ_GEMINI_API_KEYS` |
 | `--reuse` copied the wrong question into a number | the sibling's question text ran into the next segment; fix the entry by hand from the PDF (segment check, section 5) |
 | `hi text has no Devanagari` on a formula-only Hindi question | the print has no Hindi word; add the shortest one ("का मान है :") in the JSON |
+| `$\times$` shows as a gap + "imes" (or `\neq` breaks the line) | a JSON control character (tab / newline) instead of a backslash; write `\\times` in the JSON (section 5) |
+| `--apply` stops with `violates check constraint "ncert_questions_duplicate_of_check"` | old loader marked a replaced row `duplicate` without `duplicate_of` (fixed 24 Dec: it now points at the new row). Rows were already written — re-run `--apply` |
 | A figure has a cut label / extra text / two figures merged | `pyq_figures.py --set` with an exact box (section 4b) |
 | `Coordinate 'right' is less than 'left'` while cutting figures | a bad box from Gemini; the boxes are saved before cropping — fix that one with `--set`, then `--recrop` |
 | Builder shows no PYQ controls | no PYQ rows for that class+subject, the frontend points at a backend without this code, or stale cache (hard refresh) |

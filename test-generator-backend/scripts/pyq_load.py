@@ -20,7 +20,9 @@ Load reviewed PYQ JSON (from scripts/pyq_extract.py) into ncert_questions — st
   hash, so a re-run changes nothing) and sets image_url; figure_ref is set too, so a row whose upload is missing shows
   as "figure missing" in the builder instead of as a question without its figure.
 - Editing a question's English text in the JSON gives it a new pair_id. --apply then hides the row with the old
-  text (quality_status 'duplicate', like the textbook duplicates) instead of leaving both visible; ids stay valid.
+  text instead of leaving both visible; ids stay valid: quality_status 'duplicate' with duplicate_of = the new row
+  (same language and papers, closest text — the table requires duplicate_of for 'duplicate'), or 'junk' when the
+  question left the JSON and nothing replaces it.
 """
 
 import argparse
@@ -283,16 +285,34 @@ def apply(rows: list) -> None:
 
     first = rows[0]
     loaded = set(pair_ids)
-    current = sb.table("ncert_questions").select("id,pair_id,pyq_papers,quality_status").eq("source", "pyq") \
-        .eq("pyq_exam", first["pyq_exam"]).eq("pyq_year", first["pyq_year"]) \
-        .in_("subject", sorted({r["subject"] for r in rows})) \
-        .eq("class_grade", first["class_grade"]).execute().data or []
+    current, start = [], 0
+    while True:  # paged: PostgREST returns at most 1000 rows per request
+        got = sb.table("ncert_questions").select("id,pair_id,pyq_papers,quality_status,language,question_text") \
+            .eq("source", "pyq").eq("pyq_exam", first["pyq_exam"]).eq("pyq_year", first["pyq_year"]) \
+            .in_("subject", sorted({r["subject"] for r in rows})) \
+            .eq("class_grade", first["class_grade"]).order("id").range(start, start + 999).execute().data or []
+        current += got
+        start += 1000
+        if len(got) < 1000:
+            break
     papers_in_load = {p for r in rows for p in r["pyq_papers"]}
     # only rows that came entirely from the papers being loaded: a paper left out of this folder is untouched
-    stale = [r["id"] for r in current if r["pair_id"] not in loaded and r.get("quality_status") != "duplicate"
+    stale = [r for r in current if r["pair_id"] not in loaded and r.get("quality_status") not in ("duplicate", "junk")
              and set(r.get("pyq_papers") or []) <= papers_in_load]
-    for i in range(0, len(stale), 200):
-        sb.table("ncert_questions").update({"quality_status": "duplicate"}).in_("id", stale[i:i + 200]).execute()
+    # a 'duplicate' row must name the row it duplicates (ncert_questions_duplicate_of_check): the loaded row in the
+    # same language from the same papers whose text is closest. No such row = the question left the JSON → 'junk'.
+    fresh = [r for r in current if r["pair_id"] in loaded]
+    for r in stale:
+        same = [c for c in fresh if c["language"] == r["language"] and set(c["pyq_papers"] or []) & set(r["pyq_papers"] or [])]
+        best = max(same, key=lambda c: difflib.SequenceMatcher(None, c["question_text"] or "", r["question_text"] or "")
+                   .ratio(), default=None)
+        if best and difflib.SequenceMatcher(None, best["question_text"] or "", r["question_text"] or "").ratio() >= 0.8:
+            change = {"quality_status": "duplicate", "duplicate_of": best["id"]}
+        else:
+            change = {"quality_status": "junk"}
+        sb.table("ncert_questions").update(change).eq("id", r["id"]).execute()
+        print(f"  hid row {r['id']} ({r['language']}, {', '.join(r['pyq_papers'] or [])}): "
+              + (f"duplicate of {best['id']}" if "duplicate_of" in change else "junk (no replacement)"))
     print(f"updated {len(updates)} rows, inserted {len(inserts)} rows, hid {len(stale)} rows no longer in the JSON")
 
 

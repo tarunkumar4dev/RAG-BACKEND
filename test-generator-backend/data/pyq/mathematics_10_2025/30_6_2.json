@@ -423,7 +423,7 @@
    "marks": 1,
    "difficulty": "medium",
    "en": {
-    "text": "In the adjoining figure, TS is a tangent to a circle with centre O. The value of $2x^\text{o}$ is",
+    "text": "In the adjoining figure, TS is a tangent to a circle with centre O. The value of $2x^\\circ$ is",
     "options": [
      "22.5",
      "45",
@@ -443,7 +443,7 @@
     ]
    },
    "hi": {
-    "text": "दी गई आकृति में, केन्द्र O वाले एक वृत्त पर TS एक स्पर्श-रेखा है । $2x^\text{o}$ का मान है",
+    "text": "दी गई आकृति में, केन्द्र O वाले एक वृत्त पर TS एक स्पर्श-रेखा है । $2x^\\circ$ का मान है",
     "options": [
      "22.5",
      "45",
