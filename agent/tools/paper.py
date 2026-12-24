@@ -24,10 +24,29 @@ class _A(BaseModel):
 class BlueprintArgs(_A):
     class_grade: int = Field(ge=6, le=12)
     subject: Subject
-    chapter: str = Field(max_length=60, pattern=r"^[A-Za-z0-9 ,&\-()']+$")
+    chapter: str = Field(max_length=120, pattern=r"^[A-Za-z0-9 ,&\-()']+$")
     total_marks: int = Field(ge=10, le=100)
     assertion_reason_count: int = Field(default=2, ge=0, le=4)
     case_study_count: int = Field(default=1, ge=0, le=3)
+    # One question type only ("sirf MCQ"): every question of that type, marks split exactly to total_marks.
+    question_type: Optional[Literal["mcq", "short_answer", "long_answer"]] = None
+
+
+# marks per question for a single-type paper (CBSE: MCQ 1, short answer 3, long answer 5)
+_SINGLE_TYPE_MARKS = {"mcq": 1, "short_answer": 3, "long_answer": 5}
+
+
+def _single_type_sections(qtype: str, total: int) -> list[dict]:
+    """Every question of one type, summing exactly to `total`. When `total` is not a multiple of the type's marks,
+    a few questions of the SAME type carry 2 marks (10 marks of short answers = 2x3 + 2x2)."""
+    m = _SINGLE_TYPE_MARKS[qtype]
+    sec = {"mcq": "A", "short_answer": "C", "long_answer": "D"}[qtype]
+    n = total // m
+    while n > 0 and (total - n * m) % 2:   # m is odd, so n or n-1 leaves an even remainder
+        n -= 1
+    out = [{"section": sec, "qtype": qtype, "count": n, "marks_each": m},
+           {"section": sec, "qtype": qtype, "count": (total - n * m) // 2, "marks_each": 2}]
+    return [s for s in out if s["count"] > 0]
 
 
 class ListChaptersArgs(_A):
@@ -58,6 +77,8 @@ class AssignArgs(_A):
 
 def blueprint_defaults(ctx, a: BlueprintArgs) -> dict:
     """CBSE-style split. Sum is enforced exactly to total_marks."""
+    if a.question_type:
+        return _blueprint(a, _single_type_sections(a.question_type, a.total_marks))
     ar, cs = a.assertion_reason_count, a.case_study_count
     if a.total_marks == 40:
         secs = [("A", "mcq", 8 - ar, 1), ("A", "assertion_reason", ar, 1), ("B", "very_short", 4, 2),
@@ -81,7 +102,10 @@ def blueprint_defaults(ctx, a: BlueprintArgs) -> dict:
         secs.append(("E", "case_study", cs, 4))
     diff = a.total_marks - sum(c * m for _, _, c, m in secs)
     secs[0] = (secs[0][0], secs[0][1], secs[0][2] + diff, 1)  # 1-mark MCQs absorb the exact remainder
-    sections = [{"section": s, "qtype": t, "count": c, "marks_each": m} for s, t, c, m in secs if c > 0]
+    return _blueprint(a, [{"section": s, "qtype": t, "count": c, "marks_each": m} for s, t, c, m in secs if c > 0])
+
+
+def _blueprint(a: BlueprintArgs, sections: list[dict]) -> dict:
     total = sum(s["count"] * s["marks_each"] for s in sections)
     from . import real_paper as RP
     chapters = RP.split_chapters(a.chapter) or [a.chapter]

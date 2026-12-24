@@ -219,6 +219,40 @@ class JobStore:
                             where id = %s""",
                         (Json(rubric), rubric.get("total_marks"), rubric.get("strictness"), session_id))
 
+    # ── answer-key versions (migration 67, CHECKER_KEY_CONFIRM) ──
+    def max_key_version(self, session_id: str) -> int:
+        """Highest recorded key version of this session, 0 when none (or before migration 67: the caller then
+        still numbers from the scheme the session holds)."""
+        try:
+            return int(self._one("select coalesce(max(version), 0) from public.check_key_versions "
+                                 "where session_id = %s", (session_id,)) or 0)
+        except Exception:
+            return 0
+
+    def insert_key_version(self, row: dict) -> None:
+        with self._cur() as cur:
+            cur.execute("""insert into public.check_key_versions
+                             (session_id, teacher_id, paper_fingerprint, version, scheme_hash, source, status,
+                              created_by, confirmed_at, confirmed_by, questions, solves, changed_questions, rubric)
+                           values (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                           on conflict (session_id, version) do nothing""",
+                        (row["session_id"], row["teacher_id"], row.get("paper_fingerprint"), row["version"],
+                         row.get("scheme_hash"), row["source"], row["status"], row.get("created_by"),
+                         row.get("confirmed_at"), row.get("confirmed_by"), Json(row.get("questions") or []),
+                         Json(row["solves"]) if row.get("solves") is not None else None,
+                         list(row.get("changed_questions") or []), Json(row["rubric"])))
+
+    def set_key_recheck(self, sheet_id: str, session_id: str, teacher_id: str, plan: dict) -> bool:
+        """Leave a key-change re-check plan on one copy (ai_result.key_recheck), touching nothing else in the
+        result. The owner and the session are part of the statement: check_sheets result columns are not
+        client-writable (migration 55), so this runs as the server, for the caller's own copy only."""
+        with self._cur() as cur:
+            cur.execute("""update public.check_sheets
+                              set ai_result = jsonb_set(ai_result, '{key_recheck}', %s::jsonb, true)
+                            where id = %s and session_id = %s and teacher_id = %s and ai_result is not null""",
+                        (Json(plan), sheet_id, session_id, teacher_id))
+            return cur.rowcount == 1
+
     def record_rubric_build(self, session_id: str, merge: Callable[[Optional[dict]], dict]) -> bool:
         """Add one build attempt to check_sessions.rubric -> 'build' and change NOTHING else in the rubric.
         The row is locked, the current build is read, `merge` makes the new one, and only that key is written with
@@ -261,14 +295,19 @@ class JobStore:
                         " updated_at = now() where id = %s and rubric_status <> 'ready'", (session["id"],))
         return self.session_rubric_job(session["id"])
 
-    def reusable_rubric(self, teacher_id: str, fingerprint: str, exclude_session_id: str) -> Optional[dict]:
-        """A ready scheme this teacher already has for the very same paper + key files (rubric.source_fingerprint),
-        their own edits included. Only the teacher's own sessions: never another teacher's scheme."""
+    def reusable_rubric(self, teacher_id: str, fingerprint, exclude_session_id: str) -> Optional[dict]:
+        """A ready scheme this teacher already has for the very same paper + key files, their own edits included.
+        `fingerprint`: one key or a list (the files' bytes and what a PDF draws, see scheme_cache); either stored
+        key of a session matches. Only the teacher's own sessions: never another teacher's scheme."""
+        fps = [fingerprint] if isinstance(fingerprint, str) else [f for f in fingerprint or [] if f]
+        if not fps:
+            return None
         return self._one("""select s.rubric from public.check_sessions s
                              where s.teacher_id = %s and s.id <> %s and s.rubric_status = 'ready'
-                               and s.rubric ->> 'source_fingerprint' = %s
+                               and (s.rubric ->> 'source_fingerprint' = any(%s)
+                                    or s.rubric ->> 'content_fingerprint' = any(%s))
                              order by s.updated_at desc limit 1""",
-                         (teacher_id, exclude_session_id, fingerprint))
+                         (teacher_id, exclude_session_id, fps, fps))
 
     def teacher_test(self, test_id: str, teacher_id: str) -> Optional[dict]:
         """A saved test of this teacher (Test History), the same row the copy-checker route reads."""
@@ -296,15 +335,19 @@ class JobStore:
     def save_result(self, job_id: str, sheet_id: str, fields: dict, audit: Optional[dict], checkpoint: dict) -> None:
         """The marks, the audit row (= one check in the teacher's daily count) and the job's 'graded' checkpoint
         in one transaction: a retry after this never calls Gemini again."""
+        # key_version / scheme_hash (migration 67) only when CHECKER_KEY_CONFIRM put them in `fields`: with the flag
+        # off this statement is exactly the one before, so it runs on a database without those columns.
+        key_sql, key_args = ("", ()) if "key_version" not in fields else \
+            (", key_version = %s, scheme_hash = %s", (fields["key_version"], fields.get("scheme_hash")))
         with self._cur(tx=True) as cur:
-            cur.execute("""update public.check_sheets
+            cur.execute(f"""update public.check_sheets
                               set status = 'checked', ai_result = %s, ai_marks = %s, max_marks = %s, error = null,
                                   checked_at = now(), updated_at = now(), needs_review_reasons = %s::public.a4_review_reason[],
-                                  confidence = %s, model_version = %s, review_blocked = %s
+                                  confidence = %s, model_version = %s, review_blocked = %s{key_sql}
                             where id = %s""",
                         (Json(fields["ai_result"]), fields["ai_marks"], fields["max_marks"],
                          list(fields["needs_review_reasons"]), fields["confidence"], fields["model_version"],
-                         bool(fields["review_blocked"]), sheet_id))
+                         bool(fields["review_blocked"]), *key_args, sheet_id))
             if audit:
                 self._insert_audit(cur, audit)
             cur.execute("update public.check_jobs set checkpoint = %s, updated_at = now() where id = %s",
@@ -397,6 +440,17 @@ class JobStore:
             self._insert_audit(cur, audit)
 
     # ── limits ────────────────────────────────────────────────────────
+    def fingerprinted_sheets(self, teacher_id: str, exclude_id: str) -> list:
+        """The teacher's other checked copies that carry page fingerprints (CHECKER_MAPPING=v2 duplicate check),
+        oldest first. Only this teacher's rows: another teacher's students are never named."""
+        return self._all(
+            """select json_build_object('id', id, 'session_id', session_id, 'student_name', student_name,
+                                        'fingerprints', ai_result->'fingerprints')
+               from public.check_sheets
+               where teacher_id = %s and id <> %s and ai_result ? 'fingerprints'
+                 and coalesce(checked_at, created_at) > now() - interval '180 days'
+               order by created_at, id limit 2000""", (teacher_id, exclude_id))
+
     def checks_today(self, teacher_id: str, since, exclude_job_id: str) -> int:
         """AI checks the teacher used today (audit rows; publish / unpublish / override / regrade rows are not
         checks) + copies of theirs being checked right now by other runs (not saved yet)."""

@@ -11,6 +11,8 @@ uploads page photos to the private 'answer-sheets' bucket. The backend only does
   PATCH /copy-checker/sheets/{sheet_id}/questions/{q_no}/marks   teacher overrides one question's marks
         (the AI's marks stay in ai_result for comparison; every override is logged in
         smart_assignment_checks with result_json.type = "teacher_override")
+  GET /copy-checker/marked-copy/{session_id}/{sheet_index}   the checked copy as a red-pen PDF (ticks, marks,
+        total), drawn on the stored norm pages — no model call (answer_checker/marked_copy.py)
 
 Every row is read/written through a client bound to the caller's JWT (RLS = owner only). The
 service key is used only to download files, and only paths inside the caller's own folder.
@@ -31,7 +33,9 @@ from app.routers.smart_assignment_router import (
     ALLOWED_EXTENSIONS, DAILY_LIMIT, MAX_FILE_SIZE, OVERRIDE_TYPE, TABLE as HISTORY_TABLE, _Caller,
     _checks_today, _cleanup, _save_to_db, require_caller, with_retry,
 )
-from app.services.answer_checker import preprocess
+from app.services.answer_checker import (
+    answer_mapping, key_confirm, name_check, preprocess, result_fingerprint, scheme_cache,
+)
 from app.services.answer_checker.copy_check import grade_copy
 from app.core.api_errors import AI_BUSY_MSG, ai_busy
 from app.services.answer_checker.usage_cost import (
@@ -39,7 +43,7 @@ from app.services.answer_checker.usage_cost import (
 )
 from app.services.smart_assignment_service import (
     CHECKER_MODEL, GRADE_CALL_TIMEOUT_S, RUBRIC_CALL_TIMEOUT_S, GeminiBusy, build_rubric, call_settings, is_timeout,
-    request_deadline, rubric_fingerprint, rubric_from_test_fast, usage_meter,
+    paper_fingerprints, request_deadline, rubric_from_test_fast, strengthen_key, usage_meter,
     _auto_or_groups, _counted_total, repair_roman_subparts, teacher_total_of,
 )
 
@@ -134,14 +138,50 @@ def _record_failed_build(session_id: str, spent: dict) -> None:
     logger.warning(f"[checker] rubric build failed after billed calls, usage not stored: {why}: {add_usage({}, spent)}")
 
 
-def _reusable_rubric(teacher_id, fingerprint: str, session_id: str) -> dict | None:
-    """The teacher's own ready scheme for the very same paper + key files, or None (never raises)."""
+def _reusable_rubric(teacher_id, fingerprints: list, session_id: str) -> dict | None:
+    """The teacher's own ready scheme for the very same paper + key files, or None (never raises): their sessions
+    first (their edits included), then the per-paper copy in Storage that outlives a deleted session."""
     try:
-        r = _rubric_store().reusable_rubric(str(teacher_id), fingerprint, str(session_id))
+        r = _rubric_store().reusable_rubric(str(teacher_id), fingerprints, str(session_id))
     except Exception as e:     # a failed lookup only costs one scheme build
         logger.warning(f"[checker] scheme reuse lookup skipped: {type(e).__name__}")
+        r = None
+    if isinstance(r, dict) and r.get("questions"):
+        return r
+    return scheme_cache.load(_scheme_storage(), teacher_id, fingerprints)
+
+
+def _scheme_storage():
+    """Storage with the service key for the per-paper scheme copies (None when it cannot be set up)."""
+    try:
+        from app.services.job_worker import SupabaseStorage
+        return SupabaseStorage(get_supabase_admin)
+    except Exception as e:
+        logger.warning(f"[checker] scheme cache unavailable: {type(e).__name__}")
         return None
-    return r if isinstance(r, dict) and r.get("questions") else None
+
+
+KEY_VERSIONS = "check_key_versions"     # migration 67; RLS: the session's owner only
+
+
+def _max_key_version(c: _Caller, session_id: str) -> int:
+    try:
+        r = with_retry(lambda: c.db.table(KEY_VERSIONS).select("version").eq("session_id", session_id)
+                       .order("version", desc=True).limit(1).execute())
+        return int((r.data or [{}])[0].get("version") or 0)
+    except Exception as e:          # before migration 67 / a failed read: numbered from the session's scheme
+        logger.warning(f"[key-confirm] key versions unreadable: {type(e).__name__}")
+        return 0
+
+
+def _insert_key_version(c: _Caller, row: dict) -> None:
+    with_retry(lambda: c.db.table(KEY_VERSIONS).insert(row).execute())
+
+
+def _key_versions(c: _Caller, session_id: str) -> list:
+    r = with_retry(lambda: c.db.table(KEY_VERSIONS).select("version, changed_questions, status, source")
+                   .eq("session_id", session_id).order("version").execute())
+    return r.data or []
 
 
 def _build_session_rubric(c: _Caller, session_id: str, force: bool, deadline: float | None = None) -> dict:
@@ -157,6 +197,8 @@ def _build_session_rubric(c: _Caller, session_id: str, force: bool, deadline: fl
     paths = []
     meter = None          # set when Gemini was asked; its counts are kept even if the build then fails
     prior = s.get("rubric") or {}
+    keyed = key_confirm.generator_on()       # Phase 3: checked answers, a pinned + versioned key
+    reused = None
     try:
         if s["source"] == "test":
             if not s.get("test_id"):
@@ -172,6 +214,8 @@ def _build_session_rubric(c: _Caller, session_id: str, force: bool, deadline: fl
                 raise HTTPException(status_code=400, detail="This test's questions were not saved, so its answers "
                                     "aren't available. Start a new check with “Photo of paper” instead.")
             rubric = rubric_from_test_fast(t.data[0], qs.data)
+            if keyed:                                # the saved test's answers are the teacher's key
+                rubric["answers_from"] = "saved_test"
         else:
             if not s.get("qp_paths"):
                 raise HTTPException(status_code=400, detail="Upload the question paper first.")
@@ -179,18 +223,25 @@ def _build_session_rubric(c: _Caller, session_id: str, force: bool, deadline: fl
             key = [_download_own(c, p, "akey_") for p in (s.get("key_paths") or [])[:MAX_PAGES]]
             paths = qp + key
             total = teacher_total_of(s)
-            fingerprint = rubric_fingerprint(qp, key, total)
+            fingerprint, content_fp = paper_fingerprints(qp, key, total)
+            fps = [f for f in (fingerprint, content_fp) if f]
             reused = (None if force or prior or not s.get("teacher_id")
-                      else _reusable_rubric(s["teacher_id"], fingerprint, session_id))
+                      else _reusable_rubric(s["teacher_id"], fps, session_id))
             if reused:
                 rubric = {**reused, "reused_from_scheme": True}
                 logger.info("[checker] same paper as an earlier check: scheme reused, no AI call")
+                if keyed and not rubric.get("key_generation") and not key:
+                    with usage_meter() as meter, call_settings(timeout_s=RUBRIC_CALL_TIMEOUT_S, deadline=deadline):
+                        strengthen_key(rubric, qp)       # built before the checks: solved once more, then cached
             else:
                 # the stage timeout, not the global 60 s: a rubric call takes ~75 s on a 30-mark paper
                 with usage_meter() as meter, call_settings(timeout_s=RUBRIC_CALL_TIMEOUT_S, deadline=deadline):
-                    rubric = build_rubric(qp, key, **({"teacher_total": total} if total else {}))
+                    rubric = build_rubric(qp, key, **({"teacher_total": total} if total else {}),
+                                          **({"strengthen": True} if keyed else {}))
                 logger.info(f"[checker] rubric usage: {meter.as_dict()}")
             rubric["source_fingerprint"] = fingerprint
+            if content_fp:
+                rubric["content_fingerprint"] = content_fp
     except HTTPException as e:
         _update_session(c, session_id, {"rubric_status": "failed", "rubric_error": str(e.detail)[:300]})
         raise
@@ -208,6 +259,7 @@ def _build_session_rubric(c: _Caller, session_id: str, force: bool, deadline: fl
     finally:
         _cleanup(*paths)
 
+    solves = rubric.get("_key_solves")
     rubric = {k: v for k, v in rubric.items() if not k.startswith("_") and k != "build"}
     if meter is not None:                      # what building it cost, all attempts of this session so far
         rubric["build"] = rubric_build_record(meter.as_dict(), prior.get("build"), "sync")
@@ -215,10 +267,23 @@ def _build_session_rubric(c: _Caller, session_id: str, force: bool, deadline: fl
                          usage=meter.as_dict(), session_id=session_id)
     elif prior.get("build"):                   # rebuilt from the saved test (no Gemini call): keep the history
         rubric["build"] = prior["build"]
-    return _update_session(c, session_id, {
+    key_rows = []
+    if keyed:
+        try:
+            key_rows = key_confirm.pin_build(s, rubric, prior or None, solves, _max_key_version(c, session_id),
+                                             created_by=c.user.id, reused_pin=(reused or {}).get("key_pin"))
+        except Exception as e:      # noqa: BLE001 — the scheme itself is fine; only its history is missing
+            logger.warning(f"[checker] key version not prepared: {type(e).__name__}")
+    saved = _update_session(c, session_id, {
         "rubric": rubric, "rubric_status": "ready", "rubric_error": None,
         "total_marks": rubric.get("total_marks"),
     })
+    key_confirm.insert_rows(lambda row: _insert_key_version(c, row), key_rows)
+    if meter is not None and not meter.as_dict().get("fallback_used") and s.get("teacher_id"):
+        # kept per paper for this teacher's next session (primary model only)
+        scheme_cache.save(_scheme_storage(), s["teacher_id"],
+                          [rubric.get("source_fingerprint"), rubric.get("content_fingerprint")], rubric)
+    return saved
 
 
 class RubricRequest(BaseModel):
@@ -246,9 +311,52 @@ async def session_rubric(session_id: str, body: RubricRequest = RubricRequest(),
 
 
 def _compact(result: dict) -> dict:
+    # mapping / name_check / fingerprints / recheck: teacher-facing diagnostics of CHECKER_MAPPING=v2 — no report,
+    # marked copy or parent message reads them. key: the answer-key version graded with (CHECKER_KEY_CONFIRM).
+    # teacher_total / overridden_questions: only present when a key-change re-check kept the teacher's overrides
+    # (a fresh grading never has them); a4_check_sheet_final reads teacher_total for the final marks.
     keep = ("graded_questions", "total_marks_awarded", "max_marks", "percentage", "overall_remarks",
-            "readability_score", "needs_review_count", "norm_pages", "sheet_flags", "usage", "reliability")
+            "readability_score", "needs_review_count", "norm_pages", "sheet_flags", "usage", "reliability",
+            "mapping", "name_on_sheet", "name_check", "fingerprints", "recheck", "key",
+            "teacher_total", "overridden_questions")
     return {k: result.get(k) for k in keep if k in result}
+
+
+def key_recheck_merge(prior: dict | None, result: dict, rubric: dict | None) -> None:
+    """CHECKER_KEY_CONFIRM: this copy was sent for checking again because its answer key changed (the teacher's
+    "Re-check affected copies" left the plan in ai_result.key_recheck). Only the questions whose key changed take
+    the new marks; the rest keep their marks and overrides (key_confirm.merge_recheck). Shared by both routes."""
+    plan = (prior or {}).get("key_recheck") if isinstance(prior, dict) else None
+    if not plan or not (prior or {}).get("graded_questions"):
+        return
+    current = int(key_confirm.pin_of(rubric).get("version") or 1)
+    if int(plan.get("to_version") or 0) != current:     # the key changed again meanwhile: every question is affected
+        plan = {**plan, "to_version": current,
+                "affected": [str(q.get("q_no")) for q in (rubric or {}).get("questions") or []]}
+    key_confirm.merge_recheck(prior, result, plan, rubric)
+
+
+def consistency_extras(result: dict, fp: dict | None, prior: dict | None, roster_name) -> None:
+    """CHECKER_MAPPING=v2 additions to a fresh result, shared by the sync route and the job worker: the inputs'
+    fingerprint, the name written on the sheet vs the roster, and — after a forced re-check of unchanged inputs —
+    what moved (the production measure of run-to-run variance)."""
+    if not answer_mapping.enabled():
+        return
+    result.update(name_check.for_result(result, roster_name))
+    if fp:
+        result["fingerprints"] = fp
+        if result_fingerprint.reusable(prior, fp) and (prior or {}).get("graded_questions"):
+            result["recheck"] = result_fingerprint.compare(prior, result)
+
+
+def _duplicate_sync(c: _Caller, sheet: dict, fp: dict) -> dict | None:
+    """The teacher's other checked copy holding the same pages (RLS: only the caller's own rows)."""
+    rows = with_retry(lambda: c.db.table("check_sheets")
+                      .select("id,session_id,student_name,fingerprints:ai_result->fingerprints")
+                      .eq("teacher_id", c.user.id).neq("id", sheet["id"])
+                      .not_.is_("ai_result->fingerprints", "null")
+                      .order("created_at").order("id").limit(2000).execute()).data or []
+    return result_fingerprint.find_duplicate(fp, rows)
 
 
 def _save_norm_pages(c: _Caller, session_id: str, sheet_id: str, ordered: list) -> list:
@@ -269,7 +377,7 @@ def _save_norm_pages(c: _Caller, session_id: str, sheet_id: str, ordered: list) 
     return out
 
 
-def _check_sheet(c: _Caller, sheet_id: str) -> dict:
+def _check_sheet(c: _Caller, sheet_id: str, force: bool = False) -> dict:
     # One budget for the whole request (Vercel kills it at 300 s): an inline rubric (≤ 180 s) + the grade (150 s)
     # could need 330 s, more with retries. Every Gemini call checks this deadline before it starts.
     deadline = request_deadline()
@@ -296,8 +404,21 @@ def _check_sheet(c: _Caller, sheet_id: str) -> dict:
                .eq("id", sheet_id).execute())
     files = []
     usage = None
+    fp = None
     try:
         files = [_download_own(c, p, "ssheet_") for p in pages]
+        if answer_mapping.enabled():
+            fp = result_fingerprint.compute(files, session["rubric"], session.get("strictness") or "medium")
+            dup = _duplicate_sync(c, sheet, fp)
+            if dup and not result_fingerprint.override(sheet):     # never grade a duplicate copy silently
+                raise HTTPException(status_code=409, detail=result_fingerprint.duplicate_message(
+                    dup, str(dup.get("session_id")) == str(sheet["session_id"])))
+            if not force and result_fingerprint.reusable(sheet.get("ai_result"), fp):
+                # same pages, scheme, prompt, model and config as the stored result: no model call
+                prev = sheet.get("status") if sheet.get("status") in ("checked", "approved") else "checked"
+                upd = with_retry(lambda: c.db.table("check_sheets").update({"status": prev, "error": None})
+                                 .eq("id", sheet_id).execute())
+                return upd.data[0] if upd.data else sheet
         start = time.time()
         with call_settings(timeout_s=GRADE_CALL_TIMEOUT_S, deadline=deadline):
             result, ordered, usage = grade_copy(files, session["rubric"], session.get("strictness") or "medium")
@@ -333,13 +454,21 @@ def _check_sheet(c: _Caller, sheet_id: str) -> dict:
     finally:
         _cleanup(*files)
 
+    keyed = key_confirm.generator_on()
+    if keyed:              # a re-check because the answer key changed: only the changed questions move
+        key_recheck_merge(sheet.get("ai_result"), result, session["rubric"])
+    consistency_extras(result, fp, sheet.get("ai_result"), sheet.get("student_name"))
     compact = _compact(result)
     now = datetime.now(timezone.utc).isoformat()
-    upd = with_retry(lambda: c.db.table("check_sheets").update({
+    fields = {
         "status": "checked", "ai_result": compact, "model_version": answering_model(usage, CHECKER_MODEL),
         "ai_marks": result.get("total_marks_awarded", 0), "max_marks": result.get("max_marks", 0),
         "error": None, "checked_at": now, "updated_at": now,
-    }).eq("id", sheet_id).execute())
+    }
+    if keyed:              # which answer-key version this copy was graded with (stale detection, migration 67)
+        k = key_confirm.stamp_result(compact, session["rubric"])
+        fields.update(key_version=k["version"], scheme_hash=k["hash"])
+    upd = with_retry(lambda: c.db.table("check_sheets").update(fields).eq("id", sheet_id).execute())
     emit_usage_event(_db_connect(), kind="copy", route="sync", ok=True, usage=usage,
                      session_id=sheet["session_id"], sheet_id=sheet_id)
 
@@ -352,7 +481,8 @@ def _check_sheet(c: _Caller, sheet_id: str) -> dict:
 
 
 @router.post("/sheets/{sheet_id}/check")
-async def check_sheet(sheet_id: str, c: _Caller = Depends(require_caller)):
+async def check_sheet(sheet_id: str, force: bool = False, c: _Caller = Depends(require_caller)):
+    """force=true: the teacher's explicit "Check again" — grade fresh even when nothing changed (CHECKER_MAPPING=v2)."""
     _uuid_or_404(sheet_id, "Student copy")
     try:
         used = await run_in_threadpool(_checks_today, c.user.id)
@@ -362,7 +492,7 @@ async def check_sheet(sheet_id: str, c: _Caller = Depends(require_caller)):
     if used >= DAILY_LIMIT:
         raise HTTPException(status_code=429, detail=f"Daily limit reached ({DAILY_LIMIT} copies). Try again tomorrow.")
     try:
-        sheet = await run_in_threadpool(_check_sheet, c, sheet_id)
+        sheet = await run_in_threadpool(_check_sheet, c, sheet_id, force)
     except HTTPException:
         raise
     except preprocess.BadFile as e:
@@ -516,6 +646,247 @@ async def override_question_marks(sheet_id: str, q_no: str, body: MarksOverride,
         logger.error(f"Marks override failed: {e}", exc_info=True)
         raise HTTPException(status_code=500, detail="Could not save the marks. Please try again.")
     return {"ok": True, "sheet": sheet}
+
+
+# ── Name written on the sheet ≠ the student row (CHECKER_MAPPING=v2) ──────────────────────
+
+def _confirm_name(c: _Caller, sheet_id: str) -> dict:
+    r = with_retry(lambda: c.db.table("check_sheets").select("id, ai_result, student_name")
+                   .eq("id", sheet_id).limit(1).execute())
+    if not r.data:
+        raise HTTPException(status_code=404, detail="Student copy not found.")
+    sheet = r.data[0]
+    result = sheet.get("ai_result") or {}
+    nc = result.get("name_check")
+    if not isinstance(nc, dict):
+        raise HTTPException(status_code=400, detail="There is nothing to confirm on this copy.")
+    now = datetime.now(timezone.utc).isoformat()
+    # The confirmation holds for this student row only: moving the copy to another student asks again.
+    result["name_check"] = {**nc, "confirmed_at": now, "confirmed_by": c.user.id,
+                            "confirmed_roster": sheet.get("student_name") or ""}
+    upd = with_retry(lambda: c.db.table("check_sheets").update({"ai_result": result, "updated_at": now})
+                     .eq("id", sheet_id).execute())
+    return upd.data[0] if upd.data else {**sheet, "ai_result": result}
+
+
+@router.post("/sheets/{sheet_id}/name-check/confirm")
+async def confirm_sheet_name(sheet_id: str, c: _Caller = Depends(require_caller)):
+    """The teacher confirms that a copy whose written name differs from its student row is this student's.
+    Until then the copy can't be shared with a parent."""
+    _uuid_or_404(sheet_id, "Student copy")
+    sheet = await run_in_threadpool(_confirm_name, c, sheet_id)
+    return {"ok": True, "sheet": sheet}
+
+
+# ── The answer key: confirm / start with it / correct it, and re-check after a change (CHECKER_KEY_CONFIRM) ──
+
+class KeyEdit(BaseModel):
+    id: str = Field(min_length=1, max_length=40)
+    final_value: str | None = Field(default=None, max_length=60)
+    final_index: int | None = Field(default=None, ge=0, le=20)
+    option: str | None = Field(default=None, max_length=4)
+    points: list[dict] | None = Field(default=None, max_length=40)
+
+
+class KeyAction(BaseModel):
+    action: str = Field(pattern="^(confirm|skip|edit)$")
+    base_version: int = Field(ge=1)
+    edits: list[KeyEdit] = Field(default_factory=list, max_length=120)
+
+
+def _key_enabled() -> None:
+    if not key_confirm.generator_on():
+        raise HTTPException(status_code=404, detail="Not available.")
+
+
+def _save_key(c: _Caller, session_id: str, body: KeyAction) -> dict:
+    import copy as _copy
+    s = _get_session(c, session_id)        # RLS: someone else's check is simply "not found"
+    rubric = s.get("rubric") or {}
+    if s.get("rubric_status") != "ready" or not rubric.get("questions"):
+        raise HTTPException(status_code=409, detail="The answer key for this paper is not ready yet.")
+    pin = key_confirm.pin_of(rubric)
+    if int(pin.get("version") or 1) != body.base_version:
+        raise HTTPException(status_code=409, detail="The answer key changed meanwhile. Reload the page and try again.")
+    edits = [e.model_dump(exclude_none=True) for e in body.edits] if body.action == "edit" else []
+    new = _copy.deepcopy(rubric)
+    try:
+        changed_leaves = key_confirm.edit(new, edits, c.user.id) if edits else []
+    except key_confirm.EditError as e:
+        raise HTTPException(status_code=422, detail=str(e))
+    if not changed_leaves:
+        # confirm / start with it: same scheme, same version — the pin records who decided and when
+        status = "skipped" if body.action == "skip" else "confirmed"
+        if pin.get("status") in ("teacher_key", "edited") and status == "confirmed":
+            status = pin["status"]
+        new_pin = {**(pin if pin.get("hash") else key_confirm.make_pin(rubric, pin.get("version") or 1)),
+                   "status": status, "confirmed_at": key_confirm._now(), "confirmed_by": c.user.id}
+        new["key_pin"] = new_pin
+        _update_session(c, session_id, {"rubric": new})
+        try:
+            if _max_key_version(c, session_id) == 0:      # never recorded (flag was off when it was built)
+                key_confirm.insert_rows(lambda row: _insert_key_version(c, row), [key_confirm.legacy_row(s, new)])
+            else:
+                with_retry(lambda: c.db.table(KEY_VERSIONS).update(
+                    {"status": status, "confirmed_at": new_pin["confirmed_at"], "confirmed_by": c.user.id})
+                    .eq("session_id", session_id).eq("version", new_pin["version"]).execute())
+        except Exception as e:     # the pin in the scheme is what the app reads; the row is history
+            logger.warning(f"[key-confirm] version row not updated: {type(e).__name__}")
+        return {"rubric": new, "key_pin": new_pin, "changed_questions": []}
+    # an edit: a new version with a new scheme hash; the old one is kept
+    recorded = _max_key_version(c, session_id)
+    version = key_confirm.next_version(recorded, rubric)
+    new_pin = key_confirm.make_pin(new, version, status="edited", by=c.user.id)
+    new["key_pin"] = new_pin
+    changed = key_confirm.question_diff(rubric, new)
+    # the scheme it replaces was never recorded (made before migration 67 / with the flag off): keep it as history
+    rows = [key_confirm.legacy_row(s, rubric)] if recorded == 0 else []
+    rows.append(key_confirm.version_row(s, new, new_pin, None, changed, c.user.id))
+    _update_session(c, session_id, {"rubric": new, "total_marks": new.get("total_marks")})
+    key_confirm.insert_rows(lambda row: _insert_key_version(c, row), rows)
+    logger.info(f"[key-confirm] session {session_id[:8]} key v{version}: {len(changed_leaves)} answer(s) edited")
+    return {"rubric": new, "key_pin": new_pin, "changed_questions": changed}
+
+
+@router.post("/sessions/{session_id}/key")
+async def save_answer_key(session_id: str, body: KeyAction, c: _Caller = Depends(require_caller)):
+    """The teacher's decision on a generated answer key: confirm it, start with it as it is (still pinned, so the
+    whole class is marked against the same key), or correct final values / mark splits (a new key version)."""
+    _uuid_or_404(session_id, "Check")
+    _key_enabled()
+    out = await run_in_threadpool(_save_key, c, session_id, body)
+    return {"ok": True, "full_rubric": without_build(out["rubric"]), "key_pin": out["key_pin"],
+            "changed_questions": out["changed_questions"]}
+
+
+class KeyRecheck(BaseModel):
+    sheet_ids: list[str] = Field(min_length=1, max_length=200)
+    keep: dict[str, list[str]] = Field(default_factory=dict)     # sheet id → affected questions whose override stays
+
+
+def _recheck_for_key(c: _Caller, session_id: str, body: KeyRecheck) -> dict:
+    s = _get_session(c, session_id)
+    current = int(key_confirm.pin_of(s.get("rubric")).get("version") or 1)
+    versions = _key_versions(c, session_id)
+    for sid in body.sheet_ids:
+        _uuid_or_404(sid, "Student copy")
+    rows = with_retry(lambda: c.db.table("check_sheets").select("id, status, ai_result")
+                      .eq("session_id", session_id).in_("id", body.sheet_ids).execute()).data or []
+    queued_ids, plans = [], {}
+    for row in rows:
+        res = row.get("ai_result") or {}
+        if row.get("status") not in ("checked", "approved") or not res.get("graded_questions"):
+            continue
+        from_v = int(key_confirm.result_key(res).get("version") or 1)
+        if from_v >= current:
+            continue
+        affected = key_confirm.changed_since(versions, from_v, current)
+        if not affected:
+            continue
+        keep = [q for q in body.keep.get(row["id"], []) if q in affected]
+        plan = {"from_version": from_v, "to_version": current, "affected": affected, "keep": keep}
+        # result columns are server-written (migration 55): direct SQL, owner + session in the statement
+        if not _rubric_store().set_key_recheck(row["id"], session_id, str(c.user.id), plan):
+            continue
+        queued_ids.append(row["id"])
+        plans[row["id"]] = plan
+    queued = 0
+    if queued_ids:
+        r = with_retry(lambda: c.db.rpc("enqueue_check_sheets", {"p_sheet_ids": queued_ids}).execute())
+        queued = int((r.data or {}).get("queued") or 0) if isinstance(r.data, dict) else len(queued_ids)
+    return {"queued": queued, "plans": plans}
+
+
+@router.post("/sessions/{session_id}/key/recheck")
+async def recheck_for_key(session_id: str, body: KeyRecheck, c: _Caller = Depends(require_caller)):
+    """"Re-check affected copies" after the answer key changed: each copy graded with an older key version is
+    checked again; only the questions whose key changed can move, and the teacher's overrides on the other
+    questions always stay (on a changed question only where the teacher chose to keep it)."""
+    _uuid_or_404(session_id, "Check")
+    _key_enabled()
+    out = await run_in_threadpool(_recheck_for_key, c, session_id, body)
+    return {"ok": True, **out}
+
+
+# ── Red-pen marked copy, rendered on the server ─────────────────────────────────────────────
+
+def _sheet_for_marked_copy(c: _Caller, session_id: str, sheet_ref: str) -> dict:
+    """One copy of the session, by id or by its 0-based position (oldest first, id breaks ties).
+    RLS = owner only, so another teacher's session or copy is simply "not found"."""
+    _get_session(c, session_id)
+    cols = "id, session_id, student_name, status, ai_result, ai_marks, final_marks, grace_marks, max_marks"
+    try:
+        uuid.UUID(sheet_ref)
+        r = with_retry(lambda: c.db.table("check_sheets").select(cols)
+                       .eq("session_id", session_id).eq("id", sheet_ref).limit(1).execute())
+        rows = r.data or []
+    except ValueError:
+        if not sheet_ref.isdigit() or len(sheet_ref) > 4:
+            raise HTTPException(status_code=404, detail="Student copy not found.")
+        idx = int(sheet_ref)
+        r = with_retry(lambda: c.db.table("check_sheets").select("id").eq("session_id", session_id)
+                       .order("created_at").order("id").range(idx, idx).execute())
+        if not r.data:
+            raise HTTPException(status_code=404, detail="Student copy not found.")
+        sid = r.data[0]["id"]
+        rows = with_retry(lambda: c.db.table("check_sheets").select(cols).eq("id", sid).limit(1).execute()).data or []
+    if not rows:
+        raise HTTPException(status_code=404, detail="Student copy not found.")
+    return rows[0]
+
+
+def _marked_copy_filename(student_name: str) -> tuple:
+    """(ASCII fallback, RFC 5987 UTF-8 form) for Content-Disposition — names may be in Hindi."""
+    import re
+    from urllib.parse import quote
+    clean = re.sub(r'[\\/:*?"<>|\x00-\x1f]+', "_", (student_name or "").strip())[:60] or "student"
+    name = f"Marked_Copy_{clean}.pdf"
+    ascii_name = re.sub(r"[^A-Za-z0-9._-]+", "_", name)
+    return ascii_name, quote(name)
+
+
+@router.get("/marked-copy/{session_id}/{sheet_index}")
+async def marked_copy(session_id: str, sheet_index: str, c: _Caller = Depends(require_caller)):
+    """The checked copy with a tick / cross and the marks of every question in the margin, total on page 1.
+    `sheet_index` is the copy's 0-based position in the session (oldest first) or its id. No model call."""
+    import io
+    from fastapi.responses import StreamingResponse
+    from app.services.answer_checker.marked_copy import MarkedCopyTooLarge, generate_marked_copy, total_marks_of
+
+    _uuid_or_404(session_id, "Check session")
+    sheet = await run_in_threadpool(_sheet_for_marked_copy, c, session_id, sheet_index)
+    result = sheet.get("ai_result") or {}
+    if sheet.get("status") not in ("checked", "approved") or not result.get("graded_questions"):
+        raise HTTPException(status_code=400, detail="This copy has not been checked yet.")
+    norm_pages = result.get("norm_pages") or []
+    if not norm_pages:
+        raise HTTPException(status_code=400, detail="This copy was checked before marked copies existed. Check it again to get one.")
+
+    # The pages are read with the service key, so only this copy's own folder may be read.
+    folder = f"{c.user.id}/{session_id}/{sheet['id']}/norm/"
+
+    def fetch(path: str) -> bytes:
+        if not path.startswith(folder) or ".." in path.split("/"):
+            raise PermissionError("page outside the copy's folder")
+        return with_retry(lambda: get_supabase_admin().storage.from_(BUCKET).download(path))
+
+    paper_max = result.get("max_marks") or sheet.get("max_marks") or 0
+    try:
+        pdf = await generate_marked_copy(    # one final total (earned + grace, capped), as everywhere else
+            result["graded_questions"], norm_pages, total_marks_of(sheet, result, paper_max),
+            paper_max, sheet.get("student_name") or None, fetch=fetch)
+    except MarkedCopyTooLarge:
+        raise HTTPException(status_code=413, detail="This copy has too many pages to download in one file.")
+    except Exception as e:
+        logger.error(f"[marked-copy] failed for sheet {sheet['id']}: {type(e).__name__}: {e}", exc_info=True)
+        raise HTTPException(status_code=500, detail="Could not make the marked copy. Please try again.")
+
+    ascii_name, utf8_name = _marked_copy_filename(sheet.get("student_name") or "")
+    return StreamingResponse(io.BytesIO(pdf), media_type="application/pdf", headers={
+        "Content-Disposition": f"attachment; filename=\"{ascii_name}\"; filename*=UTF-8''{utf8_name}",
+        "Content-Length": str(len(pdf)),
+        "Cache-Control": "private, no-store",
+    })
 
 
 # ── "Give everyone full marks on this question" (migration 56) ───────────────────────────

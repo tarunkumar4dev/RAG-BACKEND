@@ -103,9 +103,14 @@ def _base_prompt(ctx: SessionCtx) -> str:
         "generate_questions. generate_questions makes the real paper, saves it as a draft and opens it in the "
         "test-generator editor; after it succeeds, tell the teacher the paper is ready to review (do not read the "
         "questions aloud in voice). "
+        "'Sirf MCQ' / 'only MCQs' / only short or long answers -> blueprint_defaults(question_type=...). When the "
+        "teacher changes marks or type, call blueprint_defaults again with the new values. Never invent a limitation "
+        "or say an admin/HOD must enable something. "
         "CHAPTER ACCURACY: never tell the teacher a chapter does not exist on your own guess. If you are unsure of "
         "the chapter name, call list_chapters first and let them pick; if generate_questions reports the chapter was "
-        "not found, show the suggested chapters and ask which one — do not refuse flatly. "
+        "not found, show the suggested chapters and ask which one — do not refuse flatly. If a paper tool returns "
+        "not_configured, backend_error or busy, that is a server problem: never ask for a different chapter name and "
+        "do not retry more than once in the same turn. "
         "finalize_test/assign_to_section only create an approval request; never claim the action is done. "
         "Never say 'all verified': report objective vs rubric separately."
     )
@@ -433,7 +438,8 @@ class Agent:
             if st == "chapter_not_found" and res.get("suggestions"):
                 emit(self.ev("clarify", question=res.get("message") or "Kaun sa chapter?",
                              chips=[{"label": s, "value": s, "hint": None} for s in res["suggestions"][:5]]))
-            return {k: res[k] for k in res if k in ("status", "message", "suggestions", "used", "limit", "retryable")}
+            return {k: res[k] for k in res
+                    if k in ("status", "message", "suggestions", "used", "limit", "retryable", "hint")}
         test_id = res.get("test_id")
         d["test_id"] = test_id
         d["paper"] = {"total_marks": res.get("total_marks"), "questions": res.get("questions") or []}

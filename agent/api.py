@@ -378,6 +378,9 @@ async def _lifespan(app: FastAPI):
     from .voice.providers import close_http_clients, warmup
     import threading
     threading.Thread(target=warmup, name="voice-warmup", daemon=True).start()
+    if real_mode():  # pick the live generator host (skips a misconfigured URL) before the first paper request
+        from .tools.real_paper import resolve_root
+        threading.Thread(target=resolve_root, name="paper-gen-probe", daemon=True).start()
     yield
     close_http_clients()
 

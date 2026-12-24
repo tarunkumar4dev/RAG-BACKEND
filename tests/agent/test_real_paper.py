@@ -104,7 +104,52 @@ def test_map_duplicate_409_and_busy_503():
     assert RP._map_response(_Resp(500, {})) ["status"] == "backend_error"
     assert RP._map_response(_Resp(500, {})).get("retryable") is True
     assert RP._map_response(_Resp(502, {})) ["status"] == "backend_error"
-    assert RP._map_response(_Resp(404, {})) ["status"] == "chapter_not_found"
+
+
+def test_map_404_route_missing_is_config_not_chapter():
+    # Vercel's text "NOT_FOUND" page (wrong host, e.g. the frontend project): a server problem, never "no content"
+    out = RP._map_response(_Resp(404, ValueError("not json")))
+    assert out["status"] == "not_configured" and "chapter name" in out["hint"]
+    # the generator's own 404 (JSON detail) really is missing chapter content
+    real = RP._map_response(_Resp(404, {"detail": "Content not available for selected chapters. Try different."}))
+    assert real["status"] == "chapter_not_found"
+
+
+def test_prod_fallback_is_the_fastapi_host_not_the_frontend():
+    assert "api.a4ai.in" not in RP.PROD_FALLBACK_URL
+    # a configured URL comes first, the production host is always the last live candidate
+    assert RP.candidates({"AGENT_TESTGEN_URL": "https://wrong", "AGENT_REAL_DB_MODE": "1"}) == \
+        ["https://wrong", RP.PROD_FALLBACK_URL]
+    assert RP.candidates({"AGENT_TESTGEN_URL": "https://h"}) == ["https://h"]
+
+
+def test_resolve_root_skips_a_host_without_the_generator(monkeypatch):
+    RP.forget_resolved()
+    probed = []
+
+    def healthy(root):
+        probed.append(root)
+        return root == RP.PROD_FALLBACK_URL
+    monkeypatch.setattr(RP, "_healthy", healthy)
+    env = {"VITE_BACKEND_URL": "https://api.a4ai.in", "AGENT_REAL_DB_MODE": "1"}
+    assert RP.resolve_root(env) == RP.PROD_FALLBACK_URL
+    assert RP.resolve_root(env) == RP.PROD_FALLBACK_URL     # cached: no second probe
+    assert probed == ["https://api.a4ai.in", RP.PROD_FALLBACK_URL]
+    RP.forget_resolved()
+
+
+def test_resolve_root_none_healthy_uses_first_candidate(monkeypatch):
+    RP.forget_resolved()
+    monkeypatch.setattr(RP, "_healthy", lambda root: False)
+    assert RP.resolve_root({"AGENT_TESTGEN_URL": "https://a", "AGENT_REAL_DB_MODE": "1"}) == "https://a"
+    RP.forget_resolved()
+
+
+def test_simple_data_splits_rows_above_the_generator_cap():
+    bp = {**BP, "chapters": ["Light"], "sections": [{"section": "A", "qtype": "mcq", "count": 80, "marks_each": 1}]}
+    rows = RP.simple_data_from_blueprint(bp)
+    assert [r["quantity"] for r in rows] == [50, 30]
+    assert all(r["quantity"] <= RP.ROW_MAX_QUANTITY for r in rows)
 
 
 def test_generate_blocked_when_not_configured_or_disabled():
@@ -174,3 +219,36 @@ def test_generate_retries_exhausted_returns_error(monkeypatch):
     monkeypatch.setattr(RP, "GEN_RETRY_DELAY_S", 0.0)
     out = RP.generate("jwt", BP, "s", "d", env={"AGENT_TESTGEN_URL": "https://h"})
     assert out["status"] == "backend_error"
+
+
+def test_generate_does_not_resend_after_a_read_timeout(monkeypatch):
+    """After a read timeout the backend may still be writing the paper: resending would only hit the idempotency key."""
+    import httpx
+    calls = []
+
+    class _Client:
+        def __init__(self, *a, **k): pass
+        def __enter__(self): return self
+        def __exit__(self, *a): return False
+        def post(self, url, headers=None, json=None):
+            calls.append(1)
+            raise httpx.ReadTimeout("slow")
+
+    monkeypatch.setattr(httpx, "Client", _Client)
+    monkeypatch.setattr(RP, "GEN_RETRY_DELAY_S", 0.0)
+    out = RP.generate("jwt", BP, "s", "d", env={"AGENT_TESTGEN_URL": "https://h"})
+    assert out["status"] == "busy" and len(calls) == 1
+
+
+def test_single_type_blueprints_sum_exactly_and_keep_the_type():
+    from agent.tools.paper import BlueprintArgs, blueprint_defaults
+    for qtype in ("mcq", "short_answer", "long_answer"):
+        for total in (10, 11, 13, 20, 40, 100):
+            bp = blueprint_defaults(None, BlueprintArgs(class_grade=10, subject="Mathematics",
+                                                        chapter="Introduction to Trigonometry",
+                                                        total_marks=total, question_type=qtype))
+            assert bp["sum_ok"], (qtype, total, bp["sections"])
+            assert {s["qtype"] for s in bp["sections"]} == {qtype}
+    mcq = blueprint_defaults(None, BlueprintArgs(class_grade=10, subject="Mathematics", chapter="Circles",
+                                                 total_marks=10, question_type="mcq"))
+    assert mcq["sections"] == [{"section": "A", "qtype": "mcq", "count": 10, "marks_each": 1}]
