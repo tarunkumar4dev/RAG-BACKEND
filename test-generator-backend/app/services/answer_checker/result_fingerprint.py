@@ -80,6 +80,11 @@ def compute(paths: list, rubric: dict, strictness: str) -> dict:
     parts = {"pages": pages, "scheme": scheme_hash(rubric),
              "prompt": svc.grading_prompt_version(rubric, strictness),
              "model": svc.checker_model_id(), "config": scoring_config()}
+    from app.services.answer_checker import cbse_policy
+    lenient = cbse_policy.config()
+    if lenient:          # only with the flag on, so every fingerprint made without it stays as it was
+        parts["leniency"] = {**lenient, "level": cbse_policy.level_for(
+            (rubric or {}).get("strictness") or strictness, (rubric or {}).get("leniency_level"))}
     return {"version": VERSION, **parts, "dhash": dh,
             "result": hashlib.sha256(_canon(parts).encode()).hexdigest()}
 

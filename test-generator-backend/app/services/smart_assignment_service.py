@@ -45,7 +45,7 @@ from google.genai import errors as genai_errors
 from google.genai import types as genai_types
 from app.services.math_spans import protect_math_json
 from app.core.config import settings
-from app.services.answer_checker import answer_mapping, confidence as confidence_rules, crosscheck
+from app.services.answer_checker import answer_mapping, cbse_policy, confidence as confidence_rules, crosscheck
 from app.services.answer_checker.usage_cost import call_cost_inr
 
 logger = logging.getLogger(__name__)
@@ -1609,6 +1609,8 @@ def _grading_prompt(rubric: dict, strictness: str, require_identity: bool, mappi
     prompt = _build_grading_prompt(rubric, strictness, require_identity)
     if GRADE_OUTPUT == "lean":
         prompt = _lean_reply(prompt)
+        if cbse_policy.enabled():
+            prompt += cbse_policy.FACTS_LEAN + "\n"
     if mapping:
         prompt += answer_mapping.MAPPING_RULES
     return prompt
@@ -1623,9 +1625,24 @@ def grading_prompt_version(rubric: dict, strictness: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
 
 
+_BENEFIT_OF_THE_DOUBT = """- BENEFIT OF THE DOUBT: when you are genuinely torn between two NEIGHBOURING verdicts for the same point
+  and the evidence supports either, choose the HIGHER one and set "borderline": true. This is what a board
+  examiner does with a doubtful answer. It never applies when the answer is definitely wrong — a wrong
+  final value, a wrong option letter, a statement the key contradicts — and it never moves a verdict by
+  more than one step. It cannot award a mark the point does not carry: the marks are fixed by the rubric."""
+
+
 def _build_grading_prompt(rubric: dict, strictness: str, require_identity: bool) -> str:
     rubric_json = json.dumps(_rubric_for_prompt(rubric), indent=1, ensure_ascii=False)
     rule = STRICTNESS_RULES.get(strictness, STRICTNESS_RULES["medium"])
+    if cbse_policy.enabled():
+        # CHECKER_LENIENCY=cbse: the model reports what the student did; cbse_policy decides the leniency
+        judge_line = cbse_policy.JUDGE_LINE
+        doubt_rule = (cbse_policy.DOUBT_RULE + "\n" + cbse_policy.FACTS_RULES
+                      + "\n  Example of a step point: " + cbse_policy.FACTS_EXAMPLE)
+    else:
+        judge_line = f"STRICTNESS: {strictness.upper()} — {rule}"
+        doubt_rule = _BENEFIT_OF_THE_DOUBT
 
     if require_identity:
         identity = """STEP 1 — STUDENT IDENTITY
@@ -1659,7 +1676,7 @@ a fragment, even just "[illegible]". The teacher is shown this transcription nex
 attempted answer with nothing transcribed leaves them no way to see why marks were lost.
 
 STEP 3 — JUDGE EVERY MARKING POINT
-STRICTNESS: {strictness.upper()} — {rule}
+{judge_line}
 For each point give a verdict:
   "full"    — the point is met
   "mostly"  — met except a small detail / qualifier
@@ -1684,11 +1701,7 @@ Rules:
   "overall_remarks". The marks are settled by the time anyone reads them; nothing is in doubt.
 - "borderline": true when a careful teacher could reasonably give a different verdict (e.g. a one-word
   answer that names the right thing but not the action asked for). The teacher will review it.
-- BENEFIT OF THE DOUBT: when you are genuinely torn between two NEIGHBOURING verdicts for the same point
-  and the evidence supports either, choose the HIGHER one and set "borderline": true. This is what a board
-  examiner does with a doubtful answer. It never applies when the answer is definitely wrong — a wrong
-  final value, a wrong option letter, a statement the key contradicts — and it never moves a verdict by
-  more than one step. It cannot award a mark the point does not carry: the marks are fixed by the rubric.
+{doubt_rule}
 - OR-questions (same or_group): grade whichever alternative(s) the student actually attempted; mark the
   others attempted = false.
 - If you cannot read part of an answer, set legibility_issue = true and confidence = "low" for it.
@@ -1737,8 +1750,11 @@ readability_score: "good" | "average" | "poor".
 """
 
 
-def _score_leaf(leaf: dict, ans: Optional[dict], answer_type: str, scheme_source: str) -> dict:
-    """Marks for one gradable unit (question without sub-parts, or one sub-part)."""
+def _score_leaf(leaf: dict, ans: Optional[dict], answer_type: str, scheme_source: str,
+                policy_level: Optional[str] = None, question_text: str = "") -> dict:
+    """Marks for one gradable unit (question without sub-parts, or one sub-part).
+    policy_level (CHECKER_LENIENCY=cbse): the marks come from cbse_policy's rules applied to what the model reported
+    the student did; the verdict-only marks are kept as `plain_marks` and every change is recorded for the teacher."""
     verdicts = {}
     if ans:
         for p in ans.get("points") or []:
@@ -1756,14 +1772,23 @@ def _score_leaf(leaf: dict, ans: Optional[dict], answer_type: str, scheme_source
             chosen = crosscheck.student_options(str((ans or {}).get("student_answer") or ""))
             if chosen and chosen[0] == key_letter:
                 mcq_override = True
+    # R7: an overwritten / doubled MCQ option is never guessed, not even by the option-letter safety net
+    overwritten = bool(policy_level) and attempted and cbse_policy.overwritten_option(ans, answer_type)
+    plain_override, mcq_override = mcq_override, mcq_override and not overwritten
 
     points_out, awarded = [], 0.0
+    plain_awarded, adjustments, policy_review = 0.0, [], []
     blank_but_graded = False        # model said "not attempted" yet graded a point as fully met
     for p in leaf["points"]:
         v = verdicts.get(p["id"], {})
         verdict = str(v.get("verdict") or "none").lower()
         if verdict not in VERDICT_FACTOR:
             verdict = "none"
+        raw_verdict = verdict
+        if policy_level and attempted:
+            # what the model said, as the label the teacher reads (the policy decides the marks below)
+            label = "full" if mcq_override else ("none" if (binary and verdict != "full") or overwritten else verdict)
+            verdict = "full" if plain_override else verdict     # the verdict-only marks: today's arithmetic
         if not attempted:
             # A blank answer earns nothing, whatever the model said about the points. Without this
             # the "never lose marks to rounding" line below would hand a full point back.
@@ -1781,6 +1806,24 @@ def _score_leaf(leaf: dict, ans: Optional[dict], answer_type: str, scheme_source
         got = _half_floor(p["marks"] * VERDICT_FACTOR[verdict]) if attempted else 0.0
         if verdict == "full":
             got = p["marks"]  # never lose marks to rounding on a fully met point
+        plain_got, plain_verdict, point_rules = got, verdict, []
+        if policy_level and attempted:
+            if overwritten:
+                got = 0.0
+                point_rules = [{"rule": "R7", "note": "Option overwritten or doubled: not guessed"}]
+            elif mcq_override:
+                got = p["marks"]
+            else:
+                pm = cbse_policy.point_marks(p, raw_verdict, v.get("did"), leaf_marks=leaf["marks"],
+                                             answer_type=answer_type, level=policy_level,
+                                             question_text=question_text)
+                got, point_rules = pm["marks"], pm["rules"]
+                policy_review += [r for r in pm["review"] if r not in policy_review]
+            verdict = label
+            adj = cbse_policy.adjustment(p["id"], plain_got, got, point_rules)
+            if adj:
+                adjustments.append(adj)
+        plain_awarded += plain_got
         awarded += got
         out = {
             "id": p["id"], "text": p.get("text", ""), "expected": p.get("expected", ""),
@@ -1793,13 +1836,24 @@ def _score_leaf(leaf: dict, ans: Optional[dict], answer_type: str, scheme_source
             out["atomic"] = True                     # the key allowed no partial credit on this point
         if p.get("split_source") == "estimated":
             out["split_source"] = "estimated"        # this point's marks were divided by us, not by the key
+        if point_rules:
+            out["leniency_rules"] = [r["rule"] for r in point_rules]     # teacher only
+        out["_plain_verdict"] = plain_verdict
         points_out.append(out)
 
     if any(abs(p["marks"] * 2 - round(p["marks"] * 2)) > 1e-6 for p in leaf["points"]):
         # points of 0.43 etc. (many items sharing few marks): the answer's marks go on the 0.5 grid, ties down
-        full = all(pt["verdict"] == "full" for pt in points_out) and attempted
-        awarded = leaf["marks"] if full else math.ceil(awarded * 2 - 0.5 - 1e-9) / 2
-    awarded = min(awarded, leaf["marks"])
+        full = all(pt["_plain_verdict"] == "full" for pt in points_out) and attempted
+        plain_awarded = leaf["marks"] if full else math.ceil(plain_awarded * 2 - 0.5 - 1e-9) / 2
+        if policy_level:
+            full = attempted and all(pt["marks_awarded"] >= pt["max_marks"] - 1e-9 for pt in points_out)
+            awarded = leaf["marks"] if full else math.ceil(awarded * 2 - 0.5 - 1e-9) / 2
+        else:
+            awarded = plain_awarded
+    for pt in points_out:
+        pt.pop("_plain_verdict", None)
+    plain_awarded = min(plain_awarded, leaf["marks"])
+    awarded = min(awarded, leaf["marks"])          # R8: never above the question's maximum
     confidence = str((ans or {}).get("confidence") or ("high" if ans else "medium")).lower()
     legibility = bool((ans or {}).get("legibility_issue"))
     review_reasons = []
@@ -1817,6 +1871,9 @@ def _score_leaf(leaf: dict, ans: Optional[dict], answer_type: str, scheme_source
         review_reasons.append("Marking split was estimated (not in the answer key)")
     if leaf.get("key_conflict") and attempted:
         review_reasons.append(f"Answer key looks inconsistent: {leaf['key_conflict']} — please check")
+    if overwritten:
+        review_reasons.append(cbse_policy.OVERWRITTEN_REASON)
+    review_reasons += policy_review
     try:
         review_reasons += crosscheck.review_leaf(leaf, answer_type, points_out,
                                                  str((ans or {}).get("student_answer") or ""), attempted)
@@ -1846,6 +1903,11 @@ def _score_leaf(leaf: dict, ans: Optional[dict], answer_type: str, scheme_source
         "page_index": page_index,
         "y_start": y_start,
     }
+    if policy_level:
+        # for the teacher only: what the verdicts alone gave, and every change the rules made (rule numbers)
+        graded["plain_marks"] = round(plain_awarded, 2)
+        graded["leniency"] = {"policy": "cbse", "version": cbse_policy.POLICY_VERSION, "level": policy_level,
+                              "adjustments": adjustments}
     graded["confidence"] = confidence_rules.derive(graded, review_reasons)
     return graded
 
@@ -1862,6 +1924,7 @@ def _score(grading: dict, rubric: dict) -> dict:
 
     graded = []
     repair_roman_subparts(rubric)              # stored rubrics from before the (i)/(ii) fix
+    level = cbse_policy.active_level(rubric)   # None unless CHECKER_LENIENCY=cbse
     for q in rubric["questions"]:
         atype = q.get("answer_type", "")
         try:                                   # stored rubrics from before the check: flag at scoring time too
@@ -1877,7 +1940,8 @@ def _score(grading: dict, rubric: dict) -> dict:
             subs = []
             for s in q["subparts"]:
                 r = _score_leaf(s, by_key.get(s["sub_id"]), s.get("answer_type") or atype,
-                                s.get("scheme_source") or q["scheme_source"])
+                                s.get("scheme_source") or q["scheme_source"], level,
+                                f"{q.get('question_text', '')} {s.get('text', '')}")
                 r["sub_id"] = s["sub_id"]
                 r["or_group"] = s.get("or_group")
                 subs.append(r)
@@ -1916,8 +1980,11 @@ def _score(grading: dict, rubric: dict) -> dict:
                 "page_index": first_pos.get("page_index"),
                 "y_start": first_pos.get("y_start"),
             }
+            if level:
+                gq["plain_marks"] = round(min(sum(s.get("plain_marks", s["marks_awarded"]) for s in counted_subs),
+                                              q["marks"]), 2)
         else:
-            gq = _score_leaf(q, by_key.get(q["q_no"]), atype, q["scheme_source"])
+            gq = _score_leaf(q, by_key.get(q["q_no"]), atype, q["scheme_source"], level, q.get("question_text", ""))
             gq.update({"q_no": q["q_no"], "has_subparts": False, "subpart_grades": []})
         gq["or_group"] = q.get("or_group")
         gq["scheme_source"] = q["scheme_source"]
@@ -2061,6 +2128,8 @@ def grade_sheet(
                 "missing_fields": info["missing_fields"], "graded_questions": [],
                 "total_marks_awarded": 0, "max_marks": rubric["total_marks"], "percentage": 0,
                 "overall_remarks": "Assignment cannot be graded: student identity incomplete."}
+    if cbse_policy.enabled() and not rubric.get("strictness"):
+        rubric = {**rubric, "strictness": strictness}      # the level falls back to this session's strictness
     return {**base, "is_valid": True, **_score(grading, rubric)}
 
 

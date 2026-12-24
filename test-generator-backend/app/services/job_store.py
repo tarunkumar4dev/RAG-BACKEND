@@ -372,6 +372,11 @@ class JobStore:
                              order by s.created_at, sh.created_at""",
                          (owner_id, owner_id, fingerprint))
 
+    def checker_leniency(self, teacher_id: str) -> Optional[str]:
+        """The CBSE leniency setting (strict / standard / lenient) of this teacher's institute, or None when it has
+        none (migration 71). Raises when the function is missing; the caller falls back to the session's strictness."""
+        return self._one("select public.a4_checker_leniency(%s::uuid)", (teacher_id,))
+
     def leniency_in_force(self, owner_id: str, fingerprint: str) -> list:
         """(sub_id, points_hash) pairs this owner has ruled lenient for this paper — newest ruling per
         key, 'normal' rows excluded. Empty when nothing was ruled."""

@@ -47,8 +47,8 @@ from app.routers.copy_checker_router import _compact, consistency_extras, key_re
 from app.routers.smart_assignment_router import DAILY_LIMIT, _storage_path, day_start_ist
 from app.services import smart_assignment_service as svc
 from app.services.answer_checker import (
-    advanced, answer_mapping, copy_check, key_confirm, leniency, name_check, portal_result, preprocess, reliability,
-    result_fingerprint, scheme_cache, upload_validation, verify,
+    advanced, answer_mapping, cbse_policy, copy_check, key_confirm, leniency, name_check, portal_result, preprocess,
+    reliability, result_fingerprint, scheme_cache, upload_validation, verify,
 )
 from app.services.answer_checker.usage_cost import (
     _COUNTERS, _CHECKER_PRICES_USD, INR_PER_USD, _price_inr, add_usage, emit_usage_event, est_cost_inr,
@@ -500,8 +500,22 @@ class JobWorker:
         self.store.mark_sheet_failed(sheet["id"], summary)
         logger.info(f"[jobs] attempt {str(sub['id'])[:8]} rejected: {[p['code'] for p in problems]}")
 
+    def _with_leniency(self, rubric: dict, teacher_id, strictness: str) -> dict:
+        """CHECKER_LENIENCY=cbse: the rubric with the leniency level this copy is marked at — the teacher's institute's
+        setting, else the session's strictness (cbse_policy.level_for). Unchanged when the policy is off or the level
+        is already set. A failed lookup (migration not applied yet) falls back to the strictness."""
+        if not cbse_policy.enabled() or not isinstance(rubric, dict) or rubric.get("leniency_level"):
+            return rubric
+        level = None
+        try:
+            level = self.store.checker_leniency(str(teacher_id)) if teacher_id else None
+        except Exception as e:      # noqa: BLE001 — the setting is optional; never fail a copy over it
+            logger.warning(f"[jobs] leniency setting unreadable ({type(e).__name__}): using the session's strictness")
+        return cbse_policy.with_level(rubric, level, strictness)
+
     def _grade(self, temps: list, rubric: dict, strictness: str) -> tuple:
         """grade_copy with the grade stage's per-call timeout; logs page prep and the Gemini call separately."""
+        rubric = self._with_leniency(rubric, (getattr(self, "_job", None) or {}).get("teacher_id"), strictness)
         t = time.time()
         prior = int(((getattr(self, "_job", None) or {}).get("usage") or {}).get("billed_calls") or 0)
         with svc.call_settings(timeout_s=GRADE_CALL_TIMEOUT_S), \
@@ -801,6 +815,7 @@ class JobWorker:
                     self._sheet_file(path, folder, f"p{i}_", MSG["PAGE_MISSING"], temps)
             t0 = time.time()
             strictness = session.get("strictness") or "medium"
+            rubric = self._with_leniency(rubric, job["teacher_id"], strictness)   # before the fingerprint reads it
             fp = None
             if answer_mapping.enabled():
                 # Same pages already checked under another student of this teacher → stop, don't grade silently.

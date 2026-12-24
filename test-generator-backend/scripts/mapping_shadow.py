@@ -15,8 +15,13 @@ SUPABASE_SERVICE_ROLE_KEY (to read copies and their page photos). Optional: CHEC
   # 3. report: re-print the summary of an earlier run
   python scripts/mapping_shadow.py report --out OUT
 
+  # 4. leniency (Phase 4): CBSE leniency rules off vs on (CHECKER_LENIENCY=cbse) on the N most recent checked copies,
+  #    each graded fresh both ways; lists every question that changed, the rule(s) and the direction
+  python scripts/mapping_shadow.py leniency --recent 30 --out OUT
+  python scripts/mapping_shadow.py leniency-report --out OUT
+
 Cost at today's prices: about ₹0.7 per grade at peak, plus ₹0.05–0.1 per v2 repair call. variance --repeat 5 with two
-schemes = 20 grades ≈ ₹15; shadow --recent 30 = 60 grades ≈ ₹45.
+schemes = 20 grades ≈ ₹15; shadow --recent 30 = 60 grades ≈ ₹45; leniency --recent 30 = 60 grades ≈ ₹50.
 """
 
 import argparse
@@ -41,6 +46,34 @@ def _grade(paths: list, rubric: dict, strictness: str, mapping: str) -> dict:
                                           "page": q.get("page_index"), "y": q.get("y_start")}
                           for q in result.get("graded_questions") or []},
             "map": result.get("mapping")}
+
+
+def _grade_leniency(paths: list, rubric: dict, strictness: str, on: bool, level) -> dict:
+    """One fresh grade with the CBSE leniency rules off or on (mapping as configured in the environment)."""
+    os.environ["CHECKER_LENIENCY"] = "cbse" if on else ""
+    from app.services.answer_checker import cbse_policy, copy_check
+    rb = cbse_policy.with_level(json.loads(json.dumps(rubric)), level, strictness) if on else json.loads(json.dumps(rubric))
+    t = time.time()
+    result, _ordered, usage = copy_check.grade_copy(paths, rb, strictness)
+    questions = {}
+    for q in result.get("graded_questions") or []:
+        leaves = q.get("subpart_grades") or [q]
+        adj = [dict(a, leaf=str(lf.get("sub_id") or q["q_no"])) for lf in leaves
+               for a in ((lf.get("leniency") or {}).get("adjustments") or [])]
+        questions[str(q["q_no"])] = {"marks": q.get("marks_awarded"), "na": bool(q.get("not_attempted")),
+                                     "plain": q.get("plain_marks"), "adjustments": adj,
+                                     "level": next(((lf.get("leniency") or {}).get("level") for lf in leaves
+                                                    if lf.get("leniency")), None)}
+    return {"leniency": "on" if on else "off", "seconds": round(time.time() - t, 1), "usage": usage,
+            "total": result.get("total_marks_awarded"), "questions": questions}
+
+
+def _institute_level(db, teacher_id):
+    try:
+        r = db.rpc("a4_checker_leniency", {"p_teacher": teacher_id}).execute()
+        return r.data if isinstance(r.data, str) else None
+    except Exception:          # migration 71 not applied: the session's strictness decides
+        return None
 
 
 def _assignment(run: dict) -> dict:
@@ -151,6 +184,91 @@ def report(args) -> None:
                 print("  ", *row)
 
 
+# ─── leniency (Phase 4) ─────────────────────────────────────────────────────────────────────────────────────────────
+def leniency(args) -> None:
+    from app.core.database import get_supabase_admin
+    db = get_supabase_admin()
+    rows = (db.table("check_sheets").select("id,session_id,pages,status,submission_id")
+            .in_("status", ["checked", "approved"]).is_("submission_id", "null")
+            .order("checked_at", desc=True).limit(args.recent * 3).execute().data or [])
+    sessions, picked = {}, []
+    for r in rows:
+        if len(picked) >= args.recent or not r.get("pages"):
+            continue
+        s = sessions.get(r["session_id"])
+        if s is None:
+            s = sessions[r["session_id"]] = (db.table("check_sessions")
+                                             .select("id,rubric,strictness,assignment_id,teacher_id")
+                                             .eq("id", r["session_id"]).limit(1).execute().data or [None])[0]
+        if s and s.get("rubric") and not s.get("assignment_id"):
+            picked.append((r, s))
+    out = Path(args.out)
+    results = []
+    for n, (r, s) in enumerate(picked, 1):
+        strictness = s.get("strictness") or "medium"
+        level = _institute_level(db, s.get("teacher_id"))
+        with tempfile.TemporaryDirectory() as tmp:
+            paths = []
+            for i, p in enumerate(r["pages"]):
+                data = db.storage.from_("answer-sheets").download(p)
+                fp = Path(tmp) / f"p{i}{Path(p).suffix or '.jpg'}"
+                fp.write_bytes(data)
+                paths.append(str(fp))
+            try:
+                off = _grade_leniency(paths, s["rubric"], strictness, False, level)
+                on = _grade_leniency(paths, s["rubric"], strictness, True, level)
+            except Exception as e:                      # one bad copy never stops the run
+                print(f"[{n}] {r['id'][:8]} skipped: {type(e).__name__}")
+                continue
+        results.append({"sheet": r["id"], "session": r["session_id"], "strictness": strictness,
+                        "institute_level": level, "off": off, "on": on})
+        _save(out, "leniency.json", results)
+        print(f"[{n}/{len(picked)}] {r['id'][:8]}  off {off['total']}  on {on['total']}")
+    leniency_report(args)
+
+
+def leniency_report(args) -> None:
+    """Two views. ACROSS RUNS: off (today's prompt) vs on, graded separately — what a teacher would see change, model
+    variance included. WITHIN THE ON RUN: the verdict-only marks vs the rules' marks from the same reading — the rules'
+    own effect, nothing else."""
+    results = json.loads((Path(args.out) / "leniency.json").read_text(encoding="utf-8"))
+    n = len(results) or 1
+    across, within, deltas, cost_off, cost_on, by_rule = [], [], [], [], [], {}
+    for c in results:
+        off, on = c["off"], c["on"]
+        deltas.append((on["total"] or 0) - (off["total"] or 0))
+        cost_off.append((off.get("usage") or {}).get("est_cost_inr", 0) or 0)
+        cost_on.append((on.get("usage") or {}).get("est_cost_inr", 0) or 0)
+        for q, b in on["questions"].items():
+            a = off["questions"].get(q) or {}
+            rules = sorted({r for adj in b.get("adjustments") or [] for r in adj.get("rules") or []})
+            for adj in b.get("adjustments") or []:
+                for r in adj.get("rules") or []:
+                    k = by_rule.setdefault(r, {"up": 0, "down": 0})
+                    k["up" if adj["to"] > adj["from"] else "down"] += 1
+                within.append((c["sheet"][:8], q, adj.get("leaf"), adj.get("point"), adj["from"], adj["to"],
+                               "up" if adj["to"] > adj["from"] else "down", ",".join(adj.get("rules") or []),
+                               " | ".join(adj.get("notes") or [])))
+            if a.get("marks") != b.get("marks"):
+                direction = "up" if (b.get("marks") or 0) > (a.get("marks") or 0) else "down"
+                why = ",".join(rules) if rules else "no rule: the two gradings read the answer differently"
+                across.append((c["sheet"][:8], f"Q{q}", a.get("marks"), b.get("marks"), direction, why))
+    print(f"\n{len(results)} copies. Total on − off: up {sum(1 for d in deltas if d > 0)}, down "
+          f"{sum(1 for d in deltas if d < 0)}, same {sum(1 for d in deltas if d == 0)}; mean {sum(deltas) / n:+.2f}")
+    print(f"cost per copy: off ₹{sum(cost_off) / n:.3f}   on ₹{sum(cost_on) / n:.3f}   "
+          f"extra ₹{(sum(cost_on) - sum(cost_off)) / n:+.3f}")
+    print("adjustments by rule (within the on run): "
+          + (", ".join(f"{r} up {v['up']} down {v['down']}" for r, v in sorted(by_rule.items())) or "none"))
+    if across:
+        print("\nQUESTIONS THAT CHANGED, off → on (copy, question, off, on, direction, rule)")
+        for row in across:
+            print("  ", *row)
+    if within:
+        print("\nEVERY RULE ADJUSTMENT (copy, question, sub-part, point, verdict marks, rule marks, direction, rule, why)")
+        for row in within:
+            print("  ", *row)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -165,11 +283,17 @@ def main():
     s.add_argument("--out", required=True)
     r = sub.add_parser("report")
     r.add_argument("--out", required=True)
+    le = sub.add_parser("leniency")
+    le.add_argument("--recent", type=int, default=30)
+    le.add_argument("--out", required=True)
+    lr = sub.add_parser("leniency-report")
+    lr.add_argument("--out", required=True)
     args = ap.parse_args()
     out = Path(args.out).resolve()
     if (Path(__file__).resolve().parents[2] in out.parents):
         sys.exit("--out must be OUTSIDE the repository: the results contain students' answers.")
-    {"variance": variance, "shadow": shadow, "report": report}[args.cmd](args)
+    {"variance": variance, "shadow": shadow, "report": report, "leniency": leniency,
+     "leniency-report": leniency_report}[args.cmd](args)
 
 
 if __name__ == "__main__":
