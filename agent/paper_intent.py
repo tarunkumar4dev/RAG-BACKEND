@@ -27,6 +27,8 @@ import unicodedata
 from dataclasses import asdict, dataclass, field
 from typing import Optional, Union
 
+from . import number_words as NW
+
 CLASS_MIN, CLASS_MAX = 6, 12
 MISSING_SIZE = "question_count_or_total_marks"
 
@@ -49,15 +51,11 @@ class PaperIntent:
 
 
 # ------------------------------------------------------------------ normalisation
-_DEV_DIGITS = str.maketrans("०१२३४५६७८९", "0123456789")
-_DROP_CP = {0x093C, 0x200C, 0x200D}               # nukta, zero-width (non-)joiner
-_ORD_SUFFIX = {"st", "nd", "rd", "th", "vi", "wi", "vin", "वीं", "वी", "वें", "वां"}
+_ORD_SUFFIX = NW.ORD_SUFFIX
 
 
 def _norm(text: str) -> str:
-    s = unicodedata.normalize("NFC", text or "").translate(_DEV_DIGITS).lower()
-    s = "".join(ch for ch in s if ord(ch) not in _DROP_CP)
-    s = s.replace("ँ", "ं").replace("ॉ", "ो")      # chandrabindu -> anusvara, ॉ -> ो
+    s = NW.fold(text)                                                   # lower, digits, nukta, chandrabindu (shared)
     s = s.replace("&", " and ")
     out = []
     for ch in s:
@@ -83,18 +81,10 @@ def _tokens(text: str) -> list[str]:
 
 
 _CONJ = {"and", "aur", "evam", "tatha", "और", "एवं", "तथा"}
-_EE, _OO, _RUN = re.compile("ee|ii"), re.compile("oo|uu"), re.compile(r"(.)\1+")
-
-
 def _key(tok: str) -> str:
     if tok.isascii() and tok.isalpha():
-        s = tok.replace("w", "v").replace("chh", "ch").replace("chch", "ch")
-        s = _RUN.sub(r"\1", _OO.sub("u", _EE.sub("i", s)))
-        if s in _CONJ:
-            return "and"
-        if len(s) > 3 and s.endswith("s") and not s.endswith(("ss", "us", "is")):
-            s = s[:-1]
-        return s
+        s = NW.spell_key(tok)
+        return "and" if s in _CONJ else s
     return "and" if tok in _CONJ else tok
 
 
@@ -133,93 +123,10 @@ def _scan(keys: list, table: dict, maxn: int = 8) -> list:
 
 
 # ------------------------------------------------------------------ numbers
-_NUM_WORDS = {
-    0: "zero shunya शून्य",
-    1: "one ek एक",
-    2: "two do दो",
-    3: "three teen tin तीन",
-    4: "four char chaar चार",
-    5: "five paanch panch paach पांच पाच",
-    6: "six chhe chhah chah chhai छह छः छे छै छ",
-    7: "seven saat sat सात",
-    8: "eight aath ath आठ",
-    9: "nine nau नौ",
-    10: "ten das dus दस",
-    11: "eleven gyarah gyaarah giyarah gyara ग्यारह",
-    12: "twelve barah baarah bara बारह",
-    13: "thirteen terah tehrah तेरह",
-    14: "fourteen chaudah chaudaah chaudha चौदह",
-    15: "fifteen pandrah pandrha pandra pandrah पंद्रह पन्द्रह",
-    16: "sixteen solah sola सोलह",
-    17: "seventeen satrah sattrah satra सत्रह सतरह",
-    18: "eighteen atharah athara atharah अठारह अट्ठारह",
-    19: "nineteen unnis unis unnees उन्नीस",
-    20: "twenty bees bis बीस",
-    21: "ikkis ikkees ekkis इक्कीस",
-    22: "baais bais baees बाईस बाइस",
-    23: "teis teees tevis तेईस तेइस",
-    24: "chaubis chaubees चौबीस",
-    25: "pachchis pachis pachees pachchees pachhis पच्चीस पचीस",
-    26: "chhabbis chhabbees chabbis छब्बीस",
-    27: "sattais sattaais सत्ताईस सत्ताइस",
-    28: "atthais atthaais athais अट्ठाईस अठाईस",
-    29: "unatis untis unattis उनतीस",
-    30: "thirty tees tis तीस",
-    31: "ikatis ikattis इकतीस इकत्तीस",
-    32: "battis battees बत्तीस",
-    33: "taintis tentis tetis तैंतीस तेंतीस",
-    34: "chauntis chautis चौंतीस",
-    35: "paintis pentis पैंतीस",
-    36: "chhattis chattis छत्तीस",
-    37: "saintis sentis सैंतीस",
-    38: "adtis adtees artis अड़तीस",
-    39: "untalis unchalis उनतालीस उन्तालीस",
-    40: "forty chalis chaalis चालीस",
-    41: "iktalis iktaalis इकतालीस",
-    42: "byalis bayalis बयालीस",
-    43: "taitalis tentalis tintalis तैंतालीस तिरतालीस",
-    44: "chauvalis chauwalis chavalis चौवालीस चवालीस चौआलीस",
-    45: "paintalis pentalis पैंतालीस",
-    46: "chhiyalis chhialis छियालीस",
-    47: "saitalis सैंतालीस",
-    48: "adtalis artalis अड़तालीस",
-    49: "unchas unanchas उनचास",
-    50: "fifty pachas pachaas panchas pachash पचास",
-    60: "sixty साठ",
-    70: "seventy sattar सत्तर",
-    80: "eighty assi अस्सी",
-    90: "ninety nabbe nabbe नब्बे",
-    100: "hundred sau सौ",
-}
-_NUM = _table(((w, v) for v, spec in _NUM_WORDS.items() for w in spec.split()), "number words")
-_NUM = {k[0]: v for k, v in _NUM.items()}
+_NUM = NW.CARDINAL                                      # the one table shared with tools/chapter_ref.py
 _NUM_COND = {_key("saath"): 60, _key("sath"): 60}       # "saath" is also "with": only before a marks / question word
-_EN_TENS = {"twenty": 20, "thirty": 30, "forty": 40, "fifty": 50, "sixty": 60, "seventy": 70, "eighty": 80, "ninety": 90}
-_EN_UNITS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9}
-
-_ORD_WORDS = {
-    1: "first pehla pehli pahla pahli पहला पहली पहले",
-    2: "second doosra dusra doosri दूसरा दूसरी",
-    3: "third teesra teesri तीसरा तीसरी",
-    4: "fourth chautha chauthi चौथा चौथी",
-    5: "fifth paanchva panchva paanchvi पांचवां पांचवा पांचवी",
-    6: "sixth chhathi chhathvi chhatvi chhathwi chhatha छठा छठी छठवीं छठवी",
-    7: "seventh saatvi satvi satwi saatvin सातवीं सातवी सातवां",
-    8: "eighth aathvi athvi aathwi aathvin आठवीं आठवी आठवां",
-    9: "ninth nauvi navi nauvin nawi नौवीं नौवी नवीं",
-    10: "tenth dasvi daswi dasvin dasveen dasvi दसवीं दसवी दसवें दसवां",
-    11: "eleventh gyarahvi gyarvi gyarhvi giyarvi gyaarahvi ग्यारहवीं ग्यारहवी ग्यारवीं",
-    12: "twelfth twelveth baarvi barvi barahvi baarahvi barhvi बारहवीं बारहवी बारवीं",
-    13: "thirteenth terahvi तेरहवीं",
-    14: "fourteenth chaudahvi चौदहवीं",
-    15: "fifteenth pandrahvi पंद्रहवीं",
-    16: "sixteenth solahvi सोलहवीं",
-    17: "seventeenth satrahvi सत्रहवीं",
-    18: "eighteenth atharahvi अठारहवीं",
-    19: "nineteenth unnisvi उन्नीसवीं",
-    20: "twentieth bisvi बीसवीं",
-}
-_ORD = {k[0]: v for k, v in _table(((w, v) for v, spec in _ORD_WORDS.items() for w in spec.split()), "ordinals").items()}
+_EN_TENS, _EN_UNITS = NW.EN_TENS, NW.EN_UNITS
+_ORD = NW.ORDINAL
 
 
 @dataclass
@@ -232,10 +139,11 @@ class _Span:
 
 # ------------------------------------------------------------------ small lexicons
 _CLASS_M = _words("class cls grade std standard kaksha kakshaa कक्षा क्लास कलास ग्रेड")
-_CHAPTER_M = _words("chapter chap ch chaptar chaitar adhyay adhyaay lesson paath अध्याय चैप्टर चेप्टर चैपटर पाठ")
+_CHAPTER_M = _words(NW.CHAPTER_WORDS)
 _NUMBER_W = _words("number no num nambar नंबर संख्या sankhya क्रमांक")
 _Q_WORDS = _words("question ques que qs qn mcq sawal sawaal savaal sawalon prashn prashan prashna प्रश्न प्रश्नों सवाल सवालों सवालो")
 _MARK_WORDS = _words("marks mark ank अंक अंकों मार्क्स मार्क मार्कस")
+_Q_OR_MARK = _Q_WORDS | _MARK_WORDS
 _EACH_W = _words("each per har pratyek prati प्रत्येक हर प्रति")
 _PAPER_NOUNS = _words("paper test exam examination quiz assessment worksheet pepar qp पेपर टेस्ट परीक्षा प्रश्नपत्र क्विज")
 _PAPER_WORD_HI = _words("patra पत्र")
@@ -408,6 +316,20 @@ def parse_paper_request(text: str) -> PaperIntent:
             j += 1
         return by_start.get(j), j
 
+    by_end = {sp.end: sp for sp in spans}
+
+    def after(i: int):                                         # the number span right after token i (number words skipped)
+        return next_number(i + 1)[0]
+
+    def before(i: int):                                        # the number span right before token i
+        j = i
+        while j > 0 and keys[j - 1] in _NUMBER_W:
+            j -= 1
+        return by_end.get(j)
+
+    def count_bound(sp) -> bool:                               # a question / marks word touches it: it is a count
+        return ((sp.end < n and keys[sp.end] in _Q_OR_MARK) or (sp.start > 0 and keys[sp.start - 1] in _Q_OR_MARK))
+
     class_grade: Optional[int] = None
     chapter_no: Optional[int] = None
 
@@ -418,33 +340,37 @@ def parse_paper_request(text: str) -> PaperIntent:
             if free(s) and CLASS_MIN <= s.value <= CLASS_MAX:
                 class_grade = s.value
                 claimed.add(id(s))
-    # 2. ordinals: "10th", "tenth", "dasvi", "दसवीं" are the class unless a chapter marker follows ("3rd chapter")
-    for s in spans:
-        if not (s.ordinal and free(s)):
+    # 2. an ordinal next to a chapter word IS the chapter, before or after it ("teesra adhyay", "3rd chapter", "chapter
+    #    tisra"), whatever number comes next. One exception: a class ordinal before the word keeps the class when the
+    #    chapter then has its own free number that is not a count ("gyarahvi, chapter chaar").
+    for i, k in enumerate(keys):
+        if k not in _CHAPTER_M or chapter_no is not None:
             continue
-        follows_chapter = s.end < n and keys[s.end] in _CHAPTER_M
-        if follows_chapter and next_number(s.end + 1)[0] is not None:
-            follows_chapter = False                            # "gyarahvi, chapter chaar": the chapter has its own number
-        if follows_chapter and chapter_no is None:
+        prv, nxt = before(i), after(i)
+        for s in (prv, nxt):
+            if not (s is not None and s.ordinal and free(s) and 1 <= s.value <= 60):
+                continue
+            if (s is prv and class_grade is None and CLASS_MIN <= s.value <= CLASS_MAX and free(nxt)
+                    and not nxt.ordinal and not count_bound(nxt)):
+                continue
             chapter_no = s.value
             claimed.add(id(s))
-        elif not follows_chapter and class_grade is None and CLASS_MIN <= s.value <= CLASS_MAX:
+            break
+    #    the other ordinals ("10th", "tenth", "dasvi", "दसवीं") are the class
+    for s in spans:
+        if s.ordinal and free(s) and class_grade is None and CLASS_MIN <= s.value <= CLASS_MAX:
             class_grade = s.value
             claimed.add(id(s))
-    # 3. chapter marker + number ("chapter 3", "अध्याय ३", "chapter number five")
+    # 3. a plain number next to a chapter word ("chapter 3", "अध्याय ३", "chapter number five", "3 chapter"): the one
+    #    after the word, unless it is the count ("chapter 3 20 questions" -> 3; "3 chapter 20 questions" -> 3).
     for i, k in enumerate(keys):
-        if k in _CHAPTER_M and chapter_no is None:
-            s, _ = next_number(i + 1)
-            if free(s) and 1 <= s.value <= 60:
-                chapter_no = s.value
-                claimed.add(id(s))
-    # 4. number + chapter marker ("teen number chapter", "3 chapter")
-    for s in spans:
-        if chapter_no is None and free(s) and not s.ordinal and 1 <= s.value <= 60:
-            _, j = next_number(s.end)
-            if j < n and keys[j] in _CHAPTER_M:
-                chapter_no = s.value
-                claimed.add(id(s))
+        if k not in _CHAPTER_M or chapter_no is not None:
+            continue
+        cand = [c for c in (after(i), before(i)) if free(c) and not c.ordinal and 1 <= c.value <= 60]
+        cand = [c for c in cand if not count_bound(c)] or cand      # "chapter 5 questions" still means chapter 5
+        if cand:
+            chapter_no = cand[0].value
+            claimed.add(id(cand[0]))
 
     # 5. questions / marks
     question_count: Optional[int] = None
@@ -459,6 +385,11 @@ def parse_paper_request(text: str) -> PaperIntent:
             if not _per_question(s, keys, n) and total_marks is None and 1 <= s.value <= 300:
                 total_marks = s.value
         elif kind == "count":
+            claimed.add(id(s))
+            if question_count is None and 1 <= s.value <= 200:
+                question_count = s.value
+    for s in spans:                                            # "questions 20", "प्रश्न: 20" (a number after the word)
+        if free(s) and not s.ordinal and s.start > 0 and keys[s.start - 1] in _Q_WORDS:
             claimed.add(id(s))
             if question_count is None and 1 <= s.value <= 200:
                 question_count = s.value

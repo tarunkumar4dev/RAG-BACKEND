@@ -232,6 +232,8 @@ def _days(res: dict) -> int:
 CONFIRM_USER_TEXT = "Blueprint theek hai, paper banao"   # what the teacher's Confirm tap is stored as (user message)
 _DRAFT_LOCKS: "OrderedDict[str, threading.Lock]" = OrderedDict()   # one generation per draft at a time (this process)
 _DRAFT_LOCKS_GUARD = threading.Lock()
+CLAIM_POLL_S = 0.05            # a request that lost the generation claim looks at the winner's claim this often
+CLAIM_LEASE_MARGIN_S = 60.0    # a claim older than the paper tool timeout + this is taken over (its worker died)
 
 
 def _draft_lock(did: str) -> threading.Lock:
@@ -673,9 +675,20 @@ class Agent:
                      preview={k: pv_ev[k] for k in ("title", "total_marks", "duration_min", "questions")})
         return d
 
-    def _reload_draft(self, did: str) -> None:
-        """Inside the per-draft lock: take the freshest stored copy (another request may have just generated it)."""
+    def _reload_draft(self, did: str, claimed_result: Optional[str] = None) -> None:
+        """Take the freshest copy of the draft. `claimed_result` is the finished draft the generating request stored in
+        the claim (the source of truth across workers: it is the JSON of the generated draft); without it, the copy in
+        this worker's memory / the drafts table."""
         d = None
+        if claimed_result:
+            try:
+                d = json.loads(claimed_result)
+            except ValueError:
+                d = None
+            if isinstance(d, dict):
+                self.drafts[did] = d
+                self._persist(did)          # this worker's cache now holds the generated draft too
+                return
         if self.mem is not None:
             d = self.mem.load_drafts(self.session_id).get(did)
         elif self.conn is not None:
@@ -708,8 +721,9 @@ class Agent:
             d["blueprint"] = {**d["blueprint"], "sections": secs, "sum_ok": True,
                               "question_count": sum(s["count"] for s in secs)}
         d["confirmed"] = True
+        # Not persisted here: this copy has no paper, and writing it could overwrite a copy another request just
+        # generated (the old double-generate on a cold worker). _confirm_generate claims the draft first.
         self.drafts[did] = d
-        self._persist(did)
         return d
 
     def run_confirm(self, draft_id, edits=None) -> Iterator[dict]:
@@ -772,14 +786,67 @@ class Agent:
         yield self._final(t0, route="confirm")
 
     def _confirm_generate(self, did: str, emit) -> dict:
-        """Worker thread: generate (or replay) one confirmed draft, one at a time per draft in this process."""
+        """Worker thread: generate (or replay) one confirmed draft. The in-process lock keeps this worker's requests in
+        line; the claim in the shared store (below) is what holds across workers."""
         with _draft_lock(did):
-            self._reload_draft(did)
             self.tools_used.append("generate_questions")
             try:
-                return self._paper_tool("generate_questions", _DraftRef(did), emit)
+                return self._claimed_generate(did, emit)
             except psycopg.OperationalError:
                 return {"status": "db_unavailable"}
+
+    def _claimed_generate(self, did: str, emit) -> dict:
+        """Exactly one request generates a draft: the one that wins an atomic compare-and-set claim in the agent store
+        (works across workers). Every other request replays the winner's result, or waits for it; if the winner failed
+        and released the claim, they report the failure (the teacher confirms again), they never generate on their own.
+        The request and the confirm turn make no model call either way."""
+        d = self.drafts.get(did)
+        if d is not None and d.get("paper") is not None:     # this request already holds the generated draft: replay it
+            return self._paper_tool("generate_questions", _DraftRef(did), emit)
+        from .store import Owner, get_store
+        store, owner = get_store(), Owner.of(self.ctx)
+        timeout = config.tool_timeout_s("paper")
+        end = time.time() + timeout
+        token, waited = None, False
+        while token is None:
+            try:
+                if not waited:
+                    got = store.claim_draft(owner, self.session_id, did, timeout + CLAIM_LEASE_MARGIN_S)
+                else:                                          # lost: look at the winner's claim without taking it
+                    row = store.get_draft_claim(owner, did)
+                    got = ({"state": "done", "result": row["result"]} if row and row["status"] == "done"
+                           else {"state": "busy"} if row else {"state": "released"})
+            except Exception as e:  # noqa: BLE001  claim table missing / store down: fall back to the in-process lock only
+                _plog.warning("draft claim unavailable (%s): confirming without a cross-worker claim", type(e).__name__)
+                self._reload_draft(did)
+                return self._paper_tool("generate_questions", _DraftRef(did), emit)
+            state = got["state"]
+            if state == "won":
+                token = got["token"]
+            elif state == "done":
+                self._reload_draft(did, got.get("result"))
+                return self._paper_tool("generate_questions", _DraftRef(did), emit)   # replay, never regenerate
+            elif state == "denied":
+                return {"status": "not_found"}
+            elif state == "released":
+                return {"status": "generation_failed", "retryable": True}
+            else:                                              # busy: another request is generating this draft
+                waited = True
+                if time.time() >= end:
+                    return {"status": "generation_failed", "retryable": True}
+                time.sleep(CLAIM_POLL_S)
+        res, finished = {"status": "generation_failed", "retryable": True}, False
+        try:
+            res = self._paper_tool("generate_questions", _DraftRef(did), emit)
+            if res.get("status") == "ok":
+                finished = store.finish_draft_claim(owner, did, token, json.dumps(self.drafts[did], default=str))
+            return res
+        finally:
+            if not finished:                                   # failed, or the result could not be stored: free the claim
+                try:
+                    store.release_draft_claim(owner, did, token)
+                except Exception as e:  # noqa: BLE001
+                    _plog.warning("draft claim release failed (%s)", type(e).__name__)
 
     # -- loop ------------------------------------------------------------
     def _check_cancel(self) -> None:

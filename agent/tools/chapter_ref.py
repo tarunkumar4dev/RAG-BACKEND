@@ -10,7 +10,7 @@ test-generator-backend's cbse_syllabus / maths_syllabus (the import pattern of p
 
 resolve() never raises: a network error, a 404, a bad body or a missing syllabus returns status "unavailable", so the
 caller can say "I cannot check the chapters right now" instead of guessing a chapter. Lists are cached per process per
-(class, subject) for 10 minutes; only a successful list is cached.
+(class, subject) for 10 minutes; only a successful list is cached. A timeout or connect error is retried once (0.3 s later).
 """
 from __future__ import annotations
 
@@ -24,6 +24,7 @@ import time
 import unicodedata
 from typing import Optional
 
+from agent import number_words as NW
 from agent.tools import real_paper
 
 logger = logging.getLogger(__name__)
@@ -31,6 +32,7 @@ logger = logging.getLogger(__name__)
 CACHE_TTL_S = 600.0
 HTTP_TIMEOUT_S = 6.0
 CONNECT_TIMEOUT_S = 3.0
+RETRY_BACKOFF_S = 0.3        # one retry after a timeout / connect error
 MAX_SUGGESTIONS = 5
 MIN_NAME_QUERY = 3          # a shorter fragment ("a", "of") would match nearly every chapter
 
@@ -88,18 +90,26 @@ def _from_payload(data) -> Optional[list]:
 
 
 def _fetch_http(root: str, class_grade, subject) -> Optional[list]:
+    """One GET of the chapter list; ONE retry after a short backoff when the first try timed out or could not connect
+    (a transient blip must not push a complete request to the paid model path). Any other failure answers None at once."""
     import httpx
-    try:
-        with httpx.Client(timeout=httpx.Timeout(HTTP_TIMEOUT_S, connect=CONNECT_TIMEOUT_S)) as c:
-            r = c.get(root + real_paper.CHAPTERS_PATH,
-                      params={"subject": str(subject), "class_grade": _class_digits(class_grade)})
-        if r.status_code != 200:
-            logger.warning("chapter_ref: %s answered %s", real_paper.CHAPTERS_PATH, r.status_code)
+    for attempt in (1, 2):
+        try:
+            with httpx.Client(timeout=httpx.Timeout(HTTP_TIMEOUT_S, connect=CONNECT_TIMEOUT_S)) as c:
+                r = c.get(root + real_paper.CHAPTERS_PATH,
+                          params={"subject": str(subject), "class_grade": _class_digits(class_grade)})
+            if r.status_code != 200:
+                logger.warning("chapter_ref: %s answered %s", real_paper.CHAPTERS_PATH, r.status_code)
+                return None
+            return _from_payload(r.json())
+        except (httpx.TimeoutException, httpx.ConnectError) as e:
+            logger.warning("chapter_ref: chapter list fetch %s failed: %s", attempt, type(e).__name__)
+            if attempt == 1:
+                time.sleep(RETRY_BACKOFF_S)
+        except Exception as e:  # noqa: BLE001  DNS, TLS, bad JSON: the caller reports "unavailable"
+            logger.warning("chapter_ref: chapter list fetch failed: %s", type(e).__name__)
             return None
-        return _from_payload(r.json())
-    except Exception as e:  # noqa: BLE001  timeout, DNS, TLS, bad JSON: the caller reports "unavailable"
-        logger.warning("chapter_ref: chapter list fetch failed: %s", type(e).__name__)
-        return None
+    return None
 
 
 def _fetch_local(class_grade, subject) -> Optional[list]:
@@ -143,35 +153,16 @@ def _chapter_list(class_grade, subject) -> Optional[list]:
 
 # ------------------------------------------------------------------------------------------------------ number parsing
 
-_FILLER = frozenset({
-    "chapter", "chapters", "ch", "chap", "no", "number", "num", "the", "wala", "wale", "wali", "vala", "vale", "vali",
-    "adhyay", "adhyaya", "अध्याय", "नंबर", "नं", "वाला", "वाली", "का", "की",
-})
-
-_WORD_NUMBERS: dict[str, int] = {}
-
-
-def _add_words(n: int, *words: str) -> None:
-    for w in words:
-        _WORD_NUMBERS[w] = n
+# words that only decorate a chapter reference. The chapter words and the number words come from agent/number_words.py
+# (the table paper_intent reads too); these are the extra fillers ("chapter no. 3", "teesra wala").
+_FILLER_EXTRA = frozenset(NW.word_key(w) for w in (
+    "chapters no number num the wala wale wali vala vale vali नंबर नं वाला वाली का की".split()))
+_FILLER = _FILLER_EXTRA | NW.CHAPTER_KEYS
 
 
-_add_words(1, "one", "first", "1st", "ek", "pehla", "pahla", "pehli", "pahli", "pehle", "pahle", "एक", "पहला", "पहली", "पहले")
-_add_words(2, "two", "second", "2nd", "do", "doosra", "dusra", "doosri", "dusri", "dooja", "दो", "दूसरा", "दूसरी", "दूसरे")
-_add_words(3, "three", "third", "3rd", "teen", "teesra", "tisra", "teesri", "tisri", "teesre", "तीन", "तीसरा", "तीसरी", "तीसरे")
-_add_words(4, "four", "fourth", "4th", "char", "chaar", "chautha", "chauthi", "chauthe", "चार", "चौथा", "चौथी", "चौथे")
-_add_words(5, "five", "fifth", "5th", "paanch", "panch", "paanchva", "panchva", "paanchwa", "panchwa", "paanchvan",
-           "पाँच", "पांच", "पाँचवा", "पांचवा", "पाँचवां", "पांचवां")
-_add_words(6, "six", "sixth", "6th", "chhe", "chhah", "che", "chhatha", "chhata", "chhatwa", "chhathva", "छह", "छः", "छठा", "छठी")
-_add_words(7, "seven", "seventh", "7th", "saat", "saatva", "satva", "saatwa", "सात", "सातवां", "सातवाँ", "सातवा")
-_add_words(8, "eight", "eighth", "8th", "aath", "aathva", "athva", "aathwa", "आठ", "आठवां", "आठवाँ", "आठवा")
-_add_words(9, "nine", "ninth", "9th", "nau", "nauva", "nauwa", "navva", "नौ", "नौवां", "नौवाँ", "नवां")
-_add_words(10, "ten", "tenth", "10th", "das", "dasva", "daswa", "दस", "दसवां", "दसवाँ", "दसवा")
-_add_words(11, "eleven", "eleventh", "11th", "gyarah", "gyarahva")
-_add_words(12, "twelve", "twelfth", "12th", "barah", "barahva")
-_add_words(13, "thirteen", "thirteenth", "13th", "terah", "terahva")
-_add_words(14, "fourteen", "fourteenth", "14th", "chaudah", "chaudahva")
-_add_words(15, "fifteen", "fifteenth", "15th", "pandrah", "pandrahva")
+def _is_filler(token: str) -> bool:
+    return NW.word_key(token) in _FILLER
+
 
 _ROMAN_VALUES = {"i": 1, "v": 5, "x": 10}
 
@@ -195,13 +186,9 @@ def _roman(token: str) -> Optional[int]:
 
 
 def _number_of(token: str) -> Optional[int]:
-    if token.isdigit():                       # ASCII and Devanagari digits alike
-        try:
-            return int(token)
-        except ValueError:
-            return None
-    if token in _WORD_NUMBERS:
-        return _WORD_NUMBERS[token]
+    got = NW.number_of(token)                 # digits (ASCII or Devanagari), cardinal and ordinal words in 3 scripts
+    if got is not None:
+        return got[0]
     return _roman(token)
 
 
@@ -209,14 +196,19 @@ def _tokens(text: str) -> list[str]:
     s = unicodedata.normalize("NFKC", str(text or "")).casefold()
     s = re.sub(r"[\s\-_.,:;()\[\]#/\\|–—]+", " ", s)
     s = re.sub(r"(?<=\D)(?=\d)|(?<=\d)(?=\D)", " ", s)   # "ch3", "अध्याय३"
-    return s.split()
+    out: list[str] = []
+    for t in s.split():
+        if out and out[-1].isdigit() and t in NW.ORD_SUFFIX:
+            continue                                         # "3rd" / "3वां": the ordinal suffix adds nothing
+        out.append(t)
+    return out
 
 
 def _parse_number(ref: str) -> tuple[Optional[int], str]:
     """(number, rest) for "3", "Chapter 3", "Ch-3", "chapter III", "अध्याय ३", "teesra", "third chapter" and for
     "Chapter 3 Metals and Non-metals" (rest = "metals and non metals"). (None, "") when the reference is a name."""
     toks = _tokens(ref)
-    kept = [t for t in toks if t not in _FILLER]
+    kept = [t for t in toks if not _is_filler(t)]
     if not kept:
         return None, ""
     n = _number_of(kept[0])
