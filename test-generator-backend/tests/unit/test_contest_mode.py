@@ -1226,3 +1226,73 @@ def test_contest_mode_ranks_a_late_attempt_behind_an_on_time_one_with_the_same_s
     assert cs._rank_key(on_time, True) < cs._rank_key(late, True)
     assert cs._rank_key(on_time) == cs._rank_key(late)                       # plain contests: unchanged
     assert cs._rank_key(late, True) < cs._rank_key({**on_time, "score": 2}, True)   # score still decides first
+
+
+# ── verifier round 3: raw JSON constants, NUL / surrogates, body size ───────────────────────────────────
+
+def _post_raw(env, attempt_id, raw: str, **headers):
+    return env.client.post(f"/api/v1/contests/{env.db.contest()['id']}/attempts/{attempt_id}/events",
+                           content=raw.encode("utf-8"), headers={"Content-Type": "application/json", **headers})
+
+
+@pytest.mark.parametrize("token", ["Infinity", "-Infinity", "NaN", "1e999", "-1e999"])
+@pytest.mark.parametrize("where", ["at", "detail", "detail_nested"])
+def test_non_finite_json_tokens_are_a_422_that_does_not_echo_the_input(env, token, where):
+    make_contest_mode(env)
+    open_contest(env)
+    a = start(env, S1).json()
+    ev = {"at": "1796122860000", "detail": "null"}
+    if where == "at":
+        ev["at"] = token
+    elif where == "detail":
+        ev["detail"] = token
+    else:
+        ev["detail"] = '{"faces": [0, %s]}' % token
+    raw = '{"session_token": "%s", "events": [{"type": "face_away", "at": %s, "detail": %s}]}' % (
+        a["session_token"], ev["at"], ev["detail"])
+    r = _post_raw(env, a["attempt_id"], raw)
+    assert r.status_code == 422, r.text
+    assert token not in r.text and a["session_token"] not in r.text
+    assert env.db.tables["contest_proctor_events"] == []
+
+
+def test_a_valid_raw_body_is_still_202_and_a_string_at_is_not_quoted_back(env):
+    make_contest_mode(env)
+    open_contest(env)
+    a = start(env, S1).json()
+    ok = _post_raw(env, a["attempt_id"], '{"session_token": "%s", "events": [{"type": "tab_hidden", "at": 1796122860000.5}]}'
+                   % a["session_token"])
+    assert ok.status_code == 202 and ok.json() == {"accepted": 1}
+    r = _post_raw(env, a["attempt_id"], '{"session_token": "%s", "events": [{"type": "tab_hidden", "at": "zzmarker77"}]}'
+                  % a["session_token"])
+    assert r.status_code == 422 and "zzmarker77" not in r.text
+    for raw in ("not json", "[1, 2]", "{", '{"session_token": "x", "events": "no"}'):
+        assert _post_raw(env, a["attempt_id"], raw).status_code == 422, raw
+    assert _post_raw(env, a["attempt_id"], "\xff\xfe").status_code == 422        # not UTF-8 once encoded? still not JSON
+
+
+def test_an_oversized_events_body_is_413_before_it_is_parsed(env):
+    make_contest_mode(env)
+    open_contest(env)
+    a = start(env, S1).json()
+    big = '{"session_token": "%s", "events": [], "pad": "%s"}' % (a["session_token"], "x" * (70 * 1024))
+    assert _post_raw(env, a["attempt_id"], big).status_code == 413
+    assert env.db.tables["contest_proctor_events"] == []
+
+
+def test_nul_and_lone_surrogates_are_stripped_from_detail_so_the_batch_is_stored(env):
+    make_contest_mode(env)
+    open_contest(env)
+    a = start(env, S1).json()
+    raw = ('{"session_token": "%s", "events": ['
+           '{"type": "paste_blocked", "at": 1796122860000, "detail": "a\\u0000b\\ud800c\\udfffd"},'
+           '{"type": "face_away", "at": 1796122860000, "detail": {"k\\u0000": "v\\ud83d", "n": [1]}},'
+           '{"type": "tab_hidden", "at": 1796122860000}]}') % a["session_token"]
+    r = _post_raw(env, a["attempt_id"], raw)
+    assert r.status_code == 202 and r.json() == {"accepted": 3}
+    stored = [e["detail"] for e in env.db.tables["contest_proctor_events"] if e["type"] != "device_switch"]
+    assert stored == ["abcd", '{"k":"v","n":[1]}', None]
+    for text in stored:
+        if text:
+            text.encode("utf-8")                                    # what Postgres needs: encodable, no NUL
+            assert chr(0) not in text

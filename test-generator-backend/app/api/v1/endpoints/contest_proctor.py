@@ -4,12 +4,14 @@ POST /api/v1/contests/:id/attempts/:attempt_id/events   -> student browser repor
                                                            device session token in the body is the credential)
 GET  /api/v1/contests/:id/proctor?since=ISO              -> per-attempt counts + newest events (contest's teacher)
 """
+import json
 import logging
+import math
 from typing import Any, List, Optional
 
-from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query, Request
 from fastapi.responses import JSONResponse
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field, ValidationError, field_validator
 from starlette.concurrency import run_in_threadpool
 
 from app.api.v1.endpoints.contest import NOT_TEACHER, get_required_user_id
@@ -48,9 +50,61 @@ class ProctorEventsRequest(BaseModel):
     events: List[ProctorEvent] = Field(max_length=svc.MAX_EVENTS)
 
 
+MAX_BODY_BYTES = 64 * 1024      # 20 events of <= 200 characters each is far below this
+
+
+class _BadBody(ValueError):
+    pass
+
+
+def _reject_constant(name: str):
+    raise _BadBody("not a JSON number")             # Infinity, -Infinity, NaN
+
+
+def _finite_float(text: str) -> float:
+    value = float(text)
+    if not math.isfinite(value):                      # 1e999 parses to inf
+        raise _BadBody("number out of range")
+    return value
+
+
+def _unprocessable(errors: list) -> JSONResponse:
+    """422 that never echoes the input (a hostile body must not be reflected, and FastAPI's own renderer fails on inf)."""
+    return JSONResponse(status_code=422, content={"detail": errors})
+
+
+async def _read_events_request(request: Request) -> ProctorEventsRequest:
+    """The events body, read once, size-checked first, parsed once. Raises HTTPException 413 or _BadBody /
+    ValidationError (both become a 422 without the input)."""
+    declared = request.headers.get("content-length")
+    if declared and declared.isdigit() and int(declared) > MAX_BODY_BYTES:
+        raise HTTPException(status_code=413, detail="Request body too large")
+    chunks, size = [], 0
+    async for chunk in request.stream():
+        size += len(chunk)
+        if size > MAX_BODY_BYTES:
+            raise HTTPException(status_code=413, detail="Request body too large")
+        chunks.append(chunk)
+    try:
+        data = json.loads(b"".join(chunks), parse_constant=_reject_constant, parse_float=_finite_float)
+    except _BadBody:
+        raise
+    except (ValueError, RecursionError):                 # bad JSON / bad UTF-8 / absurd nesting / huge integer literal
+        raise _BadBody("not valid JSON")
+    if not isinstance(data, dict):
+        raise _BadBody("body must be a JSON object")
+    return ProctorEventsRequest.model_validate(data)
+
+
 @router.post("/{contest_id}/attempts/{attempt_id}/events", status_code=202, response_model=ProctorEventsAccepted)
-async def post_proctor_events(contest_id: str, attempt_id: str, body: ProctorEventsRequest,
-                              background: BackgroundTasks):
+async def post_proctor_events(contest_id: str, attempt_id: str, request: Request, background: BackgroundTasks):
+    try:
+        body = await _read_events_request(request)
+    except _BadBody as e:
+        return _unprocessable([{"loc": ["body"], "msg": str(e), "type": "value_error"}])
+    except ValidationError as e:
+        return _unprocessable([{**err, "loc": ["body", *err["loc"]]}
+                               for err in e.errors(include_input=False, include_url=False, include_context=False)])
     events = [e.model_dump() for e in body.events]
     try:
         accepted, student_name = await run_in_threadpool(

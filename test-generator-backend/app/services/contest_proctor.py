@@ -13,6 +13,7 @@ import json
 import logging
 import math
 import os
+import re
 import threading
 import time
 from datetime import datetime, timezone
@@ -74,7 +75,10 @@ def parse_at(value) -> datetime:
     if "T" in text and " " in text:           # a "+05:30" offset in a query string arrives as " 05:30"
         head, _, tail = text.rpartition(" ")
         text = f"{head}+{tail}"
-    when = datetime.fromisoformat(text)
+    try:
+        when = datetime.fromisoformat(text)
+    except ValueError:                        # its own message quotes the input; ours must not
+        raise ValueError("at must be an ISO-8601 timestamp or a number")
     if when.tzinfo is None:
         when = when.replace(tzinfo=timezone.utc)
     try:
@@ -95,11 +99,27 @@ def check_type(value: str) -> str:
     return value
 
 
+_SURROGATES = re.compile("[" + chr(0xD800) + "-" + chr(0xDFFF) + "]")
+
+
+def _clean_text(value):
+    """Strip what Postgres text / jsonb refuses: NUL, and lone surrogates (a JSON escape for one decodes to a str that
+    cannot be encoded as UTF-8, so the insert would fail and the student's whole batch would be lost)."""
+    if isinstance(value, str):
+        return _SURROGATES.sub("", value.replace(chr(0), ""))
+    if isinstance(value, dict):
+        return {_clean_text(k): _clean_text(v) for k, v in value.items()}
+    if isinstance(value, list):
+        return [_clean_text(v) for v in value]
+    return value
+
+
 def detail_text(value) -> Optional[str]:
     """A client's `detail` as stored text: a string as is, an object as compact JSON, null as null. ValueError when it is
     anything else or longer than MAX_DETAIL characters."""
     if value is None:
         return None
+    value = _clean_text(value)
     if isinstance(value, dict):
         try:
             value = json.dumps(value, separators=(",", ":"), ensure_ascii=False, allow_nan=False)
