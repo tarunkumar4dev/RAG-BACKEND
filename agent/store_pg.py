@@ -364,6 +364,51 @@ class PostgresStore:
             return c.execute("DELETE FROM agent.queries WHERE user_id = %s AND institute_id = %s",
                              (o.user_id, o.institute_id)).rowcount
 
+    # -- paper generation claim (agent/sql/draft_claims.sql) -----------------------------------------------------
+
+    def claim_draft(self, o: Owner, sid: str, did: str, lease_s: float) -> dict:
+        """Atomic compare-and-set, same contract as SQLiteStore.claim_draft. One INSERT .. ON CONFLICT DO UPDATE .. WHERE
+        decides: a new row, or a take-over of a claim older than `lease_s`, returns the token; anything else returns
+        nothing and the row is read to say busy / done / denied."""
+        token = uuid.uuid4().hex
+        with self._conn() as c:
+            won = c.execute(
+                "INSERT INTO agent.draft_claims (draft_id, user_id, institute_id, session_id, token, status, claimed_at) "
+                "VALUES (%s,%s,%s,%s,%s,'generating', now()) "
+                "ON CONFLICT (draft_id) DO UPDATE SET token = EXCLUDED.token, claimed_at = now() "
+                "WHERE agent.draft_claims.status = 'generating' AND agent.draft_claims.user_id = EXCLUDED.user_id "
+                "AND agent.draft_claims.institute_id = EXCLUDED.institute_id "
+                "AND agent.draft_claims.claimed_at < now() - make_interval(secs => %s) RETURNING token",
+                (did, o.user_id, o.institute_id, sid, token, float(lease_s))).fetchone()
+            if won is not None:
+                return {"state": "won", "token": token}
+            row = c.execute("SELECT user_id, institute_id, status, result FROM agent.draft_claims WHERE draft_id = %s",
+                            (did,)).fetchone()
+        if row is None:
+            return {"state": "busy"}                      # released between the two statements: the caller asks again
+        if (str(row["user_id"]), str(row["institute_id"])) != (o.user_id, o.institute_id):
+            return {"state": "denied"}
+        return {"state": "done", "result": row["result"]} if row["status"] == "done" else {"state": "busy"}
+
+    def finish_draft_claim(self, o: Owner, did: str, token: str, result: str) -> bool:
+        with self._conn() as c:
+            return c.execute(
+                "UPDATE agent.draft_claims SET status = 'done', result = %s WHERE draft_id = %s AND token = %s "
+                "AND status = 'generating' AND user_id = %s AND institute_id = %s",
+                (result, did, token, o.user_id, o.institute_id)).rowcount > 0
+
+    def release_draft_claim(self, o: Owner, did: str, token: str) -> bool:
+        with self._conn() as c:
+            return c.execute(
+                "DELETE FROM agent.draft_claims WHERE draft_id = %s AND token = %s AND status = 'generating' "
+                "AND user_id = %s AND institute_id = %s", (did, token, o.user_id, o.institute_id)).rowcount > 0
+
+    def get_draft_claim(self, o: Owner, did: str) -> Optional[dict]:
+        with self._conn() as c:
+            r = c.execute("SELECT status, result FROM agent.draft_claims WHERE draft_id = %s AND user_id = %s "
+                          "AND institute_id = %s", (did, o.user_id, o.institute_id)).fetchone()
+        return {"status": r["status"], "result": r["result"]} if r else None
+
     # -- feedback ----------------------------------------------------------
 
     def set_feedback(self, o: Owner, sid: str, seq: int, rating: str, note: Optional[str]) -> bool:
@@ -398,4 +443,5 @@ class PostgresStore:
                 c.execute("DELETE FROM agent.feedback WHERE session_id = %s", (sid,))
             c.execute("DELETE FROM agent.sessions WHERE last_message_at < now() - make_interval(days => %s)", (days,))
             nq = c.execute("DELETE FROM agent.queries WHERE last_used_at < now() - make_interval(days => %s)", (days,)).rowcount
+            c.execute("DELETE FROM agent.draft_claims WHERE claimed_at < now() - make_interval(days => %s)", (days,))
         return {"sessions": len(old), "queries": nq}
