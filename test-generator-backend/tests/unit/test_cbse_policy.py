@@ -537,12 +537,12 @@ def test_the_institute_level_on_the_rubric_wins(policy_on):
 
 from tests.unit.test_grade_output_lean import RUBRIC as PROMPT_RUBRIC  # noqa: E402
 
-# Re-pinned 25 Dec 2026: the only change is report_language.TEACHER_VOICE_RULE in the reason rule (applied to
+# Re-pinned 25 Dec 2026 (English-only teacher voice): the only change vs main is report_language.TEACHER_VOICE_RULE in the reason rule (applied to
 # every copy, no flag). The CHECKER_LENIENCY=off guard below still holds against the new baseline.
-FROZEN = {("medium", True): "05f5246fec6afe9787c96ad5d51df3ff85276afa187c2a9cdd121956c9fafe52",
-          ("medium", False): "7b3d6d0b346814fe34b106f9e8b20f78664c0a610f7c3b86fa6f0f44a544a0e1",
-          ("easy", False): "d9ea4a5df0c592ff425d554d9778323210618584611f2dcdb4a430d137c59b1a",
-          ("hard", False): "b4599d7fe4c85a3a80b190860190bf68c4551b3153cc44685e49356185d2d7d2"}
+FROZEN = {("medium", True): "b072182139719caddbde1d473c59567a8c48bd918811b0b653781ed1a48a20d6",
+          ("medium", False): "1ce4497f247091188ed93667d9f5ec7b58d34c753539ef9c502284e38c91e8db",
+          ("easy", False): "f0648202edbf98de127c91cf71b5729663bfd50589e4b138fd6e79ee4d61ecd2",
+          ("hard", False): "364e87124116f7cf423fa7fb83f10073332cd342e4f25ce453aaef6b630e80b0"}
 
 
 def test_prompt_with_the_flag_off_is_byte_identical_to_main(monkeypatch):

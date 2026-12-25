@@ -134,7 +134,39 @@ def test_teacher_voice_in_grading_prompt_and_report_prompt():
 
 def test_report_prompt_still_formats():
     p = advanced._ADVICE_PROMPT.format(class_grade="10", language="Hindi", graded_json="[]")
-    assert "Sahi" in p and "Max 15 words" in p
+    assert "Max 15 words" in p and "Answer: 100. Student wrote: 150." in p
+
+
+_HINGLISH = ("sahi", "galat", "hona chahiye", "likha", "zaroori", "theek", "adhuri", "ka hissa", "nahi", " me ")
+
+
+def _english_only(text: str) -> None:
+    low = text.lower()
+    assert "plain english only" in low and "no hindi, no hinglish" in low
+    assert not [w for w in _HINGLISH if w in low], [w for w in _HINGLISH if w in low]
+    assert not any("\u0900" <= ch <= "\u097f" for ch in text)          # no Devanagari in the instructions
+
+
+def test_grading_prompt_asks_for_english_only():
+    rubric = {"questions": [b.q("1", 2, [b.pt(1, 2, "x")])], "total_marks": 2}
+    for strictness in ("easy", "medium", "hard"):
+        _english_only(svc._build_grading_prompt(rubric, strictness, False))
+
+
+def test_report_prompt_asks_for_english_only_whatever_the_setting():
+    graded = {"graded_questions": [], "max_marks": 0}
+    for lang in ("en", "hi"):
+        p = advanced.build_advice_prompt(graded, {"by_leaf": {}}, "10", lang)
+        _english_only(p)
+        assert "Write every text field in plain English" in p
+
+
+def test_examples_are_the_english_ones():
+    rule = report_language.TEACHER_VOICE_RULE
+    for example in ('"Correct"', '"Answer: 100. Student wrote: 150."', '"Formula correct. Calculation wrong."',
+                    '"Only one OR option is counted."'):
+        assert example in rule
+    assert "original script" in rule                         # quoted student words keep their script
 
 
 # ══ 3. arithmetic / answer-key re-check ═══════════════════════════════════════════════════════════════

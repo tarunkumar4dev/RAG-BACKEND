@@ -199,7 +199,8 @@ ERROR_LABEL = {
 _ADVICE_PROMPT = """\
 You are a strict but fair CBSE examiner. A class {class_grade} student just got this answer sheet back.
 The MARKS ARE FINAL — never change or question them. Your job is to say, briefly, why each mark was lost,
-the way a teacher writes in the margin. Write every text field in {language}.
+the way a teacher writes in the margin. Write every text field in plain English, whatever the language of
+the paper (quoted student words stay as written).
 
 For EACH question below you have: the question, what the student wrote, every marking point with its
 marks, the examiner's verdict, the student's words that earned it (evidence) and the examiner's reason,
@@ -256,16 +257,16 @@ Respond ONLY with JSON (no markdown):
         {{"step": "Snell's law: sin i / sin r = constant", "status": "correct", "note": "Correct."}}
       ],
       "fixes": [
-        "Definition: 'obliquely' likhna zaroori hai.",
-        "First law missing: incident ray, refracted ray, normal ek plane me."
+        "Definition: 'obliquely' missing.",
+        "First law missing: incident ray, refracted ray, normal in one plane."
       ],
-      "encouragement": "Snell's law sahi."
+      "encouragement": "Snell's law correct."
     }}
   ],
   "strengths": ["Numericals (Q7, Q9) fully correct with units"],
   "focus": ["Definitions: include every keyword the scheme asks for"],
   "study_plan": [{{"task": "Write both laws of refraction from memory and check", "why": "Lost 2 marks in Q4"}}],
-  "teacher_note": "Concepts theek; definitions adhuri, keywords chhoot rahe."
+  "teacher_note": "Knows concepts; definitions incomplete, keywords missing."
 }}
 
 One entry per question without sub-parts, one per sub-part (with sub_id). Cover EVERY entry below.

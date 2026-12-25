@@ -149,9 +149,12 @@ class TestPromptBuilders:
         assert "making food from sunlight" in prompt
         assert "JSON" in prompt
 
-    def test_advice_prompt_hindi(self):
-        prompt = build_advice_prompt(GRADING_RESULT, SOLUTIONS, "10", "hi")
-        assert "Hindi" in prompt
+    def test_advice_prompt_is_english_even_for_a_hindi_report(self):
+        # 25 Dec 2026: report feedback is plain English whatever the report language (owner's call).
+        hi = build_advice_prompt(GRADING_RESULT, SOLUTIONS, "10", "hi")
+        en = build_advice_prompt(GRADING_RESULT, SOLUTIONS, "10", "en")
+        assert hi == en
+        assert "plain English" in hi and "No Hindi, no Hinglish" in hi
 
 
 # ═══════════════════════════════════════════════════════════════════════
