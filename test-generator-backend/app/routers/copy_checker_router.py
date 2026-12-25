@@ -570,9 +570,10 @@ def _repair_rubric_total(c: _Caller, session: dict) -> None:
         return
     questions = rubric["questions"]
     roman_fixed = repair_roman_subparts(rubric)
+    or_fixed = or_groups.repair_subpart_or(rubric)     # CHECKER_SUBPART_OR: a/b sub-part choice (gated no-op when off)
     _auto_or_groups(questions)
     correct = _counted_total(questions)
-    if not correct or (abs(correct - float(rubric.get("total_marks") or 0)) < 0.01 and not roman_fixed):
+    if not correct or (abs(correct - float(rubric.get("total_marks") or 0)) < 0.01 and not roman_fixed and not or_fixed):
         return
     rubric["total_marks"] = correct
     stated = rubric.get("stated_max_marks")

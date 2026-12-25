@@ -48,8 +48,8 @@ from app.routers.copy_checker_router import _compact, consistency_extras, key_re
 from app.routers.smart_assignment_router import DAILY_LIMIT, _storage_path, day_start_ist
 from app.services import smart_assignment_service as svc
 from app.services.answer_checker import (
-    advanced, answer_mapping, cbse_policy, copy_check, key_confirm, leniency, name_check, paper_max, portal_result,
-    preprocess, reliability, result_fingerprint, scheme_cache, upload_validation, verify,
+    advanced, answer_mapping, cbse_policy, copy_check, key_confirm, leniency, name_check, or_groups, paper_max,
+    portal_result, preprocess, reliability, result_fingerprint, scheme_cache, upload_validation, verify,
 )
 from app.services.answer_checker.usage_cost import (
     _COUNTERS, _CHECKER_PRICES_USD, INR_PER_USD, _price_inr, add_usage, emit_usage_event, est_cost_inr,
@@ -799,7 +799,9 @@ class JobWorker:
         or failing it with the scheme's reason (scheme job failed: the teacher's Retry on the scheme re-opens it)."""
         if session.get("rubric_status") == "ready" and session.get("rubric"):
             rubric = session["rubric"]
-            if svc.repair_roman_subparts(rubric):   # built before the (i)/(ii)/(iii) fix: parts were lost as "OR"
+            roman_fixed = svc.repair_roman_subparts(rubric)   # built before the (i)/(ii)/(iii) fix: parts lost as "OR"
+            or_fixed = or_groups.repair_subpart_or(rubric)    # CHECKER_SUBPART_OR: a/b sub-part choice (gated no-op)
+            if roman_fixed or or_fixed:
                 try:
                     self.store.save_rubric(session["id"], rubric)
                     logger.info(f"[jobs] {self._job_tag} scheme repaired: (i)/(ii) parts all count, "

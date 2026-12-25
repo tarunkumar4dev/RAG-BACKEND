@@ -45,7 +45,7 @@ from google.genai import errors as genai_errors
 from google.genai import types as genai_types
 from app.services.math_spans import protect_math_json
 from app.core.config import settings
-from app.services.answer_checker import answer_mapping, cbse_policy, confidence as confidence_rules, crosscheck
+from app.services.answer_checker import answer_mapping, cbse_policy, confidence as confidence_rules, crosscheck, or_groups
 from app.services.answer_checker import report_language
 from app.services.answer_checker.usage_cost import call_cost_inr
 
@@ -1193,6 +1193,7 @@ def _validate_rubric(rubric: dict) -> dict:
                 for s, m in zip(subs, _even_sub_marks(q["marks"], len(subs))):
                     s["marks"] = m
             _fix_or_subparts(subs, q["q_no"])
+            or_groups.group_subpart_or(q, subs)        # CHECKER_SUBPART_OR: a/b sub-part internal choice (gated)
             sub_sum = _counted_sub_total(subs)
             if abs(sub_sum - q["marks"]) > 0.01:
                 logger.info(f"[RUBRIC] Q{q['q_no']}: sub-parts sum {sub_sum:g} != {q['marks']:g}, using sub-parts")
@@ -1277,6 +1278,8 @@ def _build_rubric_from_files(qp_files, key_files, max_retries: int = 2, teacher_
     key_files = key_files if isinstance(key_files, list) else ([key_files] if key_files else [])
     client = _get_client()
     base = RUBRIC_PROMPT + _MULTI_PAGE_NOTE.format(qp=len(qp_files), key=len(key_files))
+    if or_groups.subpart_or_enabled():                 # CHECKER_SUBPART_OR: sub-part OR schema hint (gated)
+        base += or_groups.PROMPT_NOTE
     if not key_files:
         base += _NO_KEY_NOTE
     if split_basis:
@@ -1956,6 +1959,7 @@ def _score(grading: dict, rubric: dict) -> dict:
 
     graded = []
     repair_roman_subparts(rubric)              # stored rubrics from before the (i)/(ii) fix
+    or_groups.repair_subpart_or(rubric)        # CHECKER_SUBPART_OR: stored rubrics from before the a/b fix (gated)
     level = cbse_policy.active_level(rubric)   # None unless CHECKER_LENIENCY=cbse
     for q in rubric["questions"]:
         atype = q.get("answer_type", "")

@@ -1,0 +1,273 @@
+"""CHECKER_SUBPART_OR: letter a/b internal choice BETWEEN sub-parts (Q15 = (i)1 + (ii)1 + (iii: a OR b)2).
+
+Before the fix, "15iiia"/"15iiib" were not recognised as OR alternatives (the service's _OR_SUB_RE only matches a
+roman/1-2 suffix on a letter base, "36ci"/"36cii"), so both counted: Q15 showed max 6 instead of 4 and the paper
+total inflated 30 → 32. With CHECKER_SUBPART_OR=on, or_groups.group_subpart_or / repair_subpart_or set the same
+or_group on the pair and every downstream stage (counted sub-total, per-student suppression, cap, total) treats it
+exactly like "36ci"/"36cii".
+
+No LLM calls: the rubric helpers are pure, and the per-student scoring here uses the SAME rule the grader applies
+in smart_assignment_service.grade_sheet (the "Sub-part internal choice: only the best of each OR group counts" block,
+~L1966-1983) re-expressed in _count_question() below — the grader itself is only reachable through a Gemini call.
+"""
+
+import pytest
+
+from app.services import smart_assignment_service as svc
+from app.services.answer_checker import or_groups
+
+
+# ── rubric fixtures (same shape as test_or_detection._q / _sp) ──────────────
+
+def _q(q_no, marks, or_group=None, section=None, subparts=None, question_text=""):
+    return {
+        "q_no": q_no, "marks": marks, "or_group": or_group,
+        "section": section, "answer_type": "descriptive",
+        "question_text": question_text, "scheme_source": "key", "model_answer": "",
+        "points": [{"id": f"{q_no}.1", "text": "Answer", "expected": "ans", "marks": marks}],
+        "subparts": subparts or [],
+    }
+
+
+def _sp(sub_id, marks, or_group=None, text=""):
+    return {"sub_id": sub_id, "marks": marks, "or_group": or_group,
+            "text": text, "scheme_source": "key", "model_answer": "",
+            "points": [{"id": f"{sub_id}.1", "text": "Pt", "expected": "x", "marks": marks}]}
+
+
+def _q15(printed=4, a="15iiia", b="15iiib", question_text=""):
+    """Q15 = (i)1 + (ii)1 + (iii: a OR b)2, printed total `printed`."""
+    return _q("15", printed, section="E", question_text=question_text, subparts=[
+        _sp("15i", 1), _sp("15ii", 1), _sp(a, 2), _sp(b, 2),
+    ])
+
+
+@pytest.fixture
+def flag_on(monkeypatch):
+    monkeypatch.setenv("CHECKER_SUBPART_OR", "on")
+
+
+@pytest.fixture
+def flag_off(monkeypatch):
+    monkeypatch.delenv("CHECKER_SUBPART_OR", raising=False)
+
+
+# ── the grader's sub-part suppression rule (no LLM) ─────────────────────────
+
+def _count_question(graded_subs, q_marks):
+    """Mirror of grade_sheet's sub-part internal-choice block: within each or_group only the best-scoring
+    sub counts; the question's awarded marks = sum of counted subs, capped at the printed question marks."""
+    groups = {}
+    for s in graded_subs:
+        if s.get("or_group"):
+            groups.setdefault(s["or_group"], []).append(s)
+    for members in groups.values():
+        best = max(members, key=lambda s: s["marks_awarded"])
+        for s in members:
+            s["counted"] = s is best
+    counted = [s for s in graded_subs if s.get("counted", True)]
+    return round(min(sum(s["marks_awarded"] for s in counted), q_marks), 2)
+
+
+def _graded_subs(rubric_q, awarded):
+    """Attach per-leaf marks_awarded (keyed by sub_id) and carry over the rubric's or_group / marks."""
+    out = []
+    for s in rubric_q["subparts"]:
+        got = awarded.get(s["sub_id"], 0.0)
+        out.append({"sub_id": s["sub_id"], "or_group": s.get("or_group"),
+                    "max_marks": s["marks"], "marks_awarded": got,
+                    "not_attempted": got <= 0})
+    return out
+
+
+# ── 1. detection + rubric marks ─────────────────────────────────────────────
+
+class TestGroupingByPrintedSum:
+    def test_sum_match_groups_and_keeps_question_marks(self, flag_on):
+        """Printed 4; collapsing (iii)a/b makes the sub-parts add to 4 → group, Q15 stays 4, paper 30."""
+        q = _q15(printed=4)
+        others = [_q(str(i), 1, section="A") for i in range(1, 27)]        # 26 × 1M
+        rubric = svc._validate_rubric({"questions": [q, *others], "stated_max_marks": 30})
+        rq = rubric["questions"][0]
+        assert rq["subparts"][2]["or_group"] == "15iii"
+        assert rq["subparts"][3]["or_group"] == "15iii"
+        assert rq["marks"] == 4.0
+        assert rubric["_computed_total"] == 30.0
+        assert rubric["total_marks"] == 30.0
+
+    def test_bracketed_and_spaced_ids(self, flag_on):
+        for a, b in [("15(iii)(a)", "15(iii)(b)"), ("15iii a", "15iii b")]:
+            q = _q15(printed=4, a=a, b=b)
+            svc._validate_rubric({"questions": [q], "stated_max_marks": None})
+            assert q["subparts"][2]["or_group"] == "15iii"
+            assert q["subparts"][3]["or_group"] == "15iii"
+            assert q["marks"] == 4.0
+
+
+class TestGroupingByOrText:
+    def test_or_word_groups_even_without_sum_match(self, flag_on):
+        """Printed is wrong/absent but the text says OR → group on the evidence."""
+        q = _q15(printed=6, question_text="(iii) Prove the identity  OR  Solve for x.")
+        svc._validate_rubric({"questions": [q], "stated_max_marks": None})
+        assert q["subparts"][2]["or_group"] == "15iii"
+        assert q["marks"] == 4.0
+
+    def test_devanagari_athva(self, flag_on):
+        q = _q15(printed=6)
+        q["subparts"][2]["text"] = "समीकरण हल करें अथवा सिद्ध करें"
+        svc._validate_rubric({"questions": [q], "stated_max_marks": None})
+        assert q["subparts"][2]["or_group"] == "15iii"
+
+    def test_lowercase_or_in_prose_is_not_evidence(self, flag_on):
+        """A plain lower-case "or" in a question is normal prose, not a choice marker."""
+        q = _q15(printed=6, question_text="(iii) name iron or copper and give a use")
+        svc._validate_rubric({"questions": [q], "stated_max_marks": None})
+        assert q["subparts"][2]["or_group"] is None     # no sum match, no capital OR → not grouped
+
+
+class TestNoFalseGrouping:
+    def test_unsure_is_flagged_not_grouped(self, flag_on):
+        """6-mark question, no OR text and collapsing doesn't reach 6 → leave compulsory, flag for review."""
+        q = _q15(printed=6)
+        svc._validate_rubric({"questions": [q], "stated_max_marks": None})
+        assert q["subparts"][2]["or_group"] is None
+        assert q["subparts"][3]["or_group"] is None
+        assert q["marks"] == 6.0                         # today's behaviour: sub-parts sum
+        assert q.get("subpart_or_review")
+        assert q["subpart_or_review"][0]["base"] == "15iii"
+
+    def test_plain_subpart_letters_not_grouped(self, flag_on):
+        """15a/15b are the two sub-parts of Q15 (base == q_no), never an internal choice."""
+        q = _q("15", 2, subparts=[_sp("15a", 1), _sp("15b", 1)])
+        svc._validate_rubric({"questions": [q], "stated_max_marks": None})
+        assert q["subparts"][0].get("or_group") is None
+        assert q["subparts"][1].get("or_group") is None
+
+    def test_unequal_marks_not_grouped(self, flag_on):
+        q = _q("15", 4, question_text="OR", subparts=[_sp("15i", 1), _sp("15iiia", 2), _sp("15iiib", 1)])
+        svc._validate_rubric({"questions": [q], "stated_max_marks": None})
+        assert q["subparts"][1].get("or_group") is None
+        assert q["subparts"][2].get("or_group") is None
+
+
+# ── 2. per-student scoring (only the best attempted alternative counts) ──────
+
+def _build(printed=4, stated=30):
+    q = _q15(printed=printed)
+    rubric = svc._validate_rubric({"questions": [q], "stated_max_marks": stated})
+    return rubric["questions"][0]
+
+
+class TestStudentScoring:
+    def test_ranvir_q15_3_of_4(self, flag_on):
+        rq = _build()
+        subs = _graded_subs(rq, {"15i": 1, "15ii": 0, "15iiia": 2, "15iiib": 2})
+        assert _count_question(subs, rq["marks"]) == 3.0
+
+    def test_ranvir_paper_total_25_5(self, flag_on):
+        """Full paper 30: Q15 (4) + a 26-mark section. Ranvir: Q15 3/4, rest 22.5 → 25.5 (bug gave 27.5)."""
+        q15 = _q15(printed=4)
+        rest = _q("R", 26, section="D")
+        rubric = svc._validate_rubric({"questions": [q15, rest], "stated_max_marks": 30})
+        assert rubric["_computed_total"] == 30.0
+        rq15 = rubric["questions"][0]
+        q15_marks = _count_question(_graded_subs(rq15, {"15i": 1, "15ii": 0, "15iiia": 2, "15iiib": 2}), rq15["marks"])
+        assert q15_marks == 3.0
+        assert round(q15_marks + 22.5, 2) == 25.5
+
+    def test_shakti_paper_total_28_5(self, flag_on):
+        rq15 = _build()
+        q15_marks = _count_question(_graded_subs(rq15, {"15i": 1, "15ii": 0, "15iiia": 2, "15iiib": 2}), rq15["marks"])
+        assert round(q15_marks + 25.5, 2) == 28.5        # bug gave 30.5
+
+    def test_only_b_attempted_counts(self, flag_on):
+        rq = _build()
+        subs = _graded_subs(rq, {"15i": 1, "15ii": 1, "15iiia": 0, "15iiib": 2})
+        assert _count_question(subs, rq["marks"]) == 4.0
+        a = next(s for s in subs if s["sub_id"] == "15iiia")
+        b = next(s for s in subs if s["sub_id"] == "15iiib")
+        assert b["counted"] is True
+        assert a["counted"] is False
+
+    def test_compulsory_ab_no_evidence_both_count(self, flag_on):
+        """6-mark question left ungrouped (TestNoFalseGrouping) → both alternatives count, Q15 = 1+1+2+2 cap 6."""
+        rq = _build(printed=6, stated=None)
+        subs = _graded_subs(rq, {"15i": 1, "15ii": 1, "15iiia": 2, "15iiib": 2})
+        assert _count_question(subs, rq["marks"]) == 6.0
+
+
+# ── 3. stored-rubric repair at scoring time ─────────────────────────────────
+
+class TestRepairStoredRubric:
+    def _stored_inflated(self):
+        """What a pre-fix build stored: Q15 ungrouped with marks 6 and a real 26-mark rest → the questions add
+        up to 32 while the teacher/printed total is 30 (the 32/30 shape)."""
+        q15 = {"q_no": "15", "marks": 6.0, "or_group": None, "section": "E", "answer_type": "descriptive",
+               "question_text": "", "scheme_source": "key", "points": [],
+               "subparts": [_sp("15i", 1), _sp("15ii", 1), _sp("15iiia", 2), _sp("15iiib", 2)]}
+        rest = {"q_no": "R", "marks": 26.0, "or_group": None, "section": "D", "answer_type": "descriptive",
+                "question_text": "", "scheme_source": "key", "points": [], "subparts": []}
+        return {"questions": [q15, rest], "stated_max_marks": 30, "teacher_total": 30, "total_marks": 30}
+
+    def test_total_gap_repair(self, flag_on):
+        rubric = self._stored_inflated()
+        changed = or_groups.repair_subpart_or(rubric)
+        assert changed is True
+        q15 = rubric["questions"][0]
+        assert q15["subparts"][2]["or_group"] == "15iii"
+        assert q15["marks"] == 4.0
+        assert rubric["_computed_total"] == 30.0
+        assert "marks_mismatch" not in rubric
+
+    def test_repair_is_idempotent(self, flag_on):
+        rubric = self._stored_inflated()
+        or_groups.repair_subpart_or(rubric)
+        assert or_groups.repair_subpart_or(rubric) is False   # nothing left to group
+        assert rubric["questions"][0]["marks"] == 4.0
+
+
+# ── 4. flag OFF → identical to today; existing OR behaviour unchanged ────────
+
+class TestFlagOff:
+    def test_group_is_noop_when_off(self, flag_off):
+        q = _q15(printed=4)
+        assert or_groups.group_subpart_or(q, q["subparts"]) == []
+        assert all(s.get("or_group") is None for s in q["subparts"])
+
+    def test_repair_is_noop_when_off(self, flag_off):
+        rubric = TestRepairStoredRubric()._stored_inflated()
+        assert or_groups.repair_subpart_or(rubric) is False
+        assert rubric["questions"][0]["marks"] == 6.0        # unchanged
+
+    def test_validate_rubric_matches_today(self, flag_off):
+        """Off, Q15 keeps the pre-fix (buggy) shape: ungrouped, marks 6, total inflated — proves no silent change."""
+        q = _q15(printed=4)
+        rubric = svc._validate_rubric({"questions": [q], "stated_max_marks": 30})
+        rq = rubric["questions"][0]
+        assert all(s.get("or_group") is None for s in rq["subparts"])
+        assert rq["marks"] == 6.0
+        assert rq.get("subpart_or_review") is None
+
+
+class TestExistingOrUnchanged:
+    """36ci/36cii and roman (i)/(ii)/(iii) behave the same with the flag ON (the new code must not touch them)."""
+
+    def test_ci_cii_still_grouped_by_fix_or_subparts(self, flag_on):
+        q = _q("36", 6, section="E", subparts=[_sp("36a", 1), _sp("36b", 1), _sp("36ci", 2), _sp("36cii", 2)])
+        rubric = svc._validate_rubric({"questions": [q], "stated_max_marks": None})
+        rq = rubric["questions"][0]
+        assert rq["subparts"][2]["or_group"] == "36c"
+        assert rq["subparts"][3]["or_group"] == "36c"
+        assert rq["marks"] == 4.0
+
+    def test_roman_siblings_not_grouped(self, flag_on):
+        q = _q("16", 4, subparts=[_sp("16i", 1), _sp("16ii", 1), _sp("16iii", 1), _sp("16iv", 1)])
+        svc._validate_rubric({"questions": [q], "stated_max_marks": None})
+        assert all(s.get("or_group") is None for s in q["subparts"])
+        assert q["marks"] == 4.0
+
+    def test_letter_base_leaves_roman_suffix_alone(self):
+        assert or_groups._letter_base("36cii", "36") is None      # ends in roman, not a/b/c/d
+        assert or_groups._letter_base("15iiia", "15") == "15iii"
+        assert or_groups._letter_base("15a", "15") is None        # plain sub-part letter
+        assert or_groups._letter_base("36ca", "36") == "36c"
