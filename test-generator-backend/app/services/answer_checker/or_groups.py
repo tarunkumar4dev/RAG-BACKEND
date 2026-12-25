@@ -207,11 +207,22 @@ def _counted_total(questions: list) -> float:
     return total
 
 
-def _has_or_text(members: list, q_text: str) -> bool:
-    blob = ' '.join([str(q_text or '')]
-                    + [str(s.get('text') or '') for s in members]
-                    + [str(s.get('model_answer') or '') for s in members])
-    return bool(_OR_WORD_RE.search(blob)) or ('अथवा' in blob)
+def _has_or(text) -> bool:
+    t = str(text or '')
+    return bool(_OR_WORD_RE.search(t)) or ('अथवा' in t)
+
+
+def _member_or(members: list) -> bool:
+    """OR / अथवा inside the pair's OWN text or model answer — always belongs to THIS pair, even when the
+    question holds several a/b pairs."""
+    return any(_has_or(s.get('text')) or _has_or(s.get('model_answer')) for s in members)
+
+
+def _or_tied(members: list, q_text, single_in_question: bool) -> bool:
+    """Is a standalone OR evidence for THIS pair? Inside the pair's own text it always is. A bare OR in the
+    question text is attributed to the pair only when it is the question's ONLY a/b pair — with more than one,
+    the OR cannot be tied to one of them, so it is not evidence (the pair is left for review instead)."""
+    return _member_or(members) or (single_in_question and _has_or(q_text))
 
 
 def _letter_candidates(subs: list, q_no) -> dict:
@@ -241,12 +252,17 @@ def group_subpart_or(q: dict, subs: list) -> list:
     printed = _num(q.get('marks'))
     base_counted = _counted(subs)
     q_text = q.get('question_text') or q.get('text') or ''
+    cands = _letter_candidates(subs, q.get('q_no', ''))
+    single = len(cands) == 1
     review: list = []
-    for base, members in _letter_candidates(subs, q.get('q_no', '')).items():
+    for base, members in cands.items():
         mk = _num(members[0].get('marks'))
+        # The sum-match test (collapsing this pair makes the sub-parts total the printed question marks) is only
+        # trustworthy when it is the question's only a/b pair: with two equal pairs, collapsing EITHER reaches the
+        # same total, so sum-match cannot say which one is the choice. Then only an OR tied to the pair groups it.
         collapsed = base_counted - (len(members) - 1) * mk
-        sum_match = printed > 0 and abs(collapsed - printed) < 0.01
-        if _has_or_text(members, q_text) or sum_match:
+        sum_match = single and printed > 0 and abs(collapsed - printed) < 0.01
+        if _or_tied(members, q_text, single) or sum_match:
             for m in members:
                 m['or_group'] = base
         else:
@@ -277,32 +293,36 @@ def _recompute(rubric: dict) -> None:
 
 def repair_subpart_or(rubric: dict) -> bool:
     """Scoring-time repair of a STORED rubric built before this fix (its q['marks'] and total already inflated).
-    Groups a letter a/b pair only on firm evidence — a standalone OR/अथवा in the text, or a paper total that
-    exceeds the teacher/printed total by exactly one candidate pair's marks when that pair is the only candidate.
-    Returns True if anything changed. No-op unless the flag is on. Run next to svc.repair_roman_subparts."""
+    Groups a letter a/b pair only on firm evidence — an OR/अथवा tied to that pair (its own text, or the OR in a
+    question that has just one a/b pair), or a paper total that exceeds the teacher/printed total by exactly the
+    marks of the single remaining ungrouped candidate pair. Returns True if anything changed. No-op unless the
+    flag is on. Run next to svc.repair_roman_subparts."""
     if not subpart_or_enabled():
         return False
     questions = (rubric or {}).get('questions') or []
     if not questions:
         return False
-    all_cands = []                                   # (q, base, members, mk)
-    for q in questions:
-        for base, members in _letter_candidates(q.get('subparts') or [], q.get('q_no', '')).items():
-            all_cands.append((q, base, members, _num(members[0].get('marks'))))
     changed = False
-    for q, base, members, mk in all_cands:           # 1) text evidence groups regardless of the total
-        if _has_or_text(members, q.get('question_text') or q.get('text') or ''):
-            for m in members:
-                m['or_group'] = base
-            changed = True
+    for q in questions:                              # 1) OR tied to a pair (member text, or the question's
+        subs = q.get('subparts') or []               #    only pair) groups it regardless of the total
+        cands = _letter_candidates(subs, q.get('q_no', ''))
+        single = len(cands) == 1
+        q_text = q.get('question_text') or q.get('text') or ''
+        for base, members in cands.items():
+            if _or_tied(members, q_text, single):
+                for m in members:
+                    m['or_group'] = base
+                changed = True
     target = _num(rubric.get('teacher_total')) or _num(rubric.get('stated_max_marks'))
-    if target:                                       # 2) only-candidate pair that exactly closes the total gap
-        gap = _counted_total(questions) - target
-        if gap > 0.01:
-            remaining = [c for c in all_cands if not c[2][0].get('or_group')]
-            fits = [c for c in remaining if abs((len(c[2]) - 1) * c[3] - gap) < 0.01]
-            if len(fits) == 1:
-                _q, base, members, mk = fits[0]
+    if target:                                       # 2) ONE ungrouped candidate left whose marks are exactly
+        remaining = []                               #    the paper's over-count → it is that pair
+        for q in questions:
+            for base, members in _letter_candidates(q.get('subparts') or [], q.get('q_no', '')).items():
+                remaining.append((q, base, members, _num(members[0].get('marks'))))
+        if len(remaining) == 1:
+            gap = _counted_total(questions) - target
+            _q, base, members, mk = remaining[0]
+            if gap > 0.01 and abs((len(members) - 1) * mk - gap) < 0.01:
                 for m in members:
                     m['or_group'] = base
                 changed = True

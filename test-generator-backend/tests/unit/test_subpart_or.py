@@ -271,3 +271,149 @@ class TestExistingOrUnchanged:
         assert or_groups._letter_base("15iiia", "15") == "15iii"
         assert or_groups._letter_base("15a", "15") is None        # plain sub-part letter
         assert or_groups._letter_base("36ca", "36") == "36c"
+
+
+# ── 5. OR evidence must belong to the pair, not any OR in the question ───────
+
+def _or_pair(sub_a="20iiia", sub_b="20iiib", marks=2, a_text="", b_text=""):
+    return [_sp(sub_a, marks, text=a_text), _sp(sub_b, marks, text=b_text)]
+
+
+class TestOrEvidenceScoping:
+    def test_question_or_ties_to_the_only_pair(self, flag_on):
+        """Single a/b pair + bare "OR" in the question → tied to it (sum doesn't need to match)."""
+        q = _q("20", 6, question_text="(iii) Prove A  OR  prove B", subparts=[
+            _sp("20i", 1), _sp("20ii", 1), *_or_pair()])
+        svc._validate_rubric({"questions": [q], "stated_max_marks": None})
+        assert q["subparts"][2]["or_group"] == "20iii"
+        assert q["subparts"][3]["or_group"] == "20iii"
+
+    def test_question_or_not_tied_when_two_pairs(self, flag_on):
+        """Two a/b pairs and only a bare "OR" in the question → cannot tie it → group NEITHER, flag both."""
+        q = _q("20", 10, question_text="Answer all. OR where shown.", subparts=[
+            *_or_pair("20iiia", "20iiib"), *_or_pair("20iva", "20ivb")])
+        svc._validate_rubric({"questions": [q], "stated_max_marks": None})
+        assert all(s.get("or_group") is None for s in q["subparts"])
+        bases = {r["base"] for r in q.get("subpart_or_review") or []}
+        assert bases == {"20iii", "20iv"}
+
+    def test_one_or_pair_plus_one_compulsory_pair(self, flag_on):
+        """Two a/b pairs; OR lives in the (iii) pair's OWN text → only (iii) is grouped, (iv) stays compulsory."""
+        q = _q("20", 6, subparts=[
+            *_or_pair("20iiia", "20iiib", a_text="factorise  OR  use the formula"),
+            *_or_pair("20iva", "20ivb")])
+        svc._validate_rubric({"questions": [q], "stated_max_marks": None})
+        assert q["subparts"][0]["or_group"] == "20iii"      # grouped
+        assert q["subparts"][1]["or_group"] == "20iii"
+        assert q["subparts"][2].get("or_group") is None     # compulsory, left alone
+        assert q["subparts"][3].get("or_group") is None
+        assert [r["base"] for r in q.get("subpart_or_review") or []] == ["20iv"]
+
+    def test_sum_match_disabled_with_two_pairs(self, flag_on):
+        """With two equal pairs, collapsing EITHER reaches the printed marks, so sum-match must not group one.
+        No OR anywhere → group nothing, flag both."""
+        q = _q("20", 8, subparts=[
+            _sp("20i", 1), _sp("20ii", 1), *_or_pair("20iiia", "20iiib"), *_or_pair("20iva", "20ivb")])
+        svc._validate_rubric({"questions": [q], "stated_max_marks": None})
+        assert all(s.get("or_group") is None for s in q["subparts"][2:])
+        assert {r["base"] for r in q.get("subpart_or_review") or []} == {"20iii", "20iv"}
+
+
+# ── 6. both options attempted: only the better counts, no penalty, max stays 4 ──
+
+def _gsub(sub_id, or_group, awarded, attempted=True, max_marks=2):
+    """A graded sub-part leaf as grade_copy would emit it."""
+    return {"sub_id": sub_id, "or_group": or_group, "max_marks": max_marks,
+            "marks_awarded": awarded, "not_attempted": not attempted}
+
+
+def _iii_pair(a_awarded, b_awarded, a_att=True, b_att=True):
+    return [_gsub("15iiia", "15iii", a_awarded, a_att), _gsub("15iiib", "15iii", b_awarded, b_att)]
+
+
+class TestBothOptionsAttempted:
+    """The (iii) OR group is out of 2. _count_question mirrors grade_sheet: best counts, loser ignored, capped."""
+
+    def test_a_correct_b_wrong_counts_a(self, flag_on):
+        subs = _iii_pair(2, 0)                                   # a correct, b attempted but wrong
+        assert _count_question(subs, 2) == 2.0
+        a, b = subs
+        assert a["counted"] is True and b["counted"] is False
+
+    def test_a_wrong_b_correct_counts_b(self, flag_on):
+        subs = _iii_pair(0, 2)
+        assert _count_question(subs, 2) == 2.0
+        a, b = subs
+        assert a["counted"] is False and b["counted"] is True
+
+    def test_both_correct_is_two_not_four(self, flag_on):
+        subs = _iii_pair(2, 2)
+        assert _count_question(subs, 2) == 2.0                   # never 4 — not summed
+        assert sum(1 for s in subs if s["counted"]) == 1
+
+    def test_both_wrong_is_zero(self, flag_on):
+        subs = _iii_pair(0, 0)
+        assert _count_question(subs, 2) == 0.0
+
+    def test_full_q15_max_stays_4_when_both_attempted(self, flag_on):
+        subs = [_gsub("15i", None, 1, max_marks=1), _gsub("15ii", None, 1, max_marks=1),
+                *_iii_pair(2, 2)]
+        assert _count_question(subs, 4) == 4.0                   # 1 + 1 + best(2) = 4, capped at 4
+
+    def test_ignored_option_shown_as_not_counted_not_lost(self, flag_on):
+        """annotate() must mark the attempted-but-dropped alternative as or_suppressed with a 'not added'
+        reason — never as lost marks — and raise the teacher-only BOTH_CHOICES_ATTEMPTED flag."""
+        subs = _iii_pair(2, 2)
+        _count_question(subs, 2)                                 # sets counted flags like the grader
+        result = {"graded_questions": [{"q_no": "15", "max_marks": 4, "counted": True,
+                                        "subpart_grades": subs}], "sheet_flags": []}
+        or_groups.annotate(result)
+        dropped = next(s for s in subs if s["counted"] is False)
+        assert dropped.get("or_suppressed") is True
+        assert "not added" in (dropped.get("suppressed_reason") or "")
+        assert result["suppressed_by_or"]                        # surfaced to the teacher
+        assert any(f.get("code") == or_groups.FLAG_CODE for f in result["sheet_flags"])
+        kept = next(s for s in subs if s["counted"] is True)
+        assert "suppressed_reason" not in kept                   # the counted one is untouched
+
+
+# ── 7. half-mark rounding + sub-part OR together ────────────────────────────
+
+@pytest.fixture
+def both_flags(monkeypatch):
+    monkeypatch.setenv("CHECKER_SUBPART_OR", "on")
+    monkeypatch.setenv("CHECKER_HALF_MARK_ROUNDING", "on")
+
+
+class TestWithHalfMarkRounding:
+    def test_grouping_still_correct(self, both_flags):
+        q = _q15(printed=4)
+        rubric = svc._validate_rubric({"questions": [q], "stated_max_marks": 30})
+        rq = rubric["questions"][0]
+        assert rq["subparts"][2]["or_group"] == "15iii"
+        assert rq["marks"] == 4.0
+
+    def test_half_marks_does_not_resplit_an_or_group(self, both_flags):
+        """half_marks.apply rounds in place but must NOT even-split a question that has an or_group sub-part
+        (that would hand the dropped alternative marks again). It leaves the counted/dropped split intact."""
+        from app.services.answer_checker import half_marks
+        subs = [_gsub("15i", None, 1, max_marks=1), _gsub("15ii", None, 1, max_marks=1), *_iii_pair(2, 2)]
+        q15_awarded = _count_question(subs, 4)
+        result = {"graded_questions": [{"q_no": "15", "max_marks": 4.0,
+                                        "marks_awarded": q15_awarded, "subpart_grades": subs}]}
+        half_marks.apply(result)
+        for s in subs:                                           # every mark on the 0.5 grid
+            assert s["marks_awarded"] * 2 == int(s["marks_awarded"] * 2)
+        assert sum(1 for s in subs if s.get("counted", True)) == 3   # i, ii, one of the (iii) pair
+        gq = result["graded_questions"][0]
+        assert gq["marks_awarded"] == 4.0                        # still 4, not re-inflated
+
+    def test_off_grid_awarded_is_rounded_and_capped(self, both_flags):
+        from app.services.answer_checker import half_marks
+        subs = _iii_pair(1.33, 0.67)                             # odd fractions from an even split upstream
+        _count_question(subs, 2)
+        result = {"graded_questions": [{"q_no": "15", "max_marks": 2.0, "subpart_grades": subs}]}
+        half_marks.apply(result)
+        for s in subs:
+            assert s["marks_awarded"] * 2 == int(s["marks_awarded"] * 2)
+            assert s["marks_awarded"] <= s["max_marks"]
