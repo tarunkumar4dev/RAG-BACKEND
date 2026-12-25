@@ -857,6 +857,21 @@ question's / sub-part's marks.
 - Do NOT invent answers that contradict the key. If the key is missing an answer, write the standard
   textbook answer and set scheme_source = "estimated".
 
+NUMERICAL ACCURACY (National Income chapter and all calculations):
+- State the formula used in the model_answer.
+- Verify the final number by computing it a second time with a different arrangement before writing
+  the expected answer.
+- NFIA = GNP − GDP at the SAME price level (both FC, or both MP). Never GNP − NDP.
+  FIFA (Factor Income FROM Abroad) = NFIA + Factor Income TO Abroad.
+  Depreciation when not given directly = (GFCF + Change in Stock) − NDCF.
+- Corporate tax in income method: already part of Operating Surplus (Profit = Dividends + Retained
+  Earnings + Corporate Tax). Do NOT add it again separately. A student who writes 'not included
+  separately because it is part of profit' is CORRECT.
+- Purchase of capital goods by a firm for own use: INCLUDED in NI (final investment expenditure).
+- Uniforms for staff: INTERMEDIATE consumption, NOT included separately.
+- Stock vs Flow: National Income is a FLOW. National Savings is a FLOW (over a year).
+  Only wealth/capital stock measured at a point in time is STOCK.
+
 Respond ONLY with JSON (no markdown):
 {
   "questions": [
@@ -1700,6 +1715,9 @@ Rules:
   extra unrelated writing.
 - A WRONG statement on the point (e.g. "acidic" when the answer is "neutral") is "none" for that point,
   even if nearby words are right.
+- If a numerical student answer differs from the key's expected answer AND the student's intermediate
+  formula/steps are correct, re-check the key's final number against the question's data before
+  deducting marks. If the re-check shows the key's number is wrong, mark against the student's answer.
 - Chemical equations: unbalanced but correct reactants/products → "partial" on the equation point.
 - mcq / one_word: only "full" or "none".
 - MCQ with "correct_option": if the student chose that option letter (e.g. "(b)", "b)", "Ans: b"),
