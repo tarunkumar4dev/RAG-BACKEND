@@ -14,6 +14,7 @@ from pydantic import BaseModel, Field, field_validator
 
 from app.core.auth import verify_token
 from app.core.database import get_supabase_admin
+from app.core.quota import ACTION_QUIZ, consume, meter, release
 from app.services.youtube_transcript_service import (
     fetch_video_data,
     TranscriptFetchError,
@@ -224,6 +225,7 @@ async def create_quiz(payload: CreateQuizRequest, request: Request):
         except TranscriptFetchError as e:
             raise HTTPException(status_code=400, detail={"code": e.code, "message": e.message})
 
+        rsv = meter(teacher_id, ACTION_QUIZ)
         try:
             questions = generate_questions_from_transcript(
                 transcript=transcript_text,
@@ -233,8 +235,12 @@ async def create_quiz(payload: CreateQuizRequest, request: Request):
                 difficulty=payload.difficulty,
                 focus=payload.focus,
             )
-        except QuestionGenerationError as e:
+        except Exception as e:
+            release(rsv)
+            if not isinstance(e, QuestionGenerationError):
+                raise
             raise HTTPException(status_code=500, detail={"code": e.code, "message": e.message})
+        consume(rsv)
 
     elif payload.source_type == "manual":
         if not payload.manual_questions:
