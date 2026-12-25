@@ -599,6 +599,13 @@ def _gemini_rescue(contents: list, tag: str, cause: Exception):
         raise cause from e
 
 
+def _gemini_read(contents: list, tag: str) -> dict:
+    """One forced Gemini vision call, parsed as JSON — the not-located guard's second re-read (read_guard).
+    Reuses the rescue path's _call (builds its own Gemini client, counts against the call cap) + _json_object,
+    so there is no new Gemini code. Raises on any failure; read_guard swallows it."""
+    return _json_object(_call(None, GEMINI_CHECKER_MODEL, contents, tag))
+
+
 def _generate_primary(client, contents: list, tag: str):
     last_error: Optional[Exception] = None
     for attempt in range(1, CHECKER_PRIMARY_ATTEMPTS + 1):
@@ -2134,10 +2141,17 @@ def grade_sheet(
             grading = answer_mapping.apply(grading, rubric, len(pages), repair=_repair)
         if read_guard.enabled() and pages:
             def _relocate(sub_rubric: dict, page_indices: list, relocate_note: str) -> dict:
-                # ONE re-read (CHECKER_NOT_LOCATED_GUARD): only the questions not located, only the unmatched pages
+                # ONE primary re-read (CHECKER_NOT_LOCATED_GUARD): the not-located questions, ALL page images
                 return _generate_json(client, [_grading_prompt(sub_rubric, strictness, False, False), relocate_note,
                                                *[pages[i] for i in page_indices]], "GRADE_RELOCATE", max_retries)
-            grading = read_guard.relocate(grading, rubric, len(pages), _relocate)
+
+            def _relocate_gemini(sub_rubric: dict, page_indices: list, relocate_note: str) -> dict:
+                # ONE forced Gemini re-read (CHECKER_NOT_LOCATED_GEMINI) on the rescue model, for what is still
+                # not located — reuses the existing rescue _call + JSON parsing, no new Gemini code.
+                return _gemini_read([_grading_prompt(sub_rubric, strictness, False, False), relocate_note,
+                                     *[pages[i] for i in page_indices]], "GRADE_RELOCATE_GEMINI")
+            gemini = _relocate_gemini if (read_guard.gemini_enabled() and CHECKER_GEMINI_RESCUE) else None
+            grading = read_guard.relocate(grading, rubric, len(pages), _relocate, gemini)
     finally:
         if own_upload:
             delete_files(pages)

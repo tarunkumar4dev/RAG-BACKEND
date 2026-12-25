@@ -8,9 +8,11 @@ the pages (one of them with Q11 written before Q7). Today a question the reply l
 without a position, silently becomes 0 / "Not attempted" (_score_leaf: attempted = bool(ans and ...)).
 
 With the flag on:
-  relocate()   one retry, inside the same grading run: only the questions that came back missing / not attempted,
-               only the pages no answer was placed on, in the key's question order, with an instruction to find
-               each answer by its written label (Q7, 7., (vii) ...) — never by position or page order.
+  relocate()   re-read, inside the same grading run, of the questions that came back missing / not attempted:
+               the primary model gets ALL page images (the incident's Q6 was on page 1, already partly matched),
+               told to find each answer by its written label (Q7, 7., (vii) ...), never by position or page order.
+               With CHECKER_NOT_LOCATED_GEMINI=on and a Gemini key, one further Gemini re-read (the existing rescue
+               path) of whatever is still missing. At most one primary + one Gemini re-read per copy.
   mark_missing() after scoring, tags the answers the reply never returned at all.
   annotate()   after the pages are in their final order: an answer still not located is NOT turned into
                0 / "Not attempted" — it is NEEDS_REVIEW with "Not read - needs review". Two or more such answers,
@@ -38,6 +40,12 @@ def enabled() -> bool:
     return os.getenv("CHECKER_NOT_LOCATED_GUARD", "off").strip().lower() in ("on", "true", "1")
 
 
+def gemini_enabled() -> bool:
+    """CHECKER_NOT_LOCATED_GEMINI=on (off by default, and only meaningful with the guard on): after the primary
+    re-read, one Gemini re-read of whatever is still not located. Caller must also have a Gemini key."""
+    return enabled() and os.getenv("CHECKER_NOT_LOCATED_GEMINI", "off").strip().lower() in ("on", "true", "1")
+
+
 def _key(a: dict) -> str:
     sub = a.get("sub_id")
     return str(sub).strip() if sub not in (None, "", "null") else str(a.get("q_no") or "").strip()
@@ -57,57 +65,108 @@ def _page(a: dict, n_pages: int) -> Optional[int]:
     return int(pi) if isinstance(pi, (int, float)) and 0 <= int(pi) < n_pages else None
 
 
-def relocate(grading: dict, rubric: dict, n_pages: int, call: Callable[[dict, list, str], dict]) -> dict:
-    """One targeted re-read of the answers the grading reply did not locate. `call(sub_rubric, page_indices, note)`
-    makes the model call with those page images. Never raises: a failed retry leaves the reply as it was."""
-    answers = [a for a in grading.get("answers") or [] if isinstance(a, dict)]
-    by_key = {_key(a): a for a in answers}
-    leaves = _leaf_keys(rubric)
-    missing = [k for k, _ in leaves if k not in by_key or not by_key[k].get("attempted", True)]
-    used = {_page(a, n_pages) for a in answers if a.get("attempted", True)} - {None}
-    remaining = [i for i in range(n_pages) if i not in used]
-    grading["_read_retry"] = {"asked": missing, "pages": remaining, "found": []}
-    if missing and remaining:
-        want = {k for k in missing}
-        qs = [q for q in rubric.get("questions") or []
-              if any(k in want for k, qq in leaves if qq is q)]
-        labels = ", ".join(f"Q{q.get('q_no')}" for q in qs)
-        note = (f"RE-READ of the same answer sheet: the {len(remaining)} page image(s) below were not matched to any "
-                f"answer. Find the answer to each of these questions: {labels}. Pages may be out of order and "
-                f"answers may not be in question order (e.g. Q11 written before Q7): find each answer by the "
-                f"question label the student WROTE (Q7, 7., 7), (vii), Ans 7 ...), never by position or page order. "
-                f"page_index refers to these images, 0 = the first image given here. attempted = false only when "
-                f"that question's label is truly not on these pages.")
-        try:
-            reply = call({**rubric, "questions": qs}, remaining, note) or {}
-        except Exception as e:                       # noqa: BLE001 — the first reading stands
-            logger.warning(f"[checker] not-located re-read failed: {type(e).__name__}")
-            reply = {}
-        for a in reply.get("answers") or []:
-            if not isinstance(a, dict) or _key(a) not in want or not a.get("attempted", True):
-                continue
-            local = _page(a, len(remaining))
-            a = {**a, "page_index": remaining[local] if local is not None else None, "_relocated": True}
-            k = _key(a)
-            answers = [x for x in answers if _key(x) != k] + [a]
-            grading["_read_retry"]["found"].append(k)
-        grading["answers"] = answers
+def _absent_keys(grading: dict, leaves: list) -> list:
+    """Leaf keys the reply never returned at all (distinct from returned-but-attempted=false)."""
     present = {_key(a) for a in grading.get("answers") or [] if isinstance(a, dict)}
-    grading["_read_missing"] = [k for k, _ in leaves if k not in present]
+    return [k for k, _ in leaves if k not in present]
+
+
+def _missing_keys(grading: dict, leaves: list) -> list:
+    """Leaf keys with no located answer: absent from the reply, or present but attempted=false."""
+    by_key = {_key(a): a for a in grading.get("answers") or [] if isinstance(a, dict)}
+    return [k for k, _ in leaves if k not in by_key or not by_key[k].get("attempted", True)]
+
+
+def _label_note(rubric: dict, leaves: list, want: set, n_sent: int) -> str:
+    qs = [q for q in rubric.get("questions") or [] if any(k in want for k, qq in leaves if qq is q)]
+    labels = ", ".join(f"Q{q.get('q_no')}" for q in qs)
+    return (f"RE-READ of the same answer sheet. ALL {n_sent} page image(s) of this copy are given below. Find the "
+            f"answer to each of these questions: {labels}. The answers ARE on these pages — read every page "
+            f"carefully, including faint or untidy handwriting. Pages may be out of order and answers may not be "
+            f"in question order (e.g. Q11 written before Q7): find each answer by the question label the student "
+            f"WROTE (Q7, 7., 7), (vii), Ans 7 ...), never by position or page order. page_index refers to these "
+            f"images, 0 = the first image given here. attempted = false ONLY when that question's label is truly "
+            f"nowhere on any page.")
+
+
+def _sub_rubric(rubric: dict, leaves: list, want: set) -> dict:
+    qs = [q for q in rubric.get("questions") or [] if any(k in want for k, qq in leaves if qq is q)]
+    return {**rubric, "questions": qs}
+
+
+def _merge(grading: dict, reply: dict, want: set, page_indices: list, source: str) -> list:
+    """Fold a re-read reply's located answers back into `grading`, remapping page_index from the sent-image index
+    to the real page. Returns the keys found. page_indices[i] = the real page of the i-th image sent."""
+    answers = [a for a in grading.get("answers") or [] if isinstance(a, dict)]
+    found = []
+    for a in (reply or {}).get("answers") or []:
+        if not isinstance(a, dict) or _key(a) not in want or not a.get("attempted", True):
+            continue
+        local = _page(a, len(page_indices))
+        a = {**a, "page_index": page_indices[local] if local is not None else None,
+             "_relocated": True, "_relocated_by": source}
+        k = _key(a)
+        answers = [x for x in answers if _key(x) != k] + [a]
+        found.append(k)
+    grading["answers"] = answers
+    return found
+
+
+def relocate(grading: dict, rubric: dict, n_pages: int, call: Callable[[dict, list, str], dict],
+             gemini_call: Optional[Callable[[dict, list, str], dict]] = None) -> dict:
+    """Re-read the answers the grading reply did not locate. For the missing questions the re-read is given ALL
+    page images (not only the unmatched ones — the incident's Q6 was on page 1, which had already matched some
+    answers), told to find each answer by its written label across every page. page_index comes back mapped to
+    the real page.
+
+    `call(sub_rubric, page_indices, note)` is the primary (DeepSeek) re-read. `gemini_call`, when given
+    (CHECKER_NOT_LOCATED_GEMINI + a Gemini key), is a single second re-read on the primary model's rescue path,
+    run only for whatever is still missing after the primary re-read. Neither ever raises: a failed re-read leaves
+    the answers as they were. At most one `call` and one `gemini_call` per copy."""
+    leaves = _leaf_keys(rubric)
+    all_pages = list(range(n_pages))
+    missing = _missing_keys(grading, leaves)
+    # Only re-read when a page carries no located answer at all: that is the incident's signature (pages 2-4 empty).
+    # A question skipped on a copy whose every page already has an answer is a genuine skip — no re-read, no cost.
+    located_pages = {_page(a, n_pages) for a in grading.get("answers") or [] if a.get("attempted", True)} - {None}
+    unannotated = [i for i in all_pages if i not in located_pages]
+    retry = {"asked": missing, "pages": all_pages, "found": [], "gemini": False, "gemini_found": []}
+    grading["_read_retry"] = retry
+
+    def _run(fn, want, label):
+        try:
+            reply = fn(_sub_rubric(rubric, leaves, want), all_pages, _label_note(rubric, leaves, want, n_pages)) or {}
+        except Exception as e:                       # noqa: BLE001 — the first reading stands
+            logger.warning(f"[checker] not-located {label} re-read failed: {type(e).__name__}")
+            return []
+        return _merge(grading, reply, set(want), all_pages, label)
+
+    if missing and unannotated:
+        retry["found"] = _run(call, missing, "deepseek")
+        still = _missing_keys(grading, leaves)
+        if still and gemini_call is not None:
+            retry["gemini"] = True
+            retry["gemini_found"] = _run(gemini_call, still, "gemini")
+
+    grading["_read_missing"] = _absent_keys(grading, leaves)
     return grading
 
 
 def mark_missing(scored: dict, grading: dict) -> dict:
     """Tag the scored answers the reply never returned, and the ones the re-read found."""
     missing = set(grading.get("_read_missing") or [])
-    found = set((grading.get("_read_retry") or {}).get("found") or [])
+    retry = grading.get("_read_retry") or {}
+    found = set(retry.get("found") or [])
+    gemini_found = set(retry.get("gemini_found") or [])
     for gq in scored.get("graded_questions") or []:
         for leaf in (gq.get("subpart_grades") or []) or [gq]:
             k = str(leaf.get("sub_id") or leaf.get("q_no"))
             if k in missing:
                 leaf["missing_from_reply"] = True
-            if k in found:
+            if k in found or k in gemini_found:
                 leaf["relocated"] = True
+            if k in gemini_found:
+                leaf["relocated_by"] = "gemini"
     if grading.get("_read_retry"):
         scored["read_retry"] = grading["_read_retry"]
     return scored
@@ -175,4 +234,5 @@ def annotate(result: dict, pages: list) -> dict:
     return result
 
 
-__all__ = ["enabled", "relocate", "mark_missing", "annotate", "NOT_READ", "INCOMPLETE_CODE", "INCOMPLETE_MESSAGE"]
+__all__ = ["enabled", "gemini_enabled", "relocate", "mark_missing", "annotate", "NOT_READ", "INCOMPLETE_CODE",
+           "INCOMPLETE_MESSAGE"]
