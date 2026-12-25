@@ -19,7 +19,8 @@ MistakeType = Literal["calculation", "concept_formula", "incomplete", "wrong_opt
 FlagCode = Literal["MISLABELED", "DUPLICATE_LABEL", "BOTH_CHOICES_ATTEMPTED", "NOT_ATTEMPTED",
                    "NOTE_TO_EXAMINER_IGNORED", "PAGES_REORDERED", "PAGE_ROTATED", "BLANK_PAGE", "POOR_SCAN",
                    "CONTINUED_ANSWER", "UNSUPPORTED_EVIDENCE", "LOW_CONFIDENCE", "RUBRIC_MAX_MISMATCH",
-                   "STUDENT_MISMATCH", "TEACHER_EDITED", "STALE_RUBRIC"]
+                   "STUDENT_MISMATCH", "TEACHER_EDITED", "STALE_RUBRIC",
+                   "TOTAL_CLAMPED", "Q_CLAMPED"]       # caps.py: total/question capped to the paper/question max
 
 Status = Literal["correct", "partial", "wrong", "not_attempted", "needs_review", "not_evaluated_choice"]
 
