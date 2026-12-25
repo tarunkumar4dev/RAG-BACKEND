@@ -35,7 +35,8 @@ from app.routers.smart_assignment_router import (
     _checks_today, _cleanup, _save_to_db, require_caller, with_retry,
 )
 from app.services.answer_checker import (
-    answer_mapping, caps, cbse_policy, key_confirm, name_check, or_groups, preprocess, result_fingerprint, scheme_cache,
+    answer_mapping, caps, cbse_policy, key_confirm, name_check, or_groups, paper_max, preprocess,
+    result_fingerprint, scheme_cache,
 )
 from app.services.answer_checker.copy_check import grade_copy
 from app.core.api_errors import AI_BUSY_MSG, ai_busy
@@ -427,6 +428,14 @@ def _check_sheet_now(c: _Caller, sheet_id: str, force: bool, rsv) -> dict:
         session = _build_session_rubric(c, sheet["session_id"], False, deadline)
 
     _repair_rubric_total(c, session)
+
+    # Paper-max sanity: before the first copy of a session is graded, the OR-collapsed scheme total must match the
+    # maximum printed on the paper (within 1 mark). A bigger gap means the paper structure / OR choices are wrong
+    # (the 30.5/30 shape), so block the whole session until the teacher checks and confirms or edits it. Confirming
+    # once sets rubric["max_confirmed"] via POST /sessions/{id}/confirm-paper-max.
+    block = paper_max.blocking(session.get("rubric"))
+    if block:
+        raise HTTPException(status_code=409, detail=block)
 
     # updated_at = when checking started: the app treats a copy still "checking" after 6 min as failed
     # (the request died, e.g. the 300 s function limit) and offers Retry instead of a locked copy.
@@ -973,3 +982,19 @@ async def leniency_apply(session_id: str, body: LeniencyBody, c: _Caller = Depen
         logger.error(f"Leniency apply failed: {e}", exc_info=True)
         raise HTTPException(status_code=500, detail="Could not change the marks. Please try again.")
     return {"ok": True, **out}
+
+
+@router.post("/sessions/{session_id}/confirm-paper-max")
+async def confirm_paper_max(session_id: str, c: _Caller = Depends(require_caller)):
+    """The teacher has checked a paper whose scheme total does not match its printed maximum and wants to check
+    copies anyway (the paper really is as read). Marks the session's rubric confirmed so grading is no longer
+    blocked. Editing the paper instead changes the scheme and clears the mismatch on its own."""
+    _uuid_or_404(session_id, "Check")
+    session = _get_session(c, session_id)
+    rubric = session.get("rubric")
+    if not rubric:
+        raise HTTPException(status_code=400, detail="This session has no marking scheme yet.")
+    m = paper_max.mismatch(rubric)
+    rubric["max_confirmed"] = True
+    await run_in_threadpool(_update_session, c, session_id, {"rubric": rubric})
+    return {"ok": True, "mismatch": m}

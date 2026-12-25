@@ -48,8 +48,8 @@ from app.routers.copy_checker_router import _compact, consistency_extras, key_re
 from app.routers.smart_assignment_router import DAILY_LIMIT, _storage_path, day_start_ist
 from app.services import smart_assignment_service as svc
 from app.services.answer_checker import (
-    advanced, answer_mapping, cbse_policy, copy_check, key_confirm, leniency, name_check, portal_result, preprocess,
-    reliability, result_fingerprint, scheme_cache, upload_validation, verify,
+    advanced, answer_mapping, cbse_policy, copy_check, key_confirm, leniency, name_check, paper_max, portal_result,
+    preprocess, reliability, result_fingerprint, scheme_cache, upload_validation, verify,
 )
 from app.services.answer_checker.usage_cost import (
     _COUNTERS, _CHECKER_PRICES_USD, INR_PER_USD, _price_inr, add_usage, emit_usage_event, est_cost_inr,
@@ -123,6 +123,7 @@ MSG = {
     "TEST_MISSING": "Test not found in your Test History.",
     "TEST_NO_QUESTIONS": "This test's answers were not saved. Start a new check with a photo of the paper.",
     "QP_MISSING": "Upload the question paper first.",
+    "PAPER_MAX": "Paper max does not match the marking scheme total. Check the paper / OR choices, then confirm it.",
     "PAPER_UNREADABLE": "Could not read the question paper. Check that the photos are clear and try again.",
     # Not a photo problem: the scheme itself did not fit one reply even after the compact retry.
     "PAPER_TOO_LARGE": "Too many questions for one marking scheme. Split the paper into two checks.",
@@ -457,6 +458,10 @@ class JobWorker:
             return
         rubric = self._rubric_for_copy(job, sheet, session, asg, key)
         if rubric is None:
+            return
+        block = paper_max.blocking(rubric)       # paper max vs scheme total off by > 1: stop the batch (30.5/30 shape)
+        if block:
+            self.store.finish(job["id"], False, "PAPER_MAX", block)
             return
         self.store.mark_sheet_checking(sheet["id"])
 
@@ -843,6 +848,10 @@ class JobWorker:
             return
         rubric = self._session_rubric_for_copy(job, sheet, session)
         if rubric is None:
+            return
+        block = paper_max.blocking(rubric)       # paper max vs scheme total off by > 1: stop the batch (30.5/30 shape)
+        if block:
+            self.store.finish(job["id"], False, "PAPER_MAX", block)
             return
         pages = sheet.get("pages") or []
         if not pages:
