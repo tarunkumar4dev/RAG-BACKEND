@@ -74,6 +74,9 @@ RUBRIC_CALL_TIMEOUT_S = svc.RUBRIC_CALL_TIMEOUT_S
 GRADE_CALL_TIMEOUT_S = svc.GRADE_CALL_TIMEOUT_S
 VERIFY_CALL_TIMEOUT_S = 45            # second examiner: one short text-only call
 VERIFY_MIN_LEFT_S = 90                # never started with less left of this run (the grade must be saved)
+# CHECKER_ARITHMETIC_VERIFY=on: up to verify.DEDUCTED_MAX answers, each solved with working → a longer reply.
+VERIFY_ARITH_TIMEOUT_S = 110
+VERIFY_ARITH_MIN_LEFT_S = 150
 RUBRIC_WAIT_S = 60                    # a copy waiting for its rubric looks again at least this often
 SOLUTIONS_WAIT_S = 60                 # an advice job waiting for solutions looks again at least this often
 MAX_RUNNING_JOBS = int(os.getenv("MAX_RUNNING_JOBS", "5"))
@@ -912,22 +915,29 @@ class JobWorker:
         A disagreement never changes marks (it goes to Review). Never fails the copy: any error, or too little
         time left in this run, only means no second check."""
         try:
-            keys = verify.pick_risky(result, rubric)
+            arith = verify.arithmetic_on()
+            keys = verify.pick_for_verify(result, rubric) if arith else verify.pick_risky(result, rubric)
+            call_timeout = VERIFY_ARITH_TIMEOUT_S if arith else VERIFY_CALL_TIMEOUT_S
+            min_left = VERIFY_ARITH_MIN_LEFT_S if arith else VERIFY_MIN_LEFT_S
             left = (self._deadline - time.monotonic()) if self._deadline else None
-            if keys and (left is None or left >= VERIFY_MIN_LEFT_S):
+            if keys and (left is None or left >= min_left):
                 prompt = verify.build_prompt(result, rubric, keys, verify.strictness_rule(strictness))
                 # its own deadline: retries stop in time and the grade is always saved within this run
-                own = time.monotonic() + VERIFY_CALL_TIMEOUT_S + 20
+                own = time.monotonic() + call_timeout + 20
                 with self._stage("verify_ai"), svc.call_settings(
-                        timeout_s=VERIFY_CALL_TIMEOUT_S,
+                        timeout_s=call_timeout,
                         deadline=min(own, self._deadline - 30) if self._deadline else own):
                     with svc.usage_meter() as meter:
                         try:
                             raw = svc._generate_json(svc._get_client(), [prompt], "VERIFY", max_retries=1)
                         finally:
                             self._run_usage = add_usage(self._run_usage, meter.as_dict())
-                key_checks = verify.parse_key_checks(raw) if verify.arithmetic_on() else None
-                stats = verify.apply(result, rubric, keys, verify.parse(raw), key_checks)
+                if arith:       # blind moderator: key mismatches are decided in code from its own answers
+                    blind = verify.parse_blind(raw)
+                    stats = verify.apply(result, rubric, keys, verify.parse(raw),
+                                         verify.derive_key_checks(rubric, keys, blind), blind)
+                else:
+                    stats = verify.apply(result, rubric, keys, verify.parse(raw))
                 result["needs_review_count"] = sum(1 for gq in result.get("graded_questions") or []
                                                    if gq.get("needs_review") and gq.get("counted") is not False)
                 logger.info(f"[jobs] {self._job_tag} second check: {stats['checked']}/{len(keys)} re-marked, "
