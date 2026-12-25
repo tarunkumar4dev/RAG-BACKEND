@@ -46,7 +46,7 @@ from google.genai import types as genai_types
 from app.services.math_spans import protect_math_json
 from app.core.config import settings
 from app.services.answer_checker import answer_mapping, cbse_policy, confidence as confidence_rules, crosscheck, or_groups
-from app.services.answer_checker import report_language
+from app.services.answer_checker import read_guard, report_language
 from app.services.answer_checker.usage_cost import call_cost_inr
 
 logger = logging.getLogger(__name__)
@@ -2132,6 +2132,12 @@ def grade_sheet(
                 return _generate_json(client, [_grading_prompt(sub_rubric, strictness, False, False), repair_note,
                                                *[pages[i] for i in page_indices]], "GRADE_REPAIR", max_retries)
             grading = answer_mapping.apply(grading, rubric, len(pages), repair=_repair)
+        if read_guard.enabled() and pages:
+            def _relocate(sub_rubric: dict, page_indices: list, relocate_note: str) -> dict:
+                # ONE re-read (CHECKER_NOT_LOCATED_GUARD): only the questions not located, only the unmatched pages
+                return _generate_json(client, [_grading_prompt(sub_rubric, strictness, False, False), relocate_note,
+                                               *[pages[i] for i in page_indices]], "GRADE_RELOCATE", max_retries)
+            grading = read_guard.relocate(grading, rubric, len(pages), _relocate)
     finally:
         if own_upload:
             delete_files(pages)
@@ -2166,7 +2172,10 @@ def grade_sheet(
                 "overall_remarks": "Assignment cannot be graded: student identity incomplete."}
     if cbse_policy.enabled() and not rubric.get("strictness"):
         rubric = {**rubric, "strictness": strictness}      # the level falls back to this session's strictness
-    return {**base, "is_valid": True, **_score(grading, rubric)}
+    scored = _score(grading, rubric)
+    if read_guard.enabled():
+        read_guard.mark_missing(scored, grading)
+    return {**base, "is_valid": True, **scored}
 
 
 # ═══════════════════════════════════════════════════════════════════════

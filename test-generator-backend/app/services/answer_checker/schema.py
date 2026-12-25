@@ -21,7 +21,8 @@ FlagCode = Literal["MISLABELED", "DUPLICATE_LABEL", "BOTH_CHOICES_ATTEMPTED", "N
                    "CONTINUED_ANSWER", "UNSUPPORTED_EVIDENCE", "LOW_CONFIDENCE", "RUBRIC_MAX_MISMATCH",
                    "STUDENT_MISMATCH", "TEACHER_EDITED", "STALE_RUBRIC",
                    "TOTAL_CLAMPED", "Q_CLAMPED",       # caps.py: total/question capped to the paper/question max
-                   "ANSWER_KEY_MISMATCH"]              # verify.py: the moderator's own working disagrees with the key
+                   "ANSWER_KEY_MISMATCH",               # verify.py: the moderator's own working disagrees with the key
+                   "INCOMPLETE_READ"]                   # read_guard.py: answers not located on the pages
 
 Status = Literal["correct", "partial", "wrong", "not_attempted", "needs_review", "not_evaluated_choice"]
 
