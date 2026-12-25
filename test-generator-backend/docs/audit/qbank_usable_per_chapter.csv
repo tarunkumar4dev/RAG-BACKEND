@@ -1,0 +1,490 @@
+class,subject,chapter,rows,usable,duplicate,junk,needs_review,clean,fixed
+6,Mathematics,DATA HANDLING AND PRESENTATION,240,117,123,0,27,87,3
+6,Mathematics,Fractions,259,151,108,0,64,87,0
+6,Mathematics,Lines and angLes,270,130,140,0,32,98,0
+6,Mathematics,NUMBER PLAY,288,161,127,0,51,110,0
+6,Mathematics,PATTERNS IN MATHEMATICS,88,33,55,0,4,29,0
+6,Mathematics,PERIMETER AND AREA,249,132,117,0,51,81,0
+6,Mathematics,PLAYING WITH CONSTRUCTIONS,153,100,53,0,32,68,0
+6,Mathematics,PRIME TIME,429,224,205,0,86,138,0
+6,Mathematics,SYMMETRY,166,100,66,0,46,54,0
+6,Mathematics,THE OTHER SIDE OF ZERO,446,252,194,0,140,112,0
+6,Science,A Journey through States of Water,255,145,110,0,16,129,0
+6,Science,Beyond Earth,102,44,58,0,11,33,0
+6,Science,Diversity in the Living World,183,67,116,0,7,60,0
+6,Science,Exploring Magnets,147,81,66,0,13,68,0
+6,Science,Living Creatures Exploring their Characteristics,258,126,132,0,4,122,0
+6,Science,Materials Around Us,181,96,85,0,16,80,0
+6,Science,Measurement of Length and Motion,145,77,68,0,15,62,0
+6,Science,Methods of Separation in Everyday Life,134,79,55,0,10,69,0
+6,Science,Mindful Eating A Path to a Healthy Body,238,106,132,0,18,88,0
+6,Science,Nature’s Treasures,205,100,105,0,10,90,0
+6,Science,Temperature and its Measurement,150,88,62,0,24,64,0
+6,Science,The Wonderful World of Science,93,34,59,0,2,32,0
+7,Mathematics,A PEEK BEYOND THE POINT,449,273,176,0,118,155,0
+7,Mathematics,A TALE OF THREE INTERSECTING LINES,262,150,112,0,15,133,2
+7,Mathematics,ANOTHER PEEK BEYOND THE POINT,244,144,100,0,24,120,0
+7,Mathematics,ARITHMETIC EXPRESSIONS,262,137,125,0,39,98,0
+7,Mathematics,CONNECTING THE DOTS...,291,187,104,0,28,159,0
+7,Mathematics,CONSTRUCTIONS AND TILINGS,174,110,64,0,35,75,0
+7,Mathematics,EXPRESSIONS USING LETTER NUMBERS,325,223,102,0,66,157,0
+7,Mathematics,FINDING COMMON GROUND,262,181,81,0,62,119,0
+7,Mathematics,FINDING THE UNKNOWN,241,137,104,0,44,93,0
+7,Mathematics,GEOMETRIC TWINS,148,109,39,0,31,78,0
+7,Mathematics,LARGE NUMBERS AROUND US,372,228,144,0,84,144,0
+7,Mathematics,NUMBER PLAY,184,90,94,0,16,74,0
+7,Mathematics,OPERATIONS WITH INTEGERS,243,193,50,0,74,119,0
+7,Mathematics,PARALLEL AND INTERSECTING LINES,129,96,33,0,43,50,3
+7,Mathematics,WORKING WITH FRACTIONS,238,139,99,0,84,55,0
+9,Economics,Food Security in India,148,55,93,0,11,44,0
+9,Economics,People as Resource,140,55,85,0,2,53,0
+9,Economics,Poverty as a Challenge,88,44,44,0,3,41,0
+9,Economics,The Story of Village Palampur,158,60,98,0,8,52,0
+9,English,A House Is Not a Home,28,13,15,0,1,12,0
+9,English,A TRULY BEAUTIFUL MIND,87,59,28,0,23,36,0
+9,English,Carrier of Words,236,122,114,0,30,92,0
+9,English,Follow That Dream,340,197,143,0,42,155,0
+9,English,Grammar: Adverbials,121,117,4,0,80,37,0
+9,English,Grammar: Affirmative and Negative Sentences,111,111,0,0,0,111,0
+9,English,Grammar: Analysis,22,22,0,0,0,22,0
+9,English,Grammar: Antonyms,241,239,2,0,119,120,0
+9,English,Grammar: Clauses,65,65,0,0,2,63,0
+9,English,Grammar: Conjunctions and Relatives,56,56,0,0,11,45,0
+9,English,Grammar: Determinatives and Adjectives,184,174,10,0,33,141,0
+9,English,Grammar: Diminutives,52,52,0,0,52,0,0
+9,English,Grammar: Homophones and Compound Words,211,210,1,0,194,16,0
+9,English,Grammar: Nouns,206,146,60,0,61,85,0
+9,English,Grammar: One-Word Substitution,86,86,0,0,14,72,0
+9,English,Grammar: Phrases,84,84,0,0,23,61,0
+9,English,Grammar: Phrases and Idioms,339,337,2,0,281,56,0
+9,English,Grammar: Prepositions,598,578,20,0,449,129,0
+9,English,Grammar: Pronouns,20,20,0,0,6,14,0
+9,English,Grammar: Punctuation,8,8,0,0,0,8,0
+9,English,Grammar: Reported Speech,82,82,0,0,0,82,0
+9,English,Grammar: Sentence,176,175,1,0,24,151,0
+9,English,Grammar: Special Verbs,414,411,3,0,278,133,0
+9,English,Grammar: Synonyms,138,136,2,0,136,0,0
+9,English,Grammar: Tense,230,222,8,0,168,54,0
+9,English,Grammar: Transformation of Sentences,216,216,0,0,9,207,0
+9,English,Grammar: Voice,70,70,0,0,0,70,0
+9,English,How I Taught My Grandmother to Read,283,176,107,0,40,136,0
+9,English,If I Were You,75,38,37,0,5,33,0
+9,English,In the Kingdom of Fools,24,10,14,0,0,10,0
+9,English,Iswaran the Storyteller,27,12,15,0,1,11,0
+9,English,Kathmandu,101,49,52,0,0,49,0
+9,English,My Childhood,115,74,41,0,3,71,0
+9,English,REACH FOR THE TOP,126,69,57,0,12,57,0
+9,English,The Adventures of Toto,21,9,12,0,0,9,0
+9,English,The Beggar,39,23,16,0,5,18,0
+9,English,The Fun They Had,141,74,67,0,11,63,0
+9,English,The Happy Prince,36,20,16,0,2,18,0
+9,English,The Last Leaf,26,14,12,0,3,11,0
+9,English,The Little Girl,115,68,47,0,7,61,0
+9,English,The Lost Child,18,7,11,0,0,7,0
+9,English,The Pot Maker,284,158,126,0,40,118,0
+9,English,The Snake and the Mirror,135,100,35,0,19,81,0
+9,English,The Sound of Music,147,65,82,0,14,51,0
+9,English,The World of Limitless Possibilities,293,163,130,0,27,136,0
+9,English,Twin Melodies,335,197,136,2,60,137,0
+9,English,Vitamin-M,319,188,131,0,40,148,0
+9,English,Weathering the Storm in Ersama,22,9,13,0,0,9,0
+9,English,Winds of Change,225,128,97,0,54,74,0
+9,Geography,CLIMATE,165,79,86,0,12,67,0
+9,Geography,DRAINAGE,140,56,84,0,14,42,0
+9,Geography,INDIA – SIZE AND LOCATION,89,30,59,0,5,25,0
+9,Geography,NATURAL VEGETATION AND WILDLIFE,99,43,56,0,10,33,0
+9,Geography,PHYSICAL FEATURES OF INDIA,84,49,35,0,14,35,0
+9,Geography,POPULATION,72,28,44,0,8,20,0
+9,History,Forest Society and Colonialism,40,22,18,0,5,17,0
+9,History,Nazism and the Rise of Hitler,69,27,42,0,2,25,0
+9,History,Pastoralists in the Modern World,46,23,23,0,5,18,0
+9,History,Socialism in Europe and the Russian Revolution,61,34,27,0,9,25,0
+9,History,The French Revolution,118,72,46,0,13,59,0
+9,Mathematics,Circles,116,61,55,0,17,44,0
+9,Mathematics,Coodinate Geometry,60,45,15,0,20,25,0
+9,Mathematics,Exploring Algebraic Identities,337,278,59,0,173,105,0
+9,Mathematics,Heron's Formula,37,17,20,0,5,12,0
+9,Mathematics,Introduction to Euclid's Geometry,42,17,25,0,6,11,0
+9,Mathematics,Introduction to Polynomials,214,85,129,0,15,70,0
+9,Mathematics,"I’m Up and Down, and Round and Round",204,88,116,0,15,73,0
+9,Mathematics,Linear Equations in Two Variables,53,21,32,0,1,20,0
+9,Mathematics,Lines and Angles,77,33,44,0,17,16,0
+9,Mathematics,Measuring Space Perimeter and Area,321,193,128,0,85,108,0
+9,Mathematics,Number Systems,201,107,94,0,53,54,0
+9,Mathematics,Orienting Yourself The Use of Coordinates,124,58,66,0,20,38,0
+9,Mathematics,Polynomials,192,121,71,0,50,71,0
+9,Mathematics,Predicting What Comes Next Exploring Sequences and Progressions,221,102,119,0,25,77,0
+9,Mathematics,Quadilaterals,84,43,41,0,14,29,0
+9,Mathematics,Statistics,57,52,5,0,17,35,0
+9,Mathematics,Surface Areas and Volumes,162,85,77,0,40,45,0
+9,Mathematics,The Mathematics of Maybe Introduction to Probability,106,49,57,0,19,30,0
+9,Mathematics,The World of Numbers,192,84,108,0,34,50,0
+9,Mathematics,Triangles,137,59,78,0,38,21,0
+9,Political Science,CONSTITUTIONAL DESIGN,126,72,54,0,8,64,0
+9,Political Science,DEMOCRATIC RIGHTS,132,90,42,0,23,67,0
+9,Political Science,ELECTORAL POLITICS,192,102,90,0,16,86,0
+9,Political Science,What is Democracy Why Democracy,188,136,52,0,9,127,0
+9,Political Science,Working of Institutions,166,91,75,0,23,68,0
+9,Science,Atomic Foundations of Matter,192,83,109,0,15,68,0
+9,Science,Atoms and Molecules,94,36,58,0,1,35,0
+9,Science,Cell The Building Block of Life,183,76,107,0,15,61,0
+9,Science,Describing Motion Around Us,185,90,95,0,26,64,0
+9,Science,Earth as a System,120,43,77,0,5,38,0
+9,Science,Exploration Entering the World of Science,42,19,23,0,4,15,0
+9,Science,Exploring Mixtures and their Separation,267,129,138,0,30,99,0
+9,Science,Force and Laws of Motion,107,47,60,0,10,37,0
+9,Science,Gravitation,134,69,65,0,16,53,0
+9,Science,How Forces Affect Motion,178,106,72,0,31,75,0
+9,Science,Improvement In Food Resources,95,33,62,0,1,32,0
+9,Science,Is Matter Around Us Pure,102,42,60,0,3,39,0
+9,Science,Journey Inside the Atom,185,87,98,0,11,76,0
+9,Science,Matter In Our Surroundings,164,105,59,0,11,94,0
+9,Science,Motion,173,96,77,0,37,59,0
+9,Science,Patterns in Life Diversity and Classification,212,87,125,0,5,82,0
+9,Science,Reproduction How Life Continues,185,77,108,0,7,70,0
+9,Science,Sound,136,48,88,0,2,46,0
+9,Science,Sound Waves,191,106,85,0,22,84,0
+9,Science,Structure Of The Atom,120,55,65,0,12,43,0
+9,Science,The Fundamental Unit Of Life,112,62,50,0,5,57,0
+9,Science,Tissues,145,59,86,0,5,54,0
+9,Science,Tissues in Action,221,126,95,0,23,103,0
+9,Science,Work Energy and Power,199,115,84,0,9,106,0
+9,Science,"Work, Energy, and Simple Machines",158,60,98,0,22,38,0
+10,Economics,CONSUMER RIGHTS,63,62,1,0,17,45,0
+10,Economics,DEVELOPMENT,44,44,0,0,5,39,0
+10,Economics,GLOBALISATION AND THE INDIAN ECONOMY,55,52,3,0,4,48,0
+10,Economics,MONEY AND CREDIT,52,52,0,0,7,45,0
+10,Economics,SECTORS OF THE INDIAN ECONOMY,75,73,2,0,17,56,0
+10,English,A Letter to God,39,39,0,0,5,34,0
+10,English,A Question of Trust,11,11,0,0,0,11,0
+10,English,A Tiger in the Zoo,5,5,0,0,5,0,0
+10,English,A Triumph of Surgery,16,16,0,0,1,15,0
+10,English,Amanda,11,11,0,0,11,0,0
+10,English,Bholi,16,16,0,0,0,16,0
+10,English,Dust of Snow,5,5,0,0,2,3,0
+10,English,Fire and Ice,3,3,0,0,3,0,0
+10,English,Fog,7,7,0,0,7,0,0
+10,English,Footprints Without Feet,12,12,0,0,0,12,0
+10,English,For Anne Gregory,6,6,0,0,5,1,0
+10,English,From the Diary of Anne Frank,43,43,0,0,15,28,0
+10,English,Glimpses of India,47,47,0,0,14,33,0
+10,English,Grammar: Adverbials,121,117,4,0,80,37,0
+10,English,Grammar: Affirmative and Negative Sentences,111,111,0,0,0,111,0
+10,English,Grammar: Analysis,22,22,0,0,0,22,0
+10,English,Grammar: Antonyms,241,239,2,0,119,120,0
+10,English,Grammar: Clauses,65,65,0,0,2,63,0
+10,English,Grammar: Conjunctions and Relatives,56,56,0,0,11,45,0
+10,English,Grammar: Determinatives and Adjectives,184,174,10,0,33,141,0
+10,English,Grammar: Diminutives,52,52,0,0,52,0,0
+10,English,Grammar: Homophones and Compound Words,211,210,1,0,194,16,0
+10,English,Grammar: Nouns,206,146,60,0,61,85,0
+10,English,Grammar: One-Word Substitution,86,86,0,0,14,72,0
+10,English,Grammar: Phrases,84,84,0,0,23,61,0
+10,English,Grammar: Phrases and Idioms,339,337,2,0,281,56,0
+10,English,Grammar: Prepositions,598,578,20,0,449,129,0
+10,English,Grammar: Pronouns,20,20,0,0,6,14,0
+10,English,Grammar: Punctuation,8,8,0,0,0,8,0
+10,English,Grammar: Reported Speech,82,82,0,0,0,82,0
+10,English,Grammar: Sentence,176,175,1,0,24,151,0
+10,English,Grammar: Special Verbs,414,411,3,0,278,133,0
+10,English,Grammar: Synonyms,138,136,2,0,136,0,0
+10,English,Grammar: Tense,230,222,8,0,168,54,0
+10,English,Grammar: Transformation of Sentences,216,216,0,0,9,207,0
+10,English,Grammar: Voice,70,70,0,0,0,70,0
+10,English,How to Tell Wild Animals,7,7,0,0,7,0,0
+10,English,Madam Rides the Bus,39,39,0,0,10,29,0
+10,English,Mijbil the Otter,46,43,3,0,8,35,0
+10,English,Nelson Mandela - Long Walk to Freedom,37,37,0,0,6,31,0
+10,English,Stories About Flying,33,33,0,0,13,20,0
+10,English,The Ball Poem,7,7,0,0,6,1,0
+10,English,The Book that Saved the Earth,10,10,0,0,0,10,0
+10,English,The Making of a Scientist,10,10,0,0,0,10,0
+10,English,The Midnight Visitor,10,10,0,0,1,9,0
+10,English,The Necklace,13,13,0,0,0,13,0
+10,English,The Proposal (Play),19,19,0,0,3,16,0
+10,English,The Sermon at Benares,20,20,0,0,5,15,0
+10,English,The Tale of Custard Dragon,10,10,0,0,10,0,0
+10,English,The Thief's Story,13,13,0,0,1,12,0
+10,English,The Trees,13,13,0,0,11,2,0
+10,Geography,Agriculture,22,20,2,0,3,17,0
+10,Geography,Forest and Wildlife Resources,12,12,0,0,1,11,0
+10,Geography,Lifelines of National Economy,30,29,1,0,7,22,0
+10,Geography,Manufacturing Industries,47,40,7,0,2,38,0
+10,Geography,Minerals and Energy Resources,35,34,1,0,5,29,0
+10,Geography,Resources and Development,22,22,0,0,4,18,0
+10,Geography,Water Resources,25,25,0,0,5,20,0
+10,History,"EVERYDAY LIFE, CULTURE AND POLITICS",43,28,15,0,5,23,0
+10,History,"LIVELIHOODS, ECONOMIES AND SOCIETIES",1382,56,1326,0,36,20,0
+10,History,Nationalism in India,1394,55,1339,0,10,45,0
+10,History,The Age of Industrialisation,1405,64,1341,0,8,56,0
+10,History,The Rise of Nationalism in Europe,1396,46,1350,0,7,39,0
+10,Mathematics,Areas Related to Circles,676,37,639,0,24,13,0
+10,Mathematics,Arithmetic Progressions,2068,252,1816,0,148,104,0
+10,Mathematics,Circles,866,94,772,0,59,35,0
+10,Mathematics,Coordinate Geometry,918,90,828,0,61,29,0
+10,Mathematics,Introduction to Trigonometry,1381,308,1073,0,218,90,0
+10,Mathematics,Pair of Linear Equations in Two Variables,895,175,720,0,109,66,0
+10,Mathematics,Polynomials,271,47,224,0,38,9,0
+10,Mathematics,Probability,733,88,645,0,29,59,0
+10,Mathematics,Quadratic Equations,639,156,483,0,128,28,0
+10,Mathematics,Real Numbers,373,65,308,0,44,21,0
+10,Mathematics,Some Applications of Trigonometry,428,32,396,0,1,31,0
+10,Mathematics,Statistics,593,101,492,0,74,27,0
+10,Mathematics,Surface Areas and Volumes,359,48,311,0,34,14,0
+10,Mathematics,Triangles,593,131,462,0,63,68,0
+10,Political Science,Federalism,523,65,458,0,19,44,2
+10,Political Science,"Gender, Religion and Caste",389,68,321,0,20,48,0
+10,Political Science,Outcomes of Democracy,464,61,403,0,18,43,0
+10,Political Science,Political Parties,490,71,419,0,22,47,2
+10,Political Science,Power Sharing,279,38,241,0,13,25,0
+10,Science,"Acids, Bases and Salts",795,186,609,0,60,126,0
+10,Science,Chemical Reactions and Equations,572,138,434,0,46,92,0
+10,Science,Control and Coordination,528,86,442,0,14,72,0
+10,Science,Electricity,758,95,663,0,21,74,0
+10,Science,Heredity,194,30,164,0,2,28,0
+10,Science,How do Organisms Reproduce,520,80,440,0,22,58,0
+10,Science,Life Processes,718,110,608,0,28,82,0
+10,Science,Light Reflection and Refraction,529,177,352,0,66,111,0
+10,Science,Magnetic Effects of Electric Current,355,80,275,0,30,48,2
+10,Science,Metals and Non-metals,762,170,592,0,59,110,1
+10,Science,Our Environment,424,76,348,0,12,64,0
+10,Science,The Human Eye and Colorful World,260,47,213,0,13,34,0
+11,Accountancy,Bank Reconciliation Statement (BRS),539,122,404,13,45,77,0
+11,Accountancy,Conceptual Framework of Accounting,260,70,190,0,20,50,0
+11,Accountancy,"Depreciation, Provisions and Reserves",688,159,529,0,45,114,0
+11,Accountancy,Financial Statements - I (Covers Financial Statements of Sole Proprietorship without adjustments),349,97,252,0,47,50,0
+11,Accountancy,Financial Statements - II (Covers Financial Statements with adjustments),373,214,159,0,132,82,0
+11,Accountancy,Introduction to Accounting,442,90,352,0,17,73,0
+11,Accountancy,"Recording of Transactions - I (Covers Accounting Equation, Journal, and Ledger)",622,179,443,0,74,105,0
+11,Accountancy,Recording of Transactions - II (Covers Cash Book and other Special Purpose Subsidiary Books),528,153,375,0,75,78,0
+11,Accountancy,Trial Balance and Rectification of Errors,487,120,367,0,67,53,0
+11,Biology,Anatomy of Flowering Plants,62,8,54,0,3,5,0
+11,Biology,Animal Kingdom,120,19,101,0,6,13,0
+11,Biology,Biological Classification,113,15,98,0,0,15,0
+11,Biology,Biomolecules,162,24,138,0,1,23,0
+11,Biology,Breathing and Exchange of Gases,120,17,103,0,3,14,0
+11,Biology,Cell Cycle and Cell Division,204,29,175,0,1,28,0
+11,Biology,Cell The Unit of Life,158,27,131,0,11,16,0
+11,Biology,Chemical Coordination and Integration,72,9,63,0,0,9,0
+11,Biology,Excretory Products and their Elimination,109,21,88,0,1,20,0
+11,Biology,Morphology of Flowering Plants,18,11,7,0,2,9,0
+11,Biology,Neural Control and Coordination,111,33,78,0,8,25,0
+11,Biology,Photosynthesis in Higher Plants,229,79,150,0,22,57,0
+11,Biology,Plant Growth and Development,226,33,193,0,4,29,0
+11,Biology,Plant Kingdom,88,11,77,0,1,10,0
+11,Biology,Respiration in Plants,251,43,208,0,8,35,0
+11,Biology,Structural Organisation in Animals,4,4,0,0,1,3,0
+11,Biology,The Living World,120,33,87,0,3,30,0
+11,Chemistry,Chemical Bonding and Molecular Structure,342,53,289,0,3,50,0
+11,Chemistry,Classification of Elements and Periodicity in Properties,429,76,353,0,24,52,0
+11,Chemistry,Equilibrium,893,153,740,0,29,122,2
+11,Chemistry,Hydrocarbons,369,72,297,0,7,65,0
+11,Chemistry,Organic Chemistry – Some Basic Principles and Techniques,461,83,378,0,21,62,0
+11,Chemistry,Redox Reactions,283,43,240,0,2,41,0
+11,Chemistry,Some Basic Concepts of Chemistry,379,59,320,0,8,51,0
+11,Chemistry,Structure of Atom,688,126,562,0,13,113,0
+11,Chemistry,Thermodynamics,343,84,259,0,41,43,0
+11,Economics,Collection of Data,172,45,127,0,4,41,0
+11,Economics,Comparative Development Experiences of India and its Neighbours,213,45,168,0,12,33,0
+11,Economics,Correlation,196,60,136,0,11,49,0
+11,Economics,"Employment Growth, Informalisation and Other Issues",366,115,251,0,31,84,0
+11,Economics,Environment and Sustainable Development,220,49,171,0,8,41,0
+11,Economics,Human Capital Formation in India,271,47,224,0,1,46,0
+11,Economics,Index Numbers,237,69,168,0,5,64,0
+11,Economics,Indian Economy (1950–1990),216,46,170,0,12,34,0
+11,Economics,Indian Economy on the Eve of Independence,182,33,149,0,0,33,0
+11,Economics,Introduction,129,33,96,0,0,33,0
+11,Economics,"Liberalisation, Privatisation and Globalisation An Appraisal",253,49,204,0,9,40,0
+11,Economics,Measures of Central Tendency,231,75,156,0,16,59,0
+11,Economics,Organisation of Data,203,74,129,0,17,57,0
+11,Economics,Presentation of Data,182,39,143,0,20,19,0
+11,Economics,Rural Development,271,51,220,0,3,48,0
+11,Economics,Use of Statistical Tools,99,29,70,0,11,18,0
+11,History,An Empire Across Three Continents,170,34,136,0,2,32,0
+11,History,Changing Cultural Traditions,75,13,62,0,0,13,0
+11,History,Displacing Indigenous Peoples,92,22,70,0,0,22,0
+11,History,Nomadic Empires,6,2,4,0,0,2,0
+11,History,Paths to Modernisation,76,15,61,0,0,15,0
+11,History,The Three Orders,63,10,53,0,0,10,0
+11,History,Writing and City Life,102,25,77,0,0,25,0
+11,Mathematics,BINOMIALTHEOREM,127,54,70,3,36,18,0
+11,Mathematics,COMPLEX NUMBERS AND QUADRATIC EQUATIONS,218,92,114,12,64,28,0
+11,Mathematics,CONIC SECTIONS,534,258,276,0,228,30,0
+11,Mathematics,INTRODUCTION TO THREE DIMENSIONAL GEOMETRY,167,48,119,0,23,25,0
+11,Mathematics,LIMITS AND DERIVATIVES,607,319,288,0,239,79,1
+11,Mathematics,LINEAR INEQUALITIES,324,117,207,0,74,43,0
+11,Mathematics,PERMUTATIONS AND COMBINATIONS,415,104,311,0,36,68,0
+11,Mathematics,PROBABILITY,306,59,247,0,9,50,0
+11,Mathematics,RELATIONS AND FUNCTIONS,362,90,272,0,49,41,0
+11,Mathematics,SEQUENCES AND SERIES,492,136,356,0,57,79,0
+11,Mathematics,SETS,531,144,387,0,73,71,0
+11,Mathematics,STATISTICS,256,73,183,0,38,35,0
+11,Mathematics,STRAIGHT LINES,519,115,404,0,33,82,0
+11,Mathematics,TRIGONOMETRIC FUNCTIONS,468,216,252,0,133,83,0
+11,Physics,ANSWERS,47,47,0,0,10,37,0
+11,Physics,Answers,215,87,0,128,8,79,0
+11,Physics,GRAVITATION,259,64,195,0,31,33,0
+11,Physics,Index,41,17,24,0,2,15,0
+11,Physics,KINETIC THEORY,172,42,130,0,22,20,0
+11,Physics,LAWS OF MOTION,289,62,227,0,16,46,0
+11,Physics,MECHANICAL PROPERTIES OF FLUIDS,264,41,223,0,7,34,0
+11,Physics,MECHANICAL PROPERTIES OF SOLIDS,219,41,178,0,13,28,0
+11,Physics,MOTION IN A PLANE,264,56,208,0,24,32,0
+11,Physics,MOTION IN A STRAIGHT LINE,206,40,166,0,13,27,0
+11,Physics,OSCILLATIONS,183,41,142,0,24,17,0
+11,Physics,SYSTEMS OF PARTICLES AND ROTATIONAL MOTION,320,80,240,0,13,67,0
+11,Physics,THERMAL PROPERTIES OF MATTER,283,91,192,0,51,40,0
+11,Physics,THERMODYNAMICS,123,28,95,0,3,25,0
+11,Physics,UNITS AND MEASUREMENT,166,38,128,0,17,21,0
+11,Physics,WAVES,185,42,143,0,16,26,0
+11,Physics,"WORK, ENERGY AND POWER",263,53,210,0,25,26,2
+11,Political Science,Citizenship,270,51,219,0,4,47,0
+11,Political Science,Consitution As A Living Document,304,110,194,0,30,80,0
+11,Political Science,Constitution Why and How,485,156,329,0,9,147,0
+11,Political Science,Election and Representation,369,123,246,0,24,99,0
+11,Political Science,Equality,335,94,241,0,16,78,0
+11,Political Science,Executive,240,60,180,0,12,48,0
+11,Political Science,Federalism,188,41,147,0,4,37,0
+11,Political Science,Freedom,164,36,128,0,0,36,0
+11,Political Science,Judiciary,353,107,246,0,26,81,0
+11,Political Science,Legislature,261,78,183,0,17,61,0
+11,Political Science,Local Governments,212,59,153,0,13,46,0
+11,Political Science,Nationalism,183,45,138,0,5,40,0
+11,Political Science,Political Theory An Introduction,207,87,120,0,5,82,0
+11,Political Science,Rights,156,26,130,0,8,18,0
+11,Political Science,Rights in the Indian Constitution,252,72,180,0,8,64,0
+11,Political Science,Secularism,305,79,226,0,15,64,0
+11,Political Science,Social Justice,114,38,76,0,19,19,0
+11,Political Science,The Philosophy Of The Constitution,335,98,237,0,17,81,0
+12,Accountancy,Accounting Ratios,451,100,351,0,26,74,0
+12,Accountancy,Accounting for Partnership Basic Concepts,460,131,329,0,54,75,2
+12,Accountancy,Accounting for Share Capital,516,133,383,0,28,105,0
+12,Accountancy,Analysis of Financial Statements,235,95,140,0,55,40,0
+12,Accountancy,Cash Flow Statement,224,122,102,0,81,41,0
+12,Accountancy,Dissolution of a Partnership Firm,341,191,150,0,107,84,0
+12,Accountancy,Financial Statements of a Company,140,43,97,0,16,27,0
+12,Accountancy,Issue and Redemption of Debentures,662,192,470,0,57,135,0
+12,Accountancy,Reconstitution of a Partnership Firm – Admission of a Partner,490,151,339,0,64,87,0
+12,Accountancy,Reconstitution of a Partnership Firm – RetirementDeath of a Partner,304,138,166,0,86,44,8
+12,Biology,Biodiversity and Conservation,156,33,123,0,0,33,0
+12,Biology,Biotechnology Principles and Processes,85,18,67,0,2,16,0
+12,Biology,Biotechnology and its Applications,119,26,93,0,2,24,0
+12,Biology,Evolution,89,19,70,0,0,19,0
+12,Biology,Human Health and Disease,119,27,92,0,1,26,0
+12,Biology,Microbes in Human Welfare,125,25,100,0,0,25,0
+12,Biology,Molecular Basis of Inheritance,161,39,122,0,2,37,0
+12,Biology,Organisms and Populations,133,28,105,0,4,24,0
+12,Biology,Principles of Inheritance and Variation,194,46,148,0,2,44,0
+12,Biology,Reproductive Health,110,34,76,0,6,28,0
+12,Biology,Sexual Reproduction in Flowering Plants,264,62,202,0,9,53,0
+12,Chemistry,"Alcohols, Phenols and Ethers",341,141,200,0,34,107,0
+12,Chemistry,"Aldehydes, Ketones and Carboxylic Acids",165,38,127,0,4,34,0
+12,Chemistry,"Aldehydes, Ketones and Carboxylic acids",57,33,24,0,16,17,0
+12,Chemistry,Amines,260,102,158,0,30,68,4
+12,Chemistry,Biomolecules,169,34,135,0,1,33,0
+12,Chemistry,Chemical Coordination,46,28,18,0,22,6,0
+12,Chemistry,Chemical Kinetics,328,96,232,0,61,34,1
+12,Chemistry,Coordination Compounds,241,58,183,0,15,43,0
+12,Chemistry,Electrochemistry,258,55,203,0,19,35,1
+12,Chemistry,Haloalkanes and Haloarenes,226,46,180,0,4,42,0
+12,Chemistry,Solutions,377,69,308,0,3,61,5
+12,Chemistry,The d and f block elements,78,51,27,0,40,11,0
+12,Chemistry,The d- and f-Block Elements,267,65,202,0,41,23,1
+12,Economics,Determination of Income and Employment,30,13,17,0,1,12,0
+12,Economics,Government Budget and the Economy,57,22,35,0,0,22,0
+12,Economics,Introduction,60,22,38,0,2,20,0
+12,Economics,Introduction_2,33,11,22,0,0,11,0
+12,Economics,Market Equilibrium,95,37,58,0,4,33,0
+12,Economics,Money and Banking,51,19,32,0,0,19,0
+12,Economics,National Income Accounting,75,34,41,0,0,34,0
+12,Economics,Open Economy Macroeconomics,40,21,19,0,3,18,0
+12,Economics,Production and Costs,69,42,27,0,14,28,0
+12,Economics,The Theory of the Firm under Perfect Competition,74,45,29,0,6,39,0
+12,Economics,Theory of Consumer Behaviour,67,36,31,0,1,35,0
+12,English,A Roadside Stand,28,15,13,0,0,15,0
+12,English,A Thing of Beauty,18,9,9,0,0,9,0
+12,English,Aunt Jennifer’s Tigers,20,11,9,0,0,11,0
+12,English,Deep Water,30,15,15,0,0,15,0
+12,English,Going Places,39,23,16,0,1,22,0
+12,English,Indigo,43,29,14,0,4,25,0
+12,English,Journey to the end of the Earth,18,12,6,0,4,8,0
+12,English,Keeping Quiet,12,7,5,0,0,7,0
+12,English,Lost Spring,39,26,13,0,1,25,0
+12,English,Memories of Childhood,6,3,3,0,0,3,0
+12,English,My Mother at Sixty-six,12,7,5,0,0,7,0
+12,English,On The Face Of It,71,64,7,0,14,50,0
+12,English,Poets and Pancakes,57,30,27,0,2,28,0
+12,English,The Enemy,62,49,13,0,10,39,0
+12,English,The Interview,32,20,12,0,1,19,0
+12,English,The Last Lesson,42,26,16,0,4,22,0
+12,English,The Rattrap,62,33,29,0,0,33,0
+12,English,The Third Level,23,13,10,0,1,12,0
+12,English,The Tiger King,30,21,9,0,0,21,0
+12,History,An Imperial Capital Vijayanagara,87,53,34,0,11,42,0
+12,History,Bhakti-Sufi Traditions,64,33,31,0,2,31,0
+12,History,"Bricks, Beads and Bones",78,54,24,0,13,41,0
+12,History,Colonialism and the Countryside,86,50,36,0,15,35,0
+12,History,Framing the Constitution,68,41,27,0,2,39,0
+12,History,"Kings, Farmers and Towns",78,43,35,0,2,41,0
+12,History,"Kinship, Caste and Class",74,38,36,0,1,37,0
+12,History,Mahatma Gandhi and the Nationalist Movement,55,29,26,0,0,29,0
+12,History,"Peasants, Zamindars and the State",66,39,27,0,15,24,0
+12,History,Rebels and the Raj,56,37,19,0,8,29,0
+12,History,"Thinkers, Beliefs and Buildings",89,56,33,0,17,39,0
+12,History,Through the Eyes of Travellers,72,41,31,0,7,34,0
+12,Mathematics,APPLICATION OF DERIVATIVES,383,203,180,0,130,72,1
+12,Mathematics,APPLICATION OF INTEGRALS,40,24,16,0,18,6,0
+12,Mathematics,CONTINUITY AND DIFFERENTIBILITY,405,320,85,0,179,141,0
+12,Mathematics,DETERMINANTS,223,127,96,0,85,42,0
+12,Mathematics,DIFFERENTIAL EQUATIONS,372,305,67,0,214,91,0
+12,Mathematics,INTEGRALS,757,706,50,1,632,74,0
+12,Mathematics,INVERSE TRIGONOMETRIC FUNCTIONS,146,127,15,4,93,34,0
+12,Mathematics,LINEAR PROGRAMMING,51,36,15,0,13,23,0
+12,Mathematics,MATRICES,208,163,45,0,127,36,0
+12,Mathematics,PROBABILITY,260,110,150,0,30,80,0
+12,Mathematics,RELATIONS AND FUNCTIONS,153,108,45,0,33,75,0
+12,Mathematics,THREE DIMENSIONAL GEOMETRY,109,62,47,0,27,35,0
+12,Mathematics,VECTOR ALGEBRA,265,191,74,0,62,128,1
+12,Physics,ALTERNATING CURRENT,24,15,9,0,13,2,0
+12,Physics,ATOMS,22,22,0,0,20,2,0
+12,Physics,Alternating Current (AC),57,23,34,0,13,10,0
+12,Physics,Atoms,59,33,26,0,20,13,0
+12,Physics,CURRENT AND ELECTRICITY,17,15,2,0,5,10,0
+12,Physics,Current Electricity,48,19,29,0,12,7,0
+12,Physics,DUAL NATURE OF RADIATION AND MATTER,15,13,2,0,13,0,0
+12,Physics,Dual Nature of Radiation and Matter,47,21,26,0,10,11,0
+12,Physics,ELECTRIC CHARGES AND FIELDS,34,26,8,0,14,12,0
+12,Physics,ELECTROMAGNETIC INDUCTION,18,16,2,0,10,6,0
+12,Physics,ELECTROMAGNETIC WAVE,12,7,5,0,3,4,0
+12,Physics,ELECTROSTATIC POTENTIAL,17,12,5,0,7,5,0
+12,Physics,Electric Charges and Fields,137,58,79,0,18,40,0
+12,Physics,Electromagnetic Induction (EMI),65,28,37,0,12,16,0
+12,Physics,Electromagnetic Waves (EM Waves),49,19,30,0,3,16,0
+12,Physics,Electrostatic Potential and Capacitance,74,33,41,0,11,20,2
+12,Physics,MAGNETISM AND MATTER,7,7,0,0,7,0,0
+12,Physics,MOVING CHARGES AND MAGNETISM,9,4,5,0,3,1,0
+12,Physics,Magnetism and Matter,44,23,21,0,2,21,0
+12,Physics,Moving Charges and Magnetism,96,40,56,0,11,29,0
+12,Physics,NUCLEI,8,7,1,0,4,3,0
+12,Physics,Nuclei,52,22,30,0,2,20,0
+12,Physics,RAY OPTICS,49,41,8,0,30,11,0
+12,Physics,Ray Optics and Optical Instruments,150,77,73,0,33,44,0
+12,Physics,SEMICONDUCTORS,3,3,0,0,3,0,0
+12,Physics,"Semiconductor Electronics Materials, Devices and Simple Circuits",33,12,21,0,6,6,0
+12,Physics,WAVE OPTICS,7,7,0,0,2,5,0
+12,Physics,Wave Optics,24,9,15,0,3,6,0
+12,Political Science,Challenges of Nation-Building,121,47,74,0,6,41,0
+12,Political Science,Challenges to and Restoration of the Congress System,90,44,46,0,15,29,0
+12,Political Science,Contemporary Centres of Power,105,45,60,0,3,42,0
+12,Political Science,Contemporary South Asia,104,52,52,0,8,44,0
+12,Political Science,Environment and Natural Resources,113,57,56,0,11,46,0
+12,Political Science,Era of One-Party Dominance,90,56,34,0,13,43,0
+12,Political Science,Globalisation,71,32,39,0,4,28,0
+12,Political Science,India’s External Relations,112,63,49,0,20,43,0
+12,Political Science,International Organisations,128,79,49,0,12,67,0
+12,Political Science,Politics of Planned Development,95,43,52,0,15,28,0
+12,Political Science,Recent Developments in Indian Politics,107,45,62,0,3,42,0
+12,Political Science,Regional Aspirations,59,25,34,0,0,25,0
+12,Political Science,Security in the Contemporary World,144,56,88,0,2,54,0
+12,Political Science,The Crisis of Democratic Order,121,53,68,0,10,43,0
+12,Political Science,The End of Bipolarity,91,41,50,0,12,29,0
