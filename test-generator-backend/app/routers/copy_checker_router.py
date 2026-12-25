@@ -35,7 +35,7 @@ from app.routers.smart_assignment_router import (
     _checks_today, _cleanup, _save_to_db, require_caller, with_retry,
 )
 from app.services.answer_checker import (
-    answer_mapping, cbse_policy, key_confirm, name_check, preprocess, result_fingerprint, scheme_cache,
+    answer_mapping, cbse_policy, key_confirm, name_check, or_groups, preprocess, result_fingerprint, scheme_cache,
 )
 from app.services.answer_checker.copy_check import grade_copy
 from app.core.api_errors import AI_BUSY_MSG, ai_busy
@@ -327,6 +327,11 @@ async def session_rubric(session_id: str, body: RubricRequest = RubricRequest(),
 
 
 def _compact(result: dict) -> dict:
+    # Make OR-choice suppression legible to the teacher before storing. This one function is the funnel the
+    # sync route, the job worker and the assignment route all reach before persisting, and copy_check overwrites
+    # sheet_flags earlier in the pipeline, so the flag has to be (re)added here, after that overwrite. See
+    # or_groups.py. Suppressed answers are already out of every total/surface; this only explains why.
+    or_groups.annotate(result)
     # mapping / name_check / fingerprints / recheck: teacher-facing diagnostics of CHECKER_MAPPING=v2 — no report,
     # marked copy or parent message reads them. key: the answer-key version graded with (CHECKER_KEY_CONFIRM).
     # teacher_total / overridden_questions: only present when a key-change re-check kept the teacher's overrides
@@ -334,7 +339,7 @@ def _compact(result: dict) -> dict:
     keep = ("graded_questions", "total_marks_awarded", "max_marks", "percentage", "overall_remarks",
             "readability_score", "needs_review_count", "norm_pages", "sheet_flags", "usage", "reliability",
             "mapping", "name_on_sheet", "name_check", "fingerprints", "recheck", "key",
-            "teacher_total", "overridden_questions")
+            "teacher_total", "overridden_questions", "suppressed_by_or")
     return {k: result.get(k) for k in keep if k in result}
 
 
