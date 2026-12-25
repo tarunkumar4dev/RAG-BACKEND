@@ -16,7 +16,8 @@ SUPABASE_SERVICE_ROLE_KEY (to read copies and their page photos). Optional: CHEC
   python scripts/mapping_shadow.py report --out OUT
 
   # 4. leniency (Phase 4): CBSE leniency rules off vs on (CHECKER_LENIENCY=cbse) on the N most recent checked copies,
-  #    each graded fresh both ways; lists every question that changed, the rule(s) and the direction
+  #    each graded fresh both ways; lists every question that changed, the rule(s) and the direction, and every
+  #    attempted answer that lenient still gives 0, with the reason
   python scripts/mapping_shadow.py leniency --recent 30 --out OUT
   python scripts/mapping_shadow.py leniency-report --out OUT
 
@@ -60,8 +61,12 @@ def _grade_leniency(paths: list, rubric: dict, strictness: str, on: bool, level)
         leaves = q.get("subpart_grades") or [q]
         adj = [dict(a, leaf=str(lf.get("sub_id") or q["q_no"])) for lf in leaves
                for a in ((lf.get("leniency") or {}).get("adjustments") or [])]
+        zeros = [{"leaf": str(lf.get("sub_id") or q["q_no"]), "points": (lf.get("leniency") or {}).get("lenient_zero")}
+                 for lf in leaves if lf.get("counted") is not False and not lf.get("not_attempted")
+                 and ((lf.get("leniency") or {}).get("by_level") or {}).get("lenient") == 0]
         questions[str(q["q_no"])] = {"marks": q.get("marks_awarded"), "na": bool(q.get("not_attempted")),
-                                     "plain": q.get("plain_marks"), "adjustments": adj,
+                                     "plain": q.get("plain_marks"), "adjustments": adj, "lenient_zero": zeros,
+                                     "by_level": [(lf.get("leniency") or {}).get("by_level") for lf in leaves],
                                      "level": next(((lf.get("leniency") or {}).get("level") for lf in leaves
                                                     if lf.get("leniency")), None)}
     return {"leniency": "on" if on else "off", "seconds": round(time.time() - t, 1), "usage": usage,
@@ -267,6 +272,12 @@ def leniency_report(args) -> None:
         print("\nEVERY RULE ADJUSTMENT (copy, question, sub-part, point, verdict marks, rule marks, direction, rule, why)")
         for row in within:
             print("  ", *row)
+    zeros = [(c["sheet"][:8], f"Q{q}", z["leaf"], pt) for c in results for q, b in c["on"]["questions"].items()
+             for z in b.get("lenient_zero") or [] for pt in (z.get("points") or [{"point": "?", "why": "", "reason": ""}])]
+    print(f"\nLENIENT STILL GIVES 0 TO AN ATTEMPTED ANSWER: {len({(a, b, c) for a, b, c, _ in zeros})} answers "
+          "(copy, question, sub-part, point: why | the grader's reason)")
+    for sheet, q, leaf, pt in zeros:
+        print("  ", sheet, q, leaf, f"{pt.get('point')}: {pt.get('why')} | {pt.get('reason')}")
 
 
 def main():
