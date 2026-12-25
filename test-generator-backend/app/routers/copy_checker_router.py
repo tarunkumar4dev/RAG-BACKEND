@@ -34,7 +34,7 @@ from app.routers.smart_assignment_router import (
     _checks_today, _cleanup, _save_to_db, require_caller, with_retry,
 )
 from app.services.answer_checker import (
-    answer_mapping, key_confirm, name_check, preprocess, result_fingerprint, scheme_cache,
+    answer_mapping, cbse_policy, key_confirm, name_check, preprocess, result_fingerprint, scheme_cache,
 )
 from app.services.answer_checker.copy_check import grade_copy
 from app.core.api_errors import AI_BUSY_MSG, ai_busy
@@ -182,6 +182,21 @@ def _key_versions(c: _Caller, session_id: str) -> list:
     r = with_retry(lambda: c.db.table(KEY_VERSIONS).select("version, changed_questions, status, source")
                    .eq("session_id", session_id).order("version").execute())
     return r.data or []
+
+
+def _leniency_rubric(c: _Caller, session: dict) -> dict:
+    """The session's rubric with the CBSE leniency level this copy is marked at (CHECKER_LENIENCY=cbse): the teacher's
+    institute setting, else the session's strictness. The stored rubric is not changed; off → the rubric as it is."""
+    rubric = session["rubric"]
+    if not cbse_policy.enabled():
+        return rubric
+    level = None
+    try:
+        r = c.db.rpc("a4_checker_leniency", {"p_teacher": session.get("teacher_id")}).execute()
+        level = r.data if isinstance(r.data, str) else None
+    except Exception as e:      # noqa: BLE001 — migration 71 not applied yet: the session's strictness decides
+        logger.warning(f"[checker] leniency setting unreadable ({type(e).__name__}): using the session's strictness")
+    return cbse_policy.with_level(rubric, level, session.get("strictness") or "medium")
 
 
 def _build_session_rubric(c: _Caller, session_id: str, force: bool, deadline: float | None = None) -> dict:
@@ -407,8 +422,9 @@ def _check_sheet(c: _Caller, sheet_id: str, force: bool = False) -> dict:
     fp = None
     try:
         files = [_download_own(c, p, "ssheet_") for p in pages]
+        rubric = _leniency_rubric(c, session)
         if answer_mapping.enabled():
-            fp = result_fingerprint.compute(files, session["rubric"], session.get("strictness") or "medium")
+            fp = result_fingerprint.compute(files, rubric, session.get("strictness") or "medium")
             dup = _duplicate_sync(c, sheet, fp)
             if dup and not result_fingerprint.override(sheet):     # never grade a duplicate copy silently
                 raise HTTPException(status_code=409, detail=result_fingerprint.duplicate_message(
@@ -421,7 +437,7 @@ def _check_sheet(c: _Caller, sheet_id: str, force: bool = False) -> dict:
                 return upd.data[0] if upd.data else sheet
         start = time.time()
         with call_settings(timeout_s=GRADE_CALL_TIMEOUT_S, deadline=deadline):
-            result, ordered, usage = grade_copy(files, session["rubric"], session.get("strictness") or "medium")
+            result, ordered, usage = grade_copy(files, rubric, session.get("strictness") or "medium")
         result["norm_pages"] = _save_norm_pages(c, sheet["session_id"], sheet_id, ordered)
         result["usage"] = usage
         if usage.get("fallback_used"):        # never silent: the teacher sees which model marked the copy
