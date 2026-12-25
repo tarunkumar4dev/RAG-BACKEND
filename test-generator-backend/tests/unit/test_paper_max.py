@@ -5,8 +5,18 @@ the teacher confirms or edits it.
 
 These pin the pure decision (paper_max.mismatch / confirmed / blocking), including that OR groups are collapsed
 before the comparison so a paper with internal choice does not false-positive.
+
+The hard block ships OFF by default (no teacher confirm screen yet), so the block-logic tests run with it
+turned on; test_block_is_off_by_default covers the shipped default.
 """
+import pytest
+
 from app.services.answer_checker import paper_max
+
+
+@pytest.fixture(autouse=True)
+def _block_on(monkeypatch):
+    monkeypatch.setenv("CHECKER_PAPER_MAX_BLOCK", "on")
 
 
 def _q(q_no, marks, *, or_group=None, attempt_count=None):
@@ -82,3 +92,12 @@ def test_confirmed_rubric_is_not_blocked():
 def test_blocking_is_none_for_a_missing_rubric():
     assert paper_max.blocking(None) is None
     assert paper_max.mismatch(None) is None
+
+
+def test_block_is_off_by_default(monkeypatch):
+    # The shipped default: the mismatch is still detected, but it does not block grading (no confirm screen yet).
+    monkeypatch.delenv("CHECKER_PAPER_MAX_BLOCK", raising=False)
+    assert paper_max.block_enabled() is False
+    r = _rubric([_q(1, 16), _q(2, 16)], stated=30)        # a real 32-vs-30 mismatch
+    assert paper_max.mismatch(r) is not None              # ...reported for the UI...
+    assert paper_max.blocking(r) is None                  # ...but grading is not blocked

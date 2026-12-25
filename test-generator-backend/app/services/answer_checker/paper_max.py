@@ -14,6 +14,7 @@ confirming once — stored as rubric["max_confirmed"] = True, which this module 
 
 from __future__ import annotations
 
+import os
 from typing import Optional
 
 THRESHOLD = 1.0
@@ -68,12 +69,22 @@ def confirmed(rubric: Optional[dict]) -> bool:
     return bool(isinstance(rubric, dict) and rubric.get("max_confirmed"))
 
 
+def block_enabled() -> bool:
+    """The hard block is OFF by default: it stops a whole session, and a teacher can only clear it from a confirm
+    screen that is not built yet, so leaving it on strands every paper whose printed max differs from the scheme
+    (a common, usually harmless gap). The mismatch is still detected and surfaced (marks_mismatch), and the real
+    guarantee against an over-max total is the hard cap (caps.py), which always runs. Turn this on with
+    CHECKER_PAPER_MAX_BLOCK=on once the teacher has a way to confirm or edit a flagged paper."""
+    return os.getenv("CHECKER_PAPER_MAX_BLOCK", "off").strip().lower() in ("on", "true", "1")
+
+
 def blocking(rubric: Optional[dict]) -> Optional[str]:
-    """The message to block grading with, or None to go ahead. Blocks only on an unconfirmed mismatch."""
-    if confirmed(rubric):
+    """The message to block grading with, or None to go ahead. Blocks only when CHECKER_PAPER_MAX_BLOCK is on and
+    the paper has an unconfirmed mismatch; off (the default) never blocks."""
+    if not block_enabled() or confirmed(rubric):
         return None
     m = mismatch(rubric)
     return m["message"] if m else None
 
 
-__all__ = ["THRESHOLD", "MESSAGE", "mismatch", "confirmed", "blocking"]
+__all__ = ["THRESHOLD", "MESSAGE", "mismatch", "confirmed", "blocking", "block_enabled"]
