@@ -5,15 +5,15 @@ First done for **Class 12 Accountancy, CBSE 2026** (papers 67/4/3, 67/2/3, 67/5/
 papers. Section 9 has a ready-to-paste prompt for Claude Code.
 
 **Class 10 Mathematics Standard, CBSE 2025** (first subject with figures): 15 papers = sets 1, 2, 3, 5, 6 (30/1/1 …
-30/6/3) → 346 questions × 2 = 692 rows, 118 figure PNGs, loaded 17–19 Dec 2026. Set 4 skipped (30/4/1 is Hindi-only,
-30/4/2–3 English-only), 30(B) dropped. 30/6/2 has 43 entries (5 OR choices), the rest 44. Answer keys corrected by
+30/6/3) → 346 questions × 2 = 692 rows, 118 figure PNGs, loaded 17–19 Dec 2026. Set 4 came later (see below), 30(B)
+dropped. 30/6/2 has 43 entries (5 OR choices), the rest 44. Answer keys corrected by
 hand: 30/1/2 Q6 and 30/1/3 Q6 (D → C), 30/2/2 Q27 (re-copied from the PDF), 30/1/1 Q14 option B
 ($2\cdot32\overline{6}$), 30/6/1 Q36(iii)(a) (region I is a segment, not a sector). 30/5/x, 30/6/2 and 30/6/3 were typed
 from the page images. Only change from the print: 30/5/1 Q12 Hindi is just the formula and "=", written as "… का मान है :".
 
 **Class 10 Mathematics Basic, CBSE 2025**: 15 papers = sets 1, 2, 3, 5, 6 (430/1/1 … 430/6/3), all 44 entries /
 80 marks → 338 new questions (684 with Standard, 1,368 rows; 126 questions with a figure), loaded 24 Dec 2026. Same
-skips as Standard (set 4, 30(B)). Answer keys corrected by hand: 430/1/1 Q13 (B → C), 430/6/1 Q23(i) (3/4),
+skips as Standard (set 4 came later, 30(B)). Answer keys corrected by hand: 430/1/1 Q13 (B → C), 430/6/1 Q23(i) (3/4),
 430/5/1 Q37(i) and 430/5/2 Q38(i) (15°), 430/3/2 Q23 (labels). Typed from the page images: 430/6/2 (shared questions
 copied from 6/1, the 11 others typed), 430/6/3 Q31–38, 430/5/3 (shared from 5/1, 12 typed), 430/3/3 Q30–32, 34–36, 38.
 Hindi that is only a formula, written as "… का मान है :" / "… का मान :": 430/2/2 Q5, 430/2/3 Q16, 430/5/1 Q1,
@@ -23,6 +23,21 @@ the white where nearby text was painted out), the 5 unique ones boxed by hand wi
 Standard rows whose JSON had a tab/newline instead of `\t`/`\n` (30/2/1 Q21 = 30/2/3 Q23, 30/6/1 Q11 = 30/6/2 Q14);
 their old rows are `duplicate` of the new ones. 3 questions print in both 2025 and 2026 (√5 irrational, BPT,
 quadrilateral circumscribing a circle): the builder shows one copy, so its 2025 count is 681, not 684.
+
+**Set 4, Standard + Basic (30/4/1–3, 430/4/1–3)**, loaded 25 Dec 2026: +126 questions (810 in all, 1,620 rows, 149
+with a figure; builder 2025 count 807). Set 4 is NOT single-language: each paper is scanned, 16 pages, Hindi page then
+English page (even = Hindi, odd = English), so both languages exist. 30/4/1 and 430/4/1 came from Gemini
+(30/4/1 Q36–38 typed by hand after 503/429/RECITATION); the other four were built from them by scripts that copy the
+shared questions and type the unique ones (Hindi as printed; set 4 prints "।" without a space before it). Answers
+of every question checked; 430/4/1 Q38 (Rahim/Nadeem plots) re-solved from the figure (∠ACD = 60°, ∠CBD = 45°,
+∠FAG = 45°, ∠EBH = 30°, "10m" is HD): BC = 70.5 m, AG = 38 m, perimeter 298.5 m, AF + FE + EB = 152.82 m.
+Figures: shared questions matched on the page from the sibling PNG (`SIB=30_4_1` / `SIB=430_4_1`); matched boxes
+miss light ink (Olympic rings, drone sky, phone picture), so those and the unique figures are `--set` boxes. 30/4/1
+Q7 en was trimmed by hand after cutting (it caught the marks "1"); a later `--recrop` of it brings the "1" back.
+Not loaded: 430/4/1 Q24(a), 430/4/2 Q22(a), 430/4/3 Q21(a) — the tangents-angle proof printed for 2 marks, which is
+already live at 3 marks from 30/2/1–3 (one question keeps one marks value), so these three papers have 43 entries.
+"Opposite sides of a quadrilateral…" (30/1/x) and "the opposite sides…" (430/4/1 Q31, 430/4/3 Q26) are printed
+differently and stay two rows.
 
 ---
 
