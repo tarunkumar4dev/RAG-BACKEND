@@ -537,10 +537,12 @@ def test_the_institute_level_on_the_rubric_wins(policy_on):
 
 from tests.unit.test_grade_output_lean import RUBRIC as PROMPT_RUBRIC  # noqa: E402
 
-FROZEN = {("medium", True): "51e24c4ee8065130a7442aa6b2c6de23e13e2c2878cf5cbf25eaa4bf371067ff",
-          ("medium", False): "20019bb81f1c460e474eb7b0ffce4e34f10500e4b8e703c94e03a099d8cfc494",
-          ("easy", False): "2058137410da8f131f531f73945ac91d6f836972f163013e8565a9284038850d",
-          ("hard", False): "070912467c3fb12b14629ec8a9fa51d313aeec52bda59d1f70d47f9e4c32b1ee"}
+# Re-pinned 25 Dec 2026: the only change is report_language.TEACHER_VOICE_RULE in the reason rule (applied to
+# every copy, no flag). The CHECKER_LENIENCY=off guard below still holds against the new baseline.
+FROZEN = {("medium", True): "05f5246fec6afe9787c96ad5d51df3ff85276afa187c2a9cdd121956c9fafe52",
+          ("medium", False): "7b3d6d0b346814fe34b106f9e8b20f78664c0a610f7c3b86fa6f0f44a544a0e1",
+          ("easy", False): "d9ea4a5df0c592ff425d554d9778323210618584611f2dcdb4a430d137c59b1a",
+          ("hard", False): "b4599d7fe4c85a3a80b190860190bf68c4551b3153cc44685e49356185d2d7d2"}
 
 
 def test_prompt_with_the_flag_off_is_byte_identical_to_main(monkeypatch):
