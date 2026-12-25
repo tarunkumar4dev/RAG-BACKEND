@@ -919,7 +919,8 @@ async def marked_copy(session_id: str, sheet_index: str, c: _Caller = Depends(re
     try:
         pdf = await generate_marked_copy(    # one final total (earned + grace, capped), as everywhere else
             result["graded_questions"], norm_pages, total_marks_of(sheet, result, paper_max),
-            paper_max, sheet.get("student_name") or None, fetch=fetch)
+            paper_max, sheet.get("student_name") or None, fetch=fetch,
+            incomplete=bool(result.get("incomplete_read")))     # only ever set with CHECKER_NOT_LOCATED_GUARD=on
     except MarkedCopyTooLarge:
         raise HTTPException(status_code=413, detail="This copy has too many pages to download in one file.")
     except Exception as e:

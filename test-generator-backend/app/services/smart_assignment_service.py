@@ -46,7 +46,7 @@ from google.genai import types as genai_types
 from app.services.math_spans import protect_math_json
 from app.core.config import settings
 from app.services.answer_checker import answer_mapping, cbse_policy, confidence as confidence_rules, crosscheck, or_groups
-from app.services.answer_checker import report_language
+from app.services.answer_checker import read_guard, report_language
 from app.services.answer_checker.usage_cost import call_cost_inr
 
 logger = logging.getLogger(__name__)
@@ -597,6 +597,13 @@ def _gemini_rescue(contents: list, tag: str, cause: Exception):
         logger.warning(f"[{tag}] rescue with {GEMINI_CHECKER_MODEL} failed: {type(e).__name__} "
                        f"{getattr(e, 'code', '') or ''}".rstrip())
         raise cause from e
+
+
+def _gemini_read(contents: list, tag: str) -> dict:
+    """One forced Gemini vision call, parsed as JSON — the not-located guard's second re-read (read_guard).
+    Reuses the rescue path's _call (builds its own Gemini client, counts against the call cap) + _json_object,
+    so there is no new Gemini code. Raises on any failure; read_guard swallows it."""
+    return _json_object(_call(None, GEMINI_CHECKER_MODEL, contents, tag))
 
 
 def _generate_primary(client, contents: list, tag: str):
@@ -2132,6 +2139,19 @@ def grade_sheet(
                 return _generate_json(client, [_grading_prompt(sub_rubric, strictness, False, False), repair_note,
                                                *[pages[i] for i in page_indices]], "GRADE_REPAIR", max_retries)
             grading = answer_mapping.apply(grading, rubric, len(pages), repair=_repair)
+        if read_guard.enabled() and pages:
+            def _relocate(sub_rubric: dict, page_indices: list, relocate_note: str) -> dict:
+                # ONE primary re-read (CHECKER_NOT_LOCATED_GUARD): the not-located questions, ALL page images
+                return _generate_json(client, [_grading_prompt(sub_rubric, strictness, False, False), relocate_note,
+                                               *[pages[i] for i in page_indices]], "GRADE_RELOCATE", max_retries)
+
+            def _relocate_gemini(sub_rubric: dict, page_indices: list, relocate_note: str) -> dict:
+                # ONE forced Gemini re-read (CHECKER_NOT_LOCATED_GEMINI) on the rescue model, for what is still
+                # not located — reuses the existing rescue _call + JSON parsing, no new Gemini code.
+                return _gemini_read([_grading_prompt(sub_rubric, strictness, False, False), relocate_note,
+                                     *[pages[i] for i in page_indices]], "GRADE_RELOCATE_GEMINI")
+            gemini = _relocate_gemini if (read_guard.gemini_enabled() and CHECKER_GEMINI_RESCUE) else None
+            grading = read_guard.relocate(grading, rubric, len(pages), _relocate, gemini)
     finally:
         if own_upload:
             delete_files(pages)
@@ -2166,7 +2186,10 @@ def grade_sheet(
                 "overall_remarks": "Assignment cannot be graded: student identity incomplete."}
     if cbse_policy.enabled() and not rubric.get("strictness"):
         rubric = {**rubric, "strictness": strictness}      # the level falls back to this session's strictness
-    return {**base, "is_valid": True, **_score(grading, rubric)}
+    scored = _score(grading, rubric)
+    if read_guard.enabled():
+        read_guard.mark_missing(scored, grading)
+    return {**base, "is_valid": True, **scored}
 
 
 # ═══════════════════════════════════════════════════════════════════════
