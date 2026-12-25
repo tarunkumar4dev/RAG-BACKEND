@@ -124,6 +124,7 @@ language sql security definer set search_path = agent as $$
   delete from agent.queries  where last_used_at   < now() - make_interval(days => days);
 $$;
 revoke all on function agent.purge_old(integer) from public;
+-- draft_claims (voice paper flow) is purged by the purge_old defined in draft_claims.sql, which replaces this one.
 
 commit;
 

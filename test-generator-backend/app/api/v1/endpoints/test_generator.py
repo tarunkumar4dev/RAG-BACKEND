@@ -1101,8 +1101,13 @@ async def regenerate_question(body: RegenerateQuestionRequest, user: AuthUser = 
     except ValueError as e:
         raise HTTPException(status_code=422, detail=str(e))
     except Exception as e:
-        if getattr(e, "status_code", None) == 503:
+        from app.services.test_generator_service import GenerationError
+        status = getattr(e, "status_code", None)
+        if status == 503:
             raise HTTPException(status_code=503, detail=str(e), headers={"Retry-After": "120"})
+        if isinstance(e, GenerationError) and isinstance(status, int) and 400 <= status < 500:
+            # a message written for the teacher (e.g. the gate's "did not fit this chapter's syllabus"): pass it on
+            raise HTTPException(status_code=status, detail=str(e))
         logger.error(f"Regenerate question error: {e}", exc_info=True)
         raise HTTPException(status_code=500, detail="Could not regenerate the question. Please try again.")
     finally:
@@ -1721,6 +1726,9 @@ def _get_subject_sql_clause(subject: str) -> tuple[str, list]:
 # yet (every class except Class 10 Maths today) and stays visible exactly as before.
 _NCERT_VISIBLE_OR = "quality_status.is.null,quality_status.not.in.(duplicate,junk)"
 _NCERT_VISIBLE_SQL = "(quality_status IS NULL OR quality_status NOT IN ('duplicate', 'junk'))"
+# an explicit id lookup (a saved paper, a basket from before a clean-up) still finds a question that is now a hidden
+# duplicate: it says the same thing as the kept copy. Only junk (a label / unreadable text) stays gone.
+_NCERT_BY_IDS_OR = "quality_status.is.null,quality_status.neq.junk"
 # "figure missing" = no image although the row is a diagram question or names a figure (badge and filter agree)
 _NCERT_FIGURE_MISSING_OR = "question_type.eq.diagram,figure_ref.not.is.null"  # together with image_url IS NULL
 _NCERT_FIGURE_OK_OR = "image_url.not.is.null,and(question_type.neq.diagram,figure_ref.is.null)"
@@ -2623,8 +2631,8 @@ async def get_ncert_questions_by_ids(
     ids: str = "",
     user: Optional[AuthUser] = Depends(optional_user),
 ):
-    """The builder's saved paper (localStorage keeps ids only): the visible rows among `ids` (comma-separated).
-    An id that is missing from the answer was deleted or is now hidden (duplicate / junk)."""
+    """The builder's saved paper (localStorage keeps ids only): the rows among `ids` (comma-separated), including a
+    hidden duplicate (same question as the kept copy). An id that is missing from the answer was deleted or is junk."""
     response.headers["Cache-Control"] = "private, no-store"
     staff = await is_verified_staff(request, user)
     cap = _NCERT_BY_IDS_MAX if staff else _NCERT_STUDENT_BY_IDS_MAX
@@ -2632,7 +2640,7 @@ async def get_ncert_questions_by_ids(
     if not wanted:
         return {"ok": True, "questions": []}
     try:
-        result = get_supabase().table("ncert_questions").select("*")             .in_("id", wanted).or_(_NCERT_VISIBLE_OR).execute()
+        result = get_supabase().table("ncert_questions").select("*")             .in_("id", wanted).or_(_NCERT_BY_IDS_OR).execute()
         questions = result.data or []
         _prepare_ncert_rows(questions)
         if not staff:

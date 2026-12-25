@@ -190,7 +190,9 @@ def apply(result: dict, rubric: dict, keys: list, second: dict) -> dict:
         _, _, atype = rl[k]
         mx = float(leaf.get("max_marks") or 0)
         marks2 = _leaf_marks(pts, {i: v for i, (v, _) in got.items()}, atype in BINARY_TYPES, mx)
-        first = float(leaf.get("marks_awarded") or 0)
+        # Two readings are compared, verdict against verdict: with the CBSE leniency rules on, the first examiner's
+        # verdict-only marks (plain_marks), so a rule's adjustment is never mistaken for a disagreement.
+        first = float(leaf.get("plain_marks", leaf.get("marks_awarded")) or 0)
         agree = abs(marks2 - first) <= tolerance(mx)
         differing = [{"id": str(p.get("id")), "first": p.get("verdict"), "second": got[str(p.get("id"))][0],
                       "reason": got[str(p.get("id"))][1]}
@@ -215,6 +217,10 @@ def apply(result: dict, rubric: dict, keys: list, second: dict) -> dict:
 
 def strictness_rule(strictness: str) -> str:
     try:
+        from app.services.answer_checker import cbse_policy
+        if cbse_policy.enabled():
+            return ""       # CBSE leniency rules on: both examiners judge without a strictness line, as the first does
+
         from app.services.smart_assignment_service import STRICTNESS_RULES
         return STRICTNESS_RULES.get(strictness, STRICTNESS_RULES.get("medium", ""))
     except Exception:       # noqa: BLE001 — a missing rule only makes the prompt shorter

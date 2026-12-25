@@ -167,6 +167,7 @@ async def generate_worker(
         from app.services.export_service import generate_pdf
         from app.services.whatsapp_service import send_document_by_url, send_text_message
         from app.core.database import get_supabase_admin
+        from app.core.quota import missing_function
         
         ctx = payload.context
         subject = ctx.get("subject", "Science")
@@ -177,12 +178,31 @@ async def generate_worker(
         
         # Plan quota: a phone linked to an a4ai account uses that account's plan,
         # any other phone gets the Free plan's monthly papers.
+        # The paper is counted before it is generated (two messages at once can't both pass) and given back unless it
+        # was delivered. Before migration 70: the old check, counted after delivery.
         quota_db = get_supabase_admin()
+        request_id, reserved = f"wa:{uuid.uuid4().hex}", False
         try:
-            quota = quota_db.rpc("whatsapp_paper_quota", {"p_phone": payload.phone, "p_consume": False}).execute().data or {}
+            quota = quota_db.rpc("whatsapp_paper_reserve", {
+                "p_phone": payload.phone, "p_request_id": request_id}).execute().data or {}
+            reserved = bool(quota.get("allowed"))
         except Exception as e:
-            logger.error(mask_phones(f"WhatsApp quota check failed: {e}", payload.phone))
-            quota = {"allowed": False, "error": "quota_unavailable"}
+            try:
+                if not missing_function(e):
+                    raise
+                quota = quota_db.rpc("whatsapp_paper_quota", {"p_phone": payload.phone, "p_consume": False}).execute().data or {}
+            except Exception as e:
+                logger.error(mask_phones(f"WhatsApp quota check failed: {e}", payload.phone))
+                quota = {"allowed": False, "error": "quota_unavailable"}
+
+        def give_back():
+            if reserved:
+                try:
+                    quota_db.rpc("whatsapp_paper_release", {"p_phone": payload.phone, "p_request_id": request_id,
+                                                            "p_period": quota.get("period")}).execute()
+                except Exception as e:
+                    logger.error(mask_phones(f"WhatsApp quota release failed: {e}", payload.phone))
+
         if not quota.get("allowed"):
             if quota.get("error") == "quota_unavailable":
                 await send_text_message(payload.phone, "Sorry, we couldn't start your paper right now. Please try again in a few minutes.")
@@ -261,18 +281,29 @@ async def generate_worker(
                 f"✅ Here is your AI generated test paper for *{resolved_chapter}*! 🎉"
             )
             # Count the paper only once it has actually been delivered.
-            if sent:
+            if reserved:
+                if not sent:
+                    give_back()
+                elif quota.get("linked"):
+                    try:
+                        quota_db.rpc("a4_consume_usage", {"p_user_id": quota.get("user_id"),
+                                                          "p_request_id": request_id}).execute()
+                    except Exception as e:
+                        logger.error(mask_phones(f"WhatsApp quota consume failed (stays counted): {e}", payload.phone))
+            elif sent:
                 try:
                     quota_db.rpc("whatsapp_paper_quota", {"p_phone": payload.phone, "p_consume": True}).execute()
                 except Exception as e:
                     logger.error(mask_phones(f"WhatsApp quota consume failed: {e}", payload.phone))
         except ChapterContextMissing as e:
             # The name matches no chapter (or the chapter has no source text): a short reply with the closest
-            # chapter names, never the exception text. Nothing was generated and the quota was not consumed.
+            # chapter names, never the exception text. Nothing was generated, so nothing stays counted.
+            give_back()
             logger.warning(f"WhatsApp chapter not resolved: {e.chapters} ({subject} class {class_val})")
             await send_text_message(payload.phone, chapter_not_found_message(
                 raw_chapter, subject, class_val, e.suggestions.get(raw_chapter) or [], numbered=False))
         except Exception as e:
+            give_back()
             # Never the exception text (or provider / key details) to the user; the real error goes to the
             # server log, traceback inside the message so log_scrub scrubs it too.
             log_exception(logger, "WhatsApp worker: generation failed", e, payload.phone)

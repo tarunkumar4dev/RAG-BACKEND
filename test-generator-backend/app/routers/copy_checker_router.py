@@ -29,12 +29,14 @@ import time
 import uuid
 
 from app.core.database import get_supabase_admin
+from app.core.quota import ACTION_SHEET, metered, release
 from app.routers.smart_assignment_router import (
     ALLOWED_EXTENSIONS, DAILY_LIMIT, MAX_FILE_SIZE, OVERRIDE_TYPE, TABLE as HISTORY_TABLE, _Caller,
     _checks_today, _cleanup, _save_to_db, require_caller, with_retry,
 )
 from app.services.answer_checker import (
-    answer_mapping, key_confirm, name_check, preprocess, result_fingerprint, scheme_cache,
+    answer_mapping, caps, cbse_policy, key_confirm, name_check, or_groups, paper_max, preprocess,
+    result_fingerprint, scheme_cache,
 )
 from app.services.answer_checker.copy_check import grade_copy
 from app.core.api_errors import AI_BUSY_MSG, ai_busy
@@ -184,6 +186,21 @@ def _key_versions(c: _Caller, session_id: str) -> list:
     return r.data or []
 
 
+def _leniency_rubric(c: _Caller, session: dict) -> dict:
+    """The session's rubric with the CBSE leniency level this copy is marked at (CHECKER_LENIENCY=cbse): the teacher's
+    institute setting, else the session's strictness. The stored rubric is not changed; off → the rubric as it is."""
+    rubric = session["rubric"]
+    if not cbse_policy.enabled():
+        return rubric
+    level = None
+    try:
+        r = c.db.rpc("a4_checker_leniency", {"p_teacher": session.get("teacher_id")}).execute()
+        level = r.data if isinstance(r.data, str) else None
+    except Exception as e:      # noqa: BLE001 — migration 71 not applied yet: the session's strictness decides
+        logger.warning(f"[checker] leniency setting unreadable ({type(e).__name__}): using the session's strictness")
+    return cbse_policy.with_level(rubric, level, session.get("strictness") or "medium")
+
+
 def _build_session_rubric(c: _Caller, session_id: str, force: bool, deadline: float | None = None) -> dict:
     """deadline: time.monotonic() by which this request must be done (request_deadline() at its start); a copy
     check that has to build the rubric first passes its own, so rubric + grade share one ~280 s budget."""
@@ -311,6 +328,15 @@ async def session_rubric(session_id: str, body: RubricRequest = RubricRequest(),
 
 
 def _compact(result: dict) -> dict:
+    # This one function is the funnel the sync route, the job worker and the assignment route all reach before
+    # persisting, and each reads the ai_marks/max_marks columns from `result` AFTER calling it — so mutating
+    # `result` in place here reaches every stored surface (ai_result, the columns, the marked PDF, the summary,
+    # the parent copy, the API JSON), whatever produced the marks.
+    #  1) hard caps: no total over the paper max, no question over its own (incident 25 Dec 2026: 30.5/30). caps.py
+    #  2) OR-choice visibility: explain to the teacher any attempted answer a choice left uncounted. or_groups.py
+    #     (copy_check overwrites sheet_flags earlier in the pipeline, so its flag has to be re-added here, after.)
+    caps.clamp_result(result)
+    or_groups.annotate(result)
     # mapping / name_check / fingerprints / recheck: teacher-facing diagnostics of CHECKER_MAPPING=v2 — no report,
     # marked copy or parent message reads them. key: the answer-key version graded with (CHECKER_KEY_CONFIRM).
     # teacher_total / overridden_questions: only present when a key-change re-check kept the teacher's overrides
@@ -318,7 +344,7 @@ def _compact(result: dict) -> dict:
     keep = ("graded_questions", "total_marks_awarded", "max_marks", "percentage", "overall_remarks",
             "readability_score", "needs_review_count", "norm_pages", "sheet_flags", "usage", "reliability",
             "mapping", "name_on_sheet", "name_check", "fingerprints", "recheck", "key",
-            "teacher_total", "overridden_questions")
+            "teacher_total", "overridden_questions", "suppressed_by_or")
     return {k: result.get(k) for k in keep if k in result}
 
 
@@ -378,6 +404,12 @@ def _save_norm_pages(c: _Caller, session_id: str, sheet_id: str, ordered: list) 
 
 
 def _check_sheet(c: _Caller, sheet_id: str, force: bool = False) -> dict:
+    """One counted unit of the teacher's plan; a failed check or a reused result is not counted."""
+    with metered(c.user.id, ACTION_SHEET) as rsv:
+        return _check_sheet_now(c, sheet_id, force, rsv)
+
+
+def _check_sheet_now(c: _Caller, sheet_id: str, force: bool, rsv) -> dict:
     # One budget for the whole request (Vercel kills it at 300 s): an inline rubric (≤ 180 s) + the grade (150 s)
     # could need 330 s, more with retries. Every Gemini call checks this deadline before it starts.
     deadline = request_deadline()
@@ -397,6 +429,14 @@ def _check_sheet(c: _Caller, sheet_id: str, force: bool = False) -> dict:
 
     _repair_rubric_total(c, session)
 
+    # Paper-max sanity: before the first copy of a session is graded, the OR-collapsed scheme total must match the
+    # maximum printed on the paper (within 1 mark). A bigger gap means the paper structure / OR choices are wrong
+    # (the 30.5/30 shape), so block the whole session until the teacher checks and confirms or edits it. Confirming
+    # once sets rubric["max_confirmed"] via POST /sessions/{id}/confirm-paper-max.
+    block = paper_max.blocking(session.get("rubric"))
+    if block:
+        raise HTTPException(status_code=409, detail=block)
+
     # updated_at = when checking started: the app treats a copy still "checking" after 6 min as failed
     # (the request died, e.g. the 300 s function limit) and offers Retry instead of a locked copy.
     started = datetime.now(timezone.utc).isoformat()
@@ -407,21 +447,23 @@ def _check_sheet(c: _Caller, sheet_id: str, force: bool = False) -> dict:
     fp = None
     try:
         files = [_download_own(c, p, "ssheet_") for p in pages]
+        rubric = _leniency_rubric(c, session)
         if answer_mapping.enabled():
-            fp = result_fingerprint.compute(files, session["rubric"], session.get("strictness") or "medium")
+            fp = result_fingerprint.compute(files, rubric, session.get("strictness") or "medium")
             dup = _duplicate_sync(c, sheet, fp)
             if dup and not result_fingerprint.override(sheet):     # never grade a duplicate copy silently
                 raise HTTPException(status_code=409, detail=result_fingerprint.duplicate_message(
                     dup, str(dup.get("session_id")) == str(sheet["session_id"])))
             if not force and result_fingerprint.reusable(sheet.get("ai_result"), fp):
-                # same pages, scheme, prompt, model and config as the stored result: no model call
+                # same pages, scheme, prompt, model and config as the stored result: no model call, nothing counted
+                release(rsv)
                 prev = sheet.get("status") if sheet.get("status") in ("checked", "approved") else "checked"
                 upd = with_retry(lambda: c.db.table("check_sheets").update({"status": prev, "error": None})
                                  .eq("id", sheet_id).execute())
                 return upd.data[0] if upd.data else sheet
         start = time.time()
         with call_settings(timeout_s=GRADE_CALL_TIMEOUT_S, deadline=deadline):
-            result, ordered, usage = grade_copy(files, session["rubric"], session.get("strictness") or "medium")
+            result, ordered, usage = grade_copy(files, rubric, session.get("strictness") or "medium")
         result["norm_pages"] = _save_norm_pages(c, sheet["session_id"], sheet_id, ordered)
         result["usage"] = usage
         if usage.get("fallback_used"):        # never silent: the teacher sees which model marked the copy
@@ -940,3 +982,19 @@ async def leniency_apply(session_id: str, body: LeniencyBody, c: _Caller = Depen
         logger.error(f"Leniency apply failed: {e}", exc_info=True)
         raise HTTPException(status_code=500, detail="Could not change the marks. Please try again.")
     return {"ok": True, **out}
+
+
+@router.post("/sessions/{session_id}/confirm-paper-max")
+async def confirm_paper_max(session_id: str, c: _Caller = Depends(require_caller)):
+    """The teacher has checked a paper whose scheme total does not match its printed maximum and wants to check
+    copies anyway (the paper really is as read). Marks the session's rubric confirmed so grading is no longer
+    blocked. Editing the paper instead changes the scheme and clears the mismatch on its own."""
+    _uuid_or_404(session_id, "Check")
+    session = _get_session(c, session_id)
+    rubric = session.get("rubric")
+    if not rubric:
+        raise HTTPException(status_code=400, detail="This session has no marking scheme yet.")
+    m = paper_max.mismatch(rubric)
+    rubric["max_confirmed"] = True
+    await run_in_threadpool(_update_session, c, session_id, {"rubric": rubric})
+    return {"ok": True, "mismatch": m}
