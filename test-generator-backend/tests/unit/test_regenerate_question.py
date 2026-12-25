@@ -53,7 +53,7 @@ def sent(monkeypatch):
     """Every prompt the generator sends to the model."""
     seen = []
 
-    def fake(_client, prompt, _model):
+    def fake(_client, prompt, _model, **_kw):
         seen.append(prompt)
         return _reply(prompt)
     monkeypatch.setattr(g, "_get_gemini_client", lambda: object())
@@ -109,7 +109,7 @@ def test_the_teachers_instructions_still_reach_the_prompt(sent):
 
 def test_nothing_usable_is_an_error_not_an_empty_answer(monkeypatch):
     monkeypatch.setattr(g, "_get_gemini_client", lambda: object())
-    monkeypatch.setattr(g, "_call_gemini", lambda *a: json.dumps({"questions": []}))
+    monkeypatch.setattr(g, "_call_gemini", lambda *a, **k: json.dumps({"questions": []}))
     monkeypatch.setattr(g, "assert_chapter_context", lambda *a, **k: None)
     with pytest.raises(g.GenerationError):
         g.generate_one_question(_request(), CHUNKS)
@@ -198,6 +198,40 @@ def test_a_generation_error_is_a_plain_500_without_internals(api, monkeypatch):
     with pytest.raises(HTTPException) as e:
         _run(_body())
     assert e.value.status_code == 500 and "secret" not in str(e.value.detail)
+
+
+def test_a_gated_question_reaches_the_teacher_as_a_422_with_its_message(api, monkeypatch):
+    """The gate's 'did not fit this chapter's syllabus' (a GenerationError 422) is not hidden behind the generic 500."""
+    def gated(*a, **k):
+        raise g.GenerationError(g.MSG_REGEN_GATED, 422)
+    monkeypatch.setattr(ep, "generate_one_question", gated)
+    with pytest.raises(HTTPException) as e:
+        _run(_body())
+    assert e.value.status_code == 422 and e.value.detail == g.MSG_REGEN_GATED and "syllabus" in e.value.detail
+    assert api_cache.get(f"regen:{USER.id}:t1") in (None, 0)               # a refused try is not counted
+
+
+def test_other_4xx_generation_errors_pass_through_but_5xx_stay_generic(api, monkeypatch):
+    for status, expect in ((404, 404), (422, 422), (502, 500), (500, 500)):
+        def fail(*a, _s=status, **k):
+            raise g.GenerationError("model said no: internal detail", _s)
+        monkeypatch.setattr(ep, "generate_one_question", fail)
+        with pytest.raises(HTTPException) as e:
+            _run(_body())
+        assert e.value.status_code == expect
+        if expect == 500:
+            assert "internal detail" not in str(e.value.detail)
+
+
+def test_a_non_generation_error_with_a_4xx_status_attribute_stays_a_500(api, monkeypatch):
+    class Odd(Exception):
+        status_code = 400
+    def odd(*a, **k):
+        raise Odd("provider internals")
+    monkeypatch.setattr(ep, "generate_one_question", odd)
+    with pytest.raises(HTTPException) as e:
+        _run(_body())
+    assert e.value.status_code == 500 and "internals" not in str(e.value.detail)
 
 
 def test_a_busy_provider_is_a_503_with_retry_after(api, monkeypatch):
