@@ -1778,6 +1778,10 @@ def _score_leaf(leaf: dict, ans: Optional[dict], answer_type: str, scheme_source
 
     points_out, awarded = [], 0.0
     plain_awarded, adjustments, policy_review = 0.0, [], []
+    # every setting's marks from the same reading (teacher only): what strict / standard / lenient would give
+    level_sum = {lv: 0.0 for lv in cbse_policy.LEVELS}
+    level_full = {lv: True for lv in cbse_policy.LEVELS}
+    lenient_zero = []
     blank_but_graded = False        # model said "not attempted" yet graded a point as fully met
     for p in leaf["points"]:
         v = verdicts.get(p["id"], {})
@@ -1808,17 +1812,23 @@ def _score_leaf(leaf: dict, ans: Optional[dict], answer_type: str, scheme_source
             got = p["marks"]  # never lose marks to rounding on a fully met point
         plain_got, plain_verdict, point_rules = got, verdict, []
         if policy_level and attempted:
-            if overwritten:
-                got = 0.0
-                point_rules = [{"rule": "R7", "note": "Option overwritten or doubled: not guessed"}]
-            elif mcq_override:
-                got = p["marks"]
-            else:
-                pm = cbse_policy.point_marks(p, raw_verdict, v.get("did"), leaf_marks=leaf["marks"],
-                                             answer_type=answer_type, level=policy_level,
-                                             question_text=question_text)
-                got, point_rules = pm["marks"], pm["rules"]
-                policy_review += [r for r in pm["review"] if r not in policy_review]
+            per = {}
+            for lv in cbse_policy.LEVELS:
+                if overwritten:
+                    per[lv] = {"marks": 0.0, "rules": [{"rule": "R7", "note": "Option overwritten or doubled: not guessed"}],
+                               "review": [], "why_zero": "Option overwritten or doubled: the teacher decides"}
+                elif mcq_override:
+                    per[lv] = {"marks": p["marks"], "rules": [], "review": [], "why_zero": None}
+                else:
+                    per[lv] = cbse_policy.point_marks(p, raw_verdict, v.get("did"), leaf_marks=leaf["marks"],
+                                                      answer_type=answer_type, level=lv, question_text=question_text)
+                level_sum[lv] += per[lv]["marks"]
+                level_full[lv] = level_full[lv] and per[lv]["marks"] >= p["marks"] - 1e-9
+            got, point_rules = per[policy_level]["marks"], per[policy_level]["rules"]
+            policy_review += [r for r in per[policy_level]["review"] if r not in policy_review]
+            if per["lenient"]["marks"] <= 0:
+                lenient_zero.append({"point": str(p["id"]), "why": per["lenient"]["why_zero"],
+                                     "reason": str(v.get("reason") or "")[:200]})
             verdict = label
             adj = cbse_policy.adjustment(p["id"], plain_got, got, point_rules)
             if adj:
@@ -1847,7 +1857,9 @@ def _score_leaf(leaf: dict, ans: Optional[dict], answer_type: str, scheme_source
         plain_awarded = leaf["marks"] if full else math.ceil(plain_awarded * 2 - 0.5 - 1e-9) / 2
         if policy_level:
             full = attempted and all(pt["marks_awarded"] >= pt["max_marks"] - 1e-9 for pt in points_out)
-            awarded = leaf["marks"] if full else math.ceil(awarded * 2 - 0.5 - 1e-9) / 2
+            awarded = cbse_policy.leaf_round(awarded, full, leaf["marks"], policy_level)
+            level_sum = {lv: cbse_policy.leaf_round(level_sum[lv], attempted and level_full[lv], leaf["marks"], lv)
+                         for lv in cbse_policy.LEVELS}
         else:
             awarded = plain_awarded
     for pt in points_out:
@@ -1904,10 +1916,16 @@ def _score_leaf(leaf: dict, ans: Optional[dict], answer_type: str, scheme_source
         "y_start": y_start,
     }
     if policy_level:
-        # for the teacher only: what the verdicts alone gave, and every change the rules made (rule numbers)
+        # for the teacher only: what the verdicts alone gave, every change the rules made (rule numbers), what each
+        # setting gives for this same reading, and why lenient still gives nothing to an attempted answer
         graded["plain_marks"] = round(plain_awarded, 2)
         graded["leniency"] = {"policy": "cbse", "version": cbse_policy.POLICY_VERSION, "level": policy_level,
                               "adjustments": adjustments}
+        if attempted:
+            graded["leniency"]["by_level"] = {lv: round(min(level_sum[lv], leaf["marks"]), 2)
+                                              for lv in cbse_policy.LEVELS}
+            if graded["leniency"]["by_level"]["lenient"] <= 0:
+                graded["leniency"]["lenient_zero"] = lenient_zero
     graded["confidence"] = confidence_rules.derive(graded, review_reasons)
     return graded
 
