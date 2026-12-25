@@ -35,7 +35,7 @@ from app.routers.smart_assignment_router import (
     _checks_today, _cleanup, _save_to_db, require_caller, with_retry,
 )
 from app.services.answer_checker import (
-    answer_mapping, cbse_policy, key_confirm, name_check, preprocess, result_fingerprint, scheme_cache,
+    answer_mapping, caps, cbse_policy, key_confirm, name_check, preprocess, result_fingerprint, scheme_cache,
 )
 from app.services.answer_checker.copy_check import grade_copy
 from app.core.api_errors import AI_BUSY_MSG, ai_busy
@@ -327,6 +327,11 @@ async def session_rubric(session_id: str, body: RubricRequest = RubricRequest(),
 
 
 def _compact(result: dict) -> dict:
+    # Hard caps first (incident 25 Dec 2026: a copy stored 30.5/30). Both the sync route and the job worker
+    # reach persistence through this one function, and each reads the ai_marks/max_marks columns from `result`
+    # AFTER calling _compact, so clamping `result` in place here caps every stored surface — ai_result, the
+    # columns, the marked PDF, the summary and the parent copy — whatever produced the marks. See caps.py.
+    caps.clamp_result(result)
     # mapping / name_check / fingerprints / recheck: teacher-facing diagnostics of CHECKER_MAPPING=v2 — no report,
     # marked copy or parent message reads them. key: the answer-key version graded with (CHECKER_KEY_CONFIRM).
     # teacher_total / overridden_questions: only present when a key-change re-check kept the teacher's overrides
