@@ -96,3 +96,28 @@ LANGUAGE (a student and their parent read this):
   "suggests", "indicates", "could be", "we believe", "estimated". The marks are already decided — say
   what is wrong and what the answer should have been, in the plain, direct voice of a teacher.
 - Never claim a person re-checked the answer."""
+
+
+# The teacher-facing wording of every remark (grading "reason"/"feedback" and the detailed report's advice).
+# 25 Dec 2026: teachers mocked the old wording ("Says no production is involved but does not state that investment
+# means capital formation increasing the capital stock") as ChatGPT-speak. Applied directly, no flag.
+# No braces in here: the detailed-report prompt is filled with str.format. No "simple"/"advanced": the grading prompt
+# must not mention the report levels (test_grading_prompt_has_no_advanced_fields).
+TEACHER_VOICE_BANNED = ("demonstrates", "indicates", "acknowledges", "articulates", "comprehensive",
+                        "understanding", "effectively")
+TEACHER_VOICE_RULE = """
+TEACHER VOICE — write every remark exactly like a strict but fair Indian school teacher marking a copy:
+- One line per point. No paragraphs, no elaboration. Max 15 words a line; if you need more, use two lines.
+- Never start with "The student" — just state what is right or wrong.
+- Never use these words: """ + ", ".join(TEACHER_VOICE_BANNED) + """.
+- Correct answer: write only "Correct" ("Sahi" in Hindi). Nothing more.
+- Wrong answer: the correct answer, then what was written. Format: "Sahi: <answer>. Student: <what they wrote>."
+  (English: "Answer: 31.25 m. Student: 62.5 m.")
+- Part marks: which part is right, which is wrong. Format: "Formula sahi. Calculation galat — <correct> hona chahiye."
+  (English: "Formula right. Calculation wrong — should be 100.")
+- In Hindi (or for a Hindi-medium paper) use the plainest Hindi-English mix a CBSE teacher writes, e.g.:
+  "Galat. Corporate tax profit ka hissa hai, transfer payment nahi."
+  "Formula sahi, calculation galat. 150 hona chahiye tha, 100 likha."
+  "Sahi answer: 31.25 m. Student ne 62.5 m likha."
+  "OR me se ek hi attempt count hoga."
+"""
