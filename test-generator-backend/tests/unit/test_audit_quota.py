@@ -2,7 +2,7 @@
 
 FakeDB implements the LIVE legacy pair (check_usage read / record_usage write, read with pg_get_functiondef on
 12 Nov 2026) AND the migration-32 trio (a4_reserve_usage / a4_consume_usage / a4_release_usage) with the same
-semantics as supabase/migrations/32_quota_reserve_voice_allowance.sql: lock + check + count in one call, keyed by
+semantics as supabase/migrations/70_entitlements_metering.sql: lock + check + count in one call, keyed by
 request id. `legacy=True` makes the new functions raise PGRST202 (migration not applied) to test the fallback.
 """
 from __future__ import annotations
@@ -210,13 +210,13 @@ def test_consume_failure_still_counts(env):
     assert _safe_call("y") == 403
 
 
-# legacy path (migration 32 not applied): behaves exactly as before ----------------------------------------------
+# legacy path (migration 70 not applied): behaves exactly as before ----------------------------------------------
 
 def test_legacy_fallback_when_migration_missing(env, caplog):
     db = env(limit=10, used=0, legacy=True)
     assert _safe_call("k") == "ok"
     assert db.used == 1 and db.reservations == {}
-    assert "migration 32" in caplog.text
+    assert "migration 70" in caplog.text
     db.used = 10
     assert _safe_call("k2") == 403
 

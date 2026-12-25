@@ -9,7 +9,7 @@ produced audio, the first streamed audio chunk of a voice chat). Two processes c
 through — an overrun of one, by design; nothing is held or released.
 
 The MONTHLY LIMIT comes from the plan:
-  live data  -> plans.voice_monthly_limit through a4_voice_allowance(uid) (migration 32 in the product repo).
+  live data  -> entitlements 'voice_query' of the plan, through a4_voice_allowance(uid) (product migration 70).
                 NULL / unset / function missing => 0 => "voice is not in your plan" (403). -1 = unlimited.
   demo data  -> VOICE_DEMO_MONTHLY_LIMIT (default 100).
 The limit is cached 30 s per user; the counts are read from the store on every check (one indexed query).
@@ -97,11 +97,11 @@ def _live_fetch(uid: str) -> Optional[dict]:
         a = (row or {}).get("a") or {}
         return {"limit": int(a.get("limit", 0) or 0)}
     except psycopg.errors.UndefinedFunction:
-        logger.error("voice blocked: public.a4_voice_allowance does not exist (migration 32 not applied). "
+        logger.error("voice blocked: public.a4_voice_allowance does not exist (migration 70 not applied). "
                      "Every live user gets 403 'voice is not in your plan'.")
         return None
     except psycopg.errors.InsufficientPrivilege:
-        logger.error("voice blocked: the agent DB role may not execute public.a4_voice_allowance. Migration 32 "
+        logger.error("voice blocked: the agent DB role may not execute public.a4_voice_allowance. Migration 70 "
                      "leaves that grant commented out; run: "
                      "grant execute on function public.a4_voice_allowance(uuid) to agent_ro")
         return {"limit": 0}
@@ -123,12 +123,12 @@ def _monthly_limit(ctx: SessionCtx) -> int:
         if hit and now - hit[0] < LIMIT_CACHE_S:
             return hit[1]
     a = live_fetch(uid)
-    limit = 0 if a is None else int(a.get("limit", 0))   # migration 32 not applied: nothing is included
+    limit = 0 if a is None else int(a.get("limit", 0))   # migration 70 not applied: nothing is included
     if limit == 0 and a is not None:
-        # The function answered and said zero, so the plan's voice_monthly_limit is NULL or 0. Migration 32 ships
-        # every plan as NULL, so this is the state right after it is applied and before the numbers are filled in.
-        logger.warning("voice blocked: this user's plan has voice_monthly_limit NULL or 0 -- set it on "
-                       "public.plans (-1 = unlimited) or voice stays 403 for them")
+        # The function answered and said zero, so the plan has no 'voice_query' limit or it is 0. Migration 70 ships
+        # every plan without voice, so this is the state right after it is applied, until the numbers are filled in.
+        logger.warning("voice blocked: this user's plan includes no voice -- set 'voice_query' in "
+                       "public.entitlements (-1 = unlimited) or voice stays 403 for them")
     with _lock:
         _limit_cache[uid] = (now, limit)
     return limit

@@ -29,6 +29,7 @@ import time
 import uuid
 
 from app.core.database import get_supabase_admin
+from app.core.quota import ACTION_SHEET, metered, release
 from app.routers.smart_assignment_router import (
     ALLOWED_EXTENSIONS, DAILY_LIMIT, MAX_FILE_SIZE, OVERRIDE_TYPE, TABLE as HISTORY_TABLE, _Caller,
     _checks_today, _cleanup, _save_to_db, require_caller, with_retry,
@@ -393,6 +394,12 @@ def _save_norm_pages(c: _Caller, session_id: str, sheet_id: str, ordered: list) 
 
 
 def _check_sheet(c: _Caller, sheet_id: str, force: bool = False) -> dict:
+    """One counted unit of the teacher's plan; a failed check or a reused result is not counted."""
+    with metered(c.user.id, ACTION_SHEET) as rsv:
+        return _check_sheet_now(c, sheet_id, force, rsv)
+
+
+def _check_sheet_now(c: _Caller, sheet_id: str, force: bool, rsv) -> dict:
     # One budget for the whole request (Vercel kills it at 300 s): an inline rubric (≤ 180 s) + the grade (150 s)
     # could need 330 s, more with retries. Every Gemini call checks this deadline before it starts.
     deadline = request_deadline()
@@ -430,7 +437,8 @@ def _check_sheet(c: _Caller, sheet_id: str, force: bool = False) -> dict:
                 raise HTTPException(status_code=409, detail=result_fingerprint.duplicate_message(
                     dup, str(dup.get("session_id")) == str(sheet["session_id"])))
             if not force and result_fingerprint.reusable(sheet.get("ai_result"), fp):
-                # same pages, scheme, prompt, model and config as the stored result: no model call
+                # same pages, scheme, prompt, model and config as the stored result: no model call, nothing counted
+                release(rsv)
                 prev = sheet.get("status") if sheet.get("status") in ("checked", "approved") else "checked"
                 upd = with_retry(lambda: c.db.table("check_sheets").update({"status": prev, "error": None})
                                  .eq("id", sheet_id).execute())

@@ -43,6 +43,7 @@ from collections import Counter
 from typing import Callable, Optional
 
 from app.core.log_mask import PIIMaskFilter, mask_name
+from app.core.quota import ACTION_SHEET
 from app.routers.copy_checker_router import _compact, consistency_extras, key_recheck_merge
 from app.routers.smart_assignment_router import DAILY_LIMIT, _storage_path, day_start_ist
 from app.services import smart_assignment_service as svc
@@ -103,6 +104,8 @@ _MIME = {"pdf": "application/pdf", "jpeg": "image/jpeg", "png": "image/png", "we
 
 MSG = {
     "QUOTA": "Daily AI check limit reached ({limit} copies). This copy will be checked tomorrow.",
+    "PLAN_LIMIT": "Monthly copy-check limit reached ({used}/{limit}). Upgrade the plan, or it is checked next month.",
+    "PLAN_LOCKED": "Copy checking is not in your plan yet. Upgrade the plan to check this copy.",
     "KEY_MISSING": "No answer key yet. The copy will be checked once a key is attached.",
     "KEY_UNREADABLE": "Could not read the question paper or answer key. Attach the key again.",
     "GEMINI_429": "AI is busy. Retrying automatically.",
@@ -382,6 +385,7 @@ class JobWorker:
             self.store.not_before(job["id"], retry_after)
         if row.get("state") == "failed" and job.get("sheet_id") and self._job_kind(job) == "copy":
             self.store.mark_sheet_failed(job["sheet_id"], message)
+            self._meter_end(job, checked=False)
         if (job.get("checkpoint") or {}).get("parent") and row.get("state") == "failed":
             self._wake_parent(job["checkpoint"]["parent"])
         if (job.get("checkpoint") or {}).get("stage") == "rubric" and row.get("state") == "failed":
@@ -394,11 +398,42 @@ class JobWorker:
         if row.get("state") == "failed" and job.get("kind") == "advice" and job.get("sheet_id"):
             self.store.advice_failed(job["sheet_id"])
 
+    # ── plan meter: one copy = one unit (entitlements 'sheet_checked') ─
+    # The unit is taken before any AI call and belongs to the job row: retries, rubric waits and chunks of the same
+    # copy never take a second one. It goes back when the copy ends unchecked. No limit set, no migration 70 yet or
+    # the meter unreachable → the copy is checked (it always was); only a real plan limit holds it.
+    def _meter(self, job: dict) -> bool:
+        try:
+            r = self.store.reserve_usage(job["teacher_id"], ACTION_SHEET, f"sheet:{job['id']}")
+        except Exception as e:
+            self._meter_problem(e)
+            return True
+        if r.get("status") != "limit_reached":
+            return True
+        msg = MSG["PLAN_LOCKED"] if r.get("limit") == 0 else MSG["PLAN_LIMIT"].format(used=r.get("used"),
+                                                                                    limit=r.get("limit"))
+        self.store.finish(job["id"], False, "QUOTA", msg)
+        logger.info(f"[jobs] teacher {str(job['teacher_id'])[:8]} at plan limit ({r.get('used')}/{r.get('limit')})")
+        return False
+
+    def _meter_end(self, job: dict, checked: bool) -> None:
+        try:
+            (self.store.consume_usage if checked else self.store.release_usage)(job["teacher_id"], f"sheet:{job['id']}")
+        except Exception as e:
+            self._meter_problem(e)
+
+    @staticmethod
+    def _meter_problem(e: Exception) -> None:
+        missing = "does not exist" in str(e)
+        (logger.debug if missing else logger.warning)(
+            f"[jobs] copy not metered: {'migration 70 not applied' if missing else type(e).__name__}")
+
     # ── one attempt ──────────────────────────────────────────────────
     def _copy(self, job: dict) -> None:
         cp = job.get("checkpoint") or {}
         if cp.get("graded"):           # marks already stored by an earlier run: never grade twice
             self.store.finish(job["id"], True, usage=job.get("usage"))
+            self._meter_end(job, checked=True)
             return
         sheet = self.store.row("check_sheets", job["sheet_id"])
         sub = self.store.row("submissions", job["submission_id"])
@@ -417,6 +452,8 @@ class JobWorker:
         key = self.store.row("assignment_ai_keys", asg["id"], key="assignment_id")
         if not key:
             self.store.finish(job["id"], False, "KEY_MISSING", MSG["KEY_MISSING"])
+            return
+        if not self._meter(job):
             return
         rubric = self._rubric_for_copy(job, sheet, session, asg, key)
         if rubric is None:
@@ -498,6 +535,7 @@ class JobWorker:
         self.store.finish(job["id"], False, "BAD_FILE", summary, usage)
         self.store.set_reject_reasons(sub["id"], problems)
         self.store.mark_sheet_failed(sheet["id"], summary)
+        self._meter_end(job, checked=False)
         logger.info(f"[jobs] attempt {str(sub['id'])[:8]} rejected: {[p['code'] for p in problems]}")
 
     def _with_leniency(self, rubric: dict, teacher_id, strictness: str) -> dict:
@@ -550,6 +588,7 @@ class JobWorker:
             message = MSG["RUBRIC_FAILED"].format(why=why)
             self.store.finish(job["id"], False, "KEY_MISSING", message)       # → waiting_key
             self.store.mark_sheet_failed(sheet["id"], message)
+            self._meter_end(job, checked=False)
             logger.info(f"[jobs] {self._job_tag} rubric job {str(rj['id'])[:8]} failed ({why}) → waiting_key")
             return None
         self.store.requeue_unchanged(job["id"], RUBRIC_WAIT_S)
@@ -769,6 +808,7 @@ class JobWorker:
             message = MSG["SCHEME_FAILED"].format(why=why if why.endswith(".") else why + ".")
             self.store.finish(job["id"], False, "KEY_MISSING", message)
             self.store.mark_sheet_failed(sheet["id"], message)
+            self._meter_end(job, checked=False)
             logger.info(f"[jobs] {self._job_tag} session scheme failed → copy failed (KEY_MISSING)")
             return None
         if not rj or rj.get("state") == "done":     # no scheme job yet (older check) or its scheme is gone
@@ -781,6 +821,7 @@ class JobWorker:
         cp = job.get("checkpoint") or {}
         if cp.get("graded"):           # marks already stored by an earlier run: never grade twice
             self.store.finish(job["id"], True, usage=job.get("usage"))
+            self._meter_end(job, checked=True)
             return
         sheet = self.store.row("check_sheets", job["sheet_id"])
         session = self.store.row("check_sessions", job["session_id"])
@@ -790,12 +831,15 @@ class JobWorker:
             raise JobError("SCHEMA", MSG["SCHEMA"])
         if sheet.get("status") == "approved":       # approved meanwhile: the teacher's marks stay
             self.store.finish(job["id"], True, usage=job.get("usage"))
+            self._meter_end(job, checked=False)
             return
 
         used = self.store.checks_today(job["teacher_id"], day_start_ist(), job["id"])
         if used >= self.daily_limit:
             self.store.finish(job["id"], False, "QUOTA", MSG["QUOTA"].format(limit=self.daily_limit))
             logger.info(f"[jobs] teacher {str(job['teacher_id'])[:8]} at daily limit ({used}/{self.daily_limit})")
+            return
+        if not self._meter(job):
             return
         rubric = self._session_rubric_for_copy(job, sheet, session)
         if rubric is None:
@@ -943,6 +987,7 @@ class JobWorker:
         usage = self._usage_with_stages(job)
         self.store.save_result(job["id"], sheet["id"], fields, audit, {**(job.get("checkpoint") or {}), "graded": True})
         self.store.finish(job["id"], True, usage=usage)
+        self._meter_end(job, checked=True)
         self._emit(job, ok=True, usage=usage)
         logger.info(f"[jobs] check-copies copy {str(sheet['id'])[:8]} ({mask_name(sheet.get('student_name'))}) "
                     f"checked: {total:g}/{max_marks:g}, review={reasons or 'none'}, model={model}, "
@@ -992,6 +1037,7 @@ class JobWorker:
         usage = self._usage_with_stages(job)
         self.store.save_result(job["id"], sheet["id"], fields, audit, {**(job.get("checkpoint") or {}), "graded": True})
         self.store.finish(job["id"], True, usage=usage)
+        self._meter_end(job, checked=True)
         self._emit(job, ok=True, usage=usage)
         logger.info(f"[jobs] copy {str(sheet['id'])[:8]} ({mask_name(sheet.get('student_name'))}) checked: "
                     f"{total:g}/{max_marks:g}, review={reasons or 'none'}, model={model}, "
@@ -1085,6 +1131,8 @@ class JobWorker:
         if failed and cp.get("chunk_failed"):
             # the copy already failed because of these chunks and was re-opened (teacher Retry: retry_checks →
             # a4_enqueue_submission resets the job but not its checkpoint) → give the failed chunks a new start
+            if not self._meter(job):       # its unit went back when it failed
+                return
             self.store.restart_chunks([c["id"] for c in failed])
             cp = {k: v for k, v in cp.items() if k != "chunk_failed"}
             self.store.requeue_unchanged(job["id"], PARK_RECHECK_S, cp)

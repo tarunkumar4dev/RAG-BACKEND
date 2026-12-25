@@ -444,6 +444,17 @@ class JobStore:
         with self._cur() as cur:
             self._insert_audit(cur, audit)
 
+    # ── plan meter (70_entitlements_metering) ─────────────────────────
+    def reserve_usage(self, user_id: str, action: str, request_id: str) -> dict:
+        """p_reopen: our own id (one per copy), so a copy checked again is a new unit."""
+        return self._one("select public.a4_reserve_usage(%s::uuid, %s, %s, true)", (user_id, action, request_id)) or {}
+
+    def consume_usage(self, user_id: str, request_id: str) -> None:
+        self._one("select public.a4_consume_usage(%s::uuid, %s)", (user_id, request_id))
+
+    def release_usage(self, user_id: str, request_id: str) -> None:
+        self._one("select public.a4_release_usage(%s::uuid, %s)", (user_id, request_id))
+
     # ── limits ────────────────────────────────────────────────────────
     def fingerprinted_sheets(self, teacher_id: str, exclude_id: str) -> list:
         """The teacher's other checked copies that carry page fingerprints (CHECKER_MAPPING=v2 duplicate check),
