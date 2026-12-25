@@ -35,7 +35,7 @@ from app.routers.smart_assignment_router import (
     _checks_today, _cleanup, _save_to_db, require_caller, with_retry,
 )
 from app.services.answer_checker import (
-    answer_mapping, caps, cbse_policy, key_confirm, name_check, or_groups, paper_max, preprocess,
+    answer_mapping, caps, cbse_policy, half_marks, key_confirm, name_check, or_groups, paper_max, preprocess,
     result_fingerprint, scheme_cache,
 )
 from app.services.answer_checker.copy_check import grade_copy
@@ -335,6 +335,8 @@ def _compact(result: dict) -> dict:
     #  1) hard caps: no total over the paper max, no question over its own (incident 25 Dec 2026: 30.5/30). caps.py
     #  2) OR-choice visibility: explain to the teacher any attempted answer a choice left uncounted. or_groups.py
     #     (copy_check overwrites sheet_flags earlier in the pipeline, so its flag has to be re-added here, after.)
+    #  0) half-mark rounding (CHECKER_HALF_MARK_ROUNDING=on): every mark on the 0.5 grid, before the caps. half_marks.py
+    half_marks.apply(result)
     caps.clamp_result(result)
     or_groups.annotate(result)
     # mapping / name_check / fingerprints / recheck: teacher-facing diagnostics of CHECKER_MAPPING=v2 — no report,

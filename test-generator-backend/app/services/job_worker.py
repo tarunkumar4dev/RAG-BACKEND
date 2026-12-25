@@ -926,7 +926,8 @@ class JobWorker:
                             raw = svc._generate_json(svc._get_client(), [prompt], "VERIFY", max_retries=1)
                         finally:
                             self._run_usage = add_usage(self._run_usage, meter.as_dict())
-                stats = verify.apply(result, rubric, keys, verify.parse(raw))
+                key_checks = verify.parse_key_checks(raw) if verify.arithmetic_on() else None
+                stats = verify.apply(result, rubric, keys, verify.parse(raw), key_checks)
                 result["needs_review_count"] = sum(1 for gq in result.get("graded_questions") or []
                                                    if gq.get("needs_review") and gq.get("counted") is not False)
                 logger.info(f"[jobs] {self._job_tag} second check: {stats['checked']}/{len(keys)} re-marked, "

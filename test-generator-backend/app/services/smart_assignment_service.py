@@ -46,6 +46,7 @@ from google.genai import types as genai_types
 from app.services.math_spans import protect_math_json
 from app.core.config import settings
 from app.services.answer_checker import answer_mapping, cbse_policy, confidence as confidence_rules, crosscheck
+from app.services.answer_checker import report_language
 from app.services.answer_checker.usage_cost import call_cost_inr
 
 logger = logging.getLogger(__name__)
@@ -961,6 +962,18 @@ def _normalize_points(item: dict, marks: float, prefix: str) -> None:
     item["points"] = points
 
 
+def _even_sub_marks(marks: float, n: int) -> list:
+    """A question's marks shared evenly over n sub-parts that print no marks of their own. With
+    CHECKER_HALF_MARK_ROUNDING=on the shares are on the 0.5 grid, extra halves to the last parts (2 over 3 →
+    0.5, 0.5, 1.0); otherwise (and when the grid cannot fit, e.g. 1 mark over 3 parts) the old equal fractions."""
+    from app.services.answer_checker import half_marks
+    if half_marks.enabled():
+        grid = half_marks.split_half(marks, n)
+        if grid:
+            return grid
+    return [marks / n] * n
+
+
 def _apportion(marks: float, weights: list) -> list:
     """`marks` shared over len(weights) points in proportion to the weights (equal when they are all 0), on the
     0.5 grid when there are enough half marks for every point to get one (largest remainder, no point left at 0),
@@ -1177,8 +1190,8 @@ def _validate_rubric(rubric: dict) -> dict:
                 s["sub_id"] = str(s.get("sub_id") or f"{q['q_no']}{chr(96 + i)}")
                 s["marks"] = _num(s.get("marks"))
             if sum(s["marks"] for s in subs) <= 0:
-                for s in subs:
-                    s["marks"] = q["marks"] / len(subs)
+                for s, m in zip(subs, _even_sub_marks(q["marks"], len(subs))):
+                    s["marks"] = m
             _fix_or_subparts(subs, q["q_no"])
             sub_sum = _counted_sub_total(subs)
             if abs(sub_sum - q["marks"]) > 0.01:
@@ -1499,8 +1512,8 @@ def build_rubric_from_test(test: dict, questions: list, max_retries: int = 2) ->
         if m and abs(m - q["marks"]) > 0.01:
             q["marks"] = m
             if q["subparts"]:
-                for s in q["subparts"]:
-                    s["marks"] = m / len(q["subparts"])
+                for s, sm in zip(q["subparts"], _even_sub_marks(m, len(q["subparts"]))):
+                    s["marks"] = sm
                     _normalize_points(s, s["marks"], s["sub_id"])
             else:
                 _normalize_points(q, m, q["q_no"])
@@ -1699,6 +1712,7 @@ Rules:
   reliability, disputed, dispute, might, may, possibly, probably, likely, perhaps, appears, seems,
   suggests, indicates, could be, we believe or estimated. The same applies to "feedback" and
   "overall_remarks". The marks are settled by the time anyone reads them; nothing is in doubt.
+{report_language.TEACHER_VOICE_RULE.strip()}
 - "borderline": true when a careful teacher could reasonably give a different verdict (e.g. a one-word
   answer that names the right thing but not the action asked for). The teacher will review it.
 {doubt_rule}
