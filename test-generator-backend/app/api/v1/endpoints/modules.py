@@ -15,7 +15,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from app.services.module_service import ModuleService
 from app.core.config import settings
 from app.core.sanitize import sanitize_uuid
-from app.core.auth import AuthUser, require_user
+from app.core.auth import AuthUser, require_teacher
 from app.core.quota import ACTION_MODULE, ACTION_PAPER, consume, meter, release, reserve
 from app.core.usage_log import log_usage, usage_from_response
 from app.api.v1.endpoints.chat import _SlidingWindow
@@ -139,7 +139,7 @@ def _validate_file_type(file_type: str) -> str:
 
 
 @router.post("/modules/create")
-async def create_module(req: CreateModuleRequest, user: AuthUser = Depends(require_user)):
+async def create_module(req: CreateModuleRequest, user: AuthUser = Depends(require_teacher)):
     teacher_id = _require_self_teacher_id(user, req.teacher_id)
     institute_id = _require_verified_institute_id(user, req.institute_id)
     file_type = _validate_file_type(req.file_type)
@@ -174,7 +174,7 @@ async def create_module(req: CreateModuleRequest, user: AuthUser = Depends(requi
 
 
 @router.post("/modules/process")
-async def process_module(req: ProcessModuleRequest, user: AuthUser = Depends(require_user)):
+async def process_module(req: ProcessModuleRequest, user: AuthUser = Depends(require_teacher)):
     if not req.module_id:
         raise HTTPException(400, "module_id required")
     if not ModuleService.get_module(req.module_id, user.id):
@@ -200,7 +200,7 @@ async def list_modules(
     teacher_id: Optional[str] = Query(default=None, max_length=50),
     subject: Optional[str] = Query(None, max_length=MAX_SUBJECT_LENGTH),
     class_level: Optional[str] = Query(None, alias="class", max_length=10),
-    user: AuthUser = Depends(require_user),
+    user: AuthUser = Depends(require_teacher),
 ):
     resolved_teacher_id = _require_self_teacher_id(user, teacher_id)
     modules = ModuleService.list_modules(resolved_teacher_id, subject, class_level)
@@ -211,7 +211,7 @@ async def list_modules(
 async def get_module(
     module_id: str,
     teacher_id: Optional[str] = Query(default=None, max_length=50),
-    user: AuthUser = Depends(require_user),
+    user: AuthUser = Depends(require_teacher),
 ):
     resolved_teacher_id = _require_self_teacher_id(user, teacher_id)
     module = ModuleService.get_module(module_id, resolved_teacher_id)
@@ -224,7 +224,7 @@ async def get_module(
 async def delete_module(
     module_id: str,
     teacher_id: Optional[str] = Query(default=None, max_length=50),
-    user: AuthUser = Depends(require_user),
+    user: AuthUser = Depends(require_teacher),
 ):
     resolved_teacher_id = _require_self_teacher_id(user, teacher_id)
     success, error = ModuleService.delete_module(module_id, resolved_teacher_id)
@@ -237,7 +237,7 @@ async def delete_module(
 async def generate_test_from_module(
     module_id: str,
     req: GenerateTestRequest,
-    user: AuthUser = Depends(require_user),
+    user: AuthUser = Depends(require_teacher),
     idempotency_key: Optional[str] = Header(None, alias="Idempotency-Key", max_length=80),
 ):
     teacher_id = _require_self_teacher_id(user, req.teacher_id)
@@ -268,7 +268,7 @@ async def generate_test_from_module(
 
 
 @router.post("/modules/{module_id}/generate-worksheet")
-async def generate_worksheet(module_id: str, req: dict, user: AuthUser = Depends(require_user),
+async def generate_worksheet(module_id: str, req: dict, user: AuthUser = Depends(require_teacher),
                              idempotency_key: Optional[str] = Header(None, alias="Idempotency-Key", max_length=80)):
     """Generate worksheet questions from module content. Owner = the JWT; the body's teacher_id is ignored."""
     teacher_id = user.id
@@ -297,7 +297,7 @@ async def generate_worksheet(module_id: str, req: dict, user: AuthUser = Depends
 
 
 @router.post("/modules/{module_id}/download-worksheet")
-async def download_worksheet(module_id: str, req: dict, user: AuthUser = Depends(require_user),
+async def download_worksheet(module_id: str, req: dict, user: AuthUser = Depends(require_teacher),
                              idempotency_key: Optional[str] = Header(None, alias="Idempotency-Key", max_length=80)):
     """Worksheet as PDF. Without worksheet_data the questions are generated here: that is a counted AI paper."""
     teacher_id = _require_self_teacher_id(user, req.get("teacher_id"))
@@ -365,7 +365,7 @@ async def download_worksheet(module_id: str, req: dict, user: AuthUser = Depends
  
  
 @router.post("/worksheet/generate-direct")
-async def generate_worksheet_direct(req: dict, user: AuthUser = Depends(require_user),
+async def generate_worksheet_direct(req: dict, user: AuthUser = Depends(require_teacher),
                                     idempotency_key: Optional[str] = Header(None, alias="Idempotency-Key",
                                                                             max_length=80)):
     """Generate worksheet directly from an uploaded PDF — no module needed. Owner = the JWT (body teacher_id
