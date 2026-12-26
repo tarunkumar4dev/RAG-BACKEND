@@ -297,3 +297,76 @@ def test_incomplete_marked_copy_has_red_warning_and_no_final_total():
     assert "Some answers not read." in text and "Do not send." in text
     assert "Total: 4/30 (not final)" in text
     assert "Q7: Not read - needs review" in text
+
+
+# ══ CHECKER_REREAD_RECOVERY ═══════════════════════════════════════════════════════════════════════════
+
+@pytest.fixture
+def recovery(monkeypatch):
+    monkeypatch.setenv("CHECKER_NOT_LOCATED_GUARD", "on")
+    monkeypatch.setenv("CHECKER_REREAD_RECOVERY", "on")
+
+
+def _spread_reply():
+    """Every page carries an answer (wrong page numbers), yet Q6–Q11 are not there."""
+    return {"answers": [{**b.ans(n, [("1", "full")]), "page_index": i % 4, "y_start": 10}
+                        for i, n in enumerate(QS[:5])]}
+
+
+def _stub_reply():
+    """Q6–Q11 come back 'attempted' with nothing transcribed."""
+    reply = _spread_reply()
+    reply["answers"] += [{**b.ans(n, [("1", "none")]), "student_answer": "", "page_index": 1 + i % 3, "y_start": 10}
+                         for i, n in enumerate(QS[5:])]
+    return reply
+
+
+def test_without_recovery_flag_these_are_not_reread(on):
+    r, calls, _ = _grade(_spread_reply(), RETRY)
+    assert calls == []
+    r, calls, _ = _grade(_stub_reply(), RETRY)
+    assert calls == [] and r["total_marks_awarded"] == 15         # the silent 0s
+
+
+def test_recovery_rereads_when_every_page_seems_answered(recovery):
+    r, calls, _ = _grade(_spread_reply(), RETRY)
+    assert len(calls) == 1 and [q["q_no"] for q in calls[0][0]["questions"]] == QS[5:]
+    assert "incomplete_read" not in r and r["total_marks_awarded"] > 15
+
+
+def test_recovery_rereads_empty_stubs(recovery):
+    r, calls, _ = _grade(_stub_reply(), RETRY)
+    assert len(calls) == 1 and "incomplete_read" not in r and _q(r, "8")["relocated"]
+
+
+def test_recovery_empty_stubs_still_unread_are_held_not_zero(recovery):
+    r, _, _ = _grade(_stub_reply(), _stub_reply())
+    assert r["incomplete_read"]["not_located"] == QS[5:]
+    assert _q(r, "9")["read_status"] == "NEEDS_REVIEW" and _q(r, "9")["feedback"] == read_guard.NOT_READ
+
+
+def test_recovery_single_skip_costs_nothing(recovery):
+    reply = {"answers": [{**b.ans(n, [("1", "full")]), "page_index": int(n) % 4, "y_start": 10} for n in QS
+                         if n != "6"] + [b.ans("6", [], attempted=False)]}
+    r, calls, _ = _grade(reply)
+    assert calls == [] and _q(r, "6")["not_attempted"] is True
+
+
+def test_unused_or_alternatives_are_not_missing():
+    rubric = {"questions": [{"q_no": "1", "or_group": "A"}, {"q_no": "2", "or_group": "A"},
+                            {"q_no": "3", "subparts": [{"sub_id": "3a", "or_group": "x"},
+                                                       {"sub_id": "3b", "or_group": "x"}]}]}
+    assert read_guard._without_unused_choices(["2", "3b"], rubric, {"2", "3b"}) == []
+    assert read_guard._without_unused_choices(["1", "2"], rubric, {"1", "2"}) == ["1", "2"]
+
+
+def test_failed_reread_is_recorded_and_stored(recovery):
+    from app.routers.copy_checker_router import _compact
+
+    def boom(*a):
+        raise TimeoutError("busy")
+    g = read_guard.relocate(_spread_reply(), _rubric(), 4, boom)
+    assert g["_read_retry"]["deepseek_error"] == "TimeoutError"
+    scored = svc._score(g, _rubric())
+    read_guard.mark_missing(scored, g)
+    assert _compact(scored)["read_retry"]["deepseek_error"] == "TimeoutError"

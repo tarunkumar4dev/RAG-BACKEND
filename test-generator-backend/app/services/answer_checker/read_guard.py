@@ -21,6 +21,11 @@ With the flag on:
                approval without review and no parent link).
 A not-attempted answer on a copy where every page carries an answer is believed, as today: a student who skipped a
 question is not sent to Review for it.
+
+CHECKER_REREAD_RECOVERY=on (off by default, needs the guard): two gaps seen after the incident repeated.
+  - the re-read also runs when two or more answers are missing, even if every page seems to carry an answer
+    (unused OR alternatives do not count);
+  - an answer returned as attempted with nothing transcribed counts as not read, instead of silently scoring 0.
 """
 
 from __future__ import annotations
@@ -44,6 +49,10 @@ def gemini_enabled() -> bool:
     """CHECKER_NOT_LOCATED_GEMINI=on (off by default, and only meaningful with the guard on): after the primary
     re-read, one Gemini re-read of whatever is still not located. Caller must also have a Gemini key."""
     return enabled() and os.getenv("CHECKER_NOT_LOCATED_GEMINI", "off").strip().lower() in ("on", "true", "1")
+
+
+def recovery_enabled() -> bool:
+    return enabled() and os.getenv("CHECKER_REREAD_RECOVERY", "off").strip().lower() in ("on", "true", "1")
 
 
 def _key(a: dict) -> str:
@@ -77,6 +86,38 @@ def _missing_keys(grading: dict, leaves: list) -> list:
     return [k for k, _ in leaves if k not in by_key or not by_key[k].get("attempted", True)]
 
 
+def _is_empty(a: dict) -> bool:
+    """Returned as attempted, but nothing was read: no transcription, no evidence, no point earned."""
+    points = [p for p in a.get("points") or [] if isinstance(p, dict)]
+    return (bool(a.get("attempted", True)) and not str(a.get("student_answer") or "").strip()
+            and all(not str(p.get("evidence") or "").strip()
+                    and str(p.get("verdict") or "none").lower() == "none" for p in points))
+
+
+def _empty_keys(grading: dict, leaves: list) -> list:
+    by_key = {_key(a): a for a in grading.get("answers") or [] if isinstance(a, dict)}
+    return [k for k, _ in leaves if k in by_key and _is_empty(by_key[k])]
+
+
+def _without_unused_choices(keys: list, rubric: dict, unread: set) -> list:
+    """Drop OR alternatives the student did not need: a sibling of the same choice group has a read answer."""
+    groups: dict = {}                    # leaf key -> the leaf keys of the other alternatives
+    by_group: dict = {}
+    for q in (rubric or {}).get("questions") or []:
+        subs = q.get("subparts") or []
+        own = [str(s.get("sub_id")) for s in subs] if subs else [str(q.get("q_no"))]
+        if q.get("or_group"):
+            by_group.setdefault(("q", q["or_group"]), []).append(own)
+        for s in subs:
+            if s.get("or_group"):
+                by_group.setdefault(("s", q.get("q_no"), s["or_group"]), []).append([str(s.get("sub_id"))])
+    for members in by_group.values():
+        for i, own in enumerate(members):
+            for k in own:
+                groups.setdefault(k, []).extend(x for j, other in enumerate(members) if j != i for x in other)
+    return [k for k in keys if not any(x not in unread for x in groups.get(k, []))]
+
+
 def _label_note(rubric: dict, leaves: list, want: set, n_sent: int) -> str:
     qs = [q for q in rubric.get("questions") or [] if any(k in want for k, qq in leaves if qq is q)]
     labels = ", ".join(f"Q{q.get('q_no')}" for q in qs)
@@ -100,7 +141,8 @@ def _merge(grading: dict, reply: dict, want: set, page_indices: list, source: st
     answers = [a for a in grading.get("answers") or [] if isinstance(a, dict)]
     found = []
     for a in (reply or {}).get("answers") or []:
-        if not isinstance(a, dict) or _key(a) not in want or not a.get("attempted", True):
+        if (not isinstance(a, dict) or _key(a) not in want or not a.get("attempted", True)
+                or (recovery_enabled() and _is_empty(a))):
             continue
         local = _page(a, len(page_indices))
         a = {**a, "page_index": page_indices[local] if local is not None else None,
@@ -125,7 +167,17 @@ def relocate(grading: dict, rubric: dict, n_pages: int, call: Callable[[dict, li
     the answers as they were. At most one `call` and one `gemini_call` per copy."""
     leaves = _leaf_keys(rubric)
     all_pages = list(range(n_pages))
-    missing = _missing_keys(grading, leaves)
+    recovery = recovery_enabled()
+
+    def _unread():
+        keys = _missing_keys(grading, leaves)
+        if not recovery:
+            return keys
+        empty = set(_empty_keys(grading, leaves))
+        keys = [k for k, _ in leaves if k in empty or k in keys]
+        return _without_unused_choices(keys, rubric, set(keys))
+
+    missing = _unread()
     # Only re-read when a page carries no located answer at all: that is the incident's signature (pages 2-4 empty).
     # A question skipped on a copy whose every page already has an answer is a genuine skip — no re-read, no cost.
     located_pages = {_page(a, n_pages) for a in grading.get("answers") or [] if a.get("attempted", True)} - {None}
@@ -137,18 +189,27 @@ def relocate(grading: dict, rubric: dict, n_pages: int, call: Callable[[dict, li
         try:
             reply = fn(_sub_rubric(rubric, leaves, want), all_pages, _label_note(rubric, leaves, want, n_pages)) or {}
         except Exception as e:                       # noqa: BLE001 — the first reading stands
+            retry[f"{label}_error"] = type(e).__name__
             logger.warning(f"[checker] not-located {label} re-read failed: {type(e).__name__}")
             return []
         return _merge(grading, reply, set(want), all_pages, label)
 
-    if missing and unannotated:
+    run = bool(missing) and bool(unannotated or (recovery and len(missing) >= 2))
+    if missing:                                      # counts and keys only, never answer text
+        logger.warning(f"[checker] not-located: missing={missing} pages_without_answers={unannotated} "
+                       f"reread={'yes' if run else 'skipped'}")
+    if run:
         retry["found"] = _run(call, missing, "deepseek")
-        still = _missing_keys(grading, leaves)
+        still = _unread()
         if still and gemini_call is not None:
             retry["gemini"] = True
             retry["gemini_found"] = _run(gemini_call, still, "gemini")
 
-    grading["_read_missing"] = _absent_keys(grading, leaves)
+    absent = _absent_keys(grading, leaves)
+    if recovery:                                     # still nothing transcribed: not read, never a silent 0
+        unread = set(_unread())
+        absent = [k for k, _ in leaves if k in absent or (k in unread and k in set(_empty_keys(grading, leaves)))]
+    grading["_read_missing"] = absent
     return grading
 
 

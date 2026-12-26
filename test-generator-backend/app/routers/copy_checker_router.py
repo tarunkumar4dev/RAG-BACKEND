@@ -346,7 +346,9 @@ def _compact(result: dict) -> dict:
     keep = ("graded_questions", "total_marks_awarded", "max_marks", "percentage", "overall_remarks",
             "readability_score", "needs_review_count", "norm_pages", "sheet_flags", "usage", "reliability",
             "mapping", "name_on_sheet", "name_check", "fingerprints", "recheck", "key",
-            "teacher_total", "overridden_questions", "suppressed_by_or")
+            "teacher_total", "overridden_questions", "suppressed_by_or",
+            # the not-located guard's record (question keys and page numbers only), so an incident can be traced
+            "read_retry", "incomplete_read", "not_located")
     return {k: result.get(k) for k in keep if k in result}
 
 
