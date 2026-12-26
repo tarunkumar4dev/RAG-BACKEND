@@ -3268,34 +3268,19 @@ def _call_gemini_model(client, prompt, model, temperature=None, switch_on_overlo
     raise GenerationError(f"{model}: failed after {MAX_RETRIES} attempts: {str(last_exc)[:150]}", 503)
 
 
-def _without_kwarg(call, name):
-    """Run call(with_kwarg); if the callee has no such parameter (a test double written before it existed) run
-    call(without). The TypeError is raised while binding the arguments, before the callee does anything, so nothing
-    is sent twice. Any other TypeError is not touched."""
-    try:
-        return call(True)
-    except TypeError as e:
-        if f"unexpected keyword argument '{name}'" not in str(e):
-            raise
-        return call(False)
-
-
 def _generate_call(client, prompt, model, schema):
-    """_call_gemini for a generation batch, with the reply schema (None: exactly the call as before)."""
+    """_call_gemini for a generation batch, with the reply schema (None or GENERATION_SCHEMA=off: exactly the call as
+    before). With a schema the keyword is always passed; a stand-in that cannot take it fails loudly."""
     if schema is None or str(getattr(settings, "GENERATION_SCHEMA", "on")).strip().lower() == "off":
         return _call_gemini(client, prompt, model)
-    return _without_kwarg(
-        lambda with_kw: _call_gemini(client, prompt, model, response_schema=schema) if with_kw
-        else _call_gemini(client, prompt, model), "response_schema")
+    return _call_gemini(client, prompt, model, response_schema=schema)
 
 
 def _parse_with_gate(raw, chapter, request, section_key, context_chunks):
     """_parse_batch with the chapter's source passages for the gate; resets what the caller reads afterwards
     (_gate_rejected_last) so a stand-in parser never leaves a stale count."""
     _GATE_LAST.rejected = 0
-    return _without_kwarg(
-        lambda with_kw: _parse_batch(raw, chapter, request, section_key, context_chunks=context_chunks) if with_kw
-        else _parse_batch(raw, chapter, request, section_key), "context_chunks")
+    return _parse_batch(raw, chapter, request, section_key, context_chunks=context_chunks)
 
 
 GATE_ERROR = "every generated question was outside the requested chapter or syllabus"

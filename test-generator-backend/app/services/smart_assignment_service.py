@@ -46,6 +46,7 @@ from google.genai import types as genai_types
 from app.services.math_spans import protect_math_json
 from app.core.config import settings
 from app.services.answer_checker import answer_mapping, cbse_policy, confidence as confidence_rules, crosscheck, or_groups
+from app.services.answer_checker import mcq_normalize
 from app.services.answer_checker import read_guard, report_language
 from app.services.answer_checker.usage_cost import call_cost_inr
 
@@ -1092,12 +1093,31 @@ def repair_roman_subparts(rubric: dict) -> bool:
     return changed
 
 
-def _fix_or_subparts(subs: list, q_no: str) -> None:
+# Sub-parts whose label ends in a LETTER under a deeper base, e.g. "11iva" / "11ivb" = Q11 (iv)(a) OR (iv)(b).
+# _OR_SUB_RE only matches labels ENDING in a roman numeral, so a pair like this is invisible to it.
+_OR_SUB_LETTER_RE = re.compile(r"^(.+?[0-9ivxIVX])\s*[\(\[]?\s*([a-dA-D])\s*[\)\]]?\s*$")
+
+
+def or_context_on() -> bool:
+    """CHECKER_SUBPART_OR_CONTEXT: off, sub-part OR detection behaves exactly as it does today."""
+    return os.getenv("CHECKER_SUBPART_OR_CONTEXT", "off").strip().lower() in ("on", "true", "1")
+
+
+def _fix_or_subparts(subs: list, q_no: str, question_or_group: Optional[str] = None) -> None:
     """Detect OR sub-part pairs (e.g. '36ci'/'36cii') within a question and set or_group on them.
     Only triggers when the shared base includes a letter beyond the question number (a sub-part's
-    own internal choice, like c(i)/c(ii)), never for top-level sub-parts like 5i/5ii."""
+    own internal choice, like c(i)/c(ii)), never for top-level sub-parts like 5i/5ii.
+
+    CHECKER_SUBPART_OR_CONTEXT adds the context this cannot see from the label alone:
+      - a question that is ALREADY one side of a whole-question OR ("12" / "12-OR") must not have its own
+        sub-parts paired again — there the letter a/b IS the alternative label, and 12a(i)/12a(ii) are
+        sequential parts. Pairing them collapsed the question to half its marks.
+      - a pair whose label ends in a LETTER under a roman base ("11iv" + a/b) is a real internal choice and
+        is invisible to _OR_SUB_RE, which only matches labels ending in a roman numeral."""
     if len(subs) < 2:
         return
+    if or_context_on() and question_or_group:
+        return                      # this question is itself an OR alternative: a/b is its label, not a choice
     bases: dict = {}
     for s in subs:
         m = _OR_SUB_RE.match(s["sub_id"])
@@ -1111,6 +1131,27 @@ def _fix_or_subparts(subs: list, q_no: str) -> None:
             continue
         if _roman_siblings(base, q_no):
             continue
+        if len({m["marks"] for m in members}) != 1:
+            continue
+        for m in members:
+            m["or_group"] = base
+    if or_context_on():
+        _fix_or_subparts_letter(subs, q_no)
+
+
+def _fix_or_subparts_letter(subs: list, q_no: str) -> None:
+    """(iv)(a) OR (iv)(b): alternatives labelled with a LETTER under a deeper base. Never fires on ordinary
+    lettered sub-parts (5a / 5b), whose base is the question number itself."""
+    bases: dict = {}
+    for s in subs:
+        if s.get("or_group"):
+            continue
+        m = _OR_SUB_LETTER_RE.match(str(s.get("sub_id") or ""))
+        if m:
+            bases.setdefault(m.group(1).rstrip(), []).append(s)
+    for base, members in bases.items():
+        if len(members) < 2 or base == q_no or base.rstrip().isdigit():
+            continue                                   # "5a"/"5b" are ordinary parts of Q5, not a choice
         if len({m["marks"] for m in members}) != 1:
             continue
         for m in members:
@@ -1199,12 +1240,22 @@ def _validate_rubric(rubric: dict) -> dict:
             if sum(s["marks"] for s in subs) <= 0:
                 for s, m in zip(subs, _even_sub_marks(q["marks"], len(subs))):
                     s["marks"] = m
-            _fix_or_subparts(subs, q["q_no"])
+            _fix_or_subparts(subs, q["q_no"], q.get("or_group"))
             or_groups.group_subpart_or(q, subs)        # CHECKER_SUBPART_OR: a/b sub-part internal choice (gated)
             sub_sum = _counted_sub_total(subs)
             if abs(sub_sum - q["marks"]) > 0.01:
-                logger.info(f"[RUBRIC] Q{q['q_no']}: sub-parts sum {sub_sum:g} != {q['marks']:g}, using sub-parts")
-                q["marks"] = sub_sum
+                if or_context_on():
+                    # Neither number is trusted: the paper printed one, the sub-parts add to another. Keep the
+                    # paper's (it is what the student can earn and it never inflates the max), record BOTH, and
+                    # send the question to the teacher — a wrong total must never reach the student quietly.
+                    logger.info(f"[RUBRIC] Q{q['q_no']}: sub-parts sum {sub_sum:g} != printed {q['marks']:g}, "
+                                f"marks left unresolved for the teacher")
+                    q["marks_conflict"] = {"printed": round(float(q["marks"]), 2), "subparts": round(sub_sum, 2)}
+                    q["needs_review"] = True
+                else:
+                    logger.info(f"[RUBRIC] Q{q['q_no']}: sub-parts sum {sub_sum:g} != {q['marks']:g}, "
+                                f"using sub-parts")
+                    q["marks"] = sub_sum
             for s in subs:
                 _normalize_points(s, s["marks"], s["sub_id"])
                 _flag_key_conflict(s, f"{q.get('question_text', '')} {s.get('text', '')}")
@@ -1655,6 +1706,19 @@ _BENEFIT_OF_THE_DOUBT = """- BENEFIT OF THE DOUBT: when you are genuinely torn b
   more than one step. It cannot award a mark the point does not carry: the marks are fixed by the rubric."""
 
 
+_MCQ_NORMALIZE_RULE = """
+- For MCQ / objective questions, treat ALL of these as the SAME answer:
+  A, a, (a), (A), a), option a, Option A, Ans: A, Ans. (a)
+  If the student wrote the TEXT of an option instead of its letter, match by content.
+  For True/False: True = T = सही = Correct; False = F = गलत = Incorrect.
+  Case, parentheses, and formatting differences are NEVER grounds for deduction."""
+
+
+def _mcq_normalize_rule() -> str:
+    """CHECKER_MCQ_NORMALIZE only: off, the prompt is byte-for-byte what it is today."""
+    return _MCQ_NORMALIZE_RULE if mcq_normalize.enabled() else ""
+
+
 def _build_grading_prompt(rubric: dict, strictness: str, require_identity: bool) -> str:
     rubric_json = json.dumps(_rubric_for_prompt(rubric), indent=1, ensure_ascii=False)
     rule = STRICTNESS_RULES.get(strictness, STRICTNESS_RULES["medium"])
@@ -1677,6 +1741,7 @@ an empty "answers" list. If all three are there → is_valid = true."""
 The student is already known. Set is_valid = true and copy any name / class / roll number you see
 (empty strings if none)."""
 
+    mcq_normalize_rule = _mcq_normalize_rule()
     return f"""You are an experienced examiner checking a handwritten answer sheet against a marking rubric.
 
 {identity}
@@ -1713,7 +1778,7 @@ Rules:
 - Chemical equations: unbalanced but correct reactants/products → "partial" on the equation point.
 - mcq / one_word: only "full" or "none".
 - MCQ with "correct_option": if the student chose that option letter (e.g. "(b)", "b)", "Ans: b"),
-  verdict is "full" regardless of the text that follows. The option letter is authoritative.
+  verdict is "full" regardless of the text that follows. The option letter is authoritative.{mcq_normalize_rule}
 - "evidence": the student's own words for this point, copied from your student_answer (max 20 words), ""
   if nothing written. For a drawing start with [diagram]. The server checks that the quote is in the answer.
 - "reason": one short sentence why. A student and their parent read this on the report, so write it the
@@ -1790,12 +1855,20 @@ def _score_leaf(leaf: dict, ans: Optional[dict], answer_type: str, scheme_source
 
     # MCQ safety net: if correct_option is known and student chose it, force full marks
     mcq_override = False
+    mcq_multi = False
     if attempted and answer_type == "mcq" and leaf.get("correct_option"):
-        key_letter, _ = crosscheck.key_option(leaf, leaf["points"])
+        key_letter, key_texts = crosscheck.key_option(leaf, leaf["points"])
         if key_letter:
-            chosen = crosscheck.student_options(str((ans or {}).get("student_answer") or ""))
-            if chosen and chosen[0] == key_letter:
-                mcq_override = True
+            raw_answer = str((ans or {}).get("student_answer") or "")
+            if mcq_normalize.enabled():
+                # CHECKER_MCQ_NORMALIZE: the letter in any shape, the option's text, or True/False in any
+                # wording. Two different options marked -> never auto-graded, the teacher is asked instead.
+                said = mcq_normalize.decide(raw_answer, key_letter, key_texts)
+                mcq_override, mcq_multi = said == "correct", said == "multi"
+            else:
+                chosen = crosscheck.student_options(raw_answer)
+                if chosen and chosen[0] == key_letter:
+                    mcq_override = True
     # R7: an overwritten / doubled MCQ option is never guessed, not even by the option-letter safety net
     overwritten = bool(policy_level) and attempted and cbse_policy.overwritten_option(ans, answer_type)
     plain_override, mcq_override = mcq_override, mcq_override and not overwritten
@@ -1893,6 +1966,8 @@ def _score_leaf(leaf: dict, ans: Optional[dict], answer_type: str, scheme_source
     confidence = str((ans or {}).get("confidence") or ("high" if ans else "medium")).lower()
     legibility = bool((ans or {}).get("legibility_issue"))
     review_reasons = []
+    if mcq_multi:
+        review_reasons.append("More than one option marked — teacher's call")
     if ans is None:
         review_reasons.append("Answer not found on the sheet — please check")
     elif confidence == "low":
@@ -2029,6 +2104,12 @@ def _score(grading: dict, rubric: dict) -> dict:
         else:
             gq = _score_leaf(q, by_key.get(q["q_no"]), atype, q["scheme_source"], level, q.get("question_text", ""))
             gq.update({"q_no": q["q_no"], "has_subparts": False, "subpart_grades": []})
+        if q.get("marks_conflict"):               # CHECKER_SUBPART_OR_CONTEXT: paper and sub-parts disagree
+            gq["marks_conflict"] = q["marks_conflict"]
+            gq["needs_review"] = True
+            gq["review_reasons"] = sorted(set(gq.get("review_reasons") or [])
+                                          | {"Marks unresolved: the paper and the sub-parts disagree "
+                                             "— please set this question's marks"})
         gq["or_group"] = q.get("or_group")
         gq["scheme_source"] = q["scheme_source"]
         gq["counted"] = True
