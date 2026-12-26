@@ -140,3 +140,90 @@ def test_route_is_404_when_flag_off(monkeypatch):
         asyncio.run(edit_question_marks("1e9f1c6a-0000-4000-8000-000000000000",
                                         MarkEdit(question_label="Q1", teacher_marks=1), None))
     assert e.value.status_code == 404
+
+
+# ── the route's write: ai_marks must stay the AI's own total ──────────────────────────────────────
+
+class _Chain:
+    def __init__(self, db, table):
+        self.db, self.table, self.op, self.payload = db, table, "select", None
+
+    def select(self, *a, **k):
+        return self
+
+    def update(self, payload):
+        self.op, self.payload = "update", payload
+        return self
+
+    eq = limit = order = lambda self, *a, **k: self
+
+    def execute(self):
+        from types import SimpleNamespace
+        rows = self.db.rows.get(self.table, [])
+        if self.op == "update":
+            self.db.updates.append((self.table, self.payload))
+            merged = {**(rows[0] if rows else {}), **self.payload}   # Supabase returns the updated row
+            return SimpleNamespace(data=[merged])
+        return SimpleNamespace(data=rows)
+
+
+class _DB:
+    def __init__(self, rows):
+        self.rows, self.updates = rows, []
+
+    def table(self, name):
+        return _Chain(self, name)
+
+
+def _caller(sheet_row):
+    from types import SimpleNamespace
+    db = _DB({"check_sheets": [sheet_row], "check_sessions": [{"id": "s1", "rubric": None}]})
+    return SimpleNamespace(db=db, user=SimpleNamespace(id="t1")), db
+
+
+def _sheet(status="checked"):
+    return {"id": "sh1", "session_id": "s1", "status": status, "ai_marks": 20.0, "final_marks": None,
+            "student_name": "X", "roll_no": "1", "ai_result": _result()}
+
+
+def test_route_does_not_overwrite_ai_marks(monkeypatch):
+    monkeypatch.setenv("CHECKER_TEACHER_EDIT", "on")
+    from app.routers.copy_checker_router import MarkEdit, _edit_marks
+    c, db = _caller(_sheet())
+    out = _edit_marks(c, "sh1", MarkEdit(question_label="Q1", teacher_marks=2.5, reason="ok"))
+    payload = db.updates[0][1]
+    assert "ai_marks" not in payload                      # the AI's own total is left alone
+    assert payload["ai_result"]["teacher_total"] == out["new_total"] == 21.5
+    assert payload["ai_result"]["total_marks_awarded"] == 20       # AI total still in the result
+    assert "final_marks" not in payload                   # not approved yet
+
+
+def test_route_sets_final_marks_on_an_approved_sheet(monkeypatch):
+    monkeypatch.setenv("CHECKER_TEACHER_EDIT", "on")
+    from app.routers.copy_checker_router import MarkEdit, _edit_marks
+    c, db = _caller(_sheet("approved"))
+    _edit_marks(c, "sh1", MarkEdit(question_label="Q1", teacher_marks=2.5))
+    payload = db.updates[0][1]
+    assert payload["final_marks"] == 21.5 and "ai_marks" not in payload
+
+
+# ── the two routes that write teacher_marks: documented difference ────────────────────────────────
+
+def test_both_routes_write_teacher_marks_and_differ_only_on_equal_marks(monkeypatch):
+    """Old /questions/{q_no}/marks REMOVES the override when the mark equals the AI's; the new /edit-marks
+    STORES it. Everything else (the teacher_marks field the total is built from) is shared."""
+    monkeypatch.setenv("CHECKER_TEACHER_EDIT", "on")
+    from app.routers.copy_checker_router import MarkEdit, MarksOverride, _edit_marks, _override_marks
+
+    c_old, _ = _caller(_sheet())
+    _override_marks(c_old, "sh1", "2", MarksOverride(marks_awarded=6.0))      # equals the AI's 6.0
+    old_gq = next(g for g in c_old.db.rows["check_sheets"][0]["ai_result"]["graded_questions"]
+                  if g["q_no"] == "2")
+    assert "teacher_marks" not in old_gq                  # old route: override removed
+
+    c_new, _ = _caller(_sheet())
+    _edit_marks(c_new, "sh1", MarkEdit(question_label="Q2", teacher_marks=6.0))
+    new_gq = next(g for g in c_new.db.rows["check_sheets"][0]["ai_result"]["graded_questions"]
+                  if g["q_no"] == "2")
+    assert new_gq["teacher_marks"] == 6.0                 # new route: stored as a decision
+    assert new_gq["original_ai_marks"] == 6.0             # and the AI's number recorded (old route has none)

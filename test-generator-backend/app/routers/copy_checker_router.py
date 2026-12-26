@@ -723,7 +723,9 @@ def _edit_marks(c: _Caller, sheet_id: str, body: MarkEdit) -> dict:
     result["teacher_total"] = total
     result["overridden_questions"] = sum(1 for g in result["graded_questions"] if g.get("teacher_marks") is not None)
 
-    fields = {"ai_result": result, "ai_marks": total, "updated_at": now}
+    # ai_marks stays the AI's own total: it is what the model scored and what accuracy reporting reads.
+    # The teacher's number lives in ai_result.teacher_total, and in final_marks once the copy is approved.
+    fields = {"ai_result": result, "updated_at": now}
     if sheet.get("status") == "approved":
         fields["final_marks"] = total    # already approved -> the approved marks follow the change
     try:                                 # teacher_edited needs the migration; work before and after it is run

@@ -1,10 +1,16 @@
 """
 Per-question teacher mark edit (CHECKER_TEACHER_EDIT=on, off by default).
 
-There is already an override route (PATCH /copy-checker/sheets/{id}/questions/{q_no}/marks) that writes
-`teacher_marks` and lets _apply_overrides recompute the sheet total. What it does not do is keep an explicit
-record of what the AI had said, validate the 0.5 grid, or mark the sheet as teacher-edited. This module is the
-pure part of the newer edit contract; the router does the reading and writing.
+TWO ROUTES WRITE `teacher_marks`, and both are kept:
+  - PATCH /copy-checker/sheets/{id}/questions/{q_no}/marks  (older, untouched): writes teacher_marks /
+    teacher_note / overridden_at. When the new mark EQUALS the AI's, it REMOVES the override (back to the AI's
+    marks) rather than storing it.
+  - PATCH /copy-checker/sheets/{id}/edit-marks  (this contract, CHECKER_TEACHER_EDIT): writes teacher_marks /
+    teacher_edit_reason / teacher_edited_at plus original_ai_marks, validates the 0.5 grid, and STORES an edit
+    that equals the AI's mark — a teacher confirming a number is itself a decision.
+Both feed the same `teacher_marks` field, so _effective / _apply_overrides give one total either way; only the
+equal-marks case and the audit fields differ. The older route also does not record original_ai_marks, so a copy
+edited through it has teacher_marks without that field — readers must treat it as optional.
 
 Per question, on the first edit only, the AI's mark is copied to `original_ai_marks` and never overwritten after
 that, so "what did the AI say" survives any number of later edits (`marks_awarded` is also left untouched —
