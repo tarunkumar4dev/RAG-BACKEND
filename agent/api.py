@@ -23,7 +23,7 @@ from .api_v2 import own_session
 from .api_models import MetaResponse, RateLimitDetail, RateLimitResponse
 from .auth import check_dev_mode_safe, dev_mode_enabled, get_identity, get_session
 from .mode import READ_ONLY_MESSAGE, check_modes, real_mode
-from .core import Agent
+from .core import CONFIRM_USER_TEXT, Agent, ConfirmError
 from .db import connect
 from .llm import fast_provider_for, get_provider, voice_provider
 from .rate_limit import check_institute_budget, check_user_rate, record_tokens
@@ -164,7 +164,13 @@ def run_chat(body: ChatRequest, ctx: SessionCtx, voice: bool = False, on_done=No
         vp = voice_provider()
         if vp is not None:
             provider, fast = vp, None
-    sid, title, text, hist, store_user = _prepare_turn(body, ctx)
+    sid, title, text, hist, store_user = _prepare_turn(body, ctx)   # 404 for an unknown / foreign session
+    confirm = getattr(body, "confirm_draft_id", None)   # 1.6: the teacher tapped Confirm on a blueprint
+    if confirm is not None:
+        edits = getattr(body, "blueprint_edits", None) or []
+        text = CONFIRM_USER_TEXT + (" (edits: " + "; ".join(f"{s.section} {s.qtype} {s.count}x{s.marks_each:g}"
+                                                            for s in edits) + ")" if edits else "")
+        store_user = False   # stored once the draft is known (an unknown draft_id leaves no trace)
     if store_user:
         store.add_message(owner, sid, "user", text)
         store.record_query(owner, text)
@@ -180,6 +186,12 @@ def run_chat(body: ChatRequest, ctx: SessionCtx, voice: bool = False, on_done=No
                       request_id=request_id, session_title=title, cancel_event=cancel_event,
                       fast_provider=fast, voice=voice,
                       language=getattr(body, "language", "hinglish"), auth_token=auth_token)
+        if confirm is not None:   # 404 unknown draft / 422 edits that do not add up, before the stream opens
+            try:
+                agent.prepare_confirm(confirm, getattr(body, "blueprint_edits", None))
+            except ConfirmError as e:
+                raise HTTPException(e.status, e.message)
+            store.add_message(owner, sid, "user", text)
     except Exception:
         RUNS.unregister(request_id)
         if conn is not None:
@@ -189,7 +201,12 @@ def run_chat(body: ChatRequest, ctx: SessionCtx, voice: bool = False, on_done=No
 
     def stream() -> Iterator[str]:
         events: list[dict] = []
-        run = agent.run_canned(text, canned.text, canned.speech, canned.action) if canned is not None else agent.run(text)
+        if confirm is not None:
+            run = agent.run_confirm(confirm, getattr(body, "blueprint_edits", None))
+        elif canned is not None:
+            run = agent.run_canned(text, canned.text, canned.speech, canned.action)
+        else:
+            run = agent.run(text)
         try:
             for ev in run:
                 events.append(ev)

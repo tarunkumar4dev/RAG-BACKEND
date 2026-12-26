@@ -25,6 +25,7 @@ def ws(monkeypatch, no_network):  # noqa: F811
     async def verify(token):
         return auth.AuthUser(id=USER, email=None, is_anonymous=False, role="authenticated") if token == "good" else None
     monkeypatch.setattr(auth, "verify_token", verify)
+    monkeypatch.setattr(auth, "_staff_access", lambda token: "teacher")
     def reserve(uid, action, key):
         usage["checks"] += 1
         if not usage["allowed"]:

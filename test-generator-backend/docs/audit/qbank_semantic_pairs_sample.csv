@@ -1,0 +1,280 @@
+kind,cosine,class,subject,chapter,kept_id,hidden_id,kept_text,other_text
+hidden,0.9785,11,Mathematics,SETS,29208,29213,"If A = { 3, 5, 7, 9, 1 1 }, B = {7, 9, 1 1, 13}, C = {1 1, 13, 15}and D = {15, 17}; find A ∩ B","If A = { 3, 5, 7, 9, 1 1 }, B = {7, 9, 1 1, 13}, C = {1 1, 13, 15}and D = {15, 17}; find A ∩ (B ∪ C)"
+hidden,0.994,10,Science,Magnetic Effects of Electric Current,14688,14727,"Take a small aluminium rod AB (of about 5 cm). Using two connecting wires suspend it horizontally from a stand, as shown in Fig. 12.12. Place a strong horse-shoe magnet in such a way that the rod lies between the two pol","Take a small aluminium rod AB (of about 5 cm). Using two connecting wires suspend it horizontally from a stand, as shown in Fig. 12.12. Place a strong horse-shoe magnet in such a way that the rod lies between the two pol"
+hidden,0.984,11,Political Science,Equality,56943,57376,"Consider the following situations. Is special and differential treatment justified in any of the following?
+- Working women should r eceive mater nity leave.
+- A school should spend money to buy special equipment for two","Consider the following situations. Is special and differential treatment justified in any of the following?
+- Working women should receive maternity leave.
+- A school should spend money to buy special equipment for two v"
+hidden,0.9955,6,Mathematics,THE OTHER SIDE OF ZERO,37185,63029,Take a look at the ‘infinite lift’ above. Does it remind you of a number line?,Take a look at the ‘infinite lift’ above. Does it remind you of a number line? In what ways?
+hidden,0.9987,10,Mathematics,Introduction to Trigonometry,46796,52472,Choose the correct option and justify your choice: (1 – tan² 45°) / (1 + tan² 45°) =,Choose the correct option and justify your choice : (1 - tan² 45°) / (1 + tan² 45°) =
+hidden,0.9701,10,Mathematics,Introduction to Trigonometry,25454,25473,Choose the correct option and justify your choice :,Choose the correct option. Justify your choice.
+hidden,0.9981,9,Science,Exploring Mixtures and their Separation,67623,89470,"How would you separate the mixtures given in Table 5.3? Mention the reason for choosing your method. If a mixture cannot be separated, explain why.
+Table 5.3 Mixtures:
+- Mud from muddy water
+- Plasma from other component","How would you separate the mixtures given in Table 5.3? Mention the reason for choosing your method. If a mixture cannot be separated, explain why.
+Table 5.3:
+- Mud from muddy water
+- Plasma from other components in the "
+hidden,0.9985,12,Mathematics,DIFFERENTIAL EQUATIONS,60682,83855,Determine order and degree (if defined) of differential equation: y' + 5y = 0,Determine order and degree (if defined) of the differential equation: y' + 5y = 0
+hidden,0.999,10,Mathematics,Probability,2780,13088,Which of the following cannot be the probability of an event?,Which of the following cannot be the probability of an event?
+hidden,0.9911,11,Physics,MOTION IN A STRAIGHT LINE,20602,56501,"A police van moving on a highway with a speed of 30 km h–1 fires a bullet at a thief’s car speeding away in the same direction with a speed of 192 km h–1. If the muzzle speed of the bullet is 150 m s–1, with what speed d","A police van moving on a highway with a speed of 30 km h–1 fires a bullet at a thief’s car speeding away in the same direction with a speed of 192 km h–1. If the muzzle speed of the bullet is 150 m s–1, with what speed d"
+hidden,0.9856,12,Physics,Ray Optics and Optical Instruments,61670,83289,"Use the mirror equation to deduce that:
+(a)an object placed between f and 2f of a concave mirror produces a real image beyond 2f.
+(b)a convex mirror always produces a virtual image independent of the location of the obje",Use the mirror equation to deduce that: (a) an object placed between f and 2f of a concave mirror produces a real image beyond 2f. (b) a convex mirror always produces a virtual image independent of the location of the ob
+hidden,0.9882,10,Mathematics,Introduction to Trigonometry,2573,46803,State whether the following are true or false. Justify your answer. sin θ = cos θ for all values of θ.,State whether the following statement is true or false. Justify your answer: sin θ = cos θ for all values of θ.
+hidden,0.999,12,Chemistry,The d- and f-Block Elements,32670,59017,Compare the chemistry of actinoids with that of the lanthanoids with special reference to: (i)electronic configuration (iii)oxidation state (ii)atomic and ionic sizes and (iv)chemical reactivity.,Compare the chemistry of actinoids with that of the lanthanoids with special reference to: (i) electronic configuration (ii) atomic and ionic sizes and (iii) oxidation state (iv) chemical reactivity.
+hidden,1.0,11,Accountancy,"Recording of Transactions - I (Covers Accounting Equation, Journal, and Ledger)",53691,91838,"Journalise the following transactions of M/s Time Zone and post them to the ledger accounts :
+
+| Date | Details | Amount (₹) |
+|---|---|---|
+| Dec. 01 | Business started with cash | 1,20,000 |
+| Dec. 02 | Opened a bank a","Journalise the following transactions of M/s Time Zone and post them to the ledger accounts :
+
+| Date | Details | Amount (₹) |
+|---|---|---|
+| Dec. 01 | Business started with cash | 1,20,000 |
+| Dec. 02 | Opened a bank a"
+hidden,0.9592,10,Mathematics,Circles,3417,12231,Take a circular wire and attach a straight wire AB at a point P of the circular wire so that it can rotate about the point P in a plane. Put the system on a table and gently rotate the wire AB about the point P to get di,Take a circular wire and attach a straight wire AB at a point P of the circular wire so that it can rotate about the point P in a plane. Put the system on a table and gently rotate the wire AB about the point P to get di
+hidden,0.9864,10,Mathematics,Polynomials,2746,45319,Find the zeroes of the following quadratic polynomial and verify the relationship between the zeroes and the coefficients: 3 x2 – x – 4,Find the zeroes of the quadratic polynomial 3x2 – x – 4 and verify the relationship between the zeroes and the coefficients.
+hidden,0.9855,12,Accountancy,Accounting for Partnership Basic Concepts,31464,75172,What is meant by partnership? Explain its chief characteristics? Explain.,What is meant by partnership? Explain its chief characteristics?
+hidden,0.9707,11,Political Science,Secularism,57277,57495,What if the welfare of the group in question is sought at the cost of the welfare and rights of other groups? What if the interests of the majority are undermined by these secular politicians? Can you think of such examp,What if the welfare of the group in question is sought at the cost of the welfare and rights of other groups? What if the interests of the majority are undermined by these secular politicians? Then a new injustice is bor
+hidden,0.9917,10,Mathematics,Introduction to Trigonometry,2592,3618,"Prove the following identities, where the angles involved are acute angles for which the expressions are defined. (sin A + cosec A)2 + (cos A + sec A)2 = 7 + tan2 A + cot2 A","Prove the following identity, where the angles involved are acute angles for which the expressions are defined:
+(sin A + cosec A)2 + (cos A + sec A)2 = 7 + tan2 A + cot2 A"
+hidden,1.0,11,Chemistry,Organic Chemistry – Some Basic Principles and Techniques,46665,77686,Write the IUPAC names of the compounds i-iv from their given structures.,Write the IUPAC names of the compounds i-iv from their given structures.
+hidden,1.0,10,Mathematics,Probability,52518,46309,Which of the following cannot be the probability of an event?,Which of the following cannot be the probability of an event?
+hidden,0.9936,12,Mathematics,MATRICES,61090,34908,"In a legislative assembly election, a political group hired a public relations firm to promote its candidate in three ways: telephone, house calls, and letters. The cost per contact (in paise) is given in matrix A as A =","In a legislative assembly election, a political group hired a public relations firm to promote its candidate in three ways: telephone, house calls, and letters. The cost per contact (in paise) is given in matrix A as A ="
+hidden,0.9957,11,Political Science,The Philosophy Of The Constitution,21471,30686,what are the criticisms of this Constitution; and,what are the criticisms of this Constitution;
+hidden,0.9838,10,Mathematics,Introduction to Trigonometry,2571,46801,State whether the following are true or false. Justify your answer. The value of sin θ increases as θ increases.,State whether the following statement is true or false. Justify your answer: The value of sin θ increases as θ increases.
+hidden,0.9818,9,Science,How Forces Affect Motion,43851,67790,"A sailor jumps out from a small boat to the shore (Fig. 6.38). As the sailor jumps forward, will the boat move? If yes, in which direction and why.","out from a small boat to the shore (Fig. 6.38). As the sailor jumps forward, will the boat move? If yes, in which direction and why."
+hidden,0.982,12,Mathematics,DETERMINANTS,35012,60477,Write Minors and Cofactors of the elements of the determinant: 1 0 4 3 5 –1 0 1 2.,Write Minors and Cofactors of the elements of following determinant: |1 0 4; 3 5 -1; 0 1 2|.
+hidden,0.9904,10,Political Science,"Gender, Religion and Caste",13588,68542,I don’t care what my caste is. Why are we discussing all this in the textbook? Are we not promoting casteism by talking about caste?,I don’t care what my caste is. Why are we discussing all this in the textbook? Are we not promoting casteism by talking about caste? Will caste disappear if we keep mum about it?
+hidden,1.0,11,Accountancy,Trial Balance and Rectification of Errors,27002,53938,Agreement of trial balance is affected by: (a) One sided errors only. (b) Two sided errors only. (c) Both (a) and (b). (d)None of the above.,"Agreement of trial balance is affected by:
+(a) One sided errors only.
+(b) Two sided errors only.
+(c) Both (a) and (b).
+(d) None of the above."
+hidden,0.9701,6,Mathematics,Lines and angLes,36406,62446,Observe the images below where there is an insect and its rotated version. Can angles be used to describe the amount of rotation? How? What will be the arms of the angle and the vertex? Hint: Observe the horizontal line ,Observe the images below where there is an insect and its rotated version. Can angles be used to describe the amount of rotation? How? What will be the arms of the angle and the vertex?
+hidden,0.9954,6,Mathematics,Lines and angLes,36645,36393,Find the degree measures for the angles given below. Check if your paper protractor can be used here!,Find the degree measures for the angles given below. Check if your paper protractor can be used here! c I H JH IJ
+hidden,0.9901,10,Mathematics,Introduction to Trigonometry,46781,70069,State whether the following statement is true or false. Justify your answer: sin θ = 4/3 for some angle θ.,"State whether the following is true or false. Justify your answer.
+sin θ = 4 / 3 for some angle θ."
+hidden,0.9574,12,Mathematics,VECTOR ALGEBRA,35216,83112,"Find the position vector of a point R which divides the line joining two points P and Q whose position vectors are ˆ ˆ ˆ ˆ ˆ ˆ2 and –i j k i j k+ − + + respectively , in the ratio 2 : 1 (i)internally (ii)externally","Find the position vector of a point R which divides the line joining two points P and Q whose position vectors are i_hat + 2 j_hat - k_hat and -i_hat + j_hat + k_hat respectively, in the ratio 2 : 1 (i) internally (ii) e"
+hidden,0.9856,12,Physics-II,RAY OPTICS,35676,84176,Use the mirror equation to deduce that: (a)an object placed between f and 2f of a concave mirror produces a real image beyond 2f. (b)a convex mirror always produces a virtual image independent of the location of the obje,"Use the mirror equation to deduce that:
+(a)an object placed between f and 2f of a concave mirror produces a real image beyond 2f.
+(b)a convex mirror always produces a virtual image independent of the location of the obje"
+hidden,0.9816,11,Political Science,Executive,21059,49660,Match the following i.Works within the particular State in which recruited ii.Works in any central gover nment office located either at the national capital or elsewhere in the country iii.Works in a particular State to ,"Match the following
+i.Works within the particular State in which recruited a.Indian Foreign Service
+ii.Works in any central gover nment office located either at the national capital or elsewhere in the country b.State Ci"
+hidden,0.9953,10,Mathematics,Introduction to Trigonometry,46798,52474,Choose the correct option and justify your choice: (2 tan 30°) / (1 – tan² 30°) =,Choose the correct option and justify your choice : 2 tan 30° / (1 - tan² 30°) =
+hidden,0.9754,11,Accountancy,Trial Balance and Rectification of Errors,17778,77890,"Depreciation written off on furniture ` 1,500 was not posted to depreciation account. This is an error of ................ The wrong effect has been: The correct effect should have been: The rectification entry:","Show the effect through Journal entries:
+Depreciation written off on furniture ` 1,500 was not posted to depreciation account. This is an error of ................ 
+The wrong effect has been:
+The correct effect should ha"
+hidden,1.0,10,Mathematics,Introduction to Trigonometry,12841,77048,"If ∠ B and ∠ Q are acute angles such that sin B = sin Q, then prove that ∠ B = ∠ Q.","If ∠ B and ∠ Q are acute angles such that sin B = sin Q, then prove that ∠ B = ∠ Q."
+hidden,0.986,12,Mathematics,DETERMINANTS,35016,60481,"Find adj A for A = [ [2, 3], [1, 4] ].",Find adj A for A = [2 3; 1 4].
+hidden,0.9508,10,Science,"Acids, Bases and Salts",13879,16927,"Have you noticed that a stain of curry on a white cloth becomes reddish-brown when soap, which is basic in nature, is scrubbed on it?","Have you noticed that a stain of curry on a white cloth becomes reddish-brown when soap, which is basic in nature, is scrubbed on it? It turns yellow again when the cloth is washed with plenty of water ."
+hidden,0.9779,11,Mathematics,COMPLEX NUMBERS AND QUADRATIC EQUATIONS,48422,55400,Express the complex number in the form a + ib: i^-39,Express the complex number i^(-39) in the form a + ib.
+hidden,0.9555,11,Political Science,Rights in the Indian Constitution,73590,50344,"Assuming that the facts given above are correct, you have to decide: Does this case involve violation of Fundamental Rights? What would you order the government to do in this case?","Assuming that the facts given above are correct, you have to decide: Does this case involve violation of Fundamental Rights?"
+hidden,0.9538,10,Science,Control and Coordination,8394,52917,"Put some sugar in your mouth. How does it taste?
+Block your nose by pressing it between your thumb and index finger. Now eat sugar again. Is there any difference in its taste?
+While eating lunch, block your nose in the s","While eating lunch, block your nose in the same way and notice if you can fully appreciate the taste of the food you are eating. Is there a difference in how sugar and food taste if your nose is blocked? If so, why might"
+hidden,0.9508,12,Mathematics,CONTINUITY AND DIFFERENTIBILITY,60586,60593,"If x and y are connected parametrically by the equations x = a cos θ, y = b cos θ, without eliminating the parameter, Find dy/dx.","If x and y are connected parametrically by the equations x = a sec θ, y = b tan θ, without eliminating the parameter, Find dy/dx."
+hidden,0.9853,10,Mathematics,Triangles,4609,7867,"Fill in the blanks given in brackets : (iv) Two polygons of the same number of sides are similar, if (a) their corresponding angles are and (b) their corresponding sides are .(equal, proportional)","Fill in the blanks using the correct word given in brackets : (iv) Two polygons of the same number of sides are similar, if (a) their corresponding angles are ________ and (b) their corresponding sides are ________. (equ"
+hidden,0.9792,12,Mathematics,VECTOR ALGEBRA,35096,61062,"The two adjacent sides of a parallelogram are ˆ ˆ ˆ ˆ ˆ ˆ2 4 5 and 2 3i j k i j k− + − − . Find the unit vector parallel to its diagonal. Also, find its area.","The two adjacent sides of a parallelogram are 2i – 4j + 5k and i – 2j – 3k. Find the unit vector parallel to its diagonal. Also, find its area."
+hidden,1.0,11,Mathematics,LIMITS AND DERIVATIVES,48736,55501,Compute the derivative of tan x.,Compute the derivative of tan x.
+hidden,0.9832,12,Mathematics,DETERMINANTS,60523,34978,Prove that the determinant |x sin θ cos θ; -sin θ -x 1; cos θ 1 x| is independent of θ.,Prove that the determinant sin x cos x – sin x – 1 cos x 1 is independent of θ.
+hidden,0.992,9,Political Science,ELECTORAL POLITICS,42981,67200,Match the following : a It is necessary to keep the voters list up to date because b Some constituencies are reserved for SCs and STs so that c Everyone has one and only one vote so that d Party in power is not allowed t,"Match the following:
+a It is necessary to keep the voters list up to date because i there is a fair representation of all sections of our society
+b Some constituencies are reserved for SCs and STs so that ii everyone has"
+hidden,0.9944,7,Mathematics,CONSTRUCTIONS AND TILINGS,38670,63863,How can the tangram pieces be rearranged to form each of the following figures?,How can the tangram pieces be rearranged to form each of the given figures?
+hidden,0.996,11,Accountancy,"Depreciation, Provisions and Reserves",15130,17478,"R.S. Limited purchased a vehicle for ` 4,00,000. After 4 years its salvage value is estimated at ` 40,000. To find out the amount of depreciation to be charged every year based on straight line basis, and show as to how ","R.S. Limited purchased a vehicle for ` 4,00,000. After 4 years its salvage value is estimated at ` 40,000. To find out the amount of depreciation to be charged every year based on straight line basis, and show as to how "
+hidden,0.9818,10,Mathematics,Quadratic Equations,4273,45882,Check whether the following are quadratic equations : ( x – 3)(2 x +1) = x(x + 5),Check whether the following is a quadratic equation : ( x – 3)(2 x +1) = x(x + 5)
+hidden,0.9882,12,Physics,Ray Optics and Optical Instruments,35509,35596,What should be the distance between the object in Exercise 9.2 3 and the magnifying glass if the virtual image of each square in the figur e is to have an ar ea of 6.25 mm2. Would you be able to see the squares distinctl,What should be the distance between the object in Exercise 9.2 3 and the magnifying glass if the virtual image of each square in the figur e is to have an ar ea of 6.25 mm2. Would you be able
+hidden,0.9652,6,Science,A Journey through States of Water,38227,84718,"Fill up the blank boxes in Fig. 8.5 marked as A, B, C and 1, 2, 3, 4 for conversion of different states of water using the words given in the box.","Fill up the blank boxes in Fig. 8.5 marked as A, B, C and 1, 2, 3, 4 for conversion of different states of water using the words given in the box: Liquid, Freezes, Evaporates, Gas, Condenses"
+hidden,0.9946,11,Accountancy,Financial Statements - I (Covers Financial Statements of Sole Proprietorship without adjustments),53431,76823,Observe the following trial balance of Ankit and signify correctly the various elements of accounts and you will notice that the debit balances represent either assets or expenses/losses and the credit balance represent ,Observe the following trial balance of Ankit and signify correctly the various elements of accounts and you will notice that the debit balances represent either assets or expenses/losses and the credit balance represent 
+hidden,0.9936,11,Political Science,Consitution As A Living Document,30040,21097,"After reading the section above, a number of students in the class were confused. They made the following statements. What would you say about each of these statements? ±The Constitution is like any other law. It simply ","After reading the section above, a number of students in the class were confused. They made the following statements. What would you say about each of these statements?"
+hidden,0.9787,10,Mathematics,Quadratic Equations,45874,4265,"Represent the following situation mathematically:
+A cottage industry produces a certain number of toys in a day. The cost of production of each toy (in rupees) was found to be 55 minus the number of toys produced in a da","A cottage industry produces a certain number of toys in a day. The cost of production of each toy (in rupees) was found to be 55 minus the number of toys produced in a day. On a particular day, the total cost of producti"
+hidden,0.9885,12,Physics,Atoms,34761,61075,"In the ground state of .......... electrons are in stable equilibrium, while in .......... electrons always experience a net force. (Thomson’s model/ Rutherford’s model.)","Choose the correct alternative from the clues given at the end of the statement: In the ground state of .......... electrons are in stable equilibrium, while in .......... electrons always experience a net force. (Thomso"
+hidden,0.9897,9,English,Follow That Dream,40565,65045,"Choose the correct option to complete the following sentence appropriately. The author says that a realistic assessment of effort, investment and sacrifice is crucial for preventing _____________. A. the need for externa","Choose the correct option to complete the following sentence appropriately. The author says that a realistic assessment of effort, investment and sacrifice is crucial for preventing _____________."
+hidden,0.9834,10,Mathematics,Introduction to Trigonometry,2574,46804,State whether the following are true or false. Justify your answer. cot A is not defined for A = 0°.,State whether the following statement is true or false. Justify your answer: cot A is not defined for A = 0°.
+hidden,0.9594,12,Mathematics,DETERMINANTS,34990,83315,"If A = [ [1, 1, –2], [2, 1, –3], [5, 4, –9] ], find | A |.","If A = [ 1 1 -2 ; 2 1 -3 ; 5 4 -9 ], find | A |."
+near_miss,0.937,10,Mathematics,Introduction to Trigonometry,12929,2640,tan cot1s e c c o s e c1c o t 1 t a nθθ+= + θ θ−θ−θ,tan cot1s e c c o s e c1c o t 1 t a nθθ+= + θ θ−θ−θ [Hint : Write the expression in terms of sin θ and cos θ]
+near_miss,0.9122,10,Science,"Acids, Bases and Salts",13882,22590,"Take some finely chopped onions... check their odour... put a few drops of dilute HCl solution on one strip and a few drops of dilute NaOH solution on the other... Which of these – vanilla, onion and clove, can be used a","Which of these – vanilla, onion and clove, can be used as olfactory indicators on the basis of your observations?"
+near_miss,0.9331,10,Mathematics,Introduction to Trigonometry,2585,10707,"Prove the following identities, where the angles involved are acute angles for which the expressions are defined. (cosec θ – cot θ)2 = 1c o s 1c o s−θ +θ","Prove the following identity, where the angles involved are acute angles for which the expressions are defined: cos A / (1 + sin A) + (1 + sin A) / cos A = 2 sec A"
+near_miss,0.9442,10,Mathematics,Quadratic Equations,45909,52400,"Find the nature of the roots of the following quadratic equation. If the real roots exist, find them:
+3 x² – 4√3 x + 4 = 0","Find the nature of the roots of the following quadratic equation. If the real roots exist, find them: 2x^2 – 6x + 3 = 0"
+near_miss,0.9432,11,Accountancy,Financial Statements - I (Covers Financial Statements of Sole Proprietorship without adjustments),53494,23522,"Prepare trading and profit and loss account and balance sheet from the following particulars as on March 31, 2026.
+
+| Account Title | Debit Amount (₹) | Credit Amount (₹) |
+|---|---|---|
+| Purchases and Sales | 3,52,000 ","Prepare trading and profit and loss account and a balance sheet from the following particulars:
+
+| Particulars | Amount (₹) |
+|---|---|
+| Debtors | 12,000 |
+| Apprenticeship premium | 5,000 |
+| Purchases | 50,000 |
+| Loa"
+near_miss,0.9251,10,Mathematics,Quadratic Equations,52386,2880,Find the roots of the following quadratic equation by factorisation: 2x^2 + x – 6 = 0,Find the roots of the following quadratic equations by factorisation: (i) x2 – 3x – 10 = 0
+near_miss,0.9022,10,Mathematics,Quadratic Equations,45893,52382,Find the roots of the quadratic equation 3x² - 2√6 x + 2 = 0.,Find the roots of the quadratic equation 6x^2 – x – 2 = 0.
+near_miss,0.9017,11,Accountancy,Financial Statements - II (Covers Financial Statements with adjustments),17574,53641,"From the following Trial Balance you are required to prepare trading and profit and loss account for the year ending March 31, 2017 and Balance Sheet on that date.
+
+| Debit Balances | Amount (₹) | Credit Balances | Amoun","Following balances have been extracted from the trial balance of M/s Keshav Electronics Ltd. You are required to prepare the trading and profit and loss account and a balance sheet as on March 31, 2017.
+
+| Account Title "
+near_miss,0.9318,10,Mathematics,Introduction to Trigonometry,3562,10709,"Prove the following identities, where the angles involved are acute angles for which the expressions are defined. (viii) (sin A + cosec A)2 + (cos A + sec A)2 = 7 + tan2 A + cot2 A","Prove the following identity, where the angles involved are acute angles for which the expressions are defined: (1 + sec A) / sec A = sin2 A / (1 – cos A) [Hint : Simplify LHS and RHS separately]"
+near_miss,0.9233,10,Mathematics,Quadratic Equations,22045,13138,( x + 2)3 = x3 – 4,( x + 2)3 = 2x (x2 – 1)
+near_miss,0.9427,10,Mathematics,Real Numbers,45510,45514,Express each number as a product of its prime factors: (i) 140,Express each number as a product of its prime factors: (v) 7429
+near_miss,0.9037,11,Accountancy,Trial Balance and Rectification of Errors,17603,27035,"Trial balance of Raju showed an excess debit of ` 10,000. He put the difference to suspense account and discovered the following errors : (a)Depreciation written-off the furniture ` 6,000 was not posted to Furniture acco","Rectify the following errors assuming that a suspense account was opened. Ascertain the difference in trial balance. (a)Credit sales to Mohan ` 7,000 were posted to Karan as ` 5,000. (b)Credit purchases from Rohan ` 9,00"
+near_miss,0.9109,10,Mathematics,Quadratic Equations,52381,52387,"Find the roots of the equation 2x^2 – 5x + 3 = 0, by factorisation.",Find the roots of the following quadratic equation by factorisation: √2 x^2 + 7x + 5√2 = 0
+near_miss,0.9013,10,Mathematics,Pair of Linear Equations in Two Variables,2703,10775,"On comparing the ratios a1/a2, b1/b2 and c1/c2, find out whether the following pair of linear equations are consistent, or inconsistent.
+(v) 4/3 x + 2y = 8 ; 2x + 3y = 12","On comparing the ratios 11 2 2,ab ab and 1 2c c, find out whether the following pair of linear equations are consistent, or inconsistent. (iii)35723xy＋= ;9x – 10y = 14"
+near_miss,0.9421,10,Mathematics,Introduction to Trigonometry,3556,10709,"Prove the following identities, where the angles involved are acute angles for which the expressions are defined. (ii) cos A 1 sin A2s e cA1+s i nA c o sA＋＋＝","Prove the following identity, where the angles involved are acute angles for which the expressions are defined: (1 + sec A) / sec A = sin2 A / (1 – cos A) [Hint : Simplify LHS and RHS separately]"
+near_miss,0.9316,10,Mathematics,Introduction to Trigonometry,16122,22491,"Is this equation true for A = 0°? Yes, it is. What about A = 90°?",Is this equation true for A = 0°?
+near_miss,0.9235,11,Accountancy,Financial Statements - II (Covers Financial Statements with adjustments),70147,77768,"From the following balances, prepare the trading and profit and loss account and balance sheet as on March 31, 2017.
+
+Debit Balances
+| Particulars | Amount (₹) |
+|---|---|
+| Drawings | 6,300 |
+| Cash at bank | 13,870 |
+|","From the following balances extracted from the book of M/s Manju Chawla on March 31, 2017. You are requested to prepare the trading and profit and loss account and a balance sheet as on this date.
+
+| Particulars | Amount"
+near_miss,0.9193,10,Mathematics,Introduction to Trigonometry,3561,2589,"Prove the following identities, where the angles involved are acute angles for which the expressions are defined. (vii) 3 3sin 2 sintan 2c o s c o sθ− θ=θ θ− θ","Prove the following identities, where the angles involved are acute angles for which the expressions are defined. cos A – sin A + 1cosec A + cot A,cos A + sin A – 1= using the identity cosec2 A = 1 + cot2 A."
+near_miss,0.9479,11,Accountancy,Financial Statements - I (Covers Financial Statements of Sole Proprietorship without adjustments),46453,53510,"Prepare trading and profit and loss account and balance sheet as on March 31, 2026 :
+
+| Particulars | Amount (₹) |
+|---|---|
+| Machinery | 27,000 |
+| Sundry debtors | 21,600 |
+| Drawings | 2,700 |
+| Purchases | 58,500 |
+","From the following balances prepare a trading and profit and loss account and balance sheet for the year ended March 31, 2026
+
+| Particulars | Amount (₹) |
+|---|---|
+| Carriage on goods purchased | 8,000 |
+| Carriage on "
+near_miss,0.9143,11,Accountancy,Financial Statements - II (Covers Financial Statements with adjustments),17574,23898,"From the following Trial Balance you are required to prepare trading and profit and loss account for the year ending March 31, 2017 and Balance Sheet on that date.
+
+| Debit Balances | Amount (₹) | Credit Balances | Amoun","From the following Trial Balance of M/s Karan on March 31, 2017, prepare a Trading and Profit and Loss Account and a Balance Sheet:
+
+| Particulars |   | Amount (₹) |
+|---|---|---|
+| Creditors/Debtors | 2,05,000 | 96,000 "
+near_miss,0.904,10,Mathematics,Introduction to Trigonometry,2566,4044,Choose the correct option and justify your choice : 2 21t a n 4 5 1t a n 4 5−°= +°,2 21t a n 4 5 1t a n 4 5－°＝ ＋°
+near_miss,0.9328,10,Mathematics,Introduction to Trigonometry,46815,25476,Choose the correct option. Justify your choice: (sec A + tan A) (1 – sin A) =,(sec A + tan A) (1 – sin A) =
+near_miss,0.9165,10,Mathematics,Real Numbers,2907,52338,Find the LCM and HCF of 6 and 20 by the prime factorisation method.,"Find the HCF and LCM of 6, 72 and 120, using the prime factorisation method."
+near_miss,0.938,10,Mathematics,Introduction to Trigonometry,3556,10762,"Prove the following identities, where the angles involved are acute angles for which the expressions are defined. (ii) cos A 1 sin A2s e cA1+s i nA c o sA＋＋＝","Prove the following identities, where the angles involved are acute angles for which the expressions are defined.
+(ix)1(cosec A – sin A)(sec A – cos A)tan A + cot A= [Hint : Simplify LHS and RHS separately]"
+near_miss,0.9481,10,Mathematics,Quadratic Equations,52369,45882,Check whether the following is a quadratic equation: (x + 1)^2 = 2(x – 3),Check whether the following is a quadratic equation : ( x – 3)(2 x +1) = x(x + 5)
+near_miss,0.9194,10,Mathematics,Quadratic Equations,45885,4271,Check whether the following is a quadratic equation : ( x + 2)³ = 2x (x² – 1),Check whether the following are quadratic equations : x2 – 2x = (–2) (3 – x)
+near_miss,0.9331,11,Accountancy,Introduction to Accounting,17434,46196,Tick () the appropriate one: Items Curren Non-Current Current Non-Current Assets Assets Liabilities Liabilities Machinery Sundry Creditors Cash at Bank Goodwill Bills Payable Land & Building Furniture Computer Software ,"Tick (✓) the appropriate one:
+Classify each item as Current Assets, Non-Current Assets, Current Liabilities, or Non-Current Liabilities:
+- Machinery
+- Sundry Creditors
+- Cash at Bank
+- Goodwill
+- Bills Payable
+- Land & B"
+near_miss,0.9273,10,Mathematics,Pair of Linear Equations in Two Variables,2664,52308,"Solve the following pair of linear equations by the substitution method.
+(ii) s – t = 3
+     s/3 + t/2 = 6","Solve the following pair of linear equations by the substitution method: (3/2)x - (5/3)y = -2, x/3 + y/2 = 13/6"
+near_miss,0.9022,11,Accountancy,Financial Statements - II (Covers Financial Statements with adjustments),17708,23898,"From the following balance extracted from the books of of M/s Hariharan Brother, you are require to prepare the trading and profit and loss account and a balance sheet as on December 31, 2017.
+
+| Account Title | Amount (","From the following Trial Balance of M/s Karan on March 31, 2017, prepare a Trading and Profit and Loss Account and a Balance Sheet:
+
+| Particulars |   | Amount (₹) |
+|---|---|---|
+| Creditors/Debtors | 2,05,000 | 96,000 "
+near_miss,0.9109,10,Mathematics,Quadratic Equations,52367,45886,Check whether the following is a quadratic equation: x(2x + 3) = x^2 + 1,Check whether the following is a quadratic equation : x³ – 4x² – x + 1 = ( x – 2)³
+near_miss,0.9342,10,Mathematics,Introduction to Trigonometry,2589,10763,"Prove the following identities, where the angles involved are acute angles for which the expressions are defined. cos A – sin A + 1cosec A + cot A,cos A + sin A – 1= using the identity cosec2 A = 1 + cot2 A.","Prove the following identities, where the angles involved are acute angles for which the expressions are defined.
+(x)22 21 tan A 1 tan A 1 – cot A 1 + cot A    + −=        = tan2 A"
+near_miss,0.9016,10,Political Science,Political Parties,16343,91077,Do you agree with the statements and fears expressed by v arious people?,Read the passage and answer: Do you agree with the statements and fears expressed by various people?
+near_miss,0.91,10,Mathematics,Introduction to Trigonometry,2545,2555,"In Δ OPQ, right-angled at P, OP = 7 cm and OQ – PQ = 1 cm (see Fig. 8.12). Determine the values of sin Q and cos Q.","In Δ PQR, right-angled at Q, PR + QR = 25 cm and PQ = 5 cm. Determine the values of sin P, cos P and tan P."
+near_miss,0.9203,10,Mathematics,Introduction to Trigonometry,2587,3558,"Prove the following identities, where the angles involved are acute angles for which the expressions are defined. tan cot1s e c c o s e c1c o t 1 t a nθθ+= + θ θ−θ−θ [Hint : Write the expression in terms of sin θ and cos","Prove the following identities, where the angles involved are acute angles for which the expressions are defined. (iv) 21s e c A s i n A sec A 1 – cos A＋＝ [Hint : Simplify LHS and RHS separately]"
+near_miss,0.9113,10,Mathematics,Quadratic Equations,45895,10996,"Find the roots of the following quadratic equation by factorisation:
+x² – 3x – 10 = 0",Find the roots of the following quadratic equations by factorisation: (iii)227 5 2 0xx++ =
+near_miss,0.9336,10,Mathematics,Polynomials,2759,45315,"1. Find the zeroes of the following quadratic polynomials and verify the relationship between the zeroes and the coefficients.
+(i) x2 – 2x – 8
+(ii) 4 s2 – 4s + 1
+(iii) 6 x2 – 3 – 7 x
+(iv) 4 u2 + 8u
+(v) t2 – 15
+(vi) 3 x2 ",Find the zeroes of the quadratic polynomial 4s2 – 4s + 1 and verify the relationship between the zeroes and the coefficients.
+near_miss,0.9209,10,Mathematics,Introduction to Trigonometry,46819,9559,"Prove the following identity, where the angles involved are acute angles for which the expressions are defined: tan θ / (1 – cot θ) + cot θ / (1 – tan θ) = 1 + sec θ cosec θ","Prove the following identities, where the angles involved are acute angles for which the expressions are defined. 1s e c A s i n A sec A 1 – cos A+= [Hint : Simplify LHS and RHS separately]"
+near_miss,0.906,11,Accountancy,Financial Statements - II (Covers Financial Statements with adjustments),70150,77758,"Prepare the trading profit and loss account of M/s Mohit Traders as on 31 March 2017 and draw necessary Journal entries and balance sheet as on that date :
+
+Debit Balances
+| Particulars | Amount (₹) |
+|---|---|
+| Opening","Prepare a trading and profit and loss account for the year ending March 31, 2017. from the balances extracted of M/s Rahul Sons. Also prepare a balance sheet at the end of the year.
+
+| Account Title | Amount (₹) |
+|---|-"
+near_miss,0.914,10,Mathematics,Pair of Linear Equations in Two Variables,2664,2668,"Solve the following pair of linear equations by the substitution method.
+(ii) s – t = 3
+     s/3 + t/2 = 6","Solve the following pair of linear equations by the substitution method.
+(vi) 3x/2 – 5y/3 = -2
+     x/3 + y/2 = 13/6"
+near_miss,0.9397,10,Mathematics,Introduction to Trigonometry,2563,2560,Evaluate the following : sin 30° + tan 45° – cosec 60° sec 30° + cos 60° + cot 45°,Evaluate the following : sin 60° cos 30° + sin 30° cos 60°
+near_miss,0.9412,11,Accountancy,Trial Balance and Rectification of Errors,23699,69660,"Record the rectification entry for the following transactions: 1.Credit sales to Rajni ` 5,000 recorded in Purchases book: This is an error of .......................................... State the wrong entry recorded in ","Record the rectification entry for the following transactions:
+4. Cash received from Karim ` 6,000 posted to Nadeem.
+This is the error of ........................................
+State the wrong entry recorded in the boo"
+near_miss,0.9459,10,Mathematics,Quadratic Equations,4288,2883,Find the roots of the following quadratic equations by factorisation: √2 x2 + 7x + 5√2 = 0,Find the roots of the following quadratic equations by factorisation: (iv) 2 x2 – x + 1/8 = 0
+near_miss,0.9248,10,Mathematics,Probability,22096,22098,What are the possible outcomes?,What are the outcomes?
+near_miss,0.911,10,Mathematics,Arithmetic Progressions,25716,25718,"a = 7, d = 3, n = 8, an = . . .","a = . . ., d = – 3, n = 18, an = – 5"
+near_miss,0.9045,11,Chemistry,Some Basic Concepts of Chemistry,18668,18656,How many significant figures should be present in the answer of the following calculations? (i) 0.02856 298.15 0.112 ×× 05785. (ii) 5 × 5.364 (iii) 0.0125 + 0.7864 + 0.0215,"How many significant figures are present in the following? (i) 0.0025 (ii) 208 (iii) 5005 (iv) 126,000 (v) 500.0 (vi) 2.0034"
+near_miss,0.9302,11,Accountancy,"Depreciation, Provisions and Reserves",15218,15219,"On January 01, 2014, a Limited Company purchased machinery for ` 20,00,000. Depreciation is provided @15% p.a. on diminishing balance method. On March 01, 2016, one fourth of machinery was damaged by fire and ` 40,000 we","method. On March 01, 2016, one fourth of machinery was damaged by fire and ` 40,000 were received from the insurance company in full settlement. On September 01, 2016 another machinery was purchased by the company for `1"
+near_miss,0.9356,10,Mathematics,Introduction to Trigonometry,5468,5430,Prove that (cot A – cos A) / (cot A + cos A) = (cosec A – 1) / (cosec A + 1),"Prove the identity: (cos A – sin A + 1)/(cos A + sin A – 1) = cosec A + cot A, using the identity cosec² A = 1 + cot² A."
+near_miss,0.9058,11,Accountancy,Financial Statements - II (Covers Financial Statements with adjustments),77758,17704,"Prepare a trading and profit and loss account for the year ending March 31, 2017. from the balances extracted of M/s Rahul Sons. Also prepare a balance sheet at the end of the year.
+
+| Account Title | Amount (₹) |
+|---|-","Prepare the trading profit and loss account of M/s Mohit Traders as on 31 March 2017 and draw necessary Journal entries and balance sheet as on that date :
+
+| Account Title | Debit (₹) | Credit (₹) |
+|---|---|---|
+| Open"
+near_miss,0.9428,10,Mathematics,Quadratic Equations,4271,4273,Check whether the following are quadratic equations : x2 – 2x = (–2) (3 – x),Check whether the following are quadratic equations : ( x – 3)(2 x +1) = x(x + 5)
+near_miss,0.9098,10,Mathematics,Real Numbers,2919,91747,Prove that √3 is irrational.,Prove that the following are irrationals : (iii) 62＋
+near_miss,0.917,11,Accountancy,Financial Statements - II (Covers Financial Statements with adjustments),53638,23898,"From the following Trial Balance you are required to prepare trading and profit and loss account for the year ending March 31, 2017 and Balance Sheet on that date.
+
+| Particulars | Amount (₹) | Particulars | Amount (₹) |","From the following Trial Balance of M/s Karan on March 31, 2017, prepare a Trading and Profit and Loss Account and a Balance Sheet:
+
+| Particulars |   | Amount (₹) |
+|---|---|---|
+| Creditors/Debtors | 2,05,000 | 96,000 "
+near_miss,0.9274,11,Accountancy,Introduction to Accounting,17434,53597,Tick () the appropriate one: Items Curren Non-Current Current Non-Current Assets Assets Liabilities Liabilities Machinery Sundry Creditors Cash at Bank Goodwill Bills Payable Land & Building Furniture Computer Software ,"Tick (✓) the appropriate one:
+Classify the following items into Current Assets, Non-Current Assets, Current Liabilities, and Non-Current Liabilities:
+Machinery, Sundry Creditors, Cash at Bank, Goodwill, Bills Payable, La"
+near_miss,0.9081,11,Accountancy,Financial Statements - II (Covers Financial Statements with adjustments),53645,77765,"From the following balances extracted from the book of M/s Manju Chawla on March 31, 2017. You are requested to prepare the trading and profit and loss account and a balance sheet as on this date.
+
+| Account Title | Amou","From the following balances extracted from the books of Raga Ltd. prepare a trading and profit and loss account for the year ended March 31, 2017 and a balance sheet as on that date.
+
+| Particulars | Amount (₹) |
+|---|--"
+near_miss,0.9301,10,Mathematics,Introduction to Trigonometry,3562,9559,"Prove the following identities, where the angles involved are acute angles for which the expressions are defined. (viii) (sin A + cosec A)2 + (cos A + sec A)2 = 7 + tan2 A + cot2 A","Prove the following identities, where the angles involved are acute angles for which the expressions are defined. 1s e c A s i n A sec A 1 – cos A+= [Hint : Simplify LHS and RHS separately]"
+near_miss,0.9316,10,Mathematics,Pair of Linear Equations in Two Variables,2654,46246,"On comparing the ratios 11 2 2,ab ab and 1 2c c, find out whether the following pair of linear equations are consistent, or inconsistent.
+(i) 3 x + 2y = 5 ; 2 x – 3y = 7
+(ii) 2 x – 3y = 8 ; 4x – 6y = 9
+(iii)35723xy+= ","On comparing the ratios a1/a2, b1/b2 and c1/c2, find out whether the following pair of linear equations are consistent, or inconsistent:
+2x – 3y = 8 ; 4x – 6y = 9"
+near_miss,0.9046,11,Accountancy,Financial Statements - I (Covers Financial Statements of Sole Proprietorship without adjustments),17345,17445,"From the following balances of M/s Nilu Sarees as on March 31, 2026. Prepare trading and profit and loss account and balance sheet as on date.
+
+| Debit Balances | Amount (₹) | Credit Balances | Amount (₹) |
+|---|---|---|","From the following balances prepare a trading and profit and loss account and balance sheet for the year ended March 31, 2026
+
+| Account Title | Amount (₹) |
+|---|---|
+| Carriage on goods | 8,000 |
+| Cash in hand purchas"
+near_miss,0.9453,10,Mathematics,Pair of Linear Equations in Two Variables,2682,2684,"Solve the following pair of linear equations by the elimination method and the substitution method :
+(ii) 3 x + 4y = 10 and 2 x – 2y = 2","Solve the following pair of linear equations by the elimination method and the substitution method :
+(iv) x/2 + 2y/3 = -1 and x – y/3 = 3"
+near_miss,0.9187,10,Mathematics,Triangles,13434,4602,Sides AB and BC and median AD of a triangle ABC are respectively proportional to sides PQ and QR and median PM of Δ PQR (see Fig. 6.41). Show that Δ ABC ~ Δ PQR.,Sides AB and AC and median AD of atriangle ABC are respectivelyproportional to sides PQ and PR andmedian PM of another triangle PQR.Show that Δ ABC ~ Δ PQR.
+near_miss,0.9496,10,Mathematics,Quadratic Equations,45909,2893,"Find the nature of the roots of the following quadratic equation. If the real roots exist, find them:
+3 x² – 4√3 x + 4 = 0","Find the nature of the roots of the following quadratic equations. If the real roots exist, find them: (i) 2 x2 – 3x + 5 = 0"
+near_miss,0.9036,10,Mathematics,Real Numbers,45530,45532,Prove that the following are irrationals : (i) 1 / √2,Prove that the following are irrationals : (iii) 6 + √2

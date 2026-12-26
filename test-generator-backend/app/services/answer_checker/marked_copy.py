@@ -22,6 +22,8 @@ import logging
 import math
 from typing import Callable, Optional
 
+from app.services.answer_checker.read_guard import INCOMPLETE_MESSAGE, NOT_READ
+
 logger = logging.getLogger(__name__)
 
 RENDER_DPI = 150                       # preprocess.RENDER_DPI — the norm pages are rendered at this
@@ -233,13 +235,19 @@ def _image_px(jpeg: bytes) -> Optional[tuple]:
 
 
 def render_marked_copy(images: list, graded_questions: list, norm_pages: list, total_marks, max_marks,
-                       student_name: Optional[str] = None) -> bytes:
-    """The PDF, from page JPEGs already in hand (images[i] belongs to norm_pages[i]; None = could not be fetched)."""
+                       student_name: Optional[str] = None, incomplete: bool = False) -> bytes:
+    """The PDF, from page JPEGs already in hand (images[i] belongs to norm_pages[i]; None = could not be fetched).
+    incomplete (read_guard INCOMPLETE_READ, CHECKER_NOT_LOCATED_GUARD): page 1's box opens with a red
+    "Some answers not read. Do not send." and the total is marked not final."""
     from app.services.pdf_branding import _PYMUPDF_LOCK     # pymupdf is not thread-safe: one lock for the app
     pm = _pymupdf()
     on_page, unplaced = split_by_page(graded_questions, norm_pages)
     total_text = f"Total: {fmt(total_marks)}/{fmt(max_marks)}"
-    extra = [f"Q{q.get('q_no')}: {label_of(q) or '-'}" for q in unplaced]
+    extra = [f"Q{q.get('q_no')}: {NOT_READ if q.get('not_located') else (label_of(q) or '-')}" for q in unplaced]
+    if incomplete:                                   # the warning opens the box (big, red), the total is not final
+        first, _, rest = INCOMPLETE_MESSAGE.partition(". ")
+        extra = ([rest] if rest else []) + [f"{total_text} (not final)"] + extra
+        total_text = first + ("." if rest else "")
 
     with _PYMUPDF_LOCK:
         doc = pm.open()
@@ -318,7 +326,7 @@ def _storage_fetch(path: str) -> bytes:
 async def generate_marked_copy(graded_questions: list, norm_pages: list, total_marks, max_marks,
                                student_name: Optional[str] = None,
                                fetch: Optional[Callable[[str], bytes]] = None,
-                               budget: int = RESPONSE_BUDGET) -> bytes:
+                               budget: int = RESPONSE_BUDGET, incomplete: bool = False) -> bytes:
     """Downloads the norm pages and returns the marked copy as PDF bytes.
 
     `fetch(path) -> bytes` reads one page; the default is the service-role storage client, so the CALLER must make
@@ -326,14 +334,15 @@ async def generate_marked_copy(graded_questions: list, norm_pages: list, total_m
     pages = sorted((p for p in norm_pages or [] if isinstance(p, dict)), key=lambda p: int(p.get("index", 0)))
     images = await fetch_pages([p.get("path") for p in pages], fetch or _storage_fetch)
 
-    pdf = await asyncio.to_thread(render_marked_copy, images, graded_questions, pages, total_marks, max_marks, student_name)
+    pdf = await asyncio.to_thread(render_marked_copy, images, graded_questions, pages, total_marks, max_marks, student_name,
+                                  incomplete)
     for quality, scale in RECOMPRESS_STEPS:
         if len(pdf) <= budget:
             return pdf
         logger.info(f"[marked-copy] {len(pdf)} bytes over budget; re-compressing at q{quality} x{scale}")
         smaller = [recompress(img, quality, scale) for img in images]
         pdf = await asyncio.to_thread(render_marked_copy, smaller, graded_questions, pages, total_marks, max_marks,
-                                      student_name)
+                                      student_name, incomplete)
     if len(pdf) > budget:
         raise MarkedCopyTooLarge(f"{len(pdf)} bytes")
     return pdf

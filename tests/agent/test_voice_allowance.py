@@ -34,7 +34,7 @@ def test_demo_default_and_counting(monkeypatch):
 
 
 def test_live_unset_is_zero_and_blocked(monkeypatch):
-    monkeypatch.setattr(allowance, "live_fetch", lambda uid: None)      # migration 32 not applied
+    monkeypatch.setattr(allowance, "live_fetch", lambda uid: None)      # migration 70 not applied
     assert allowance.check(LIVE) == allowance.MSG_NOT_IN_PLAN
     monkeypatch.setattr(allowance, "live_fetch", lambda uid: {"limit": 0})
     allowance.reset()
@@ -100,7 +100,7 @@ def test_missing_allowance_function_is_logged(monkeypatch, caplog):
                         lambda: _RaisingConn(psycopg.errors.UndefinedFunction("nope")))
     with caplog.at_level(logging.ERROR, logger="agent.voice.allowance"):
         assert allowance._live_fetch("u") is None
-    assert "migration 32" in caplog.text
+    assert "migration 70" in caplog.text
 
 
 def test_missing_grant_is_logged_with_the_fix(monkeypatch, caplog):
@@ -120,7 +120,7 @@ def test_zero_plan_limit_is_logged(monkeypatch, caplog):
     allowance.reset()
     with caplog.at_level(logging.WARNING, logger="agent.voice.allowance"):
         assert allowance._monthly_limit(_live_ctx()) == 0
-    assert "voice_monthly_limit" in caplog.text
+    assert "voice_query" in caplog.text
     allowance.reset()
 
 
