@@ -110,6 +110,7 @@ def _rubric_summary(s: dict) -> dict:
         "total_marks": rubric.get("total_marks"),
         "total_questions": rubric.get("total_questions"),
         "marks_mismatch": rubric.get("marks_mismatch"),
+        "key_warnings": rubric.get("key_warnings"),
         "estimated_questions": [q["q_no"] for q in rubric.get("questions", []) if q.get("scheme_source") != "key"],
     }
 

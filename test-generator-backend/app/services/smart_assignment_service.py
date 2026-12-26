@@ -45,7 +45,8 @@ from google.genai import errors as genai_errors
 from google.genai import types as genai_types
 from app.services.math_spans import protect_math_json
 from app.core.config import settings
-from app.services.answer_checker import answer_mapping, cbse_policy, confidence as confidence_rules, crosscheck, or_groups
+from app.services.answer_checker import answer_mapping, cbse_policy, confidence as confidence_rules, crosscheck
+from app.services.answer_checker import mcq_key_check, or_groups
 from app.services.answer_checker import read_guard, report_language
 from app.services.answer_checker.usage_cost import call_cost_inr
 
@@ -1343,6 +1344,9 @@ def build_rubric(question_paper_path, answer_key_path=None, max_retries: int = 2
         rubric = _build_rubric_from_files(qp_parts, key_parts, max_retries, teacher_total, split_basis=strengthen)
         if strengthen:
             _strengthen(rubric, qp_parts)
+        if mcq_key_check.enabled():          # CHECKER_MCQ_KEY_CHECK: solve the MCQs without the key, warn on a clash
+            _client = _get_client()
+            mcq_key_check.run(rubric, lambda prompt: _generate_json(_client, [*qp_parts, prompt], "MCQ_KEY_CHECK", 1))
     finally:
         delete_files([*qp_parts, *key_parts])
     rubric["_rubric_time_s"] = round(time.time() - start, 2)
@@ -2231,6 +2235,7 @@ def check_assignment(
         "total_questions": rubric["total_questions"],
         "total_marks": rubric["total_marks"],
         "marks_mismatch": rubric.get("marks_mismatch"),
+        "key_warnings": rubric.get("key_warnings"),
         "notes": rubric.get("paper_notes", ""),
     }
     result["rubric"] = _public_rubric(rubric)
