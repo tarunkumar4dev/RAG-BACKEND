@@ -8,6 +8,8 @@ revoked and signed-out sessions are rejected. Verified users are cached for up t
 FastAPI dependencies:
     require_user   -> AuthUser; raises 401 when there is no valid bearer token
     optional_user  -> AuthUser | None
+    require_teacher -> AuthUser; 403 unless the account is on the a4ai team's teacher list
+                       (product repo migration 72_teacher_access_list.sql). Every teacher tool uses it.
 """
 from __future__ import annotations
 
@@ -20,11 +22,11 @@ import time
 from dataclasses import dataclass
 from typing import Dict, Optional, Tuple
 
-from fastapi import HTTPException, Request
+from fastapi import Depends, HTTPException, Request
 from gotrue.errors import AuthApiError
 from starlette.concurrency import run_in_threadpool
 
-from app.core.database import get_supabase
+from app.core.database import get_supabase, get_supabase_for_user
 
 logger = logging.getLogger(__name__)
 
@@ -146,3 +148,38 @@ async def require_user(request: Request) -> AuthUser:
             headers={"WWW-Authenticate": "Bearer"},
         )
     return user
+
+
+# ── Teacher list ──
+NOT_A_TEACHER = "This account is not on the a4ai teacher list. Ask the a4ai team to add it."
+_teacher_until: Dict[str, float] = {}  # user id -> confirmed until; refusals are never cached
+
+
+def _staff_access(token: str) -> Optional[str]:
+    """get_my_access().staff_access, asked with the caller's own token (no service key needed).
+    None = migration 72 is not applied yet: everyone passes, as before."""
+    rows = get_supabase_for_user(token).rpc("get_my_access", {}).execute().data or []
+    return rows[0].get("staff_access") if rows else "none"
+
+
+async def ensure_teacher(user: AuthUser, token: Optional[str]) -> AuthUser:
+    if token is None:
+        return user  # unreachable over HTTP: require_user already refuses a request without a token
+    now = time.time()
+    if _teacher_until.get(user.id, 0) > now:
+        return user
+    try:
+        access = await run_in_threadpool(_staff_access, token)
+    except Exception as e:
+        logger.error("Teacher list check failed: %s", type(e).__name__)
+        raise HTTPException(status_code=503, detail="Could not check your access. Please try again.")
+    if access not in (None, "teacher", "institute"):
+        raise HTTPException(status_code=403, detail=NOT_A_TEACHER)
+    if len(_teacher_until) >= _CACHE_MAX_ENTRIES:
+        _teacher_until.clear()
+    _teacher_until[user.id] = now + CACHE_TTL_SECONDS
+    return user
+
+
+async def require_teacher(request: Request, user: AuthUser = Depends(require_user)) -> AuthUser:
+    return await ensure_teacher(user, _bearer_token(request))
