@@ -227,3 +227,63 @@ def test_both_routes_write_teacher_marks_and_differ_only_on_equal_marks(monkeypa
                   if g["q_no"] == "2")
     assert new_gq["teacher_marks"] == 6.0                 # new route: stored as a decision
     assert new_gq["original_ai_marks"] == 6.0             # and the AI's number recorded (old route has none)
+
+
+# ── grace marks on approved copies ────────────────────────────────────────────────────────────────
+
+def _sheet_grace(grace=2, status="approved", sheet_max=30):
+    """An approved copy that already has grace marks on top."""
+    return {"id": "sh1", "session_id": "s1", "status": status, "ai_marks": 20.0,
+            "final_marks": 22.0,     # 20 earned + 2 grace
+            "max_marks": sheet_max, "grace_marks": grace,
+            "student_name": "X", "roll_no": "1", "ai_result": _result()}
+
+
+def test_edit_approved_graced_copy_includes_grace_in_final(monkeypatch):
+    """When the teacher edits a question on an approved copy that has grace marks, the stored final_marks
+    must be `teacher_total + grace` — matching what copyTotal (frontend) expects:
+    earned = final_marks - grace.  Before this fix, final_marks was set to teacher_total alone, so the
+    grace disappeared from the displayed total."""
+    monkeypatch.setenv("CHECKER_TEACHER_EDIT", "on")
+    from app.routers.copy_checker_router import MarkEdit, _edit_marks
+    c, db = _caller(_sheet_grace(grace=2, sheet_max=30))
+    out = _edit_marks(c, "sh1", MarkEdit(question_label="Q1", teacher_marks=2.5, reason="fix"))
+    payload = db.updates[0][1]
+    teacher_total = out["new_total"]                           # 2.5 + 6 + 1 + 12 = 21.5
+    assert teacher_total == 21.5
+    assert payload["final_marks"] == 21.5 + 2                  # earned + grace = 23.5
+    assert payload["ai_result"]["teacher_total"] == 21.5       # the earned part for every surface
+
+
+def test_edit_approved_graced_copy_caps_at_paper_max(monkeypatch):
+    """If earned + grace would exceed the paper's max, final_marks is capped at max (grace reduced)."""
+    monkeypatch.setenv("CHECKER_TEACHER_EDIT", "on")
+    from app.routers.copy_checker_router import MarkEdit, _edit_marks
+    c, db = _caller(_sheet_grace(grace=5, sheet_max=30))       # grace=5, so if earned=28 → 33 > 30 → cap
+    # Edit Q4 from 12 → 16 → earned = 1 + 6 + 1 + 16 = 24;  24 + 5 = 29 ≤ 30 → no cap
+    _edit_marks(c, "sh1", MarkEdit(question_label="Q4", teacher_marks=16))
+    assert db.updates[0][1]["final_marks"] == 29.0
+    # Now make earned = 27 by editing Q1 → 4:  4 + 6 + 1 + 16 = 27;  27 + 5 = 32 > 30 → capped
+    c2, db2 = _caller({**_sheet_grace(grace=5, sheet_max=30),
+                        "ai_result": db.updates[0][1]["ai_result"]})
+    _edit_marks(c2, "sh1", MarkEdit(question_label="Q1", teacher_marks=4))
+    assert db2.updates[0][1]["final_marks"] == 30.0
+
+
+def test_edit_approved_no_grace_keeps_today_behaviour(monkeypatch):
+    """An approved copy with no grace still gets final_marks = teacher_total (unchanged from before)."""
+    monkeypatch.setenv("CHECKER_TEACHER_EDIT", "on")
+    from app.routers.copy_checker_router import MarkEdit, _edit_marks
+    c, db = _caller({**_sheet("approved"), "grace_marks": 0, "max_marks": 30})
+    _edit_marks(c, "sh1", MarkEdit(question_label="Q1", teacher_marks=2.5))
+    assert db.updates[0][1]["final_marks"] == 21.5             # same as before the grace fix
+
+
+def test_old_route_approved_graced_copy_includes_grace(monkeypatch):
+    """The older /questions/{q_no}/marks route has the same grace fix."""
+    from app.routers.copy_checker_router import MarksOverride, _override_marks
+    c, db = _caller(_sheet_grace(grace=2, sheet_max=30))
+    _override_marks(c, "sh1", "1", MarksOverride(marks_awarded=2.5))
+    payload = db.updates[0][1]
+    # teacher_total = 2.5 + 6 + 1 + 12 = 21.5; final = 21.5 + 2 = 23.5
+    assert payload["final_marks"] == 23.5

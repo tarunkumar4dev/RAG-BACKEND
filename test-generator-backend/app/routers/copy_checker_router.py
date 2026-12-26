@@ -649,7 +649,12 @@ def _override_marks(c: _Caller, sheet_id: str, q_no: str, body: MarksOverride) -
     now = datetime.now(timezone.utc).isoformat()
     fields = {"ai_result": result, "updated_at": now}
     if sheet.get("status") == "approved":
-        fields["final_marks"] = total      # already approved → the approved marks follow the change
+        grace = float(sheet.get("grace_marks") or 0)
+        paper_max = float(sheet.get("max_marks") or 0) or float(result.get("max_marks") or 0)
+        final = round(total + grace, 2)
+        if paper_max and final > paper_max:
+            final = paper_max              # grace is lowered, earned never cut (same rule as the DB trigger)
+        fields["final_marks"] = final      # already approved → the approved marks follow the change
     upd = with_retry(lambda: c.db.table("check_sheets").update(fields).eq("id", sheet_id).execute())
     if not upd.data:
         raise HTTPException(status_code=404, detail="Student copy not found.")
@@ -727,7 +732,12 @@ def _edit_marks(c: _Caller, sheet_id: str, body: MarkEdit) -> dict:
     # The teacher's number lives in ai_result.teacher_total, and in final_marks once the copy is approved.
     fields = {"ai_result": result, "updated_at": now}
     if sheet.get("status") == "approved":
-        fields["final_marks"] = total    # already approved -> the approved marks follow the change
+        grace = float(sheet.get("grace_marks") or 0)
+        paper_max = float(sheet.get("max_marks") or 0) or float(result.get("max_marks") or 0)
+        final = round(total + grace, 2)
+        if paper_max and final > paper_max:
+            final = paper_max              # grace is lowered, earned never cut (same rule as the DB trigger)
+        fields["final_marks"] = final    # already approved -> the approved marks follow the change
     try:                                 # teacher_edited needs the migration; work before and after it is run
         with_retry(lambda: c.db.table("check_sheets").update({**fields, "teacher_edited": True})
                    .eq("id", sheet_id).execute())
