@@ -55,23 +55,25 @@ def _already_submitted(e: contest_service.AlreadySubmitted) -> JSONResponse:
 
 
 _HOST_RE = re.compile(r"^[A-Za-z0-9.\-]+(:\d{1,5})?$")
+PUBLIC_HOSTS = ("rag-backend-kappa-three.vercel.app",)     # accepted from X-Forwarded-Host / Host when PUBLIC_BACKEND_URL is unset
 
 
-def _public_base(request: Request) -> str:
+def _public_base(request: Request) -> Optional[str]:
     """https://host of this backend as the browser reached it (PUBLIC_BACKEND_URL pins it). A contest-mode logo is an <img
     src> on the FRONTEND's page, so its URL must be absolute: a path would resolve against the frontend's own host."""
     pinned = os.getenv("PUBLIC_BACKEND_URL", "").strip().rstrip("/")
     if pinned:
         return pinned
-    proto = (request.headers.get("x-forwarded-proto") or request.url.scheme).split(",")[0].strip().lower()
-    host = (request.headers.get("x-forwarded-host") or request.headers.get("host") or "").split(",")[0].strip()
-    if proto in ("http", "https") and _HOST_RE.match(host):
-        return f"{proto}://{host}"
-    return str(request.base_url).rstrip("/")
+    host = (request.headers.get("x-forwarded-host") or request.headers.get("host") or "").split(",")[0].strip().lower()
+    if host in PUBLIC_HOSTS and _HOST_RE.match(host):       # a forwarded host nobody vouched for is never echoed back
+        return f"https://{host}"
+    return None
 
 
 def _absolute(request: Optional[Request], path: Optional[str]) -> Optional[str]:
-    return f"{_public_base(request)}{path}" if request is not None and path and path.startswith("/") else path
+    """The absolute URL of a backend path, or the path itself (relative) when the host is not one we know."""
+    base = _public_base(request) if request is not None and path and path.startswith("/") else None
+    return f"{base}{path}" if base else path
 
 
 def _not_started(e: contest_service.ContestNotStarted, request: Optional[Request] = None) -> JSONResponse:
@@ -214,9 +216,19 @@ BAD_BUNDLE_PER_MIN = 60          # wrong / missing versions per IP per minute (v
 _bad_bundle: dict = {}           # ip -> [window start (monotonic), count]
 
 
+def _client_ip(request: Request) -> str:
+    return (request.headers.get("x-forwarded-for", "").split(",")[0].strip()
+            or (request.client.host if request.client else "unknown"))
+
+
+def _bad_bundle_blocked(request: Request) -> bool:
+    """Read-only: has this IP already used up its wrong-version allowance this minute?"""
+    window = _bad_bundle.get(_client_ip(request))
+    return bool(window and time.monotonic() - window[0] < 60 and window[1] > BAD_BUNDLE_PER_MIN)
+
+
 def _too_many_bad_bundle_requests(request: Request) -> bool:
-    ip = (request.headers.get("x-forwarded-for", "").split(",")[0].strip()
-          or (request.client.host if request.client else "unknown"))
+    ip = _client_ip(request)
     now = time.monotonic()
     if len(_bad_bundle) > 5000:
         for k in [k for k, v in _bad_bundle.items() if now - v[0] >= 60]:
@@ -249,14 +261,18 @@ async def get_contest_bundle(short_code: str, request: Request, v: Optional[str]
 # GET /contests/:id/logo?v= — the logo of a contest-mode contest (cached for a day, versioned by hash)
 @router.get("/{contest_id}/logo")
 async def get_contest_logo(contest_id: str, request: Request, v: Optional[str] = None):
-    found = await run_in_threadpool(contest_service.get_contest_logo, contest_id, v)
+    # an IP past its wrong-version allowance is answered from the decoded cache only: random ids cost no database read
+    found = await run_in_threadpool(contest_service.get_contest_logo, contest_id, v, _bad_bundle_blocked(request))
     if found is None:
         if _too_many_bad_bundle_requests(request):
             raise HTTPException(status_code=429, detail="Too many requests. Please wait a moment and try again.",
                                 headers={"Retry-After": "60"})
         raise HTTPException(status_code=404, detail="Logo not found")
     data, mime = found
-    return Response(content=data, media_type=mime, headers={"Cache-Control": BUNDLE_CACHE_CONTROL})
+    return Response(content=data, media_type=mime, headers={
+        "Cache-Control": BUNDLE_CACHE_CONTROL,
+        "Content-Security-Policy": "sandbox",           # whatever it is, opened directly on the API origin it cannot run
+        "X-Content-Type-Options": "nosniff"})
 
 
 # ═══════════════════════════════════════════════════════════

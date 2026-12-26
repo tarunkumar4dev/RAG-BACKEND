@@ -10,7 +10,7 @@ import math
 from typing import Any, List, Optional
 
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query, Request
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, Response
 from pydantic import BaseModel, Field, ValidationError, field_validator
 from starlette.concurrency import run_in_threadpool
 
@@ -129,11 +129,11 @@ async def get_proctor_summary(contest_id: str, since: Optional[str] = Query(defa
                               counts: bool = Query(default=True),
                               teacher_id: str = Depends(get_required_user_id)):
     try:
-        result = await run_in_threadpool(svc.proctor_summary, contest_id, teacher_id, since, counts)
+        result = await run_in_threadpool(svc.proctor_summary_json, contest_id, teacher_id, since, counts)
     except contest_service.NotTeacher:
         raise HTTPException(status_code=403, detail=NOT_TEACHER)
     except ValueError:
         raise HTTPException(status_code=422, detail="since must be an ISO-8601 timestamp")
     if result is None:
         raise HTTPException(status_code=404, detail="Contest not found")
-    return result
+    return Response(content=result, media_type="application/json")      # built in the worker thread: nothing to encode on the loop

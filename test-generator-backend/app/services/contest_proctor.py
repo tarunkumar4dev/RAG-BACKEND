@@ -238,7 +238,7 @@ EVENTS_TTL_S = 2.0    # ... and one read of the newest events per (contest, sinc
 EVENTS_CACHE_MAX = 512
 MISSING_RETRY_S = 60  # after "contest_proctor_counts is missing", look again after this
 _agg_clock: Callable[[], float] = time.monotonic
-_agg_cache: Dict[str, Tuple[float, list]] = {}
+_agg_cache: Dict[str, tuple] = {}         # contest_id -> (expires, attempts, attempts as JSON bytes or None until first asked)
 _events_cache: Dict[tuple, Tuple[float, list]] = {}
 _counts_rpc_missing_until = 0.0
 
@@ -259,7 +259,7 @@ RPC_ROW_CAP = 1000        # PostgREST returns at most this many rows of a set-re
 
 def _counts_from_rpc(db, contest_id: str) -> Optional[Dict[str, tuple]]:
     """{attempt_id: ({type: n}, last_at)} from the contest_proctor_counts SQL aggregate (one small query instead of
-    reading the whole event log), or None when it cannot be used: the function is missing (migration 71 without it; not
+    reading the whole event log), or None when it cannot be used: the function is missing (migration 73 without it; not
     asked again for MISSING_RETRY_S) or it is the old table-returning version whose answer hit PostgREST's row cap.
     Then the caller scans the log as before.
 
@@ -393,12 +393,29 @@ def _names_for(db, contest_id: str, attempt_ids: list) -> Dict[str, Optional[str
     return names
 
 
+def _dumps(value) -> bytes:
+    return json.dumps(value, separators=(",", ":")).encode("utf-8")
+
+
 def proctor_summary(contest_id: str, user_id: Optional[str], since: Optional[str] = None,
                     counts: bool = True) -> Optional[dict]:
     """Teacher view: per-attempt proctor counts plus the newest events (<= EVENT_LIMIT, oldest first) after `since`.
     None = contest not found; contest_service.NotTeacher = caller is not the contest's teacher; ValueError = bad since.
     Per-attempt counts and last_event_at cover the whole contest, not just `since`. counts=False (the panel's 3-second
     poll) skips the counts and the RPC entirely: attempts is [] and counts_included false."""
+    return _summary(contest_id, user_id, since, counts, False)
+
+
+def proctor_summary_json(contest_id: str, user_id: Optional[str], since: Optional[str] = None,
+                         counts: bool = True) -> Optional[bytes]:
+    """The same answer as proctor_summary, as the finished JSON body. The route runs this in a worker thread and sends
+    the bytes as they are: 3,000 attempts (~700 KB) are no longer validated and encoded by FastAPI on the event loop on
+    every poll. The attempts part is built once per AGG_TTL_S and shared by every tab; only the (<= 200) events are
+    encoded per request."""
+    return _summary(contest_id, user_id, since, counts, True)
+
+
+def _summary(contest_id: str, user_id: Optional[str], since: Optional[str], counts: bool, as_json: bool):
     since_dt = parse_at(since) if since else None
     db = get_supabase_admin()
     contest = contest_service.contest_by_id(contest_id, db)      # cached a few seconds: every poll used to read it again
@@ -409,21 +426,29 @@ def proctor_summary(contest_id: str, user_id: Optional[str], since: Optional[str
     with _summary_lock(contest_id):
         now = _agg_clock()
         attempts: list = []
+        blob: Optional[bytes] = None
         if counts:
             cached = _agg_cache.get(contest_id)
             if cached and cached[0] > now:
-                attempts = cached[1]
+                expires, attempts, blob = cached
             else:
-                attempts = _aggregate(db, contest_id)
+                attempts, expires = _aggregate(db, contest_id), now + AGG_TTL_S
                 for k in [k for k, v in _agg_cache.items() if v[0] <= now]:
                     _agg_cache.pop(k, None)
-                if AGG_TTL_S > 0:
-                    _agg_cache[contest_id] = (now + AGG_TTL_S, attempts)
                 _names_cache[contest_id] = {a["attempt_id"]: a["student_name"] for a in attempts}
+            if as_json and blob is None:
+                blob = _dumps(attempts)
+            if AGG_TTL_S > 0:
+                _agg_cache[contest_id] = (expires, attempts, blob)
         window = _newest_events(db, contest_id, now)
         latest = [e for at, e in window if since_dt is None or (at is not None and at > since_dt)]
-        names = ({a["attempt_id"]: a["student_name"] for a in attempts} if counts
-                 else _names_for(db, contest_id, [str(e["attempt_id"]) for e in latest]))
+        names = (_names_cache.get(contest_id) if counts else None)
+        if names is None:
+            names = ({a["attempt_id"]: a["student_name"] for a in attempts} if counts
+                     else _names_for(db, contest_id, [str(e["attempt_id"]) for e in latest]))
     events = [{"attempt_id": str(e["attempt_id"]), "student_name": names.get(str(e["attempt_id"])), "type": e["type"],
                "at": e["at"], "detail": e.get("detail")} for e in reversed(latest)]
+    if as_json:
+        return (b'{"contest_id":' + _dumps(contest_id) + b',"attempts":' + (blob or b"[]") + b',"events":' + _dumps(events)
+                + (b',"counts_included":true}' if counts else b',"counts_included":false}'))
     return {"contest_id": contest_id, "attempts": attempts, "events": events, "counts_included": counts}

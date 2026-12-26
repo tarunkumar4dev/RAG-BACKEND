@@ -91,13 +91,39 @@ def _hash_logo(logo: Optional[str]) -> Optional[str]:
     return hashlib.sha256(logo.encode("utf-8")).hexdigest()[:16] if logo else None
 
 
+def _decode_logo(logo: Optional[str]) -> Optional[tuple]:
+    """(bytes, content type) of a stored logo, or None when it is not valid base64 or not a raster image. Only png / jpeg /
+    webp / gif are ever served from the API origin: an SVG there could run a script when its URL is opened directly."""
+    if not logo:
+        return None
+    m = _LOGO_RE.match(logo)
+    mime, data = (m.group(1).lower(), m.group(2)) if m else ("image/png", logo)
+    mime = "image/jpeg" if mime == "image/jpg" else mime
+    if mime not in LOGO_MIMES:
+        return None
+    try:
+        return base64.b64decode(data, validate=True), mime
+    except Exception:
+        return None
+
+
+def _logo_usable(row: dict) -> bool:
+    if "_logo_ok" in row:                    # worked out once per refresh of the cached row, not per /info
+        return bool(row["_logo_ok"])
+    return _decode_logo(row.get("logo_base64")) is not None
+
+
 def logo_url(row: dict) -> Optional[str]:
-    """Contest mode only: where the logo is served (immutable, versioned by its hash). None when there is no logo."""
+    """Contest mode only: where the logo is served (immutable, versioned by its hash). None when there is no logo, or
+    when /logo could not serve it (corrupt base64, not a raster image): /info then keeps the inline logo."""
+    if not _logo_usable(row):
+        return None
     h = _logo_hash(row)
     return f"/api/v1/contests/{row['id']}/logo?v={h}" if h else None
 
 
 _LOGO_RE = re.compile(r"^data:(image/[a-zA-Z0-9.+-]+);base64,(.*)$", re.DOTALL)
+LOGO_MIMES = ("image/png", "image/jpeg", "image/webp", "image/gif")
 
 
 LOGO_TTL_S = 300
@@ -105,26 +131,26 @@ LOGO_CACHE_MAX = 32             # decoded images (up to ~225 KB each) kept per i
 _logo_cache: dict = {}          # contest_id -> (monotonic, version, bytes, content type)
 
 
-def get_contest_logo(contest_id: str, version: Optional[str]) -> Optional[tuple]:
+def get_contest_logo(contest_id: str, version: Optional[str], cache_only: bool = False) -> Optional[tuple]:
     """(bytes, content type) of a contest-mode contest's logo when `version` is its current hash, else None (404).
     Decoded once per instance per LOGO_TTL_S: behind a CDN this route is rare, without one it would otherwise read and
-    decode 300 KB for every student."""
+    decode 300 KB for every student. cache_only: answer from the decoded copy or not at all (no database read)."""
     if not _is_uuid(contest_id) or not version:
         return None
     hit = _logo_cache.get(contest_id)               # (monotonic, (version, bytes, content type))
     if hit and time.monotonic() - hit[0] < LOGO_TTL_S:
         return (hit[1][1], hit[1][2]) if hit[1][0] == version else None
+    if cache_only:
+        return None
     db = get_supabase_admin()
     rows = db.table("contests").select("id, contest_mode, logo_base64").eq("id", contest_id).execute().data
     if not rows or not rows[0].get("contest_mode") or not rows[0].get("logo_base64"):
         return None
     logo = rows[0]["logo_base64"]
-    m = _LOGO_RE.match(logo)
-    mime, data = (m.group(1), m.group(2)) if m else ("image/png", logo)
-    try:
-        raw = base64.b64decode(data)
-    except Exception:
+    decoded = _decode_logo(logo)
+    if decoded is None:                               # corrupt, or an SVG / other non-raster type
         return None
+    raw, mime = decoded
     current = _hash_logo(logo)
     _cache_put(_logo_cache, contest_id, (current, raw, mime), LOGO_CACHE_MAX)
     return (raw, mime) if current == version else None
@@ -337,7 +363,7 @@ def create_contest(
     except Exception as e:
         if request.contest_mode and _is_missing_column(e):
             raise ContestModeUnavailable("Contest mode is not available yet: the database update for it "
-                                         "(migration 71_contest_mode) has not been applied.") from e
+                                         "(migration 73_contest_mode) has not been applied.") from e
         raise
 
     if not result.data:
@@ -404,7 +430,9 @@ def get_contest_info(short_code: str) -> Optional[ContestInfoResponse]:
     contest_mode = bool(row.get("contest_mode"))
     logo, url = row.get("logo_base64"), None
     if contest_mode and logo:                  # 300 KB x 3,000 students: a cached URL instead
-        logo, url = None, logo_url(row)
+        url = logo_url(row)
+        if url:                                # a logo /logo cannot serve stays inline
+            logo = None
     return ContestInfoResponse(
         contest_id=str(row["id"]),
         title=row["title"],
@@ -487,7 +515,7 @@ class LoginRequired(Exception):
 
 
 class ContestModeUnavailable(Exception):
-    """Contest mode was asked for but the database has no contest-mode columns yet (migration 71 not applied)."""
+    """Contest mode was asked for but the database has no contest-mode columns yet (migration 73 not applied)."""
 
 
 MAX_WITH_TECHNICAL_RETRY = 2
@@ -575,12 +603,12 @@ _CONTEST_COLS = ("id, teacher_id, title, subject, class_grade, board, short_code
                  "show_explanation, enable_camera, enable_tab_detection, allow_back_navigation, max_warnings, "
                  "max_attempts, scheduled_at, expires_at, total_questions, total_marks, status, total_attempts, "
                  "results_published_at, allow_technical_retry")
-# contest mode (migration 71); until it is applied they are left out of the select and read as false
+# contest mode (migration 73); until it is applied they are left out of the select and read as false
 _MODE_COLS = ", contest_mode, shuffle_questions, shuffle_options, single_device, face_check"
 
 
 def _select_contest(db, column: str, value: str, logo: bool = False) -> list:
-    """contests rows where column = value. Asks for the contest-mode columns too; a database without migration 71
+    """contests rows where column = value. Asks for the contest-mode columns too; a database without migration 73
     says "column does not exist": then they are left out (and not asked for again for MISSING_RETRY_S)."""
     global _mode_cols_missing_until
     tail = ", logo_base64" if logo else ""
@@ -594,7 +622,7 @@ def _select_contest(db, column: str, value: str, logo: bool = False) -> list:
             if not _is_missing_column(e):
                 raise
             _mode_cols_missing_until = time.monotonic() + MISSING_RETRY_S
-            logger.warning("contests contest-mode columns are missing (migration 71 not applied): reading without them")
+            logger.warning("contests contest-mode columns are missing (migration 73 not applied): reading without them")
     try:
         return read(_CONTEST_COLS + tail)
     except Exception as e:
@@ -615,6 +643,7 @@ def _contest_by_code(db, short_code: str, logo: bool = False) -> Optional[dict]:
         return None
     if logo:
         rows[0]["_logo_hash"] = _hash_logo(rows[0].get("logo_base64")) or ""
+        rows[0]["_logo_ok"] = _decode_logo(rows[0].get("logo_base64")) is not None
     _cache_put(_contest_cache, key, rows[0], CONTEST_CACHE_MAX)
     return dict(rows[0])
 
@@ -1077,7 +1106,7 @@ def _retry_grant(contest: dict, history: list) -> Optional[str]:
 # ═══════════════════════════════════════════════════════════
 
 def _unique_violation(e: Exception) -> bool:
-    """Postgres 23505: the one-running-attempt-per-student index (migration 71) refused a second in_progress row."""
+    """Postgres 23505: the one-running-attempt-per-student index (migration 73) refused a second in_progress row."""
     text = str(e).lower()
     return str(getattr(e, "code", "")) == "23505" or "23505" in text or "duplicate key" in text
 
@@ -1383,7 +1412,7 @@ def submit_attempt(
 
 def _save_progress_rpc(db, contest: Optional[dict], params: dict, session_token: Optional[str]) -> dict:
     """contest_save_progress (v1), or v2 for a single_device contest-mode contest: v2 also answers 'session_replaced'
-    when the token is not this attempt's device. Until migration 71's v2 exists the device is checked here, then v1."""
+    when the token is not this attempt's device. Until migration 73's v2 exists the device is checked here, then v1."""
     global _v2_rpc_missing_until
     if contest and contest.get("contest_mode") and contest.get("single_device"):
         if time.monotonic() >= _v2_rpc_missing_until:
@@ -1772,7 +1801,7 @@ def list_teacher_contests(teacher_id: str) -> List[dict]:
         except Exception as e:
             if not _is_missing_column(e):
                 raise
-            _mode_cols_missing_until = time.monotonic() + MISSING_RETRY_S      # migration 71 not applied: all false
+            _mode_cols_missing_until = time.monotonic() + MISSING_RETRY_S      # migration 73 not applied: all false
     if result is None:
         result = read(base_cols)
 
@@ -1803,7 +1832,7 @@ def list_teacher_contests(teacher_id: str) -> List[dict]:
             "scheduled_at": _iso_z(r.get("scheduled_at")),
             "expires_at": _iso_z(r.get("expires_at")),
             "results_published_at": _iso_z(r.get("results_published_at")),
-            # added with contest mode (false before migration 71)
+            # added with contest mode (false before migration 73)
             "contest_mode": bool(r.get("contest_mode")),
             "single_device": bool(r.get("contest_mode")) and bool(r.get("single_device")),
             "face_check": bool(r.get("contest_mode")) and bool(r.get("face_check")),

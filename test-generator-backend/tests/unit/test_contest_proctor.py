@@ -75,7 +75,7 @@ class FakeDB:
     def table(self, name):
         return Q(self, name)
 
-    def rpc(self, name, params):          # migration 71's contest_proctor_counts is not applied in these tests
+    def rpc(self, name, params):          # migration 73's contest_proctor_counts is not applied in these tests
         raise RuntimeError("PGRST202 Could not find the function public." + name)
 
 

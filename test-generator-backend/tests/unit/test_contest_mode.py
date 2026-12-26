@@ -3,8 +3,8 @@ progress / events / submit, results held back until expires_at, and old (non con
 
 In-memory Supabase: real .order() / .limit() / .range(), a unique index on one in_progress attempt per
 (contest, student) that raises Postgres 23505, the v1 / v2 progress RPCs and the atomic counter mirrored in Python
-(the SQL itself is migration 71 in the product repo), and switches that make the database behave like one whose
-migration 71 is not applied yet. The clock is the fake DB's `now`."""
+(the SQL itself is migration 73 in the product repo), and switches that make the database behave like one whose
+migration 73 is not applied yet. The clock is the fake DB's `now`."""
 
 import base64
 import hashlib
@@ -22,7 +22,7 @@ from postgrest.exceptions import APIError
 
 from app import main
 from app.api.v1.endpoints import contest as endpoints
-from app.core import rate_limit as rl
+from app.core import auth as auth_mod, rate_limit as rl
 from app.schemas.contest import StartAttemptRequest
 from app.services import contest_bundle, contest_proctor, contest_service as cs, contest_session
 
@@ -180,7 +180,7 @@ class FakeDB:
         self.n = 0
         self.log = []
         self.rejected_writes = 0
-        self.mode_cols_missing = False      # migration 71 not applied: columns absent
+        self.mode_cols_missing = False      # migration 73 not applied: columns absent
         self.rpc_delay = 0.0
         self.counts_shape = "jsonb"          # "jsonb" (current) | "table" (first version, capped at 1000 rows)
         self.counts_missing = False         # contest_proctor_counts absent
@@ -324,6 +324,11 @@ def env(monkeypatch):
         return who["id"]
     monkeypatch.setattr(endpoints, "get_optional_user_id", user)
 
+    async def teacher_verify(token):                     # POST /contests: require_teacher(require_user(...)), as test_contest_my does
+        return auth_mod.AuthUser(id=who["id"], email=None, is_anonymous=False, role="authenticated") if who["id"] else None
+    monkeypatch.setattr(auth_mod, "verify_token", teacher_verify)
+    monkeypatch.setattr(auth_mod, "_staff_access", lambda token: "teacher")
+
     async def broadcast(contest_id, attempt_id, student_name, events):
         broadcasts.append({"contest_id": contest_id, "attempt_id": attempt_id, "student_name": student_name,
                            "events": events})
@@ -350,7 +355,7 @@ def create_body(**over):
 
 def create(env, teacher=TEACHER, **over):
     env.who["id"] = teacher
-    r = env.client.post("/api/v1/contests", json=create_body(**over))
+    r = env.client.post("/api/v1/contests", json=create_body(**over), headers={"Authorization": "Bearer teacher-token"})
     env.who["id"] = None
     return r
 
@@ -537,7 +542,7 @@ def test_contest_mode_create_without_the_migration_fails_clearly_and_plain_creat
     env.db.mode_cols_missing = True
     r = create(env, **contest_mode_body())
     assert r.status_code == 503
-    assert r.json()["code"] == "CONTEST_MODE_UNAVAILABLE" and "71_contest_mode" in r.json()["detail"]
+    assert r.json()["code"] == "CONTEST_MODE_UNAVAILABLE" and "73_contest_mode" in r.json()["detail"]
     assert env.db.tables["contests"] == [] and env.db.rejected_writes == 1
     assert create(env).status_code == 200 and len(env.db.tables["contests"]) == 1
 
@@ -820,6 +825,9 @@ def test_a_plain_after_test_contest_still_shows_answers_at_once(env):
 
 def test_contest_mode_progress_makes_zero_verify_token_calls_a_plain_contest_makes_one_each(env):
     calls = []
+    teacher_verify = auth_mod.verify_token                                     # the fixture's; creating a contest needs a teacher login
+    make_contest_mode(env)
+    open_contest(env)
 
     async def verify(token):
         calls.append(token)
@@ -827,9 +835,6 @@ def test_contest_mode_progress_makes_zero_verify_token_calls_a_plain_contest_mak
     env.monkeypatch.setattr("app.core.auth.verify_token", verify)
     env.monkeypatch.setattr(endpoints, "get_optional_user_id", _REAL_GET_OPTIONAL_USER_ID)
     auth = {"Authorization": "Bearer a.b.c"}
-
-    make_contest_mode(env)
-    open_contest(env)
     d = env.client.post(f"/api/v1/contests/{CODE}/start", json={}, headers=auth).json()
     assert len(calls) == 1                                                     # the login is checked at /start
     for _ in range(5):
@@ -842,7 +847,9 @@ def test_contest_mode_progress_makes_zero_verify_token_calls_a_plain_contest_mak
     env.db.tables["contests"].clear()
     env.db.tables["contest_attempts"].clear()
     env.db.tables["contest_questions"].clear()
+    env.monkeypatch.setattr("app.core.auth.verify_token", teacher_verify)     # creating needs the teacher login, not the counted one
     create(env)
+    env.monkeypatch.setattr("app.core.auth.verify_token", verify)
     cs._contest_cache.clear()
     p = env.client.post(f"/api/v1/contests/{CODE}/start", json={}, headers=auth).json()
     before = len(calls)
@@ -853,7 +860,7 @@ def test_contest_mode_progress_makes_zero_verify_token_calls_a_plain_contest_mak
     assert env.db.rpc_names.count("contest_save_progress") == 3
 
 
-# ── migration 71 not applied yet ────────────────────────────────────────────────────────────────────────
+# ── migration 73 not applied yet ────────────────────────────────────────────────────────────────────────
 
 def test_plain_contests_work_before_the_migration_and_do_not_keep_asking_for_the_columns(env):
     env.db.mode_cols_missing = True
@@ -1495,8 +1502,8 @@ LOGO = "data:image/png;base64," + base64.b64encode(LOGO_BYTES).decode()
 def test_contest_mode_info_and_403_carry_a_logo_url_not_the_logo(env):
     make_contest_mode(env, logo_base64=LOGO)
     pre = env.client.get(f"/api/v1/contests/{CODE}/info")
-    base = f"http://testserver/api/v1/contests/{env.db.contest()['id']}/logo?v="
-    assert pre.status_code == 403 and pre.json()["logo_url"].startswith(base)          # absolute: it is an <img src> on the frontend's page
+    base = f"/api/v1/contests/{env.db.contest()['id']}/logo?v="
+    assert pre.status_code == 403 and pre.json()["logo_url"].startswith(base)          # an unknown host is never echoed: relative
     assert LOGO[30:60] not in pre.text
     open_contest(env)
     info = env.client.get(f"/api/v1/contests/{CODE}/info")
@@ -1504,15 +1511,20 @@ def test_contest_mode_info_and_403_carry_a_logo_url_not_the_logo(env):
     assert body["logo_base64"] is None and body["logo_url"] == pre.json()["logo_url"]
     assert LOGO[30:60] not in info.text and len(info.text) < 1500
     assert body["logo_url"].startswith(base) and len(body["logo_url"]) == len(base) + 16
+    host = endpoints.PUBLIC_HOSTS[0]
     behind_proxy = env.client.get(f"/api/v1/contests/{CODE}/info", headers={"X-Forwarded-Proto": "https",
-                                  "X-Forwarded-Host": "backend.example.com"}).json()
-    assert behind_proxy["logo_url"].startswith("https://backend.example.com/api/v1/contests/")
+                                  "X-Forwarded-Host": host}).json()
+    assert behind_proxy["logo_url"].startswith(f"https://{host}/api/v1/contests/")       # the known production host: absolute
+    evil = env.client.get(f"/api/v1/contests/{CODE}/info", headers={"X-Forwarded-Host": "evil.example"}).json()
+    assert evil["logo_url"].startswith("/api/v1/contests/")                            # forged host: relative, never echoed
+    assert "evil.example" not in env.client.get(f"/api/v1/contests/{CODE}/info", headers={"Host": "evil.example"}).text
     env.monkeypatch.setenv("PUBLIC_BACKEND_URL", "https://api.pinned.example/")
     assert env.client.get(f"/api/v1/contests/{CODE}/info").json()["logo_url"].startswith("https://api.pinned.example/api/v1/")
     env.monkeypatch.delenv("PUBLIC_BACKEND_URL")
     logo = env.client.get(body["logo_url"])
     assert logo.status_code == 200 and logo.content == LOGO_BYTES and logo.headers["content-type"] == "image/png"
     assert logo.headers["cache-control"] == "public, s-maxage=86400, immutable"
+    assert logo.headers["content-security-policy"] == "sandbox" and logo.headers["x-content-type-options"] == "nosniff"
     assert env.client.get(f"/api/v1/contests/{env.db.contest()['id']}/logo", params={"v": "0" * 16}).status_code == 404
     assert env.client.get(f"/api/v1/contests/{env.db.contest()['id']}/logo").status_code == 404
 
@@ -1547,7 +1559,7 @@ def test_logo_is_decoded_once_and_its_hash_is_not_recomputed_per_info_request(en
     env.monkeypatch.setattr(cs, "_hash_logo", lambda logo: (calls.append(1), real(logo))[1])
     urls = {env.client.get(f"/api/v1/contests/{CODE}/info").json()["logo_url"] for _ in range(6)}
     assert len(urls) == 1 and len(calls) == 1                                # 300 KB hashed once per refresh, not 6 times
-    path = urls.pop().replace("http://testserver", "")
+    path = urls.pop()
     env.db.log.clear()
     for _ in range(4):
         assert env.client.get(path).status_code == 200
@@ -1753,3 +1765,170 @@ def test_the_counts_are_cached_for_15_seconds_but_events_stay_fresh(env):
     clock["t"] += 6
     assert env.client.get(url).json()["attempts"][0]["counts"] == {"tab_hidden": 5, "face_away": 1}
     assert env.db.rpc_names.count("contest_proctor_counts") == 2
+
+
+def _logo_of(env, logo):
+    make_contest_mode(env, logo_base64=logo)
+    open_contest(env)
+    return env.client.get(f"/api/v1/contests/{CODE}/info").json()
+
+
+def test_an_svg_logo_is_never_served_from_the_api_origin_and_stays_inline(env):
+    svg = "data:image/svg+xml;base64," + base64.b64encode(b"<svg xmlns='http://www.w3.org/2000/svg'><script>alert(1)</script></svg>").decode()
+    body = _logo_of(env, svg)
+    assert body["logo_url"] is None and body["logo_base64"] == svg                   # /info keeps the inline copy
+    h = cs._hash_logo(svg)
+    assert env.client.get(f"/api/v1/contests/{env.db.contest()['id']}/logo", params={"v": h}).status_code == 404
+
+
+@pytest.mark.parametrize("mime", ["image/png", "image/jpeg", "image/webp", "image/gif", "image/jpg"])
+def test_raster_logos_are_served(env, mime):
+    logo = f"data:{mime};base64," + base64.b64encode(b"\x89PNGfake-bytes").decode()
+    body = _logo_of(env, logo)
+    got = env.client.get(body["logo_url"])
+    assert got.status_code == 200 and got.headers["content-type"] == ("image/jpeg" if mime == "image/jpg" else mime)
+
+
+def test_a_corrupt_logo_is_not_advertised_and_stays_inline(env):
+    bad = "data:image/png;base64,@@@not base64@@@"
+    body = _logo_of(env, bad)
+    assert body["logo_url"] is None and body["logo_base64"] == bad
+    assert env.client.get(f"/api/v1/contests/{env.db.contest()['id']}/logo", params={"v": cs._hash_logo(bad)}).status_code == 404
+
+
+def test_an_ip_past_its_wrong_version_allowance_costs_no_logo_reads(env):
+    make_contest_mode(env, logo_base64=LOGO)
+    open_contest(env)
+    nat = {"X-Forwarded-For": "203.0.113.90"}
+    cid = env.db.contest()["id"]
+    for i in range(endpoints.BAD_BUNDLE_PER_MIN + 1):
+        env.client.get(f"/api/v1/contests/{cid}/logo", params={"v": f"{i:016x}"}, headers=nat)
+    env.db.log.clear()
+    codes = [env.client.get(f"/api/v1/contests/{cid}/logo", params={"v": f"{i:016x}"}, headers=nat).status_code
+             for i in range(100, 160)]
+    assert set(codes) == {429}
+    assert [t for t in env.db.log if t[0] == "contests"] == []                      # 60 random versions, 0 selects
+    endpoints._bad_bundle.clear()
+    main._rate_store.clear()
+
+
+# ── the panel snapshot must not stall the event loop that is serving the start burst ───────────────────────
+
+def _snapshot_world(env, n_attempts=3000):
+    """A contest-mode contest with 3,000 attempts whose counts RPC answers ONE ~700 KB jsonb value, decoded from text
+    like the real client does (the decode is part of what must stay off the loop)."""
+    make_contest_mode(env)
+    open_contest(env)
+    cid = env.db.contest()["id"]
+    rows, answer = [], {}
+    for i in range(n_attempts):
+        aid = f"a{i:07d}-0000-4000-8000-000000000000"
+        rows.append({"id": aid, "student_name": f"Student {i}", "status": "in_progress", "warning_count": 0})
+        answer[aid] = {"counts": {t: 1 + (i + j) % 3 for j, t in enumerate(ALL_TYPES)}, "last_at": "2026-12-01T11:30:15.250000+00:00"}
+    text = json.dumps(answer)
+    env.db.rpc_text = text
+    real = env.db.rpc
+
+    def rpc(name, params):
+        if name == "contest_proctor_counts":
+            env.db.rpc_names.append(name)
+
+            def run():
+                env.heavy_threads["rpc_decode"] = threading.get_ident()
+                return SimpleNamespace(data=json.loads(text))
+            return SimpleNamespace(execute=run)
+        return real(name, params)
+    env.db.rpc = rpc
+    env.heavy_threads = {}                                # which thread ran each heavy step
+    for name in ("_aggregate", "_dumps"):
+        real_fn = getattr(contest_proctor, name)
+        env.monkeypatch.setattr(contest_proctor, name, lambda *a, _f=real_fn, _n=name, **k: (
+            env.heavy_threads.__setitem__(_n, threading.get_ident()), _f(*a, **k))[1])
+
+    class PanelRows:                                   # the panel's attempts read, answered like an indexed table: no Python row scan
+        def __init__(self, lo=0, hi=0):
+            self.lo, self.hi = lo, hi
+
+        def select(self, *a, **k): return self
+        def eq(self, *a, **k): return self
+        def order(self, *a, **k): return self
+        def range(self, lo, hi): return PanelRows(lo, hi)
+        def execute(self): return SimpleNamespace(data=rows[self.lo:self.hi + 1])
+    real_table = env.db.table
+
+    def table(name):
+        q = real_table(name)
+        if name == "contest_attempts":
+            orig = q.select
+            q.select = lambda cols="*", **k: PanelRows() if cols == "id,student_name,status,warning_count" else orig(cols, **k)
+        return q
+    env.db.table = table
+    return cid, len(text)
+
+
+def measure_loop_lag(env, panel_path, n_starts=40, panels=1, who="newstudent"):
+    """Max event-loop stall (seconds) while `panels` snapshots and `n_starts` /start calls are in flight on ONE loop."""
+    import asyncio
+    import httpx
+
+    async def user(request):
+        return request.headers.get("x-test-user")
+    env.monkeypatch.setattr(endpoints, "get_optional_user_id", user)
+
+    async def run():
+        lags, state = [], {"stop": False}
+        env.heavy_threads["loop"] = threading.get_ident()
+
+        async def monitor():
+            while not state["stop"]:
+                t = time.perf_counter()
+                await asyncio.sleep(0.005)
+                lags.append(time.perf_counter() - t - 0.005)
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=main.app), base_url="http://test") as c:
+            task = asyncio.create_task(monitor())
+            await asyncio.sleep(0.05)
+            calls = [c.get(panel_path, headers={"x-test-user": TEACHER}) for _ in range(panels)]
+            calls += [c.post(f"/api/v1/contests/{CODE}/start", json={"student_name": f"N{i}"},
+                             headers={"x-test-user": f"{who}{i:04d}"}) for i in range(n_starts)]
+            out = await asyncio.gather(*calls)
+            state["stop"] = True
+            await task
+        return max(lags), out
+    return asyncio.run(run())
+
+
+LOOP_LAG_BOUND_S = 0.3         # measured here: ~70 ms with the snapshot (~160 ms when FastAPI validated and encoded it on the loop)
+
+
+def test_one_panel_snapshot_does_not_stall_the_event_loop_during_a_start_burst(env):
+    cid, size = _snapshot_world(env)
+    assert size > 600_000                                                      # about the 729 KiB of the real 3,000-student answer
+    url = f"/api/v1/contests/{cid}/proctor"
+    runs = [measure_loop_lag(env, url, who=f"run{k}student") for k in range(3)]     # best of 3: a GC pause elsewhere in a long suite is not ours
+    lag, out = min(runs, key=lambda r: r[0])
+    panel, starts = out[0], out[1:]
+    assert panel.status_code == 200 and len(panel.json()["attempts"]) >= 3000
+    assert {r.status_code for r in starts} == {200}
+    print(f"loop lag with the snapshot: {lag * 1000:.0f} ms")
+    assert lag < LOOP_LAG_BOUND_S
+    h = env.heavy_threads                                                       # the REST decode, the aggregation and the encoding
+    assert {h["rpc_decode"], h["_aggregate"], h["_dumps"]} and h["loop"] not in (h["rpc_decode"], h["_aggregate"], h["_dumps"])
+    again = min(measure_loop_lag(env, url, panels=3, who=f"tabs{k}student")[0] for k in range(3))    # more tabs: cached bytes
+    assert again < LOOP_LAG_BOUND_S
+
+
+def test_the_second_tab_within_15_s_does_no_rpc_decoding_and_no_attempt_encoding(env):
+    cid, _ = _snapshot_world(env)
+    env.monkeypatch.setattr(contest_proctor, "AGG_TTL_S", 15.0)
+    env.who["id"] = TEACHER
+    url = f"/api/v1/contests/{cid}/proctor"
+    env.db.rpc_names.clear()
+    encoded = []
+    real = contest_proctor._dumps
+    env.monkeypatch.setattr(contest_proctor, "_dumps", lambda v: (encoded.append(len(v) if isinstance(v, list) else 0), real(v))[1])
+    first = env.client.get(url)
+    second = env.client.get(url)
+    assert first.content == second.content or first.json()["attempts"] == second.json()["attempts"]
+    assert env.db.rpc_names.count("contest_proctor_counts") == 1
+    assert encoded.count(3000) == 1                                            # the 3,000 attempts were encoded once, not per tab
+    assert first.json()["counts_included"] is True and len(first.json()["attempts"]) == 3000
