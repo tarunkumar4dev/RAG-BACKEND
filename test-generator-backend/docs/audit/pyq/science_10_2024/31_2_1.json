@@ -614,19 +614,19 @@
   {
    "question_number": "27",
    "part": "C",
-   "chapter": "Life Processes",
+   "chapter": "Chemical Reactions and Equations",
    "question_type": "short_answer",
    "marks": 3,
    "difficulty": "medium",
    "en": {
-    "text": "(a) Give reasons for the following :\n(i) Alveoli in lungs are richly supplied with blood capillaries.\n(ii) Respiratory pigment in the blood takes up oxygen and not carbon dioxide.\n(iii) During anaerobic respiration, a 3-carbon molecule is formed as an end product instead of CO2 in human beings.\nOR\n(b) (i) Name the movements that occur all along the gut in human digestive system. How do they help in digestion ?\n(ii) Where is bile juice stored in human body ? List two roles of bile juice.",
+    "text": "It is observed that Calcium on reaction with water floats on its surface. Explain why it happens. Also write a balanced chemical equation for the reaction that occurs. What happens when the aqueous solution of the product of this reaction reacts with Carbon dioxide gas ? Write a balanced chemical equation for the reaction.",
     "options": []
    },
    "hi": {
-    "text": "(a) निम्नलिखित के लिए कारण दीजिए :\n(i) फुफ्फुस में कृपिकाओं में रुधिर वाहिकाओं का विस्तीर्ण जाल होता है ।\n(ii) रुधिर में श्वसन वर्णक ऑक्सीजन लेता है, कार्बन डाइऑक्साइड नहीं ।\n(iii) मानव शरीर में अवायवीय श्वसन के समय अन्तिम उत्पाद के रूप में CO2 के स्थान पर 3-कार्बन अणु बनता है ।\nअथवा\n(b) (i) मानव पाचन तंत्र में आहार नली के हर भाग में होने वाली गति का नाम लिखिए । ये गतियाँ पाचन में किस प्रकार सहायता करती हैं ?\n(ii) मानव शरीर में पित्त रस कहाँ संचित होता है ? पित्त रस की दो भूमिकाओं की सूची बनाइए ।",
+    "text": "यह प्रेक्षण किया गया है कि कैल्सियम जल से अभिक्रिया करके उसके पृष्ठ पर तैरने लगता है। व्याख्या कीजिए ऐसा क्यों होता है। होने वाली अभिक्रिया का संतुलित रासायनिक समीकरण भी लिखिए। क्या होता है जब इस अभिक्रिया के उत्पाद के जलीय विलयन की कार्बन डाईऑक्साइड गैस से अभिक्रिया होती है ? अभिक्रिया का संतुलित रासायनिक समीकरण लिखिए।",
     "options": []
    },
-   "answer": "(a)(i) To facilitate efficient exchange of gases.\n(a)(ii) It has high affinity for oxygen.\n(a)(iii) Lack of oxygen does not oxidise glucose completely and forms a 3-Carbon molecule or lactic acid.\nOR\n(b)(i) Peristaltic movements\n(b)(i) Muscles contract rhythmically in order to push the food forward in a regulated manner to be digested properly.\n(b)(ii) Gall bladder\n(b)(ii) Emulsification of fats\n(b)(ii) Makes the acidic medium alkaline."
+   "answer": "Bubbles of hydrogen gas formed stick to the surface of calcium and make it lighter than water.\nCa(s) + 2H2O(l) → Ca(OH)2(aq) + H2(g)\nThe solution formed turns milky.\nCa(OH)2(aq) + CO2(g) → CaCO3(s) + H2O(l)"
   },
   {
    "question_number": "28",
@@ -646,21 +646,38 @@
    "answer": "Diagram- Refer Figure 3.12 page 52 NCERT with 2 Labellings : Electrodes and Electrolyte.\nWhen a current is passed through an aquous solution of CuSO4, the pure metal from the anode dissolves in the electrolyte (CuSO4 solution) and equivalent amount of pure copper from CuSO4 solution is deposited on the cathode."
   },
   {
-   "question_number": "29",
+   "question_number": "29(a)",
    "part": "C",
    "chapter": "Life Processes",
    "question_type": "short_answer",
    "marks": 3,
    "difficulty": "medium",
    "en": {
-    "text": "(a) Give reasons for the following :\n(i) Alveoli in lungs are richly supplied with blood capillaries.\n(ii) Respiratory pigment in the blood takes up oxygen and not carbon dioxide.\n(iii) During anaerobic respiration, a 3-carbon molecule is formed as an end product instead of CO2 in human beings.\nOR\n(b) (i) Name the movements that occur all along the gut in human digestive system. How do they help in digestion ?\n(ii) Where is bile juice stored in human body ? List two roles of bile juice.",
+    "text": "Give reasons for the following : (i) Alveoli in lungs are richly supplied with blood capillaries. (ii) Respiratory pigment in the blood takes up oxygen and not carbon dioxide. (iii) During anaerobic respiration, a 3-carbon molecule is formed as an end product instead of CO2 in human beings.",
     "options": []
    },
    "hi": {
-    "text": "(a) निम्नलिखित के लिए कारण दीजिए :\n(i) फुफ्फुस में कृपिकाओं में रुधिर वाहिकाओं का विस्तीर्ण जाल होता है ।\n(ii) रुधिर में श्वसन वर्णक ऑक्सीजन लेता है, कार्बन डाइऑक्साइड नहीं ।\n(iii) मानव शरीर में अवायवीय श्वसन के समय अन्तिम उत्पाद के रूप में CO2 के स्थान पर 3-कार्बन अणु बनता है ।\nअथवा\n(b) (i) मानव पाचन तंत्र में आहार नली के हर भाग में होने वाली गति का नाम लिखिए । ये गतियाँ पाचन में किस प्रकार सहायता करती हैं ?\n(ii) मानव शरीर में पित्त रस कहाँ संचित होता है ? पित्त रस की दो भूमिकाओं की सूची बनाइए ।",
+    "text": "निम्नलिखित के लिए कारण दीजिए : (i) फुफ्फुस में कृपिकाओं में रुधिर वाहिकाओं का विस्तीर्ण जाल होता है । (ii) रुधिर में श्वसन वर्णक ऑक्सीजन लेता है, कार्बन डाइऑक्साइड नहीं । (iii) मानव शरीर में अवायवीय श्वसन के समय अन्तिम उत्पाद के रूप में CO2 के स्थान पर 3-कार्बन अणु बनता है ।",
     "options": []
    },
-   "answer": "(a)(i) To facilitate efficient exchange of gases.\n(a)(ii) It has high affinity for oxygen.\n(a)(iii) Lack of oxygen does not oxidise glucose completely and forms a 3-Carbon molecule or lactic acid.\nOR\n(b)(i) Peristaltic movements\n(b)(i) Muscles contract rhythmically in order to push the food forward in a regulated manner to be digested properly.\n(b)(ii) Gall bladder\n(b)(ii) Emulsification of fats\n(b)(ii) Makes the acidic medium alkaline."
+   "answer": "To facilitate efficient exchange of gases. It has high affinity for oxygen. Lack of oxygen does not oxidise glucose completely and forms a 3-Carbon molecule or lactic acid."
+  },
+  {
+   "question_number": "29(b)",
+   "part": "C",
+   "chapter": "Life Processes",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "(i) Name the movements that occur all along the gut in human digestive system. How do they help in digestion ? (ii) Where is bile juice stored in human body ? List two roles of bile juice.",
+    "options": []
+   },
+   "hi": {
+    "text": "(i) मानव पाचन तंत्र में आहार नली के हर भाग में होने वाली गति का नाम लिखिए । ये गतियाँ पाचन में किस प्रकार सहायता करती हैं ? (ii) मानव शरीर में पित्त रस कहाँ संचित होता है ? पित्त रस की दो भूमिकाओं की सूची बनाइए ।",
+    "options": []
+   },
+   "answer": "Peristaltic movements. Muscles contract rhythmically in order to push the food forward in a regulated manner to be digested properly. Gall bladder. Two roles: Emulsification of fats, Makes the acidic medium alkaline."
   },
   {
    "question_number": "30",
@@ -869,6 +886,17 @@
  ],
  "marking_scheme": "science(x)english set 2.pdf",
  "scheme_key_changes": [],
+ "text_fixes": [
+  {
+   "number": "14",
+   "what": "unit Gamma misread from the scan, replaced by Omega",
+   "count": 11
+  },
+  {
+   "number": "27,29",
+   "what": "model repeated Q29(a) text under Q27 and did not split Q29: both re-read alone"
+  }
+ ],
  "omitted": [
   {
    "number": "25",
@@ -884,13 +912,6 @@
    "number": "15",
    "marks": 1,
    "why": "figure (I-V graph)"
-  }
- ],
- "text_fixes": [
-  {
-   "number": "14",
-   "what": "unit Gamma misread from the scan, replaced by Omega",
-   "count": 11
   }
  ]
 }

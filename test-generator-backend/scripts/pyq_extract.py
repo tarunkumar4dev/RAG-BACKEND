@@ -880,7 +880,7 @@ def main() -> None:
             **({"marking_scheme": scheme_pdf.name, "scheme_key_changes": key_changes} if scheme_pdf else {}),
         }, ensure_ascii=False, indent=1), encoding="utf-8")
         partial.unlink()
-        print(f"{code}: {len(questions)} questions → {out.relative_to(ROOT)}")
+        print(f"{code}: {len(questions)} questions → {out.relative_to(ROOT) if ROOT in out.parents else out}")
     print(f"Gemini requests this run: {USAGE['calls']} ({USAGE['failed']} not answered), tokens in/out "
           f"{USAGE['input_tokens']}/{USAGE['output_tokens']}, by model {USAGE['by_model']}")
 

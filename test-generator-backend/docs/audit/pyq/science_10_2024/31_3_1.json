@@ -741,23 +741,6 @@
    "answer": "It prevents damage to the appliances and the electrical circuit from overloading and short circuiting.\nP = V I\nI = 13.63 A\n13.63 A > Rating of fuse 5 A, therefore fuse wire will melt and break the circuit."
   },
   {
-   "question_number": "33",
-   "part": "C",
-   "chapter": "Electricity",
-   "question_type": "short_answer",
-   "marks": 3,
-   "difficulty": "medium",
-   "en": {
-    "text": "(a) State Ohm's law. Write formula for the equivalent resistance R_p of the parallel combination of three resistors of values R_1, R_2 and R_3.\n(b) Find the resistance of the following network of resistors :\n[Diagram omitted]",
-    "options": []
-   },
-   "hi": {
-    "text": "(a) ओम का नियम लिखिए। तीन प्रतिरोधकों, जिनके प्रतिरोध R_1, R_2 और R_3 हैं, के पार्श्व संयोजन के तुल्य प्रतिरोध R_p के लिए सूत्र लिखिए।\n(b) प्रतिरोधकों के नीचे दिए गए नेटवर्क का कुल प्रतिरोध ज्ञात कीजिए :\n[Diagram omitted]",
-    "options": []
-   },
-   "answer": "Ohm's Law − The potential difference, V, across the ends of a given metallic wire in an electric circuit is directly proportional to the current flowing through it, provided its temperature remains the same.\n1 / R_p = 1 / R_1 + 1 / R_2 + 1 / R_3\n3R / 2"
-  },
-  {
    "question_number": "34",
    "part": "D",
    "chapter": "Acids, Bases and Salts",
@@ -860,6 +843,11 @@
    "number": "4",
    "marks": 1,
    "why": "figure (structures A-D)"
+  },
+  {
+   "number": "33",
+   "marks": 3,
+   "why": "figure (network of resistors)"
   }
  ]
 }

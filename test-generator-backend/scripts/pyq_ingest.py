@@ -54,6 +54,8 @@ FIGURE_WORDS = re.compile(
     r"the (circuit|diagram|figure|graph) (given|shown)|\b[IV]-[IV] graph|following organism\s*:?\s*$|combinations? of resistors|"
     r"\bstructure [A-D]\b", re.I | re.M)
 
+PLACEHOLDER = re.compile(r"\[\s*(?:diagram|figure|image|picture|graph|circuit|table|map)[^\]]*\]|omitted|not shown", re.I)
+
 # ── text helpers (the same normalisation as qbank_cleanup._n) ──────────────────────────────────────────────────────
 _NORM = re.compile(r"[^0-9a-zऀ-ॿ]+")
 _OPS = re.compile(r"[+\-−–×÷=<>≤≥±/^→⇌%]")
@@ -208,9 +210,21 @@ def check_paper(paper: dict, total_marks: int) -> list:
         problems.append(f"{code}: marks add up to {m['total']} ({m['counted']} + {m['omitted']} omitted), "
                         f"the paper has {total_marks}")
     omitted_numbers = {re.match(r"\d+", str(o["number"])).group(0) for o in paper.get("omitted", [])}
+    # one printed question under two numbers = the model repeated one and lost the other (the loader would merge them)
+    seen = {}
+    for q in paper["questions"]:
+        key = _n((q.get("en") or {}).get("text"))
+        base = re.match(r"\d+", str(q["question_number"])).group(0)
+        if key in seen and seen[key] != base:
+            problems.append(f"{code} Q{seen[key]} and Q{q['question_number']} have the same English text")
+        seen.setdefault(key, base)
     for q in paper["questions"]:
         n = q["question_number"]
         en, hi = q.get("en") or {}, q.get("hi") or {}
+        for field, value in (("English", en.get("text")), ("Hindi", hi.get("text")), ("answer", q.get("answer"))):
+            if PLACEHOLDER.search(value or ""):
+                problems.append(f"{code} Q{n}: the {field} text has a placeholder for something the model could not "
+                                f"read ({PLACEHOLDER.search(value).group(0)[:30]!r}): the question needs its figure")
         if len(option_list(en.get("options"))) != len(option_list(hi.get("options"))):
             problems.append(f"{code} Q{n}: English has {len(option_list(en.get('options')))} options, Hindi "
                             f"{len(option_list(hi.get('options')))}")
@@ -225,6 +239,21 @@ def check_paper(paper: dict, total_marks: int) -> list:
             problems.append(f"{code} Q{n}: refers to a figure that is not in the text — answerable without it? "
                             f"If not, remove it and list it under 'omitted'")
     return problems
+
+
+def number_warnings(paper: dict) -> list:
+    """Questions whose English and Hindi text carry other numbers: a hint (not an error: Hindi spells numbers as
+    words, and drops the 2 of H2O) that one language was mis-read or repeated from another question."""
+    out = []
+    for q in paper["questions"]:
+        if q.get("question_type") == "case_study":
+            continue
+        en, hi = q.get("en") or {}, q.get("hi") or {}
+        a = sorted(re.findall(r"\d+(?:\.\d+)?", (en.get("text") or "") + " ".join(option_list(en.get("options")))))
+        b = sorted(re.findall(r"\d+(?:\.\d+)?", (hi.get("text") or "") + " ".join(option_list(hi.get("options")))))
+        if a != b:
+            out.append(f"{paper['paper']} Q{q['question_number']}: English numbers {' '.join(a)[:50]} | Hindi {' '.join(b)[:50]}")
+    return out
 
 
 def check_rows(rows: list) -> list:

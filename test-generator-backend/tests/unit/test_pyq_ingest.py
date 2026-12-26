@@ -54,6 +54,7 @@ def test_scheme_keys_are_read_from_section_a_only_and_lower_case_letters_count()
 
 
 def test_the_official_key_replaces_a_wrong_model_letter_and_writes_the_clean_answer():
+    pytest.importorskip("httpx")  # pyq_extract imports httpx (the audit venv has none)
     import pyq_extract
     qs = [{"question_number": "1", "question_type": "mcq", "answer": "B: wrong", "en": {"options": ["a", "b", "c", "d"]}},
           {"question_number": "2", "question_type": "mcq", "answer": "D: (D) /x", "en": {"options": ["a", "b", "c", "dd"]}},
@@ -77,6 +78,7 @@ CHEMISTRY_12_DB = {"Alcohols, Phenols and Ethers", "Aldehydes, Ketones and Carbo
 
 
 def test_the_chapter_lists_are_exactly_the_names_stored_in_the_bank():
+    pytest.importorskip("httpx")  # pyq_extract imports httpx (the audit venv has none)
     import pyq_extract
     assert set(pyq_extract.CHAPTERS[("science", "10")]) == SCIENCE_10_DB            # read from ncert_questions, 26 Dec 2026
     assert set(pyq_extract.CHAPTERS[("chemistry", "12")]) == CHEMISTRY_12_DB
@@ -92,6 +94,7 @@ def test_a_hand_edited_chapter_name_maps_to_the_stored_name_or_to_none():
 
 
 def test_chemistry_layout_covers_questions_1_to_33_once_and_the_scheme_note_goes_last():
+    pytest.importorskip("httpx")  # pyq_extract imports httpx (the audit venv has none)
     import pyq_extract
     paper = pyq_extract.PAPERS[("chemistry", "12")]
     numbers = [n for a, b in paper["ranges"] for n in range(a, b + 1)]
@@ -106,7 +109,8 @@ def test_chemistry_layout_covers_questions_1_to_33_once_and_the_scheme_note_goes
 
 # ── batch checks ─────────────────────────────────────────────────────────────────────────────────────────────────
 
-def _q(n, marks=1, kind="mcq", answer="B: two", opts=("one", "two", "three", "four"), text="What is X ?"):
+def _q(n, marks=1, kind="mcq", answer="B: two", opts=("one", "two", "three", "four"), text=None):
+    text = text or f"What is the value of item {n} in the table ?"
     hi_opts = list(opts)
     return {"question_number": n, "part": "A", "chapter": "Electricity", "question_type": kind, "marks": marks,
             "difficulty": "easy", "answer": answer,
@@ -141,6 +145,18 @@ def test_a_question_that_points_at_a_figure_is_flagged_unless_it_is_listed_as_om
     plain = _q("5", text="Two wires are connected one by one in a circuit. Which offers more resistance ?")
     assert pyq_ingest.check_paper(_paper([plain]), 1) == []                           # "in a circuit" is not a figure
     assert pyq_ingest.FIGURE_WORDS.search("Study the I-V graph for three resistors")
+
+
+def test_one_printed_question_under_two_numbers_is_reported_but_two_choices_of_one_number_are_not():
+    repeated = _paper([_q("27", 3, "short_answer", "x", (), text="Give reasons for the following"),
+                       _q("29", 3, "short_answer", "x", (), text="Give reasons for the following")])
+    assert any("Q27 and Q29 have the same English text" in p for p in pyq_ingest.check_paper(repeated, 6))
+    choices = _paper([_q("29(a)", 3, "short_answer", "x", (), text="Same stem"),
+                      _q("29(b)", 3, "short_answer", "x", (), text="Same stem")])
+    assert pyq_ingest.check_paper(choices, 3) == []
+    hindi_other = _q("4", text="Find 12 and 15")
+    hindi_other["hi"]["text"] = "ज्ञात कीजिए 12 और 51"
+    assert len(pyq_ingest.number_warnings(_paper([hindi_other]))) == 1               # a hint, never an error
 
 
 def test_every_pair_must_have_exactly_one_english_and_one_hindi_row():
@@ -216,6 +232,7 @@ def test_the_same_question_of_another_year_is_new_and_counted_as_a_repeat(fuzz):
 
 
 def test_a_hidden_old_row_is_not_a_reason_to_skip_a_new_one(fuzz):
+    pytest.importorskip("httpx")  # pyq_extract imports httpx (the audit venv has none)
     import pyq_extract  # noqa: F401  (pyq_load imports it: needs httpx)
     text = "Why is the cloud of the white light scattered by fine dust mainly blue in colour"
     hidden = _row(text, pair="pyq-old", rid=9, quality_status="duplicate", language="en")
@@ -317,6 +334,7 @@ def test_hide_sets_junk_on_the_batch_only_and_unhide_restores_it(monkeypatch, tm
 
 
 def test_the_usage_row_is_written_only_for_the_pyq_extractor(monkeypatch):
+    pytest.importorskip("httpx")  # pyq_extract imports httpx (the audit venv has none)
     import pyq_extract
     posts = []
     monkeypatch.setattr(pyq_extract.httpx, "post", lambda *a, **k: posts.append(k["json"]))
