@@ -22,7 +22,8 @@ FlagCode = Literal["MISLABELED", "DUPLICATE_LABEL", "BOTH_CHOICES_ATTEMPTED", "N
                    "STUDENT_MISMATCH", "TEACHER_EDITED", "STALE_RUBRIC",
                    "TOTAL_CLAMPED", "Q_CLAMPED",       # caps.py: total/question capped to the paper/question max
                    "ANSWER_KEY_MISMATCH",               # verify.py: the moderator's own working disagrees with the key
-                   "INCOMPLETE_READ"]                   # read_guard.py: answers not located on the pages
+                   "INCOMPLETE_READ",                   # read_guard.py: answers not located on the pages
+                   "MAP_DIAGRAM_REVIEW"]                # map_detect.py: a drawn answer, for the teacher
 
 Status = Literal["correct", "partial", "wrong", "not_attempted", "needs_review", "not_evaluated_choice"]
 
