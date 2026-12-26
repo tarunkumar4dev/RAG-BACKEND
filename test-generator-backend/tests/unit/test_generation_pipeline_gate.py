@@ -232,11 +232,27 @@ def test_schema_reaches_call_gemini_from_the_accountancy_paper(llm):
     assert any("is_or" in s["properties"]["questions"]["items"]["properties"] for s in llm.schemas)
 
 
-def test_a_call_function_without_response_schema_is_still_called(monkeypatch):
-    """Test doubles written before the schema existed take (client, prompt, model) only."""
+def test_a_call_function_that_cannot_take_the_schema_fails_loudly(monkeypatch):
+    """No silent fallback: a stand-in written before the schema existed (client, prompt, model) raises at once and is
+    not called a second time without the schema. Only the explicit GENERATION_SCHEMA=off sends the old call."""
     seen = []
     monkeypatch.setattr(g, "_call_gemini", lambda c, p, m: seen.append(p) or _raw())
+    with pytest.raises(TypeError, match="response_schema"):
+        g._generate_call(None, "prompt", "m", {"type": "OBJECT"})
+    assert seen == []
+    monkeypatch.setattr(settings, "GENERATION_SCHEMA", "off")
     assert g._generate_call(None, "prompt", "m", {"type": "OBJECT"}) == _raw() and seen == ["prompt"]
+
+
+def test_a_parser_that_cannot_take_the_passages_fails_loudly(monkeypatch):
+    """The same for the gate's source passages: a stand-in _parse_batch without context_chunks raises and is not called
+    again without them (that call would check the questions without the chapter's own text)."""
+    seen = []
+    monkeypatch.setattr(g, "_parse_batch", lambda raw, chapter, request, section_key=None: seen.append(raw) or [])
+    row = _row()
+    with pytest.raises(TypeError, match="context_chunks"):
+        g._parse_with_gate(_raw(), row, _request(row), None, CHUNKS)
+    assert seen == []
 
 
 def test_a_type_error_inside_the_call_is_not_swallowed(monkeypatch):
