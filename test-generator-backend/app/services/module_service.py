@@ -70,11 +70,16 @@ def _gemini_api_key() -> str:
     return k
 
 
-def _call_gemini_with_fallback(contents, config=None, model=None):
-    """ONE Gemini generate_content call (the name is kept for callers). No key rotation, no retry."""
+def _call_gemini_with_fallback(contents, config=None, model=None, feature=None, user_id=None):
+    """ONE Gemini generate_content call (the name is kept for callers). No key rotation, no retry.
+    feature (module_process / module_test): the call's tokens go to the cost dashboard (app/core/usage_sink)."""
     genai = get_genai()
     client = genai.Client(api_key=_gemini_api_key())
-    return client.models.generate_content(model=model or GEMINI_MODEL, contents=contents, config=config)
+    response = client.models.generate_content(model=model or GEMINI_MODEL, contents=contents, config=config)
+    if feature:
+        from app.core import usage_sink
+        usage_sink.emit_response(feature, model or GEMINI_MODEL, response, user_id=user_id)
+    return response
 
 
 # ═══════════════════════════════════════════════════════════
@@ -163,7 +168,7 @@ class ModuleService:
                 # Scanned PDF? Use Gemini to read it
                 if is_scanned and file_type == "pdf":
                     logger.info(f"Scanned PDF detected for {module_id}, using Gemini OCR")
-                    full_text = ModuleService._extract_with_gemini(file_bytes)
+                    full_text = ModuleService._extract_with_gemini(file_bytes, teacher_id)
 
                 if not full_text or len(full_text.strip()) < 50:
                     raise Exception("PDF se text extract nahi ho paya. File empty ya corrupt ho sakti hai.")
@@ -187,7 +192,7 @@ class ModuleService:
                         logger.warning(f"Image extraction failed: {img_err}")
 
                 ModuleService._update_status(conn, module_id, "summarizing")
-                summary = ModuleService._generate_summary(full_text, subject, class_level, page_count)
+                summary = ModuleService._generate_summary(full_text, subject, class_level, page_count, teacher_id)
 
                 title = summary.get("title", "Untitled Module")
                 summary_json = json.dumps(summary, ensure_ascii=False)
@@ -267,7 +272,7 @@ class ModuleService:
         return full_text, page_count, False
 
     @staticmethod
-    def _extract_with_gemini(file_bytes):
+    def _extract_with_gemini(file_bytes, teacher_id=None):
         """Use Gemini to OCR a scanned PDF: one upload, one call (no key rotation)."""
         genai = get_genai()
         client = genai.Client(api_key=_gemini_api_key())
@@ -287,6 +292,8 @@ class ModuleService:
                 ],
                 config={"temperature": 0.1, "max_output_tokens": 65000},
             )
+            from app.core import usage_sink
+            usage_sink.emit_response("module_process", GEMINI_MODEL, response, user_id=teacher_id)
             return response.text
         finally:
             import os as _os
@@ -339,7 +346,7 @@ class ModuleService:
 
 
     @staticmethod
-    def _generate_summary(full_text, subject, class_level, page_count):
+    def _generate_summary(full_text, subject, class_level, page_count, teacher_id=None):
         """Generate comprehensive, detailed module summary using Gemini with key fallback."""
         text_for_prompt = full_text[:800000]
 
@@ -454,6 +461,7 @@ CRITICAL RULES:
         response = _call_gemini_with_fallback(
             contents=prompt,
             config={"temperature": 0.2, "max_output_tokens": 65000, "response_mime_type": "application/json"},
+            feature="module_process", user_id=teacher_id,
         )
 
 
@@ -781,6 +789,7 @@ Output ONLY valid JSON."""
             response = _call_gemini_with_fallback(
                 contents=prompt,
                 config={"temperature": 0.4, "max_output_tokens": 16000, "response_mime_type": "application/json"},
+                feature="module_test", user_id=teacher_id,
             )
 
 

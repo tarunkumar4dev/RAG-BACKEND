@@ -232,6 +232,7 @@ async def create_quiz(payload: CreateQuizRequest, request: Request):
                 count=payload.question_count,
                 difficulty=payload.difficulty,
                 focus=payload.focus,
+                user_id=teacher_id,
             )
         except QuestionGenerationError as e:
             raise HTTPException(status_code=500, detail={"code": e.code, "message": e.message})

@@ -22,7 +22,7 @@ import json
 import logging
 import os
 import re
-from typing import Literal
+from typing import Literal, Optional
 
 # Lazy import — only loaded when video flow runs
 # Manual flow doesn't need Gemini
@@ -230,6 +230,7 @@ def generate_questions_from_transcript(
     count: int = 20,
     difficulty: Literal["easy", "medium", "hard", "mixed"] = "mixed",
     focus: Literal["conceptual", "factual", "mixed"] = "mixed",
+    user_id: Optional[str] = None,
 ) -> list[dict]:
     """
     Generate MCQ questions from a video transcript.
@@ -269,6 +270,8 @@ def generate_questions_from_transcript(
         )
         response = model.generate_content(prompt)
         raw_text = response.text
+        from app.core import usage_sink
+        usage_sink.emit_response("community_quiz", MODEL_NAME, response, user_id=user_id)
 
     except Exception as e:
         logger.exception("Gemini API call failed")
