@@ -133,7 +133,7 @@ def patched_env(monkeypatch):
     monkeypatch.setattr(tg_ep, "log_usage", lambda *_a, **_k: None)
     monkeypatch.setattr(tg_ep, "_start_tests_row", lambda *_a, **_k: False)
 
-    def _fake_call_gemini(_client, prompt, _model):
+    def _fake_call_gemini(_client, prompt, _model, response_schema=None):
         captured_prompts.append(prompt)
         # Extract the exact chapter and count requested inside the prompt
         import re
