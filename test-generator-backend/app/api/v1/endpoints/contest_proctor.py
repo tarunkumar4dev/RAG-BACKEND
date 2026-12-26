@@ -126,9 +126,10 @@ async def post_proctor_events(contest_id: str, attempt_id: str, request: Request
 
 @router.get("/{contest_id}/proctor", response_model=ProctorSummaryResponse)
 async def get_proctor_summary(contest_id: str, since: Optional[str] = Query(default=None),
+                              counts: bool = Query(default=True),
                               teacher_id: str = Depends(get_required_user_id)):
     try:
-        result = await run_in_threadpool(svc.proctor_summary, contest_id, teacher_id, since)
+        result = await run_in_threadpool(svc.proctor_summary, contest_id, teacher_id, since, counts)
     except contest_service.NotTeacher:
         raise HTTPException(status_code=403, detail=NOT_TEACHER)
     except ValueError:

@@ -233,7 +233,7 @@ async def broadcast_alerts(contest_id: str, attempt_id: str, student_name: str, 
 
 # ── teacher summary ──────────────────────────────────────────
 
-AGG_TTL_S = 3.0       # several teacher tabs polling share one scan
+AGG_TTL_S = 15.0      # the per-attempt counts (one RPC answer is ~730 KB at 3,000 students): shared by every tab for 15 s
 EVENTS_TTL_S = 2.0    # ... and one read of the newest events per (contest, since)
 EVENTS_CACHE_MAX = 512
 MISSING_RETRY_S = 60  # after "contest_proctor_counts is missing", look again after this
@@ -254,21 +254,51 @@ def _fetch_all(build: Callable[[int, int], object]) -> list:
     return out
 
 
-def _counts_from_rpc(db, contest_id: str) -> Optional[list]:
-    """Rows (attempt_id, type, n, last_at) from the contest_proctor_counts SQL aggregate (one small query instead of
-    reading the whole event log), or None while the function is missing (migration 71 without it): then the caller
-    scans the log as before, and the RPC is not asked again for MISSING_RETRY_S."""
+RPC_ROW_CAP = 1000        # PostgREST returns at most this many rows of a set-returning function, silently
+
+
+def _counts_from_rpc(db, contest_id: str) -> Optional[Dict[str, tuple]]:
+    """{attempt_id: ({type: n}, last_at)} from the contest_proctor_counts SQL aggregate (one small query instead of
+    reading the whole event log), or None when it cannot be used: the function is missing (migration 71 without it; not
+    asked again for MISSING_RETRY_S) or it is the old table-returning version whose answer hit PostgREST's row cap.
+    Then the caller scans the log as before.
+
+    Current shape: ONE jsonb value {"<attempt_id>": {"counts": {"<type>": n}, "last_at": "<timestamptz>"}} ({} for an
+    empty contest), so no row cap applies. The first version returned rows (attempt_id, type, n, last_at): still read,
+    but 3,000 students x 8 types is 24,000 rows and a capped answer would silently lose counts, so a full page of rows
+    is not trusted."""
     global _counts_rpc_missing_until
     if time.monotonic() < _counts_rpc_missing_until:
         return None
     try:
-        return db.rpc("contest_proctor_counts", {"p_contest_id": contest_id}).execute().data or []
+        data = db.rpc("contest_proctor_counts", {"p_contest_id": contest_id}).execute().data
     except Exception as e:
         if not contest_service._is_missing_function(e):
             raise
         _counts_rpc_missing_until = time.monotonic() + MISSING_RETRY_S
         logger.warning("contest_proctor_counts is missing: scanning the event log for the teacher panel")
         return None
+    if isinstance(data, list) and len(data) == 1 and isinstance(data[0], dict) and "contest_proctor_counts" in data[0]:
+        data = data[0]["contest_proctor_counts"]                    # a client that wraps a scalar result in a row
+    if data is None:
+        return {}
+    if isinstance(data, dict):
+        return {str(aid): (dict((v or {}).get("counts") or {}), (v or {}).get("last_at")) for aid, v in data.items()}
+    if isinstance(data, list):                                        # the old table shape
+        if len(data) >= RPC_ROW_CAP:
+            logger.warning("contest_proctor_counts returned %d rows (PostgREST's cap): scanning the event log instead",
+                           len(data))
+            return None
+        counts_by: Dict[str, dict] = {}
+        last_by: Dict[str, Optional[datetime]] = {}
+        for c in data:
+            aid = str(c.get("attempt_id"))
+            counts_by.setdefault(aid, {})[c["type"]] = int(c.get("n") or 0)
+            at = _at_key(c.get("last_at"))
+            if at is not None and (last_by.get(aid) is None or at > last_by[aid]):
+                last_by[aid] = at
+        return {aid: (counts, last_by.get(aid) and iso_z(last_by[aid])) for aid, counts in counts_by.items()}
+    return None
 
 
 def _aggregate(db, contest_id: str) -> list:
@@ -280,13 +310,13 @@ def _aggregate(db, contest_id: str) -> list:
     } for a in attempts}
     counted = _counts_from_rpc(db, contest_id)
     if counted is not None:
-        for c in counted:
-            row = by_id.get(str(c.get("attempt_id")))
+        for aid, (counts, last_at) in counted.items():
+            row = by_id.get(aid)
             if row is None:
                 continue
-            row["counts"][c["type"]] = int(c.get("n") or 0)
-            at = _at_key(c.get("last_at"))
-            if at is not None and (row["last_event_at"] is None or at > row["last_event_at"][0]):
+            row["counts"] = {t: int(n or 0) for t, n in counts.items()}
+            at = _at_key(last_at)
+            if at is not None:
                 row["last_event_at"] = (at, iso_z(at))
         out = list(by_id.values())
         for row in out:
@@ -346,10 +376,29 @@ def _summary_lock(contest_id: str) -> threading.Lock:
     return _summary_locks.setdefault(contest_id, threading.Lock())
 
 
-def proctor_summary(contest_id: str, user_id: Optional[str], since: Optional[str] = None) -> Optional[dict]:
+_names_cache: Dict[str, Dict[str, Optional[str]]] = {}      # contest_id -> {attempt_id: student_name}
+
+
+def _names_for(db, contest_id: str, attempt_ids: list) -> Dict[str, Optional[str]]:
+    """Student names of the attempts named by the events, for a poll that skips the counts: from what the last full
+    snapshot saw, plus ONE small read (<= EVENT_LIMIT ids) for attempts it did not know."""
+    names = _names_cache.setdefault(contest_id, {})
+    missing = [a for a in dict.fromkeys(attempt_ids) if a not in names]
+    if missing:
+        rows = db.table("contest_attempts").select("id,student_name").in_("id", missing).execute().data or []
+        for r in rows:
+            names[str(r["id"])] = r.get("student_name")
+        if len(_names_cache) > EVENTS_CACHE_MAX:
+            _names_cache.pop(next(iter(_names_cache)), None)
+    return names
+
+
+def proctor_summary(contest_id: str, user_id: Optional[str], since: Optional[str] = None,
+                    counts: bool = True) -> Optional[dict]:
     """Teacher view: per-attempt proctor counts plus the newest events (<= EVENT_LIMIT, oldest first) after `since`.
     None = contest not found; contest_service.NotTeacher = caller is not the contest's teacher; ValueError = bad since.
-    Per-attempt counts and last_event_at cover the whole contest, not just `since`."""
+    Per-attempt counts and last_event_at cover the whole contest, not just `since`. counts=False (the panel's 3-second
+    poll) skips the counts and the RPC entirely: attempts is [] and counts_included false."""
     since_dt = parse_at(since) if since else None
     db = get_supabase_admin()
     contest = contest_service.contest_by_id(contest_id, db)      # cached a few seconds: every poll used to read it again
@@ -359,18 +408,22 @@ def proctor_summary(contest_id: str, user_id: Optional[str], since: Optional[str
         raise contest_service.NotTeacher()
     with _summary_lock(contest_id):
         now = _agg_clock()
-        cached = _agg_cache.get(contest_id)
-        if cached and cached[0] > now:
-            attempts = cached[1]
-        else:
-            attempts = _aggregate(db, contest_id)
-            for k in [k for k, v in _agg_cache.items() if v[0] <= now]:
-                _agg_cache.pop(k, None)
-            if AGG_TTL_S > 0:
-                _agg_cache[contest_id] = (now + AGG_TTL_S, attempts)
+        attempts: list = []
+        if counts:
+            cached = _agg_cache.get(contest_id)
+            if cached and cached[0] > now:
+                attempts = cached[1]
+            else:
+                attempts = _aggregate(db, contest_id)
+                for k in [k for k, v in _agg_cache.items() if v[0] <= now]:
+                    _agg_cache.pop(k, None)
+                if AGG_TTL_S > 0:
+                    _agg_cache[contest_id] = (now + AGG_TTL_S, attempts)
+                _names_cache[contest_id] = {a["attempt_id"]: a["student_name"] for a in attempts}
         window = _newest_events(db, contest_id, now)
-    latest = [e for at, e in window if since_dt is None or (at is not None and at > since_dt)]
-    names = {a["attempt_id"]: a["student_name"] for a in attempts}
+        latest = [e for at, e in window if since_dt is None or (at is not None and at > since_dt)]
+        names = ({a["attempt_id"]: a["student_name"] for a in attempts} if counts
+                 else _names_for(db, contest_id, [str(e["attempt_id"]) for e in latest]))
     events = [{"attempt_id": str(e["attempt_id"]), "student_name": names.get(str(e["attempt_id"])), "type": e["type"],
                "at": e["at"], "detail": e.get("detail")} for e in reversed(latest)]
-    return {"contest_id": contest_id, "attempts": attempts, "events": events}
+    return {"contest_id": contest_id, "attempts": attempts, "events": events, "counts_included": counts}

@@ -182,6 +182,7 @@ class FakeDB:
         self.rejected_writes = 0
         self.mode_cols_missing = False      # migration 71 not applied: columns absent
         self.rpc_delay = 0.0
+        self.counts_shape = "jsonb"          # "jsonb" (current) | "table" (first version, capped at 1000 rows)
         self.counts_missing = False         # contest_proctor_counts absent
         self.v2_missing = False             # contest_save_progress_v2 absent
         self.bump_missing = False
@@ -244,7 +245,15 @@ class FakeDB:
                         k = (e["attempt_id"], e["type"])
                         n, last = agg.get(k, (0, None))
                         agg[k] = (n + 1, max(last, e["at"]) if last else e["at"])
-                return [{"attempt_id": a, "type": t, "n": n, "last_at": last} for (a, t), (n, last) in agg.items()]
+                if db.counts_shape == "table":          # the first version: rows, which PostgREST cuts at 1000
+                    rows = [{"attempt_id": a, "type": t, "n": n, "last_at": last} for (a, t), (n, last) in agg.items()]
+                    return rows[:1000]
+                out = {}                                # the current one: ONE jsonb value
+                for (a, t), (n, last) in agg.items():
+                    entry = out.setdefault(a, {"counts": {}, "last_at": last})
+                    entry["counts"][t] = n
+                    entry["last_at"] = max(entry["last_at"], last)
+                return out
             if name == "contest_save_progress_v2" and db.v2_missing:
                 raise _err("PGRST202", "Could not find the function public.contest_save_progress_v2 in the schema cache")
             assert name in ("contest_save_progress", "contest_save_progress_v2"), name
@@ -1168,7 +1177,7 @@ def test_proctor_response_shapes_are_exactly_these(env):
     p = env.client.get(f"/api/v1/contests/{env.db.contest()['id']}/proctor")
     assert p.status_code == 200
     assert p.json() == {
-        "contest_id": env.db.contest()["id"],
+        "contest_id": env.db.contest()["id"], "counts_included": True,
         "attempts": [{"attempt_id": a["attempt_id"], "student_name": "Asha", "status": "in_progress",
                       "warning_count": 0, "device_switches": 0, "last_event_at": "2026-12-01T11:01:40.000Z",
                       "counts": {"tab_hidden": 1, "face_back": 1}}],
@@ -1608,7 +1617,6 @@ def test_cache_misses_that_arrive_together_make_one_read_not_one_per_tab(env):
 def test_start_microbenchmark_the_shuffle_view_is_exact_and_cheaper_than_order_for(env):
     """order_for re-ran its option-reference regexes for every question on every /start. The cached view keeps the same
     answer (pinned here for 200 attempts, with questions that must NOT be shuffled) and does less work."""
-    import time
     from app.services import contest_shuffle
     questions = []
     for i in range(60):
@@ -1630,13 +1638,118 @@ def test_start_microbenchmark_the_shuffle_view_is_exact_and_cheaper_than_order_f
             contest_shuffle.order_for(env.db.contest()["id"], attempt, stored, False, True)
         assert cs._order(env.db.contest()["id"], attempt, stored, True, False) == \
             contest_shuffle.order_for(env.db.contest()["id"], attempt, stored, True, False)
-    def best_of_three(fn):
-        runs = []
-        for _ in range(3):
-            t = time.perf_counter()
-            for n in range(100):
-                fn(env.db.contest()["id"], f"b{n}", stored, True, True)
-            runs.append(time.perf_counter() - t)
-        return min(runs)
-    plain, cached = best_of_three(contest_shuffle.order_for), best_of_three(cs._order)
-    assert cached < plain * 0.75, (plain, cached)           # measured about 0.5 (3.6 ms -> 1.8 ms per attempt, 60 questions)
+    seen = []                                       # how much text the "do the options refer to each other?" regexes read
+    real = contest_shuffle.options_refer_to_each_other
+
+    def counting(q):
+        seen.append(len(str(q.get("question_text") or "")) + sum(
+            len(str(o.get("text") if isinstance(o, dict) else o)) for o in q.get("options") or []))
+        return real(q)
+    env.monkeypatch.setattr(contest_shuffle, "options_refer_to_each_other", counting)
+    for n in range(10):
+        contest_shuffle.order_for(env.db.contest()["id"], f"b{n}", stored, True, True)
+    plain_chars = sum(seen)
+    seen.clear()
+    for n in range(10):
+        cs._order(env.db.contest()["id"], f"b{n}", stored, True, True)
+    assert plain_chars > 10 * 60 * 40                                    # full question and option texts, every attempt
+    assert sum(seen) <= 10 * 60 * 4                                      # the view: one letter per option, no stem
+    # measured separately: 3.6 ms -> 1.8 ms per attempt for 60 questions of 4 options
+
+
+# ── contest_proctor_counts at 3,000 students: one jsonb value, not 24,000 capped rows ───────────────────
+
+ALL_TYPES = sorted(contest_proctor.CLIENT_TYPES)[:8]
+
+
+def _big_panel(env, shape):
+    make_contest_mode(env)
+    cid = env.db.contest()["id"]
+    env.db.counts_shape = shape
+    attempts = env.db.tables["contest_attempts"]
+    events = env.db.tables["contest_proctor_events"]
+    for i in range(3000):
+        aid = f"a{i:07d}-0000-4000-8000-000000000000"
+        attempts.append({"id": aid, "contest_id": cid, "student_name": f"S{i}", "status": "in_progress",
+                         "warning_count": 0, "student_id": f"stu{i}"})
+        for j, t in enumerate(ALL_TYPES):
+            for k in range(1 + (i + j) % 3):                                    # 1, 2 or 3 events of each type
+                events.append({"id": len(events) + 1, "contest_id": cid, "attempt_id": aid, "type": t,
+                               "at": f"2026-12-01T11:{(i + j + k) % 60:02d}:00.000Z", "detail": None})
+    return cid
+
+
+def _expected(i):
+    return {t: 1 + (i + j) % 3 for j, t in enumerate(ALL_TYPES)}
+
+
+@pytest.mark.parametrize("shape", ["jsonb", "table"])
+def test_every_attempts_counts_reach_the_panel_at_3000_students_x_8_types(env, shape):
+    cid = _big_panel(env, shape)
+    out = contest_proctor.proctor_summary(cid, TEACHER)
+    assert len(out["attempts"]) == 3000
+    for i, row in enumerate(sorted(out["attempts"], key=lambda r: r["attempt_id"])):
+        assert row["counts"] == _expected(i), (i, row["counts"])               # none lost at the 1000-row cap
+        assert row["last_event_at"] is not None
+    if shape == "jsonb":
+        assert contest_proctor._counts_rpc_missing_until == 0                  # the RPC answer was used as it is
+        assert [t for t in env.db.log if t[0] == "contest_proctor_events" and t[2] == "attempt_id,type,at"] == []
+    else:                                                                       # a capped table answer is not trusted
+        assert [t for t in env.db.log if t[0] == "contest_proctor_events" and t[2] == "attempt_id,type,at"]
+
+
+def test_the_jsonb_answer_is_read_exactly_and_an_empty_contest_is_empty(env):
+    make_contest_mode(env)
+    cid = env.db.contest()["id"]
+    assert contest_proctor.proctor_summary(cid, TEACHER) == {"contest_id": cid, "attempts": [], "events": [], "counts_included": True}
+    open_contest(env)
+    a = start(env, S1, student_name="Asha").json()
+    real = env.db.rpc
+
+    def rpc(name, params):
+        if name == "contest_proctor_counts":
+            return SimpleNamespace(execute=lambda: SimpleNamespace(data={
+                a["attempt_id"]: {"counts": {"tab_hidden": 4, "device_switch": 2}, "last_at": "2026-12-01T11:30:15.250000+00:00"},
+                "00000000-0000-4000-8000-0000000000ee": {"counts": {"face_away": 9}, "last_at": "2026-12-01T11:31:00+00:00"}}))
+        return real(name, params)
+    env.db.rpc = rpc
+    row = contest_proctor.proctor_summary(cid, TEACHER)["attempts"][0]
+    assert row["counts"] == {"tab_hidden": 4, "device_switch": 2} and row["device_switches"] == 2
+    assert row["last_event_at"] == "2026-12-01T11:30:15.250Z"                  # an id with no attempt row is ignored
+
+
+def test_counts_false_skips_the_rpc_and_still_names_the_events(env):
+    a = _panel_setup(env)
+    url = f"/api/v1/contests/{env.db.contest()['id']}/proctor"
+    env.db.rpc_names.clear()
+    light = env.client.get(url, params={"counts": "false"}).json()
+    assert env.db.rpc_names == []                                            # no counts RPC, no attempts scan
+    assert light["counts_included"] is False and light["attempts"] == [] and len(light["events"]) == 5
+    assert {e["student_name"] for e in light["events"]} == {"Asha"}          # names come from one small read
+    full = env.client.get(url).json()
+    assert full["counts_included"] is True and full["attempts"][0]["counts"] == {"tab_hidden": 5}
+    assert env.db.rpc_names.count("contest_proctor_counts") == 1
+    assert env.client.get(url, params={"counts": "false", "since": "2026-12-01T11:01:03.000Z"}).json()["events"][0]["student_name"] == "Asha"
+
+
+def test_the_counts_are_cached_for_15_seconds_but_events_stay_fresh(env):
+    a = _panel_setup(env)
+    import inspect                                                           # the fixture zeroes the TTLs: check the defaults in the source
+    source = inspect.getsource(contest_proctor)
+    assert "AGG_TTL_S = 15.0" in source and "EVENTS_TTL_S = 2.0" in source
+    clock = {"t": 100.0}
+    env.monkeypatch.setattr(contest_proctor, "_agg_clock", lambda: clock["t"])
+    env.monkeypatch.setattr(contest_proctor, "AGG_TTL_S", 15.0)
+    env.monkeypatch.setattr(contest_proctor, "EVENTS_TTL_S", 2.0)
+    url = f"/api/v1/contests/{env.db.contest()['id']}/proctor"
+    env.db.rpc_names.clear()
+    env.client.get(url)
+    clock["t"] += 10
+    post_events(env, a["attempt_id"], a["session_token"], [{"type": "face_away", "at": "2026-12-01T11:01:30.000Z"}])
+    second = env.client.get(url).json()
+    assert env.db.rpc_names.count("contest_proctor_counts") == 1              # two calls within 15 s: one RPC
+    assert second["attempts"][0]["counts"] == {"tab_hidden": 5}               # the counts are up to 15 s old ...
+    assert second["events"][-1]["type"] == "face_away"                        # ... the events are not (2 s window passed)
+    clock["t"] += 6
+    assert env.client.get(url).json()["attempts"][0]["counts"] == {"tab_hidden": 5, "face_away": 1}
+    assert env.db.rpc_names.count("contest_proctor_counts") == 2

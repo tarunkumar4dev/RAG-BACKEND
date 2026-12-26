@@ -308,6 +308,7 @@ class ProctorSummaryResponse(BaseModel):
     contest_id: str
     attempts: List[ProctorAttemptSummary]
     events: List[ProctorEventOut]
+    counts_included: bool = True        # false when asked with ?counts=false: attempts is [] (events only)
 
 
 class ContestLeaderboardResponse(BaseModel):
