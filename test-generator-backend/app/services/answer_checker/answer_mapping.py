@@ -360,7 +360,6 @@ def resolve(regions: list, rubric: dict, answers: list) -> dict:
         g["candidates"] = [m for m in (_match_q(c, qnos) for c in g["candidates"]) if m]
     # the transcription the model wrote for an answer graded from a group is extra content evidence for that group
     texts = {}
-    rubric_q = {str(q["q_no"]): q for q in rubric.get("questions") or []}
     for a in answers or []:
         if isinstance(a, dict) and a.get("attempted", True):
             for rid in answer_regions(a, regions):
@@ -528,6 +527,12 @@ def apply(grading: dict, rubric: dict, n_pages: int, repair: Optional[Callable] 
             if not qn:
                 continue
             a = dict(a)
+            for step in a.get("points") or []:
+                index = step.get("page_index")
+                if type(index) is int and 0 <= index < len(pages):
+                    step["page_index"] = pages[index]
+                else:
+                    step.pop("bbox", None)
             pi = a.get("page_index")
             a["page_index"] = pages[int(pi)] if isinstance(pi, (int, float)) and 0 <= int(pi) < len(pages) else (
                 regions_by_id(regions)[res["assignment"][qn]["primary"]]["page_index"])
@@ -546,7 +551,7 @@ def apply(grading: dict, rubric: dict, n_pages: int, repair: Optional[Callable] 
     drop_q = {d["q_no"] for d in plan["drop"]}
     for i, a in enumerate(new_answers):
         if _parent_q(a, rubric_q) in drop_q:
-            new_answers[i] = {**a, "attempted": False, "region_ids": [], "points": [
+            new_answers[i] = {**a, "attempted": False, "student_answer": "", "region_ids": [], "points": [
                 {**p, "verdict": "none"} for p in (a.get("points") or []) if isinstance(p, dict)]}
     grading["answers"] = new_answers
     grading["_mapping"] = diag

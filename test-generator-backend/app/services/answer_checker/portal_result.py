@@ -8,6 +8,7 @@ What the job worker adds on top of grade_copy's result for an assignment-link co
   merge_chunks()   a long copy is graded in chunks of 10-12 pages; the chunk results are merged by question
 """
 
+import copy
 import logging
 import os
 
@@ -31,7 +32,7 @@ BLOCKING = frozenset({
     "almost_nothing_attempted",      # under ALMOST_NOTHING of the paper attempted and nothing scored
     "upload_incomplete",             # fewer pages reached the grader than were uploaded
     "upload_telemetry_missing",      # we cannot tell how many pages reached it: never assume all of them
-    "fallback_model", "bad_scan", "blank_pages",
+    "fallback_model", "bad_scan", "blank_pages", "assessment_conflict", "mapping_conflict",
 })
 INFORMATIONAL = frozenset({"empty_answer", "illegible", "low_confidence", "key_missing", "duplicate_pages"})
 
@@ -63,6 +64,8 @@ def review(result: dict, rubric: dict) -> tuple:
         for leaf in gq.get("subpart_grades") or [gq]:
             if leaf.get("counted") is False:
                 continue
+            if leaf.get("review_required"):
+                mine.add("low_confidence")
             if leaf.get("not_attempted"):
                 # An unattempted answer used to be skipped here, so `empty_answer` — documented since the
                 # first portal spec and asserted by test_review_reasons_per_question — stopped being set at
@@ -130,6 +133,14 @@ def copy_integrity(result: dict, pages: list | None = None) -> tuple:
     detail = {"counted_leaves": counted, "attempted_leaves": attempted, "blank_pages": blank,
               "pages_sent": sent, "pages_listed": len(paths), "pages_distinct": distinct}
 
+    if any(q.get("review_required") for q in result.get("graded_questions", []) if q.get("counted", True)) or any(
+            leaf.get("review_required") or (leaf.get("second_check") or {}).get("agree") is False for leaf in leaves):
+        codes.append("assessment_conflict")
+    mapping = result.get("mapping") or {}
+    if (mapping.get("status") in ("repair_unavailable", "repair_failed") or mapping.get("repair_missing")
+            or mapping.get("orphans") or any(f.get("code") in ("MISSING_PAGE", "DUPLICATE_PAGE")
+                                             for f in result.get("sheet_flags") or [])):
+        codes.append("mapping_conflict")
     if counted:
         fraction = attempted / counted
         detail["attempted_fraction"] = round(fraction, 3)
@@ -204,7 +215,7 @@ def fill_deduction_reasons(result: dict) -> None:
     The student's transcription is never written to — this reads `points` and nothing else.
     """
     for leaf in _counted_leaves(result):
-        if leaf.get("deduction_reason"):
+        if leaf.get("review_required") or leaf.get("deduction_reason"):
             continue
         out_of = float(leaf.get("max_marks") or 0)
         if out_of <= 0 or float(leaf.get("marks_awarded") or 0) >= out_of - 0.001:
@@ -227,6 +238,10 @@ def fill_deduction_reasons(result: dict) -> None:
 
 
 def _shift(item: dict, offset: int) -> None:
+    for p in item.get("points") or []:
+        if p.get("region"):
+            p["region"] = dict(p["region"])
+            _shift(p["region"], offset)
     if isinstance(item.get("page_index"), int):
         item["page_index"] += offset
 
@@ -244,7 +259,7 @@ def merge_chunks(chunks: list, rubric: dict) -> dict:
     for ch in chunks:
         res = ch.get("result") or {}
         for gq in res.get("graded_questions") or []:
-            gq = dict(gq)
+            gq = copy.deepcopy(gq)
             _shift(gq, offset)
             gq["subpart_grades"] = [dict(s) for s in gq.get("subpart_grades") or []]
             for s in gq["subpart_grades"]:
@@ -263,6 +278,9 @@ def merge_chunks(chunks: list, rubric: dict) -> dict:
             keep = gq if float(gq.get("marks_awarded") or 0) > float(cur.get("marks_awarded") or 0) else cur
             keep = dict(keep)
             keep["needs_review"] = True
+            keep["review_required"] = True
+            keep["fragments"] = [*(cur.get("fragments") or [cur.get("student_answer_summary")]),
+                                 gq.get("student_answer_summary")]
             keep["review_reasons"] = sorted(set(keep.get("review_reasons") or []) |
                                             {"Answer spans two parts of the copy — please check"})
             best[key] = keep

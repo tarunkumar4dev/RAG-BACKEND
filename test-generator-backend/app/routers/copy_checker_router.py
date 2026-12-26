@@ -35,7 +35,7 @@ from app.routers.smart_assignment_router import (
     _checks_today, _cleanup, _save_to_db, require_caller, with_retry,
 )
 from app.services.answer_checker import (
-    answer_mapping, key_confirm, name_check, preprocess, result_fingerprint, scheme_cache,
+    answer_mapping, evidence, key_confirm, name_check, preprocess, result_fingerprint, scheme_cache,
 )
 from app.services.answer_checker.copy_check import grade_copy
 from app.core.api_errors import AI_BUSY_MSG, ai_busy
@@ -96,7 +96,13 @@ def _get_session(c: _Caller, session_id: str) -> dict:
 
 def _update_session(c: _Caller, session_id: str, fields: dict) -> dict:
     fields["updated_at"] = datetime.now(timezone.utc).isoformat()
-    r = with_retry(lambda: c.db.table("check_sessions").update(fields).eq("id", session_id).execute())
+    expected = fields.pop("_base_version", None)
+    query = c.db.table("check_sessions").update(fields).eq("id", session_id)
+    if expected is not None:
+        query = query.eq("rubric->key_pin->>version", str(expected))
+    r = with_retry(lambda: query.execute())
+    if expected is not None and not r.data:
+        raise HTTPException(status_code=409, detail="The key changed while saving. Reload the check.")
     return r.data[0] if r.data else {}
 
 
@@ -301,7 +307,7 @@ async def session_rubric(session_id: str, body: RubricRequest = RubricRequest(),
         raise
     except GeminiBusy:
         raise ai_busy()
-    except ValueError as e:
+    except ValueError:
         raise HTTPException(status_code=422, detail=PAPER_UNREADABLE_MSG)
     except Exception as e:
         logger.error(f"Copy-check rubric failed: {type(e).__name__}: {str(e)[:600]}")
@@ -319,7 +325,7 @@ def _compact(result: dict) -> dict:
     keep = ("graded_questions", "total_marks_awarded", "max_marks", "percentage", "overall_remarks",
             "readability_score", "needs_review_count", "norm_pages", "sheet_flags", "usage", "reliability",
             "mapping", "name_on_sheet", "name_check", "fingerprints", "recheck", "key",
-            "teacher_total", "overridden_questions")
+            "teacher_total", "overridden_questions", "assessment_version", "source_digest")
     return {k: result.get(k) for k in keep if k in result}
 
 
@@ -466,14 +472,24 @@ def _check_sheet_now(c: _Caller, sheet_id: str, force: bool, rsv) -> dict:
     if keyed:              # a re-check because the answer key changed: only the changed questions move
         key_recheck_merge(sheet.get("ai_result"), result, session["rubric"])
     consistency_extras(result, fp, sheet.get("ai_result"), sheet.get("student_name"))
+    from app.services.answer_checker import portal_result
+    portal_result.drop_unfit_language(result)
+    portal_result.fill_deduction_reasons(result)
+    blocking, integrity = portal_result.copy_integrity(result, pages)
+    reasons, confidence, by_q = portal_result.review(result, session["rubric"])
     compact = _compact(result)
+    compact["review"] = {"blocking": blocking, "integrity": integrity, "reasons": reasons, "by_question": by_q}
     now = datetime.now(timezone.utc).isoformat()
     fields = {
-        "status": "checked", "ai_result": compact, "model_version": answering_model(usage, CHECKER_MODEL),
+        "review_blocked": portal_result.blocked(reasons, blocking), "needs_review_reasons": reasons,
+        "confidence": confidence, "status": "checked", "ai_result": compact, "model_version": answering_model(usage, CHECKER_MODEL),
         "ai_marks": result.get("total_marks_awarded", 0), "max_marks": result.get("max_marks", 0),
         "error": None, "checked_at": now, "updated_at": now,
     }
     if keyed:              # which answer-key version this copy was graded with (stale detection, migration 67)
+        current = _get_session(c, sheet["session_id"]).get("rubric")
+        if key_confirm.pin_of(current) != key_confirm.pin_of(session["rubric"]):
+            raise HTTPException(status_code=409, detail="The key changed. Recheck this copy.")
         k = key_confirm.stamp_result(compact, session["rubric"])
         fields.update(key_version=k["version"], scheme_hash=k["hash"])
     upd = with_retry(lambda: c.db.table("check_sheets").update(fields).eq("id", sheet_id).execute())
@@ -568,7 +584,7 @@ def _apply_overrides(result: dict, rubric: dict | None) -> float:
             groups.setdefault(gq["or_group"], []).append(gq)
     for members in groups.values():
         need = attempt.get(str(members[0].get("q_no")), 1)
-        for gq in sorted(members, key=_effective, reverse=True)[need:]:
+        for gq in evidence.rank(members, _effective)[need:]:
             gq["counted"] = False
     total = sum(_effective(gq) for gq in graded if gq.get("counted"))
     max_marks = float(result.get("max_marks") or 0)
@@ -693,11 +709,13 @@ class KeyEdit(BaseModel):
     final_value: str | None = Field(default=None, max_length=60)
     final_index: int | None = Field(default=None, ge=0, le=20)
     option: str | None = Field(default=None, max_length=4)
+    accepted_options: list[str] | None = Field(default=None, min_length=1, max_length=4)
     points: list[dict] | None = Field(default=None, max_length=40)
 
 
 class KeyAction(BaseModel):
-    action: str = Field(pattern="^(confirm|skip|edit)$")
+    action: str = Field(pattern="^(confirm|skip|edit|restore)$")
+    restore_version: int | None = Field(default=None, ge=1)
     base_version: int = Field(ge=1)
     edits: list[KeyEdit] = Field(default_factory=list, max_length=120)
 
@@ -722,6 +740,20 @@ def _save_key(c: _Caller, session_id: str, body: KeyAction) -> dict:
         changed_leaves = key_confirm.edit(new, edits, c.user.id) if edits else []
     except key_confirm.EditError as e:
         raise HTTPException(status_code=422, detail=str(e))
+    if body.action == "restore":
+        if not body.restore_version or body.restore_version >= body.base_version:
+            raise HTTPException(status_code=422, detail="Select an earlier key version.")
+        rows = with_retry(lambda: c.db.table(KEY_VERSIONS).select("rubric").eq("session_id", session_id)
+                          .eq("teacher_id", str(c.user.id)).eq("version", body.restore_version).limit(1).execute()).data
+        if not rows or not (rows[0].get("rubric") or {}).get("questions"):
+            raise HTTPException(status_code=404, detail="Previous key not found.")
+        restored = rows[0]["rubric"]
+        if restored.get("source_fingerprint") != rubric.get("source_fingerprint"):
+            raise HTTPException(status_code=409, detail="This version belongs to another paper.")
+        new = {**new, "questions": restored["questions"], "total_marks": restored.get("total_marks"),
+               "restored_from": body.restore_version}
+        changed_leaves = key_confirm.question_diff(rubric, new)
+    guard = {"_base_version": body.base_version} if rubric.get("key_pin") else {}
     if not changed_leaves:
         # confirm / start with it: same scheme, same version — the pin records who decided and when
         status = "skipped" if body.action == "skip" else "confirmed"
@@ -730,7 +762,7 @@ def _save_key(c: _Caller, session_id: str, body: KeyAction) -> dict:
         new_pin = {**(pin if pin.get("hash") else key_confirm.make_pin(rubric, pin.get("version") or 1)),
                    "status": status, "confirmed_at": key_confirm._now(), "confirmed_by": c.user.id}
         new["key_pin"] = new_pin
-        _update_session(c, session_id, {"rubric": new})
+        _update_session(c, session_id, {"rubric": new, **guard})
         try:
             if _max_key_version(c, session_id) == 0:      # never recorded (flag was off when it was built)
                 key_confirm.insert_rows(lambda row: _insert_key_version(c, row), [key_confirm.legacy_row(s, new)])
@@ -750,7 +782,7 @@ def _save_key(c: _Caller, session_id: str, body: KeyAction) -> dict:
     # the scheme it replaces was never recorded (made before migration 67 / with the flag off): keep it as history
     rows = [key_confirm.legacy_row(s, rubric)] if recorded == 0 else []
     rows.append(key_confirm.version_row(s, new, new_pin, None, changed, c.user.id))
-    _update_session(c, session_id, {"rubric": new, "total_marks": new.get("total_marks")})
+    _update_session(c, session_id, {"rubric": new, "total_marks": new.get("total_marks"), **guard})
     key_confirm.insert_rows(lambda row: _insert_key_version(c, row), rows)
     logger.info(f"[key-confirm] session {session_id[:8]} key v{version}: {len(changed_leaves)} answer(s) edited")
     return {"rubric": new, "key_pin": new_pin, "changed_questions": changed}
@@ -791,7 +823,8 @@ def _recheck_for_key(c: _Caller, session_id: str, body: KeyRecheck) -> dict:
         affected = key_confirm.changed_since(versions, from_v, current)
         if not affected:
             continue
-        keep = [q for q in body.keep.get(row["id"], []) if q in affected]
+        overrides = [str(q["q_no"]) for q in res["graded_questions"] if q.get("teacher_marks") is not None]
+        keep = [q for q in body.keep.get(row["id"], overrides) if q in affected]
         plan = {"from_version": from_v, "to_version": current, "affected": affected, "keep": keep}
         # result columns are server-written (migration 55): direct SQL, owner + session in the statement
         if not _rubric_store().set_key_recheck(row["id"], session_id, str(c.user.id), plan):
@@ -822,7 +855,7 @@ def _sheet_for_marked_copy(c: _Caller, session_id: str, sheet_ref: str) -> dict:
     """One copy of the session, by id or by its 0-based position (oldest first, id breaks ties).
     RLS = owner only, so another teacher's session or copy is simply "not found"."""
     _get_session(c, session_id)
-    cols = "id, session_id, student_name, status, ai_result, ai_marks, final_marks, grace_marks, max_marks"
+    cols = "id, session_id, student_name, status, ai_result, ai_marks, final_marks, grace_marks, max_marks, review_blocked"
     try:
         uuid.UUID(sheet_ref)
         r = with_retry(lambda: c.db.table("check_sheets").select(cols)
@@ -880,8 +913,10 @@ async def marked_copy(session_id: str, sheet_index: str, c: _Caller = Depends(re
 
     paper_max = result.get("max_marks") or sheet.get("max_marks") or 0
     try:
+        released = sheet.get("status") == "approved" and not sheet.get("review_blocked")
+        questions = [dict(q, _review_released=released) for q in result["graded_questions"]]
         pdf = await generate_marked_copy(    # one final total (earned + grace, capped), as everywhere else
-            result["graded_questions"], norm_pages, total_marks_of(sheet, result, paper_max),
+            questions, norm_pages, None if sheet.get("review_blocked") else total_marks_of(sheet, result, paper_max),
             paper_max, sheet.get("student_name") or None, fetch=fetch)
     except MarkedCopyTooLarge:
         raise HTTPException(status_code=413, detail="This copy has too many pages to download in one file.")

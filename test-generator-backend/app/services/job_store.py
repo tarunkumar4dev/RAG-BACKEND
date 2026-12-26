@@ -340,6 +340,16 @@ class JobStore:
         key_sql, key_args = ("", ()) if "key_version" not in fields else \
             (", key_version = %s, scheme_hash = %s", (fields["key_version"], fields.get("scheme_hash")))
         with self._cur(tx=True) as cur:
+            key = (fields.get("ai_result") or {}).get("key")
+            if key and fields.get("key_version"):
+                # Serialize publication with a concurrent teacher edit. A stale job must retry.
+                cur.execute("""select s.rubric -> 'key_pin' from public.check_sessions s
+                               join public.check_sheets sh on sh.session_id = s.id
+                               where sh.id = %s for share of s""", (sheet_id,))
+                row = cur.fetchone()
+                pin = row[0] if row else None
+                if not row or (pin and any(pin.get(k) != key.get(k) for k in ("version", "hash", "status"))):
+                    raise ValueError("Answer key changed during checking")
             cur.execute(f"""update public.check_sheets
                               set status = 'checked', ai_result = %s, ai_marks = %s, max_marks = %s, error = null,
                                   checked_at = now(), updated_at = now(), needs_review_reasons = %s::public.a4_review_reason[],

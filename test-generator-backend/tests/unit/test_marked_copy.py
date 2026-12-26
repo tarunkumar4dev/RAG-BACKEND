@@ -344,3 +344,34 @@ def test_endpoint_413_when_the_copy_cannot_fit(client):
         raise mc.MarkedCopyTooLarge("x")
     mp.setattr(mc, "generate_marked_copy", too_big)
     assert c.get(f"/api/v1/copy-checker/marked-copy/{SESSION}/0").status_code == 413
+
+
+def test_evidence_is_on_its_source_page_off_the_scanned_writing():
+    from PIL import ImageDraw
+    img = Image.new("RGB", (W_PX, H_PX), "white")
+    ImageDraw.Draw(img).line((220, 370, 350, 392), fill="black", width=8)
+    buf = io.BytesIO()
+    img.save(buf, format="JPEG")
+    point = dict(verified=True, verdict="none", evidence="1+1=3", marks_awarded=0, max_marks=1,
+                 region=dict(page_index=1, bbox=[100, 200, 400, 255]), reason="1+1 gives 2.")
+    q = _q("Z", 0, 1, points=[point])
+    pdf = mc.render_marked_copy([_jpeg(),buf.getvalue()], [q], _pages(2), 0, 1)
+    with pymupdf.open(stream=pdf, filetype="pdf") as doc:
+        assert "1+1" not in doc[0].get_text() and "1+1 gives 2" in doc[1].get_text()
+        for page in doc:
+            assert all(x[0] >= W_PX*mc.PT_PER_PX or x[1] >= H_PX*mc.PT_PER_PX for x in page.get_text("words"))
+        assert len(doc[1].get_drawings()) > len(doc[0].get_drawings())
+    point["region"]["bbox"] = [100,500,400,600]
+    with pymupdf.open(stream=mc.render_marked_copy([_jpeg(),buf.getvalue()], [q], _pages(2), 0, 1), filetype="pdf") as doc:
+        assert len(doc[1].get_drawings()) == len(doc[0].get_drawings())
+
+
+def test_approval_releases_the_score_without_restoring_disputed_annotations():
+    q = _q("A", 1.25, 2, points=[], review_required=True, read_status="partially_readable")
+    with pymupdf.open(stream=mc.render_marked_copy([_jpeg()], [q], _pages(1), None, 2), filetype="pdf") as doc:
+        text = doc[0].get_text()
+        assert "Provisional review" in text and "Pending" in text and "1.25" not in text
+    q["_review_released"] = True
+    with pymupdf.open(stream=mc.render_marked_copy([_jpeg()], [q], _pages(1), 1.25, 2), filetype="pdf") as doc:
+        text = doc[0].get_text()
+        assert "Pending" not in text and text.count("1.25/2") == 2

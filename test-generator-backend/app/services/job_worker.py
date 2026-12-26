@@ -48,7 +48,7 @@ from app.routers.copy_checker_router import _compact, consistency_extras, key_re
 from app.routers.smart_assignment_router import DAILY_LIMIT, _storage_path, day_start_ist
 from app.services import smart_assignment_service as svc
 from app.services.answer_checker import (
-    advanced, answer_mapping, copy_check, key_confirm, leniency, name_check, portal_result, preprocess, reliability,
+    advanced, answer_mapping, copy_check, key_confirm, leniency, portal_result, preprocess, reliability,
     result_fingerprint, scheme_cache, upload_validation, verify,
 )
 from app.services.answer_checker.usage_cost import (
@@ -855,11 +855,18 @@ class JobWorker:
                 if dup and not result_fingerprint.override(sheet):
                     raise JobError("BAD_FILE", result_fingerprint.duplicate_message(
                         dup, str(dup.get("session_id")) == str(session["id"])), final=True)
-            result, ordered, gusage = self._grade(temps, rubric, strictness)
+            prior = sheet.get("ai_result") or {}
+            result = None
+            if prior.get("key_recheck") and key_confirm.generator_on():
+                result = key_confirm.reuse_objective(prior, rubric, preprocess.sha256_files(temps), strictness)
+            if result is None:
+                result, ordered, gusage = self._grade(temps, rubric, strictness)
+                with self._stage("save_pages"):
+                    result["norm_pages"] = self._save_pages(job, ordered, "p", 0)
+                result["usage"] = gusage
+            else:
+                gusage = result["usage"]
             result["_fp"] = fp
-            with self._stage("save_pages"):
-                result["norm_pages"] = self._save_pages(job, ordered, "p", 0)
-            result["usage"] = gusage
             meta = {"pages": gusage.get("pages"), "grade_time_s": round(time.time() - t0, 2), "chunks": 1}
             with self._stage("save"):
                 self._save_direct(job, sheet, session, rubric, result, meta, strictness)
@@ -920,7 +927,10 @@ class JobWorker:
         keyed = key_confirm.generator_on()
         if keyed:          # a re-check because the answer key changed: only the changed questions move
             key_recheck_merge(sheet.get("ai_result"), result, rubric)
-        self._second_check(result, rubric, strictness)
+        if (result.get("usage") or {}).get("reused_transcription"):
+            result["reliability"] = reliability.annotate(result, rubric)
+        else:
+            self._second_check(result, rubric, strictness)
         consistency_extras(result, result.pop("_fp", None), sheet.get("ai_result"), sheet.get("student_name"))
         grade_usage = result.get("usage") or {}
         graded_by = sorted(set(grade_usage.get("models") or []) |

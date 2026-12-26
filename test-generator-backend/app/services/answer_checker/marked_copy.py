@@ -8,9 +8,8 @@ Pure rendering from the stored result — no model call. The page JPEGs go into 
 JPEG stream as DCT, no re-encode), so the file is about the size of the photos; only a copy that would not fit in
 one HTTP response is re-compressed (see RESPONSE_BUDGET).
 
-The browser has its own, richer marked copy (product: markedCopyExport.ts — ink map, remarks on the page). This one
-is the server-side version: same positions, marks only, nothing that is not a mark or the student's name, so it is
-safe to hand to a student or a parent as it is.
+The browser also renders a marked copy (product: markedCopyExport.ts). Structured results use a separate
+margin and source-page notes. Legacy results retain their original marks-only layout.
 
 Units: positions come in image pixels (the norm pages are ~150 dpi) and are drawn in PDF points at RENDER_DPI, so a
 page is printed at its real paper size. "px" below always means an image pixel.
@@ -232,13 +231,129 @@ def _image_px(jpeg: bytes) -> Optional[tuple]:
         return None
 
 
+def _margin_notes(questions, norm_pages):
+    """Score labels and brief, grounded comments. Never paint over the scanned page."""
+    from app.services.answer_checker import evidence, report_language
+
+    usable = {int(p.get("index", i)) for i, p in enumerate(norm_pages) if not p.get("blank")}
+    result = {int(p.get("index", i)): [] for i, p in enumerate(norm_pages)}
+    fallback = next(iter(result), 0)
+    for q in counted(questions):
+        qid = "Q" + str(q.get("q_no") or "")
+        override = q.get("teacher_marks") is not None
+        held = not override and (q.get("review_required") or (q.get("second_check") or {}).get("agree") is False)
+        page = q.get("page_index")
+        y = q.get("y_start")
+        anchor = page if page in usable else fallback
+        score = "Pending" if held and not q.get("_review_released") else label_of(q) or "Not attempted"
+        note = q.get("teacher_note") or ""
+        result[anchor].append((y if anchor == page and type(y) in (int, float) else 1000, qid + "   " + score,
+                               None, note, None))
+        if override or held or q.get("not_attempted") or q.get("legibility_issue") or note:
+            continue
+        missing = []
+        for leaf in counted(q.get("subpart_grades") or [q]):
+            if leaf.get("review_required") or (leaf.get("second_check") or {}).get("agree") is False:
+                continue
+            for p in leaf.get("points") or []:
+                loc = evidence.region(p.get("region") or {})
+                lost = p.get("marks_awarded", 0) < p.get("max_marks", 0)
+                reason = p.get("reason") or ""
+                if not lost or not report_language.is_clean(reason):
+                    reason = ""
+                if p.get("borderline") or not p.get("max_marks"):
+                    continue
+                if not loc or loc["page_index"] not in usable or not p.get("evidence"):
+                    if reason:
+                        missing.append(reason)
+                    continue
+                box = loc["bbox"]
+                kind = None
+                if p.get("error_type") != "DEPENDENT_ERROR":
+                    if not lost and p.get("verdict") == "full":
+                        kind = "full"
+                    elif reason and p.get("verified") and p.get("verdict") == "none":
+                        kind = "zero"
+                if kind or reason:
+                    result[loc["page_index"]].append(((box[1]+box[3])/2, qid, kind, reason, box))
+        if missing:
+            result[anchor].append((1000, qid, None, " ".join(dict.fromkeys(missing)), None))
+    return result
+
+
+def _evidence_page(doc, pm, img, width, height, entries, heading, name):
+    import textwrap
+    from PIL import Image, ImageStat
+
+    def latin(text):
+        return " ".join(str(text).replace("₹", "Rs ").replace("•", "-").split()).encode("latin1", "replace").decode("latin1")
+
+    ink = None
+    if img and any(e[4] for e in entries):
+        try:
+            with Image.open(io.BytesIO(img)) as im:
+                ink = im.convert("L")
+        except OSError:
+            pass
+    notes, labels = [], []
+    for y, label, kind, reason, box in sorted(entries, key=lambda e: e[0]):
+        if box:
+            # Ambiguous anchors and uniform empty areas get no symbol. Their notes remain.
+            if ink is None or any(b and k and k != kind and b[0] < box[2] and b[2] > box[0]
+                                  and b[1] < box[3] and b[3] > box[1] for _, _, k, _, b in entries):
+                kind = None
+            else:
+                crop = ink.crop(tuple(round(v * ink.size[i % 2] / 1000) for i, v in enumerate(box)))
+                if not all(crop.size) or ImageStat.Stat(crop).stddev[0] < 10:
+                    kind = None
+        if reason:
+            note_id = len(notes) + 1
+            notes.append(f"[{note_id}] {label.split()[0]}   {latin(reason)}")
+            label += f"  [{note_id}]"
+        if kind or not box or reason:
+            if (kind and labels and not labels[-1][2] and labels[-1][1].split()[0] == label.split()[0]
+                    and abs(labels[-1][0] - y) < 15):
+                label = labels.pop()[1] + label[len(label.split()[0]):]
+            labels.append((y, latin(label), kind))
+    strip = 148
+    lines = [line for note in notes for line in textwrap.wrap(note, max(16, int((width + strip - 36) / 10)))]
+    body = max(height, 70 + 20 * len(labels))
+    page = doc.new_page(width=width + strip, height=body + (44 + 14 * len(lines) if lines else 0))
+    if img:
+        try:
+            page.insert_image(pm.Rect(0, 0, width, height), stream=img, keep_proportion=False)
+        except Exception:
+            _placeholder(page, pm)
+    else:
+        _placeholder(page, pm)
+    page.draw_rect(pm.Rect(width, 0, width + strip, body), color=None, fill=(0.97, 0.98, 0.99))
+    for i, text in enumerate([heading, name]):
+        if text:
+            clean = latin(text)
+            size = min(11, (strip - 18) / max(1, pm.get_text_length(clean, fontname=FONT, fontsize=1)))
+            page.insert_text((width + 9, 20 + i*16), clean, fontsize=size, fontname=FONT, color=RED)
+    positions = place([height * y / 1000 for y, *_ in labels], 55, body - 12, 20)
+    for (anchor, text, kind), y in zip(labels, positions):
+        if kind and abs(height * anchor / 1000 - y) < 20:
+            _symbol(page, pm, kind, width + 10, y, 11)
+        size = min(10, (strip - 38) / max(1, pm.get_text_length(text, fontname=FONT, fontsize=1)))
+        page.insert_text((width + 30, y), text, fontsize=size, fontname=FONT, color=RED)
+    if lines:
+        page.insert_text((16, body + 18), "Review notes", fontsize=11, fontname=FONT, color=RED)
+        for i, line in enumerate(lines):
+            page.insert_text((16, body + 35 + i * 14), line, fontsize=10, fontname="helv", color=(0.23, 0.24, 0.27))
+
+
 def render_marked_copy(images: list, graded_questions: list, norm_pages: list, total_marks, max_marks,
                        student_name: Optional[str] = None) -> bytes:
     """The PDF, from page JPEGs already in hand (images[i] belongs to norm_pages[i]; None = could not be fetched)."""
     from app.services.pdf_branding import _PYMUPDF_LOCK     # pymupdf is not thread-safe: one lock for the app
     pm = _pymupdf()
     on_page, unplaced = split_by_page(graded_questions, norm_pages)
-    total_text = f"Total: {fmt(total_marks)}/{fmt(max_marks)}"
+    total_text = "Provisional review" if total_marks is None else f"Total: {fmt(total_marks)}/{fmt(max_marks)}"
+    margin = _margin_notes(graded_questions, norm_pages) if any(
+        "read_status" in q or "points" in q or q.get("subpart_grades") and any(
+            s.get("read_status") for s in q["subpart_grades"]) for q in counted(graded_questions)) else None
     extra = [f"Q{q.get('q_no')}: {label_of(q) or '-'}" for q in unplaced]
 
     with _PYMUPDF_LOCK:
@@ -249,6 +364,13 @@ def render_marked_copy(images: list, graded_questions: list, norm_pages: list, t
                 w_px, h_px = (np_.get("w"), np_.get("h"))
                 if not (w_px and h_px):
                     w_px, h_px = (_image_px(img) if img else None) or DEFAULT_PAGE_PX
+                if margin is not None:
+                    preview = total_marks is None
+                    _evidence_page(doc, pm, img, float(w_px) * PT_PER_PX, float(h_px) * PT_PER_PX,
+                                   margin[int(np_.get("index", i))],
+                                   "Provisional review" if preview else total_text if i == 0 else f"Page {i+1}",
+                                   student_name if preview or i == 0 else None)
+                    continue
                 page = doc.new_page(width=float(w_px) * PT_PER_PX, height=float(h_px) * PT_PER_PX)
                 if img:
                     try:
@@ -373,13 +495,13 @@ def copy_total(sheet: dict, paper_max=None) -> Optional[dict]:
                                    _num(sheet.get("ai_marks"))) if v is not None), None)
         if earned is None:
             earned = sum(marks_of(q) for q in counted(result.get("graded_questions")))
-    earned = round(earned, 1)
+    earned = round(earned, 2)
 
     mx = _num(paper_max) or _num(sheet.get("max_marks")) or _num((result or {}).get("max_marks")) or None
     grace = stored
     if mx is not None and mx > 0 and earned + grace > mx:
         grace = max(0.0, math.floor((mx - earned) * 2) / 2)
-    return {"earned": earned, "grace": grace, "total": round(earned + grace, 1), "max": mx}
+    return {"earned": earned, "grace": grace, "total": round(earned + grace, 2), "max": mx}
 
 
 def total_marks_of(sheet: dict, result: dict, paper_max=None) -> float:

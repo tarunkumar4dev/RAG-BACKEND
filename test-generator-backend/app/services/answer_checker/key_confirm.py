@@ -24,12 +24,13 @@ Nothing here talks to a parent. "generated", "estimated", confidence and the lik
 import copy
 import json
 import logging
+import math
 import os
 import time
 from datetime import datetime, timezone
 from typing import Callable, Optional
 
-from app.services.answer_checker import key_generation as kg
+from app.services.answer_checker import evidence, key_generation as kg
 from app.services.answer_checker import key_math as km
 
 logger = logging.getLogger("a4ai.checker.key_confirm")
@@ -133,8 +134,9 @@ def needs_confirm(rubric: Optional[dict]) -> bool:
 
 
 # ─── what changed between two schemes ───────────────────────────────────────────────────────────────────────────────
-_POINT_KEYS = ("id", "marks", "expected", "accept", "final_value", "correct_option")
-_LEAF_KEYS = ("marks", "answer_type", "correct_option", "or_group")
+_POINT_KEYS = ("id", "marks", "expected", "accept", "final_value", "correct_option", "check", "atomic", "calculation", "tolerance", "depends_on", "ecf")
+_LEAF_KEYS = ("marks", "answer_type", "correct_option", "accepted_options", "options", "reference", "or_group",
+              "mark_increment", "attempt_policy")
 
 
 def _leaf_core(leaf: dict) -> dict:
@@ -217,14 +219,14 @@ def edit(rubric: dict, edits: list, by: str) -> list:
                     m = float(p.get("marks"))
                 except (TypeError, ValueError):
                     raise EditError(f"{label}: every mark must be a number.")
-                if m < 0 or m > 100:
+                if not math.isfinite(m) or m < 0 or m > 100 or m != round(m, 2):
                     raise EditError(f"{label}: marks must be between 0 and the question's maximum.")
                 new_marks[str(p.get("id"))] = round(m, 2)
             ids = [str(p.get("id")) for p in leaf.get("points") or []]
-            if set(new_marks) != set(ids):
+            if set(new_marks) != set(ids) or len(e["points"]) != len(ids):
                 raise EditError(f"{label}: give marks for every marking point.")
             total = sum(new_marks.values())
-            if abs(total - float(leaf.get("marks") or 0)) > 0.01:
+            if not math.isclose(total, float(leaf.get("marks") or 0), abs_tol=1e-6):
                 raise EditError(f"{label}: the marks add up to {km.format_number(km.Fraction(str(total)))}, "
                                 f"but this question is out of {km.format_number(km.Fraction(str(float(leaf.get('marks') or 0))))}.")
             for p in leaf.get("points") or []:
@@ -253,15 +255,27 @@ def edit(rubric: dict, edits: list, by: str) -> list:
                 kc = leaf.setdefault("key_check", {})
                 kc["edited"] = {"from": old, "to": value}
                 did = True
-        if e.get("option") is not None:
-            opt = str(e["option"]).strip().strip("().").lower()[:1]
-            if opt not in ("a", "b", "c", "d"):
-                raise EditError(f"{label}: choose option a, b, c or d.")
-            if (leaf.get("correct_option") or q.get("correct_option")) != opt:
-                leaf["correct_option"] = opt
+        if e.get("option") is not None or e.get("accepted_options") is not None:
+            raw = e.get("accepted_options")
+            if raw is None:
+                raw = [e["option"]]
+            opts = [str(v).strip().strip("().").lower() for v in raw]
+            allowed = leaf.get("options") or q.get("options") or {}
+            if ((leaf.get("answer_type") or q.get("answer_type")) != "mcq" or not opts
+                    or len(set(opts)) != len(opts) or any(v not in ("a","b","c","d") for v in opts)
+                    or (isinstance(allowed, dict) and allowed and not set(opts) <= set(allowed))):
+                raise EditError(f"{label}: choose distinct options from this paper.")
+            current = leaf.get("accepted_options") or [leaf.get("correct_option") or q.get("correct_option")]
+            if current != opts:
+                leaf["correct_option"] = opts[0]
+                leaf["accepted_options"] = opts
+                leaf.pop("ambiguity", None)
+                leaf.pop("key_conflict", None)
+                leaf["model_answer"] = " or ".join(f"({opt})" for opt in opts)
                 pts = leaf.get("points") or []
                 if len(pts) == 1:
-                    pts[0]["expected"] = f"({opt})"
+                    pts[0]["expected"] = f"({opts[0]})"
+                    pts[0]["accept"] = [f"({opt})" for opt in opts[1:]]
                 did = True
         if did:
             leaf["provenance"] = "teacher_edited"
@@ -309,7 +323,7 @@ def totals(result: dict, rubric: Optional[dict]) -> None:
                 groups.setdefault(g["or_group"], []).append(g)
         for members in groups.values():
             need = attempt.get(str(members[0].get("q_no")), 1)
-            for g in sorted(members, key=key, reverse=True)[need:]:
+            for g in evidence.rank(members, key)[need:]:
                 flags[id(g)] = False
         return flags
 
@@ -324,6 +338,8 @@ def totals(result: dict, rubric: Optional[dict]) -> None:
     n_over = sum(1 for g in graded if g.get("teacher_marks") is not None)
     if n_over:
         eff = counted(_effective)
+        for g in graded:
+            g["counted"] = eff[id(g)]
         t = sum(_effective(g) for g in graded if eff[id(g)])
         result["teacher_total"] = round(min(t, max_marks) if max_marks else t, 2)
         result["overridden_questions"] = n_over
@@ -347,7 +363,7 @@ def merge_recheck(prior: dict, new: dict, plan: dict, rubric: Optional[dict]) ->
     prior marks (and overrides); affected questions take the new marks, with the teacher's override kept only where
     the teacher said so (plan["keep"]). Mutates and returns `new`; writes new["recheck"]."""
     affected = {str(q) for q in plan.get("affected") or []}
-    keep = {str(q) for q in plan.get("keep") or []} & affected
+    keep = {str(q) for q in plan.get("keep", affected)} & affected
     old_by = {str(g.get("q_no")): g for g in (prior or {}).get("graded_questions") or []}
     new_q = new.get("graded_questions") or []
     mode = "affected_only"
@@ -395,6 +411,7 @@ def merge_recheck(prior: dict, new: dict, plan: dict, rubric: Optional[dict]) ->
                       "to_version": plan.get("to_version"), "affected_questions": sorted(affected, key=_q_order),
                       "changed_questions": sorted((q for q in set(om) | set(nm) if om.get(q) != nm.get(q)), key=_q_order),
                       "kept_overrides": sorted(kept, key=_q_order), "dropped_overrides": sorted(dropped, key=_q_order),
+                      "differences": {q: {"before": om[q], "after": nm[q]} for q in nm if q in om and nm[q] != om[q]},
                       "previous_total": (prior or {}).get("total_marks_awarded"),
                       "total": new.get("total_marks_awarded"), "at": _now()}
     return new
@@ -451,3 +468,59 @@ def insert_rows(insert: Callable[[dict], None], rows: list) -> None:
             insert(row)
         except Exception as e:      # noqa: BLE001
             logger.warning(f"[key-confirm] key version {row.get('version')} not recorded: {type(e).__name__}")
+
+
+def reuse_objective(prior, rubric, digest, strictness):
+    """Re-score an explicit, narrow key edit against the same readable evidence, never a fresh upload."""
+    from app.services import smart_assignment_service as svc
+    from app.services.answer_checker import evidence, evidence_rules
+
+    plan = prior.get("key_recheck") or {}
+    affected = {str(q) for q in plan.get("affected") or []}
+    pin = pin_of(rubric)
+    stamp = prior.get("assessment_version") or {}
+    if (not affected or not digest or prior.get("source_digest") != digest
+            or (prior.get("meta") or {}).get("strictness") != strictness
+            or not prior.get("norm_pages") or stamp.get("rules") != evidence_rules.VERSION
+            or stamp.get("paper") != rubric.get("source_fingerprint")
+            or not plan.get("from_version") or not plan.get("to_version")
+            or (prior.get("key") or {}).get("version") != plan.get("from_version")
+            or pin["version"] != plan.get("to_version") or pin["status"] not in ("confirmed", "edited")
+            or pin.get("hash") != scheme_hash(rubric) or rubric.get("marks_mismatch")):
+        return None
+    questions = {str(q["q_no"]): q for q in rubric["questions"]}
+    grades = copy.deepcopy(prior.get("graded_questions") or [])
+    if (len(grades) != len(questions) or set(questions) != {str(g["q_no"]) for g in grades}
+            or not affected <= questions.keys()):
+        return None
+    for i, g in enumerate(grades):
+        no = str(g["q_no"])
+        if no not in affected:
+            continue
+        q = questions[no]
+        text = g.get("student_answer_summary") or ""
+        if (q.get("answer_type") != "mcq" or q.get("subparts") or q.get("or_group")
+                or q.get("key_conflict") or q.get("scheme_warning") or q.get("ambiguity")
+                or len(q.get("points", [])) != 1 or len(g.get("points", [])) != 1
+                or q["points"][0]["id"] != g["points"][0]["id"]
+                or g.get("legibility_issue") or g.get("alternatives") or g.get("not_attempted")
+                or g.get("read_status") not in ("attempted", "replaced")
+                or (pin["status"] == "edited" and q.get("provenance") != "teacher_edited")
+                or evidence.objective(q, text)[0] is None):
+            return None
+        pt = g["points"][0]
+        answer = {"student_answer": text, "page_index": g.get("page_index"), "y_start": g.get("y_start"),
+                  "read_status": g["read_status"], "points": [{"id": pt["id"], "verdict": pt["verdict"],
+                  "evidence": text, **(pt.get("region") or {})}]}
+        grade = svc._score_leaf(q, answer, "mcq", q["scheme_source"], approved=True)
+        grades[i] = dict(grade, q_no=no, counted=True, has_subparts=False, subpart_grades=[],
+                         scheme_source=q["scheme_source"], or_group=None)
+    result = {k: copy.deepcopy(prior[k]) for k in ("norm_pages", "sheet_flags", "name_on_sheet",
+              "mapping", "readability_score", "source_digest") if k in prior}
+    result["graded_questions"] = grades
+    result["max_marks"] = rubric["total_marks"]
+    result["assessment_version"] = dict(stamp, scheme=pin["hash"], version=pin["version"])
+    result["usage"] = {"pages": len(result["norm_pages"]), "pages_sent": (prior.get("usage") or {}).get("pages_sent"),
+                       "billed_calls": 0, "est_cost_inr": 0, "reused_transcription": True}
+    stamp_result(result, rubric)
+    return result

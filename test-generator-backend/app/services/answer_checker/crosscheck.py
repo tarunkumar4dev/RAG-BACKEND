@@ -159,6 +159,8 @@ def _number(s: str) -> Optional[float]:
     m = re.fullmatch(r"([-+]?[\d.]+)x10\^?([-+]?\d+)", s)
     try:
         if m:
+            if len(m.group(2)) > 3 or abs(int(m.group(2))) > 99:
+                return None
             return float(m.group(1)) * 10 ** int(m.group(2))
         return float(Fraction(s)) if "/" in s else float(s)
     except (ValueError, ZeroDivisionError):
@@ -288,7 +290,7 @@ def contradiction(expected: str, evidence: str) -> Optional[str]:
     e_words, g_words = _words(_without_notes(expected)), _words(evidence)
     if not g_words:
         return None
-    e_set, g_set = set(e_words), set(g_words)
+    e_set = set(e_words)
     e_stems, g_stems = {_stem(w) for w in e_words}, {_stem(w): w for w in g_words}
     for group in ANTONYM_SETS:
         stems = {_stem(w): w for w in group}
@@ -368,9 +370,10 @@ def review_leaf(leaf: dict, answer_type: str, points: list, answer: str, attempt
             if verdict in AWARDED:
                 reasons.append(f"{PREFIX}more than one option written ({', '.join(chosen)}) but marks were given")
         elif chosen and letter:
-            if chosen[0] != letter and verdict in AWARDED:
+            accepted = leaf.get("accepted_options") or [letter]
+            if chosen[0] not in accepted and verdict in AWARDED:
                 reasons.append(f"{PREFIX}marks given, but the student chose ({chosen[0]}); the key says ({letter})")
-            elif chosen[0] == letter and verdict not in AWARDED:
+            elif chosen[0] in accepted and verdict not in AWARDED:
                 reasons.append(f"{PREFIX}the student chose ({letter}), which matches the key, but got no marks")
         elif not chosen and verdict not in AWARDED and any(_plain(answer) == _plain(t) for t in texts):
             reasons.append(f"{PREFIX}the answer matches the key's option, but got no marks")

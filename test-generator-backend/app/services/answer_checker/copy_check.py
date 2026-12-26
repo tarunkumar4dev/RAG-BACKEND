@@ -64,6 +64,7 @@ def grade_copy(source_paths: list, rubric: dict, strictness: str = "medium") -> 
     ordered, old_to_new, sheet_flags = preprocess.finalize_pages(norm, graded_index, result.pop("_page_meta", []))
     preprocess.remap_positions(result, old_to_new)
     answer_mapping.remap(result.get("mapping"), old_to_new)
+    result["source_digest"] = preprocess.sha256_files(source_paths)
     result["sheet_flags"] = sheet_flags
     result.pop("_grade_time_s", None)
     return result, ordered, {**meter.as_dict(), "pages": len(norm), "pages_sent": len(graded_index),

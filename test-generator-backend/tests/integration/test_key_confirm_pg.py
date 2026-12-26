@@ -16,7 +16,7 @@ import pytest
 from app.services.answer_checker import key_confirm
 from tests.integration.conftest import INST, MIG, T1
 from tests.integration.test_check_copies_pg import (
-    QP, SHEET, as_teacher, enqueue, make_sheet, request_scheme, session, sheet, worker,
+    QP, as_teacher, enqueue, make_sheet, request_scheme, session, sheet, worker,
 )
 
 if not (MIG / "67_key_confirm.sql").exists():
@@ -126,7 +126,12 @@ def test_flag_on_pins_the_scheme_and_stamps_every_copy(db, storage, keyed):
     assert v["version"] == 1 and v["scheme_hash"] == pin["hash"] and v["source"] == "generated"
     for sh in (a, b):
         row = sheet(db, sh)
-        assert row["status"] == "approved" and row["key_version"] == 1 and row["scheme_hash"] == pin["hash"]
+        assert row["key_version"] == 1 and row["scheme_hash"] == pin["hash"]
+        # Neither independent solve returned a verified option. Preserve the provisional
+        # marks, but never publish a guess to both students.
+        assert row["status"] == "checked" and row["review_blocked"] and row["final_marks"] is None
+        assert "assessment_conflict" in row["ai_result"]["review"]["blocking"]
+        assert row["ai_marks"] is not None
         assert row["ai_result"]["key"] == {"version": 1, "hash": pin["hash"], "status": "generated"}
 
 
@@ -158,7 +163,7 @@ def test_a_key_change_recheck_keeps_unaffected_marks_and_overrides(db, storage, 
                                for g in before["graded_questions"]]
     db.q("update check_sheets set ai_result = %s::jsonb where id = %s", (json.dumps(res), a))
     rubric = session(db, sid)["rubric"]
-    rubric["key_pin"] = {**rubric["key_pin"], "version": 2}
+    rubric["key_pin"] = {**rubric["key_pin"], "version": 2, "status": "confirmed"}
     db.q("update check_sessions set rubric = %s::jsonb where id = %s", (json.dumps(rubric), sid))
     from app.services.job_store import JobStore
     assert JobStore(db.connect).set_key_recheck(a, sid, T1, {"from_version": 1, "to_version": 2,
@@ -173,4 +178,24 @@ def test_a_key_change_recheck_keeps_unaffected_marks_and_overrides(db, storage, 
     assert rc["reason"] == "key_changed" and rc["affected_questions"] == [changed] and rc["kept_overrides"] == [kept]
     assert after["key_version"] == 2 and after["ai_result"]["key"]["version"] == 2
     assert "key_recheck" not in after["ai_result"]
+    # Unaffected questions retained their original holds. Only the owner may release them.
+    assert after["review_blocked"] and after["final_marks"] is None
+    as_teacher(db, T1, "select public.approve_checked_copy(%s)", (a,))
+    after = sheet(db, a)
+    assert after["status"] == "approved"
     assert float(after["final_marks"]) == float(after["ai_result"]["teacher_total"])    # trigger reads teacher_total
+
+
+def test_inflight_worker_cannot_publish_a_superseded_key(db, storage, keyed):
+    from app.services.job_store import JobStore
+
+    sid = make_nokey_session(db, storage)
+    sh = make_sheet(db, storage, sid, "Example")
+    pin = {"key_pin": {"version": 3, "hash": "new", "status": "confirmed"}}
+    db.q("update check_sessions set rubric = %s::jsonb where id = %s", (json.dumps(pin), sid))
+    with pytest.raises(ValueError, match="Answer key changed"):
+        JobStore(db.connect).save_result(str(uuid.uuid4()), sh, {
+            "ai_result": {"key": {"version": 2, "hash": "old", "status": "confirmed"}},
+            "key_version": 2, "scheme_hash": "old",
+        }, None, {"graded": True})
+    assert sheet(db, sh)["ai_result"] is None

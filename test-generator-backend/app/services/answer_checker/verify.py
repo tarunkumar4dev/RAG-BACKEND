@@ -15,11 +15,10 @@ misread word is not caught here (legibility flags + low confidence cover that). 
 """
 
 import json
-import math
 import os
 from typing import Optional
 
-from app.services.answer_checker import crosscheck
+from app.services.answer_checker import crosscheck, evidence
 
 PREFIX = "Second check: "
 VERDICT_FACTOR = {"full": 1.0, "mostly": 0.75, "partial": 0.5, "none": 0.0}
@@ -29,23 +28,18 @@ MAX_LEAVES = int(os.getenv("CHECKER_VERIFY_MAX_LEAVES", "8"))
 MAX_ANSWER_CHARS = 1500
 
 
-def _half_floor(x: float) -> float:
-    return math.floor(x * 2 + 1e-9) / 2
-
-
 def _leaf_marks(points: list, verdicts: dict, binary: bool, cap: float) -> float:
-    total = 0.0
+    scored = []
     for p in points:
         v = verdicts.get(str(p.get("id")), "none")
-        if binary and v != "full":
+        if (binary or p.get("atomic")) and v != "full":
             v = "none"
+        elif v == "mostly" and cap <= 1:
+            v = "full"
         m = float(p.get("max_marks") or 0)
-        total += m if v == "full" else _half_floor(m * VERDICT_FACTOR.get(v, 0.0))
-    if any(abs(float(p.get("max_marks") or 0) * 2 - round(float(p.get("max_marks") or 0) * 2)) > 1e-6 for p in points):
-        # same rule as the first examiner's scoring: fractional points → the answer on the 0.5 grid, ties down
-        full = points and all((verdicts.get(str(p.get("id"))) == "full") for p in points)
-        total = cap if full else math.ceil(total * 2 - 0.5 - 1e-9) / 2
-    return round(min(total, cap), 2)
+        got = evidence.award(m, VERDICT_FACTOR.get(v, 0), p.get("mark_increment", 0.5))
+        scored.append({"max_marks": m, "marks_awarded": got})
+    return evidence.rounded(scored, cap)
 
 
 def tolerance(max_marks: float) -> float:

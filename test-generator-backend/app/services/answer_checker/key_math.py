@@ -79,6 +79,8 @@ def _num(v) -> Number:
 def _check(x: Number) -> Number:
     if isinstance(x, float) and not math.isfinite(x):
         raise EvalError("result is not finite")
+    if isinstance(x, Fraction) and max(x.numerator.bit_length(), x.denominator.bit_length()) > 4096:
+        raise EvalError("Number too large")
     if abs(x) > MAX_MAGNITUDE:
         raise EvalError("result too large")
     return x
@@ -124,7 +126,7 @@ def safe_eval(expr: str, names: Optional[dict] = None) -> Number:
         if isinstance(node, ast.Expression):
             return ev(node.body)
         if isinstance(node, ast.Constant):
-            return _num(node.value)
+            return _check(_num(node.value))
         if isinstance(node, ast.UnaryOp) and isinstance(node.op, (ast.USub, ast.UAdd)):
             v = ev(node.operand)
             return -v if isinstance(node.op, ast.USub) else v
@@ -141,7 +143,7 @@ def safe_eval(expr: str, names: Optional[dict] = None) -> Number:
             raise EvalError("operator not allowed")
         if isinstance(node, ast.Name):
             if node.id in names:
-                return _num(names[node.id])
+                return _check(_num(names[node.id]))
             raise EvalError(f"unknown value '{node.id}'")
         if isinstance(node, ast.Call):
             if (isinstance(node.func, ast.Name) and node.func.id == "sqrt" and len(node.args) == 1
@@ -207,6 +209,8 @@ def parse_value(text) -> Optional[Value]:
             if float(d) == 0:
                 return None
             return Value(Fraction(n) / Fraction(d), scale, percent)
+        if re.fullmatch(r"[+-]?[0-9.]+(?:[eE][+-]?\d{1,2}|\s*[x×*]\s*10\s*\^\s*[+-]?\d{1,2})", s):
+            return Value(safe_eval(s.replace("x", "*")), scale, percent)
         if _PLAIN.match(s):
             return Value(Fraction(s), scale, percent)
         if s.startswith("(") and s.endswith(")") and _PLAIN.match(s[1:-1].strip()):
@@ -369,3 +373,29 @@ def matrix_op(op: str, operands: list):
 
 def format_matrix(m: list) -> str:
     return "[" + "; ".join(" ".join(format_number(x) for x in r) for r in m) + "]"
+
+
+def within_tolerance(expected, actual, rule=None) -> bool:
+    """Exact unless the criterion permits a tolerance. Rounding is decimal half up."""
+    from decimal import Decimal, ROUND_HALF_UP, localcontext
+    if expected == actual:
+        return True
+    if not rule:
+        return False
+    if not isinstance(rule, dict):
+        raise EvalError("Invalid tolerance")
+    absolute = safe_eval(str(rule.get("absolute", 0)))
+    relative = safe_eval(str(rule.get("relative", 0)))
+    if min(absolute, relative) < 0:
+        raise EvalError("Negative tolerance")
+    if abs(expected - actual) <= max(absolute, abs(expected) * relative):
+        return True
+    if "places" in rule or "significant" in rule:
+        with localcontext() as ctx:
+            ctx.prec = 50
+            value = Decimal(expected.numerator) / expected.denominator if isinstance(expected, Fraction) else Decimal(str(expected))
+            places = int(rule["places"]) if "places" in rule else int(rule["significant"]) - value.adjusted() - 1
+            if not -18 <= places <= 18:
+                raise EvalError("Rounding precision out of range")
+            return Fraction(value.quantize(Decimal(1).scaleb(-places), rounding=ROUND_HALF_UP)) == actual
+    return False
