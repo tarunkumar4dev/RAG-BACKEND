@@ -45,7 +45,9 @@ from google.genai import errors as genai_errors
 from google.genai import types as genai_types
 from app.services.math_spans import protect_math_json
 from app.core.config import settings
-from app.services.answer_checker import answer_mapping, cbse_policy, confidence as confidence_rules, crosscheck
+from app.services.answer_checker import answer_mapping, cbse_policy, confidence as confidence_rules, crosscheck, or_groups
+from app.services.answer_checker import mcq_normalize
+from app.services.answer_checker import read_guard, report_language
 from app.services.answer_checker.usage_cost import call_cost_inr
 
 logger = logging.getLogger(__name__)
@@ -598,6 +600,13 @@ def _gemini_rescue(contents: list, tag: str, cause: Exception):
         raise cause from e
 
 
+def _gemini_read(contents: list, tag: str) -> dict:
+    """One forced Gemini vision call, parsed as JSON — the not-located guard's second re-read (read_guard).
+    Reuses the rescue path's _call (builds its own Gemini client, counts against the call cap) + _json_object,
+    so there is no new Gemini code. Raises on any failure; read_guard swallows it."""
+    return _json_object(_call(None, GEMINI_CHECKER_MODEL, contents, tag))
+
+
 def _generate_primary(client, contents: list, tag: str):
     last_error: Optional[Exception] = None
     for attempt in range(1, CHECKER_PRIMARY_ATTEMPTS + 1):
@@ -961,6 +970,18 @@ def _normalize_points(item: dict, marks: float, prefix: str) -> None:
     item["points"] = points
 
 
+def _even_sub_marks(marks: float, n: int) -> list:
+    """A question's marks shared evenly over n sub-parts that print no marks of their own. With
+    CHECKER_HALF_MARK_ROUNDING=on the shares are on the 0.5 grid, extra halves to the last parts (2 over 3 →
+    0.5, 0.5, 1.0); otherwise (and when the grid cannot fit, e.g. 1 mark over 3 parts) the old equal fractions."""
+    from app.services.answer_checker import half_marks
+    if half_marks.enabled():
+        grid = half_marks.split_half(marks, n)
+        if grid:
+            return grid
+    return [marks / n] * n
+
+
 def _apportion(marks: float, weights: list) -> list:
     """`marks` shared over len(weights) points in proportion to the weights (equal when they are all 0), on the
     0.5 grid when there are enough half marks for every point to get one (largest remainder, no point left at 0),
@@ -1177,9 +1198,10 @@ def _validate_rubric(rubric: dict) -> dict:
                 s["sub_id"] = str(s.get("sub_id") or f"{q['q_no']}{chr(96 + i)}")
                 s["marks"] = _num(s.get("marks"))
             if sum(s["marks"] for s in subs) <= 0:
-                for s in subs:
-                    s["marks"] = q["marks"] / len(subs)
+                for s, m in zip(subs, _even_sub_marks(q["marks"], len(subs))):
+                    s["marks"] = m
             _fix_or_subparts(subs, q["q_no"])
+            or_groups.group_subpart_or(q, subs)        # CHECKER_SUBPART_OR: a/b sub-part internal choice (gated)
             sub_sum = _counted_sub_total(subs)
             if abs(sub_sum - q["marks"]) > 0.01:
                 logger.info(f"[RUBRIC] Q{q['q_no']}: sub-parts sum {sub_sum:g} != {q['marks']:g}, using sub-parts")
@@ -1264,6 +1286,8 @@ def _build_rubric_from_files(qp_files, key_files, max_retries: int = 2, teacher_
     key_files = key_files if isinstance(key_files, list) else ([key_files] if key_files else [])
     client = _get_client()
     base = RUBRIC_PROMPT + _MULTI_PAGE_NOTE.format(qp=len(qp_files), key=len(key_files))
+    if or_groups.subpart_or_enabled():                 # CHECKER_SUBPART_OR: sub-part OR schema hint (gated)
+        base += or_groups.PROMPT_NOTE
     if not key_files:
         base += _NO_KEY_NOTE
     if split_basis:
@@ -1499,8 +1523,8 @@ def build_rubric_from_test(test: dict, questions: list, max_retries: int = 2) ->
         if m and abs(m - q["marks"]) > 0.01:
             q["marks"] = m
             if q["subparts"]:
-                for s in q["subparts"]:
-                    s["marks"] = m / len(q["subparts"])
+                for s, sm in zip(q["subparts"], _even_sub_marks(m, len(q["subparts"]))):
+                    s["marks"] = sm
                     _normalize_points(s, s["marks"], s["sub_id"])
             else:
                 _normalize_points(q, m, q["q_no"])
@@ -1632,6 +1656,19 @@ _BENEFIT_OF_THE_DOUBT = """- BENEFIT OF THE DOUBT: when you are genuinely torn b
   more than one step. It cannot award a mark the point does not carry: the marks are fixed by the rubric."""
 
 
+_MCQ_NORMALIZE_RULE = """
+- For MCQ / objective questions, treat ALL of these as the SAME answer:
+  A, a, (a), (A), a), option a, Option A, Ans: A, Ans. (a)
+  If the student wrote the TEXT of an option instead of its letter, match by content.
+  For True/False: True = T = सही = Correct; False = F = गलत = Incorrect.
+  Case, parentheses, and formatting differences are NEVER grounds for deduction."""
+
+
+def _mcq_normalize_rule() -> str:
+    """CHECKER_MCQ_NORMALIZE only: off, the prompt is byte-for-byte what it is today."""
+    return _MCQ_NORMALIZE_RULE if mcq_normalize.enabled() else ""
+
+
 def _build_grading_prompt(rubric: dict, strictness: str, require_identity: bool) -> str:
     rubric_json = json.dumps(_rubric_for_prompt(rubric), indent=1, ensure_ascii=False)
     rule = STRICTNESS_RULES.get(strictness, STRICTNESS_RULES["medium"])
@@ -1654,6 +1691,7 @@ an empty "answers" list. If all three are there → is_valid = true."""
 The student is already known. Set is_valid = true and copy any name / class / roll number you see
 (empty strings if none)."""
 
+    mcq_normalize_rule = _mcq_normalize_rule()
     return f"""You are an experienced examiner checking a handwritten answer sheet against a marking rubric.
 
 {identity}
@@ -1690,7 +1728,7 @@ Rules:
 - Chemical equations: unbalanced but correct reactants/products → "partial" on the equation point.
 - mcq / one_word: only "full" or "none".
 - MCQ with "correct_option": if the student chose that option letter (e.g. "(b)", "b)", "Ans: b"),
-  verdict is "full" regardless of the text that follows. The option letter is authoritative.
+  verdict is "full" regardless of the text that follows. The option letter is authoritative.{mcq_normalize_rule}
 - "evidence": the student's own words for this point, copied from your student_answer (max 20 words), ""
   if nothing written. For a drawing start with [diagram]. The server checks that the quote is in the answer.
 - "reason": one short sentence why. A student and their parent read this on the report, so write it the
@@ -1699,6 +1737,7 @@ Rules:
   reliability, disputed, dispute, might, may, possibly, probably, likely, perhaps, appears, seems,
   suggests, indicates, could be, we believe or estimated. The same applies to "feedback" and
   "overall_remarks". The marks are settled by the time anyone reads them; nothing is in doubt.
+{report_language.TEACHER_VOICE_RULE.strip()}
 - "borderline": true when a careful teacher could reasonably give a different verdict (e.g. a one-word
   answer that names the right thing but not the action asked for). The teacher will review it.
 {doubt_rule}
@@ -1766,12 +1805,20 @@ def _score_leaf(leaf: dict, ans: Optional[dict], answer_type: str, scheme_source
 
     # MCQ safety net: if correct_option is known and student chose it, force full marks
     mcq_override = False
+    mcq_multi = False
     if attempted and answer_type == "mcq" and leaf.get("correct_option"):
-        key_letter, _ = crosscheck.key_option(leaf, leaf["points"])
+        key_letter, key_texts = crosscheck.key_option(leaf, leaf["points"])
         if key_letter:
-            chosen = crosscheck.student_options(str((ans or {}).get("student_answer") or ""))
-            if chosen and chosen[0] == key_letter:
-                mcq_override = True
+            raw_answer = str((ans or {}).get("student_answer") or "")
+            if mcq_normalize.enabled():
+                # CHECKER_MCQ_NORMALIZE: the letter in any shape, the option's text, or True/False in any
+                # wording. Two different options marked -> never auto-graded, the teacher is asked instead.
+                said = mcq_normalize.decide(raw_answer, key_letter, key_texts)
+                mcq_override, mcq_multi = said == "correct", said == "multi"
+            else:
+                chosen = crosscheck.student_options(raw_answer)
+                if chosen and chosen[0] == key_letter:
+                    mcq_override = True
     # R7: an overwritten / doubled MCQ option is never guessed, not even by the option-letter safety net
     overwritten = bool(policy_level) and attempted and cbse_policy.overwritten_option(ans, answer_type)
     plain_override, mcq_override = mcq_override, mcq_override and not overwritten
@@ -1869,6 +1916,8 @@ def _score_leaf(leaf: dict, ans: Optional[dict], answer_type: str, scheme_source
     confidence = str((ans or {}).get("confidence") or ("high" if ans else "medium")).lower()
     legibility = bool((ans or {}).get("legibility_issue"))
     review_reasons = []
+    if mcq_multi:
+        review_reasons.append("More than one option marked — teacher's call")
     if ans is None:
         review_reasons.append("Answer not found on the sheet — please check")
     elif confidence == "low":
@@ -1942,6 +1991,7 @@ def _score(grading: dict, rubric: dict) -> dict:
 
     graded = []
     repair_roman_subparts(rubric)              # stored rubrics from before the (i)/(ii) fix
+    or_groups.repair_subpart_or(rubric)        # CHECKER_SUBPART_OR: stored rubrics from before the a/b fix (gated)
     level = cbse_policy.active_level(rubric)   # None unless CHECKER_LENIENCY=cbse
     for q in rubric["questions"]:
         atype = q.get("answer_type", "")
@@ -2114,6 +2164,19 @@ def grade_sheet(
                 return _generate_json(client, [_grading_prompt(sub_rubric, strictness, False, False), repair_note,
                                                *[pages[i] for i in page_indices]], "GRADE_REPAIR", max_retries)
             grading = answer_mapping.apply(grading, rubric, len(pages), repair=_repair)
+        if read_guard.enabled() and pages:
+            def _relocate(sub_rubric: dict, page_indices: list, relocate_note: str) -> dict:
+                # ONE primary re-read (CHECKER_NOT_LOCATED_GUARD): the not-located questions, ALL page images
+                return _generate_json(client, [_grading_prompt(sub_rubric, strictness, False, False), relocate_note,
+                                               *[pages[i] for i in page_indices]], "GRADE_RELOCATE", max_retries)
+
+            def _relocate_gemini(sub_rubric: dict, page_indices: list, relocate_note: str) -> dict:
+                # ONE forced Gemini re-read (CHECKER_NOT_LOCATED_GEMINI) on the rescue model, for what is still
+                # not located — reuses the existing rescue _call + JSON parsing, no new Gemini code.
+                return _gemini_read([_grading_prompt(sub_rubric, strictness, False, False), relocate_note,
+                                     *[pages[i] for i in page_indices]], "GRADE_RELOCATE_GEMINI")
+            gemini = _relocate_gemini if (read_guard.gemini_enabled() and CHECKER_GEMINI_RESCUE) else None
+            grading = read_guard.relocate(grading, rubric, len(pages), _relocate, gemini)
     finally:
         if own_upload:
             delete_files(pages)
@@ -2148,7 +2211,10 @@ def grade_sheet(
                 "overall_remarks": "Assignment cannot be graded: student identity incomplete."}
     if cbse_policy.enabled() and not rubric.get("strictness"):
         rubric = {**rubric, "strictness": strictness}      # the level falls back to this session's strictness
-    return {**base, "is_valid": True, **_score(grading, rubric)}
+    scored = _score(grading, rubric)
+    if read_guard.enabled():
+        read_guard.mark_missing(scored, grading)
+    return {**base, "is_valid": True, **scored}
 
 
 # ═══════════════════════════════════════════════════════════════════════

@@ -27,6 +27,23 @@ BINARY_TYPES = {"mcq", "one_word"}
 # at most this many answers per copy go to the second examiner (one text-only call); 0 turns it off
 MAX_LEAVES = int(os.getenv("CHECKER_VERIFY_MAX_LEAVES", "8"))
 MAX_ANSWER_CHARS = 1500
+KEY_MISMATCH_CODE = "ANSWER_KEY_MISMATCH"
+
+
+def arithmetic_on() -> bool:
+    """CHECKER_ARITHMETIC_VERIFY=on (off by default): the second examiner also re-solves every numerical question
+    from the given data and, where its answer differs from the marking scheme's, its own answer is used."""
+    return os.getenv("CHECKER_ARITHMETIC_VERIFY", "off").strip().lower() in ("on", "true", "1")
+
+
+# Live paper, 25 Dec 2026: the key itself was wrong (Q10 depreciation 150 instead of (700+50)-650 = 100; Q6 called
+# corporate tax a transfer payment) and a correct student was marked down. The moderator re-derives the answer.
+_ARITHMETIC_RULE = """
+ANSWER-KEY CHECK (do this first): before comparing with the student's work, independently recompute the correct
+answer from the given data for every numerical question, and re-check every factual claim in the marking points.
+Show your working in "working". If your answer differs from the marking points' "expected" answer, set
+"key_mismatch": true, put YOUR answer in "correct_answer", and mark the student against YOUR answer, not the
+marking point. Otherwise "key_mismatch": false."""
 
 
 def _half_floor(x: float) -> float:
@@ -149,11 +166,12 @@ Verdict per point:
   "none"    — missing or wrong (a WRONG statement on the point is "none" even if nearby words are right)
 mcq / one_word: only "full" or "none". Do not reward unrelated extra writing. Do not calculate marks.
 
+{_ARITHMETIC_RULE if arithmetic_on() else ''}
 ANSWERS:
 {body}
 
 Respond ONLY with JSON (no markdown):
-{{"answers": [{{"key": "4", "points": [{{"id": "4.1", "verdict": "full", "reason": "one short sentence"}}]}}]}}
+{{"answers": [{{"key": "4", {('"working": "(700+50)-650 = 100", "key_mismatch": false, "correct_answer": "100", ' if arithmetic_on() else '')}"points": [{{"id": "4.1", "verdict": "full", "reason": "one short sentence"}}]}}]}}
 One entry per answer above, every point of it."""
 
 
@@ -174,12 +192,46 @@ def parse(raw: dict) -> dict:
     return out
 
 
-def apply(result: dict, rubric: dict, keys: list, second: dict) -> dict:
+def parse_key_checks(raw: dict) -> dict:
+    """key → {"correct_answer", "working"} for every answer where the moderator's own working disagrees with the
+    marking scheme (CHECKER_ARITHMETIC_VERIFY). Malformed entries are dropped."""
+    out = {}
+    for a in (raw or {}).get("answers") or []:
+        if isinstance(a, dict) and a.get("key") is not None and a.get("key_mismatch") is True:
+            out[str(a["key"])] = {"correct_answer": str(a.get("correct_answer") or "")[:200],
+                                  "working": str(a.get("working") or "")[:400]}
+    return out
+
+
+def _recount(result: dict) -> None:
+    """A leaf's marks changed: its question and the paper total follow (same arithmetic as _score)."""
+    graded = [g for g in result.get("graded_questions") or [] if isinstance(g, dict)]
+    for gq in graded:
+        subs = [s for s in gq.get("subpart_grades") or [] if s.get("counted") is not False]
+        if subs:
+            gq["marks_awarded"] = round(min(sum(float(s.get("marks_awarded") or 0) for s in subs),
+                                            float(gq.get("max_marks") or math.inf)), 2)
+    pm = float(result.get("max_marks") or 0)
+    total = sum(float(g.get("marks_awarded") or 0) for g in graded if g.get("counted") is not False)
+    total = min(total, pm) if pm else total
+    result["total_marks_awarded"] = round(total, 2)
+    if pm:
+        result["percentage"] = round(total / pm * 100, 1)
+
+
+def apply(result: dict, rubric: dict, keys: list, second: dict, key_checks: Optional[dict] = None) -> dict:
     """Stores `second_check` on each re-marked answer and flags disagreements for review (marks unchanged).
-    Returns {"checked": n, "agreed": n, "disagreed": n}."""
+    key_checks (CHECKER_ARITHMETIC_VERIFY): answers where the moderator's own working disagrees with the key —
+    there the moderator's marks REPLACE the first examiner's (the key was wrong), the answer goes to Review and an
+    ANSWER_KEY_MISMATCH flag is raised; question and paper totals are recounted.
+    Returns {"checked": n, "agreed": n, "disagreed": n, "key_mismatch": n}."""
     rl = _rubric_leaves(rubric)
     by_key = dict(leaves(result))
     stats = {"checked": 0, "agreed": 0, "disagreed": 0}
+    if key_checks is not None:                 # only with CHECKER_ARITHMETIC_VERIFY: off keeps the old shape
+        stats["key_mismatch"] = 0
+    key_checks = key_checks or {}
+    changed = False
     for k in keys:
         leaf, got = by_key.get(k), second.get(k)
         if leaf is None or not got:
@@ -199,6 +251,23 @@ def apply(result: dict, rubric: dict, keys: list, second: dict) -> dict:
                      for p in pts if got[str(p.get("id"))][0] != p.get("verdict")]
         leaf["second_check"] = {"marks": marks2, "agree": agree, "points": differing[:6]}
         stats["checked"] += 1
+        kc = key_checks.get(k)
+        if kc:
+            stats["key_mismatch"] = stats.get("key_mismatch", 0) + 1
+            q_no = leaf.get("sub_id") or leaf.get("q_no") or k
+            leaf["key_check"] = {**kc, "first_marks": float(leaf.get("marks_awarded") or 0), "marks": marks2}
+            if abs(marks2 - float(leaf.get("marks_awarded") or 0)) > 1e-9:
+                leaf["marks_awarded"] = marks2
+                changed = True
+            leaf["review_reasons"] = list(leaf.get("review_reasons") or []) + [
+                f"{PREFIX}the answer key looks wrong here (correct: {kc['correct_answer'] or 'see working'}) — "
+                f"marked against the corrected answer, please confirm"]
+            leaf["needs_review"] = True
+            result["sheet_flags"] = (result.get("sheet_flags") or []) + [{
+                "code": KEY_MISMATCH_CODE, "q_no": str(q_no), "page": None,
+                "message": f"Q{q_no}: the answer key's answer differs from a fresh working "
+                           f"({kc['correct_answer'] or 'see working'}). Check the key."}]
+            continue
         if agree:
             stats["agreed"] += 1
         else:
@@ -206,6 +275,8 @@ def apply(result: dict, rubric: dict, keys: list, second: dict) -> dict:
             reason = f"{PREFIX}a second examiner gave {marks2:g}/{mx:g} (first: {first:g}/{mx:g}) — please look"
             leaf["review_reasons"] = list(leaf.get("review_reasons") or []) + [reason]
             leaf["needs_review"] = True
+    if changed:
+        _recount(result)
     # the parent question of re-marked sub-parts carries their review state, as _score does
     for gq in result.get("graded_questions") or []:
         subs = [s for s in gq.get("subpart_grades") or [] if s.get("counted") is not False]

@@ -24,6 +24,18 @@ def _num(x) -> float:
         return 0.0
 
 
+def round_half(x) -> float:
+    """Nearest 0.5 — the only steps a teacher marks in (0, 0.5, 1, 1.5, ...). 0.67 → 0.5, 0.8 → 1.0, 1.33 → 1.5,
+    26.83 → 27.0. Exact quarters round UP (0.25 → 0.5, 1.75 → 2.0): Python's round() would send 0.25 down but
+    0.75 up (banker's rounding), so it is spelled out as floor(2x + 0.5) instead."""
+    import math
+    return math.floor(_num(x) * 2 + 0.5 + 1e-9) / 2
+
+
+def on_grid(x) -> bool:
+    return abs(_num(x) * 2 - round(_num(x) * 2)) < 1e-6
+
+
 def _g(x: float) -> str:
     """2.0 -> "2", 2.5 -> "2.5" — for the flag message, no trailing ".0"."""
     v = round(float(x), 2)

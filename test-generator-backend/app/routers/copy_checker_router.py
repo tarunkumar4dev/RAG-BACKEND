@@ -35,7 +35,7 @@ from app.routers.smart_assignment_router import (
     _checks_today, _cleanup, _save_to_db, require_caller, with_retry,
 )
 from app.services.answer_checker import (
-    answer_mapping, caps, cbse_policy, key_confirm, name_check, or_groups, paper_max, preprocess,
+    answer_mapping, caps, cbse_policy, half_marks, key_confirm, name_check, or_groups, paper_max, preprocess,
     result_fingerprint, scheme_cache,
 )
 from app.services.answer_checker.copy_check import grade_copy
@@ -335,6 +335,8 @@ def _compact(result: dict) -> dict:
     #  1) hard caps: no total over the paper max, no question over its own (incident 25 Dec 2026: 30.5/30). caps.py
     #  2) OR-choice visibility: explain to the teacher any attempted answer a choice left uncounted. or_groups.py
     #     (copy_check overwrites sheet_flags earlier in the pipeline, so its flag has to be re-added here, after.)
+    #  0) half-mark rounding (CHECKER_HALF_MARK_ROUNDING=on): every mark on the 0.5 grid, before the caps. half_marks.py
+    half_marks.apply(result)
     caps.clamp_result(result)
     or_groups.annotate(result)
     # mapping / name_check / fingerprints / recheck: teacher-facing diagnostics of CHECKER_MAPPING=v2 — no report,
@@ -344,7 +346,9 @@ def _compact(result: dict) -> dict:
     keep = ("graded_questions", "total_marks_awarded", "max_marks", "percentage", "overall_remarks",
             "readability_score", "needs_review_count", "norm_pages", "sheet_flags", "usage", "reliability",
             "mapping", "name_on_sheet", "name_check", "fingerprints", "recheck", "key",
-            "teacher_total", "overridden_questions", "suppressed_by_or")
+            "teacher_total", "overridden_questions", "suppressed_by_or",
+            # the not-located guard's record (question keys and page numbers only), so an incident can be traced
+            "read_retry", "incomplete_read", "not_located")
     return {k: result.get(k) for k in keep if k in result}
 
 
@@ -568,9 +572,10 @@ def _repair_rubric_total(c: _Caller, session: dict) -> None:
         return
     questions = rubric["questions"]
     roman_fixed = repair_roman_subparts(rubric)
+    or_fixed = or_groups.repair_subpart_or(rubric)     # CHECKER_SUBPART_OR: a/b sub-part choice (gated no-op when off)
     _auto_or_groups(questions)
     correct = _counted_total(questions)
-    if not correct or (abs(correct - float(rubric.get("total_marks") or 0)) < 0.01 and not roman_fixed):
+    if not correct or (abs(correct - float(rubric.get("total_marks") or 0)) < 0.01 and not roman_fixed and not or_fixed):
         return
     rubric["total_marks"] = correct
     stated = rubric.get("stated_max_marks")
@@ -916,7 +921,8 @@ async def marked_copy(session_id: str, sheet_index: str, c: _Caller = Depends(re
     try:
         pdf = await generate_marked_copy(    # one final total (earned + grace, capped), as everywhere else
             result["graded_questions"], norm_pages, total_marks_of(sheet, result, paper_max),
-            paper_max, sheet.get("student_name") or None, fetch=fetch)
+            paper_max, sheet.get("student_name") or None, fetch=fetch,
+            incomplete=bool(result.get("incomplete_read")))     # only ever set with CHECKER_NOT_LOCATED_GUARD=on
     except MarkedCopyTooLarge:
         raise HTTPException(status_code=413, detail="This copy has too many pages to download in one file.")
     except Exception as e:
