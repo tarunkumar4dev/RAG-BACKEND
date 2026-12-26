@@ -15,6 +15,7 @@ text_norm.py), using only the standard library (Vercel bundle limits, docs/check
 """
 
 import math
+import os
 import re
 import unicodedata
 from difflib import SequenceMatcher
@@ -165,12 +166,79 @@ def _number(s: str) -> Optional[float]:
         return None
 
 
+# ─── strict comparison (CHECKER_NUMBER_COMPARE) ────────────────────────────────────────────────────────────
+# The loose rules below were written for school arithmetic and break on scientific notation:
+#   · abs_tol=1e-12 makes 1.6e-19 and 1.6e-17 "equal" (their difference is far under 1e-12)
+#   · the "round to the least precise value" rule is ABSOLUTE, so 0.5 * 10**-1 swallows the same pair
+#   · _NUM has no e-notation, so "8e-16" is read as two numbers, 8 and 16
+# Strict: e-notation is parsed, and equality is RELATIVE only, at the precision of the less precise value
+# but never looser than 3 significant figures. Nothing here changes marks — same_quantity only feeds
+# review_leaf's review reasons.
+_NUM_STRICT = (r"[-+]?(?:\d{1,3}(?:,\d{2,3})+|\d+)(?:\.\d+)?(?:\s*/\s*\d+(?:\.\d+)?)?"
+               r"(?:\s*(?:[xX]\s*10\s*\^?|[eE])\s*[-+]?\d+)?")
+_QTY_STRICT = re.compile(rf"(?<![\w.])({_NUM_STRICT})(?:\s*([a-zA-Z\u03a9\u03c9\u00b0/%^0-9]{{1,6}}))?")
+_EXP_TAIL = re.compile(r"(?:x10\^?|e)[-+]?\d+$", re.IGNORECASE)
+MIN_SIG_FIGS = 3
+
+
+def strict_compare_on() -> bool:
+    """CHECKER_NUMBER_COMPARE: off, number parsing and comparison are exactly what they are today."""
+    return os.getenv("CHECKER_NUMBER_COMPARE", "off").strip().lower() in ("on", "true", "1")
+
+
+def _number_strict(s: str) -> Optional[float]:
+    """As _number, plus e-notation ("8e-16", "8E+3")."""
+    s = s.replace(",", "").replace(" ", "")
+    m = re.fullmatch(r"([-+]?[\d.]+)(?:x10\^?|e)([-+]?\d+)", s, re.IGNORECASE)
+    try:
+        if m:
+            return float(m.group(1)) * 10 ** int(m.group(2))
+        return float(Fraction(s)) if "/" in s else float(s)
+    except (ValueError, ZeroDivisionError, OverflowError):
+        return None
+
+
+def sig_figs(text: str) -> int:
+    """Significant figures the text actually states. Leading zeros never count; trailing zeros in a plain
+    integer ("1000") are ambiguous and are not counted; a fraction is exact, so it takes the floor."""
+    s = _EXP_TAIL.sub("", fold(str(text or "")).replace(",", "").replace(" ", "")).lstrip("+-")
+    if "/" in s:
+        return MIN_SIG_FIGS
+    digits = s.replace(".", "").lstrip("0")
+    if not digits:
+        return 1
+    if "." not in s:
+        digits = digits.rstrip("0") or "0"
+    return max(1, len(digits))
+
+
+def same_quantity_strict(expected: Qty, got: Qty) -> Optional[bool]:
+    """True / False, or None when the units cannot be compared. Relative only: no absolute floor, so a
+    difference in the exponent is always a difference."""
+    ev, gv = expected.value, got.value
+    if expected.unit and got.unit and expected.unit != got.unit:
+        ed, gd = UNITS.get(expected.unit), UNITS.get(got.unit)
+        if not (ed and gd):
+            return None
+        if ed[0] != gd[0]:
+            return False                     # different dimensions: not the same quantity
+        ev, gv = ev * ed[1], gv * gd[1]
+    if ev == gv:
+        return True
+    if ev == 0 or gv == 0 or (ev < 0) != (gv < 0):
+        return False
+    sig = max(MIN_SIG_FIGS, min(sig_figs(expected.text), sig_figs(got.text)))
+    return abs(ev - gv) / max(abs(ev), abs(gv)) <= 0.5 * 10 ** -(sig - 1)
+
+
 def quantities(text: str) -> list:
     """Every number in the text, with the unit written right after it (if it is a known unit)."""
+    strict = strict_compare_on()
+    pattern, parse = (_QTY_STRICT, _number_strict) if strict else (_QTY, _number)
     s = _CURRENCY.sub(" ", fold(text))
     out = []
-    for m in _QTY.finditer(s):
-        v = _number(m.group(1))
+    for m in pattern.finditer(s):
+        v = parse(m.group(1))
         if v is None:
             continue
         unit = (m.group(2) or "").lower().rstrip(".") or None
@@ -187,6 +255,8 @@ def _decimals(text: str) -> int:
 
 def same_quantity(expected: Qty, got: Qty) -> Optional[bool]:
     """True / False, or None when the units can't be compared. Precision = that of the less precise value."""
+    if strict_compare_on():
+        return same_quantity_strict(expected, got)
     ev, gv = expected.value, got.value
     if expected.unit and got.unit and expected.unit != got.unit:
         ed, gd = UNITS.get(expected.unit), UNITS.get(got.unit)
