@@ -1,0 +1,47 @@
+{
+  "_comment": "Route A (standard method), synthetic. Q1(a) repeats the production model's reasoning: '+ 70' for net factor income TO abroad.",
+  "solves": [
+    {"id": "1a", "kind": "numerical", "method": "income method, market price first", "unit": "₹ crore",
+     "steps": [
+       {"name": "COE", "expr": "WS + ER", "values": {"WS": {"value": "1,800", "from": "Wages and salaries"}, "ER": {"value": "200", "from": "Employers' contribution to social security schemes"}}},
+       {"name": "OS", "expr": "RI + UP + CT + DIV", "values": {"RI": {"value": "6,000", "from": "Rent and interest"}, "UP": {"value": "400", "from": "Undistributed profits"}, "CT": {"value": "120", "from": "Corporate tax"}, "DIV": {"value": "80", "from": "Dividends"}}},
+       {"name": "NDPmp", "expr": "COE + OS + MI + NIT", "values": {"MI": {"value": "1,000", "from": "Mixed income of self-employed"}, "NIT": {"value": "100", "from": "Net indirect taxes"}}},
+       {"name": "NNPmp", "expr": "NDPmp + NFI", "values": {"NFI": {"value": "70", "from": "Net factor income to abroad"}}}
+     ],
+     "final": "NNPmp", "stated_result": "9,770"},
+    {"id": "1b", "kind": "numerical", "method": "from NDP at market price", "unit": "₹ crore",
+     "steps": [
+       {"name": "COE", "expr": "1800 + 200"},
+       {"name": "OS", "expr": "6000 + 400 + 120 + 80"},
+       {"name": "NDPmp", "expr": "COE + OS + 1000 + 100"},
+       {"name": "GDPfc", "expr": "NDPmp + CFC - NIT", "values": {"CFC": {"value": "50", "from": "Consumption of fixed capital"}, "NIT": {"value": "100", "from": "Net indirect taxes"}}}
+     ],
+     "final": "GDPfc", "stated_result": "9,650"},
+    {"id": "2", "kind": "theory", "key_points": ["Imports of goods and services are more than exports", "Capital outflow is more than capital inflow"]},
+    {"id": "3", "kind": "numerical", "method": "value added method", "unit": "₹ lakh",
+     "steps": [
+       {"name": "VO", "expr": "S + CS", "values": {"S": {"value": "20", "from": "Sales"}, "CS": {"value": "2", "from": "Change in stock"}}},
+       {"name": "NVAfc", "expr": "VO - IC - D - NIT", "values": {"IC": {"value": "5", "from": "Intermediate consumption"}, "D": {"value": "1", "from": "Depreciation"}, "NIT": {"value": "1", "from": "Net indirect taxes"}}}
+     ], "final": "NVAfc", "stated_result": "15"},
+    {"id": "4", "kind": "numerical", "method": "expenditure method", "unit": "₹ crore",
+     "steps": [
+       {"name": "GDPmp", "expr": "C + G + GFCF + ST + X - M", "values": {"C": {"value": "2,000", "from": "Household consumption expenditure"}, "G": {"value": "1,500", "from": "Government final consumption expenditure"}, "GFCF": {"value": "1,000", "from": "Gross fixed capital formation"}, "ST": {"value": "300", "from": "Net addition to stock"}, "X": {"value": "700", "from": "Exports"}, "M": {"value": "200", "from": "Imports"}}},
+       {"name": "NDPfc", "expr": "GDPmp - DEP - NIT", "values": {"DEP": {"value": "250", "from": "Depreciation"}, "NIT": {"value": "350", "from": "Net indirect taxes"}}}
+     ], "final": "NDPfc", "stated_result": "4,700"},
+    {"id": "5", "kind": "numerical", "method": "base-year and current prices", "unit": "₹",
+     "steps": [
+       {"name": "Real", "expr": "20*4 + 30*5 + 10*7 + 15*8"},
+       {"name": "Nominal", "expr": "20*5 + 30*9 + 10*10 + 15*12"}
+     ], "finals": ["Real", "Nominal"], "stated_result": "420; 650"},
+    {"id": "7", "kind": "numerical", "method": "expenditure method", "unit": "₹ crore",
+     "steps": [
+       {"name": "GDPmp", "expr": "2000 + 1500 + 1000 + 400 + 700"},
+       {"name": "NNPfc", "expr": "GDPmp - DEP - NIT + NFIA", "values": {"DEP": {"value": "50", "from": "Depreciation"}, "NIT": {"value": "200", "from": "Net indirect taxes"}, "NFIA": {"value": "100", "from": "Net factor income from abroad"}}}
+     ], "final": "NNPfc", "stated_result": "5,450"},
+    {"id": "11", "kind": "numerical", "method": "deflate by the price index", "unit": "₹ crore",
+     "steps": [{"name": "Real", "expr": "840 / 120 * 100"}], "final": "Real", "stated_result": "700"},
+    {"id": "12", "kind": "numerical", "method": "price index definition", "unit": "",
+     "steps": [{"name": "PI", "expr": "650 / 520 * 100"}], "final": "PI", "stated_result": "125"}
+  ],
+  "_usage": {"input": 9800, "output": 2600}
+}

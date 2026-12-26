@@ -1255,15 +1255,20 @@ def _rubric_json(client, files: list, prompt: str, max_retries: int, tag: str = 
     return _generate_json(client, [*files, prompt + _COMPACT_NOTE], tag, max_retries)
 
 
-def _build_rubric_from_files(qp_files, key_files, max_retries: int = 2, teacher_total: Optional[float] = None) -> dict:
+def _build_rubric_from_files(qp_files, key_files, max_retries: int = 2, teacher_total: Optional[float] = None,
+                             split_basis: bool = False) -> dict:
     """qp_files / key_files: one Gemini file or a list (multi-page photos). key_files may be empty.
-    teacher_total: the paper's total marks as the teacher stated it (the truth when the paper doesn't print marks)."""
+    teacher_total: the paper's total marks as the teacher stated it (the truth when the paper doesn't print marks).
+    split_basis: CHECKER_KEY_CONFIRM is on — each leaf also says whether its split follows CBSE step marking."""
     qp_files = qp_files if isinstance(qp_files, list) else [qp_files]
     key_files = key_files if isinstance(key_files, list) else ([key_files] if key_files else [])
     client = _get_client()
     base = RUBRIC_PROMPT + _MULTI_PAGE_NOTE.format(qp=len(qp_files), key=len(key_files))
     if not key_files:
         base += _NO_KEY_NOTE
+    if split_basis:
+        from app.services.answer_checker import key_generation
+        base += key_generation.STRUCTURE_NOTE
     if teacher_total:
         base += _TEACHER_TOTAL_NOTE.format(total=teacher_total)
     prompt = base
@@ -1302,18 +1307,52 @@ def _build_rubric_from_files(qp_files, key_files, max_retries: int = 2, teacher_
 
 
 def build_rubric(question_paper_path, answer_key_path=None, max_retries: int = 2,
-                 teacher_total: Optional[float] = None) -> dict:
+                 teacher_total: Optional[float] = None, strengthen: bool = False) -> dict:
     """Pass 1 on its own: rubric for a paper + key (reusable for every student of the class).
-    Each argument is a path or a list of paths (multi-page photos); the key may be None / []."""
+    Each argument is a path or a list of paths (multi-page photos); the key may be None / [].
+    strengthen: Check Copies with CHECKER_KEY_CONFIRM on — answers not taken from a teacher's key are solved twice
+    more, by code-checked workings, before the scheme is returned (answer_checker/key_generation.py)."""
     qp = question_paper_path if isinstance(question_paper_path, list) else [question_paper_path]
     key = answer_key_path if isinstance(answer_key_path, list) else ([answer_key_path] if answer_key_path else [])
     start = time.time()
     qp_parts, key_parts = upload_file_groups([qp, key])
     try:
-        rubric = _build_rubric_from_files(qp_parts, key_parts, max_retries, teacher_total)
+        rubric = _build_rubric_from_files(qp_parts, key_parts, max_retries, teacher_total, split_basis=strengthen)
+        if strengthen:
+            _strengthen(rubric, qp_parts)
     finally:
         delete_files([*qp_parts, *key_parts])
     rubric["_rubric_time_s"] = round(time.time() - start, 2)
+    return rubric
+
+
+def _strengthen(rubric: dict, qp_parts: list) -> None:
+    """key_generation.strengthen with the paper pages attached to every solve. Never raises: a scheme without the
+    extra checks is still a scheme (its leaves are then marked unverified for the teacher)."""
+    from app.services.answer_checker import key_generation
+    client = _get_client()
+
+    def call(tag: str, prompt: str) -> dict:
+        with call_settings(max_output_tokens=key_generation.SOLVE_MAX_OUTPUT_TOKENS):
+            return _generate_json(client, [*qp_parts, prompt], tag, max_retries=1)
+
+    try:
+        key_generation.strengthen(rubric, call)
+    except Exception as e:      # noqa: BLE001
+        logger.warning(f"[KEYGEN] skipped, scheme kept as built: {type(e).__name__}")
+
+
+def strengthen_key(rubric: dict, question_paper_path) -> dict:
+    """The same checks for a scheme reused from an earlier check of this paper that was built before them."""
+    qp = question_paper_path if isinstance(question_paper_path, list) else [question_paper_path]
+    from app.services.answer_checker import key_generation
+    if not key_generation.wanted(rubric) or rubric.get("key_generation"):
+        return rubric
+    parts = upload_files(qp)
+    try:
+        _strengthen(rubric, parts)
+    finally:
+        delete_files(parts)
     return rubric
 
 

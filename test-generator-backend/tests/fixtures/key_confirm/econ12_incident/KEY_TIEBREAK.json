@@ -1,0 +1,12 @@
+{
+  "_comment": "Tie-break solve, synthetic: only the item whose two workings disagreed (1a).",
+  "solves": [
+    {"id": "1a", "kind": "numerical", "method": "income method, every item's direction re-read", "unit": "₹ crore",
+     "steps": [
+       {"name": "NDPfc", "expr": "COE + OS + MI", "values": {"COE": {"value": "2000", "from": "Wages and salaries 1,800 + employers' contribution 200"}, "OS": {"value": "6600", "from": "Rent and interest 6,000 + profits 600"}, "MI": {"value": "1000", "from": "Mixed income"}}},
+       {"name": "NNPmp", "expr": "NDPfc + NIT - NFIP", "values": {"NIT": {"value": "100", "from": "Net indirect taxes"}, "NFIP": {"value": "70", "from": "Net factor income to abroad (an outflow)"}}}
+     ],
+     "final": "NNPmp", "stated_result": "9,630"}
+  ],
+  "_usage": {"input": 7600, "output": 450}
+}
