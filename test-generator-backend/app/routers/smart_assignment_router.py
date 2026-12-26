@@ -27,7 +27,7 @@ import tempfile
 import os
 import time
 
-from app.core.auth import AuthUser, require_user
+from app.core.auth import AuthUser, ensure_teacher, require_teacher, require_user
 from app.core.config import settings
 from app.core.database import get_supabase_admin, get_supabase_for_user
 from app.core.quota import ACTION_SHEET, metered
@@ -160,7 +160,7 @@ async def check(
     strictness: str = Form("medium", description="easy | medium | hard | extreme"),
     class_grade: str = Form("", description="Class/Grade (e.g. Class 10)"),
     subject: str = Form("", description="Subject"),
-    user: AuthUser = Depends(require_user),
+    user: AuthUser = Depends(require_teacher),
 ):
     """
     Upload question paper + answer key + student sheet → graded result.
@@ -237,7 +237,7 @@ async def check(
 # ═══════════════════════════════════════════════════════════════════════
 
 @router.get("/result/{check_id}")
-async def get_result(check_id: str, user: AuthUser = Depends(require_user)):
+async def get_result(check_id: str, user: AuthUser = Depends(require_teacher)):
     try:
         uuid.UUID(check_id)
     except ValueError:
@@ -260,7 +260,7 @@ async def get_result(check_id: str, user: AuthUser = Depends(require_user)):
 # ═══════════════════════════════════════════════════════════════════════
 
 @router.get("/history")
-async def get_history(limit: int = 20, offset: int = 0, user: AuthUser = Depends(require_user)):
+async def get_history(limit: int = 20, offset: int = 0, user: AuthUser = Depends(require_teacher)):
     limit = max(1, min(limit, 100))
     offset = max(0, offset)
     try:
@@ -334,6 +334,7 @@ class _Caller:
 async def require_caller(request: Request) -> _Caller:
     user = await require_user(request)
     token = request.headers.get("authorization", "").partition(" ")[2].strip()
+    await ensure_teacher(user, token)
     return _Caller(user, token)
 
 

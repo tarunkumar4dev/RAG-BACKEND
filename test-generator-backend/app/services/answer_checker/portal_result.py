@@ -33,6 +33,7 @@ BLOCKING = frozenset({
     "upload_telemetry_missing",      # we cannot tell how many pages reached it: never assume all of them
     "fallback_model", "bad_scan", "blank_pages",
     "incomplete_read",               # answers not located on the pages (read_guard, CHECKER_NOT_LOCATED_GUARD)
+    "map_or_diagram_question",       # a drawn answer the model must not mark (map_detect, CHECKER_HINDI_SST)
 })
 INFORMATIONAL = frozenset({"empty_answer", "illegible", "low_confidence", "key_missing", "duplicate_pages"})
 
@@ -154,6 +155,9 @@ def copy_integrity(result: dict, pages: list | None = None) -> tuple:
     if result.get("incomplete_read"):          # only ever set with CHECKER_NOT_LOCATED_GUARD=on
         codes.append("incomplete_read")
         detail["not_located"] = list(result["incomplete_read"].get("not_located") or [])
+    if result.get("map_diagram_questions"):    # only ever set with CHECKER_HINDI_SST=on
+        codes.append("map_or_diagram_question")
+        detail["map_diagram"] = list(result["map_diagram_questions"])
     return codes, detail
 
 

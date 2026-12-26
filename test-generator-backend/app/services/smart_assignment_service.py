@@ -1093,12 +1093,31 @@ def repair_roman_subparts(rubric: dict) -> bool:
     return changed
 
 
-def _fix_or_subparts(subs: list, q_no: str) -> None:
+# Sub-parts whose label ends in a LETTER under a deeper base, e.g. "11iva" / "11ivb" = Q11 (iv)(a) OR (iv)(b).
+# _OR_SUB_RE only matches labels ENDING in a roman numeral, so a pair like this is invisible to it.
+_OR_SUB_LETTER_RE = re.compile(r"^(.+?[0-9ivxIVX])\s*[\(\[]?\s*([a-dA-D])\s*[\)\]]?\s*$")
+
+
+def or_context_on() -> bool:
+    """CHECKER_SUBPART_OR_CONTEXT: off, sub-part OR detection behaves exactly as it does today."""
+    return os.getenv("CHECKER_SUBPART_OR_CONTEXT", "off").strip().lower() in ("on", "true", "1")
+
+
+def _fix_or_subparts(subs: list, q_no: str, question_or_group: Optional[str] = None) -> None:
     """Detect OR sub-part pairs (e.g. '36ci'/'36cii') within a question and set or_group on them.
     Only triggers when the shared base includes a letter beyond the question number (a sub-part's
-    own internal choice, like c(i)/c(ii)), never for top-level sub-parts like 5i/5ii."""
+    own internal choice, like c(i)/c(ii)), never for top-level sub-parts like 5i/5ii.
+
+    CHECKER_SUBPART_OR_CONTEXT adds the context this cannot see from the label alone:
+      - a question that is ALREADY one side of a whole-question OR ("12" / "12-OR") must not have its own
+        sub-parts paired again — there the letter a/b IS the alternative label, and 12a(i)/12a(ii) are
+        sequential parts. Pairing them collapsed the question to half its marks.
+      - a pair whose label ends in a LETTER under a roman base ("11iv" + a/b) is a real internal choice and
+        is invisible to _OR_SUB_RE, which only matches labels ending in a roman numeral."""
     if len(subs) < 2:
         return
+    if or_context_on() and question_or_group:
+        return                      # this question is itself an OR alternative: a/b is its label, not a choice
     bases: dict = {}
     for s in subs:
         m = _OR_SUB_RE.match(s["sub_id"])
@@ -1112,6 +1131,27 @@ def _fix_or_subparts(subs: list, q_no: str) -> None:
             continue
         if _roman_siblings(base, q_no):
             continue
+        if len({m["marks"] for m in members}) != 1:
+            continue
+        for m in members:
+            m["or_group"] = base
+    if or_context_on():
+        _fix_or_subparts_letter(subs, q_no)
+
+
+def _fix_or_subparts_letter(subs: list, q_no: str) -> None:
+    """(iv)(a) OR (iv)(b): alternatives labelled with a LETTER under a deeper base. Never fires on ordinary
+    lettered sub-parts (5a / 5b), whose base is the question number itself."""
+    bases: dict = {}
+    for s in subs:
+        if s.get("or_group"):
+            continue
+        m = _OR_SUB_LETTER_RE.match(str(s.get("sub_id") or ""))
+        if m:
+            bases.setdefault(m.group(1).rstrip(), []).append(s)
+    for base, members in bases.items():
+        if len(members) < 2 or base == q_no or base.rstrip().isdigit():
+            continue                                   # "5a"/"5b" are ordinary parts of Q5, not a choice
         if len({m["marks"] for m in members}) != 1:
             continue
         for m in members:
@@ -1200,12 +1240,22 @@ def _validate_rubric(rubric: dict) -> dict:
             if sum(s["marks"] for s in subs) <= 0:
                 for s, m in zip(subs, _even_sub_marks(q["marks"], len(subs))):
                     s["marks"] = m
-            _fix_or_subparts(subs, q["q_no"])
+            _fix_or_subparts(subs, q["q_no"], q.get("or_group"))
             or_groups.group_subpart_or(q, subs)        # CHECKER_SUBPART_OR: a/b sub-part internal choice (gated)
             sub_sum = _counted_sub_total(subs)
             if abs(sub_sum - q["marks"]) > 0.01:
-                logger.info(f"[RUBRIC] Q{q['q_no']}: sub-parts sum {sub_sum:g} != {q['marks']:g}, using sub-parts")
-                q["marks"] = sub_sum
+                if or_context_on():
+                    # Neither number is trusted: the paper printed one, the sub-parts add to another. Keep the
+                    # paper's (it is what the student can earn and it never inflates the max), record BOTH, and
+                    # send the question to the teacher — a wrong total must never reach the student quietly.
+                    logger.info(f"[RUBRIC] Q{q['q_no']}: sub-parts sum {sub_sum:g} != printed {q['marks']:g}, "
+                                f"marks left unresolved for the teacher")
+                    q["marks_conflict"] = {"printed": round(float(q["marks"]), 2), "subparts": round(sub_sum, 2)}
+                    q["needs_review"] = True
+                else:
+                    logger.info(f"[RUBRIC] Q{q['q_no']}: sub-parts sum {sub_sum:g} != {q['marks']:g}, "
+                                f"using sub-parts")
+                    q["marks"] = sub_sum
             for s in subs:
                 _normalize_points(s, s["marks"], s["sub_id"])
                 _flag_key_conflict(s, f"{q.get('question_text', '')} {s.get('text', '')}")
@@ -2054,6 +2104,12 @@ def _score(grading: dict, rubric: dict) -> dict:
         else:
             gq = _score_leaf(q, by_key.get(q["q_no"]), atype, q["scheme_source"], level, q.get("question_text", ""))
             gq.update({"q_no": q["q_no"], "has_subparts": False, "subpart_grades": []})
+        if q.get("marks_conflict"):               # CHECKER_SUBPART_OR_CONTEXT: paper and sub-parts disagree
+            gq["marks_conflict"] = q["marks_conflict"]
+            gq["needs_review"] = True
+            gq["review_reasons"] = sorted(set(gq.get("review_reasons") or [])
+                                          | {"Marks unresolved: the paper and the sub-parts disagree "
+                                             "— please set this question's marks"})
         gq["or_group"] = q.get("or_group")
         gq["scheme_source"] = q["scheme_source"]
         gq["counted"] = True

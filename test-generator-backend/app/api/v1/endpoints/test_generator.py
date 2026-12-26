@@ -42,7 +42,7 @@ from app.services.ncert_dedupe import dedupe_ncert_rows
 from app.services import cbse_syllabus, maths_syllabus, ncert_library, practice_security, pyq_bilingual
 from app.api.v1.endpoints.practice import is_verified_staff
 from app.services.ncert_options import decode_options, strip_option_labels
-from app.core.auth import AuthUser, optional_user, require_user
+from app.core.auth import AuthUser, optional_user, require_teacher
 from app.core.database import get_supabase, get_supabase_admin
 from app.core.config import settings
 from app.core.sanitize import sanitize_like, sanitize_text, sanitize_uuid, validate_class_grade
@@ -828,7 +828,7 @@ def _fail_tests_row(test_id: str, user_id: str) -> None:
 
 
 @router.post("/generate-frontend", response_model=FrontendGenerateResponse)
-async def generate_from_frontend(req: FrontendGenerateRequest, user: AuthUser = Depends(require_user),
+async def generate_from_frontend(req: FrontendGenerateRequest, user: AuthUser = Depends(require_teacher),
                                  idempotency_key: Optional[str] = Header(None, alias="Idempotency-Key", max_length=80)):
     req.userId = user.id  # usage and test owner come from the JWT; the client value is ignored
     start = time.time()
@@ -1052,7 +1052,7 @@ def _same_question(a: Optional[str], b: Optional[str]) -> bool:
 
 
 @router.post("/regenerate-question", response_model=FrontendQuestionResponse)
-async def regenerate_question(body: RegenerateQuestionRequest, user: AuthUser = Depends(require_user)):
+async def regenerate_question(body: RegenerateQuestionRequest, user: AuthUser = Depends(require_teacher)):
     """A new question for the same slot of a paper. One LLM call, no retry (a repeat is refused, not paid for again)."""
     cap_key = f"regen:{user.id}:{body.testId or 'none'}"
     used = int(api_cache.get(cap_key) or 0)
@@ -1120,7 +1120,7 @@ async def regenerate_question(body: RegenerateQuestionRequest, user: AuthUser = 
 
 
 @router.get("/status/{test_id}")
-async def get_test_status(test_id: str, user: AuthUser = Depends(require_user)):
+async def get_test_status(test_id: str, user: AuthUser = Depends(require_teacher)):
     """{"status": generating | draft | failed | saved} for the caller's own paper; 404 for anyone else's."""
     try:
         sanitize_uuid(test_id)
@@ -1994,7 +1994,7 @@ async def _ncert_question_stats_impl(subject: str = "Science", class_grade: str 
 # ═══════════════════════════════════════════════════════════════════════
 
 @router.post("/generate", response_model=TestGenerationResponse)
-async def generate(request: TestGenerationRequest, user: AuthUser = Depends(require_user),
+async def generate(request: TestGenerationRequest, user: AuthUser = Depends(require_teacher),
                    idempotency_key: Optional[str] = Header(None, alias="Idempotency-Key", max_length=80)):
     # Same plan quota as /generate-frontend: one AI paper per call, owner from the JWT.
     request.teacher_id = user.id
@@ -2099,7 +2099,7 @@ def _run_verify(req: VerifyAnswersRequest, user_id: str) -> dict:
 
 
 @router.post("/verify-answers")
-async def verify_answers(req: VerifyAnswersRequest, user: AuthUser = Depends(require_user),
+async def verify_answers(req: VerifyAnswersRequest, user: AuthUser = Depends(require_teacher),
                          idempotency_key: Optional[str] = Header(None, alias="Idempotency-Key", max_length=80)):
     """Second-model check of a generated paper's answer key (app/services: verify_paper / pick_checker).
     Stateless: returns verdicts (ok / fix with corrected key / reject = needs review); the client applies them.
@@ -2123,7 +2123,7 @@ async def verify_answers(req: VerifyAnswersRequest, user: AuthUser = Depends(req
 
 
 @router.post("/feedback", response_model=TestGenerationResponse)
-async def feedback(request: TestFeedbackRequest, user: AuthUser = Depends(require_user)):
+async def feedback(request: TestFeedbackRequest, user: AuthUser = Depends(require_teacher)):
     try:
         return handle_feedback(request)
     except ValueError as e:
@@ -2256,7 +2256,7 @@ def _remove_dropped_questions(supabase, test_id: str, keep_ids: list) -> None:
 
 
 @router.post("/save")
-async def save_test(request: FrontendSaveRequest, user: AuthUser = Depends(require_user)):
+async def save_test(request: FrontendSaveRequest, user: AuthUser = Depends(require_teacher)):
     """Saves the paper's questions, then marks the test saved.
 
     Order matters: the new questions are stored first and only then are removed ones deleted, so a failure
@@ -2388,7 +2388,7 @@ def _delete_blocker(supabase, test_id: str) -> Optional[str]:
 
 
 @router.delete("/test/{test_id}")
-async def delete_test(test_id: str, user: AuthUser = Depends(require_user)):
+async def delete_test(test_id: str, user: AuthUser = Depends(require_teacher)):
     """Deletes one of the caller's own tests from Test History, with its questions. The frontend asks the
     teacher to confirm twice before calling this; there is no undo."""
     try:
@@ -2429,7 +2429,7 @@ async def delete_test(test_id: str, user: AuthUser = Depends(require_user)):
 # ═══════════════════════════════════════════════════════════════════════
 
 @router.post("/tests/{test_id}/add-manual-question")
-async def add_manual_question(test_id: str, req: AddManualQuestionRequest, user: AuthUser = Depends(require_user)):
+async def add_manual_question(test_id: str, req: AddManualQuestionRequest, user: AuthUser = Depends(require_teacher)):
     # SECURITY: Validate UUIDs
     try:
         sanitize_uuid(test_id)
@@ -2503,7 +2503,7 @@ async def add_manual_question(test_id: str, req: AddManualQuestionRequest, user:
 
 
 @router.post("/quiz/create")
-async def create_quiz(settings_req: QuizSettings, user: AuthUser = Depends(require_user)):
+async def create_quiz(settings_req: QuizSettings, user: AuthUser = Depends(require_teacher)):
     # Derive owner strictly from verified JWT; reject cross-teacher spoofing.
     if settings_req.teacher_id and str(settings_req.teacher_id).strip() != user.id:
         raise HTTPException(status_code=403, detail="Cannot create a quiz for another teacher.")
@@ -2532,7 +2532,7 @@ async def create_quiz(settings_req: QuizSettings, user: AuthUser = Depends(requi
 
 
 @router.get("/test/{test_id}")
-async def get_test(test_id: str, user: AuthUser = Depends(require_user)):
+async def get_test(test_id: str, user: AuthUser = Depends(require_teacher)):
     # SECURITY: Validate UUIDs
     try:
         sanitize_uuid(test_id)

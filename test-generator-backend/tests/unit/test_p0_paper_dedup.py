@@ -63,7 +63,7 @@ def test_cbse_paper_drops_the_repeat_across_sections(monkeypatch, no_network, fo
     monkeypatch.setattr(settings, "GEMINI_GEN_MODEL", "primary")
     monkeypatch.setattr(settings, "GEMINI_FALLBACK_MODEL", "")
 
-    def parse(raw, chapter, request, section_key=None):
+    def parse(raw, chapter, request, section_key=None, context_chunks=None):
         fmt = chapter.format.value
         opts = list(g.ASSERTION_REASON_OPTIONS) if fmt == "assertion_reason" else (
             [f"A) {section_key} one", "B) two", "C) three", "D) four"] if fmt == "mcq" else None)
