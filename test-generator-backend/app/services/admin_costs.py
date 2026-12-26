@@ -53,6 +53,8 @@ def feature_of(ai_events_feature: Optional[str]) -> str:
         return "answer_key"
     if f in ("agent", "voice") or f.startswith(("agent_", "voice_")):
         return "voice_agent"
+    if f.startswith("assignment_check"):       # the assignment checker (smart_assignment_router) is the answer checker
+        return "test_checker"
     if f.startswith("practice"):
         return "practice"
     if f == "pyq_extract":

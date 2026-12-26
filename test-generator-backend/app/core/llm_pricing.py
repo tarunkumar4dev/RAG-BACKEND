@@ -7,6 +7,10 @@ USD per 1M tokens (input, output incl. thinking). The Gemini and DeepSeek number
 checker already use (test_generator_service._PRICE_PER_M, answer_checker/usage_cost.py): gemini-3.x-flash $0.75/$3.75
 through 31 Dec 2026, $1.50/$7.50 from 1 Jan 2027. A model not in the table is priced by its family, never as free.
 
+Other copies of these prices, kept apart on purpose (their owners' files): test_generator_service._PRICE_PER_M (USD, paper
+cost line) and answer_checker/usage_cost.py (INR, checker cost; also INR_PER_USD = 84). When a list price changes, change
+all three. They are not imported from here because that would edit files this module does not own.
+
 Env overrides (no deploy of code needed):
   USD_TO_INR            rupees per dollar (default 84, the rate usage_cost.py uses)
   LLM_PRICES_USD_JSON   '{"some-model": [in_per_m, out_per_m]}'  added to / replacing table rows

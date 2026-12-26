@@ -2,8 +2,9 @@
 community quiz) -> public.ai_events (migration 44), the table the cost dashboard already reads.
 
 emit() never waits for the database and never raises: it puts one row on a bounded in-memory queue and returns. A single
-daemon thread writes the queue as ONE batched insert as soon as 20 rows are waiting, or 2 s after the first row, with a
-2.5 s timeout. A failed insert drops that batch and logs a warning (counted in stats()). flush() writes what is left
+daemon thread writes it at once (after a 50 ms grace so a burst travels together): a row arriving on an empty queue is
+written immediately, so a serverless freeze loses as little as possible; while an insert is slow the queue fills and the
+next insert takes up to 20 rows (BATCH_SIZE). One batched insert per write, 2.5 s timeout. A failed insert drops that batch and logs a warning (counted in stats()). flush() writes what is left
 (also registered with atexit). Existing writers (usage_log.log_usage) are not touched.
 
 Ids and token counts only: no prompts, names, phone numbers or question text. A row with a user and no institute gets the
@@ -27,7 +28,7 @@ from app.core import llm_pricing
 logger = logging.getLogger("a4ai.usage")
 
 BATCH_SIZE = 20
-FLUSH_AFTER_S = 2.0
+COALESCE_S = 0.05      # grace after the first row so a burst of rows goes out as one insert
 INSERT_TIMEOUT_S = 2.5
 MAX_QUEUE = 1000
 
@@ -56,7 +57,6 @@ _lock = threading.Lock()
 _wake = threading.Condition(_lock)
 _queue: "deque[dict]" = deque()
 _thread: Optional[threading.Thread] = None
-_first_at = 0.0
 _stats = {"queued": 0, "written": 0, "dropped": 0, "failed_batches": 0}
 
 # Replaceable in tests: insert_fn(rows) -> None (raise on failure); resolve_institute(user_id) -> Optional[str].
@@ -120,25 +120,16 @@ def _write(rows: list) -> None:
 
 
 def _take(n: int) -> list:
-    global _first_at
-    rows = [_queue.popleft() for _ in range(min(n, len(_queue)))]
-    _first_at = time.monotonic() if _queue else 0.0
-    return rows
+    return [_queue.popleft() for _ in range(min(n, len(_queue)))]
 
 
 def _run() -> None:
     while True:
         with _wake:
-            while True:
-                if len(_queue) >= BATCH_SIZE:
-                    break
-                if _queue:
-                    left = FLUSH_AFTER_S - (time.monotonic() - _first_at)
-                    if left <= 0:
-                        break
-                    _wake.wait(left)
-                else:
-                    _wake.wait()
+            while not _queue:
+                _wake.wait()
+            if len(_queue) < BATCH_SIZE:     # a burst arrives within a few ms: let it travel in one insert
+                _wake.wait_for(lambda: len(_queue) >= BATCH_SIZE, timeout=COALESCE_S)
             rows = _take(BATCH_SIZE)
         _write(rows)
 
@@ -152,7 +143,6 @@ def _ensure_thread() -> None:
 
 def enqueue(row: dict) -> bool:
     """Queue one ai_events row. True if queued. Constant time; never raises."""
-    global _first_at
     try:
         if not _enabled():
             return False
@@ -160,8 +150,6 @@ def enqueue(row: dict) -> bool:
             if len(_queue) >= MAX_QUEUE:
                 _stats["dropped"] += 1
                 return False
-            if not _queue:
-                _first_at = time.monotonic()
             _queue.append(row)
             _stats["queued"] += 1
             _ensure_thread()

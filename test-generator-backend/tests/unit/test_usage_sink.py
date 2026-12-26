@@ -60,11 +60,23 @@ def test_25_enqueues_make_two_inserts_and_lose_nothing(sink):
     assert us.stats()["written"] == 25 and us.stats()["dropped"] == 0
 
 
-def test_a_lone_row_is_written_after_about_two_seconds(sink):
+def test_a_lone_row_is_written_at_once_not_after_a_timer(sink):
+    """A row on an empty queue goes out immediately (50 ms grace), so a serverless freeze loses almost nothing."""
+    t0 = time.monotonic()
     us.emit("chat", "deepseek-chat", 10, 5)
-    time.sleep(1.0)
-    assert sink == []
-    assert _wait(lambda: len(sink) == 1, 4.0)
+    assert _wait(lambda: len(sink) == 1, 1.0)
+    assert time.monotonic() - t0 < 0.5
+
+
+def test_under_load_batching_of_20_is_kept(monkeypatch, sink):
+    """While an insert is slow, rows pile up and the next inserts take 20 at a time."""
+    monkeypatch.setattr(us, "_insert_fn", lambda rows: (time.sleep(0.5), sink.append(list(rows))))
+    us.emit("chat", "deepseek-chat", 1, 1)
+    time.sleep(0.2)                                   # the first row is already inside its (slow) insert
+    for _ in range(45):
+        us.emit("chat", "deepseek-chat", 1, 1)
+    assert _wait(lambda: sum(len(b) for b in sink) == 46, 6.0)
+    assert [len(b) for b in sink] == [1, 20, 20, 5]
 
 
 def test_failing_insert_only_logs_a_warning_and_counts_the_drop(monkeypatch, caplog):
@@ -92,13 +104,16 @@ def test_flush_on_exit_writes_what_is_left(sink):
 
 
 def test_queue_is_bounded(monkeypatch, sink):
+    import threading
+    release = threading.Event()
+    monkeypatch.setattr(us, "_insert_fn", lambda rows: (release.wait(5), sink.append(list(rows))))
     monkeypatch.setattr(us, "MAX_QUEUE", 5)
-    monkeypatch.setattr(us, "BATCH_SIZE", 1000)        # nothing is taken while we fill it
-    monkeypatch.setattr(us, "FLUSH_AFTER_S", 60.0)
+    us.emit("chat", "deepseek-chat", 1, 1)
+    time.sleep(0.2)                                   # the writer holds row 1 inside the blocked insert
     results = [us.emit("chat", "deepseek-chat", 1, 1) for _ in range(8)]
     assert results.count(True) == 5 and us.stats()["dropped"] == 3
-    with us._lock:
-        us._queue.clear()
+    release.set()
+    assert _wait(lambda: sum(len(b) for b in sink) == 6)
 
 
 def test_row_shape_and_cost_math(sink):

@@ -390,6 +390,22 @@ def test_app_metadata_rules(monkeypatch):
         assert ep._metadata_says_admin("u") is want, meta
 
 
+def test_user_writable_user_metadata_never_grants_admin(monkeypatch):
+    """A user can edit their own user_metadata: only app_metadata may open the cost page."""
+    from types import SimpleNamespace
+    import app.core.database as db
+    user = SimpleNamespace(app_metadata={}, user_metadata={"platform_admin": True, "role": "admin"})
+    admin = SimpleNamespace(auth=SimpleNamespace(admin=SimpleNamespace(get_user_by_id=lambda uid: SimpleNamespace(user=user))))
+    monkeypatch.setattr(db, "get_supabase_admin", lambda: admin)
+    assert ep._metadata_says_admin("u") is False
+    user.app_metadata = None
+    assert ep._metadata_says_admin("u") is False
+
+
+def test_assignment_check_counts_as_test_checker():
+    assert svc.feature_of("assignment_check") == "test_checker"
+
+
 def test_admin_check_failure_denies_and_is_not_cached(monkeypatch):
     state = {"down": True}
 

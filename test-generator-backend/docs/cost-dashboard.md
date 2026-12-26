@@ -7,10 +7,10 @@ institute and teacher, in rupees. No new database table or SQL: it reads what is
 
 | Feature key | Source rows | Written by |
 |---|---|---|
-| `paper_generator` | `ai_events.feature` = paper, paper_cbse, paper_whatsapp, worksheet_*, module_test | `usage_log.log_usage` (papers, worksheets); `usage_sink` (WhatsApp papers, module tests) |
+| `paper_generator` | `ai_events.feature` = paper, paper_cbse, paper_whatsapp, worksheet_*, module_test | `usage_log.log_usage` (both `/generate` and `/generate-frontend`, worksheets); `usage_sink` (WhatsApp papers, module tests) |
 | `regenerate_question` | question_regen | `usage_log.log_usage` |
 | `answer_key` | paper_verify | `usage_log.log_usage` |
-| `test_checker` | every `checker_usage_events` row | answer checker (`usage_cost.emit_usage_event`) |
+| `test_checker` | every `checker_usage_events` row, and `ai_events.feature` = assignment_check | answer checker (`usage_cost.emit_usage_event`); the assignment checker routes (`/smart-assignment-checker/check`, rubric build, submission grading) through `usage_sink` |
 | `voice_agent` | agent, voice | the voice agent (separate worker) |
 | `practice` | practice* | nothing yet (practice makes no model calls) |
 | `pyq_extract` | pyq_extract | nothing yet |
@@ -21,10 +21,13 @@ already in rupees. All eight feature keys are always in the answer, with zeros w
 
 New in this change: `app/core/usage_sink.py` records the call sites that used to be unrecorded (module processing and
 module-to-test, contest import, WhatsApp papers, chat, community quiz) as `ai_events` rows. It queues the row in memory and a
-background thread writes one batched insert (20 rows or 2 s, 2.5 s timeout). It never blocks or fails the user's request; a
+background thread writes it at once (a row on an empty queue goes out within about 50 ms; while an insert is slow the next
+insert takes up to 20 rows; 2.5 s timeout). It never blocks or fails the user's request; a
 failed insert drops the batch and logs `usage sink: dropped N ai_events rows`. A row queued just before a serverless instance
 is frozen can be lost; the dashboard is an estimate, not a ledger. `tests/unit/test_usage_sink_registry.py` fails when anyone
-adds a provider call in `app/` that is not listed in `usage_sink.PROVIDER_CALL_SITES`.
+adds a provider call in `app/` that is not listed in `usage_sink.PROVIDER_CALL_SITES`, and
+`tests/unit/test_paid_routes_metered.py` drives each paid route with a fake provider and expects exactly one event; it also
+fails if any function that calls a paid service function has no recording in it.
 
 Prices for rows without a cost of their own (chat, modules, quiz): `app/core/llm_pricing.py` (list prices, USD per 1M
 tokens). Override or add a model without a deploy of code: `LLM_PRICES_USD_JSON='{"model-name":[in_per_m,out_per_m]}'`.

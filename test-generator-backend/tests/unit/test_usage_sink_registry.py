@@ -44,8 +44,7 @@ def test_the_recording_claim_is_visible_in_the_code(path, how, note):
     elif how == "via":
         assert "usage_sink" in (ROOT / note).read_text(encoding="utf-8", errors="ignore")
     elif how == "ai_events":
-        # the endpoint that calls the service may be the one logging; accept log_usage anywhere in app/ for these
-        assert any("log_usage" in f.read_text(encoding="utf-8", errors="ignore") for f in APP.rglob("*.py"))
+        pass          # checked per file that calls the service: test_every_caller_of_generate_test_and_verify_paper_logs
     elif how == "checker":
         assert "usage_meter" in src or "_log_usage" in src
     elif how == "unused":
@@ -62,3 +61,13 @@ def test_contest_import_is_recorded_where_its_meter_lives():
     """contest_import_gemini only makes the HTTP calls; the meter and the event are in import_paper."""
     src = (APP / "services" / "contest_import_service.py").read_text(encoding="utf-8")
     assert 'usage_sink.emit_meter("contest_import"' in src
+
+
+def test_every_caller_of_generate_test_and_verify_paper_logs():
+    """Per file, not 'somewhere in app/': a file that uses generate_test / verify_paper must call log_usage itself."""
+    use = re.compile(r"^(?!\s*(from|import)\b)(?!\s*(async\s+)?def\b).*\b(generate_test|verify_paper)\b", re.M)
+    callers = [p for p in APP.rglob("*.py") if "_archived" not in p.as_posix() and "__pycache__" not in p.parts
+               and p.name not in ("test_generator_service.py",) and use.search(p.read_text(encoding="utf-8", errors="ignore"))]
+    assert [p.name for p in callers] == ["test_generator.py"], callers
+    for p in callers:
+        assert "log_usage(" in p.read_text(encoding="utf-8"), f"{p} calls generate_test/verify_paper without log_usage"
