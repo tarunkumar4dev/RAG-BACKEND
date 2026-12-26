@@ -48,8 +48,8 @@ from app.routers.copy_checker_router import _compact, consistency_extras, key_re
 from app.routers.smart_assignment_router import DAILY_LIMIT, _storage_path, day_start_ist
 from app.services import smart_assignment_service as svc
 from app.services.answer_checker import (
-    advanced, answer_mapping, cbse_policy, copy_check, key_confirm, leniency, name_check, or_groups, paper_max,
-    portal_result, preprocess, reliability, result_fingerprint, scheme_cache, upload_validation, verify,
+    advanced, answer_mapping, cbse_policy, copy_check, key_confirm, leniency, name_check, number_guard, or_groups,
+    paper_max, portal_result, preprocess, reliability, result_fingerprint, scheme_cache, upload_validation, verify,
 )
 from app.services.answer_checker.usage_cost import (
     _COUNTERS, _CHECKER_PRICES_USD, INR_PER_USD, _price_inr, add_usage, emit_usage_event, est_cost_inr,
@@ -967,6 +967,7 @@ class JobWorker:
             logger.info(f"[jobs] {self._job_tag} {raised} question(s) already given to the class applied here")
         portal_result.drop_unfit_language(result)      # before the line below, so it fills the gaps
         portal_result.fill_deduction_reasons(result)
+        number_guard.scrub(result, rubric)             # CHECKER_NUMBER_GUARD: drop a remark that quotes a wrong amount
         reasons, confidence, by_q = portal_result.review(result, rubric)
         blocking, integrity = portal_result.copy_integrity(result, sheet.get("pages"))
         model = (next((m for m in graded_by if m != svc.CHECKER_MODEL), None) or self._run_usage.get("model")
@@ -1018,6 +1019,7 @@ class JobWorker:
         result["sheet_flags"] = (result.get("sheet_flags") or []) + flags
         portal_result.drop_unfit_language(result)      # before the line below, so it fills the gaps
         portal_result.fill_deduction_reasons(result)
+        number_guard.scrub(result, rubric)             # CHECKER_NUMBER_GUARD: drop a remark that quotes a wrong amount
         reasons, confidence, by_q = portal_result.review(result, rubric)
         blocking, integrity = portal_result.copy_integrity(result, sheet.get("pages"))
         model = (next((m for m in graded_by if m != svc.CHECKER_MODEL), None) or self._run_usage.get("model")
