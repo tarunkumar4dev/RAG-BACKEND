@@ -76,7 +76,7 @@ def load_papers(folder: Path) -> list:
     for f in sorted(folder.glob("*.json")):
         if f.name.endswith(".partial.json"):  # an extraction that has not finished
             continue
-        data = json.loads(f.read_text())
+        data = json.loads(f.read_text(encoding="utf-8"))   # Devanagari: the Windows default codec cannot read it
         data["_file"] = f.name
         papers.append(data)
     if not papers:

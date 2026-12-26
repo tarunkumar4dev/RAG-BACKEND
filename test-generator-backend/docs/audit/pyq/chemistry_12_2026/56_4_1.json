@@ -1,0 +1,830 @@
+{
+ "exam": "CBSE",
+ "year": 2026,
+ "subject": "Chemistry",
+ "class_grade": "12",
+ "paper": "56/4/1",
+ "source_pdf": "56-4-1.pdf",
+ "questions": [
+  {
+   "question_number": "1",
+   "part": "A",
+   "chapter": "Haloalkanes and Haloarenes",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Oxidation of chloroform by air in the presence of sunlight produces a poisonous gas known as :",
+    "options": [
+     "Mustard gas",
+     "Tear gas",
+     "Chlorine gas",
+     "Phosgene gas"
+    ]
+   },
+   "hi": {
+    "text": "क्लोरोफॉर्म प्रकाश की उपस्थिति में वायु द्वारा ऑक्सीकृत होकर एक विषैली गैस बनाता है जिसे कहते हैं :",
+    "options": [
+     "मस्टर्ड गैस",
+     "आँसू गैस",
+     "क्लोरीन गैस",
+     "फ़ॉस्जीन गैस"
+    ]
+   },
+   "answer": "D: Chloroform oxidizes to phosgene (COCl2) in sunlight and air."
+  },
+  {
+   "question_number": "2",
+   "part": "A",
+   "chapter": "Alcohols, Phenols and Ethers",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Lucas reagent produces cloudiness immediately with :",
+    "options": [
+     "2-methyl-1-propanol",
+     "Butan-2-ol",
+     "2-methyl-2-propanol",
+     "Butan-1-ol"
+    ]
+   },
+   "hi": {
+    "text": "ल्यूकास अभिकर्मक निम्नलिखित में से किसके साथ धुँधलापन तत्काल उत्पन्न कर देता है ?",
+    "options": [
+     "2-मेथिल-1-प्रोपेनॉल",
+     "ब्यूटेन-2-ऑल",
+     "2-मेथिल-2-प्रोपेनॉल",
+     "ब्यूटेन-1-ऑल"
+    ]
+   },
+   "answer": "C: Tertiary alcohols react immediately with Lucas reagent due to stable carbocation formation."
+  },
+  {
+   "question_number": "3",
+   "part": "A",
+   "chapter": "Coordination Compounds",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Which of the following d-orbitals experience more repulsion in the crystal field splitting of octahedral complex ?",
+    "options": [
+     "dxy, dyz, dxz",
+     "dx^2-y^2, dz^2",
+     "dxy, dx^2-y^2",
+     "dxz, dz^2"
+    ]
+   },
+   "hi": {
+    "text": "निम्नलिखित में से कौन-से d-कक्षक अष्टफलकीय संकुल में क्रिस्टल क्षेत्र विपटन द्वारा अधिक प्रतिकर्षण अनुभव करते हैं ?",
+    "options": [
+     "dxy, dyz, dxz",
+     "dx^2-y^2, dz^2",
+     "dxy, dx^2-y^2",
+     "dxz, dz^2"
+    ]
+   },
+   "answer": "B: In octahedral complexes, eg orbitals (dx^2-y^2, dz^2) lie along the axes and experience more repulsion."
+  },
+  {
+   "question_number": "4",
+   "part": "A",
+   "chapter": "Coordination Compounds",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "The chelating ligand used for the treatment of lead poisoning is :",
+    "options": [
+     "Ethane-1,2-diamine",
+     "Oxalate ion",
+     "Dimethylglyoxime",
+     "EDTA"
+    ]
+   },
+   "hi": {
+    "text": "लेड विषाक्तता के उपचार के लिए प्रयुक्त कीलेट लिगन्ड है :",
+    "options": [
+     "एथेन-1,2-डाइऐमीन",
+     "ऑक्सैलेट आयन",
+     "डाइमेथिलग्लाइॉक्सिम",
+     "EDTA"
+    ]
+   },
+   "answer": "D: EDTA is used to bind lead ions in lead poisoning for excretion."
+  },
+  {
+   "question_number": "5",
+   "part": "A",
+   "chapter": "The d- and f-Block Elements",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Manganate ion is paramagnetic due to the presence of :",
+    "options": [
+     "one unpaired electron",
+     "two unpaired electrons",
+     "three unpaired electrons",
+     "fully paired electrons"
+    ]
+   },
+   "hi": {
+    "text": "निम्नलिखित में से किसकी उपस्थिति के कारण मैगनेट आयन अनुचुंबकीय होता है ?",
+    "options": [
+     "एक अयुगलित इलेक्ट्रॉन",
+     "दो अयुगलित इलेक्ट्रॉन",
+     "तीन अयुगलित इलेक्ट्रॉन",
+     "पूर्णतः युगलित इलेक्ट्रॉन"
+    ]
+   },
+   "answer": "A: one unpaired electron"
+  },
+  {
+   "question_number": "6",
+   "part": "A",
+   "chapter": "Amines",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "The correct order of decreasing basicities of C2H5NH2, (C2H5)2NH and (C2H5)3N in aqueous solution is :",
+    "options": [
+     "(C2H5)3N > (C2H5)2NH > C2H5NH2",
+     "(C2H5)2NH > C2H5NH2 > (C2H5)3N",
+     "C2H5NH2 > (C2H5)2NH > (C2H5)3N",
+     "(C2H5)2NH > (C2H5)3N > C2H5NH2"
+    ]
+   },
+   "hi": {
+    "text": "C2H5NH2, (C2H5)2NH और (C2H5)3N के जलीय विलयन में घटती हुई क्षारकता का सही क्रम है :",
+    "options": [
+     "(C2H5)3N > (C2H5)2NH > C2H5NH2",
+     "(C2H5)2NH > C2H5NH2 > (C2H5)3N",
+     "C2H5NH2 > (C2H5)2NH > (C2H5)3N",
+     "(C2H5)2NH > (C2H5)3N > C2H5NH2"
+    ]
+   },
+   "answer": "D: In aqueous ethylamines, secondary > tertiary > primary due to a balance of inductive effect, solvation, and steric hindrance."
+  },
+  {
+   "question_number": "7",
+   "part": "A",
+   "chapter": "Solutions",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "The boiling point of one molal NaCl solution, assuming NaCl to be completely dissociated in water is : (Kb for water = 0.52 K kg mol^–1)",
+    "options": [
+     "100.52°C",
+     "101.04°C",
+     "100.04°C",
+     "101.52°C"
+    ]
+   },
+   "hi": {
+    "text": "एक मोलल NaCl विलयन का क्वथनांक, यह मानते हुए कि NaCl जल में पूर्णतया वियोजित हो गया है, है : (जल के लिए Kb = 0.52 K kg mol^–1)",
+    "options": [
+     "100.52°C",
+     "101.04°C",
+     "100.04°C",
+     "101.52°C"
+    ]
+   },
+   "answer": "B: ΔTb = i * Kb * m = 2 * 0.52 * 1 = 1.04°C, so boiling point = 100 + 1.04 = 101.04°C."
+  },
+  {
+   "question_number": "8",
+   "part": "A",
+   "chapter": "Solutions",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "hard",
+   "en": {
+    "text": "When a liquid and its vapour are at equilibrium and the pressure is suddenly decreased :",
+    "options": [
+     "vapour pressure of the solution increases",
+     "heating occurs",
+     "cooling occurs",
+     "equilibrium remains unaffected"
+    ]
+   },
+   "hi": {
+    "text": "जब कोई द्रव और उसके वाष्प साम्यवस्था में हैं तथा दाब को अचानक कम कर दिया जाता है, तो :",
+    "options": [
+     "विलयन का वाष्प दाब बढ़ता है",
+     "तापन होता है",
+     "शीतलन होता है",
+     "साम्यवस्था अप्रभाविता रहती है"
+    ]
+   },
+   "answer": "C: Sudden decrease in pressure causes rapid evaporation, which is an endothermic process leading to cooling."
+  },
+  {
+   "question_number": "9",
+   "part": "A",
+   "chapter": "Electrochemistry",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Consider the following cell at 298 K :\nMg(s) | Mg^2+(1.0 M) || Cu^2+(1.0 M) | Cu(s)\nHow can we increase the emf of the cell using the same substances ?",
+    "options": [
+     "By decreasing only the [Mg^2+] to 0.1 M",
+     "By decreasing only the [Cu^2+] to 0.1 M",
+     "By increasing both [Mg^2+] and [Cu^2+] to 2.0 M",
+     "By increasing only the [Mg^2+] to 2.0 M"
+    ]
+   },
+   "hi": {
+    "text": "298 K पर निम्नलिखित सेल पर विचार कीजिए :\nMg(s) | Mg^2+(1.0 M) || Cu^2+(1.0 M) | Cu(s)\nउन्हीं पदार्थों का उपयोग करके हम सेल के विद्युत-वाहक बल (emf) को कैसे बढ़ा सकते हैं ?",
+    "options": [
+     "केवल [Mg^2+] को 0.1 M तक घटकर",
+     "केवल [Cu^2+] को 0.1 M तक घटकर",
+     "[Mg^2+] और [Cu^2+] दोनों को 2.0 M तक बढ़ाकर",
+     "केवल [Mg^2+] को 2.0 M तक बढ़ाकर"
+    ]
+   },
+   "answer": "A: E = E° - (0.0591/2) log([Mg^2+]/[Cu^2+]). Decreasing [Mg^2+] decreases the log term, increasing E."
+  },
+  {
+   "question_number": "10",
+   "part": "A",
+   "chapter": "Chemical Kinetics",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "The rate of a first order reaction is 5.6 × 10^–4 mol L^–1 s^–1, when the concentration of reactant is 0.2 mol L^–1. The rate constant 'k' is :",
+    "options": [
+     "5.6 × 10^–3 s^–1",
+     "2.8 × 10^–4 s^–1",
+     "2.8 × 10^–5 s^–1",
+     "2.8 × 10^–3 s^–1"
+    ]
+   },
+   "hi": {
+    "text": "किसी प्रथम कोटि की अभिक्रिया का वेग 5.6 × 10^–4 mol L^–1 s^–1 है, जब अभिकारक की सांद्रता 0.2 mol L^–1 है। वेग स्थिरांक 'k' है :",
+    "options": [
+     "5.6 × 10^–3 s^–1",
+     "2.8 × 10^–4 s^–1",
+     "2.8 × 10^–5 s^–1",
+     "2.8 × 10^–3 s^–1"
+    ]
+   },
+   "answer": "D: k = Rate / [Reactant] = (5.6 × 10^–4) / 0.2 = 2.8 × 10^–3 s^–1."
+  },
+  {
+   "question_number": "11",
+   "part": "A",
+   "chapter": "Biomolecules",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Nucleic acids are polymers of :",
+    "options": [
+     "amino acids",
+     "nucleosides",
+     "nucleotides",
+     "pentose sugar"
+    ]
+   },
+   "hi": {
+    "text": "नूक्लीक अम्ल निम्नलिखित में से किसके बहुलक हैं ?",
+    "options": [
+     "ऐमीनो अम्लों के",
+     "न्यूक्लिओसाइडों के",
+     "न्यूक्लियोटाइड्स के",
+     "पेन्टोस शर्करा के"
+    ]
+   },
+   "answer": "C: Nucleic acids are polymers of nucleotides."
+  },
+  {
+   "question_number": "12",
+   "part": "A",
+   "chapter": "Amines",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "In the reaction of NaOBr with amide, the carbonyl carbon is lost as :",
+    "options": [
+     "HCO3^–",
+     "CO3^2–",
+     "CO2",
+     "CO"
+    ]
+   },
+   "hi": {
+    "text": "NaOBr की ऐमाइड के साथ अभिक्रिया में, कार्बोनिल कार्बन निम्नलिखित में से किस रूप में लुप्त होता है ?",
+    "options": [
+     "HCO3^–",
+     "CO3^2–",
+     "CO2",
+     "CO"
+    ]
+   },
+   "answer": "B: In Hofmann bromamide degradation, the carbonyl carbon is lost as carbonate (CO3^2–)."
+  },
+  {
+   "question_number": "13",
+   "part": "A",
+   "chapter": "Alcohols, Phenols and Ethers",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Assertion (A) : Alcohols act as Bronsted bases as well as Bronsted acids.\nReason (R) : It is due to the presence of unshared electron pairs on oxygen atom and presence of polar O–H bond.",
+    "options": [
+     "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
+     "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A).",
+     "Assertion (A) is true, but Reason (R) is false.",
+     "Assertion (A) is false, but Reason (R) is true."
+    ]
+   },
+   "hi": {
+    "text": "अभिकथन (A) : एल्कोहॉल ब्रन्स्टेड क्षारक और ब्रन्स्टेड अम्ल दोनों की भाँति कार्य करते हैं।\nकारण (R) : यह ऑक्सीजन परमाणु पर असहभाजित इलेक्ट्रॉन युगल की उपस्थिति और ध्रुवीय O–H आबंध की उपस्थिति के कारण होता है।",
+    "options": [
+     "अभिकथन (A) और कारण (R) दोनों सही हैं और कारण (R), अभिकथन (A) की सही व्याख्या करता है।",
+     "अभिकथन (A) और कारण (R) दोनों सही हैं, परन्तु कारण (R), अभिकथन (A) की सही व्याख्या नहीं करता है।",
+     "अभिकथन (A) सही है, परन्तु कारण (R) ग़लत है।",
+     "अभिकथन (A) ग़लत है, परन्तु कारण (R) सही है।"
+    ]
+   },
+   "answer": "A: Both assertion and reason are true and correctly explain each other."
+  },
+  {
+   "question_number": "14",
+   "part": "A",
+   "chapter": "Amines",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Assertion (A) : Diazonium salts of aromatic amines are more stable than those of aliphatic amines.\nReason (R) : Diazonium salts of aliphatic amines undergo resonance.",
+    "options": [
+     "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
+     "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A).",
+     "Assertion (A) is true, but Reason (R) is false.",
+     "Assertion (A) is false, but Reason (R) is true."
+    ]
+   },
+   "hi": {
+    "text": "अभिकथन (A) : ऐलिफैटिक ऐमीनों के डाइऐजोनियम लवणों की तुलना में ऐरोमैटिक ऐमीनों के डाइऐजोनियम लवण अधिक स्थायी होते हैं।\nकारण (R) : ऐलिफैटिक ऐमीनों के डाइऐजोनियम लवणों में अनुनाद होता है।",
+    "options": [
+     "अभिकथन (A) और कारण (R) दोनों सही हैं और कारण (R), अभिकथन (A) की सही व्याख्या करता है।",
+     "अभिकथन (A) और कारण (R) दोनों सही हैं, परन्तु कारण (R), अभिकथन (A) की सही व्याख्या नहीं करता है।",
+     "अभिकथन (A) सही है, परन्तु कारण (R) ग़लत है।",
+     "अभिकथन (A) ग़लत है, परन्तु कारण (R) सही है।"
+    ]
+   },
+   "answer": "C: Aromatic diazonium salts are stabilized by resonance, whereas aliphatic ones are unstable and undergo rapid decomposition. Thus Reason is false."
+  },
+  {
+   "question_number": "15",
+   "part": "A",
+   "chapter": "Chemical Kinetics",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Assertion (A) : For complex reaction, order of reaction is given by the slowest step.\nReason (R) : Order of a reaction is an experimental quantity.",
+    "options": [
+     "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
+     "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A).",
+     "Assertion (A) is true, but Reason (R) is false.",
+     "Assertion (A) is false, but Reason (R) is true."
+    ]
+   },
+   "hi": {
+    "text": "अभिकथन (A) : जटिल अभिक्रिया के लिए, अभिक्रिया की कोटि सबसे धीमी चरण द्वारा दी जाती है।\nकारण (R) : अभिक्रिया की कोटि एक प्रायोगिक मात्रा है।",
+    "options": [
+     "अभिकथन (A) और कारण (R) दोनों सही हैं और कारण (R), अभिकथन (A) की सही व्याख्या करता है।",
+     "अभिकथन (A) और कारण (R) दोनों सही हैं, परन्तु कारण (R), अभिकथन (A) की सही व्याख्या नहीं करता है।",
+     "अभिकथन (A) सही है, परन्तु कारण (R) ग़लत है।",
+     "अभिकथन (A) ग़लत है, परन्तु कारण (R) सही है।"
+    ]
+   },
+   "answer": "B: Both statements are true, but the reason is not the correct explanation of the assertion."
+  },
+  {
+   "question_number": "16",
+   "part": "A",
+   "chapter": "The d- and f-Block Elements",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Assertion (A) : E°(Sc^3+/Sc^2+) has low value.\nReason (R) : Because of the stability of Sc^3+ ion which has a noble gas configuration.",
+    "options": [
+     "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
+     "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A).",
+     "Assertion (A) is true, but Reason (R) is false.",
+     "Assertion (A) is false, but Reason (R) is true."
+    ]
+   },
+   "hi": {
+    "text": "अभिकथन (A) : E°(Sc^3+/Sc^2+) का मान निम्न होता है।\nकारण (R) : Sc^3+ आयन के स्थायित्व के कारण जिसका उत्कृष्ट गैस विन्यास होता है।",
+    "options": [
+     "अभिकथन (A) और कारण (R) दोनों सही हैं और कारण (R), अभिकथन (A) की सही व्याख्या करता है।",
+     "अभिकथन (A) और कारण (R) दोनों सही हैं, परन्तु कारण (R), अभिकथन (A) की सही व्याख्या नहीं करता है।",
+     "अभिकथन (A) सही है, परन्तु कारण (R) ग़लत है।",
+     "अभिकथन (A) ग़लत है, परन्तु कारण (R) सही है।"
+    ]
+   },
+   "answer": "A: Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A)."
+  },
+  {
+   "question_number": "17",
+   "part": "B",
+   "chapter": "Chemical Kinetics",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "easy",
+   "en": {
+    "text": "(a) Reactions of which order will show the rate to be independent of the concentration of the reactant ? Give one example of this order.\n(b) State the condition under which a bimolecular reaction may be kinetically a first order reaction.",
+    "options": []
+   },
+   "hi": {
+    "text": "(क) कौन-सी कोटि का अभिक्रिया वेग अभिकारक की सांद्रता पर निर्भरता से स्वतंत्र होता है ? कोटि का एक उदाहरण दीजिए।\n(ख) उस परिस्थिति को बताइए जिसमें कोई द्विअणुक अभिक्रिया गतिकतः प्रथम कोटि की अभिक्रिया हो जाती है।",
+    "options": []
+   },
+   "answer": "(a) Zero order. Example: Decomposition of HI on gold surface. (b) When one of the reactants is taken in large excess (pseudo first order reaction)."
+  },
+  {
+   "question_number": "18(a)",
+   "part": "B",
+   "chapter": "Solutions",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "(a) Explain the following with the help of Henry's law :\n(i) Bends\n(ii) Anoxia",
+    "options": []
+   },
+   "hi": {
+    "text": "(क) हेनरी नियम की सहायता से निम्नलिखित की व्याख्या कीजिए :\n(i) बैंड्स\n(ii) ऐनॉक्सिया",
+    "options": []
+   },
+   "answer": "(i) Bends: Scuba divers experience release of N2 bubbles in blood due to reduced pressure at surface. (ii) Anoxia: At high altitudes, low partial pressure of O2 causes low blood oxygen concentration."
+  },
+  {
+   "question_number": "18(b)",
+   "part": "B",
+   "chapter": "Solutions",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "(b) How does sprinkling of salt help in clearing the snow covered roads in hilly areas ? Write the name of the colligative property involved in this process.",
+    "options": []
+   },
+   "hi": {
+    "text": "(ख) पहाड़ी क्षेत्रों में बर्फ से ढकी सड़कों को साफ करने के लिए नमक छिड़कना कैसे सहायक होता है ? इस प्रक्रिया में सम्मिलित अणुसंख्य गुणधर्म का नाम लिखिए।",
+    "options": []
+   },
+   "answer": "Salt depresses the freezing point of water, melting the ice. Colligative property: Depression in freezing point."
+  },
+  {
+   "question_number": "19",
+   "part": "B",
+   "chapter": "Coordination Compounds",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "Write IUPAC names of the following compounds :\n(a) [Cr(NH3)4(ONO)Cl] NO3\n(b) Na[Ag(CN)2]",
+    "options": []
+   },
+   "hi": {
+    "text": "निम्नलिखित यौगिकों के IUPAC नाम लिखिए :\n(क) [Cr(NH3)4(ONO)Cl] NO3\n(ख) Na[Ag(CN)2]",
+    "options": []
+   },
+   "answer": "(a) Tetraamminetorochloridonitrito-O-chromium(III) nitrate (b) Sodium dicyanoargentate(I)"
+  },
+  {
+   "question_number": "20",
+   "part": "B",
+   "chapter": "Biomolecules",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "easy",
+   "en": {
+    "text": "What are the hydrolysis products of the following ?\n(a) Lactose\n(b) DNA containing Thymine",
+    "options": []
+   },
+   "hi": {
+    "text": "निम्नलिखित के जल-अपघटन उत्पाद क्या हैं ?\n(क) लैक्टोज\n(ख) थायमीन युक्त DNA",
+    "options": []
+   },
+   "answer": "(a) Glucose and Galactose (b) Deoxyribose sugar, phosphoric acid, and nitrogenous bases (adenine, guanine, cytosine, thymine)"
+  },
+  {
+   "question_number": "21",
+   "part": "B",
+   "chapter": "Haloalkanes and Haloarenes",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "Draw the structures of major product(s) in each of the following reactions :\n(a) 1-chloro-2,4-dinitrobenzene ->(i) NaOH, 368 K (ii) H+\n(b) CH3CH = C(CH3)2 + HBr →",
+    "options": []
+   },
+   "hi": {
+    "text": "निम्नलिखित प्रत्येक अभिक्रिया के मुख्य उत्पाद/उत्पादों की संरचनाएँ बनाइए :\n(क) 1-chloro-2,4-dinitrobenzene ->(i) NaOH, 368 K (ii) H+\n(ख) CH3CH = C(CH3)2 + HBr →",
+    "options": []
+   },
+   "answer": "(a) 2,4-dinitrophenol (b) 2-bromo-2-methylbutane"
+  },
+  {
+   "question_number": "22",
+   "part": "C",
+   "chapter": "Amines",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "hard",
+   "en": {
+    "text": "Write the structures of A, B and C in the following reactions :\n(a) Aniline ->((CH3CO)2O) A ->(Br2 / CH3COOH) B ->(H+) C\n(b) 2-bromo-4-nitrotoluene ->(Fe + HCl) A ->(NaNO2 + HCl, 273 - 278 K) B ->(H3PO2 + H2O) C",
+    "options": []
+   },
+   "hi": {
+    "text": "निम्नलिखित अभिक्रियाओं में A, B और C की संरचनाएँ लिखिए :\n(क) Aniline ->((CH3CO)2O) A ->(Br2 / CH3COOH) B ->(H+) C\n(ख) 2-bromo-4-nitrotoluene ->(Fe + HCl) A ->(NaNO2 + HCl, 273 - 278 K) B ->(H3PO2 + H2O) C",
+    "options": []
+   },
+   "answer": "(a) A: Acetanilide, B: 4-bromoacetanilide, C: 4-bromoaniline (b) A: 2-bromo-4-methylaniline, B: 2-bromo-4-methylbenzenediazonium chloride, C: 1-bromo-4-methylbenzene"
+  },
+  {
+   "question_number": "23",
+   "part": "C",
+   "chapter": "Aldehydes, Ketones and Carboxylic Acids",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "hard",
+   "en": {
+    "text": "What happens when :\n(a) Propanenitrile is treated with phenyl magnesium bromide followed by hydrolysis ?\n(b) p-fluorotoluene is treated with CrO3 in the presence of acetic anhydride followed by hydrolysis with aqueous acid.\n(c) Phthalic acid is treated with NH3 followed by heating ?\nWrite chemical reactions in support of your answer.",
+    "options": []
+   },
+   "hi": {
+    "text": "क्या होता है :\n(क) प्रोपेननाइट्राइल को फेनिल मैग्नीशियम ब्रोमाइड के साथ अभिकृत करने के उपरान्त जल-अपघटन करने पर ?\n(ख) ऐसीटिक एनहाइड्राइड की उपस्थिति में p-फ्लुओरोटोलुईन को CrO3 के साथ अभिकृत करने के उपरान्त जलीय अम्ल के साथ जल-अपघटन करने पर ?\n(ग) थैलिक अम्ल को NH3 के साथ अभिकृत करके गर्म करने पर ?\nअपने उत्तर के समर्थन में रासायनिक अभिक्रियाएँ लिखिए।",
+    "options": []
+   },
+   "answer": "(a) Propiophenone is formed (b) 4-fluorobenzaldehyde is formed (c) Phthalimide is formed"
+  },
+  {
+   "question_number": "24",
+   "part": "C",
+   "chapter": "Electrochemistry",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Answer the following questions :\n(a) Why is direct current (DC) not used to measure the resistance of an ionic solution ?\n(b) Why are the products of electrolysis different for the electrolysis of aqueous solution of AgNO3 with silver electrodes and electrolysis of aqueous solution of AgNO3 with platinum electrodes ?\n(c) Why are magnesium blocks fixed to the iron pipelines carrying water ?",
+    "options": []
+   },
+   "hi": {
+    "text": "निम्नलिखित प्रश्नों के उत्तर दीजिए :\n(क) किसी आयनिक विलयन के प्रतिरोध मापन के लिए दिष्ट धारा (DC) क्यों नहीं प्रयुक्त की जाती है ?\n(ख) सिल्वर इलेक्ट्रोडों के साथ AgNO3 के जलीय विलयन के विद्युत-अपघटन के उत्पाद, प्लैटिनम इलेक्ट्रोडों के साथ AgNO3 के जलीय विलयन के विद्युत-अपघटन के उत्पादों से भिन्न क्यों होते हैं ?\n(ग) जल ले जाने वाली लोहे की पाइपलाइनों में मैग्नीशियम के ब्लॉक क्यों लगा दिए जाते हैं ?",
+    "options": []
+   },
+   "answer": "(a) DC changes the composition of the solution due to electrolysis. (b) With Ag electrodes, Ag is oxidized at the anode and reduced at the cathode; with Pt electrodes, water is oxidized to O2 at the anode. (c) Mg acts as a sacrificial anode to prevent rusting of iron."
+  },
+  {
+   "question_number": "25(a)",
+   "part": "C",
+   "chapter": "Coordination Compounds",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "hard",
+   "en": {
+    "text": "When a coordination compound CoCl3 . 6NH3 is mixed with excess of AgNO3 solution, 3 moles of AgCl are precipitated per mole of the compound. Write the structural formula of the complex, IUPAC name, its hybridisation and magnetic behaviour on the basis of valence bond theory.",
+    "options": []
+   },
+   "hi": {
+    "text": "जब उपसहसंयोजन यौगिक CoCl3 . 6NH3 को AgNO3 विलयन के आधिक्य के साथ मिलाया जाता है, तो यौगिक के प्रति मोल के लिए AgCl के 3 मोल अवक्षेपित हो जाते हैं । संकुल का संरचनात्मक सूत्र, IUPAC नाम तथा संयोजकता आबंध सिद्धांत के आधार पर इसका संकरण और चुंबकीय व्यवहार लिखिए ।",
+    "options": []
+   },
+   "answer": "[Co(NH3)6]Cl3; Hexaamminenickel(III) chloride (wait, Hexaamminecobalt(III) chloride); sp^3d^2; Paramagnetic (4 unpaired electrons)."
+  },
+  {
+   "question_number": "25(b)",
+   "part": "C",
+   "chapter": "Coordination Compounds",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "OR\n(i) How many geometrical isomers are possible in each of the following complexes ?\n(I) [Cr(C2O4)3]^3–\n(II) [Co(NH3)3Cl3]\n(ii) [Co(NH3)6]^3+ is an inner orbital complex whereas [Ni(NH3)6]^2+ is an outer orbital complex. Why ? [Atomic number : Co = 27, Ni = 28]\n(iii) Write the formula of Wilkinson catalyst and its use.",
+    "options": []
+   },
+   "hi": {
+    "text": "अथवा\n(ख) (i) निम्नलिखित प्रत्येक संकुल में कितने ज्यामितीय समावयव सम्भव हैं ?\n(I) [Cr(C2O4)3]^3–\n(II) [Co(NH3)3Cl3]\n(ii) [Co(NH3)6]^3+ एक आंतरिक कक्षाक संकुल है जबकि [Ni(NH3)6]^2+ एक बाह्य कक्षाक संकुल है । क्यों ?\n[परमाणु क्रमांक : Co = 27, Ni = 28]\n(iii) विल्किंसन उत्प्रेरक का सूत्र एवं इसका उपयोग लिखिए ।",
+    "options": []
+   },
+   "answer": "(i) (I) 0 (optical isomers exist, but geometrical isomers = 0), (II) 2 (fac and mer). (ii) Co^3+ has 6 d-electrons allowing d^2sp^3 pairing (inner orbital), while Ni^2+ has 8 d-electrons forming sp^3d^2 (outer orbital). (iii) [(PPh3)3RhCl], used as a catalyst in hydrogenation of alkenes."
+  },
+  {
+   "question_number": "26",
+   "part": "C",
+   "chapter": "Solutions",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "hard",
+   "en": {
+    "text": "Calculate the vapour pressure of a solution containing 61 g of benzoic acid (molar mass = 122 g mol^–1) dissolved in 500 g of benzene when the vapour pressure of pure benzene at this temperature of experiment is 66 torr. Assume complete dimerization of benzoic acid in benzene.",
+    "options": []
+   },
+   "hi": {
+    "text": "500 g बेन्जीन में 61 g बेन्जोइक अम्ल (मोलर द्रव्यमान = 122 g mol^–1) घोलकर बने विलयन का वाष्प दाब परिकलित कीजिए जब प्रयोग के ताप पर शुद्ध बेन्जीन का वाष्प दाब 66 टॉर है । यह मान लीजिए कि बेन्जीन में बेन्जोइक अम्ल का पूर्ण द्वितयन हो गया है ।",
+    "options": []
+   },
+   "answer": "65.2 torr; i = 0.5 for complete dimerization, moles of benzoic acid = 0.5 mol, benzene = 500/78 = 6.41 mol, lowering of vapour pressure calculation yields P = 65.2 torr."
+  },
+  {
+   "question_number": "27",
+   "part": "C",
+   "chapter": "Chemical Kinetics",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Consider the decomposition of hydrogen peroxide (H2O2) as per the equation given below :\n2H2O2 →(I^–, Alkaline medium) 2H2O + O2\nThe mechanism for this reaction was found to be :\nStep I : H2O2 + I^– → H2O + IO^– (slow)\nStep II : H2O2 + IO^– → H2O + I^– + O2 (fast)\n(a) Write the rate law expression.\n(b) Determine the order of reaction with respect to H2O2, I^– and overall order of reaction.\n(c) What is the molecularity of the reaction in Step II ?",
+    "options": []
+   },
+   "hi": {
+    "text": "नीचे दिए गए समीकरण के अनुसार हाइड्रोजन परॉक्साइड (H2O2) के अपघटन पर विचार कीजिए :\n2H2O2 →(I^–, क्षारीय माध्यम) 2H2O + O2\nइस अभिक्रिया के लिए निम्नलिखित क्रियाविधि पाई गई :\nपद I : H2O2 + I^– → H2O + IO^– (मंद)\nपद II : H2O2 + IO^– → H2O + I^– + O2 (तीव्र)\n(क) वेग नियम व्यंजक लिखिए ।\n(ख) H2O2, I^– के सापेक्ष अभिक्रिया की कोटि एवं समग्र अभिक्रिया की कोटि निर्धारित कीजिए ।\n(ग) पद II में अभिक्रिया की आणविकता क्या है ?",
+    "options": []
+   },
+   "answer": "(a) Rate = k[H2O2][I^–]. (b) Order w.r.t. H2O2 is 1, w.r.t. I^– is 1, overall order = 2. (c) Molecularity of Step II = 2."
+  },
+  {
+   "question_number": "28",
+   "part": "C",
+   "chapter": "Haloalkanes and Haloarenes",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Answer the following :\n(a) Which isomer of C4H9Br is most reactive towards SN1 reaction ?\n(b) Predict the alkene that would be formed by dehydrohalogenation of 1-Bromo-1-methylcyclohexane.\n(c) Although chlorine shows strong –I effect, yet it is ortho- and para-directing in electrophilic aromatic substitution reactions. Why ?",
+    "options": []
+   },
+   "hi": {
+    "text": "निम्नलिखित के उत्तर दीजिए :\n(क) C4H9Br का कौन-सा समावयव SN1 अभिक्रिया के प्रति सर्वाधिक अभिक्रियाशील है ?\n(ख) 1-ब्रोमो-1-मेथिलसाइक्लोहैक्सेन के विहाइड्रोहैലോजनीकरण द्वारा बनने वाले एल्कीन की प्रागुक्ति कीजिए ।\n(ग) यद्यपि क्लोरीन प्रबल –I प्रभाव दर्शाती है, फिर भी यह इलेक्ट्रॉनरागी ऐरोमैटिक प्रतिस्थापन अभिक्रियाओं में यह ऑर्थो- और पैरा-निर्देशक है । क्यों ?",
+    "options": []
+   },
+   "answer": "(a) 2-bromo-2-methylpropane (tert-butyl bromide). (b) 1-methylcyclohexene. (c) Due to resonance effect (+M effect) which outweighs the –I effect at ortho and para positions."
+  },
+  {
+   "question_number": "29",
+   "part": "D",
+   "chapter": "Alcohols, Phenols and Ethers",
+   "question_type": "case_study",
+   "marks": 4,
+   "difficulty": "medium",
+   "en": {
+    "text": "Alcohols and Phenols are acidic in nature. Electron withdrawing groups in phenol increase its acidic strength and electron releasing groups decrease it. Alcohols undergo nucleophilic substitution with hydrogen halides to yield alkyl halides. Dehydration of alcohols gives alkenes. On oxidation, primary alcohols yield aldehydes with mild oxidising agents, while strong oxidising agents yield carboxylic acids, whereas secondary alcohols yield ketones. Tertiary alcohols are resistant to oxidation. The presence of –OH group in phenols activates the aromatic ring towards electrophilic substitution and directs the incoming group to ortho and para positions due to resonance effect.\nAnswer the following questions :\n(a) Write the mechanism of acid dehydration of ethanol to yield ethene.\n(b) (i) Why are tertiary alcohols resistant to oxidation ?\nOR\n(b) (ii) Write the structure of the major product expected from the dinitration of 3-methylphenol.\n(c) Why is ortho-nitrophenol more acidic than ortho-methoxyphenol ?",
+    "options": []
+   },
+   "hi": {
+    "text": "ऐल्कोहॉल और फिनॉल अम्लीय प्रकृति की होती हैं । फिनॉलों में इलेक्ट्रॉन अपनयक समूह इनकी अम्लीय प्रबलता को बढ़ाते हैं तथा इलेक्ट्रॉन दाता (विमोचक) समूह अम्लीय प्रबलता को कम करते हैं । ऐल्कोहॉल हाइड्रोजन हैलाइडों के साथ नाभिकरागी प्रतिस्थापन द्वारा ऐल्किल हैलाइड प्रदान करते हैं । ऐल्कोहॉलों का निर्जलन एल्कीन देता है । दुर्बल ऑक्सीकारकों द्वारा प्राथमिक ऐल्कोहॉल ऑक्सीकृत होकर ऐल्डिहाइड प्रदान करते हैं तथा प्रबल ऑक्सीकारकों द्वारा कार्बोक्सिलिक अम्ल प्राप्त होते हैं, जबकि द्वितीयक ऐल्कोहॉल कीटोन देते हैं । तृतीयक ऐल्कोहॉल, ऑक्सीकरण प्रतिरोधी होते हैं । फिनॉलों में, –OH समूह की उपस्थिति, ऐरोमैटिक वलय को इलेक्ट्रॉनरागी प्रतिस्थापन के प्रति सक्रिय कर देती है एवं अनुनादी प्रभाव के कारण आने वाले समूह को ऑर्थो और पैरा स्थितियों की ओर निर्देशित करती है ।\nनिम्नलिखित प्रश्नों के उत्तर दीजिए :\n(क) एथेनॉल के अम्ल निर्जलन से एथीन बनने की क्रियाविधि लिखिए ।\n(ख) (i) तृतीयक ऐल्कोहॉल ऑक्सीकरण प्रतिरोधी क्यों होते हैं ?\nअथवा\n(ख) (ii) 3-मेथिलफिनॉल के डाइनिट्रोकरण से अपेक्षित मुख्य उत्पाद की संरचना लिखिए ।\n(ग) ऑर्थो-मेथॉक्सिफिनॉल की तुलना में ऑर्थो-नाइट्रोफिनॉल अधिक अम्लीय क्यों होता है ?",
+    "options": []
+   },
+   "answer": "(a) Protonation of ethanol, loss of water to form carbocation, and elimination of a proton to form ethene. (b)(i) Absence of alpha-hydrogen atoms on the carbon carrying the –OH group. (b)(ii) 2,4-dinitro-3-methylphenol. (c) The nitro group is electron-withdrawing (-M and -I), stabilizing the phenoxide ion, whereas the methoxy group is electron-donating (+M), destabilizing it."
+  },
+  {
+   "question_number": "30",
+   "part": "D",
+   "chapter": "Biomolecules",
+   "question_type": "case_study",
+   "marks": 4,
+   "difficulty": "medium",
+   "en": {
+    "text": "Carbohydrates are optically active polyhydroxy aldehydes or ketones or the compounds which produce such units on hydrolysis. They have been broadly classified into three groups — monosaccharides, oligosaccharides and polysaccharides. The carbohydrates may also be classified as either reducing or non-reducing sugars. An important monosaccharide glucose is an aldohexose and is correctly named as D(+)–glucose. It was assigned the open structure on the basis of its reactions with HI, NH2OH, Br2 water, (CH3CO)2O and nitric acid.\nDespite having the –CHO group, glucose does not give Schiff's test and hydrogen sulphite addition product with NaHSO3. It was found that glucose forms a six-membered ring in which one of the –OH groups add to the –CHO group and form a cyclic hemiacetal structure.\nAnswer the following questions :\n(a) How do you explain the following ?\n(i) Presence of a carbonyl group in glucose\n(ii) Presence of five –OH groups in glucose which are attached to different carbon atoms.\n(b) What type of carbohydrates are called reducing sugars ?\n(c) (i) In D(+)–glucose, what do the letter 'D' and sign '(+)' represent ?\nOR\n(c) (ii) Draw the six-membered ring structure of alpha-D(+)–glucose.",
+    "options": []
+   },
+   "hi": {
+    "text": "कारोहाइड्रेट, ध्रुवण घूर्णक पॉलहाइड्रॉक्सी ऐल्डिहाइड अथवा कीटोन अथवा वे यौगिक होते हैं, जिनके जल-अपघटन पर इस प्रकार की इकाइयाँ प्राप्त होती हैं । इन्हें मुख्य रूप से तीन समूहों में वर्गीकृत किया गया है — मोनोसैकेराइड्स, ऑलिगोसैकेराइड्स और पॉलिसैकेराइड्स । कार्बोहाइड्रेटों को अपचायी अथवा अनपचायी शर्कराओं में भी वर्गीकृत किया जा सकता है । एक महत्वपूर्ण मोनोसैकेराइड ग्लूकोज एक ऐल्डोहेक्सोस है और इसको ठीक तरह से D(+)–ग्लूकोज नामित किया गया है । HI, NH2OH, Br2 जल, (CH3CO)2O और नाइट्रिक अम्ल के साथ अभिक्रियाओं के आधार पर इसे विस्तृत संरचना प्रदान की गई ।\n– CHO समूह उपस्थित होते हुए भी, ग्लूकोज शिफ़्र परीक्षण नहीं देता एवं यह NaHSO3 के साथ हाइड्रोजन सल्फाइट योगज उत्पाद नहीं बनाता है । यह पाया गया कि ग्लूकोज एक छः सदस्यीय वलय बनाता है जिसमें – OH समूहों में से एक, – CHO समूह से योगज द्वारा चक्रीय हैमीऐसीटैत संरचना बनाता है ।\nनिम्नलिखित प्रश्नों के उत्तर दीजिए :\n(क) आप निम्नलिखित की व्याख्या कैसे करेंगे ?\n(i) ग्लूकोज में कार्बोनिल समूह की उपस्थिति\n(ii) ग्लूकोज में पाँच – OH समूहों की उपस्थिति जो भिन्न कार्बन परमाणुओं से जुड़े हैं ।\n(ख) किस प्रकार के कार्बोहाइड्रेटों को अपचायी शर्करा कहते हैं ?\n(ग) (i) D(+)–ग्लूकोज में, अक्षर 'D' और चिह्न '(+)' क्या निरूपित करते हैं ?\nअथवा\n(ग) (ii) alpha-D(+)–ग्लूकोज की छः सदस्यीय वलय संरचना बनाइए ।",
+    "options": []
+   },
+   "answer": "(a)(i) Reaction with hydroxylamine to form oxime and HCN to form cyanohydrin. (a)(ii) Acetylation with acetic anhydride gives pentaacetate. (b) Carbohydrates that reduce Fehling's solution and Tollens' reagent (free aldehyde/ketone group). (c)(i) 'D' represents the configuration relative to glyceraldehyde (–OH on right at C-5), '(+' represents dextrorotatory nature. (c)(ii) Haworth structure of alpha-D-glucopyranose."
+  },
+  {
+   "question_number": "31(a)",
+   "part": "E",
+   "chapter": "The d- and f-Block Elements",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "(i) Account for the following :\n(I) MnO is basic while Mn2O7 is acidic.\n(II) Iron has higher enthalpy of atomization than that of copper.\n(III) Mn^3+ is a stronger oxidising agent than Cr^3+.\n(ii) How do you prepare potassium dichromate from sodium chromate ? Write balanced chemical equation for each step.",
+    "options": []
+   },
+   "hi": {
+    "text": "(क) (i) निम्नलिखित के लिए कारण दीजिए :\n(I) MnO क्षारीय है जबकि Mn2O7 अम्लीय है।\n(II) कॉपर की तुलना में लोहे की उच्चतर कणन एन्थैल्पी होती है।\n(III) Cr^3+ की तुलना में Mn^3+ एक प्रबल ऑक्सीकरण कर्मक है।\n(ii) आप सोडियम क्रोमेट से पोटैशियम डाइक्रोमैट कैसे बनाएँगे ? प्रत्येक पद के लिए संतुलित रासायनिक समीकरण लिखिए।",
+    "options": []
+   },
+   "answer": "(i)(I) MnO has metal in lower oxidation state making it basic, whereas Mn2O7 has higher oxidation state making it acidic. (II) Fe has more unpaired d-electrons than Cu, resulting in stronger metallic bonding. (III) Mn^3+/Mn^2+ has a positive E° value making Mn^3+ easily reduced, whereas Cr^3+ has a stable d^3 configuration. (ii) 2Na2CrO4 + H2SO4 → Na2Cr2O7 + Na2SO4 + H2O; Na2Cr2O7 + 2KCl → K2Cr2O7 + 2NaCl."
+  },
+  {
+   "question_number": "31(b)",
+   "part": "E",
+   "chapter": "The d- and f-Block Elements",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "Answer the following questions :\n(i) Why is chemistry of actinoids more complicated as compared to lanthanoids ?\n(ii) E°(M^2+/M) values are not regular for first row transition elements (3d series). Why ?\n(iii) Identify the following :\n(I) Oxoanion of chromium which is stable in acidic medium.\n(II) The lanthanoid element that exhibits +4 oxidation state.\n(iv) Write the products obtained on heating KMnO4.\n(v) Predict which of the following ions will be coloured in aqueous solution :\nCu^+, Sc^3+, Fe^2+, Ti^3+, Zn^2+",
+    "options": []
+   },
+   "hi": {
+    "text": "(ख) निम्नलिखित प्रश्नों के उत्तर दीजिए :\n(i) लैंथैनॉयडों की तुलना में ऐक्टिनाॅयडों की रसायन अधिक जटिल क्यों होती है ?\n(ii) प्रथम श्रेणी संक्रमण तत्त्वों (3d श्रेणी) के लिए E°(M^2+/M) मान नियमित नहीं हैं। क्यों ?\n(iii) निम्नलिखित की पहचान कीजिए :\n(I) क्रोमियम का ऑक्सो ऋणायन जो अम्लीय माध्यम में स्थायी है।\n(II) लैंथैनॉयड तत्त्व जो +4 ऑक्सीकरण अवस्था दर्शाता है।\n(iv) KMnO4 को गर्म करने पर प्राप्त उत्पादों को लिखिए।\n(v) प्रागुक्ति कीजिए कि निम्नलिखित आयनों में से कौन-से जलीय विलयन में रंगीन होंगे ?\nCu^+, Sc^3+, Fe^2+, Ti^3+, Zn^2+",
+    "options": []
+   },
+   "answer": "(i) Actinoids show a wider range of oxidation states due to comparable energies of 5f, 6d and 7s orbitals. (ii) Irregularity is due to irregular trends in enthalpy of sublimation, first and second ionisation enthalpies, and hydration enthalpies. (iii) (I) Cr2O7^2–, (II) Cerium (Ce). (iv) K2MnO4, MnO2, O2. (v) Fe^2+ and Ti^3+ are coloured; Cu^+, Sc^3+, Zn^2+ are colourless."
+  },
+  {
+   "question_number": "32(a)",
+   "part": "E",
+   "chapter": "Aldehydes, Ketones and Carboxylic Acids",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "hard",
+   "en": {
+    "text": "(i) How will you bring about the following conversions :\n(I) Bromobenzene to 1-phenylethanol\n(II) Benzene to m-nitroacetophenone\n(ii) An organic compound with the molecular formula C8H8O forms 2,4-DNP derivative, reduces Tollens' reagent and undergoes Cannizzaro reaction. On vigorous oxidation with acidic or alkaline KMnO4 it gives Benzene-1,2-dicarboxylic acid. Identify the compound and write the products when it undergoes Cannizzaro reaction.\n(iii) Arrange the following compounds in increasing order of their acid strength :\nC6H5COOH, O2N–CH2–COOH, CF3–COOH, HCOOH",
+    "options": []
+   },
+   "hi": {
+    "text": "(क) (i) आप निम्नलिखित रूपांतरण कैसे सम्पन्न करेंगे ?\n(I) ब्रोमोबेन्जीन से 1-फेनिलएथेनॉल\n(II) बेन्जीन से m-नाइट्रोएसीटोफेनीन\n(ii) C8H8O आणविक सूत्र वाला कोई कार्बनिक यौगिक 2,4-डी.एन.पी. व्युत्पन्न बनाता है, यह टॉलेंस अभिकर्मक को अपचयित करता है और कैनिज़ारो अभिक्रिया देता है। यह अम्लीय अथवा क्षारीय KMnO4 के साथ प्रबल ऑक्सीकरण से बेन्जीन-1,2-डाइकार्बोक्सिलिक अम्ल देता है। यौगिक को पहचानिए और उत्पादों को लिखिए जब यह कैनिज़ारो अभिक्रिया देता है।\n(iii) निम्नलिखित यौगिकों को उनकी बढ़ती हुई अम्ल प्रबलता के क्रम में व्यवस्थित कीजिए :\nC6H5COOH, O2N–CH2–COOH, CF3–COOH, HCOOH",
+    "options": []
+   },
+   "answer": "(i) (I) Bromobenzene → Grignard reagent with Mg/ether → reaction with acetaldehyde followed by hydrolysis → 1-phenylethanol. (II) Benzene → Acetylation with CH3COCl/anhydrous AlCl3 → Acetophenone → Nitration with HNO3/H2SO4 → m-nitroacetophenone. (ii) Compound is 2-formylbenzoic acid (phthalaldehydic acid). Cannizzaro products: phthalide and sodium phthalate. (iii) C6H5COOH < HCOOH < O2N–CH2–COOH < CF3–COOH."
+  },
+  {
+   "question_number": "32(b)",
+   "part": "E",
+   "chapter": "Aldehydes, Ketones and Carboxylic Acids",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "hard",
+   "en": {
+    "text": "(i) Write the products formed when benzaldehyde reacts with the following reagents :\n(I) 2,4-Dinitrophenylhydrazine\n(II) Acetophenone in the presence of dilute NaOH followed by heating\n(ii) Give reasons for the following :\n(I) Benzoic acid does not undergo Friedel-Crafts reaction.\n(II) Carboxylic acids have higher boiling point than alcohols of comparable molecular mass.\n(iii) Write simple chemical test to distinguish between propanal and propanone.",
+    "options": []
+   },
+   "hi": {
+    "text": "(ख) (i) जब बेन्ज़ैल्डिहाइड निम्नलिखित अभिकर्मकों के साथ अभिक्रिया करता है तो बनने वाले उत्पादों को लिखिए :\n(I) 2,4-डाइनाइट्रोफेनिलहाइड्रैजीन\n(II) तनु NaOH की उपस्थिति में एसीटोफेनीन के साथ, तत्पश्चात गर्म करने पर\n(ii) निम्नलिखित के लिए कारण दीजिए :\n(I) बेन्zoic अम्ल फ्रिडल-क्राफ्ट्स अभिक्रिया नहीं देता है।\n(II) तुल्य आणविक द्रव्यमान वाले ऐल्कोहॉलों की तुलना में कार्बोक्सिलिक अम्लों के क्वथनांक उच्चतर होते हैं।\n(iii) प्रोपेनैल और प्रोपेनोन में विभेद करने के लिए सरल रासायनिक परीक्षण लिखिए।",
+    "options": []
+   },
+   "answer": "(i) (I) Benzaldehyde 2,4-dinitrophenylhydrazone. (II) Benzalacetophenone (chalcone) + H2O. (ii) (I) The carboxyl group is strongly deactivating and the catalyst AlCl3 bonds to the carboxyl oxygen. (II) Carboxylic acids form extensive intermolecular hydrogen bonding forming stable dimers. (iii) Tollens' test: Propanal gives a silver mirror, whereas propanone does not."
+  },
+  {
+   "question_number": "33(a)",
+   "part": "E",
+   "chapter": "Electrochemistry",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "hard",
+   "en": {
+    "text": "(i) Calculate E°(cell) for the following reaction which is at equilibrium :\nCu(s) + 2Ag^+(aq) ⇌ Cu^2+(aq) + 2Ag(s)\nEquilibrium constant (K_c) for the cell is 10^15.\n[Given : log 10 = 1]\n(ii) Write anode, cathode and overall reaction of lead storage battery when it is in use.\n(iii) How much electricity is required in coulombs for the oxidation of 1 mol of FeO to Fe2O3 ?",
+    "options": []
+   },
+   "hi": {
+    "text": "(क) (i) निम्नलिखित अभिक्रिया के लिए, E°(cell) परिकलित कीजिए जो साम्यावस्था पर है :\nCu(s) + 2Ag^+(aq) ⇌ Cu^2+(aq) + 2Ag(s)\nसेल के लिए साम्य स्थिरांक (K_c) 10^15 है।\n[दिया गया है : log 10 = 1]\n(ii) लेड संचायक बैटरी के लिए, जब वह उपयोग में होती है, ऐनोड, कैथोड एवं समग्र अभिक्रिया लिखिए।\n(iii) 1 मोल FeO को Fe2O3 में ऑक्सीकृत करने के लिए कितने कूलॉम विद्युत की आवश्यकता होती है ?",
+    "options": []
+   },
+   "answer": "(i) E°(cell) = (0.0591 / 2) log(10^15) = 0.443 V. (ii) Anode: Pb + SO4^2– → PbSO4 + 2e^–; Cathode: PbO2 + 4H^+ + SO4^2– + 2e^– → PbSO4 + 2H2O; Overall: Pb + PbO2 + 2H2SO4 → 2PbSO4 + 2H2O. (iii) Oxidation of Fe^2+ to Fe^3+ involves 1 mole of electrons per mole of FeO, so 1 F = 96500 C is required."
+  },
+  {
+   "question_number": "33(b)",
+   "part": "E",
+   "chapter": "Electrochemistry",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "hard",
+   "en": {
+    "text": "(i) Conductivity of 0.0024 M acetic acid is 7.2 × 10^–5 S cm^–1. If Λ°m for acetic acid is 390.5 S cm^2 mol^–1, then calculate the degree of dissociation (α) of acetic acid.\n(ii) Calculate the cell potential for the following half cell reaction at 25°C :\nAg^+(aq) + 1 e^– → Ag(s)\nGiven that : [Ag^+] = 0.01 M and E°(Ag^+/Ag) = + 0.80 V.\n[log 10 = 1]\n(iii) Write the name of the electrolyte used in :\n(I) Dry cell\n(II) Fuel cell (H2 – O2)",
+    "options": []
+   },
+   "hi": {
+    "text": "(ख) (i) 0.0024 M ऐसिटिक अम्ल की चालकता 7.2 × 10^–5 S cm^–1 है। यदि ऐसिटिक अम्ल के लिए Λ°m का मान 390.5 S cm^2 mol^–1 है, तो ऐसिटिक अम्ल की वियोजन मात्रा (α) परिकलित कीजिए।\n(ii) 25°C पर निम्नलिखित अर्ध सेल अभिक्रिया के लिए सेल विभव परिकलित कीजिए :\nAg^+(aq) + 1 e^– → Ag(s)\nदिया गया है : [Ag^+] = 0.01 M और E°(Ag^+/Ag) = + 0.80 V.\n[log 10 = 1]\n(iii) निम्नलिखित में प्रयुक्त विद्युत-अपघट्य का नाम लिखिए :\n(I) शुष्क सेल\n(II) ईंधन सेल (H2 – O2)",
+    "options": []
+   },
+   "answer": "(i) Λ_m = (7.2 × 10^–5 × 1000) / 0.0024 = 30 S cm^2 mol^–1. α = 30 / 390.5 = 0.0768. (ii) E = 0.80 – 0.0591 log(1 / 0.01) = 0.80 – 0.1182 = 0.6818 V. (iii) (I) Moist paste of NH4Cl and ZnCl2, (II) Aqueous KOH."
+  }
+ ],
+ "answer_review": [
+  {
+   "number": "5",
+   "was": "B: Manganate ion (MnO4^2–) has manganese in +6 oxidation sta",
+   "now": "A: one unpaired electron",
+   "why": "MnO4(2-) is Mn(VI), d1: one unpaired electron (model said two)"
+  },
+  {
+   "number": "16",
+   "was": "D: E°(Sc^3+/Sc^2+) has a very high negative value because Sc",
+   "now": "A: Both Assertion (A) and Reason (R) are true and Reason (R)",
+   "why": "NCERT: low E value for Sc reflects the stability of Sc3+ (noble gas configuration): A and R true, R explains A (model said A false)"
+  }
+ ]
+}

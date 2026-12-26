@@ -33,8 +33,10 @@ sys.path.insert(0, str(ROOT))
 from dotenv import load_dotenv  # noqa: E402
 
 load_dotenv(ROOT / ".env")
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import pyq_meta  # noqa: E402
 
-API = "https://generativelanguage.googleapis.com/v1beta/models"
+API ="https://generativelanguage.googleapis.com/v1beta/models"
 DATA_DIR = ROOT / "data" / "pyq"
 
 _SYLLABUS_PATH = ROOT / "syllabus" / "cbse_maths_2026_27.json"
@@ -204,6 +206,52 @@ CHAPTERS[("science", "10")] = {
         "non-biodegradable waste",
 }
 
+# Class 12 Chemistry (CBSE 043, 70 marks): the ten textbook chapters, names copied byte for byte from ncert_questions
+# (read-only query, 26 Dec 2026; identical to the names of the 131 Chemistry PYQ rows already loaded from commit
+# 752bcbc of add/pyq-chemistry-2026, whose hints and paper layout are ported here to the current PAPERS shape).
+CHAPTERS[("chemistry", "12")] = {
+    "Solutions":
+        "concentration terms (molarity, molality, mole fraction), Henry's law, Raoult's law, ideal/non-ideal "
+        "solutions, deviations, azeotropes, colligative properties (lowering of vapour pressure, elevation of "
+        "boiling point, depression of freezing point, osmotic pressure, isotonic, reverse osmosis), van't Hoff "
+        "factor, abnormal molar mass, association/dissociation",
+    "Electrochemistry":
+        "galvanic cells, electrode potential, E°cell, Nernst equation, ΔG° and K from E°, conductivity, molar "
+        "and limiting molar conductivity, Kohlrausch's law, degree of dissociation, products of electrolysis, "
+        "Faraday's laws, batteries (dry, mercury, lead storage), fuel cells, corrosion",
+    "Chemical Kinetics":
+        "rate of reaction, rate law, order and molecularity, integrated rate equations, half-life, zero/first/"
+        "pseudo first order, Arrhenius equation, activation energy, collision theory, effective collisions",
+    "The d- and f-Block Elements":
+        "transition elements, electronic configuration, oxidation states, E° trends, ionisation and atomisation "
+        "enthalpy, melting points, magnetic moment, colour, catalytic property, interstitial compounds, alloys, "
+        "KMnO4, K2Cr2O7, chromate–dichromate, lanthanoids, actinoids, lanthanoid contraction",
+    "Coordination Compounds":
+        "Werner's theory, ligands (denticity, ambidentate, chelate), coordination number, IUPAC names and "
+        "formulas, isomerism, valence bond theory, hybridisation, crystal field theory, splitting, magnetic "
+        "behaviour, colour, chelate effect, double salt vs complex, complexes in biological systems",
+    "Haloalkanes and Haloarenes":
+        "SN1/SN2, reactivity towards nucleophilic substitution, elimination, Wurtz/Fittig, Finkelstein, "
+        "chirality, racemisation, haloarene reactivity, ortho/para direction by halogen, chloroform/phosgene, "
+        "ambident nucleophiles, KCN vs AgCN, Grignard reagent preparation, IUPAC names of halides",
+    "Alcohols, Phenols and Ethers":
+        "acidity of alcohols and phenols, Lucas test, dehydration and its mechanism, oxidation of alcohols, "
+        "Reimer–Tiemann, Kolbe, aspirin, nitration/bromination of phenol, ethers, Williamson synthesis, "
+        "cleavage of ethers by HI, anisole reactions, hydroboration, boiling points of alcohols",
+    "Aldehydes, Ketones and Carboxylic Acids":
+        "nucleophilic addition, reactivity towards HCN, iodoform, Tollens'/Fehling's tests, aldol, Cannizzaro, "
+        "Rosenmund, Stephen, Etard, Clemmensen/Wolff–Kishner, HVZ, 2,4-DNP, semicarbazone, acetal, acidity "
+        "of carboxylic acids, alpha-hydrogen acidity, conversions to/from carbonyl compounds",
+    "Amines":
+        "basicity and pKb order, Hinsberg reagent, carbylamine, Gabriel phthalimide, Hoffmann bromamide, "
+        "reduction of nitro compounds/nitriles/amides, diazonium salts and their reactions, azo coupling, "
+        "acetylation and nitration of aniline, boiling points and solubility of amines",
+    "Biomolecules":
+        "glucose structure and evidence, open-chain/cyclic, anomers, reducing sugars, sucrose/lactose/maltose, "
+        "starch (amylose/amylopectin), cellulose, glycogen, amino acids (essential, acidic/basic), peptide bond, "
+        "protein structures, denaturation, vitamins, nucleic acids (DNA/RNA, nucleoside/nucleotide)",
+}
+
 # The subject a chapter is stored under, where a paper spans several subjects (Class 10 Social Science).
 SUBJECT_OF_CHAPTER = {
     ("social science", "10"): {name: hint.split(":", 1)[0]
@@ -321,7 +369,10 @@ SCIENCE_RULES = """- The paper has five sections: A (questions 1-20, 1-mark mult
 - A source-based or case-based question (sub-questions like (i), (ii), (iii) with their own marks, one of them
   sometimes with an internal choice) is ONE question of type case_study: the passage, then each sub-question on
   its own line with its number and marks. Its marks are the total (4). An internal choice INSIDE a case study stays
-  inside its text as "(iii) (a) … OR (b) …".
+  inside its text as "(iii) (a) … OR (b) …" — even when the paper prints it as "(iii) (A) … अथवा/OR (iii) (B) …":
+  Q37, Q38 and Q39 are therefore never split into 37(a) / 37(b); the answer then gives both alternatives.
+- Internal choices of the other questions ("(A) … OR (B) …", printed in capitals or not) are two questions whose
+  question_number always uses lower-case letters: "23(a)" and "23(b)", never "23(A)".
 - question_type: mcq (1-mark choice questions, including assertion-reason), short_answer (2 or 3 marks),
   long_answer (5 marks), case_study.
 - answer: for mcq, the letter of the correct option, a colon, and one short line of working. For every other type,
@@ -329,8 +380,56 @@ SCIENCE_RULES = """- The paper has five sections: A (questions 1-20, 1-mark mult
   for a numerical; for a case_study the answer to each sub-question). Work it out carefully; if the printed
   question is ambiguous say so."""
 
+CHEMISTRY_TEXT_RULES = (
+    "Copy the wording exactly as printed (do not paraphrase, do not translate). Write chemistry as plain text the "
+    "way it is printed: formulas with inline digits (H2SO4, C6H5NH2, [Co(NH3)6]3+, Zn2+(aq), 2OH–(aq)); when a "
+    "charge follows a subscript digit put ^ before the charge (Cr2O7^2–, MnO4^–, SO4^2–); E° as E°, E°(cell), "
+    "E°(Cu2+/Cu); ΔrG°, Λm°, λ°, α, Δ, ⇌ as these characters; units as printed (mol L–1, K kg mol–1, "
+    "S cm2 mol–1). Reaction arrows as →, with reagents/conditions in brackets after the arrow, e.g. "
+    "\"CH3CONH2 →(NaOBr) A →(C6H5COCl, base) B\". A structure drawn in the paper (a benzene, cyclohexane or "
+    "naphthalene ring with groups) is written as a condensed formula, e.g. O2N–C6H4–NH2 (para), C6H5–CH2NH2, "
+    "C6H11–CH2OH, C10H7–N(CH3)2, cyclohexanone as C6H10O (cyclohexanone). Keep 'Given :' data and atomic numbers "
+    "in the text. Put every data table inside the text as a markdown table at the place it appears (header row, "
+    "|---| separator, one row per printed line). List sub-parts (a), (b), (i), (ii), (I), (II)… on separate lines. "
+    "Do not include the question number or the marks in the text."
+)
+
+# Class 12 Chemistry, 33 questions, 70 marks: A 1-16 (1 mark), B 17-21 (2), C 22-28 (3), D 29-30 (case, 4), E 31-33 (5).
+CHEMISTRY_RULES = """- part: the section letter, "A" (Q1–16), "B" (Q17–21), "C" (Q22–28), "D" (Q29–30), "E" (Q31–33).
+- A question printed for Visually Impaired candidates only is its own question: question_number "21(VI)".
+- Parts (a) and (b) with NO "OR" line between them and a margin mark like "1+1" or "1 + 2" are both compulsory:
+  that is ONE question (plain number, e.g. "18"), marks = the sum (2, 3), both parts in its text. Only a line
+  "OR" / "अथवा" between the parts makes two questions "18(a)" and "18(b)", each with the marks printed once.
+- A case-based question (Section D: a passage, then (a), (b), (c)) is ONE question of type case_study with the
+  passage and all sub-questions in the text; its marks are the total printed for it (4). An "OR" INSIDE a
+  case-based question (e.g. "(b) … OR (b) …") does NOT split it: keep both alternatives in the text, with the
+  word OR (अथवा in hi) on its own line between them.
+- Questions 13–16 are assertion–reason questions. The four answer codes (A)–(D) are printed once, above Q13:
+  copy those four codes as the options of EACH of Q13, 14, 15 and 16 (the hi options from the Hindi codes).
+  The text is "Assertion (A) : … " then a new line "Reason (R) : …" (hi: "अभिकथन (A) : …", "कारण (R) : …").
+- If the four options of an MCQ are graphs or pictures that cannot be written as text, leave that question out.
+- question_type: mcq (all 1-mark questions, Q1–16), short_answer (2 or 3 marks), long_answer (5 marks),
+  case_study (Section D).
+- marks: as printed on the right margin ("2 × 1" means 2, "3 + 2" means 5).
+- answer: for mcq, the letter of the correct option, a colon, and one short line of reasoning or working,
+  e.g. "B: CaCl2 gives i = 3, the largest ΔTf". For assertion–reason, the code letter and why. For every other
+  type, a short answer key: the key equations, products, structures (condensed formulas) and final numerical
+  values with units — for an alternative with sub-parts, one line per sub-part. Work it out carefully; if the
+  printed question is ambiguous or flawed say so."""
+
+# Added to the end of the prompt when a CBSE marking scheme PDF is sent with the paper (--scheme).
+SCHEME_NOTE = """
+The second PDF is the official CBSE marking scheme of this same paper. For every question, answer = what the
+marking scheme gives: for mcq the letter it gives, a colon, and the option text; for every other type its value
+points, one per line, in the scheme's own words (no extra points, no working of your own). Where the scheme gives
+"Any two" choose the first two it lists. For a question with an internal choice give the scheme's answer to that
+alternative."""
+
 PAPERS = {
     ("accountancy", "12"): {"parts": ["A", "B-I", "B-II"], "ranges": RANGES, "rules": ACCOUNTANCY_RULES},
+    ("chemistry", "12"): {"parts": ["A", "B", "C", "D", "E"],
+                          "ranges": [(1, 16), (17, 23), (24, 30), (31, 33)],
+                          "rules": CHEMISTRY_RULES, "text_rules": CHEMISTRY_TEXT_RULES, "total_marks": 70},
     ("social science", "10"): {"parts": ["A", "B", "C", "D"],
                                "ranges": [(1, 4), (5, 9), (10, 14), (15, 19), (20, 24), (25, 28), (29, 33), (34, 38)],
                                "rules": SOCIAL_SCIENCE_RULES,
@@ -340,7 +439,7 @@ PAPERS = {
                                                 "D": "Economics"}},
     ("science", "10"): {"parts": ["A", "B", "C", "D", "E"],
                         "ranges": [(1, 10), (11, 20), (21, 26), (27, 30), (31, 33), (34, 36), (37, 39)],
-                        "rules": SCIENCE_RULES,
+                        "rules": SCIENCE_RULES, "total_marks": 80,
                         # a bilingual long answer with an internal choice is long: a longer reply is a repetition loop
                         "max_tokens": 16000},
     ("mathematics", "10"): {"parts": ["A", "B", "C", "D", "E"],
@@ -356,8 +455,9 @@ PAPERS = {
 
 
 def prompt(first: int, last: int, chapters: dict, rules: str = ACCOUNTANCY_RULES, level: str = "Class 12",
-           only: list = None) -> str:
-    """only: ask for just these numbers (the others were copied from a sibling set, see reuse_from_siblings)."""
+           only: list = None, text_rules: str = TEXT_RULES, scheme: bool = False) -> str:
+    """only: ask for just these numbers (the others were copied from a sibling set, see reuse_from_siblings).
+    scheme: a marking-scheme PDF follows the paper; its note goes at the END of the prompt."""
     asked = (f"Return only the questions numbered {', '.join(map(str, only))} — each with all its internal "
              f"choices and Visually Impaired alternatives — in paper order." if only
              else f"Return every question numbered {first} to {last}, in paper order.")
@@ -373,12 +473,12 @@ Rules:
 - marks: as printed on the right margin.
 - en: the English version; hi: the Hindi version (Devanagari, exactly as printed on the Hindi page).
   options: the four choices without the (A)/(B) labels, in order; [] when there are none (same for hi).
-- {TEXT_RULES}
+- {text_rules}
 - chapter: the one chapter below that the question tests:
 {chapter_lines}
 - difficulty: easy (direct recall or one-step), medium (a few steps or linking two ideas), hard (long multi-step
   working, analysis, or a common trap), judged for a {level} student.
-"""
+""" + (SCHEME_NOTE if scheme else "")
 
 
 _SPENT: set = set()  # (key index, model) whose daily quota is used up
@@ -407,12 +507,61 @@ class ReplyTooLong(RuntimeError):
     """The reply hit the output limit (finishReason MAX_TOKENS): ask for less, e.g. fewer pages per call."""
 
 
+USAGE = {"calls": 0, "failed": 0, "input_tokens": 0, "output_tokens": 0, "by_model": {}}  # this run's paid calls
+CALL_LOG = None  # a path: one JSON line per Gemini request (model, status, tokens, what was asked)
+CALL_LABEL = ""  # "31/5/1 Q1-10", set by main() for the log line and the ai_events row
+AI_EVENTS_FEATURE = None  # "pyq_extract" once main() runs: other callers (grammar_extract.py) write no ai_events row
+
+
+def _est_cost_usd(tin: int, tout: int) -> float:
+    """Same list price the other paid paths use (app/api/v1/endpoints/modules.py); the free tier bills 0."""
+    return round((tin * 0.30 + tout * 2.50) / 1e6, 6)
+
+
+def record_call(model: str, status: int, usage_md: dict = None, outcome: str = "ok") -> None:
+    """Count the request, append it to CALL_LOG, and (once it was answered) write one ai_events row, feature
+    'pyq_extract', so the cost dashboard sees ingestion spend. Best effort: telemetry never stops an extraction."""
+    usage_md = usage_md or {}
+    tin = int(usage_md.get("promptTokenCount") or 0)
+    tout = int(usage_md.get("candidatesTokenCount") or 0) + int(usage_md.get("thoughtsTokenCount") or 0)
+    USAGE["calls"] += 1
+    if status != 200:
+        USAGE["failed"] += 1
+    USAGE["input_tokens"] += tin
+    USAGE["output_tokens"] += tout
+    per = USAGE["by_model"].setdefault(model, [0, 0, 0])
+    per[0] += 1
+    per[1] += tin
+    per[2] += tout
+    if CALL_LOG:
+        with open(CALL_LOG, "a", encoding="utf-8") as f:
+            f.write(json.dumps({"t": time.strftime("%Y-%m-%dT%H:%M:%S"), "model": model, "status": status,
+                                "in": tin, "out": tout, "what": CALL_LABEL}) + "\n")
+    if status != 200 or not AI_EVENTS_FEATURE or os.getenv("PYQ_LOG_AI_EVENTS", "1") == "0":
+        return  # only an answered call spends tokens
+    url, key = os.getenv("SUPABASE_URL"), os.getenv("SUPABASE_SERVICE_KEY")
+    if not (url and key):
+        return
+    try:
+        httpx.post(url.rstrip("/") + "/rest/v1/ai_events", timeout=30,
+                   headers={"apikey": key, "Authorization": f"Bearer {key}", "Prefer": "return=minimal"},
+                   json={"feature": AI_EVENTS_FEATURE, "outcome": outcome, "calls": 1, "input_tokens": tin,
+                         "output_tokens": tout, "extra_attempts": 0, "est_cost_usd": _est_cost_usd(tin, tout),
+                         "models": {model: [1, tin, tout]}, "request_id": CALL_LABEL or None})
+    except httpx.HTTPError as e:
+        print(f"  ai_events insert skipped: {type(e).__name__}", flush=True)
+
+
 def call_gemini(pdf_b64: str, text: str, body_schema: dict, models: list, keys: list,
-                max_tokens: int = 60000, media_parts: list = None, too_long_after: int = 0) -> dict:
+                max_tokens: int = 60000, media_parts: list = None, too_long_after: int = 0,
+                scheme_b64: str = None) -> dict:
     """media_parts: Gemini parts to send instead of the PDF (scripts/grammar_extract.py sends page images).
-    too_long_after: raise ReplyTooLong after this many MAX_TOKENS replies (0 = retry like any other failure)."""
+    too_long_after: raise ReplyTooLong after this many MAX_TOKENS replies (0 = retry like any other failure).
+    scheme_b64: the marking scheme PDF, sent after the paper."""
     too_long = 0
     media = media_parts or [{"inlineData": {"mimeType": "application/pdf", "data": pdf_b64}}]
+    if scheme_b64:
+        media = [*media, {"inlineData": {"mimeType": "application/pdf", "data": scheme_b64}}]
     body = {
         "contents": [{"role": "user", "parts": [*media, {"text": text}]}],
         "generationConfig": {
@@ -438,11 +587,15 @@ def call_gemini(pdf_b64: str, text: str, body_schema: dict, models: list, keys: 
                 last_error = f"key {k + 1} {model}: {type(e).__name__}"
                 print(f"  {last_error}", flush=True)
                 continue
+            if r.status_code != 200:
+                record_call(model, r.status_code)
             if r.status_code == 200:
                 data = r.json()
                 cand = (data.get("candidates") or [{}])[0]
                 parts = (cand.get("content") or {}).get("parts") or []
                 reply = "".join(p.get("text", "") for p in parts if not p.get("thought"))
+                record_call(model, 200, data.get("usageMetadata"),
+                            "ok" if cand.get("finishReason") in (None, "STOP") else "truncated")
                 if cand.get("finishReason") not in (None, "STOP"):
                     last_error = f"key {k + 1} {model}: finishReason {cand.get('finishReason')}"
                     print(f"  {last_error}", flush=True)
@@ -533,7 +686,7 @@ def _printed_in(q: dict, segment: str) -> bool:
     return True
 
 
-def reuse_from_siblings(pdf: Path, out_dir: Path, code: str) -> dict:
+def reuse_from_siblings(pdf: Path, out_dir: Path, code: str, more_dirs: list = ()) -> dict:
     """{question number in this paper: questions copied from an already-read set of the same exam}.
 
     A question group (a number with its choices and VI alternative) is copied only if every member's English text
@@ -544,10 +697,10 @@ def reuse_from_siblings(pdf: Path, out_dir: Path, code: str) -> dict:
     if len(segments) < 10:
         return {}
     groups = {}
-    for f in sorted(out_dir.glob("*.json")):
+    for f in sorted(f for d in (out_dir, *more_dirs) for f in Path(d).glob("*.json")):
         if f.name.endswith(".partial.json") or f.stem == code.replace("/", "_"):
             continue
-        for q in json.loads(f.read_text()).get("questions", []):
+        for q in json.loads(f.read_text(encoding="utf-8")).get("questions", []):
             n = int(re.match(r"\s*(\d+)", q["question_number"]).group(1))
             groups.setdefault((f.stem, n), []).append(q)
     copied = {}
@@ -566,6 +719,48 @@ def reuse_from_siblings(pdf: Path, out_dir: Path, code: str) -> dict:
                              for q in group]
                 break
     return copied
+
+
+def reconcile_mcq_keys(questions: list, keys: dict) -> list:
+    """The marking scheme's letter wins over the model's. Only plain numbers ("7", not "7(a)" or "25(VI)") are
+    touched. Returns [(number, model's letter or '', official letter)] for every answer that was changed."""
+    changed = []
+    for q in questions:
+        m = re.fullmatch(r"\s*(\d+)\s*", str(q.get("question_number", "")))
+        n = int(m.group(1)) if m else None
+        if q.get("question_type") != "mcq" or n not in keys:
+            continue
+        got = re.match(r"\s*([A-D])\b", q.get("answer") or "")
+        options = (q.get("en") or {}).get("options") or []
+        i = "ABCD".index(keys[n])
+        # always the clean form "C: option text": the scheme prints "(C) / option" and the model copies the artefact
+        q["answer"] = f"{keys[n]}: {options[i] if i < len(options) else ''}".strip()
+        if not (got and got.group(1) == keys[n]):
+            changed.append((n, got.group(1) if got else "", keys[n]))
+    return changed
+
+
+def rasterized_pdf_b64(pdf: Path, dpi: int = 110, quality: int = 72) -> str:
+    """The paper as an image-only PDF (base64). A paper printed from a legacy Hindi font has a text layer of
+    mojibake ('{X {H$gr C\\xcemb b|g'); while it is there the model copies the mojibake into the Hindi fields instead
+    of reading the Devanagari on the page. Pages that are already scans are sent as they are."""
+    import fitz  # PyMuPDF
+
+    src = fitz.open(str(pdf))
+    if not any(page.get_text().strip() for page in src):
+        return base64.b64encode(pdf.read_bytes()).decode("ascii")
+    out = fitz.open()
+    for page in src:
+        pix = page.get_pixmap(dpi=dpi)
+        new = out.new_page(width=page.rect.width, height=page.rect.height)
+        new.insert_image(new.rect, stream=pix.tobytes("jpeg", jpg_quality=quality))
+    return base64.b64encode(out.tobytes(deflate=True)).decode("ascii")
+
+
+def pdf_text(path: Path) -> str:
+    import fitz  # PyMuPDF
+    doc = fitz.open(str(path))
+    return "\n".join(page.get_text() for page in doc)
 
 
 def number_order(q: dict) -> tuple:
@@ -591,6 +786,15 @@ def main() -> None:
                          "send only the rest to Gemini: far fewer calls when the daily quota is small")
     ap.add_argument("--ranges", help="question ranges per call, e.g. 1-8,9-16,17-22,23-26,27-34 (smaller ranges "
                                      "help when Gemini keeps blocking a reply with finishReason RECITATION)")
+    ap.add_argument("--out-root", type=Path, default=DATA_DIR,
+                    help="folder that gets <subject>_<class>_<year>/ (default data/pyq; docs/audit/pyq for batches)")
+    ap.add_argument("--reuse-from", type=Path, action="append", default=[],
+                    help="with --reuse: more folders of already-read sets of the same exam (e.g. the loaded sets)")
+    ap.add_argument("--rasterize", action="store_true",
+                    help="send the paper as page images (no text layer): use when the Hindi comes back as mojibake")
+    ap.add_argument("--scheme", action="append", default=[], metavar="CODE=PDF",
+                    help="CBSE marking scheme PDF for a paper, e.g. 31/5/1=scheme.pdf; its answers replace the "
+                         "model's own, and every MCQ letter is checked against its key")
     args = ap.parse_args()
 
     subj_key = "mathematics" if args.subject.strip().lower() in ("maths", "math", "mathematics") else args.subject.lower()
@@ -602,8 +806,15 @@ def main() -> None:
         raise SystemExit("Set PYQ_GEMINI_API_KEYS (or the rotation keys GEMINI_API_KEY_2…) in .env")
     models = [m.strip() for m in os.getenv("CONTEST_IMPORT_MODELS", "gemini-3-flash-preview,gemini-3.8-flash")
               .split(",") if m.strip()]
-    out_dir = DATA_DIR / f"{subj_key.replace(' ', '_')}_{args.class_grade}_{args.year}"
+    out_dir = args.out_root.resolve() / f"{subj_key.replace(' ', '_')}_{args.class_grade}_{args.year}"
     out_dir.mkdir(parents=True, exist_ok=True)
+    global CALL_LOG, CALL_LABEL, AI_EVENTS_FEATURE
+    CALL_LOG = out_dir.parent / "_gemini_calls.jsonl"
+    AI_EVENTS_FEATURE = "pyq_extract"
+    schemes = {}
+    for item in args.scheme:
+        scheme_code, _, scheme_path = item.partition("=")
+        schemes[scheme_code.strip()] = Path(scheme_path.strip())
     paper = PAPERS[(subj_key, args.class_grade)]
     body_schema = schema(list(chapters), paper["parts"])
     ranges = ([tuple(int(n) for n in r.split("-")) for r in args.ranges.split(",")] if args.ranges
@@ -616,14 +827,16 @@ def main() -> None:
         if out.exists() and not args.force:
             print(f"{code}: {out.relative_to(ROOT)} exists, skipped (--force to redo)")
             continue
-        pdf_b64 = base64.b64encode(pdf.read_bytes()).decode("ascii")
+        pdf_b64 = rasterized_pdf_b64(pdf) if args.rasterize else base64.b64encode(pdf.read_bytes()).decode("ascii")
+        scheme_pdf = schemes.get(code)
+        scheme_b64 = base64.b64encode(scheme_pdf.read_bytes()).decode("ascii") if scheme_pdf else None
         # finished ranges are kept here, so a failed call (quota, 503) does not redo the ones already read
         partial = out.with_suffix(".partial.json")
-        done = json.loads(partial.read_text()) if partial.exists() else {}
+        done = json.loads(partial.read_text(encoding="utf-8")) if partial.exists() else {}
         questions, seen = [], set()
         calls = [(first, last, None) for first, last in ranges]
         if args.reuse:
-            copied = reuse_from_siblings(pdf, out_dir, code)
+            copied = reuse_from_siblings(pdf, out_dir, code, args.reuse_from)
             for n in sorted(copied):
                 questions.extend(in_range(copied[n], n, n, seen))
             last_number = max(last for _, last in ranges)
@@ -638,8 +851,11 @@ def main() -> None:
                 print(f"{code} Q{label}: kept from an earlier run")
                 continue
             t = time.time()
-            text = prompt(first, last, chapters, paper["rules"], level, only)
-            reply = call_gemini(pdf_b64, text, body_schema, models, keys, paper.get("max_tokens", 60000))
+            CALL_LABEL = f"{code} Q{label}"
+            text = prompt(first, last, chapters, paper["rules"], level, only,
+                          paper.get("text_rules", TEXT_RULES), bool(scheme_b64))
+            reply = call_gemini(pdf_b64, text, body_schema, models, keys, paper.get("max_tokens", 60000),
+                                scheme_b64=scheme_b64)
             got = reply.get("questions") or []
             kept = in_range(got, first, last, seen, set(only or []))
             print(f"{code} Q{label}: {len(kept)} questions in {time.time() - t:.0f}s"
@@ -647,15 +863,26 @@ def main() -> None:
                   flush=True)
             questions.extend(kept)
             done[label] = kept
-            partial.write_text(json.dumps(done, ensure_ascii=False))
+            partial.write_text(json.dumps(done, ensure_ascii=False), encoding="utf-8")
         if args.reuse:  # copied and read questions come in two batches: put them back in paper order
             questions.sort(key=number_order)
+        for q in questions:
+            q["question_number"] = pyq_meta.canonical_number(q.get("question_number"))
+        key_changes = []
+        if scheme_pdf:
+            official = pyq_meta.scheme_mcq_keys(pdf_text(scheme_pdf))
+            key_changes = reconcile_mcq_keys(questions, official)
+            print(f"{code}: marking scheme keys for {len(official)} MCQs; {len(key_changes)} model answers "
+                  f"replaced {key_changes}", flush=True)
         out.write_text(json.dumps({
             "exam": args.exam, "year": args.year, "subject": args.subject, "class_grade": args.class_grade,
             "paper": code, "source_pdf": pdf.name, "questions": questions,
-        }, ensure_ascii=False, indent=1))
+            **({"marking_scheme": scheme_pdf.name, "scheme_key_changes": key_changes} if scheme_pdf else {}),
+        }, ensure_ascii=False, indent=1), encoding="utf-8")
         partial.unlink()
         print(f"{code}: {len(questions)} questions → {out.relative_to(ROOT)}")
+    print(f"Gemini requests this run: {USAGE['calls']} ({USAGE['failed']} not answered), tokens in/out "
+          f"{USAGE['input_tokens']}/{USAGE['output_tokens']}, by model {USAGE['by_model']}")
 
 
 if __name__ == "__main__":

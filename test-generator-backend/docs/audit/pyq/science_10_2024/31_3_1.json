@@ -1,0 +1,865 @@
+{
+ "exam": "CBSE",
+ "year": 2024,
+ "subject": "Science",
+ "class_grade": "10",
+ "paper": "31/3/1",
+ "source_pdf": "31_3_1_Science.pdf",
+ "questions": [
+  {
+   "question_number": "1",
+   "part": "A",
+   "chapter": "Chemical Reactions and Equations",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Identify the product 'X' obtained in the following chemical reaction :\nCaCO3 → 'X' + CO2",
+    "options": [
+     "Quick lime",
+     "Gypsum",
+     "Lime Stone",
+     "Plaster of Paris"
+    ]
+   },
+   "hi": {
+    "text": "नीचे दी गयी रासायनिक अभिक्रिया में प्राप्त उत्पाद 'X' पहचानिए :\nCaCO3 → 'X' + CO2",
+    "options": [
+     "बिना बुझा चूना",
+     "जिप्सम",
+     "चूना पत्थर",
+     "प्लास्टर ऑफ पेरिस"
+    ]
+   },
+   "answer": "A: Quick lime"
+  },
+  {
+   "question_number": "2",
+   "part": "A",
+   "chapter": "Acids, Bases and Salts",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Select a pair of natural indicator from the following :",
+    "options": [
+     "Litmus and methyl orange",
+     "Turmeric and Litmus",
+     "Phenolphthalein and methyl orange",
+     "Methyl orange and Turmeric"
+    ]
+   },
+   "hi": {
+    "text": "निम्नलिखित में से प्राकृतिक सूचकों का जोड़ा चुनिए :",
+    "options": [
+     "लिटमस और मेثيل ऑरेंज",
+     "हल्दी और लिटमस",
+     "फीनॉलफ्थेलिन और मेثيل ऑरेंज",
+     "मेثيل ऑरेंज और हल्दी"
+    ]
+   },
+   "answer": "B: Turmeric and Litmus"
+  },
+  {
+   "question_number": "3",
+   "part": "A",
+   "chapter": "Acids, Bases and Salts",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "A chemical compound used in glass, soap and paper industries is",
+    "options": [
+     "Washing Soda",
+     "Baking Soda",
+     "Bleaching Powder",
+     "Common Salt"
+    ]
+   },
+   "hi": {
+    "text": "काँच, साबुन और कागज उद्योगों में उपयोग होने वाला रासायनिक यौगिक है",
+    "options": [
+     "धोने का सोडा",
+     "बेकिंग सोडा",
+     "विरंजक चूर्ण",
+     "साधारण नमक"
+    ]
+   },
+   "answer": "A: Washing Soda"
+  },
+  {
+   "question_number": "5",
+   "part": "A",
+   "chapter": "Chemical Reactions and Equations",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Consider the following Chemical equation :\na Al2O3 + b HCl → c AlCl3 + d H2O\nIn order to balance this chemical equation, the values of a, b, c and d must be",
+    "options": [
+     "1, 6, 2 and 3",
+     "1, 6, 3 and 2",
+     "2, 6, 2 and 3",
+     "2, 6, 3 and 2"
+    ]
+   },
+   "hi": {
+    "text": "नीचे दिए गए रासायनिक समीकरण पर विचार कीजिए :\na Al2O3 + b HCl → c AlCl3 + d H2O\nइस रासायनिक समीकरण को संतुलित बनाने के लिए a, b, c और d के मान क्रमशः होने चाहिए -",
+    "options": [
+     "1, 6, 2 और 3",
+     "1, 6, 3 और 2",
+     "2, 6, 2 और 3",
+     "2, 6, 3 और 2"
+    ]
+   },
+   "answer": "A: 1, 6, 2 and 3"
+  },
+  {
+   "question_number": "6",
+   "part": "A",
+   "chapter": "Carbon and its Compounds",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Which one of the following hydrocarbons is different from the others ?",
+    "options": [
+     "C4H10",
+     "C7H14",
+     "C5H12",
+     "C2H6"
+    ]
+   },
+   "hi": {
+    "text": "नीचे दिया गया कौन सा एक हाइड्रोकार्बन अन्य से भिन्न है ?",
+    "options": [
+     "C4H10",
+     "C7H14",
+     "C5H12",
+     "C2H6"
+    ]
+   },
+   "answer": "B: C7H14"
+  },
+  {
+   "question_number": "7",
+   "part": "A",
+   "chapter": "Chemical Reactions and Equations",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "hard",
+   "en": {
+    "text": "Which one of the following reactions is different from the remaining three ?",
+    "options": [
+     "NaCl + AgNO3 → AgCl + NaNO3",
+     "CaO + H2O → Ca(OH)2",
+     "KNO3 + H2SO4 → KHSO4 + HNO3",
+     "ZnCl2 + H2S → ZnS + 2HCl"
+    ]
+   },
+   "hi": {
+    "text": "नीचे दी गयी कौन सी एक अभिक्रिया अन्य तीन अभिक्रियाओं से भिन्न है ?",
+    "options": [
+     "NaCl + AgNO3 → AgCl + NaNO3",
+     "CaO + H2O → Ca(OH)2",
+     "KNO3 + H2SO4 → KHSO4 + HNO3",
+     "ZnCl2 + H2S → ZnS + 2HCl"
+    ]
+   },
+   "answer": "B: CaO + H2O → Ca(OH)2"
+  },
+  {
+   "question_number": "8",
+   "part": "A",
+   "chapter": "Control and Coordination",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Select from the following a plant hormone which promotes cell division.",
+    "options": [
+     "Gibberellins",
+     "Auxins",
+     "Abscissic Acid",
+     "Cytokinins"
+    ]
+   },
+   "hi": {
+    "text": "नीचे दिए गए पादप हॉर्मीनों में से उस एक को चुनिए जो कोशिका विभाजन को बढ़ावा देता है ।",
+    "options": [
+     "जिब्बेरेलिन",
+     "ऑक्सिन",
+     "एब्सिसिक अम्ल",
+     "साइटोकाइनिन"
+    ]
+   },
+   "answer": "D: Cytokinins"
+  },
+  {
+   "question_number": "9",
+   "part": "A",
+   "chapter": "How do Organisms Reproduce",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Part(s) of a flower which attracts insects for pollination is (are)",
+    "options": [
+     "petals and Sepals",
+     "anther and Stigma",
+     "petals only",
+     "sepals only"
+    ]
+   },
+   "hi": {
+    "text": "परागण के लिए कीटों को आकर्षित करने वाला/वाले पुष्प का/के भाग है/हैं -",
+    "options": [
+     "दल (पंखुड़ी) और बाह्य दल",
+     "परागकोश और वर्तिकाग्र",
+     "केवल दल (पंखुड़ी)",
+     "केवल बाह्य दल"
+    ]
+   },
+   "answer": "C: petals only"
+  },
+  {
+   "question_number": "10",
+   "part": "A",
+   "chapter": "Heredity",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "In an experiment to study independent inheritance of two separate traits : shape and colour of seeds, the ratio of the different combinations in F2 progeny would be",
+    "options": [
+     "1 : 3",
+     "1 : 2 : 1",
+     "9 : 3 : 3 : 1",
+     "9 : 1 : 1 : 3"
+    ]
+   },
+   "hi": {
+    "text": "दो पृथक लक्षणों - बीजों की आकृति और रंग (वर्ण) की स्वतंत्र वंशागति के अध्ययन के लिए किए गए प्रयोग में F2 संतति में विभिन्न संयोजनों का अनुपात होगा -",
+    "options": [
+     "1 : 3",
+     "1 : 2 : 1",
+     "9 : 3 : 3 : 1",
+     "9 : 1 : 1 : 3"
+    ]
+   },
+   "answer": "C: 9 : 3 : 3 : 1"
+  },
+  {
+   "question_number": "11",
+   "part": "A",
+   "chapter": "Life Processes",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Which of the following statement (s) is (are) true about human heart ?",
+    "options": [
+     "(b) only",
+     "(a) and (d)",
+     "(b) and (c)",
+     "(b) and (d)"
+    ]
+   },
+   "hi": {
+    "text": "मानव हृदय के बारे में नीचे दिए गए कथनों में सही कथन/कथनों को चुनिए :",
+    "options": [
+     "केवल (b)",
+     "(a) और (d)",
+     "(b) और (c)",
+     "(b) और (d)"
+    ]
+   },
+   "answer": "C: (b) and (c)"
+  },
+  {
+   "question_number": "12",
+   "part": "A",
+   "chapter": "Heredity",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "A cross between two tall pea plants resulted in offsprings having a few dwarf plants. The gene-combination of the parental plants must be",
+    "options": [
+     "Tt and Tt",
+     "Tt and tt",
+     "TT and tt",
+     "TT and Tt"
+    ]
+   },
+   "hi": {
+    "text": "दो लम्बे मटर के पौधों के बीच संकरण के फलस्वरूप उत्पन्न संतति के पौधों में कुछ बौने पौधे प्राप्त हुए ।\nजनक पौधों का जीन-संयोजन होना चाहिए -",
+    "options": [
+     "Tt और Tt",
+     "Tt और tt",
+     "TT और tt",
+     "TT और Tt"
+    ]
+   },
+   "answer": "A: Tt and Tt"
+  },
+  {
+   "question_number": "13",
+   "part": "A",
+   "chapter": "The Human Eye and Colorful World",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "The Phenomena of light involved in the formation of a rainbow in the sky are",
+    "options": [
+     "Refraction, dispersion and reflection",
+     "Refraction, dispersion and total internal reflection",
+     "Dispersion, scattering and reflection",
+     "Dispersion, refraction and internal reflection"
+    ]
+   },
+   "hi": {
+    "text": "आकाश में इन्द्रधनुष बनने में सम्मिलित होने वाली प्रकाश की परिघटनाएँ हैं",
+    "options": [
+     "अपवर्तन, प्रक्षेपण (विक्षेपण) और परावर्तन",
+     "अपवर्तन, प्रक्षेपण (विक्षेपण) और पूर्ण आन्तरिक परावर्तन",
+     "परिक्षेपण (विक्षेपण), प्रकीर्णन और परावर्तन",
+     "परिक्षेपण (विक्षेपण), अपवर्तन और आन्तरिक परावर्तन"
+    ]
+   },
+   "answer": "D: Dispersion, refraction and internal reflection"
+  },
+  {
+   "question_number": "14",
+   "part": "A",
+   "chapter": "Electricity",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "In case of four wires of same material, the resistance will be minimum if the diameter and length of the wire respectively are",
+    "options": [
+     "D/2 and L/4",
+     "D/4 and 4L",
+     "2D and L",
+     "4D and 2L"
+    ]
+   },
+   "hi": {
+    "text": "समान पदार्थ के चार तारों के प्रकरण में उस तार का प्रतिरोध न्यूनतम होगा जिसका व्यास और लम्बाई क्रमशः हैं",
+    "options": [
+     "D/2 और L/4",
+     "D/4 और 4L",
+     "2D और L",
+     "4D और 2L"
+    ]
+   },
+   "answer": "D: 4D and 2L"
+  },
+  {
+   "question_number": "15",
+   "part": "A",
+   "chapter": "Our Environment",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "A food chain will be more advantageous in terms of energy if it has",
+    "options": [
+     "2 trophic levels",
+     "3 trophic levels",
+     "4 trophic levels",
+     "5 trophic levels"
+    ]
+   },
+   "hi": {
+    "text": "ऊर्जा के पदों में कोई आहार श्रृंखला तब अधिक लाभकारी होती है, जब उसमें होते हैं",
+    "options": [
+     "दो पोषी स्तर",
+     "तीन पोषी स्तर",
+     "चार पोषी स्तर",
+     "पाँच पोषी स्तर"
+    ]
+   },
+   "answer": "A: 2 trophic levels"
+  },
+  {
+   "question_number": "16",
+   "part": "A",
+   "chapter": "Our Environment",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Consider the following statements about ozone :\n(a) Ozone is poisonous gas.\n(b) Ozone shields the earth's surface from the infrared radiation from the sun.\n(c) Ozone is a product of UV radiations acting on oxygen molecule.\n(d) At the lower level of the earth's atmosphere, ozone performs most essential function.\nThe correct statements are",
+    "options": [
+     "(a) and (b)",
+     "(a) and (c)",
+     "(b) and (c)",
+     "(b) and (d)"
+    ]
+   },
+   "hi": {
+    "text": "ओजोन के विषय में नीचे दिए गए कथनों पर विचार कीजिए :\n(a) ओजोन विषैली गैस है।\n(b) ओजोन पृथ्वी के पृष्ठ को सूर्य से आने वाले हानिकर अवरक्त विकिरणों से सुरक्षा प्रदान करती है।\n(c) पराबैंगनी विकिरणों के प्रभाव से ऑक्सीजन (O2) अणुओं से ओजोन बनती है।\n(d) पृथ्वी के वायुमंडल के निचले स्तर पर ओजोन एक अत्यन्त आवश्यक प्रकार्य सम्पादित करती है।\nइनमें सही कथन हैं -",
+    "options": [
+     "(a) और (b)",
+     "(a) और (c)",
+     "(b) और (c)",
+     "(b) और (d)"
+    ]
+   },
+   "answer": "B: (a) and (c)"
+  },
+  {
+   "question_number": "17",
+   "part": "A",
+   "chapter": "Metals and Non-metals",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Assertion (A) : A piece of Zinc metal gets reddish brown coating when kept in copper sulphate solution for some time.\nReason (R) : Copper is more reactive metal than Zinc.",
+    "options": [
+     "Both (A) and (R) are true and (R) is the correct explanation of (A).",
+     "Both (A) and (R) are true and (R) is not correct explanation of (A).",
+     "(A) is true, but (R) is false.",
+     "(A) is false, but (R) is true."
+    ]
+   },
+   "hi": {
+    "text": "अभिकथन (A) : कुछ समय तक कॉपर सल्फेट विलयन में डुबाए रखने पर जिक धातु का टुकड़ा रक्तार्भ भूरा हो जाता है।\nकारण (R) : कॉपर जिंक से अधिक सक्रिय धातु है।",
+    "options": [
+     "(A) और (R) दोनों सही हैं तथा (R) द्वारा (A) की सही व्याख्या हो रही है।",
+     "(A) और (R) दोनों सही हैं तथा (R) द्वारा (A) की सही व्याख्या नहीं हो रही है।",
+     "(A) सही है, परन्तु (R) गलत है।",
+     "(A) गलत है, परन्तु (R) सही है।"
+    ]
+   },
+   "answer": "C: (A) is true, but (R) is false."
+  },
+  {
+   "question_number": "18",
+   "part": "A",
+   "chapter": "How do Organisms Reproduce",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Assertion (A) : Offsprings produced by asexual reproduction are genetically similar to the parents.\nReason (R) : Asexual reproduction involves a single parent.",
+    "options": [
+     "Both (A) and (R) are true and (R) is the correct explanation of (A).",
+     "Both (A) and (R) are true and (R) is not correct explanation of (A).",
+     "(A) is true, but (R) is false.",
+     "(A) is false, but (R) is true."
+    ]
+   },
+   "hi": {
+    "text": "अभिकथन (A) : अलैंगिक जनन द्वारा उत्पन्न संतति आनुवंशिकतः जनकों के समान होती है।\nकारण (R) : अलैंगिक जनन में एक जनक भाग लेता है।",
+    "options": [
+     "(A) और (R) दोनों सही हैं तथा (R) द्वारा (A) की सही व्याख्या हो रही है।",
+     "(A) और (R) दोनों सही हैं तथा (R) द्वारा (A) की सही व्याख्या नहीं हो रही है।",
+     "(A) सही है, परन्तु (R) गलत है।",
+     "(A) गलत है, परन्तु (R) सही है।"
+    ]
+   },
+   "answer": "A: Both (A) and (R) are true and (R) is the correct explanation of (A)."
+  },
+  {
+   "question_number": "19",
+   "part": "A",
+   "chapter": "The Human Eye and Colorful World",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Assertion (A) : Red light signals are used to stop the vehicles on the road.\nReason (R) : Red coloured light is scattered the most so as to be visible from a large distance.",
+    "options": [
+     "Both (A) and (R) are true and (R) is the correct explanation of (A).",
+     "Both (A) and (R) are true and (R) is not correct explanation of (A).",
+     "(A) is true, but (R) is false.",
+     "(A) is false, but (R) is true."
+    ]
+   },
+   "hi": {
+    "text": "अभिकथन (A) : सड़क पर वाहनों को रोकने के लिए लाल प्रकाश के सिग्नलों का उपयोग किया जाता है।\nकारण (R) : सबसे अधिक प्रकीर्णित होने के कारण लाल प्रकाश को अधिक दूरी से देखा जा सकता है।",
+    "options": [
+     "(A) और (R) दोनों सही हैं तथा (R) द्वारा (A) की सही व्याख्या हो रही है।",
+     "(A) और (R) दोनों सही हैं तथा (R) द्वारा (A) की सही व्याख्या नहीं हो रही है।",
+     "(A) सही है, परन्तु (R) गलत है।",
+     "(A) गलत है, परन्तु (R) सही है।"
+    ]
+   },
+   "answer": "C: (A) is true, but (R) is false."
+  },
+  {
+   "question_number": "20",
+   "part": "A",
+   "chapter": "Our Environment",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Assertion (A) : The waste we generate daily may be biodegradable or non-biodegradable.\nReason (R) : The waste generated, if not disposed off properly may cause serious environmental problems.",
+    "options": [
+     "Both (A) and (R) are true and (R) is the correct explanation of (A).",
+     "Both (A) and (R) are true and (R) is not correct explanation of (A).",
+     "(A) is true, but (R) is false.",
+     "(A) is false, but (R) is true."
+    ]
+   },
+   "hi": {
+    "text": "अभिकथन (A) : हमारे द्वारा प्रतिदिन उत्पन्न किया जाने वाला अपशिष्ट जैव-अपघटनीय अथवा अजैव-अपघटनीय हो सकता है।\nकारण (R) : यदि अपशिष्टों का उचित निपटारा न किया जाए तो यह गंभीर पर्यावरणीय समस्याएँ उत्पन्न कर सकता है।",
+    "options": [
+     "(A) और (R) दोनों सही हैं तथा (R) द्वारा (A) की सही व्याख्या हो रही है।",
+     "(A) और (R) दोनों सही हैं तथा (R) द्वारा (A) की सही व्याख्या नहीं हो रही है।",
+     "(A) सही है, परन्तु (R) गलत है।",
+     "(A) गलत है, परन्तु (R) सही है।"
+    ]
+   },
+   "answer": "B: Both (A) and (R) are true and (R) is not correct explanation of (A)."
+  },
+  {
+   "question_number": "21",
+   "part": "B",
+   "chapter": "Chemical Reactions and Equations",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "easy",
+   "en": {
+    "text": "When magnesium ribbon is burnt in air, an ash of white colour is produced. Write chemical equation for the reaction giving the chemical name of the ash produced. State the type of chemical reaction giving justification for your answer.",
+    "options": []
+   },
+   "hi": {
+    "text": "जब मैग्नीशियम के रिबन को वायु में जलाया जाता है, तो श्वेत रंग की राख उत्पन्न होती है। होने वाली रासायनिक अभिक्रिया का समीकरण लिखिए और उत्पन्न राख के रासायनिक नाम का उल्लेख कीजिए । होने वाली रासायनिक अभिक्रिया के प्रकार का नाम लिखिए और अपने उत्तर की पुष्टि कीजिए ।",
+    "options": []
+   },
+   "answer": "2 Mg + O2 -> 2 MgO; Magnesium oxide; Type – Combination reaction; Two or more substances combine to form a single product."
+  },
+  {
+   "question_number": "22",
+   "part": "B",
+   "chapter": "Control and Coordination",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "Where are auxins synthesized ? How do they promote phototropism ?",
+    "options": []
+   },
+   "hi": {
+    "text": "ऑक्सिन का संश्लेषण कहाँ होता है ? ये प्रकानुवर्त्तन को किस प्रकार बढ़ावा देते हैं ?",
+    "options": []
+   },
+   "answer": "Synthesized at shoot tip/root tip; When light falls on one side of the plant, auxin diffuses towards the shady side of shoot. The concentration of auxin stimulates the cells to grow longer on the side of shoot which is away from light. Thus plant appears bent towards light/phototropism."
+  },
+  {
+   "question_number": "23(a)",
+   "part": "B",
+   "chapter": "Heredity",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "easy",
+   "en": {
+    "text": "List any two pairs of visible contrasting characters of garden pea plants used by Mendel for his experiments stating the dominant and recessive characters in each pair.",
+    "options": []
+   },
+   "hi": {
+    "text": "मटर के पौधों के किन्हीं दो दृष्टिगोचर होने वाले विपर्यास लक्षणों के युग्लों (जोड़ों) की सूची बनाइए, जिनका उपयोग मेंडेल ने अपने प्रयोगों में किया था । प्रत्येक जोड़े के प्रभावी और अप्रभावी लक्षणों का उल्लेख भी कीजिए ।",
+    "options": []
+   },
+   "answer": "Tallness (dominant) , Dwarfness (recessive); Yellow seeds (dominant) , Green seeds (recessive)"
+  },
+  {
+   "question_number": "23(b)",
+   "part": "B",
+   "chapter": "Heredity",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "In human beings, the probability of getting a male or a female child is 50%. Explain with the help of a flow diagram only.",
+    "options": []
+   },
+   "hi": {
+    "text": "मानवों में शिशु नर होगा अथवा मादा होगा इसकी प्रायिकता (संभावना) 50% होती है । केवल प्रवाह आरेख खींचकर इस कथन की व्याख्या कीजिए ।",
+    "options": []
+   },
+   "answer": "Diagram showing XY parents with Sperms X and Y and XX parents with Eggs X, combining to form XX (50% female child) and XY (50% male child)."
+  },
+  {
+   "question_number": "24",
+   "part": "B",
+   "chapter": "The Human Eye and Colorful World",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "easy",
+   "en": {
+    "text": "When do we say that a particular person is suffering from hypermetropia ? List two causes of this defect. Name the type of lens used to correct this defect.",
+    "options": []
+   },
+   "hi": {
+    "text": "यह हम कब कहते हैं कि कोई व्यक्ति दीर्घ-दृष्टि दोष (दूर-दृष्टिता) से पीड़ित है ? इस दोष के दो कारणों की सूची बनाइए । इस दोष के संशोधन के लिए उपयोग किए जाने वाले लेंस के प्रकार का नाम लिखिए ।",
+    "options": []
+   },
+   "answer": "When he cannot see nearby objects distinctly but can see far object clearly.; Focal length of the eye lens is too long., Eyeball becomes too small.; Convex or Converging lens"
+  },
+  {
+   "question_number": "26",
+   "part": "B",
+   "chapter": "Our Environment",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "easy",
+   "en": {
+    "text": "What are decomposers ? List two consequences of their absence in an ecosystem.",
+    "options": []
+   },
+   "hi": {
+    "text": "अपघटक (अपमार्जक) किसे कहते हैं ? किसी पारितंत्र में इनकी अनुपस्थिति के दो परिणामों की सूची बनाइए ।",
+    "options": []
+   },
+   "answer": "Decomposers are the microorganisms that break-down the complex organic substances into simple inorganic substances.; No replenishment of soil, Foul smell"
+  },
+  {
+   "question_number": "27",
+   "part": "C",
+   "chapter": "Metals and Non-metals",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "State reasons for the following : (a) Zinc oxide is an amphoteric oxide. (b) Sodium metal is stored in bottle filled with kerosene oil. (c) In the reactions of nitric acid with metals, generally hydrogen gas is not evolved.",
+    "options": []
+   },
+   "hi": {
+    "text": "निम्नलिखित के लिए कारण दीजिए : (a) जिंक ऑक्साइड एक उभयधर्मी ऑक्साइड है। (b) सोडियम धातु का भंडारण केरोसिन से भरी बोतल में किया जाता है। (c) सामान्यतः धातुओं की नाइट्रिक अम्ल से अभिक्रिया में हाइड्रोजन गैस का उत्सर्जन नहीं होता है।",
+    "options": []
+   },
+   "answer": "Amphoteric oxide (zinc oxide) reacts with acids as well as bases to produce salt and water.\nIf kept in open, sodium metal reacts vigorously with air and catches fire / kerosene oil does not allow sodium to come in contact with air and catch fire.\nNitric acid is a strong oxidising agent. It oxidises the hydrogen produced in the reaction to water."
+  },
+  {
+   "question_number": "28(a)",
+   "part": "C",
+   "chapter": "Metals and Non-metals",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "State giving reason the reduction process to obtain the following metals from their compounds : (i) Mercury, (ii) Copper and (iii) Sodium",
+    "options": []
+   },
+   "hi": {
+    "text": "नीचे दी गयी धातुओं को उनके यौगिकों से प्राप्त करने के लिए उपयोग की जाने वाली अपचयन प्रक्रिया का कारण सहित उल्लेख कीजिए : (i) मरकरी, (ii) कॉपर तथा (iii) सोडियम",
+    "options": []
+   },
+   "answer": "Reduction Process- Roasting. Reason- Mercury has low reactivity.\nReduction Process- Roasting. Reason- Copper has low reactivity.\nReduction Process- Electrolytic Reduction. Reason- Sodium has high reactivity"
+  },
+  {
+   "question_number": "28(b)",
+   "part": "C",
+   "chapter": "Metals and Non-metals",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "State giving reason for the change in appearance observed when each of the following metal is exposed to atmospheric air for some time : (i) Silver, (ii) Copper and (iii) Iron",
+    "options": []
+   },
+   "hi": {
+    "text": "नीचे दी गयी प्रत्येक धातु को कुछ समय तक वायुमंडलीय वायु में खुला रखने पर उसकी दिखावट में होने वाले परिवर्तनों का, कारण देते हुए, उल्लेख कीजिए : (i) सिल्वर, (ii) कॉपर तथा (iii) आयरन",
+    "options": []
+   },
+   "answer": "Change in appearance - White to black colour. Reason- Silver sulphide is formed.\nChange in appearance – Reddish brown to green colour. Reason- Basic Copper Carbonate is formed.\nChange in appearance- Grey to brown colour. Reason- Rust (iron oxide) is formed."
+  },
+  {
+   "question_number": "29",
+   "part": "C",
+   "chapter": "Life Processes",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "We water the soil but it reaches the topmost leaves of the plants. Explain in brief the process involved.",
+    "options": []
+   },
+   "hi": {
+    "text": "हम मृदा को जल देते हैं, परन्तु यह जल पौधे की सबसे ऊँची पत्ती तक पहुँच जाता है। इसमें होने वाली प्रक्रिया की संक्षेप में व्याख्या कीजिए।",
+    "options": []
+   },
+   "answer": "When water is lost through stomata in the leaves by transpiration, it creates a suction force/transpiration pull, due to which water is pulled up through xylem of the roots to the leaves."
+  },
+  {
+   "question_number": "30",
+   "part": "C",
+   "chapter": "Control and Coordination",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "(a) List two constituents of Central Nervous System (CNS). How are these components protected from injuries ? (b) Write two limitations of the use of electrical impulses.",
+    "options": []
+   },
+   "hi": {
+    "text": "(a) केन्द्रीय तंत्रिका तंत्र (CNS) के दो संघटकों की सूची बनाइए । इन संघटकों की चोटों से सुरक्षा किस प्रकार होती है ? (b) विद्युत आवेगों के उपयोग की दो सीमाओं का उल्लेख कीजिए।",
+    "options": []
+   },
+   "answer": "Constituents:- Brain and Spinal cord. Protection:- Brain – Bony box/in skull/Cranium/fluid filled balloon. Spinal Cord – Vertebral column.\nLimitations : (i) They will reach only those cells that are connected by nervous tissue, not each and every cell in the animal body. (ii) Once an electrical impulse is generated in a cell and transmitted, the cell will take some time to reset its mechanisms before it can generate and transmit a new impulse."
+  },
+  {
+   "question_number": "31",
+   "part": "C",
+   "chapter": "The Human Eye and Colorful World",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Name and explain the phenomenon of light due to which the path of a beam of light becomes visible when it enters a smoke filled room through a small hole. Also state the dependence of colour of the light we receive on the size of the particle of the medium through which the beam of light passes.",
+    "options": []
+   },
+   "hi": {
+    "text": "प्रकाश की उस परिघटना का नाम लिखिए तथा उसकी व्याख्या कीजिए जिसके कारण किसी सूक्ष्म छिद्र से धुआँ से भरे किसी कमरे में आने वाले प्रकाश पुंज का मार्ग दिखाई देने लगता है। यह भी उल्लेख कीजिए कि हमारे नेत्रों तक आने वाले प्रकाश का रंग जिस माध्यम से होकर प्रकाश पुंज गुजरता है, उस माध्यम के कणों के साइज पर किस प्रकार निर्भर करता है।",
+    "options": []
+   },
+   "answer": "Scattering of light / Tyndall effect\nWhen a beam of light strikes fine particles of smoke, it is reflected diffusely and the path of the light becomes visible.\nVery fine particles scatter mainly blue light/short wavelength colours while the particles of larger size scatter longer wavelength colours."
+  },
+  {
+   "question_number": "32",
+   "part": "C",
+   "chapter": "Electricity",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Explain in brief the function of an electric fuse in a domestic circuit. An electric heater of current rating 3 kW; 220 V is to be operated in an electric circuit of rating 5 A. What is likely to happen when the heater is switched 'ON' ? Justify your answer with necessary calculation.",
+    "options": []
+   },
+   "hi": {
+    "text": "घरेलू परिपथों में विद्युत फ़्यूज़ के कार्य की संक्षेप में व्याख्या कीजिए। 3 kW; 220 V अनुमतांक के किसी विद्युत heater को 5 A धारा अनुमतांक के विद्युत परिपथ में प्रचालित किया जाना है। विद्युत हीटर के स्विच को 'ऑन' करने पर क्या हो सकता है ? आवश्यक परिकलनों की सहायता से अपने उत्तर की पुष्टि कीजिए।",
+    "options": []
+   },
+   "answer": "It prevents damage to the appliances and the electrical circuit from overloading and short circuiting.\nP = V I\nI = 13.63 A\n13.63 A > Rating of fuse 5 A, therefore fuse wire will melt and break the circuit."
+  },
+  {
+   "question_number": "33",
+   "part": "C",
+   "chapter": "Electricity",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "(a) State Ohm's law. Write formula for the equivalent resistance R_p of the parallel combination of three resistors of values R_1, R_2 and R_3.\n(b) Find the resistance of the following network of resistors :\n[Diagram omitted]",
+    "options": []
+   },
+   "hi": {
+    "text": "(a) ओम का नियम लिखिए। तीन प्रतिरोधकों, जिनके प्रतिरोध R_1, R_2 और R_3 हैं, के पार्श्व संयोजन के तुल्य प्रतिरोध R_p के लिए सूत्र लिखिए।\n(b) प्रतिरोधकों के नीचे दिए गए नेटवर्क का कुल प्रतिरोध ज्ञात कीजिए :\n[Diagram omitted]",
+    "options": []
+   },
+   "answer": "Ohm's Law − The potential difference, V, across the ends of a given metallic wire in an electric circuit is directly proportional to the current flowing through it, provided its temperature remains the same.\n1 / R_p = 1 / R_1 + 1 / R_2 + 1 / R_3\n3R / 2"
+  },
+  {
+   "question_number": "34",
+   "part": "D",
+   "chapter": "Acids, Bases and Salts",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "(i) Five solutions A, B, C, D and E when tested with pH paper showed pH as 4, 1, 13, 7 and 10 respectively. Which solution is : (1) Strongly acidic (2) Strongly alkaline (3) Weakly acidic (4) Neutral and (5) Weakly alkaline ? Arrange the solutions in increasing order of H+ ion concentration. (ii) Write the name and formula of (1) an acidic salt and (2) a basic salt giving the name of the parent acid and parent base used to form the salt in each case.",
+    "options": []
+   },
+   "hi": {
+    "text": "(i) pH पेपर के साथ परीक्षण करने पर पाँच विलयनों A, B, C, D और E के pH क्रमशः 4, 1, 13, 7 और 10 दर्शाए गए। इनमें से कौन सा विलयन - (1) प्रबल अम्लीय, (2) प्रबल क्षारीय, (3) दुर्बल अम्लीय, (4) उदासीन तथा (5) दुर्बल क्षारीय है ? इन विलयनों को इनकी बढ़ती H+ आयन सांद्रता के क्रम में व्यवस्थित कीजिए। (ii) (1) एक अम्लीय लवण और (2) एक क्षारीय लवण का नाम लिखिए और प्रत्येक प्रकरण में इन लवणों के जनक अम्ल और जनक क्षारक का नाम भी दीजिए।",
+    "options": []
+   },
+   "answer": "(i)(1) Solution B (2) Solution C (3) Solution A (4) Solution D (5) Solution E. Increasing Order of H+ ion concentration: C < E < D < A < B. (ii)(1) Acidic salt: Ammonium chloride, NH4Cl; Parent Acid: Hydrochloric acid, HCl; Parent Base: Ammonium hydroxide, NH4OH. (2) Basic salt: Sodium Carbonate, Na2CO3; Parent Acid: Carbonic acid, H2CO3; Parent Base: Sodium hydroxide, NaOH."
+  },
+  {
+   "question_number": "35",
+   "part": "D",
+   "chapter": "How do Organisms Reproduce",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "(i) What are spores ? On which structures are they formed ? How do they overcome unfavourable conditions ? Name the organism which multiplies with the help of these structures. (ii) Give two reasons why some plants are grown by the method of vegetative propagation. List two methods used to grow plants vegetatively.",
+    "options": []
+   },
+   "hi": {
+    "text": "(i) बीजाणु किसे कहते हैं ? ये किन संरचनाओं पर बनते हैं ? ये प्रतिकूल परिस्थितियों से अपनी सुरक्षा किस प्रकार करते हैं ? उस जीव का नाम लिखिए जो इन संरचनाओं की सहायता से वृद्धि करते हैं। (ii) कुछ पादपों को कायिक प्रवर्धन की विधि द्वारा क्यों उगाया जाता है, इसके दो कारण दीजिए। कायिक प्रवर्धन द्वारा नए पादप उगाने की दो विधियों की सूची बनाइए।",
+    "options": []
+   },
+   "answer": "(i) Spores are reproductive structures that detach from the parent and give rise to a new individual. Formed on sporangium/sporangia. Covered by thick walls to protect them from unfavourable conditions. Rhizopus. (ii) Plants which have lost the capacity to produce seeds; Plants bear flowers and fruits earlier so as to reduce time; To get genetically similar plants. Methods: Layering and Grafting."
+  },
+  {
+   "question_number": "36",
+   "part": "D",
+   "chapter": "Light Reflection and Refraction",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "hard",
+   "en": {
+    "text": "(i) Draw a ray diagram to show the path of the refracted ray in each of the following cases : A ray of light incident on a concave lens (1) parallel to its principal axis, and (2) is directed towards its principal focus. (ii) A 4 cm tall object is placed perpendicular to the principal axis of convex lens of focal length 24 cm. The distance of object from the lens is 16 cm. Find the position and size of image formed.",
+    "options": []
+   },
+   "hi": {
+    "text": "(i) नीचे दिए गए प्रत्येक प्रकरण में अपवर्तित किरण का पथ दर्शाने के लिए किरण आरेख खींचिए : किसी अवतल लेंस पर आपतित उस प्रकाश किरण का (1) जो मुख्य अक्ष के समान्तर गतिमान है, तथा (2) जो मुख्य फोकस की ओर दिशिक (जाती दिखाई देती है) है। (ii) 4 cm ऊँचा कोई बिम्ब 24 cm फोकल दूरी के किसी उत्तल लेंस के मुख्य अक्ष पर लम्बवत स्थित है। लेंस से बिम्ब की दूरी 16 cm है। प्रतिबिम्ब की स्थिति और साइज ज्ञात कीजिए।",
+    "options": []
+   },
+   "answer": "(i) Ray diagrams as per NCERT figures 9.13(b) and 9.14(b). (ii) Given u = -16 cm, f = +24 cm, h = 4 cm. Using lens formula 1/v - 1/u = 1/f, v = -48 cm. Image is formed on the same side as the object. Using magnification formula, h' = 12 cm."
+  },
+  {
+   "question_number": "37",
+   "part": "E",
+   "chapter": "Carbon and its Compounds",
+   "question_type": "case_study",
+   "marks": 4,
+   "difficulty": "medium",
+   "en": {
+    "text": "More than three million carbon compounds have been discovered in the field of chemistry. The diversity of these compounds is due to the capacity of carbon atoms for bonding with one another as well as with other atoms. Most of the carbon compounds are poor conductors of electricity and have low melting and boiling points. (a) Write the molecular formula of first two members of homologous series having functional group -Br. (b) Given below are the formulae of some functional groups : (i) -C=O(H), (ii) -C(=O)-. Write the name of these functional groups. (c) What would be observed on adding a 5% alkaline potassium permanganate drop by drop to some warm ethanol taken in a test tube ? State the role of KMnO4 in the reaction and write the chemical equation for the reaction involved. OR (c) Write the name of the compound formed when ethanol is heated at 443 K temperature with excess of conc. H2SO4. What is the role of conc. H2SO4 in the reaction ? Write the chemical equation for the reaction involved.",
+    "options": []
+   },
+   "hi": {
+    "text": "रसायन के क्षेत्र में तीस लाख से भी अधिक कार्बन के यौगिकों की खोज हो चुकी है। इन यौगिकों की भिन्नता का कारण कार्बन परमाणुओं को परस्पर आबन्द बनाने और अन्य तत्त्वों के साथ आबन्द बनाने की क्षमता होना है। कार्बन के अधिकांश यौगिक विद्युत के कुचालक होते हैं तथा इनके गलनांक और क्वथनांक निम्न होते हैं। (a) उस समजातीय श्रेणी के पहले दो सदस्यों का आण्विक सूत्र लिखिए जिनका प्रकायात्मक समूह -Br है। (b) नीचे कुछ प्रकायात्मक समूहों के सूत्र दिए गए हैं : (i) -C=O(H), (ii) -C(=O)-. इन प्रकायात्मक समूहों का नाम लिखिए। (c) आप क्या प्रेक्षण करते हैं जब आप किसी परखनली में कुछ गरम एथेनॉल लेकर उसमें बूँद-बूँद करके 5% क्षारीय पोटैशियम परमैंगनेट मिलाते हैं ? इसमें पोटैशियम परमैंगनेट की भूमिका का उल्लेख कीजिए तथा होने वाली अभिक्रिया का रासायनिक समीकरण लिखिए। अथवा (c) एथेनॉल को आधिक्य सांद्र सल्फ्यूरिक अम्ल के साथ 443 K ताप पर गरम करने पर बनने वाले यौगिक का नाम लिखिए। इस अभिक्रिया में सांद्र सल्फ्यूरिक अम्ल की भूमिका का उल्लेख कीजिए तथा होने वाली अभिक्रिया का रासायनिक समीकरण लिखिए।",
+    "options": []
+   },
+   "answer": "(a) CH3Br, C2H5Br (b) (i) Aldehyde, (ii) Ketone (c) The colour of KMnO4 disappears; KMnO4 acts as an oxidizing agent; CH3CH2OH -> (Alkaline KMnO4 + Heat) -> CH3COOH. OR (c) Ethene; Conc. H2SO4 acts as a dehydrating agent; C2H5OH -> (Conc. H2SO4 + Heat, 443 K) -> CH2=CH2 + H2O."
+  },
+  {
+   "question_number": "38",
+   "part": "E",
+   "chapter": "Life Processes",
+   "question_type": "case_study",
+   "marks": 4,
+   "difficulty": "medium",
+   "en": {
+    "text": "Human digestive system is a tube running from mouth to anus. Its main function is to breakdown complex molecules present in the food which cannot be absorbed as such into smaller molecules. These molecules are absorbed across the walls of the tube and the absorbed food reaches each and every cell of the body where it is utilised for obtaining energy. (a) Name the glands present in the buccal cavity and write the components of food on which the secretion of these glands act upon. (b) Two organs have a sphincter muscle at their exit. Name them. (c) What will happen if : (i) mucus is not secreted by the gastric glands. (ii) Villi are absent in the small intestine. OR (c) 'Bile juice does not contain any enzyme, yet it has important roles in digestion.' Justify the statement.",
+    "options": []
+   },
+   "hi": {
+    "text": "मानव पाचन तंत्र एक नलिका होती है जो मुँह से गुहा तक जाती है। इसका मुख्य कार्य भोजन में उपस्थित जटिल अणुओं, जो उसी रूप में अवशोषण नहीं हो सकते हैं, को छोटे अणुओं में खंडित करना है। ये छोटे अणु इस नलिका की भित्तियों में अवशोषण होते हैं तथा अवशोषण भोजन शरीर की प्रत्येक कोशिका तक पहुँचता है जहाँ इसका उपयोग ऊर्जा प्राप्त करने के लिए किया जाता है। (a) मुख गुहा में उपस्थित ग्रंथियों का नाम लिखिए तथा भोजन के उस घटक का उल्लेख कीजिए जिस पर इन ग्रंथियों के साव क्रिया करते हैं। (b) दो अंगों में निकासी पर अवरोधिनी पेशी होती हैं। इनका नाम लिखिए। (c) क्या होगा यदि (i) जठर ग्रंथियों द्वारा श्लेष्मा का स्रावण नहीं किया जाए ? (ii) क्षुद्रांत में दीर्घ रोम उपस्थित न हों ? अथवा (c) 'पित्त रस में कोई एंजाइम नहीं होते, फिर भी यह पाचन में महत्वपूर्ण भूमिका निभाता है।' इस कथन की पुष्टि कीजिए।",
+    "options": []
+   },
+   "answer": "(a) Salivary glands; Starch / Carbohydrate (b) Stomach, Anus (c) (i) The inner lining of the stomach will not be protected from the action of acid. (ii) Digested food will not be absorbed. / Absorption area will be reduced. OR (c) Emulsification of fats; Acidic medium has to be made alkaline for the pancreatic enzymes to act."
+  }
+ ],
+ "marking_scheme": "science(eng.)set 3.pdf",
+ "scheme_key_changes": [],
+ "omitted": [
+  {
+   "number": "25",
+   "marks": 2,
+   "why": "figure (NCERT field-line diagram)"
+  },
+  {
+   "number": "39",
+   "marks": 4,
+   "why": "figure (circuit diagram of five bulbs)"
+  },
+  {
+   "number": "4",
+   "marks": 1,
+   "why": "figure (structures A-D)"
+  }
+ ]
+}
