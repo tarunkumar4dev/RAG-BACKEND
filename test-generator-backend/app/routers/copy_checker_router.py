@@ -36,7 +36,7 @@ from app.routers.smart_assignment_router import (
 )
 from app.services.answer_checker import (
     answer_mapping, caps, cbse_policy, half_marks, key_confirm, name_check, or_groups, paper_max, preprocess,
-    result_fingerprint, scheme_cache,
+    result_fingerprint, scheme_cache, teacher_edit,
 )
 from app.services.answer_checker.copy_check import grade_copy
 from app.core.api_errors import AI_BUSY_MSG, ai_busy
@@ -693,6 +693,61 @@ async def override_question_marks(sheet_id: str, q_no: str, body: MarksOverride,
         logger.error(f"Marks override failed: {e}", exc_info=True)
         raise HTTPException(status_code=500, detail="Could not save the marks. Please try again.")
     return {"ok": True, "sheet": sheet}
+
+
+class MarkEdit(BaseModel):
+    question_label: str = Field(min_length=1, max_length=20)
+    teacher_marks: float
+    reason: str | None = Field(default=None, max_length=teacher_edit.MAX_REASON)
+
+
+def _edit_marks(c: _Caller, sheet_id: str, body: MarkEdit) -> dict:
+    """CHECKER_TEACHER_EDIT. Writes the teacher's mark for ONE question and recomputes the sheet total.
+    The AI's own number is kept on the question as original_ai_marks (first edit only)."""
+    r = with_retry(lambda: c.db.table("check_sheets").select("*").eq("id", sheet_id).limit(1).execute())
+    if not r.data:                       # RLS = owner only: someone else's sheet is simply "not found"
+        raise HTTPException(status_code=404, detail="Student copy not found.")
+    sheet = r.data[0]
+    result = sheet.get("ai_result") or {}
+    if not result.get("graded_questions"):
+        raise HTTPException(status_code=409, detail="This copy has no AI result to change yet.")
+
+    now = datetime.now(timezone.utc).isoformat()
+    try:
+        edited = teacher_edit.apply_edit(result, body.question_label, body.teacher_marks, body.reason, now)
+    except teacher_edit.EditError as e:
+        raise HTTPException(status_code=e.status, detail=e.detail) from None
+
+    session = _get_session(c, sheet["session_id"])
+    total = _apply_overrides(result, session.get("rubric"))     # OR-aware, same rule as the AI scoring
+    result["teacher_total"] = total
+    result["overridden_questions"] = sum(1 for g in result["graded_questions"] if g.get("teacher_marks") is not None)
+
+    fields = {"ai_result": result, "ai_marks": total, "updated_at": now}
+    if sheet.get("status") == "approved":
+        fields["final_marks"] = total    # already approved -> the approved marks follow the change
+    try:                                 # teacher_edited needs the migration; work before and after it is run
+        with_retry(lambda: c.db.table("check_sheets").update({**fields, "teacher_edited": True})
+                   .eq("id", sheet_id).execute())
+    except Exception as e:               # noqa: BLE001 - column not there yet: the edit itself must still land
+        logger.warning(f"[teacher-edit] teacher_edited not stored ({type(e).__name__}); migration not run yet")
+        with_retry(lambda: c.db.table("check_sheets").update(fields).eq("id", sheet_id).execute())
+    return {**edited, "new_total": total, "teacher_edited": True}
+
+
+@router.patch("/sheets/{sheet_id}/edit-marks")
+async def edit_question_marks(sheet_id: str, body: MarkEdit, c: _Caller = Depends(require_caller)):
+    """Per-question teacher edit (CHECKER_TEACHER_EDIT). Off: the route is not available."""
+    if not teacher_edit.enabled():
+        raise HTTPException(status_code=404, detail="Not found.")
+    _uuid_or_404(sheet_id, "Student copy")
+    try:
+        return await run_in_threadpool(_edit_marks, c, sheet_id, body)
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.error(f"Mark edit failed: {e}", exc_info=True)
+        raise HTTPException(status_code=500, detail="Could not save the marks. Please try again.")
 
 
 # ── Name written on the sheet ≠ the student row (CHECKER_MAPPING=v2) ──────────────────────
