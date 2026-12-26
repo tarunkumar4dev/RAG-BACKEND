@@ -182,6 +182,7 @@ class ContestInfoResponse(BaseModel):
     class_grade: str
     board: str
     logo_base64: Optional[str] = None
+    logo_url: Optional[str] = None              # contest mode: the logo is fetched (and CDN-cached) from here, not inlined
     duration_minutes: int
     total_questions: int
     total_marks: int

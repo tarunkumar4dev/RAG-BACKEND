@@ -3,14 +3,15 @@ progress / events / submit, results held back until expires_at, and old (non con
 
 In-memory Supabase: real .order() / .limit() / .range(), a unique index on one in_progress attempt per
 (contest, student) that raises Postgres 23505, the v1 / v2 progress RPCs and the atomic counter mirrored in Python
-(the SQL itself is migration 67 in the product repo), and switches that make the database behave like one whose
-migration 67 is not applied yet. The clock is the fake DB's `now`."""
+(the SQL itself is migration 71 in the product repo), and switches that make the database behave like one whose
+migration 71 is not applied yet. The clock is the fake DB's `now`."""
 
 import base64
 import hashlib
 import json
 import re
 import threading
+import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from types import SimpleNamespace
@@ -55,13 +56,19 @@ class _Q:
         self.db, self.table = db, table
         self.op, self.payload, self.cols = "select", None, ""
         self.filters, self.order_by, self.max_rows, self.span = [], None, None, None
+        self.eqs = {}
 
     def select(self, cols="*", **_):
         self.cols = cols
         return self
 
     def eq(self, k, v):
+        self.eqs[k] = v
         self.filters.append(lambda r: str(r.get(k)) == str(v))
+        return self
+
+    def gt(self, k, v):
+        self.filters.append(lambda r: str(r.get(k)) > str(v))
         return self
 
     def in_(self, k, vs):
@@ -111,6 +118,15 @@ class _Q:
         if self.table in db.broken_tables:
             raise _err("42P01", f'relation "public.{self.table}" does not exist')
         rows = db.tables.setdefault(self.table, [])
+        if self.op == "select" and self.table == "contest_attempts" and db.gates:
+            student = self.eqs.get("student_id")
+            if set(self.eqs) == {"contest_id", "student_id"} and student in db.gates:
+                gate = db.gates[student]                                # the history select
+                with db.lock:
+                    gate["arrivals"] += 1
+                    late = gate["arrivals"] == 2
+                if late:
+                    assert gate["inserted"].wait(timeout=10)            # it runs AFTER the other call's insert
         if self.op == "insert":
             batch = self.payload if isinstance(self.payload, list) else [self.payload]
             if self.table == "contest_attempts" and db.insert_barrier is not None:
@@ -128,6 +144,8 @@ class _Q:
                         row["id"] = db.new_id()
                     rows.append(row)
                     added.append(dict(row))
+                    if self.table == "contest_attempts" and row.get("student_id") in db.gates:
+                        db.gates[row["student_id"]]["inserted"].set()
             return SimpleNamespace(data=added)
         hits = [r for r in rows if all(f(r) for f in self.filters)]
         if self.order_by:
@@ -148,6 +166,10 @@ class _Q:
                 for c in mode_cols:
                     r.pop(c, None)
             out.append(r)
+        is_lookup = (self.op == "select" and self.table == "contest_attempts" and db.gates
+                     and set(self.eqs) == {"contest_id", "student_id", "status"})
+        if is_lookup and self.eqs["student_id"] in db.gates:
+            db.gates[self.eqs["student_id"]]["lookup"].wait(timeout=10)      # both calls have LOOKED (and found nothing)
         return SimpleNamespace(data=out[:1000])
 
 
@@ -158,11 +180,14 @@ class FakeDB:
         self.n = 0
         self.log = []
         self.rejected_writes = 0
-        self.mode_cols_missing = False      # migration 67 not applied: columns absent
+        self.mode_cols_missing = False      # migration 71 not applied: columns absent
+        self.rpc_delay = 0.0
+        self.counts_missing = False         # contest_proctor_counts absent
         self.v2_missing = False             # contest_save_progress_v2 absent
         self.bump_missing = False
         self.unique_index = True
         self.insert_barrier = None
+        self.gates = {}                     # student id -> {"lookup": Barrier(2), "inserted": Event, "arrivals": 0}
         self.broken_tables = set()
         self.rpc_names = []
         self.thread_ids = set()             # threads that ran a query: none may be the event-loop thread
@@ -209,6 +234,17 @@ class FakeDB:
                 with db.lock:
                     c["total_attempts"] += 1
                 return c["total_attempts"]
+            if name == "contest_proctor_counts":
+                time.sleep(db.rpc_delay)                      # a read that takes time: other tabs arrive while it runs
+                if db.counts_missing:
+                    raise _err("PGRST202", "Could not find the function public.contest_proctor_counts in the schema cache")
+                agg = {}
+                for e in db.tables["contest_proctor_events"]:
+                    if e["contest_id"] == p["p_contest_id"]:
+                        k = (e["attempt_id"], e["type"])
+                        n, last = agg.get(k, (0, None))
+                        agg[k] = (n + 1, max(last, e["at"]) if last else e["at"])
+                return [{"attempt_id": a, "type": t, "n": n, "last_at": last} for (a, t), (n, last) in agg.items()]
             if name == "contest_save_progress_v2" and db.v2_missing:
                 raise _err("PGRST202", "Could not find the function public.contest_save_progress_v2 in the schema cache")
             assert name in ("contest_save_progress", "contest_save_progress_v2"), name
@@ -260,11 +296,17 @@ def env(monkeypatch):
                         ("BOARD_TTL_S", 0), ("QUESTIONS_TTL_S", 0), ("CONTEST_TTL_S", 0),
                         ("_bump_rpc_missing_until", 0.0), ("_count_cols_missing_until", 0.0)):
         monkeypatch.setattr(cs, name, value)
+    monkeypatch.setattr(contest_proctor, "AGG_TTL_S", 0)
+    monkeypatch.setattr(contest_proctor, "EVENTS_TTL_S", 0)
+    monkeypatch.setattr(contest_proctor, "_agg_cache", {})
+    monkeypatch.setattr(contest_proctor, "_events_cache", {})
+    monkeypatch.setattr(contest_proctor, "_counts_rpc_missing_until", 0.0)
     for name in ("_mode_cols_missing_until", "_v2_rpc_missing_until"):
         monkeypatch.setattr(cs, name, 0.0, raising=False)
-    for name in ("_key_cache", "_bundle_version_cache"):
+    for name in ("_key_cache", "_bundle_version_cache", "_logo_cache", "_shuffle_view_cache"):
         monkeypatch.setattr(cs, name, {}, raising=False)
     monkeypatch.setattr(contest_bundle, "_cache", contest_bundle.BundleCache())
+    monkeypatch.setattr(cs.settings, "SUPABASE_SERVICE_KEY", "test-service-key-not-a-secret")   # the first token is derived from it
 
     loop_threads = set()
 
@@ -413,7 +455,7 @@ ALL_TEXTS = QTEXT + [f"{w} {i}" for i in range(6) for w in ("alpha", "bravo", "c
 NEW_START_KEYS = {"question_order": None, "option_order": None, "bundle_key": None, "session_token": None,
                   "save_every_s": 15, "contest_mode": False, "face_check": False}
 NEW_INFO_KEYS = {"contest_mode": False, "face_check": False, "single_device": False, "shuffle_questions": False,
-                 "shuffle_options": False, "bundle_version": None}
+                 "shuffle_options": False, "bundle_version": None, "logo_url": None}
 NEW_MY_KEYS = {"contest_mode": False, "single_device": False, "face_check": False}      # on each row of /contests/my
 
 
@@ -486,7 +528,7 @@ def test_contest_mode_create_without_the_migration_fails_clearly_and_plain_creat
     env.db.mode_cols_missing = True
     r = create(env, **contest_mode_body())
     assert r.status_code == 503
-    assert r.json()["code"] == "CONTEST_MODE_UNAVAILABLE" and "67_contest_mode" in r.json()["detail"]
+    assert r.json()["code"] == "CONTEST_MODE_UNAVAILABLE" and "71_contest_mode" in r.json()["detail"]
     assert env.db.tables["contests"] == [] and env.db.rejected_writes == 1
     assert create(env).status_code == 200 and len(env.db.tables["contests"]) == 1
 
@@ -592,6 +634,7 @@ def test_two_devices_leave_one_attempt_and_the_old_token_gets_409_on_progress_ev
     a = start(env, S1, bundle_version=version, student_name="Asha").json()
     att, token_a = a["attempt_id"], a["session_token"]
     assert progress(env, att, token_a).status_code == 200 and post_events(env, att, token_a).status_code == 202
+    env.db.now += timedelta(seconds=cs.SAME_DEVICE_WINDOW_S + 5)       # not a double tap: a real second device
     b = start(env, S1, bundle_version=version).json()              # the second device
     token_b = b["session_token"]
     assert b["attempt_id"] == att and b["resumed"] is True and token_b and token_b != token_a
@@ -801,7 +844,7 @@ def test_contest_mode_progress_makes_zero_verify_token_calls_a_plain_contest_mak
     assert env.db.rpc_names.count("contest_save_progress") == 3
 
 
-# ── migration 67 not applied yet ────────────────────────────────────────────────────────────────────────
+# ── migration 71 not applied yet ────────────────────────────────────────────────────────────────────────
 
 def test_plain_contests_work_before_the_migration_and_do_not_keep_asking_for_the_columns(env):
     env.db.mode_cols_missing = True
@@ -1296,3 +1339,304 @@ def test_nul_and_lone_surrogates_are_stripped_from_detail_so_the_batch_is_stored
         if text:
             text.encode("utf-8")                                    # what Postgres needs: encodable, no NUL
             assert chr(0) not in text
+
+
+# ── load test findings ──────────────────────────────────────────────────────────────────────────────────
+
+def test_rate_limiter_prune_cost_stays_flat_with_15000_keys_and_expired_keys_are_still_pruned(env):
+    import time
+    client = env.client
+    main._rate_store.clear()
+    main._last_rate_prune = time.time()                                       # a prune just happened
+
+    def per_request(n=60):
+        t = time.perf_counter()
+        for i in range(n):
+            client.get(f"/nope/{i}", headers={"X-Forwarded-For": "198.51.100.1"})
+        return (time.perf_counter() - t) / n
+    base = per_request()
+    now = time.time()
+    for i in range(15000):                                                     # 3,000 students x 5 keys, all live
+        main._rate_store[f"att:{i}|PUT /x"] = [now - 1]
+    main._last_rate_prune = time.time()
+    loaded = per_request()
+    assert loaded - base < 0.008, (base, loaded)                              # was +36 ms per request at 15k keys
+    assert len(main._rate_store) >= 15000                                      # nothing live was pruned
+    # expired keys go once the 5 s are up
+    for i in range(15000, 16000):
+        main._rate_store[f"att:{i}|PUT /x"] = [now - 300]
+    main._last_rate_prune = time.time() - main.RATE_PRUNE_BIG_S - 1
+    client.get("/nope/prune", headers={"X-Forwarded-For": "198.51.100.1"})
+    assert len([k for k in main._rate_store if main._rate_store[k] == [now - 300]]) == 0
+    assert len(main._rate_store) >= 15000
+    main._rate_store.clear()
+
+
+def test_ten_parallel_double_starts_give_both_calls_the_same_live_token_and_no_already_submitted(env):
+    make_contest_mode(env)
+    version = cs._bundle_version(env.db, env.db.contest()["id"])
+    open_contest(env)
+    for i in range(10):
+        student = f"ssssssss-0000-4000-8000-0000000001{i:02d}"
+        env.db.gates[student] = {"lookup": threading.Barrier(2), "inserted": threading.Event(), "arrivals": 0}
+    out, errors = {}, []
+
+    def go(student, n):
+        try:
+            out.setdefault(student, []).append(
+                cs.start_attempt(CODE, StartAttemptRequest(bundle_version=version), student_id=student))
+        except Exception as e:
+            errors.append((type(e).__name__, str(e)))
+    threads = [threading.Thread(target=go, args=(f"ssssssss-0000-4000-8000-0000000001{i:02d}", n))
+               for i in range(10) for n in range(2)]
+    [t.start() for t in threads]
+    [t.join(30) for t in threads]
+    assert not errors, errors                                                  # in particular no AlreadySubmitted
+    assert len(env.db.attempts()) == 10 and len(env.db.attempts("in_progress")) == 10
+    for student, pair in out.items():
+        assert len(pair) == 2 and pair[0].attempt_id == pair[1].attempt_id
+        assert pair[0].session_token == pair[1].session_token and pair[0].session_token
+        row = next(r for r in env.db.attempts() if r["student_id"] == student)
+        assert contest_session.verify(pair[0].session_token, row["device_session_hash"])      # the token is live
+        assert row["device_switches"] == 0 and row["warning_count"] == 0 and row["warning_log"] == []
+    assert env.db.contest()["total_attempts"] == 10 and env.broadcasts == []
+    assert env.db.tables["contest_proctor_events"] == []
+
+
+def test_a_second_device_after_the_window_still_takes_over_but_inside_it_does_not(env):
+    make_contest_mode(env)
+    open_contest(env)
+    a = start(env, S1).json()
+    twin = start(env, S1).json()                                              # same instant: a double tap
+    assert twin["session_token"] == a["session_token"] and env.db.attempts()[0]["device_switches"] == 0
+    env.db.now += timedelta(seconds=cs.SAME_DEVICE_WINDOW_S + 1)
+    other = start(env, S1).json()                                             # a real second device
+    assert other["session_token"] != a["session_token"] and env.db.attempts()[0]["device_switches"] == 1
+    assert progress(env, a["attempt_id"], a["session_token"]).status_code == 409
+    again = start(env, S1).json()                                             # a double tap of the SECOND device's start
+    assert again["session_token"] != other["session_token"]                  # (only the creation token is re-issued)
+
+
+def _panel_setup(env, n_events=5):
+    make_contest_mode(env)
+    open_contest(env)
+    a = start(env, S1, student_name="Asha").json()
+    post_events(env, a["attempt_id"], a["session_token"],
+                [{"type": "tab_hidden", "at": f"2026-12-01T11:01:{i:02d}.000Z"} for i in range(n_events)])
+    env.who["id"] = TEACHER
+    return a
+
+
+def test_proctor_summary_uses_the_sql_aggregate_not_the_event_log_and_keeps_the_shape(env):
+    a = _panel_setup(env)
+    env.db.log.clear()
+    p = env.client.get(f"/api/v1/contests/{env.db.contest()['id']}/proctor").json()
+    assert "contest_proctor_counts" in env.db.rpc_names
+    scans = [t for t in env.db.log if t[0] == "contest_proctor_events" and "attempt_id,type,at" == t[2]]
+    assert scans == []                                                      # the whole log is not read any more
+    row = p["attempts"][0]
+    assert row["counts"] == {"tab_hidden": 5} and row["last_event_at"] == "2026-12-01T11:01:04.000Z"
+    assert set(row) == {"attempt_id", "student_name", "status", "warning_count", "device_switches", "last_event_at", "counts"}
+    assert len(p["events"]) == 5 and set(p["events"][0]) == {"attempt_id", "student_name", "type", "at", "detail"}
+
+
+def test_proctor_summary_falls_back_to_scanning_when_the_rpc_is_missing_and_does_not_ask_again(env):
+    _panel_setup(env)
+    env.db.counts_missing = True
+    url = f"/api/v1/contests/{env.db.contest()['id']}/proctor"
+    first = env.client.get(url).json()
+    second = env.client.get(url).json()
+    assert first["attempts"][0]["counts"] == {"tab_hidden": 5} == second["attempts"][0]["counts"]
+    assert env.db.rpc_names.count("contest_proctor_counts") == 1 and contest_proctor._counts_rpc_missing_until > 0
+
+
+def test_n_teacher_tabs_make_one_db_read_within_the_cache_window(env):
+    _panel_setup(env)
+    clock = {"t": 1000.0}
+    env.monkeypatch.setattr(contest_proctor, "_agg_clock", lambda: clock["t"])
+    env.monkeypatch.setattr(contest_proctor, "AGG_TTL_S", 3.0)
+    env.monkeypatch.setattr(contest_proctor, "EVENTS_TTL_S", 2.0)
+    env.monkeypatch.setattr(cs, "CONTEST_TTL_S", 5)
+    url = f"/api/v1/contests/{env.db.contest()['id']}/proctor"
+    env.client.get(url)
+    env.db.log.clear()
+    env.db.rpc_names.clear()
+    bodies = [env.client.get(url).json() for _ in range(10)]
+    assert all(b == bodies[0] for b in bodies)
+    assert env.db.log == [] and env.db.rpc_names == []                       # ten tabs, no database read at all
+    clock["t"] += 3.5                                                        # the windows pass: read again, once
+    env.client.get(url)
+    assert env.db.rpc_names.count("contest_proctor_counts") == 1
+    assert len([t for t in env.db.log if t[0] == "contest_proctor_events"]) == 1
+
+
+def test_events_after_since_are_one_bounded_read(env):
+    _panel_setup(env, n_events=8)
+    env.db.log.clear()
+    p = env.client.get(f"/api/v1/contests/{env.db.contest()['id']}/proctor", params={"since": "2026-12-01T11:01:05.000Z"}).json()
+    assert [e["at"] for e in p["events"]] == ["2026-12-01T11:01:06.000Z", "2026-12-01T11:01:07.000Z"]
+    reads = [t for t in env.db.log if t[0] == "contest_proctor_events"]
+    assert len(reads) == 1
+
+
+LOGO_BYTES = b"\x89PNG\r\n\x1a\n" + b"L" * 3000
+LOGO = "data:image/png;base64," + base64.b64encode(LOGO_BYTES).decode()
+
+
+def test_contest_mode_info_and_403_carry_a_logo_url_not_the_logo(env):
+    make_contest_mode(env, logo_base64=LOGO)
+    pre = env.client.get(f"/api/v1/contests/{CODE}/info")
+    base = f"http://testserver/api/v1/contests/{env.db.contest()['id']}/logo?v="
+    assert pre.status_code == 403 and pre.json()["logo_url"].startswith(base)          # absolute: it is an <img src> on the frontend's page
+    assert LOGO[30:60] not in pre.text
+    open_contest(env)
+    info = env.client.get(f"/api/v1/contests/{CODE}/info")
+    body = info.json()
+    assert body["logo_base64"] is None and body["logo_url"] == pre.json()["logo_url"]
+    assert LOGO[30:60] not in info.text and len(info.text) < 1500
+    assert body["logo_url"].startswith(base) and len(body["logo_url"]) == len(base) + 16
+    behind_proxy = env.client.get(f"/api/v1/contests/{CODE}/info", headers={"X-Forwarded-Proto": "https",
+                                  "X-Forwarded-Host": "backend.example.com"}).json()
+    assert behind_proxy["logo_url"].startswith("https://backend.example.com/api/v1/contests/")
+    env.monkeypatch.setenv("PUBLIC_BACKEND_URL", "https://api.pinned.example/")
+    assert env.client.get(f"/api/v1/contests/{CODE}/info").json()["logo_url"].startswith("https://api.pinned.example/api/v1/")
+    env.monkeypatch.delenv("PUBLIC_BACKEND_URL")
+    logo = env.client.get(body["logo_url"])
+    assert logo.status_code == 200 and logo.content == LOGO_BYTES and logo.headers["content-type"] == "image/png"
+    assert logo.headers["cache-control"] == "public, s-maxage=86400, immutable"
+    assert env.client.get(f"/api/v1/contests/{env.db.contest()['id']}/logo", params={"v": "0" * 16}).status_code == 404
+    assert env.client.get(f"/api/v1/contests/{env.db.contest()['id']}/logo").status_code == 404
+
+
+def test_plain_contest_keeps_its_inline_logo_and_has_no_logo_route(env):
+    create(env, logo_base64=LOGO)
+    info = env.client.get(f"/api/v1/contests/{CODE}/info").json()
+    assert info["logo_base64"] == LOGO and info["logo_url"] is None
+    h = cs._logo_hash(env.db.contest())
+    assert env.client.get(f"/api/v1/contests/{env.db.contest()['id']}/logo", params={"v": h}).status_code == 404
+
+
+def test_logo_route_is_rate_limited_like_the_bundle(env):
+    assert rl.ROUTE_LIMITS["GET /api/v1/contests/{contest_id}/logo"] == rl.ROUTE_LIMITS["GET /api/v1/contests/{short_code}/bundle"]
+    nat = {"X-Forwarded-For": "203.0.113.77"}
+    codes = [env.client.get(f"/api/v1/contests/{env.db.contest()['id'] if env.db.tables['contests'] else CID0}/logo",
+                            params={"v": f"{i:016x}"}, headers=nat).status_code for i in range(endpoints.BAD_BUNDLE_PER_MIN + 5)]
+    assert codes[-1] == 429
+    endpoints._bad_bundle.clear()
+    main._rate_store.clear()
+
+
+CID0 = "c0000000-0000-4000-8000-0000000000bb"
+
+
+def test_logo_is_decoded_once_and_its_hash_is_not_recomputed_per_info_request(env):
+    make_contest_mode(env, logo_base64=LOGO)
+    open_contest(env)
+    env.monkeypatch.setattr(cs, "CONTEST_TTL_S", 5)                          # the production cache of the contests row
+    calls = []
+    real = cs._hash_logo
+    env.monkeypatch.setattr(cs, "_hash_logo", lambda logo: (calls.append(1), real(logo))[1])
+    urls = {env.client.get(f"/api/v1/contests/{CODE}/info").json()["logo_url"] for _ in range(6)}
+    assert len(urls) == 1 and len(calls) == 1                                # 300 KB hashed once per refresh, not 6 times
+    path = urls.pop().replace("http://testserver", "")
+    env.db.log.clear()
+    for _ in range(4):
+        assert env.client.get(path).status_code == 200
+    reads = [t for t in env.db.log if t[0] == "contests" and "logo_base64" in t[2]]
+    assert len(reads) == 1                                                   # one read and one decode for four fetches
+    assert env.client.get(path.split("?")[0], params={"v": "0" * 16}).status_code == 404     # wrong version: from the cache too
+    assert len([t for t in env.db.log if t[0] == "contests" and "logo_base64" in t[2]]) == 1
+
+
+def test_tabs_asking_with_different_since_still_share_one_events_read(env):
+    _panel_setup(env, n_events=8)
+    clock = {"t": 1000.0}
+    env.monkeypatch.setattr(contest_proctor, "_agg_clock", lambda: clock["t"])
+    env.monkeypatch.setattr(contest_proctor, "AGG_TTL_S", 3.0)
+    env.monkeypatch.setattr(contest_proctor, "EVENTS_TTL_S", 2.0)
+    url = f"/api/v1/contests/{env.db.contest()['id']}/proctor"
+    env.db.log.clear()
+    outs = {since: env.client.get(url, params={"since": since} if since else {}).json()["events"]
+            for since in (None, "2026-12-01T11:01:02.000Z", "2026-12-01T11:01:05.000Z", "2026-12-01T11:01:07.000Z",
+                          "2030-01-01T00:00:00Z")}
+    assert len([t for t in env.db.log if t[0] == "contest_proctor_events"]) == 1
+    assert [e["at"][14:19] for e in outs[None]] == [f"01:0{i}" for i in range(8)]
+    assert [e["at"][14:19] for e in outs["2026-12-01T11:01:02.000Z"]] == [f"01:0{i}" for i in range(3, 8)]
+    assert [e["at"][14:19] for e in outs["2026-12-01T11:01:05.000Z"]] == ["01:06", "01:07"]
+    assert outs["2026-12-01T11:01:07.000Z"] == [] and outs["2030-01-01T00:00:00Z"] == []
+
+
+def test_the_events_window_keeps_exactly_the_newest_200_after_since(env):
+    make_contest_mode(env)
+    open_contest(env)
+    a = start(env, S1).json()
+    env.db.tables["contest_proctor_events"] += [
+        {"id": i, "contest_id": env.db.contest()["id"], "attempt_id": a["attempt_id"], "type": "tab_hidden",
+         "at": contest_proctor.iso_z(T0 + timedelta(hours=1, seconds=i)), "detail": None} for i in range(300)]
+    env.who["id"] = TEACHER
+    url = f"/api/v1/contests/{env.db.contest()['id']}/proctor"
+    everything = env.client.get(url).json()["events"]
+    assert len(everything) == contest_proctor.EVENT_LIMIT and everything[-1]["at"].endswith("T11:04:59.000Z")
+    late = env.client.get(url, params={"since": contest_proctor.iso_z(T0 + timedelta(hours=1, seconds=250))}).json()["events"]
+    assert len(late) == 49 and late[0]["at"].endswith("T11:04:11.000Z")       # 251 .. 299
+
+
+def test_cache_misses_that_arrive_together_make_one_read_not_one_per_tab(env):
+    _panel_setup(env)
+    url = f"/api/v1/contests/{env.db.contest()['id']}/proctor"
+    clock = {"t": 5000.0}
+    env.monkeypatch.setattr(contest_proctor, "_agg_clock", lambda: clock["t"])
+    env.monkeypatch.setattr(contest_proctor, "AGG_TTL_S", 3.0)
+    env.monkeypatch.setattr(contest_proctor, "EVENTS_TTL_S", 2.0)
+    env.db.rpc_names.clear()
+    env.db.log.clear()
+    env.db.rpc_delay = 0.15
+    results = []
+    gate = threading.Barrier(8)
+
+    def tab():
+        gate.wait(timeout=10)
+        results.append(contest_proctor.proctor_summary(env.db.contest()["id"], TEACHER))
+    threads = [threading.Thread(target=tab) for _ in range(8)]
+    [t.start() for t in threads]
+    [t.join(20) for t in threads]
+    assert len(results) == 8 and all(r == results[0] for r in results)
+    assert env.db.rpc_names.count("contest_proctor_counts") == 1
+    assert len([t for t in env.db.log if t[0] == "contest_proctor_events"]) == 1
+
+
+def test_start_microbenchmark_the_shuffle_view_is_exact_and_cheaper_than_order_for(env):
+    """order_for re-ran its option-reference regexes for every question on every /start. The cached view keeps the same
+    answer (pinned here for 200 attempts, with questions that must NOT be shuffled) and does less work."""
+    import time
+    from app.services import contest_shuffle
+    questions = []
+    for i in range(60):
+        q = _question_payload(i % 6, text=f"Question number {i} about topic {i * 7} with a few more words in the stem")
+        if i % 7 == 0:
+            q["options"][3]["text"] = "All of the above"                   # refers to the others: keeps its order
+        if i % 11 == 0:
+            q["options"] = [{"label": o["label"], "text": t} for o, t in zip(q["options"], ["A and B", "B and C", "A only", "None"])]
+        questions.append(q)
+    make_contest_mode(env, questions=questions)
+    stored = cs._read_questions(env.db, env.db.contest()["id"])
+    view = cs._shuffle_view(str(env.db.contest()["id"]), stored)
+    assert cs._shuffle_view(str(env.db.contest()["id"]), stored) is view      # one view per question list
+    for n in range(200):
+        attempt = f"a0000000-0000-4000-8000-{n:012d}"
+        assert cs._order(env.db.contest()["id"], attempt, stored, True, True) == \
+            contest_shuffle.order_for(env.db.contest()["id"], attempt, stored, True, True)
+        assert cs._order(env.db.contest()["id"], attempt, stored, False, True) == \
+            contest_shuffle.order_for(env.db.contest()["id"], attempt, stored, False, True)
+        assert cs._order(env.db.contest()["id"], attempt, stored, True, False) == \
+            contest_shuffle.order_for(env.db.contest()["id"], attempt, stored, True, False)
+    def best_of_three(fn):
+        runs = []
+        for _ in range(3):
+            t = time.perf_counter()
+            for n in range(100):
+                fn(env.db.contest()["id"], f"b{n}", stored, True, True)
+            runs.append(time.perf_counter() - t)
+        return min(runs)
+    plain, cached = best_of_three(contest_shuffle.order_for), best_of_three(cs._order)
+    assert cached < plain * 0.75, (plain, cached)           # measured about 0.5 (3.6 ms -> 1.8 ms per attempt, 60 questions)

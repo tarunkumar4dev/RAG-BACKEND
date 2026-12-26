@@ -3,6 +3,7 @@ register it yet), against an in-memory Supabase that caps every response at 1000
 
 import asyncio
 import uuid
+from datetime import datetime, timezone
 from types import SimpleNamespace
 
 import pytest
@@ -74,6 +75,9 @@ class FakeDB:
     def table(self, name):
         return Q(self, name)
 
+    def rpc(self, name, params):          # migration 71's contest_proctor_counts is not applied in these tests
+        raise RuntimeError("PGRST202 Could not find the function public." + name)
+
 
 class FakeHttpx:
     """Records every POST; AsyncClient is used as `async with httpx.AsyncClient(...) as c: await c.post(...)`."""
@@ -120,7 +124,15 @@ def env(monkeypatch):
     monkeypatch.setattr(svc, "settings", SimpleNamespace(SUPABASE_URL="https://proj.supabase.co/",
                                                          SUPABASE_SERVICE_KEY="service-key"))
     monkeypatch.setattr(svc, "AGG_TTL_S", 0)
+    monkeypatch.setattr(svc, "EVENTS_TTL_S", 0)
+    # the event times in these tests are 2026-12-24 10:00; the skew guard compares them with the server clock
+    monkeypatch.setattr(cs, "_now", lambda: datetime(2026, 12, 24, 10, 0, 30, tzinfo=timezone.utc))
     monkeypatch.setattr(svc, "_agg_cache", {})
+    monkeypatch.setattr(svc, "_events_cache", {})
+    monkeypatch.setattr(svc, "_counts_rpc_missing_until", 0.0)
+    monkeypatch.setattr(cs, "CONTEST_TTL_S", 0)
+    monkeypatch.setattr(cs, "_contest_cache", {})
+    monkeypatch.setattr(cs, "_mode_cols_missing_until", 0.0)
     monkeypatch.setattr(svc, "_sent", svc.collections.deque())
     monkeypatch.setattr(svc, "_clock", lambda: 100.0)
     monkeypatch.setattr(svc, "_dropped", 0)

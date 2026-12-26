@@ -5,6 +5,7 @@
 # POST   /api/v1/contests              → Create contest (teacher)
 # GET    /api/v1/contests/:code/info   → Get contest info (student landing)
 # GET    /api/v1/contests/:code/bundle → Encrypted question bundle (contest mode; ciphertext only)
+# GET    /api/v1/contests/:id/logo?v=  → The contest-mode logo as an image (edge-cached; /info carries its URL)
 # POST   /api/v1/contests/:code/start  → Start attempt (student)
 # POST   /api/v1/contests/:id/submit   → Submit answers (student)
 # PUT    /api/v1/contests/:id/attempts/:attempt_id/progress → Save progress (student, every ~15 s)
@@ -16,11 +17,13 @@
 # ──────────────────────────────────────────────────────────
 
 import logging
+import os
+import re
 import time
 from datetime import timezone
 from typing import Optional
 from fastapi import APIRouter, BackgroundTasks, HTTPException, Depends, Request
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, Response
 from starlette.concurrency import run_in_threadpool
 
 from app.schemas.contest import (
@@ -51,15 +54,38 @@ def _already_submitted(e: contest_service.AlreadySubmitted) -> JSONResponse:
     })
 
 
-def _not_started(e: contest_service.ContestNotStarted) -> JSONResponse:
+_HOST_RE = re.compile(r"^[A-Za-z0-9.\-]+(:\d{1,5})?$")
+
+
+def _public_base(request: Request) -> str:
+    """https://host of this backend as the browser reached it (PUBLIC_BACKEND_URL pins it). A contest-mode logo is an <img
+    src> on the FRONTEND's page, so its URL must be absolute: a path would resolve against the frontend's own host."""
+    pinned = os.getenv("PUBLIC_BACKEND_URL", "").strip().rstrip("/")
+    if pinned:
+        return pinned
+    proto = (request.headers.get("x-forwarded-proto") or request.url.scheme).split(",")[0].strip().lower()
+    host = (request.headers.get("x-forwarded-host") or request.headers.get("host") or "").split(",")[0].strip()
+    if proto in ("http", "https") and _HOST_RE.match(host):
+        return f"{proto}://{host}"
+    return str(request.base_url).rstrip("/")
+
+
+def _absolute(request: Optional[Request], path: Optional[str]) -> Optional[str]:
+    return f"{_public_base(request)}{path}" if request is not None and path and path.startswith("/") else path
+
+
+def _not_started(e: contest_service.ContestNotStarted, request: Optional[Request] = None) -> JSONResponse:
     """403 before contests.scheduled_at; `detail` too, for frontends that only show `detail`."""
+    extra = dict(e.extra)
+    if extra.get("logo_url"):
+        extra["logo_url"] = _absolute(request, extra["logo_url"])
     return JSONResponse(status_code=403, content={
         "code": "CONTEST_NOT_STARTED",
         "scheduled_at": e.scheduled_at.astimezone(timezone.utc).isoformat(),
         "detail": "This contest has not started yet.",
         # count down against the server clock, not the phone's (a fast phone clock looked like a late opening)
         "server_now": contest_service._now().astimezone(timezone.utc).isoformat(),
-        **e.extra,                              # contest mode: {contest_mode, bundle_version} for the early download
+        **extra,                                # contest mode: {contest_mode, bundle_version, logo_url} for the early download
     })
 
 
@@ -152,7 +178,7 @@ async def create_contest(
 # ═══════════════════════════════════════════════════════════
 
 @router.get("/{short_code}/info", response_model=ContestInfoResponse)
-async def get_contest_info(short_code: str):
+async def get_contest_info(short_code: str, request: Request):
     """
     Get public contest info for student landing page.
     No authentication required.
@@ -168,10 +194,12 @@ async def get_contest_info(short_code: str):
         if info.status == "paused":
             raise HTTPException(status_code=403, detail="This contest is paused")
 
+        if info.logo_url:
+            info.logo_url = _absolute(request, info.logo_url)
         return info
 
     except contest_service.ContestNotStarted as e:
-        return _not_started(e)
+        return _not_started(e, request)
     except HTTPException:
         raise
     except Exception as e:
@@ -220,6 +248,19 @@ async def get_contest_bundle(short_code: str, request: Request, v: Optional[str]
     return JSONResponse(content=bundle, headers={"Cache-Control": BUNDLE_CACHE_CONTROL})
 
 
+# GET /contests/:id/logo?v= — the logo of a contest-mode contest (cached for a day, versioned by hash)
+@router.get("/{contest_id}/logo")
+async def get_contest_logo(contest_id: str, request: Request, v: Optional[str] = None):
+    found = await run_in_threadpool(contest_service.get_contest_logo, contest_id, v)
+    if found is None:
+        if _too_many_bad_bundle_requests(request):
+            raise HTTPException(status_code=429, detail="Too many requests. Please wait a moment and try again.",
+                                headers={"Retry-After": "60"})
+        raise HTTPException(status_code=404, detail="Logo not found")
+    data, mime = found
+    return Response(content=data, media_type=mime, headers={"Cache-Control": BUNDLE_CACHE_CONTROL})
+
+
 # ═══════════════════════════════════════════════════════════
 # POST /contests/:code/start — Start an attempt
 # ═══════════════════════════════════════════════════════════
@@ -262,7 +303,7 @@ async def start_contest_attempt(
         return result
 
     except contest_service.ContestNotStarted as e:
-        return _not_started(e)
+        return _not_started(e, request)
     except contest_service.LoginRequired:
         return _login_required()
     except contest_service.ContestExpired:

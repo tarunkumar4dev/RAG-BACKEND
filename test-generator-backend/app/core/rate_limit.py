@@ -111,6 +111,7 @@ ROUTE_LIMITS = {
     # public, identical ciphertext for the whole class (CDN-cached, immutable): a school behind one NAT must all get it.
     # Wrong / missing versions are limited separately, per IP, by the route itself.
     "GET /api/v1/contests/{short_code}/bundle": 3000,
+    "GET /api/v1/contests/{contest_id}/logo": 3000,         # same: one cached image for the whole class
     "POST /api/v1/contests/{contest_id}/attempts/{attempt_id}/events": 30,  # proctoring event batches, per attempt
     "GET /api/v1/contests/{contest_id}/proctor": 120,                       # the teacher's live view polls it
     # progress autosave every ~15 s: ~1 per 3 s per attempt allowed (a resumed tab + retries)

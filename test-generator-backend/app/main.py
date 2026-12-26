@@ -108,6 +108,7 @@ _rate_store: dict[str, list[float]] = defaultdict(list)
 _rate_lock = threading.Lock()
 _last_rate_prune: float = 0.0
 RATE_LIMIT_WINDOW = rate_limit.WINDOW_S
+RATE_PRUNE_BIG_S = 5  # above 5,000 keys the store is pruned at most every 5 s (it was every request: 15-36 ms at 6-15k keys)
 RATE_LIMIT_DEFAULT = settings.RATE_LIMIT_PER_MINUTE  # 300 req/min
 
 
@@ -140,7 +141,7 @@ async def rate_limit_middleware(request: Request, call_next):
 
     with _rate_lock:
         # Periodic background pruning of expired keys (every 60s or when store grows large)
-        if now - _last_rate_prune > 60 or len(_rate_store) > 5000:
+        if now - _last_rate_prune > (RATE_PRUNE_BIG_S if len(_rate_store) > 5000 else 60):
             _last_rate_prune = now
             dead_keys = []
             for k, timestamps in list(_rate_store.items()):

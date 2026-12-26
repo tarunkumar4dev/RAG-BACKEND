@@ -234,8 +234,13 @@ async def broadcast_alerts(contest_id: str, attempt_id: str, student_name: str, 
 # ── teacher summary ──────────────────────────────────────────
 
 AGG_TTL_S = 3.0       # several teacher tabs polling share one scan
+EVENTS_TTL_S = 2.0    # ... and one read of the newest events per (contest, since)
+EVENTS_CACHE_MAX = 512
+MISSING_RETRY_S = 60  # after "contest_proctor_counts is missing", look again after this
 _agg_clock: Callable[[], float] = time.monotonic
 _agg_cache: Dict[str, Tuple[float, list]] = {}
+_events_cache: Dict[tuple, Tuple[float, list]] = {}
+_counts_rpc_missing_until = 0.0
 
 
 def _fetch_all(build: Callable[[int, int], object]) -> list:
@@ -249,6 +254,23 @@ def _fetch_all(build: Callable[[int, int], object]) -> list:
     return out
 
 
+def _counts_from_rpc(db, contest_id: str) -> Optional[list]:
+    """Rows (attempt_id, type, n, last_at) from the contest_proctor_counts SQL aggregate (one small query instead of
+    reading the whole event log), or None while the function is missing (migration 71 without it): then the caller
+    scans the log as before, and the RPC is not asked again for MISSING_RETRY_S."""
+    global _counts_rpc_missing_until
+    if time.monotonic() < _counts_rpc_missing_until:
+        return None
+    try:
+        return db.rpc("contest_proctor_counts", {"p_contest_id": contest_id}).execute().data or []
+    except Exception as e:
+        if not contest_service._is_missing_function(e):
+            raise
+        _counts_rpc_missing_until = time.monotonic() + MISSING_RETRY_S
+        logger.warning("contest_proctor_counts is missing: scanning the event log for the teacher panel")
+        return None
+
+
 def _aggregate(db, contest_id: str) -> list:
     attempts = _fetch_all(lambda lo, hi: db.table("contest_attempts").select("id,student_name,status,warning_count")
                           .eq("contest_id", contest_id).order("id").range(lo, hi))
@@ -256,6 +278,21 @@ def _aggregate(db, contest_id: str) -> list:
         "attempt_id": str(a["id"]), "student_name": a.get("student_name"), "status": a.get("status"),
         "warning_count": a.get("warning_count") or 0, "device_switches": 0, "last_event_at": None, "counts": {},
     } for a in attempts}
+    counted = _counts_from_rpc(db, contest_id)
+    if counted is not None:
+        for c in counted:
+            row = by_id.get(str(c.get("attempt_id")))
+            if row is None:
+                continue
+            row["counts"][c["type"]] = int(c.get("n") or 0)
+            at = _at_key(c.get("last_at"))
+            if at is not None and (row["last_event_at"] is None or at > row["last_event_at"][0]):
+                row["last_event_at"] = (at, iso_z(at))
+        out = list(by_id.values())
+        for row in out:
+            row["device_switches"] = row["counts"].get(contest_session.DEVICE_SWITCH, 0)
+            row["last_event_at"] = row["last_event_at"][1] if row["last_event_at"] else None
+        return out
     events = _fetch_all(lambda lo, hi: db.table("contest_proctor_events").select("attempt_id,type,at")
                         .eq("contest_id", contest_id).order("id").range(lo, hi))
     for e in events:
@@ -280,28 +317,59 @@ def _at_key(value) -> Optional[datetime]:
         return None
 
 
+def _newest_events(db, contest_id: str, now: float) -> list:
+    """[(parsed `at`, row)] of the contest's newest EVENT_LIMIT events, newest first: ONE read of the (contest_id, at)
+    index (range(0, N-1): no OFFSET paging), shared for EVENTS_TTL_S by every teacher tab whatever `since` it asks for
+    (the newest N after `since` are exactly the rows of this window that are later than `since`)."""
+    hit = _events_cache.get(contest_id)
+    if hit and hit[0] > now:
+        return hit[1]
+    rows = (db.table("contest_proctor_events").select("attempt_id,type,at,detail").eq("contest_id", contest_id)
+            .order("at", desc=True).range(0, EVENT_LIMIT - 1).execute().data or [])
+    window = [(_at_key(e.get("at")), e) for e in rows]
+    if EVENTS_TTL_S > 0:
+        if len(_events_cache) >= EVENTS_CACHE_MAX:
+            for k in [k for k, v in _events_cache.items() if v[0] <= now] or [next(iter(_events_cache))]:
+                _events_cache.pop(k, None)
+        _events_cache[contest_id] = (now + EVENTS_TTL_S, window)
+    return window
+
+
+_summary_locks: Dict[str, threading.Lock] = {}
+
+
+def _summary_lock(contest_id: str) -> threading.Lock:
+    """One lock per contest: tabs that miss the cache together wait for the first one's read instead of repeating it."""
+    if len(_summary_locks) > 512:
+        for k in [k for k, v in _summary_locks.items() if not v.locked()]:
+            _summary_locks.pop(k, None)
+    return _summary_locks.setdefault(contest_id, threading.Lock())
+
+
 def proctor_summary(contest_id: str, user_id: Optional[str], since: Optional[str] = None) -> Optional[dict]:
     """Teacher view: per-attempt proctor counts plus the newest events (<= EVENT_LIMIT, oldest first) after `since`.
     None = contest not found; contest_service.NotTeacher = caller is not the contest's teacher; ValueError = bad since.
     Per-attempt counts and last_event_at cover the whole contest, not just `since`."""
-    since_iso = iso_z(parse_at(since)) if since else None
+    since_dt = parse_at(since) if since else None
     db = get_supabase_admin()
-    if contest_service._teacher_contest(db, contest_id, user_id) is None:
+    contest = contest_service.contest_by_id(contest_id, db)      # cached a few seconds: every poll used to read it again
+    if contest is None:
         return None
-    now = _agg_clock()
-    cached = _agg_cache.get(contest_id)
-    if cached and cached[0] > now:
-        attempts = cached[1]
-    else:
-        attempts = _aggregate(db, contest_id)
-        for k in [k for k, v in _agg_cache.items() if v[0] <= now]:
-            _agg_cache.pop(k, None)
-        if AGG_TTL_S > 0:
-            _agg_cache[contest_id] = (now + AGG_TTL_S, attempts)
-    q = (db.table("contest_proctor_events").select("attempt_id,type,at,detail").eq("contest_id", contest_id))
-    if since_iso:
-        q = q.gt("at", since_iso)
-    latest = q.order("at", desc=True).range(0, EVENT_LIMIT - 1).execute().data or []
+    if not user_id or str(contest.get("teacher_id")) != str(user_id):
+        raise contest_service.NotTeacher()
+    with _summary_lock(contest_id):
+        now = _agg_clock()
+        cached = _agg_cache.get(contest_id)
+        if cached and cached[0] > now:
+            attempts = cached[1]
+        else:
+            attempts = _aggregate(db, contest_id)
+            for k in [k for k, v in _agg_cache.items() if v[0] <= now]:
+                _agg_cache.pop(k, None)
+            if AGG_TTL_S > 0:
+                _agg_cache[contest_id] = (now + AGG_TTL_S, attempts)
+        window = _newest_events(db, contest_id, now)
+    latest = [e for at, e in window if since_dt is None or (at is not None and at > since_dt)]
     names = {a["attempt_id"]: a["student_name"] for a in attempts}
     events = [{"attempt_id": str(e["attempt_id"]), "student_name": names.get(str(e["attempt_id"])), "type": e["type"],
                "at": e["at"], "detail": e.get("detail")} for e in reversed(latest)]
