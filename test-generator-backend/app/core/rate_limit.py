@@ -5,6 +5,8 @@ Key  = route TEMPLATE (e.g. /api/v1/copy-checker/sheets/{sheet_id}/check, never 
        ids gave every id its own bucket, i.e. no limit at all)
      + WHO, first match wins (school WiFi = one IP for a whole class, so a student or teacher identity always
        beats the IP):
+         0. the contest events route (students have no login there): the attempt id from the PATH, whatever else
+            is sent, so 2-3k students behind one school NAT each get their own bucket
          1. the user id of a bearer JWT
          2. the X-Attempt-Id header (students without a login: contest / community-quiz attempt) — these
             requests ALSO count against a per-IP ceiling (ATTEMPT_IP_CEILING) so made-up ids can't flood
@@ -19,6 +21,7 @@ checker quota, generator plan quota — live in the database).
 import base64
 import json
 import re
+from contextvars import ContextVar
 from functools import lru_cache, partial
 from typing import Optional
 
@@ -96,7 +99,7 @@ ROUTE_LIMITS = {
     # students taking a contest / quiz, often a whole class behind one school IP.
     # No identity yet (join / fetch / results): per IP, high.
     "GET /api/v1/contests/{short_code}/info": 1200,
-    "POST /api/v1/contests/{short_code}/start": 1200,
+    "POST /api/v1/contests/{short_code}/start": 30,    # per identity (logged-in student / X-Attempt-Id); no identity = IP_FALLBACK_LIMITS
     "GET /api/v1/contests/{contest_id}/leaderboard": 1200,
     "GET /api/v1/community-quizzes/q/{slug}": 1200,
     "POST /api/v1/community-quizzes/q/{slug}/start": 1200,
@@ -104,6 +107,13 @@ ROUTE_LIMITS = {
     # submit: per attempt (X-Attempt-Id) — one student, a few tries; per IP (old clients without the header): high
     "POST /api/v1/contests/{contest_id}/submit": 30,
     "POST /api/v1/community-quizzes/q/{slug}/submit": 30,
+    # contest scale routes (not built yet; a typo here would silently fall back to the default limit)
+    # public, identical ciphertext for the whole class (CDN-cached, immutable): a school behind one NAT must all get it.
+    # Wrong / missing versions are limited separately, per IP, by the route itself.
+    "GET /api/v1/contests/{short_code}/bundle": 3000,
+    "GET /api/v1/contests/{contest_id}/logo": 3000,         # same: one cached image for the whole class
+    "POST /api/v1/contests/{contest_id}/attempts/{attempt_id}/events": 30,  # proctoring event batches, per attempt
+    "GET /api/v1/contests/{contest_id}/proctor": 600,                       # live panel: 20/min per tab (3 s poll), several tabs per login
     # progress autosave every ~15 s: ~1 per 3 s per attempt allowed (a resumed tab + retries)
     "PUT /api/v1/contests/{contest_id}/attempts/{attempt_id}/progress": 20,
     # public share page (G6): token guessing protection
@@ -112,6 +122,7 @@ ROUTE_LIMITS = {
 
 # Requests keyed by IP on routes whose per-identity limit is low (old clients that don't send X-Attempt-Id)
 IP_FALLBACK_LIMITS = {
+    "POST /api/v1/contests/{short_code}/start": 1200,       # first /start has no attempt id: a class shares one IP
     "POST /api/v1/contests/{contest_id}/submit": 1200,
     "PUT /api/v1/contests/{contest_id}/attempts/{attempt_id}/progress": 3000,
     "POST /api/v1/community-quizzes/q/{slug}/submit": 1200,
@@ -122,9 +133,24 @@ ATTEMPT_IP_CEILING = 3000
 UNMATCHED = "<unmatched>"
 _SUB_RE = re.compile(r"^[A-Za-z0-9_-]{1,64}$")
 
+# Contest proctor events: students report them with the device token in the body (no login, no X-Attempt-Id), so the only
+# identity in the request is the attempt id in the path. The middleware hands `checks` a route template, not the path;
+# route_template (called by the middleware just before checks, in the same task) leaves the path here.
+EVENTS_TEMPLATE = "/api/v1/contests/{contest_id}/attempts/{attempt_id}/events"
+EVENTS_PATH_RE = re.compile(r"^/api/v1/contests/[^/]+/attempts/([A-Za-z0-9_-]{1,64})/events/?$")
+# Contest /start with a login: all students of one school share an IP, but forged user ids must not each get a fresh
+# bucket forever. Above the biggest class (2-3k) with room for retries.
+START_TEMPLATE = "/api/v1/contests/{short_code}/start"
+START_IP_CEILING = 6000
+PROCTOR_TEMPLATE = "/api/v1/contests/{contest_id}/proctor"
+PROCTOR_IP_CEILING = 3000       # all proctor reads from one IP per minute (5 accounts at the full 600); forged user ids can't each get a bucket
+EVENTS_IP_CEILING = 60000       # all events routes from one IP per minute: a whole school at once fits, made-up ids don't
+_current_path: ContextVar[str] = ContextVar("rate_limit_path", default="")
+
 
 def route_template(app, method: str, path: str) -> str:
     """The matched route's path template, or UNMATCHED (404s share one bucket per client). Cached per app."""
+    _current_path.set(path)
     cache = getattr(app.state, "route_template_cache", None)
     if cache is None:
         cache = app.state.route_template_cache = lru_cache(maxsize=4096)(partial(_match, app))
@@ -190,11 +216,22 @@ def bucket_key(method: str, template: str, authorization: Optional[str], client_
 
 
 def checks(method: str, template: str, authorization: Optional[str], client_ip: str,
-           attempt_header: Optional[str], default: int) -> list:
+           attempt_header: Optional[str], default: int, path: Optional[str] = None) -> list:
     """(bucket key, limit) pairs a request must pass: its identity bucket, plus the per-IP ceiling for
-    attempt-keyed requests."""
+    attempt-keyed requests. The contest events route is counted per attempt id from its path (path, else the one
+    route_template saw last), with a high per-IP ceiling instead of the IP bucket."""
+    if template == EVENTS_TEMPLATE:
+        m = EVENTS_PATH_RE.match(path if path is not None else _current_path.get())
+        if m:
+            who = f"att:{m.group(1)}"
+            return [(f"{who}|{method} {template}", limit_for(method, template, default, who)),
+                    (f"attip:{client_ip}|{method} {template}", EVENTS_IP_CEILING)]
     who = identity(authorization, attempt_header, client_ip)
     out = [(f"{who}|{method} {template}", limit_for(method, template, default, who))]
     if who.startswith("att:"):
         out.append((f"attip:{client_ip}|{method} {template}", ATTEMPT_IP_CEILING))
+    elif who.startswith("u:") and template == START_TEMPLATE:
+        out.append((f"startip:{client_ip}|{method} {template}", START_IP_CEILING))
+    elif who.startswith("u:") and template == PROCTOR_TEMPLATE:
+        out.append((f"proctorip:{client_ip}|{method} {template}", PROCTOR_IP_CEILING))
     return out

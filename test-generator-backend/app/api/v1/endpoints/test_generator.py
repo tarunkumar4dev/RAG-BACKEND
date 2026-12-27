@@ -39,10 +39,11 @@ from app.api.v1.endpoints.chat import _SlidingWindow
 from starlette.concurrency import run_in_threadpool
 from app.services.rag_service import retrieve_context, ChapterContextMissing, chapter_choices
 from app.services.ncert_dedupe import dedupe_ncert_rows
+from app.services.difficulty_calibration import positive_bigint
 from app.services import cbse_syllabus, maths_syllabus, ncert_library, practice_security, pyq_bilingual
 from app.api.v1.endpoints.practice import is_verified_staff
 from app.services.ncert_options import decode_options, strip_option_labels
-from app.core.auth import AuthUser, optional_user, require_user
+from app.core.auth import AuthUser, optional_user, require_teacher
 from app.core.database import get_supabase, get_supabase_admin
 from app.core.config import settings
 from app.core.sanitize import sanitize_like, sanitize_text, sanitize_uuid, validate_class_grade
@@ -828,7 +829,7 @@ def _fail_tests_row(test_id: str, user_id: str) -> None:
 
 
 @router.post("/generate-frontend", response_model=FrontendGenerateResponse)
-async def generate_from_frontend(req: FrontendGenerateRequest, user: AuthUser = Depends(require_user),
+async def generate_from_frontend(req: FrontendGenerateRequest, user: AuthUser = Depends(require_teacher),
                                  idempotency_key: Optional[str] = Header(None, alias="Idempotency-Key", max_length=80)):
     req.userId = user.id  # usage and test owner come from the JWT; the client value is ignored
     start = time.time()
@@ -1052,7 +1053,7 @@ def _same_question(a: Optional[str], b: Optional[str]) -> bool:
 
 
 @router.post("/regenerate-question", response_model=FrontendQuestionResponse)
-async def regenerate_question(body: RegenerateQuestionRequest, user: AuthUser = Depends(require_user)):
+async def regenerate_question(body: RegenerateQuestionRequest, user: AuthUser = Depends(require_teacher)):
     """A new question for the same slot of a paper. One LLM call, no retry (a repeat is refused, not paid for again)."""
     cap_key = f"regen:{user.id}:{body.testId or 'none'}"
     used = int(api_cache.get(cap_key) or 0)
@@ -1101,8 +1102,13 @@ async def regenerate_question(body: RegenerateQuestionRequest, user: AuthUser = 
     except ValueError as e:
         raise HTTPException(status_code=422, detail=str(e))
     except Exception as e:
-        if getattr(e, "status_code", None) == 503:
+        from app.services.test_generator_service import GenerationError
+        status = getattr(e, "status_code", None)
+        if status == 503:
             raise HTTPException(status_code=503, detail=str(e), headers={"Retry-After": "120"})
+        if isinstance(e, GenerationError) and isinstance(status, int) and 400 <= status < 500:
+            # a message written for the teacher (e.g. the gate's "did not fit this chapter's syllabus"): pass it on
+            raise HTTPException(status_code=status, detail=str(e))
         logger.error(f"Regenerate question error: {e}", exc_info=True)
         raise HTTPException(status_code=500, detail="Could not regenerate the question. Please try again.")
     finally:
@@ -1115,7 +1121,7 @@ async def regenerate_question(body: RegenerateQuestionRequest, user: AuthUser = 
 
 
 @router.get("/status/{test_id}")
-async def get_test_status(test_id: str, user: AuthUser = Depends(require_user)):
+async def get_test_status(test_id: str, user: AuthUser = Depends(require_teacher)):
     """{"status": generating | draft | failed | saved} for the caller's own paper; 404 for anyone else's."""
     try:
         sanitize_uuid(test_id)
@@ -1721,6 +1727,9 @@ def _get_subject_sql_clause(subject: str) -> tuple[str, list]:
 # yet (every class except Class 10 Maths today) and stays visible exactly as before.
 _NCERT_VISIBLE_OR = "quality_status.is.null,quality_status.not.in.(duplicate,junk)"
 _NCERT_VISIBLE_SQL = "(quality_status IS NULL OR quality_status NOT IN ('duplicate', 'junk'))"
+# an explicit id lookup (a saved paper, a basket from before a clean-up) still finds a question that is now a hidden
+# duplicate: it says the same thing as the kept copy. Only junk (a label / unreadable text) stays gone.
+_NCERT_BY_IDS_OR = "quality_status.is.null,quality_status.neq.junk"
 # "figure missing" = no image although the row is a diagram question or names a figure (badge and filter agree)
 _NCERT_FIGURE_MISSING_OR = "question_type.eq.diagram,figure_ref.not.is.null"  # together with image_url IS NULL
 _NCERT_FIGURE_OK_OR = "image_url.not.is.null,and(question_type.neq.diagram,figure_ref.is.null)"
@@ -1985,8 +1994,14 @@ async def _ncert_question_stats_impl(subject: str = "Science", class_grade: str 
 # OTHER ENDPOINTS (hardened)
 # ═══════════════════════════════════════════════════════════════════════
 
+def _log_generate_usage(stats, user_id, outcome, request_id) -> None:
+    u = stats.as_usage()
+    if u["calls"]:
+        log_usage("paper", user_id, u, outcome=outcome, est_cost_usd=u.get("est_cost_usd"), request_id=request_id)
+
+
 @router.post("/generate", response_model=TestGenerationResponse)
-async def generate(request: TestGenerationRequest, user: AuthUser = Depends(require_user),
+async def generate(request: TestGenerationRequest, user: AuthUser = Depends(require_teacher),
                    idempotency_key: Optional[str] = Header(None, alias="Idempotency-Key", max_length=80)):
     # Same plan quota as /generate-frontend: one AI paper per call, owner from the JWT.
     request.teacher_id = user.id
@@ -2039,7 +2054,13 @@ async def generate(request: TestGenerationRequest, user: AuthUser = Depends(requ
                 logger.warning("Maths RAG warnings: %s", "; ".join(rag_warnings))
         else:
             context_chunks = retrieve_context(chapters, topics, request.subject, request.class_grade, seed=idempotency_key)
-        result = generate_test(request, context_chunks)
+        with paper_usage() as stats:         # same usage record as /generate-frontend
+            try:
+                result = generate_test(request, context_chunks)
+            except BaseException:
+                _log_generate_usage(stats, user.id, "failed", idempotency_key)
+                raise
+        _log_generate_usage(stats, user.id, "ok", idempotency_key)
         consume(rsv)
         return result
     except HTTPException:
@@ -2091,7 +2112,7 @@ def _run_verify(req: VerifyAnswersRequest, user_id: str) -> dict:
 
 
 @router.post("/verify-answers")
-async def verify_answers(req: VerifyAnswersRequest, user: AuthUser = Depends(require_user),
+async def verify_answers(req: VerifyAnswersRequest, user: AuthUser = Depends(require_teacher),
                          idempotency_key: Optional[str] = Header(None, alias="Idempotency-Key", max_length=80)):
     """Second-model check of a generated paper's answer key (app/services: verify_paper / pick_checker).
     Stateless: returns verdicts (ok / fix with corrected key / reject = needs review); the client applies them.
@@ -2115,7 +2136,7 @@ async def verify_answers(req: VerifyAnswersRequest, user: AuthUser = Depends(req
 
 
 @router.post("/feedback", response_model=TestGenerationResponse)
-async def feedback(request: TestFeedbackRequest, user: AuthUser = Depends(require_user)):
+async def feedback(request: TestFeedbackRequest, user: AuthUser = Depends(require_teacher)):
     try:
         return handle_feedback(request)
     except ValueError as e:
@@ -2180,13 +2201,34 @@ def _question_row_ids(supabase, test_id: str, questions: list) -> list:
     return ids
 
 
+def _bank_question_id(q: dict, is_manual: bool):
+    """The ncert_questions id of a question-bank (library) question, else None.
+
+    Library questions reach /save with the bank row's integer id (generated ones carry a UUID, manual ones are
+    flagged). A bilingual pair keeps the English row's id. Used by the difficulty calibration to link real
+    results back to the bank; never read by the paper itself.
+    """
+    positive_int = positive_bigint      # ASCII digits only, within bigint (shared with the calibration rows)
+
+    if is_manual:
+        return None
+    explicit = positive_int(q.get("bankQuestionId", q.get("bank_question_id")))
+    if explicit:
+        return explicit
+    en = q.get("en")
+    if isinstance(en, dict) and positive_int(en.get("id")):
+        return positive_int(en.get("id"))
+    return positive_int(q.get("id"))
+
+
 def _question_row(test_id: str, position: int, q: dict, row_id: str) -> dict:
     is_manual = bool(
         q.get('isManual')
         or q.get('is_manual')
         or q.get('validationStatus') == 'manual'
     )
-    return {
+    bank_id = _bank_question_id(q, is_manual)
+    row = {
         "id": row_id,
         "test_id": test_id,
         "position": position,
@@ -2213,9 +2255,13 @@ def _question_row(test_id: str, position: int, q: dict, row_id: str) -> dict:
         "model_answer": q.get("modelAnswer") or q.get("model_answer"),
         "common_mistakes": q.get("commonMistakes") or q.get("common_mistakes"),
     }
+    if bank_id is not None:     # column added by migration 74; left out for generated rows so they need no new column
+        row["bank_question_id"] = bank_id
+    return row
 
 
 _RICH_FIELDS = ("question_table", "is_or", "sub_parts", "marking_scheme", "model_answer", "common_mistakes")
+_BANK_LINK_FIELD = "bank_question_id"
 
 
 def _store_questions(supabase, rows: list) -> None:
@@ -2228,14 +2274,23 @@ def _store_questions(supabase, rows: list) -> None:
         if "column" not in err and "schema" not in err:
             logger.error(f"Failed to save questions: {e}")
             raise HTTPException(status_code=500, detail="Failed to save questions. Please try again.")
-        # The rich-field migration has not run yet: keep the paper, drop the extras.
+        # A migration has not run yet: keep the paper, drop the extras. When the error names only the bank link
+        # (migration 74) just that field goes first, so the rich fields are not lost with it; if the retry then
+        # names a rich column too, those go as well (a database with neither migration still saves, as before).
         logger.warning(f"questions saved without rich fields (migration pending?): {e}")
-    try:
-        supabase.table("questions").upsert([{k: v for k, v in r.items() if k not in _RICH_FIELDS} for r in rows],
-                                           on_conflict="id").execute()
-    except Exception as e:
-        logger.error(f"Save retry without rich fields also failed: {e}")
-        raise HTTPException(status_code=500, detail="Failed to save questions. Please try again.")
+    everything = set(_RICH_FIELDS) | {_BANK_LINK_FIELD}
+    drops = [{_BANK_LINK_FIELD}, everything] if _BANK_LINK_FIELD in err else [everything]
+    for n, drop in enumerate(drops):
+        try:
+            supabase.table("questions").upsert([{k: v for k, v in r.items() if k not in drop} for r in rows],
+                                               on_conflict="id").execute()
+            return
+        except Exception as e:
+            err = str(e).lower()
+            last = n == len(drops) - 1
+            if last or ("column" not in err and "schema" not in err):
+                logger.error(f"Save retry without rich fields also failed: {e}")
+                raise HTTPException(status_code=500, detail="Failed to save questions. Please try again.")
 
 
 def _remove_dropped_questions(supabase, test_id: str, keep_ids: list) -> None:
@@ -2248,7 +2303,7 @@ def _remove_dropped_questions(supabase, test_id: str, keep_ids: list) -> None:
 
 
 @router.post("/save")
-async def save_test(request: FrontendSaveRequest, user: AuthUser = Depends(require_user)):
+async def save_test(request: FrontendSaveRequest, user: AuthUser = Depends(require_teacher)):
     """Saves the paper's questions, then marks the test saved.
 
     Order matters: the new questions are stored first and only then are removed ones deleted, so a failure
@@ -2380,7 +2435,7 @@ def _delete_blocker(supabase, test_id: str) -> Optional[str]:
 
 
 @router.delete("/test/{test_id}")
-async def delete_test(test_id: str, user: AuthUser = Depends(require_user)):
+async def delete_test(test_id: str, user: AuthUser = Depends(require_teacher)):
     """Deletes one of the caller's own tests from Test History, with its questions. The frontend asks the
     teacher to confirm twice before calling this; there is no undo."""
     try:
@@ -2421,7 +2476,7 @@ async def delete_test(test_id: str, user: AuthUser = Depends(require_user)):
 # ═══════════════════════════════════════════════════════════════════════
 
 @router.post("/tests/{test_id}/add-manual-question")
-async def add_manual_question(test_id: str, req: AddManualQuestionRequest, user: AuthUser = Depends(require_user)):
+async def add_manual_question(test_id: str, req: AddManualQuestionRequest, user: AuthUser = Depends(require_teacher)):
     # SECURITY: Validate UUIDs
     try:
         sanitize_uuid(test_id)
@@ -2495,7 +2550,7 @@ async def add_manual_question(test_id: str, req: AddManualQuestionRequest, user:
 
 
 @router.post("/quiz/create")
-async def create_quiz(settings_req: QuizSettings, user: AuthUser = Depends(require_user)):
+async def create_quiz(settings_req: QuizSettings, user: AuthUser = Depends(require_teacher)):
     # Derive owner strictly from verified JWT; reject cross-teacher spoofing.
     if settings_req.teacher_id and str(settings_req.teacher_id).strip() != user.id:
         raise HTTPException(status_code=403, detail="Cannot create a quiz for another teacher.")
@@ -2524,7 +2579,7 @@ async def create_quiz(settings_req: QuizSettings, user: AuthUser = Depends(requi
 
 
 @router.get("/test/{test_id}")
-async def get_test(test_id: str, user: AuthUser = Depends(require_user)):
+async def get_test(test_id: str, user: AuthUser = Depends(require_teacher)):
     # SECURITY: Validate UUIDs
     try:
         sanitize_uuid(test_id)
@@ -2623,8 +2678,8 @@ async def get_ncert_questions_by_ids(
     ids: str = "",
     user: Optional[AuthUser] = Depends(optional_user),
 ):
-    """The builder's saved paper (localStorage keeps ids only): the visible rows among `ids` (comma-separated).
-    An id that is missing from the answer was deleted or is now hidden (duplicate / junk)."""
+    """The builder's saved paper (localStorage keeps ids only): the rows among `ids` (comma-separated), including a
+    hidden duplicate (same question as the kept copy). An id that is missing from the answer was deleted or is junk."""
     response.headers["Cache-Control"] = "private, no-store"
     staff = await is_verified_staff(request, user)
     cap = _NCERT_BY_IDS_MAX if staff else _NCERT_STUDENT_BY_IDS_MAX
@@ -2632,7 +2687,7 @@ async def get_ncert_questions_by_ids(
     if not wanted:
         return {"ok": True, "questions": []}
     try:
-        result = get_supabase().table("ncert_questions").select("*")             .in_("id", wanted).or_(_NCERT_VISIBLE_OR).execute()
+        result = get_supabase().table("ncert_questions").select("*")             .in_("id", wanted).or_(_NCERT_BY_IDS_OR).execute()
         questions = result.data or []
         _prepare_ncert_rows(questions)
         if not staff:

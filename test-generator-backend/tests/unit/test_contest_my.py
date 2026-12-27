@@ -37,7 +37,8 @@ def test_no_contests(env):
     assert env.client.get("/api/v1/contests/my").json() == {"contests": []}
 
 
-def test_create_reports_whether_a_teacher_was_attached(env, monkeypatch):
+def test_create_needs_a_teacher_and_attaches_them(env, monkeypatch):
+    from app.core import auth
     from app.services import contest_service as cs
     from app.schemas.contest import CreateContestResponse
     seen = {}
@@ -47,9 +48,16 @@ def test_create_reports_whether_a_teacher_was_attached(env, monkeypatch):
         return CreateContestResponse(contest_id="c", short_code="s", share_link="l", total_questions=1,
                                      total_marks=1, teacher_attached=bool(teacher_id))
     monkeypatch.setattr(cs, "create_contest", fake_create)
+
+    async def verify(token):
+        return auth.AuthUser(id=env.who["id"], email=None, is_anonymous=False, role="authenticated") if env.who["id"] else None
+    monkeypatch.setattr(auth, "verify_token", verify)
+    monkeypatch.setattr(auth, "_staff_access", lambda token: "teacher")
     body = {"subject": "S", "class_grade": "12", "questions": [{"question_text": "Q?"}]}
+    # no / expired login: refused, no contest without an owner
     assert env.client.post("/api/v1/contests", json=body,
-                           headers={"Authorization": "Bearer expired.token.x"}).json()["teacher_attached"] is False
+                           headers={"Authorization": "Bearer expired"}).status_code == 401
+    assert seen == {}
     env.who["id"] = T1
-    assert env.client.post("/api/v1/contests", json=body).json()["teacher_attached"] is True
+    assert env.client.post("/api/v1/contests", json=body, headers={"Authorization": "Bearer good"}).json()["teacher_attached"] is True
     assert seen["teacher_id"] == T1

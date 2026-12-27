@@ -71,7 +71,7 @@ def fake_parse_batch_factory():
     from app.models.test_generator import GeneratedQuestion, QuestionFormat
     seq = itertools.count(1)
 
-    def parse(raw, chapter, request, section_key=None):
+    def parse(raw, chapter, request, section_key=None, **_kw):
         if raw == "UNUSABLE":
             return []
         out = []

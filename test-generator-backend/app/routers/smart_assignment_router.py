@@ -27,15 +27,21 @@ import tempfile
 import os
 import time
 
-from app.core.auth import AuthUser, require_user
+from app.core import usage_sink
+from app.core.auth import AuthUser, ensure_teacher, require_teacher, require_user
 from app.core.config import settings
 from app.core.database import get_supabase_admin, get_supabase_for_user
+from app.core.quota import ACTION_SHEET, metered
 from app.core.api_errors import AI_BUSY_MSG, ai_busy
 from app.services.smart_assignment_service import (
-    GeminiBusy, build_rubric, call_settings, check_assignment, grade_sheet, request_deadline,
+    MAX_GEMINI_CALLS_PER_SHEET, CallCapExceeded, GeminiBusy, build_rubric, call_settings, check_assignment, grade_sheet, request_deadline,
+    usage_meter,
 )
 
 logger = logging.getLogger(__name__)
+# A run that hit its Gemini call budget (the meters above cap it). Same wording the job worker gives a capped copy
+# (job_worker MSG["CALL_CAP"]); 422 like the other "this input could not be processed" answers of this router.
+CALL_CAP_MSG = "AI call limit reached for this copy. Please check it manually."
 router = APIRouter(prefix="/smart-assignment-checker", tags=["Smart Assignment Checker"])
 
 MAX_FILE_SIZE = 20 * 1024 * 1024
@@ -141,6 +147,12 @@ def _checks_today(user_id: str) -> int:
     return r.count or 0
 
 
+def counted_check(user_id: str, fn, *args, **kwargs):
+    """Runs one AI copy check (worker thread) as one counted unit of the teacher's plan; a failed check is not counted."""
+    with metered(user_id, ACTION_SHEET):
+        return fn(*args, **kwargs)
+
+
 # ═══════════════════════════════════════════════════════════════════════
 # ENDPOINT: Check
 # ═══════════════════════════════════════════════════════════════════════
@@ -153,7 +165,7 @@ async def check(
     strictness: str = Form("medium", description="easy | medium | hard | extreme"),
     class_grade: str = Form("", description="Class/Grade (e.g. Class 10)"),
     subject: str = Form("", description="Subject"),
-    user: AuthUser = Depends(require_user),
+    user: AuthUser = Depends(require_teacher),
 ):
     """
     Upload question paper + answer key + student sheet → graded result.
@@ -184,13 +196,16 @@ async def check(
 
         start = time.time()
         # Blocking (Gemini calls, ~30 s) → worker thread, so the server keeps serving other requests
-        result = await run_in_threadpool(
-            check_assignment,
-            question_paper_path=qp_path,
-            answer_key_path=ak_path,
-            student_sheet_path=ss_path,
-            strictness=strictness,
-        )
+        # rubric + grade in one meter: the cap is per call path, so it is two sheets' worth, not one
+        with usage_meter(cap=2 * MAX_GEMINI_CALLS_PER_SHEET) as meter, (
+                usage_sink.emit_meter("assignment_check", meter, user_id=user.id)):
+            result = await run_in_threadpool(
+                counted_check, user.id, check_assignment,
+                question_paper_path=qp_path,
+                answer_key_path=ak_path,
+                student_sheet_path=ss_path,
+                strictness=strictness,
+            )
         elapsed = round(time.time() - start, 2)
 
         check_id = str(uuid.uuid4())
@@ -216,6 +231,8 @@ async def check(
         raise
     except GeminiBusy:
         raise ai_busy()
+    except CallCapExceeded:
+        raise HTTPException(status_code=422, detail=CALL_CAP_MSG)
     except ValueError as e:
         raise HTTPException(status_code=422, detail=str(e))
     except Exception as e:
@@ -230,7 +247,7 @@ async def check(
 # ═══════════════════════════════════════════════════════════════════════
 
 @router.get("/result/{check_id}")
-async def get_result(check_id: str, user: AuthUser = Depends(require_user)):
+async def get_result(check_id: str, user: AuthUser = Depends(require_teacher)):
     try:
         uuid.UUID(check_id)
     except ValueError:
@@ -253,7 +270,7 @@ async def get_result(check_id: str, user: AuthUser = Depends(require_user)):
 # ═══════════════════════════════════════════════════════════════════════
 
 @router.get("/history")
-async def get_history(limit: int = 20, offset: int = 0, user: AuthUser = Depends(require_user)):
+async def get_history(limit: int = 20, offset: int = 0, user: AuthUser = Depends(require_teacher)):
     limit = max(1, min(limit, 100))
     offset = max(0, offset)
     try:
@@ -327,6 +344,7 @@ class _Caller:
 async def require_caller(request: Request) -> _Caller:
     user = await require_user(request)
     token = request.headers.get("authorization", "").partition(" ")[2].strip()
+    await ensure_teacher(user, token)
     return _Caller(user, token)
 
 
@@ -389,8 +407,9 @@ def _ensure_rubric(c: _Caller, assignment_id: str, force: bool = False) -> tuple
     try:
         qp_path = _download_to_temp("assignments", _storage_path(asg["file_url"], "assignments"), "qpaper_")
         ak_path = _download_to_temp("answer-keys", key["answer_key_path"], "akey_")
-        with call_settings(deadline=request_deadline()):    # one budget per request, under Vercel's 300 s
-            rubric = build_rubric(qp_path, ak_path)
+        with usage_meter() as meter, usage_sink.emit_meter("assignment_check", meter, user_id=c.user.id):
+            with call_settings(deadline=request_deadline()):    # one budget per request, under Vercel's 300 s
+                rubric = build_rubric(qp_path, ak_path)
     finally:
         _cleanup(qp_path, ak_path)
 
@@ -440,6 +459,8 @@ async def assignment_rubric(assignment_id: str, body: RubricRequest = RubricRequ
         raise
     except GeminiBusy:
         raise ai_busy()
+    except CallCapExceeded:
+        raise HTTPException(status_code=422, detail=CALL_CAP_MSG)
     except ValueError as e:
         raise HTTPException(status_code=422, detail=f"Could not read the question paper / answer key: {e}")
     except Exception as e:
@@ -484,13 +505,14 @@ def _check_submission(c: _Caller, assignment_id: str, submission_id: str) -> dic
             sheet_path = tmp.name
 
         start = time.time()
-        with call_settings(deadline=request_deadline()):    # one budget per request, under Vercel's 300 s
-            result = grade_sheet(sheet_path, key["rubric"], key.get("strictness") or "medium",
-                                 require_identity=False)
+        with usage_meter() as meter, usage_sink.emit_meter("assignment_check", meter, user_id=c.user.id):
+            with call_settings(deadline=request_deadline()):    # one budget per request, under Vercel's 300 s
+                result = grade_sheet(sheet_path, key["rubric"], key.get("strictness") or "medium",
+                                     require_identity=False)
         result["_meta"] = {"strictness": key.get("strictness") or "medium",
                            "grade_time_s": result.pop("_grade_time_s", round(time.time() - start, 2))}
     except Exception as e:
-        safe = (AI_BUSY_MSG if isinstance(e, GeminiBusy) else e.detail if isinstance(e, HTTPException)
+        safe = (AI_BUSY_MSG if isinstance(e, GeminiBusy) else CALL_CAP_MSG if isinstance(e, CallCapExceeded) else e.detail if isinstance(e, HTTPException)
                 else str(e) if isinstance(e, ValueError) else "AI check failed. Please try again.")
         with_retry(lambda: c.db.table("submissions").update({"ai_status": "failed", "ai_error": str(safe)[:300]})
                    .eq("id", submission_id).execute())
@@ -536,11 +558,13 @@ async def check_submission(assignment_id: str, submission_id: str, c: _Caller = 
                             detail=f"Daily limit reached ({DAILY_LIMIT} sheets). Try again tomorrow.")
 
     try:
-        result = await run_in_threadpool(_check_submission, c, assignment_id, submission_id)
+        result = await run_in_threadpool(counted_check, c.user.id, _check_submission, c, assignment_id, submission_id)
     except HTTPException:
         raise
     except GeminiBusy:
         raise ai_busy()
+    except CallCapExceeded:
+        raise HTTPException(status_code=422, detail=CALL_CAP_MSG)
     except ValueError as e:
         raise HTTPException(status_code=422, detail=str(e))
     except Exception as e:

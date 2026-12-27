@@ -1,0 +1,198 @@
+{
+  "currency": "INR",
+  "from": "2026-12-01",
+  "to": "2026-12-25",
+  "generated_at": "2026-12-25T12:00:00Z",
+  "totals": {
+    "calls": 12,
+    "input_tokens": 1002031,
+    "output_tokens": 1086,
+    "cost_inr": 90.23
+  },
+  "by_feature": [
+    {
+      "feature": "paper_generator",
+      "label": "Paper generator",
+      "calls": 3,
+      "input_tokens": 1500,
+      "output_tokens": 600,
+      "cost_inr": 10.08,
+      "cost_per_call_inr": 3.36
+    },
+    {
+      "feature": "regenerate_question",
+      "label": "Regenerate one question",
+      "calls": 1,
+      "input_tokens": 10,
+      "output_tokens": 10,
+      "cost_inr": 0.84,
+      "cost_per_call_inr": 0.84
+    },
+    {
+      "feature": "test_checker",
+      "label": "Answer sheet checker",
+      "calls": 4,
+      "input_tokens": 111,
+      "output_tokens": 66,
+      "cost_inr": 8.75,
+      "cost_per_call_inr": 2.1875
+    },
+    {
+      "feature": "answer_key",
+      "label": "Answer key check",
+      "calls": 2,
+      "input_tokens": 400,
+      "output_tokens": 400,
+      "cost_inr": 3.36,
+      "cost_per_call_inr": 1.68
+    },
+    {
+      "feature": "voice_agent",
+      "label": "Voice assistant",
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_inr": 0.0,
+      "cost_per_call_inr": 0.0
+    },
+    {
+      "feature": "practice",
+      "label": "Practice",
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_inr": 0.0,
+      "cost_per_call_inr": 0.0
+    },
+    {
+      "feature": "pyq_extract",
+      "label": "Previous year paper extraction",
+      "calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost_inr": 0.0,
+      "cost_per_call_inr": 0.0
+    },
+    {
+      "feature": "other",
+      "label": "Other",
+      "calls": 2,
+      "input_tokens": 1000010,
+      "output_tokens": 10,
+      "cost_inr": 67.2,
+      "cost_per_call_inr": 33.6
+    }
+  ],
+  "by_day": [
+    {
+      "day": "2026-12-13",
+      "feature": "paper_generator",
+      "calls": 2,
+      "cost_inr": 8.4
+    },
+    {
+      "day": "2026-12-15",
+      "feature": "answer_key",
+      "calls": 2,
+      "cost_inr": 3.36
+    },
+    {
+      "day": "2026-12-15",
+      "feature": "other",
+      "calls": 1,
+      "cost_inr": 25.2
+    },
+    {
+      "day": "2026-12-15",
+      "feature": "paper_generator",
+      "calls": 1,
+      "cost_inr": 1.68
+    },
+    {
+      "day": "2026-12-15",
+      "feature": "test_checker",
+      "calls": 4,
+      "cost_inr": 8.75
+    },
+    {
+      "day": "2026-12-16",
+      "feature": "other",
+      "calls": 1,
+      "cost_inr": 42.0
+    },
+    {
+      "day": "2026-12-16",
+      "feature": "regenerate_question",
+      "calls": 1,
+      "cost_inr": 0.84
+    }
+  ],
+  "by_model": [
+    {
+      "model": "unknown",
+      "calls": 1,
+      "input_tokens": 10,
+      "output_tokens": 10,
+      "cost_inr": 42.25
+    },
+    {
+      "model": "deepseek-chat",
+      "calls": 5,
+      "input_tokens": 1000111,
+      "output_tokens": 66,
+      "cost_inr": 33.7
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "calls": 5,
+      "input_tokens": 1610,
+      "output_tokens": 710,
+      "cost_inr": 11.76
+    },
+    {
+      "model": "deepseek-flash",
+      "calls": 1,
+      "input_tokens": 300,
+      "output_tokens": 300,
+      "cost_inr": 2.52
+    }
+  ],
+  "top_institutes": [
+    {
+      "institute_id": "bbbbbbbb-0000-4000-8000-000000000002",
+      "name": "Beta Academy",
+      "calls": 3,
+      "cost_inr": 27.54
+    },
+    {
+      "institute_id": "aaaaaaaa-0000-4000-8000-000000000001",
+      "name": "Alpha School",
+      "calls": 6,
+      "cost_inr": 16.76
+    }
+  ],
+  "top_teachers": [
+    {
+      "teacher_id": "00000000-0000-4000-8000-000000000003",
+      "name": "Chitra Nair",
+      "institute_name": "",
+      "calls": 1,
+      "cost_inr": 42.25
+    },
+    {
+      "teacher_id": "00000000-0000-4000-8000-000000000002",
+      "name": "Bala Rao",
+      "institute_name": "Beta Academy",
+      "calls": 3,
+      "cost_inr": 27.54
+    },
+    {
+      "teacher_id": "00000000-0000-4000-8000-000000000001",
+      "name": "Asha Sharma",
+      "institute_name": "Alpha School",
+      "calls": 6,
+      "cost_inr": 16.76
+    }
+  ],
+  "unattributed_cost_inr": 3.68
+}

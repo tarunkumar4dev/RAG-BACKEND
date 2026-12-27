@@ -219,6 +219,15 @@ class JobStore:
                             where id = %s""",
                         (Json(rubric), rubric.get("total_marks"), rubric.get("strictness"), session_id))
 
+    def save_rubric_failed(self, session_id: str, rubric: dict, message: str) -> None:
+        """Store a scheme that CHECKER_VERIFY blocked (rubric carries verify_blocked) with rubric_status='failed',
+        so the teacher's "check anyway" can promote it without a rebuild. The marks are NOT changed."""
+        with self._cur() as cur:
+            cur.execute("""update public.check_sessions set rubric = %s, rubric_status = 'failed',
+                                  rubric_error = %s, total_marks = %s, updated_at = now()
+                            where id = %s""",
+                        (Json(rubric), (message or "")[:300], rubric.get("total_marks"), session_id))
+
     # ── answer-key versions (migration 67, CHECKER_KEY_CONFIRM) ──
     def max_key_version(self, session_id: str) -> int:
         """Highest recorded key version of this session, 0 when none (or before migration 67: the caller then
@@ -372,6 +381,11 @@ class JobStore:
                              order by s.created_at, sh.created_at""",
                          (owner_id, owner_id, fingerprint))
 
+    def checker_leniency(self, teacher_id: str) -> Optional[str]:
+        """The CBSE leniency setting (strict / standard / lenient) of this teacher's institute, or None when it has
+        none (migration 71). Raises when the function is missing; the caller falls back to the session's strictness."""
+        return self._one("select public.a4_checker_leniency(%s::uuid)", (teacher_id,))
+
     def leniency_in_force(self, owner_id: str, fingerprint: str) -> list:
         """(sub_id, points_hash) pairs this owner has ruled lenient for this paper — newest ruling per
         key, 'normal' rows excluded. Empty when nothing was ruled."""
@@ -438,6 +452,17 @@ class JobStore:
     def insert_audit(self, audit: dict) -> None:
         with self._cur() as cur:
             self._insert_audit(cur, audit)
+
+    # ── plan meter (70_entitlements_metering) ─────────────────────────
+    def reserve_usage(self, user_id: str, action: str, request_id: str) -> dict:
+        """p_reopen: our own id (one per copy), so a copy checked again is a new unit."""
+        return self._one("select public.a4_reserve_usage(%s::uuid, %s, %s, true)", (user_id, action, request_id)) or {}
+
+    def consume_usage(self, user_id: str, request_id: str) -> None:
+        self._one("select public.a4_consume_usage(%s::uuid, %s)", (user_id, request_id))
+
+    def release_usage(self, user_id: str, request_id: str) -> None:
+        self._one("select public.a4_release_usage(%s::uuid, %s)", (user_id, request_id))
 
     # ── limits ────────────────────────────────────────────────────────
     def fingerprinted_sheets(self, teacher_id: str, exclude_id: str) -> list:

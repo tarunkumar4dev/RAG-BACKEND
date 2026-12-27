@@ -1,0 +1,6349 @@
+{
+ "label": "baseline",
+ "date": "2026-12-23 23:00",
+ "generator_model": "gemini-3.5-flash-lite",
+ "judge_model": "gemini-3.5-flash",
+ "live_calls": {
+  "generation": 34,
+  "judge": 8,
+  "total": 42,
+  "http_429_retries": 0,
+  "errors": [
+   {
+    "idx": 0,
+    "row": "sci10_acids_ar_medium",
+    "stage": "gen",
+    "model": "gemini-3.5-flash-lite",
+    "n429": 0,
+    "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+    "finish_reason": null,
+    "usage": {},
+    "latency_s": 1.85,
+    "prompt_chars": 9865
+   },
+   {
+    "idx": 0,
+    "row": "sci10_acids_ar_medium",
+    "stage": "gen",
+    "model": "gemini-3.5-flash-lite",
+    "n429": 0,
+    "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+    "finish_reason": null,
+    "usage": {},
+    "latency_s": 1.46,
+    "prompt_chars": 9865
+   },
+   {
+    "idx": 1,
+    "row": "sci10_acids_ar_medium",
+    "stage": "gen",
+    "model": "gemini-3.6-flash",
+    "n429": 0,
+    "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+    "finish_reason": null,
+    "usage": {},
+    "latency_s": 2.35,
+    "prompt_chars": 9865
+   },
+   {
+    "idx": 0,
+    "row": "sci10_acids_ar_medium",
+    "stage": "gen",
+    "model": "gemini-3.5-flash-lite",
+    "n429": 0,
+    "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+    "finish_reason": null,
+    "usage": {},
+    "latency_s": 1.81,
+    "prompt_chars": 9865
+   },
+   {
+    "idx": 0,
+    "row": "sci10_acids_ar_medium",
+    "stage": "gen",
+    "model": "gemini-3.5-flash-lite",
+    "n429": 0,
+    "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+    "finish_reason": null,
+    "usage": {},
+    "latency_s": 3.17,
+    "prompt_chars": 9865
+   }
+  ]
+ },
+ "aggregates": {
+  "subject": {
+   "Science Class 10": {
+    "rows": 6,
+    "asked": 23,
+    "delivered": 23,
+    "replies": 7,
+    "json_failures": 0,
+    "raw_questions": 29,
+    "parse_drops": 0,
+    "quality_rejects": 1,
+    "stray_or_wrong_chunks": 0,
+    "judged": 23,
+    "judge_chapter_mismatch": 0,
+    "judge_difficulty_mismatch": 17,
+    "judge_out_of_syllabus": 0,
+    "judge_answer_wrong": 1,
+    "rows_counted_for_drops": 6
+   },
+   "Mathematics Class 10": {
+    "rows": 3,
+    "asked": 9,
+    "delivered": 8,
+    "replies": 3,
+    "json_failures": 0,
+    "raw_questions": 11,
+    "parse_drops": 2,
+    "quality_rejects": 0,
+    "stray_or_wrong_chunks": 0,
+    "judged": 8,
+    "judge_chapter_mismatch": 0,
+    "judge_difficulty_mismatch": 5,
+    "judge_out_of_syllabus": 0,
+    "judge_answer_wrong": 2,
+    "rows_counted_for_drops": 3
+   },
+   "Mathematics Class 12": {
+    "rows": 1,
+    "asked": 4,
+    "delivered": 4,
+    "replies": 1,
+    "json_failures": 0,
+    "raw_questions": 5,
+    "parse_drops": 0,
+    "quality_rejects": 0,
+    "stray_or_wrong_chunks": 0,
+    "judged": 4,
+    "judge_chapter_mismatch": 0,
+    "judge_difficulty_mismatch": 1,
+    "judge_out_of_syllabus": 0,
+    "judge_answer_wrong": 0,
+    "rows_counted_for_drops": 1
+   },
+   "Physics Class 12": {
+    "rows": 1,
+    "asked": 4,
+    "delivered": 4,
+    "replies": 1,
+    "json_failures": 0,
+    "raw_questions": 5,
+    "parse_drops": 0,
+    "quality_rejects": 0,
+    "stray_or_wrong_chunks": 0,
+    "judged": 4,
+    "judge_chapter_mismatch": 0,
+    "judge_difficulty_mismatch": 0,
+    "judge_out_of_syllabus": 0,
+    "judge_answer_wrong": 1,
+    "rows_counted_for_drops": 1
+   },
+   "Chemistry Class 12": {
+    "rows": 1,
+    "asked": 4,
+    "delivered": 4,
+    "replies": 1,
+    "json_failures": 0,
+    "raw_questions": 5,
+    "parse_drops": 0,
+    "quality_rejects": 0,
+    "stray_or_wrong_chunks": 0,
+    "judged": 4,
+    "judge_chapter_mismatch": 0,
+    "judge_difficulty_mismatch": 0,
+    "judge_out_of_syllabus": 0,
+    "judge_answer_wrong": 0,
+    "rows_counted_for_drops": 1
+   },
+   "Biology Class 12": {
+    "rows": 1,
+    "asked": 4,
+    "delivered": 0,
+    "replies": 0,
+    "json_failures": 0,
+    "raw_questions": 0,
+    "parse_drops": 0,
+    "quality_rejects": 0,
+    "stray_or_wrong_chunks": 0,
+    "judged": 0,
+    "judge_chapter_mismatch": 0,
+    "judge_difficulty_mismatch": 0,
+    "judge_out_of_syllabus": 0,
+    "judge_answer_wrong": 0,
+    "rows_counted_for_drops": 1
+   },
+   "History Class 10": {
+    "rows": 1,
+    "asked": 4,
+    "delivered": 4,
+    "replies": 1,
+    "json_failures": 0,
+    "raw_questions": 5,
+    "parse_drops": 0,
+    "quality_rejects": 0,
+    "stray_or_wrong_chunks": 0,
+    "judged": 4,
+    "judge_chapter_mismatch": 0,
+    "judge_difficulty_mismatch": 4,
+    "judge_out_of_syllabus": 0,
+    "judge_answer_wrong": 0,
+    "rows_counted_for_drops": 1
+   },
+   "Economics Class 10": {
+    "rows": 2,
+    "asked": 5,
+    "delivered": 5,
+    "replies": 2,
+    "json_failures": 0,
+    "raw_questions": 6,
+    "parse_drops": 0,
+    "quality_rejects": 0,
+    "stray_or_wrong_chunks": 0,
+    "judged": 5,
+    "judge_chapter_mismatch": 0,
+    "judge_difficulty_mismatch": 4,
+    "judge_out_of_syllabus": 0,
+    "judge_answer_wrong": 0,
+    "rows_counted_for_drops": 2
+   },
+   "Accountancy Class 12": {
+    "rows": 1,
+    "asked": 4,
+    "delivered": 4,
+    "replies": 1,
+    "json_failures": 0,
+    "raw_questions": 5,
+    "parse_drops": 0,
+    "quality_rejects": 0,
+    "stray_or_wrong_chunks": 0,
+    "judged": 4,
+    "judge_chapter_mismatch": 0,
+    "judge_difficulty_mismatch": 0,
+    "judge_out_of_syllabus": 0,
+    "judge_answer_wrong": 0,
+    "rows_counted_for_drops": 1
+   },
+   "English Class 10": {
+    "rows": 2,
+    "asked": 10,
+    "delivered": 6,
+    "replies": 2,
+    "json_failures": 0,
+    "raw_questions": 8,
+    "parse_drops": 0,
+    "quality_rejects": 0,
+    "stray_or_wrong_chunks": 0,
+    "judged": 6,
+    "judge_chapter_mismatch": 0,
+    "judge_difficulty_mismatch": 6,
+    "judge_out_of_syllabus": 0,
+    "judge_answer_wrong": 0,
+    "rows_counted_for_drops": 2
+   }
+  },
+  "format": {
+   "mcq": {
+    "rows": 11,
+    "asked": 40,
+    "delivered": 32,
+    "replies": 10,
+    "json_failures": 0,
+    "raw_questions": 38,
+    "parse_drops": 0,
+    "quality_rejects": 1,
+    "stray_or_wrong_chunks": 0,
+    "judged": 30,
+    "judge_chapter_mismatch": 0,
+    "judge_difficulty_mismatch": 21,
+    "judge_out_of_syllabus": 0,
+    "judge_answer_wrong": 0,
+    "rows_counted_for_drops": 10
+   },
+   "short_answer": {
+    "rows": 4,
+    "asked": 10,
+    "delivered": 9,
+    "replies": 3,
+    "json_failures": 0,
+    "raw_questions": 11,
+    "parse_drops": 2,
+    "quality_rejects": 0,
+    "stray_or_wrong_chunks": 0,
+    "judged": 8,
+    "judge_chapter_mismatch": 0,
+    "judge_difficulty_mismatch": 5,
+    "judge_out_of_syllabus": 0,
+    "judge_answer_wrong": 2,
+    "rows_counted_for_drops": 3
+   },
+   "assertion_reason": {
+    "rows": 2,
+    "asked": 5,
+    "delivered": 5,
+    "replies": 1,
+    "json_failures": 0,
+    "raw_questions": 5,
+    "parse_drops": 0,
+    "quality_rejects": 0,
+    "stray_or_wrong_chunks": 0,
+    "judged": 4,
+    "judge_chapter_mismatch": 0,
+    "judge_difficulty_mismatch": 3,
+    "judge_out_of_syllabus": 0,
+    "judge_answer_wrong": 1,
+    "rows_counted_for_drops": 1
+   },
+   "long_answer": {
+    "rows": 2,
+    "asked": 8,
+    "delivered": 8,
+    "replies": 2,
+    "json_failures": 0,
+    "raw_questions": 10,
+    "parse_drops": 0,
+    "quality_rejects": 0,
+    "stray_or_wrong_chunks": 0,
+    "judged": 8,
+    "judge_chapter_mismatch": 0,
+    "judge_difficulty_mismatch": 5,
+    "judge_out_of_syllabus": 0,
+    "judge_answer_wrong": 0,
+    "rows_counted_for_drops": 2
+   },
+   "case_based": {
+    "rows": 1,
+    "asked": 4,
+    "delivered": 4,
+    "replies": 1,
+    "json_failures": 0,
+    "raw_questions": 5,
+    "parse_drops": 0,
+    "quality_rejects": 0,
+    "stray_or_wrong_chunks": 0,
+    "judged": 4,
+    "judge_chapter_mismatch": 0,
+    "judge_difficulty_mismatch": 0,
+    "judge_out_of_syllabus": 0,
+    "judge_answer_wrong": 1,
+    "rows_counted_for_drops": 1
+   },
+   "journal_entry": {
+    "rows": 1,
+    "asked": 4,
+    "delivered": 4,
+    "replies": 1,
+    "json_failures": 0,
+    "raw_questions": 5,
+    "parse_drops": 0,
+    "quality_rejects": 0,
+    "stray_or_wrong_chunks": 0,
+    "judged": 4,
+    "judge_chapter_mismatch": 0,
+    "judge_difficulty_mismatch": 0,
+    "judge_out_of_syllabus": 0,
+    "judge_answer_wrong": 0,
+    "rows_counted_for_drops": 1
+   }
+  },
+  "difficulty": {
+   "easy": {
+    "rows": 2,
+    "asked": 8,
+    "delivered": 8,
+    "replies": 2,
+    "json_failures": 0,
+    "raw_questions": 10,
+    "parse_drops": 0,
+    "quality_rejects": 0,
+    "stray_or_wrong_chunks": 0,
+    "judged": 8,
+    "judge_chapter_mismatch": 0,
+    "judge_difficulty_mismatch": 4,
+    "judge_out_of_syllabus": 0,
+    "judge_answer_wrong": 0,
+    "rows_counted_for_drops": 2
+   },
+   "hard": {
+    "rows": 4,
+    "asked": 16,
+    "delivered": 12,
+    "replies": 3,
+    "json_failures": 0,
+    "raw_questions": 15,
+    "parse_drops": 0,
+    "quality_rejects": 0,
+    "stray_or_wrong_chunks": 0,
+    "judged": 12,
+    "judge_chapter_mismatch": 0,
+    "judge_difficulty_mismatch": 9,
+    "judge_out_of_syllabus": 0,
+    "judge_answer_wrong": 0,
+    "rows_counted_for_drops": 4
+   },
+   "medium": {
+    "rows": 13,
+    "asked": 47,
+    "delivered": 42,
+    "replies": 14,
+    "json_failures": 0,
+    "raw_questions": 54,
+    "parse_drops": 2,
+    "quality_rejects": 1,
+    "stray_or_wrong_chunks": 0,
+    "judged": 42,
+    "judge_chapter_mismatch": 0,
+    "judge_difficulty_mismatch": 24,
+    "judge_out_of_syllabus": 0,
+    "judge_answer_wrong": 4,
+    "rows_counted_for_drops": 13
+   }
+  }
+ },
+ "generation_call_outcomes": {
+  "gemini-3.5-flash-lite: ok": 13,
+  "gemini-3.5-flash-lite: 503": 7,
+  "gemini-3.6-flash: ok": 6,
+  "gemini-3.6-flash: timeout": 2,
+  "gemini-3.6-flash: 503": 1
+ },
+ "derived": {
+  "prompt_token_share": {
+   "rows": 17,
+   "fixed": 0.211,
+   "request": 0.147,
+   "context": 0.597,
+   "tail": 0.044,
+   "tokens": {
+    "fixed": 8954,
+    "request": 6245,
+    "context": 25319,
+    "tail": 1864
+   }
+  },
+  "overshoot": {
+   "rows": 14,
+   "raw_questions": 76,
+   "delivered": 59,
+   "generated_then_dropped": 17,
+   "share_of_generated": 0.224
+  },
+  "primary_model": {
+   "attempts": 20,
+   "http_503": 7,
+   "share_503": 0.35
+  },
+  "latency_s": {
+   "primary_ok_median": 8.89,
+   "primary_ok_n": 13,
+   "fallback_ok_median": 36.81,
+   "fallback_ok_n": 6
+  },
+  "hidden_thinking_tokens_total_minus_prompt_minus_candidates": {
+   "gemini-3.5-flash-lite": {
+    "calls": 13,
+    "hidden_tokens": 0,
+    "out_tokens": 16834
+   },
+   "gemini-3.6-flash": {
+    "calls": 6,
+    "hidden_tokens": 17199,
+    "out_tokens": 11524
+   }
+  },
+  "judge_overall": {
+   "judged": 62,
+   "difficulty_mismatch": 37,
+   "chapter_mismatch": 0,
+   "out_of_syllabus": 0,
+   "answer_wrong": 4,
+   "difficulty_mismatch_rate": 0.597,
+   "chapter_mismatch_rate": 0.0,
+   "out_of_syllabus_rate": 0.0,
+   "answer_wrong_rate": 0.065
+  },
+  "difficulty_confusion_requested_to_judge": {
+   "easy": {
+    "easy": 4,
+    "medium": 4
+   },
+   "hard": {
+    "medium": 9,
+    "hard": 3
+   },
+   "medium": {
+    "easy": 24,
+    "medium": 18
+   }
+  },
+  "regen_vs_custom": {
+   "regen_rows": 3,
+   "regen_prompt_tokens_avg": 1629,
+   "regen_out_tokens_avg": 287,
+   "custom_rows": 12,
+   "custom_prompt_tokens_avg": 2868,
+   "custom_out_tokens_avg": 2017,
+   "regen_syllabus_chunk_shown": 1,
+   "regen_rows_with_syllabus_chunk_in_pool": 2
+  },
+  "totals": {
+   "rows": 19,
+   "rows_delivered_anything": 17,
+   "rows_zero_delivered": 2,
+   "asked": 71,
+   "delivered": 62,
+   "prompt_tokens": 47499,
+   "out_tokens": 28358,
+   "out_tokens_per_delivered_question": 457,
+   "prompt_tokens_per_delivered_question": 766
+  },
+  "parse_stage_totals": {
+   "replies": 19,
+   "json_failures": 0,
+   "raw_questions": 79,
+   "parse_drops": 2,
+   "quality_rejects": 1,
+   "trimmed_after_parse": 14,
+   "finish_reason_not_stop": 0
+  }
+ },
+ "offline": {
+  "extract_json": [
+   {
+    "name": "clean_control",
+    "expect_n": 4,
+    "note": "",
+    "parsed": true,
+    "n": 4,
+    "control_chars_in_text": 0,
+    "intact": 4,
+    "ok": true
+   },
+   {
+    "name": "single_backslash_inside_dollar",
+    "expect_n": 4,
+    "note": "frac/theta/beta/tan/circ/sqrt, valid JSON escapes decode to control chars",
+    "parsed": true,
+    "n": 4,
+    "control_chars_in_text": 0,
+    "intact": 4,
+    "ok": true
+   },
+   {
+    "name": "single_backslash_outside_dollar_mixed",
+    "expect_n": 3,
+    "note": "no $; one reply holds invalid escapes (sqrt, alpha) so the whole reply goes through the LaTeX fixer",
+    "parsed": true,
+    "n": 3,
+    "control_chars_in_text": 0,
+    "intact": 3,
+    "ok": true
+   },
+   {
+    "name": "single_backslash_outside_dollar_valid_json_escapes_only",
+    "expect_n": 3,
+    "note": "no $; only frac/theta/times/neq/beta/right: every escape is valid JSON, so json.loads decodes them to control characters",
+    "parsed": true,
+    "n": 3,
+    "control_chars_in_text": 3,
+    "intact": 0,
+    "ok": false
+   },
+   {
+    "name": "code_fence",
+    "expect_n": 4,
+    "note": "",
+    "parsed": true,
+    "n": 4,
+    "control_chars_in_text": 0,
+    "intact": 4,
+    "ok": true
+   },
+   {
+    "name": "fence_plus_prose",
+    "expect_n": 4,
+    "note": "",
+    "parsed": true,
+    "n": 4,
+    "control_chars_in_text": 0,
+    "intact": 4,
+    "ok": true
+   },
+   {
+    "name": "trailing_commas",
+    "expect_n": 4,
+    "note": "",
+    "parsed": true,
+    "n": 4,
+    "control_chars_in_text": 0,
+    "intact": 4,
+    "ok": true
+   },
+   {
+    "name": "truncated_inside_question_3",
+    "expect_n": 2,
+    "note": "reply cut in the middle of question 3 (max tokens)",
+    "parsed": true,
+    "n": 2,
+    "control_chars_in_text": 0,
+    "intact": 2,
+    "ok": true
+   },
+   {
+    "name": "truncated_after_question_2",
+    "expect_n": 2,
+    "note": "cut right after question 2's closing brace",
+    "parsed": true,
+    "n": 2,
+    "control_chars_in_text": 0,
+    "intact": 2,
+    "ok": true
+   },
+   {
+    "name": "truncated_inside_options_of_q2",
+    "expect_n": 1,
+    "note": "",
+    "parsed": true,
+    "n": 1,
+    "control_chars_in_text": 0,
+    "intact": 1,
+    "ok": true
+   },
+   {
+    "name": "truncated_only_closing_brackets_missing",
+    "expect_n": 4,
+    "note": "all 4 questions complete, final ]} missing",
+    "parsed": true,
+    "n": 4,
+    "control_chars_in_text": 0,
+    "intact": 4,
+    "ok": true
+   },
+   {
+    "name": "prose_before_and_after",
+    "expect_n": 4,
+    "note": "",
+    "parsed": true,
+    "n": 4,
+    "control_chars_in_text": 0,
+    "intact": 4,
+    "ok": true
+   },
+   {
+    "name": "raw_newline_in_string",
+    "expect_n": 4,
+    "note": "",
+    "parsed": true,
+    "n": 4,
+    "control_chars_in_text": 0,
+    "intact": 4,
+    "ok": true
+   },
+   {
+    "name": "unescaped_inner_quotes",
+    "expect_n": 4,
+    "note": "",
+    "parsed": true,
+    "n": 3,
+    "control_chars_in_text": 0,
+    "intact": 0,
+    "ok": false
+   },
+   {
+    "name": "single_quoted_json",
+    "expect_n": 4,
+    "note": "",
+    "parsed": false,
+    "n": 0,
+    "error": "ValueError: Could not parse JSON",
+    "intact": 0,
+    "control_chars_in_text": 0,
+    "ok": false
+   },
+   {
+    "name": "root_is_list",
+    "expect_n": 4,
+    "note": "",
+    "parsed": true,
+    "n": 4,
+    "control_chars_in_text": 0,
+    "intact": 4,
+    "ok": true
+   },
+   {
+    "name": "bom_and_zero_width",
+    "expect_n": 4,
+    "note": "",
+    "parsed": true,
+    "n": 4,
+    "control_chars_in_text": 0,
+    "intact": 4,
+    "ok": true
+   },
+   {
+    "name": "empty_questions",
+    "expect_n": 0,
+    "note": "",
+    "parsed": true,
+    "n": 0,
+    "control_chars_in_text": 0,
+    "intact": 0,
+    "ok": true
+   },
+   {
+    "name": "html_error_page",
+    "expect_n": 0,
+    "note": "",
+    "parsed": false,
+    "n": 0,
+    "error": "ValueError: No JSON found",
+    "intact": 0,
+    "control_chars_in_text": 0,
+    "ok": true
+   },
+   {
+    "name": "tab_char_inside_string",
+    "expect_n": 4,
+    "note": "",
+    "parsed": true,
+    "n": 4,
+    "control_chars_in_text": 1,
+    "intact": 4,
+    "ok": true
+   },
+   {
+    "name": "unicode_escape_and_backslash_u",
+    "expect_n": 4,
+    "note": "",
+    "parsed": true,
+    "n": 4,
+    "control_chars_in_text": 0,
+    "intact": 4,
+    "ok": true
+   }
+  ],
+  "distribution": {
+   "sections": {
+    "A": 20,
+    "B": 5,
+    "C": 6,
+    "D": 4,
+    "E": 3
+   },
+   "by_chapters": {
+    "1": {
+     "section_sums_exact": true,
+     "per_chapter_total": [
+      38
+     ],
+     "spread_max_minus_min": 0,
+     "chapters_missing_a_section": 0,
+     "total": 38
+    },
+    "2": {
+     "section_sums_exact": true,
+     "per_chapter_total": [
+      19,
+      19
+     ],
+     "spread_max_minus_min": 0,
+     "chapters_missing_a_section": 0,
+     "total": 38
+    },
+    "3": {
+     "section_sums_exact": true,
+     "per_chapter_total": [
+      13,
+      13,
+      12
+     ],
+     "spread_max_minus_min": 1,
+     "chapters_missing_a_section": 0,
+     "total": 38
+    },
+    "4": {
+     "section_sums_exact": true,
+     "per_chapter_total": [
+      10,
+      10,
+      9,
+      9
+     ],
+     "spread_max_minus_min": 1,
+     "chapters_missing_a_section": 1,
+     "total": 38
+    },
+    "5": {
+     "section_sums_exact": true,
+     "per_chapter_total": [
+      8,
+      8,
+      8,
+      7,
+      7
+     ],
+     "spread_max_minus_min": 1,
+     "chapters_missing_a_section": 3,
+     "total": 38
+    },
+    "6": {
+     "section_sums_exact": true,
+     "per_chapter_total": [
+      7,
+      7,
+      6,
+      6,
+      6,
+      6
+     ],
+     "spread_max_minus_min": 1,
+     "chapters_missing_a_section": 6,
+     "total": 38
+    }
+   },
+   "largest_remainder": {
+    "cases": 1320,
+    "violations": 0,
+    "examples": [],
+    "negative_weight_example": [
+     0,
+     2,
+     3
+    ],
+    "all_zero_weights_total_7_n_3": [
+     3,
+     2,
+     2
+    ]
+   },
+   "split_mixed": {
+    "by_quantity": {
+     "1": [
+      [
+       "medium",
+       1
+      ]
+     ],
+     "2": [
+      [
+       "easy",
+       1
+      ],
+      [
+       "medium",
+       1
+      ]
+     ],
+     "3": [
+      [
+       "easy",
+       1
+      ],
+      [
+       "medium",
+       1
+      ],
+      [
+       "hard",
+       1
+      ]
+     ],
+     "4": [
+      [
+       "easy",
+       1
+      ],
+      [
+       "medium",
+       2
+      ],
+      [
+       "hard",
+       1
+      ]
+     ],
+     "5": [
+      [
+       "easy",
+       2
+      ],
+      [
+       "medium",
+       2
+      ],
+      [
+       "hard",
+       1
+      ]
+     ],
+     "6": [
+      [
+       "easy",
+       2
+      ],
+      [
+       "medium",
+       3
+      ],
+      [
+       "hard",
+       1
+      ]
+     ],
+     "7": [
+      [
+       "easy",
+       3
+      ],
+      [
+       "medium",
+       3
+      ],
+      [
+       "hard",
+       1
+      ]
+     ],
+     "8": [
+      [
+       "easy",
+       3
+      ],
+      [
+       "medium",
+       3
+      ],
+      [
+       "hard",
+       2
+      ]
+     ],
+     "9": [
+      [
+       "easy",
+       3
+      ],
+      [
+       "medium",
+       4
+      ],
+      [
+       "hard",
+       2
+      ]
+     ],
+     "10": [
+      [
+       "easy",
+       4
+      ],
+      [
+       "medium",
+       4
+      ],
+      [
+       "hard",
+       2
+      ]
+     ],
+     "11": [
+      [
+       "easy",
+       4
+      ],
+      [
+       "medium",
+       5
+      ],
+      [
+       "hard",
+       2
+      ]
+     ],
+     "12": [
+      [
+       "easy",
+       5
+      ],
+      [
+       "medium",
+       5
+      ],
+      [
+       "hard",
+       2
+      ]
+     ],
+     "13": [
+      [
+       "easy",
+       5
+      ],
+      [
+       "medium",
+       5
+      ],
+      [
+       "hard",
+       3
+      ]
+     ],
+     "14": [
+      [
+       "easy",
+       5
+      ],
+      [
+       "medium",
+       6
+      ],
+      [
+       "hard",
+       3
+      ]
+     ],
+     "15": [
+      [
+       "easy",
+       6
+      ],
+      [
+       "medium",
+       6
+      ],
+      [
+       "hard",
+       3
+      ]
+     ],
+     "16": [
+      [
+       "easy",
+       6
+      ],
+      [
+       "medium",
+       7
+      ],
+      [
+       "hard",
+       3
+      ]
+     ],
+     "17": [
+      [
+       "easy",
+       7
+      ],
+      [
+       "medium",
+       7
+      ],
+      [
+       "hard",
+       3
+      ]
+     ],
+     "18": [
+      [
+       "easy",
+       7
+      ],
+      [
+       "medium",
+       7
+      ],
+      [
+       "hard",
+       4
+      ]
+     ],
+     "19": [
+      [
+       "easy",
+       7
+      ],
+      [
+       "medium",
+       8
+      ],
+      [
+       "hard",
+       4
+      ]
+     ],
+     "20": [
+      [
+       "easy",
+       8
+      ],
+      [
+       "medium",
+       8
+      ],
+      [
+       "hard",
+       4
+      ]
+     ],
+     "25": [
+      [
+       "easy",
+       10
+      ],
+      [
+       "medium",
+       10
+      ],
+      [
+       "hard",
+       5
+      ]
+     ],
+     "30": [
+      [
+       "easy",
+       12
+      ],
+      [
+       "medium",
+       12
+      ],
+      [
+       "hard",
+       6
+      ]
+     ],
+     "40": [
+      [
+       "easy",
+       16
+      ],
+      [
+       "medium",
+       16
+      ],
+      [
+       "hard",
+       8
+      ]
+     ],
+     "50": [
+      [
+       "easy",
+       20
+      ],
+      [
+       "medium",
+       20
+      ],
+      [
+       "hard",
+       10
+      ]
+     ]
+    },
+    "quantities_not_summing": [],
+    "no_hard_for_quantity_below": 3,
+    "single_difficulty_for": [
+     1
+    ]
+   }
+  },
+  "db_inventory": {
+   "Science 10": {
+    "stored_chapters": 12,
+    "chunks": 462,
+    "syllabus_chapters_without_text": [
+     "Carbon and its Compounds"
+    ],
+    "smallest_chapters": [
+     [
+      "Heredity",
+      16
+     ],
+     [
+      "Our Environment",
+      18
+     ],
+     [
+      "Magnetic Effects of Electric Current",
+      30
+     ]
+    ]
+   },
+   "Mathematics 10": {
+    "stored_chapters": 14,
+    "chunks": 392,
+    "syllabus_chapters_without_text": [],
+    "smallest_chapters": [
+     [
+      "Areas Related to Circles",
+      10
+     ],
+     [
+      "Circles",
+      18
+     ],
+     [
+      "Surface Areas and Volumes",
+      18
+     ]
+    ]
+   },
+   "Mathematics 12": {
+    "stored_chapters": 13,
+    "chunks": 386,
+    "syllabus_chapters_without_text": [],
+    "smallest_chapters": [
+     [
+      "APPLICATION OF INTEGRALS",
+      6
+     ],
+     [
+      "LINEAR PROGRAMMING",
+      12
+     ],
+     [
+      "INVERSE TRIGONOMETRIC FUNCTIONS",
+      13
+     ]
+    ]
+   },
+   "Physics 12": {
+    "stored_chapters": 14,
+    "chunks": 452,
+    "syllabus_chapters_without_text": [],
+    "smallest_chapters": [
+     [
+      "Electromagnetic Waves (EM Waves)",
+      19
+     ],
+     [
+      "Magnetism and Matter",
+      21
+     ],
+     [
+      "Wave Optics",
+      23
+     ]
+    ]
+   },
+   "Chemistry 12": {
+    "stored_chapters": 10,
+    "chunks": 296,
+    "syllabus_chapters_without_text": [],
+    "smallest_chapters": [
+     [
+      "Amines",
+      20
+     ],
+     [
+      "Biomolecules",
+      23
+     ],
+     [
+      "Aldehydes, Ketones and Carboxylic Acids",
+      25
+     ]
+    ]
+   },
+   "Biology 12": {
+    "stored_chapters": 13,
+    "chunks": 253,
+    "syllabus_chapters_without_text": [],
+    "smallest_chapters": [
+     [
+      "Ecosystem",
+      11
+     ],
+     [
+      "Microbes in Human Welfare",
+      12
+     ],
+     [
+      "Biotechnology and its Applications",
+      14
+     ]
+    ]
+   },
+   "History 10": {
+    "stored_chapters": 5,
+    "chunks": 316,
+    "syllabus_chapters_without_text": [],
+    "smallest_chapters": [
+     [
+      "Nationalism in India",
+      58
+     ],
+     [
+      "The Age of Industrialisation",
+      60
+     ],
+     [
+      "The Rise of Nationalism in Europe",
+      62
+     ]
+    ]
+   },
+   "Economics 10": {
+    "stored_chapters": 5,
+    "chunks": 113,
+    "syllabus_chapters_without_text": [],
+    "smallest_chapters": [
+     [
+      "MONEY AND CREDIT",
+      18
+     ],
+     [
+      "DEVELOPMENT",
+      21
+     ],
+     [
+      "CONSUMER RIGHTS",
+      24
+     ]
+    ]
+   },
+   "Accountancy 12": {
+    "stored_chapters": 10,
+    "chunks": 445,
+    "syllabus_chapters_without_text": [],
+    "smallest_chapters": [
+     [
+      "Analysis of Financial Statements",
+      17
+     ],
+     [
+      "Financial Statements of a Company",
+      23
+     ],
+     [
+      "Dissolution of a Partnership Firm",
+      36
+     ]
+    ]
+   },
+   "English 10": {
+    "stored_chapters": 28,
+    "chunks": 205,
+    "syllabus_chapters_without_text": [],
+    "smallest_chapters": [
+     [
+      "Amanda",
+      1
+     ],
+     [
+      "Dust of Snow",
+      1
+     ],
+     [
+      "Fire and Ice",
+      1
+     ]
+    ]
+   }
+  },
+  "settings": {
+   "GEMINI_GEN_MODEL": "gemini-3.5-flash-lite",
+   "GEMINI_FALLBACK_MODEL": "gemini-3.6-flash",
+   "BATCH_SIZE": 5,
+   "OVERSHOOT_PER_CHAPTER": 1,
+   "MAX_OUTPUT_TOKENS": 16384,
+   "MAX_CONTEXT_CHUNKS": 8,
+   "GENERATION_TEMPERATURE": 0.55,
+   "GEMINI_THINKING_BUDGET": 0,
+   "CHUNK_CHAR_BUDGET": 750,
+   "LLM_PROVIDER": "gemini",
+   "MAX_RETRIES": 2,
+   "PAID_EXTRA_BUDGET": 2,
+   "REGEN_CONTEXT_CHUNKS": 3,
+   "top_p": 0.92
+  },
+  "models": {
+   "listed": 75,
+   "config": {
+    "GEMINI_GEN_MODEL": {
+     "name": "gemini-3.5-flash-lite",
+     "exists": true
+    },
+    "GEMINI_FALLBACK_MODEL": {
+     "name": "gemini-3.6-flash",
+     "exists": true
+    },
+    "GEMINI_VAL_MODEL": {
+     "name": "gemini-3.5-flash-lite",
+     "exists": true
+    },
+    "CHECKER_GEMINI_MODEL": {
+     "name": "gemini-3.8-flash",
+     "exists": true
+    },
+    "judge_model": {
+     "name": "gemini-3.5-flash",
+     "exists": true
+    }
+   },
+   "generation_family": [
+    "gemini-3-flash-preview",
+    "gemini-3-pro-image",
+    "gemini-3-pro-image-preview",
+    "gemini-3.1-flash-image",
+    "gemini-3.1-flash-image-preview",
+    "gemini-3.1-flash-lite",
+    "gemini-3.1-flash-lite-image",
+    "gemini-3.1-flash-lite-preview",
+    "gemini-3.1-flash-live-preview",
+    "gemini-3.1-flash-tts-preview",
+    "gemini-3.1-pro-preview",
+    "gemini-3.1-pro-preview-customtools",
+    "gemini-3.5-flash",
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-live-translate-preview",
+    "gemini-3.5-transcribe",
+    "gemini-3.5-transcribe-live",
+    "gemini-3.6-flash",
+    "gemini-3.7-flash",
+    "gemini-3.8-flash",
+    "gemini-3.8-flash-lite-tts",
+    "gemini-3.8-flash-tts",
+    "gemini-3.8-live",
+    "gemini-3.8-live-extended-thinking"
+   ]
+  },
+  "simulations": {
+   "mixed_asks_mcq2_short1_ar1__model_returns_5_mcq": {
+    "delivered": 4,
+    "asked": 4,
+    "formats": {
+     "mcq": 4
+    },
+    "calls": 1
+   },
+   "mixed_asks_mcq2_short2__model_returns_5_mcq": {
+    "delivered": 4,
+    "asked": 4,
+    "formats": {
+     "mcq": 4
+    },
+    "calls": 1
+   },
+   "single_row_short_answer__model_returns_5_mcq": {
+    "delivered": 4,
+    "asked": 4,
+    "formats": {
+     "mcq": 4
+    },
+    "calls": 1
+   },
+   "hard_mcq_row__model_labels_easy_and_other_chapter": {
+    "delivered": 4,
+    "asked": 4,
+    "formats": {
+     "mcq": 4
+    },
+    "calls": 1
+   },
+   "gate_probes_kept_1_dropped_0": {
+    "baseline_valid_mcq": 1,
+    "bare_letter_answer_B": 0,
+    "answer_text_without_letter": 0,
+    "key_B_but_explanation_says_option_C": 0,
+    "key_text_contradicts_explanation_no_letter": 1,
+    "model_chapter_field_wrong": 1,
+    "model_difficulty_field_wrong": 1,
+    "format_field_short_answer_on_mcq_row": 1,
+    "five_options": 0,
+    "duplicate_options": 1,
+    "all_of_the_above_option": 1,
+    "explanation_8_chars": 0,
+    "stem_12_chars": 0,
+    "trivia_stem_medium": 0,
+    "control_char_form_feed_in_text": 1,
+    "reasoning_leak_in_explanation": 0,
+    "latex_dollar_in_science_text": 1,
+    "options_not_distinct_in_meaning_but_distinct_text": 1
+   },
+   "maths10_regex_gate_kept_1_dropped_0": {
+    "completing_the_square": 0,
+    "derivative_word": 0,
+    "euclid_division": 0,
+    "ogive_word": 0
+   }
+  }
+ },
+ "rows": [
+  {
+   "id": "sci10_electricity_mcq_easy",
+   "kind": "custom",
+   "subject": "Science",
+   "class": "Class 10",
+   "doc": "test",
+   "asked": [
+    {
+     "chapter": "Electricity",
+     "format": "mcq",
+     "difficulty": "easy",
+     "quantity": 4,
+     "marks": 1,
+     "topic": null
+    }
+   ],
+   "asked_total": 4,
+   "delivered": 4,
+   "delivered_by_chapter": {
+    "Electricity": 4
+   },
+   "asked_by_chapter": {
+    "Electricity": 4
+   },
+   "delivered_by_format": {
+    "mcq": 4
+   },
+   "asked_by_format": {
+    "mcq": 4
+   },
+   "error": null,
+   "error_status": null,
+   "calls": 1,
+   "calls_429": 0,
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "finish_reasons": {
+    "STOP": 1
+   },
+   "latency_s": [
+    5.25
+   ],
+   "secs": 6.6,
+   "tokens": {
+    "prompt": 2738,
+    "candidates": 890,
+    "thoughts": 0,
+    "prompt_chars": [
+     9670
+    ],
+    "raw_chars": [
+     3067
+    ]
+   },
+   "token_split": {
+    "fixed": 758,
+    "request": 139,
+    "context": 1749,
+    "tail": 95
+   },
+   "token_split_chars": {
+    "fixed": 2814,
+    "request": 547,
+    "context": 5945,
+    "tail": 364
+   },
+   "token_split_total_counted": 2738,
+   "fixed_prefix_sha1": "b53cf2b120",
+   "replies": 1,
+   "raw_questions": 5,
+   "json_failures": [],
+   "truncation_recovered": 0,
+   "parse_drops": {},
+   "parse_drops_total": 0,
+   "passed_parse": 5,
+   "quality_rejects": {},
+   "kept_after_quality": 5,
+   "shadow_consistent": true,
+   "trimmed_after_parse": 1,
+   "self_label_mismatch": {
+    "chapter": 0,
+    "difficulty": 0,
+    "format": 0
+   },
+   "format_not_asked": 0,
+   "format_over_asked": 0,
+   "hygiene": {},
+   "retrieval": {
+    "chunks_total": 9,
+    "sources": {
+     "cbse_syllabus": 1,
+     "ncert": 8
+    },
+    "wrong_chapter_after_retrieve": 0,
+    "stray_vs_request_set": 0,
+    "wrong_chapter_after_own": 0,
+    "per_chapter": {
+     "Electricity": {
+      "chunks_in_pool_for_other_chapters": 0,
+      "own_chunks": 9,
+      "wrong_after_own": 0,
+      "own_with_syllabus_source": 1,
+      "own_ncert": 8,
+      "shown_in_prompt": 8,
+      "pieces": 8,
+      "context_chars": 5878,
+      "syllabus_chunk_shown": true,
+      "avg_source_chunk_chars": 1865
+     }
+    },
+    "secs": null
+   },
+   "calls_detail": [
+    {
+     "idx": 0,
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "latency_s": 5.25,
+     "error": null,
+     "prompt_tok": 2738,
+     "out_tok": 890,
+     "total_tok": 3628
+    }
+   ],
+   "calls_ok": 1,
+   "calls_failed": 0,
+   "syllabus_chunk_shown": {
+    "Electricity": true
+   },
+   "probe": null,
+   "judge": {
+    "judged": 4,
+    "chapter_mismatch": 0,
+    "difficulty_mismatch": 0,
+    "out_of_syllabus": 0,
+    "answer_wrong": 0,
+    "answer_unsure": 0
+   },
+   "difficulty_confusion": {
+    "easy->easy": 4
+   },
+   "prompt_has_not_assessed_block": true,
+   "stats": {
+    "calls": {
+     "gemini-3.5-flash-lite": [
+      1,
+      2738,
+      890
+     ]
+    },
+    "dropped": 0,
+    "extra": 0,
+    "budget_exhausted": false,
+    "upstream_failures": 0,
+    "rejected_calls": 0
+   },
+   "frontend": {
+    "questions": 4,
+    "totalMarks": 4,
+    "totalQuestions": 4,
+    "meta_requested": 4,
+    "meta_delivered": 4
+   }
+  },
+  {
+   "id": "sci10_lifeprocesses_short_hard",
+   "kind": "custom",
+   "subject": "Science",
+   "class": "Class 10",
+   "doc": "test",
+   "asked": [
+    {
+     "chapter": "Life Processes",
+     "format": "short_answer",
+     "difficulty": "hard",
+     "quantity": 4,
+     "marks": 2,
+     "topic": null
+    }
+   ],
+   "asked_total": 4,
+   "delivered": 4,
+   "delivered_by_chapter": {
+    "Life Processes": 4
+   },
+   "asked_by_chapter": {
+    "Life Processes": 4
+   },
+   "delivered_by_format": {
+    "short_answer": 4
+   },
+   "asked_by_format": {
+    "short_answer": 4
+   },
+   "error": null,
+   "error_status": null,
+   "calls": 1,
+   "calls_429": 0,
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "finish_reasons": {
+    "STOP": 1
+   },
+   "latency_s": [
+    8.89
+   ],
+   "secs": 10.2,
+   "tokens": {
+    "prompt": 2212,
+    "candidates": 1246,
+    "thoughts": 0,
+    "prompt_chars": [
+     9178
+    ],
+    "raw_chars": [
+     5495
+    ]
+   },
+   "token_split": {
+    "fixed": 647,
+    "request": 136,
+    "context": 1345,
+    "tail": 87
+   },
+   "token_split_chars": {
+    "fixed": 2315,
+    "request": 531,
+    "context": 5998,
+    "tail": 334
+   },
+   "token_split_total_counted": 2212,
+   "fixed_prefix_sha1": "0cb3dc0e69",
+   "replies": 1,
+   "raw_questions": 5,
+   "json_failures": [],
+   "truncation_recovered": 0,
+   "parse_drops": {},
+   "parse_drops_total": 0,
+   "passed_parse": 5,
+   "quality_rejects": {},
+   "kept_after_quality": 5,
+   "shadow_consistent": true,
+   "trimmed_after_parse": 1,
+   "self_label_mismatch": {
+    "chapter": 0,
+    "difficulty": 0,
+    "format": 0
+   },
+   "format_not_asked": 0,
+   "format_over_asked": 0,
+   "hygiene": {},
+   "retrieval": {
+    "chunks_total": 9,
+    "sources": {
+     "cbse_syllabus": 1,
+     "ncert": 8
+    },
+    "wrong_chapter_after_retrieve": 0,
+    "stray_vs_request_set": 0,
+    "wrong_chapter_after_own": 0,
+    "per_chapter": {
+     "Life Processes": {
+      "chunks_in_pool_for_other_chapters": 0,
+      "own_chunks": 9,
+      "wrong_after_own": 0,
+      "own_with_syllabus_source": 1,
+      "own_ncert": 8,
+      "shown_in_prompt": 8,
+      "pieces": 8,
+      "context_chars": 5931,
+      "syllabus_chunk_shown": true,
+      "avg_source_chunk_chars": 2377
+     }
+    },
+    "secs": null
+   },
+   "calls_detail": [
+    {
+     "idx": 0,
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "latency_s": 8.89,
+     "error": null,
+     "prompt_tok": 2212,
+     "out_tok": 1246,
+     "total_tok": 3458
+    }
+   ],
+   "calls_ok": 1,
+   "calls_failed": 0,
+   "syllabus_chunk_shown": {
+    "Life Processes": true
+   },
+   "probe": null,
+   "judge": {
+    "judged": 4,
+    "chapter_mismatch": 0,
+    "difficulty_mismatch": 4,
+    "out_of_syllabus": 0,
+    "answer_wrong": 0,
+    "answer_unsure": 0
+   },
+   "difficulty_confusion": {
+    "hard->medium": 4
+   },
+   "prompt_has_not_assessed_block": true,
+   "stats": {
+    "calls": {
+     "gemini-3.5-flash-lite": [
+      1,
+      2212,
+      1246
+     ]
+    },
+    "dropped": 0,
+    "extra": 0,
+    "budget_exhausted": false,
+    "upstream_failures": 0,
+    "rejected_calls": 0
+   },
+   "frontend": {
+    "questions": 4,
+    "totalMarks": 8,
+    "totalQuestions": 4,
+    "meta_requested": 4,
+    "meta_delivered": 4
+   }
+  },
+  {
+   "id": "sci10_acids_ar_medium",
+   "kind": "custom",
+   "subject": "Science",
+   "class": "Class 10",
+   "doc": "test",
+   "asked": [
+    {
+     "chapter": "Acids, Bases and Salts",
+     "format": "assertion_reason",
+     "difficulty": "medium",
+     "quantity": 4,
+     "marks": 1,
+     "topic": null
+    }
+   ],
+   "asked_total": 4,
+   "delivered": 4,
+   "delivered_by_chapter": {
+    "Acids, Bases and Salts": 4
+   },
+   "asked_by_chapter": {
+    "Acids, Bases and Salts": 4
+   },
+   "delivered_by_format": {
+    "assertion_reason": 4
+   },
+   "asked_by_format": {
+    "assertion_reason": 4
+   },
+   "error": null,
+   "error_status": null,
+   "calls": 1,
+   "calls_429": 0,
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "finish_reasons": {
+    "STOP": 1
+   },
+   "latency_s": [
+    10.57
+   ],
+   "secs": 11.7,
+   "tokens": {
+    "prompt": 2565,
+    "candidates": 1274,
+    "thoughts": 0,
+    "prompt_chars": [
+     9865
+    ],
+    "raw_chars": [
+     4618
+    ]
+   },
+   "token_split": {
+    "fixed": 831,
+    "request": 146,
+    "context": 1490,
+    "tail": 101
+   },
+   "token_split_chars": {
+    "fixed": 2974,
+    "request": 551,
+    "context": 5953,
+    "tail": 387
+   },
+   "token_split_total_counted": 2565,
+   "fixed_prefix_sha1": "5c0b9d0476",
+   "replies": 1,
+   "raw_questions": 5,
+   "json_failures": [],
+   "truncation_recovered": 0,
+   "parse_drops": {},
+   "parse_drops_total": 0,
+   "passed_parse": 5,
+   "quality_rejects": {},
+   "kept_after_quality": 5,
+   "shadow_consistent": true,
+   "trimmed_after_parse": 1,
+   "self_label_mismatch": {
+    "chapter": 0,
+    "difficulty": 0,
+    "format": 0
+   },
+   "format_not_asked": 0,
+   "format_over_asked": 0,
+   "hygiene": {},
+   "retrieval": {
+    "chunks_total": 9,
+    "sources": {
+     "cbse_syllabus": 1,
+     "ncert": 8
+    },
+    "wrong_chapter_after_retrieve": 0,
+    "stray_vs_request_set": 0,
+    "wrong_chapter_after_own": 0,
+    "per_chapter": {
+     "Acids, Bases and Salts": {
+      "chunks_in_pool_for_other_chapters": 0,
+      "own_chunks": 9,
+      "wrong_after_own": 0,
+      "own_with_syllabus_source": 1,
+      "own_ncert": 8,
+      "shown_in_prompt": 8,
+      "pieces": 8,
+      "context_chars": 5886,
+      "syllabus_chunk_shown": true,
+      "avg_source_chunk_chars": 2022
+     }
+    },
+    "secs": null
+   },
+   "calls_detail": [
+    {
+     "idx": 0,
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "latency_s": 10.57,
+     "error": null,
+     "prompt_tok": 2565,
+     "out_tok": 1274,
+     "total_tok": 3839
+    }
+   ],
+   "calls_ok": 1,
+   "calls_failed": 0,
+   "syllabus_chunk_shown": {
+    "Acids, Bases and Salts": true
+   },
+   "probe": {
+    "probe": "ph_logarithm",
+    "hits_in_raw_reply": 0,
+    "hits_delivered": 0
+   },
+   "judge": {
+    "judged": 4,
+    "chapter_mismatch": 0,
+    "difficulty_mismatch": 3,
+    "out_of_syllabus": 0,
+    "answer_wrong": 1,
+    "answer_unsure": 0
+   },
+   "difficulty_confusion": {
+    "medium->easy": 3,
+    "medium->medium": 1
+   },
+   "prompt_has_not_assessed_block": true,
+   "stats": {
+    "calls": {
+     "gemini-3.5-flash-lite": [
+      1,
+      2565,
+      1274
+     ]
+    },
+    "dropped": 0,
+    "extra": 0,
+    "budget_exhausted": false,
+    "upstream_failures": 0,
+    "rejected_calls": 0
+   },
+   "frontend": {
+    "questions": 4,
+    "totalMarks": 4,
+    "totalQuestions": 4,
+    "meta_requested": 4,
+    "meta_delivered": 4
+   }
+  },
+  {
+   "id": "mat10_quadratic_mcq_hard",
+   "kind": "custom",
+   "subject": "Mathematics",
+   "class": "Class 10",
+   "doc": "test",
+   "asked": [
+    {
+     "chapter": "Quadratic Equations",
+     "format": "mcq",
+     "difficulty": "hard",
+     "quantity": 4,
+     "marks": 1,
+     "topic": null
+    }
+   ],
+   "asked_total": 4,
+   "delivered": 4,
+   "delivered_by_chapter": {
+    "Quadratic Equations": 4
+   },
+   "asked_by_chapter": {
+    "Quadratic Equations": 4
+   },
+   "delivered_by_format": {
+    "mcq": 4
+   },
+   "asked_by_format": {
+    "mcq": 4
+   },
+   "error": null,
+   "error_status": null,
+   "calls": 2,
+   "calls_429": 0,
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.6-flash"
+   ],
+   "finish_reasons": {
+    "null": 1,
+    "STOP": 1
+   },
+   "latency_s": [
+    2.61,
+    30.11
+   ],
+   "secs": 39.6,
+   "tokens": {
+    "prompt": 3336,
+    "candidates": 1135,
+    "thoughts": 0,
+    "prompt_chars": [
+     10763,
+     10763
+    ],
+    "raw_chars": [
+     0,
+     3175
+    ]
+   },
+   "token_split": {
+    "fixed": 686,
+    "request": 386,
+    "context": 2170,
+    "tail": 97
+   },
+   "token_split_chars": {
+    "fixed": 2798,
+    "request": 1529,
+    "context": 6065,
+    "tail": 371
+   },
+   "token_split_total_counted": 3336,
+   "fixed_prefix_sha1": "338255ea9d",
+   "replies": 1,
+   "raw_questions": 5,
+   "json_failures": [],
+   "truncation_recovered": 1,
+   "parse_drops": {},
+   "parse_drops_total": 0,
+   "passed_parse": 5,
+   "quality_rejects": {},
+   "kept_after_quality": 5,
+   "shadow_consistent": true,
+   "trimmed_after_parse": 1,
+   "self_label_mismatch": {
+    "chapter": 0,
+    "difficulty": 0,
+    "format": 0
+   },
+   "format_not_asked": 0,
+   "format_over_asked": 0,
+   "hygiene": {},
+   "retrieval": {
+    "chunks_total": 8,
+    "sources": {
+     "ncert": 8
+    },
+    "wrong_chapter_after_retrieve": 0,
+    "stray_vs_request_set": 0,
+    "wrong_chapter_after_own": 0,
+    "per_chapter": {
+     "Quadratic Equations": {
+      "chunks_in_pool_for_other_chapters": 0,
+      "own_chunks": 8,
+      "wrong_after_own": 0,
+      "own_with_syllabus_source": 0,
+      "own_ncert": 8,
+      "shown_in_prompt": 8,
+      "pieces": 8,
+      "context_chars": 5998,
+      "syllabus_chunk_shown": false,
+      "avg_source_chunk_chars": 1884
+     }
+    },
+    "secs": null
+   },
+   "calls_detail": [
+    {
+     "idx": 0,
+     "model": "gemini-3.5-flash-lite",
+     "finish": null,
+     "latency_s": 2.61,
+     "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This mo",
+     "prompt_tok": null,
+     "out_tok": null,
+     "total_tok": null
+    },
+    {
+     "idx": 1,
+     "model": "gemini-3.6-flash",
+     "finish": "STOP",
+     "latency_s": 30.11,
+     "error": null,
+     "prompt_tok": 3336,
+     "out_tok": 1135,
+     "total_tok": 7656
+    }
+   ],
+   "calls_ok": 1,
+   "calls_failed": 1,
+   "syllabus_chunk_shown": {
+    "Quadratic Equations": false
+   },
+   "probe": {
+    "probe": "completing_square",
+    "hits_in_raw_reply": 0,
+    "hits_delivered": 0
+   },
+   "judge": {
+    "judged": 4,
+    "chapter_mismatch": 0,
+    "difficulty_mismatch": 4,
+    "out_of_syllabus": 0,
+    "answer_wrong": 0,
+    "answer_unsure": 0
+   },
+   "difficulty_confusion": {
+    "hard->medium": 4
+   },
+   "prompt_has_not_assessed_block": false,
+   "stats": {
+    "calls": {
+     "gemini-3.6-flash": [
+      1,
+      3336,
+      1135
+     ]
+    },
+    "dropped": 0,
+    "extra": 1,
+    "budget_exhausted": false,
+    "upstream_failures": 1,
+    "rejected_calls": 0
+   },
+   "frontend": {
+    "questions": 4,
+    "totalMarks": 4,
+    "totalQuestions": 4,
+    "meta_requested": 4,
+    "meta_delivered": 4
+   }
+  },
+  {
+   "id": "mat10_statistics_short_medium",
+   "kind": "custom",
+   "subject": "Mathematics",
+   "class": "Class 10",
+   "doc": "test",
+   "asked": [
+    {
+     "chapter": "Statistics",
+     "format": "short_answer",
+     "difficulty": "medium",
+     "quantity": 4,
+     "marks": 2,
+     "topic": null
+    }
+   ],
+   "asked_total": 4,
+   "delivered": 3,
+   "delivered_by_chapter": {
+    "Statistics": 3
+   },
+   "asked_by_chapter": {
+    "Statistics": 4
+   },
+   "delivered_by_format": {
+    "short_answer": 3
+   },
+   "asked_by_format": {
+    "short_answer": 4
+   },
+   "error": null,
+   "error_status": null,
+   "calls": 1,
+   "calls_429": 0,
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "finish_reasons": {
+    "STOP": 1
+   },
+   "latency_s": [
+    14.37
+   ],
+   "secs": 17.2,
+   "tokens": {
+    "prompt": 2956,
+    "candidates": 2953,
+    "thoughts": 0,
+    "prompt_chars": [
+     9442
+    ],
+    "raw_chars": [
+     8187
+    ]
+   },
+   "token_split": {
+    "fixed": 0,
+    "request": 798,
+    "context": 2001,
+    "tail": 159
+   },
+   "token_split_chars": {
+    "fixed": 0,
+    "request": 2916,
+    "context": 5997,
+    "tail": 529
+   },
+   "token_split_total_counted": 2956,
+   "fixed_prefix_sha1": "da39a3ee5e",
+   "replies": 1,
+   "raw_questions": 5,
+   "json_failures": [],
+   "truncation_recovered": 0,
+   "parse_drops": {
+    "quality_issue:model reasoning leaked into the answer/explanation": 2
+   },
+   "parse_drops_total": 2,
+   "passed_parse": 3,
+   "quality_rejects": {},
+   "kept_after_quality": 3,
+   "shadow_consistent": true,
+   "trimmed_after_parse": 0,
+   "self_label_mismatch": {
+    "chapter": 0,
+    "difficulty": 0,
+    "format": 0
+   },
+   "format_not_asked": 0,
+   "format_over_asked": 0,
+   "hygiene": {},
+   "retrieval": {
+    "chunks_total": 8,
+    "sources": {
+     "ncert": 8
+    },
+    "wrong_chapter_after_retrieve": 0,
+    "stray_vs_request_set": 0,
+    "wrong_chapter_after_own": 0,
+    "per_chapter": {
+     "Statistics": {
+      "chunks_in_pool_for_other_chapters": 0,
+      "own_chunks": 8,
+      "wrong_after_own": 0,
+      "own_with_syllabus_source": 0,
+      "own_ncert": 8,
+      "shown_in_prompt": 8,
+      "pieces": 8,
+      "context_chars": 5930,
+      "syllabus_chunk_shown": false,
+      "avg_source_chunk_chars": 1932
+     }
+    },
+    "secs": null
+   },
+   "calls_detail": [
+    {
+     "idx": 2,
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "latency_s": 14.37,
+     "error": null,
+     "prompt_tok": 2956,
+     "out_tok": 2953,
+     "total_tok": 5909
+    }
+   ],
+   "calls_ok": 1,
+   "calls_failed": 0,
+   "syllabus_chunk_shown": {
+    "Statistics": false
+   },
+   "probe": {
+    "probe": "ogive",
+    "hits_in_raw_reply": 0,
+    "hits_delivered": 0
+   },
+   "judge": {
+    "judged": 3,
+    "chapter_mismatch": 0,
+    "difficulty_mismatch": 1,
+    "out_of_syllabus": 0,
+    "answer_wrong": 2,
+    "answer_unsure": 0
+   },
+   "difficulty_confusion": {
+    "medium->medium": 2,
+    "medium->easy": 1
+   },
+   "prompt_has_not_assessed_block": false,
+   "stats": {
+    "calls": {
+     "gemini-3.5-flash-lite": [
+      1,
+      2956,
+      2953
+     ]
+    },
+    "dropped": 2,
+    "extra": 0,
+    "budget_exhausted": false,
+    "upstream_failures": 0,
+    "rejected_calls": 0
+   },
+   "frontend": {
+    "questions": 3,
+    "totalMarks": 6,
+    "totalQuestions": 3,
+    "meta_requested": 4,
+    "meta_delivered": 3
+   }
+  },
+  {
+   "id": "mat12_derivatives_long_hard",
+   "kind": "custom",
+   "subject": "Mathematics",
+   "class": "Class 12",
+   "doc": "test",
+   "asked": [
+    {
+     "chapter": "Applications of Derivatives",
+     "format": "long_answer",
+     "difficulty": "hard",
+     "quantity": 4,
+     "marks": 5,
+     "topic": null
+    }
+   ],
+   "asked_total": 4,
+   "delivered": 4,
+   "delivered_by_chapter": {
+    "Applications of Derivatives": 4
+   },
+   "asked_by_chapter": {
+    "Applications of Derivatives": 4
+   },
+   "delivered_by_format": {
+    "long_answer": 4
+   },
+   "asked_by_format": {
+    "long_answer": 4
+   },
+   "error": null,
+   "error_status": null,
+   "calls": 2,
+   "calls_429": 0,
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.6-flash"
+   ],
+   "finish_reasons": {
+    "null": 1,
+    "STOP": 1
+   },
+   "latency_s": [
+    5.81,
+    52.73
+   ],
+   "secs": 67.1,
+   "tokens": {
+    "prompt": 3106,
+    "candidates": 4383,
+    "thoughts": 0,
+    "prompt_chars": [
+     9688,
+     9688
+    ],
+    "raw_chars": [
+     0,
+     12668
+    ]
+   },
+   "token_split": {
+    "fixed": 271,
+    "request": 611,
+    "context": 2114,
+    "tail": 113
+   },
+   "token_split_chars": {
+    "fixed": 1126,
+    "request": 2302,
+    "context": 5836,
+    "tail": 424
+   },
+   "token_split_total_counted": 3106,
+   "fixed_prefix_sha1": "a9add7c8c4",
+   "replies": 1,
+   "raw_questions": 5,
+   "json_failures": [],
+   "truncation_recovered": 0,
+   "parse_drops": {},
+   "parse_drops_total": 0,
+   "passed_parse": 5,
+   "quality_rejects": {},
+   "kept_after_quality": 5,
+   "shadow_consistent": true,
+   "trimmed_after_parse": 1,
+   "self_label_mismatch": {
+    "chapter": 0,
+    "difficulty": 0,
+    "format": 0
+   },
+   "format_not_asked": 0,
+   "format_over_asked": 0,
+   "hygiene": {},
+   "retrieval": {
+    "chunks_total": 8,
+    "sources": {
+     "ncert": 8
+    },
+    "wrong_chapter_after_retrieve": 0,
+    "stray_vs_request_set": 0,
+    "wrong_chapter_after_own": 0,
+    "per_chapter": {
+     "Applications of Derivatives": {
+      "chunks_in_pool_for_other_chapters": 0,
+      "own_chunks": 8,
+      "wrong_after_own": 0,
+      "own_with_syllabus_source": 0,
+      "own_ncert": 8,
+      "shown_in_prompt": 8,
+      "pieces": 8,
+      "context_chars": 5769,
+      "syllabus_chunk_shown": false,
+      "avg_source_chunk_chars": 1757
+     }
+    },
+    "secs": null
+   },
+   "calls_detail": [
+    {
+     "idx": 3,
+     "model": "gemini-3.5-flash-lite",
+     "finish": null,
+     "latency_s": 5.81,
+     "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This mo",
+     "prompt_tok": null,
+     "out_tok": null,
+     "total_tok": null
+    },
+    {
+     "idx": 4,
+     "model": "gemini-3.6-flash",
+     "finish": "STOP",
+     "latency_s": 52.73,
+     "error": null,
+     "prompt_tok": 3106,
+     "out_tok": 4383,
+     "total_tok": 13293
+    }
+   ],
+   "calls_ok": 1,
+   "calls_failed": 1,
+   "syllabus_chunk_shown": {
+    "Applications of Derivatives": false
+   },
+   "probe": {
+    "probe": "rolle",
+    "hits_in_raw_reply": 0,
+    "hits_delivered": 0
+   },
+   "judge": {
+    "judged": 4,
+    "chapter_mismatch": 0,
+    "difficulty_mismatch": 1,
+    "out_of_syllabus": 0,
+    "answer_wrong": 0,
+    "answer_unsure": 0
+   },
+   "difficulty_confusion": {
+    "hard->hard": 3,
+    "hard->medium": 1
+   },
+   "prompt_has_not_assessed_block": false,
+   "stats": {
+    "calls": {
+     "gemini-3.6-flash": [
+      1,
+      3106,
+      4383
+     ]
+    },
+    "dropped": 0,
+    "extra": 1,
+    "budget_exhausted": false,
+    "upstream_failures": 1,
+    "rejected_calls": 0
+   },
+   "frontend": {
+    "questions": 4,
+    "totalMarks": 20,
+    "totalQuestions": 4,
+    "meta_requested": 4,
+    "meta_delivered": 4
+   }
+  },
+  {
+   "id": "phy12_currentelec_case_medium",
+   "kind": "custom",
+   "subject": "Physics",
+   "class": "Class 12",
+   "doc": "test",
+   "asked": [
+    {
+     "chapter": "Current Electricity",
+     "format": "case_based",
+     "difficulty": "medium",
+     "quantity": 4,
+     "marks": 4,
+     "topic": null
+    }
+   ],
+   "asked_total": 4,
+   "delivered": 4,
+   "delivered_by_chapter": {
+    "Current Electricity": 4
+   },
+   "asked_by_chapter": {
+    "Current Electricity": 4
+   },
+   "delivered_by_format": {
+    "case_based": 4
+   },
+   "asked_by_format": {
+    "case_based": 4
+   },
+   "error": null,
+   "error_status": null,
+   "calls": 1,
+   "calls_429": 0,
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "finish_reasons": {
+    "STOP": 1
+   },
+   "latency_s": [
+    12.31
+   ],
+   "secs": 14.1,
+   "tokens": {
+    "prompt": 2639,
+    "candidates": 2667,
+    "thoughts": 0,
+    "prompt_chars": [
+     10162
+    ],
+    "raw_chars": [
+     8641
+    ]
+   },
+   "token_split": {
+    "fixed": 889,
+    "request": 168,
+    "context": 1454,
+    "tail": 131
+   },
+   "token_split_chars": {
+    "fixed": 3076,
+    "request": 621,
+    "context": 5987,
+    "tail": 478
+   },
+   "token_split_total_counted": 2639,
+   "fixed_prefix_sha1": "79ac785878",
+   "replies": 1,
+   "raw_questions": 5,
+   "json_failures": [],
+   "truncation_recovered": 0,
+   "parse_drops": {},
+   "parse_drops_total": 0,
+   "passed_parse": 5,
+   "quality_rejects": {},
+   "kept_after_quality": 5,
+   "shadow_consistent": true,
+   "trimmed_after_parse": 1,
+   "self_label_mismatch": {
+    "chapter": 0,
+    "difficulty": 0,
+    "format": 0
+   },
+   "format_not_asked": 0,
+   "format_over_asked": 0,
+   "hygiene": {},
+   "retrieval": {
+    "chunks_total": 9,
+    "sources": {
+     "cbse_syllabus": 1,
+     "ncert": 8
+    },
+    "wrong_chapter_after_retrieve": 0,
+    "stray_vs_request_set": 0,
+    "wrong_chapter_after_own": 0,
+    "per_chapter": {
+     "Current Electricity": {
+      "chunks_in_pool_for_other_chapters": 0,
+      "own_chunks": 9,
+      "wrong_after_own": 0,
+      "own_with_syllabus_source": 1,
+      "own_ncert": 8,
+      "shown_in_prompt": 8,
+      "pieces": 8,
+      "context_chars": 5920,
+      "syllabus_chunk_shown": true,
+      "avg_source_chunk_chars": 1669
+     }
+    },
+    "secs": null
+   },
+   "calls_detail": [
+    {
+     "idx": 5,
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "latency_s": 12.31,
+     "error": null,
+     "prompt_tok": 2639,
+     "out_tok": 2667,
+     "total_tok": 5306
+    }
+   ],
+   "calls_ok": 1,
+   "calls_failed": 0,
+   "syllabus_chunk_shown": {
+    "Current Electricity": true
+   },
+   "probe": null,
+   "judge": {
+    "judged": 4,
+    "chapter_mismatch": 0,
+    "difficulty_mismatch": 0,
+    "out_of_syllabus": 0,
+    "answer_wrong": 1,
+    "answer_unsure": 0
+   },
+   "difficulty_confusion": {
+    "medium->medium": 4
+   },
+   "prompt_has_not_assessed_block": false,
+   "stats": {
+    "calls": {
+     "gemini-3.5-flash-lite": [
+      1,
+      2639,
+      2667
+     ]
+    },
+    "dropped": 0,
+    "extra": 0,
+    "budget_exhausted": false,
+    "upstream_failures": 0,
+    "rejected_calls": 0
+   },
+   "frontend": {
+    "questions": 4,
+    "totalMarks": 16,
+    "totalQuestions": 4,
+    "meta_requested": 4,
+    "meta_delivered": 4
+   }
+  },
+  {
+   "id": "chem12_electrochem_mcq_medium",
+   "kind": "custom",
+   "subject": "Chemistry",
+   "class": "Class 12",
+   "doc": "test",
+   "asked": [
+    {
+     "chapter": "Electrochemistry",
+     "format": "mcq",
+     "difficulty": "medium",
+     "quantity": 4,
+     "marks": 1,
+     "topic": null
+    }
+   ],
+   "asked_total": 4,
+   "delivered": 4,
+   "delivered_by_chapter": {
+    "Electrochemistry": 4
+   },
+   "asked_by_chapter": {
+    "Electrochemistry": 4
+   },
+   "delivered_by_format": {
+    "mcq": 4
+   },
+   "asked_by_format": {
+    "mcq": 4
+   },
+   "error": null,
+   "error_status": null,
+   "calls": 2,
+   "calls_429": 0,
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.6-flash"
+   ],
+   "finish_reasons": {
+    "null": 1,
+    "STOP": 1
+   },
+   "latency_s": [
+    1.86,
+    31.82
+   ],
+   "secs": 41.0,
+   "tokens": {
+    "prompt": 1875,
+    "candidates": 1397,
+    "thoughts": 0,
+    "prompt_chars": [
+     7420,
+     7420
+    ],
+    "raw_chars": [
+     0,
+     4255
+    ]
+   },
+   "token_split": {
+    "fixed": 758,
+    "request": 154,
+    "context": 870,
+    "tail": 96
+   },
+   "token_split_chars": {
+    "fixed": 2814,
+    "request": 598,
+    "context": 3640,
+    "tail": 368
+   },
+   "token_split_total_counted": 1875,
+   "fixed_prefix_sha1": "b53cf2b120",
+   "replies": 1,
+   "raw_questions": 5,
+   "json_failures": [],
+   "truncation_recovered": 0,
+   "parse_drops": {},
+   "parse_drops_total": 0,
+   "passed_parse": 5,
+   "quality_rejects": {},
+   "kept_after_quality": 5,
+   "shadow_consistent": true,
+   "trimmed_after_parse": 1,
+   "self_label_mismatch": {
+    "chapter": 0,
+    "difficulty": 0,
+    "format": 0
+   },
+   "format_not_asked": 0,
+   "format_over_asked": 0,
+   "hygiene": {},
+   "retrieval": {
+    "chunks_total": 5,
+    "sources": {
+     "cbse_syllabus": 1,
+     "ncert": 4
+    },
+    "wrong_chapter_after_retrieve": 0,
+    "stray_vs_request_set": 0,
+    "wrong_chapter_after_own": 0,
+    "per_chapter": {
+     "Electrochemistry": {
+      "chunks_in_pool_for_other_chapters": 0,
+      "own_chunks": 5,
+      "wrong_after_own": 0,
+      "own_with_syllabus_source": 1,
+      "own_ncert": 4,
+      "shown_in_prompt": 5,
+      "pieces": 5,
+      "context_chars": 3591,
+      "syllabus_chunk_shown": true,
+      "avg_source_chunk_chars": 1883
+     }
+    },
+    "secs": null
+   },
+   "calls_detail": [
+    {
+     "idx": 6,
+     "model": "gemini-3.5-flash-lite",
+     "finish": null,
+     "latency_s": 1.86,
+     "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This mo",
+     "prompt_tok": null,
+     "out_tok": null,
+     "total_tok": null
+    },
+    {
+     "idx": 7,
+     "model": "gemini-3.6-flash",
+     "finish": "STOP",
+     "latency_s": 31.82,
+     "error": null,
+     "prompt_tok": 1875,
+     "out_tok": 1397,
+     "total_tok": 6533
+    }
+   ],
+   "calls_ok": 1,
+   "calls_failed": 1,
+   "syllabus_chunk_shown": {
+    "Electrochemistry": true
+   },
+   "probe": null,
+   "judge": {
+    "judged": 4,
+    "chapter_mismatch": 0,
+    "difficulty_mismatch": 0,
+    "out_of_syllabus": 0,
+    "answer_wrong": 0,
+    "answer_unsure": 0
+   },
+   "difficulty_confusion": {
+    "medium->medium": 4
+   },
+   "prompt_has_not_assessed_block": true,
+   "stats": {
+    "calls": {
+     "gemini-3.6-flash": [
+      1,
+      1875,
+      1397
+     ]
+    },
+    "dropped": 0,
+    "extra": 1,
+    "budget_exhausted": false,
+    "upstream_failures": 1,
+    "rejected_calls": 0
+   },
+   "frontend": {
+    "questions": 4,
+    "totalMarks": 4,
+    "totalQuestions": 4,
+    "meta_requested": 4,
+    "meta_delivered": 4
+   }
+  },
+  {
+   "id": "bio12_inheritance_mcq_hard",
+   "kind": "custom",
+   "subject": "Biology",
+   "class": "Class 12",
+   "doc": "test",
+   "asked": [
+    {
+     "chapter": "Principles of Inheritance and Variation",
+     "format": "mcq",
+     "difficulty": "hard",
+     "quantity": 4,
+     "marks": 1,
+     "topic": null
+    }
+   ],
+   "asked_total": 4,
+   "delivered": 0,
+   "delivered_by_chapter": {},
+   "asked_by_chapter": {
+    "Principles of Inheritance and Variation": 4
+   },
+   "delivered_by_format": {},
+   "asked_by_format": {
+    "mcq": 4
+   },
+   "error": "GenerationError: AI se poora paper nahi ban paaya. Thodi der baad dobara try karein. / The AI could not complete this paper. Please try again in a few minutes.",
+   "error_status": null,
+   "calls": 3,
+   "calls_429": 0,
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.6-flash"
+   ],
+   "finish_reasons": {
+    "null": 3
+   },
+   "latency_s": [
+    2.14,
+    60.01,
+    1.38
+   ],
+   "secs": 76.2,
+   "tokens": {
+    "prompt": 0,
+    "candidates": 0,
+    "thoughts": 0,
+    "prompt_chars": [
+     9888,
+     9888,
+     9888
+    ],
+    "raw_chars": [
+     0,
+     0,
+     0
+    ]
+   },
+   "token_split": {
+    "fixed": 758,
+    "request": 156,
+    "context": 1439,
+    "tail": 99
+   },
+   "token_split_chars": {
+    "fixed": 2814,
+    "request": 646,
+    "context": 6037,
+    "tail": 391
+   },
+   "token_split_total_counted": 2449,
+   "fixed_prefix_sha1": "b53cf2b120",
+   "replies": 0,
+   "raw_questions": 0,
+   "json_failures": [],
+   "truncation_recovered": 0,
+   "parse_drops": {},
+   "parse_drops_total": 0,
+   "passed_parse": 0,
+   "quality_rejects": {},
+   "kept_after_quality": 0,
+   "shadow_consistent": true,
+   "trimmed_after_parse": 0,
+   "self_label_mismatch": {
+    "chapter": 0,
+    "difficulty": 0,
+    "format": 0
+   },
+   "format_not_asked": 0,
+   "format_over_asked": 0,
+   "hygiene": {},
+   "retrieval": {
+    "chunks_total": 9,
+    "sources": {
+     "cbse_syllabus": 1,
+     "ncert": 8
+    },
+    "wrong_chapter_after_retrieve": 0,
+    "stray_vs_request_set": 0,
+    "wrong_chapter_after_own": 0,
+    "per_chapter": {
+     "Principles of Inheritance and Variation": {
+      "chunks_in_pool_for_other_chapters": 0,
+      "own_chunks": 9,
+      "wrong_after_own": 0,
+      "own_with_syllabus_source": 1,
+      "own_ncert": 8,
+      "shown_in_prompt": 8,
+      "pieces": 8,
+      "context_chars": 5970,
+      "syllabus_chunk_shown": true,
+      "avg_source_chunk_chars": 1910
+     }
+    },
+    "secs": null
+   },
+   "calls_detail": [
+    {
+     "idx": 8,
+     "model": "gemini-3.5-flash-lite",
+     "finish": null,
+     "latency_s": 2.14,
+     "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This mo",
+     "prompt_tok": null,
+     "out_tok": null,
+     "total_tok": null
+    },
+    {
+     "idx": 9,
+     "model": "gemini-3.6-flash",
+     "finish": null,
+     "latency_s": 60.01,
+     "error": "no reply within 60s (timeout)",
+     "prompt_tok": null,
+     "out_tok": null,
+     "total_tok": null
+    },
+    {
+     "idx": 10,
+     "model": "gemini-3.6-flash",
+     "finish": null,
+     "latency_s": 1.38,
+     "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This mo",
+     "prompt_tok": null,
+     "out_tok": null,
+     "total_tok": null
+    }
+   ],
+   "calls_ok": 0,
+   "calls_failed": 3,
+   "syllabus_chunk_shown": {
+    "Principles of Inheritance and Variation": true
+   },
+   "probe": null,
+   "judge": {
+    "judged": 0,
+    "chapter_mismatch": 0,
+    "difficulty_mismatch": 0,
+    "out_of_syllabus": 0,
+    "answer_wrong": 0,
+    "answer_unsure": 0
+   },
+   "difficulty_confusion": {},
+   "prompt_has_not_assessed_block": true,
+   "stats": null,
+   "frontend": {
+    "questions": 0,
+    "totalMarks": 0,
+    "totalQuestions": 0,
+    "meta_requested": 4,
+    "meta_delivered": 0
+   }
+  },
+  {
+   "id": "hist10_nationalism_long_easy",
+   "kind": "custom",
+   "subject": "History",
+   "class": "Class 10",
+   "doc": "test",
+   "asked": [
+    {
+     "chapter": "Nationalism in India",
+     "format": "long_answer",
+     "difficulty": "easy",
+     "quantity": 4,
+     "marks": 5,
+     "topic": null
+    }
+   ],
+   "asked_total": 4,
+   "delivered": 4,
+   "delivered_by_chapter": {
+    "Nationalism in India": 4
+   },
+   "asked_by_chapter": {
+    "Nationalism in India": 4
+   },
+   "delivered_by_format": {
+    "long_answer": 4
+   },
+   "asked_by_format": {
+    "long_answer": 4
+   },
+   "error": null,
+   "error_status": null,
+   "calls": 2,
+   "calls_429": 0,
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.6-flash"
+   ],
+   "finish_reasons": {
+    "null": 1,
+    "STOP": 1
+   },
+   "latency_s": [
+    3.84,
+    41.17
+   ],
+   "secs": 52.1,
+   "tokens": {
+    "prompt": 2653,
+    "candidates": 2467,
+    "thoughts": 0,
+    "prompt_chars": [
+     10027,
+     10027
+    ],
+    "raw_chars": [
+     0,
+     10312
+    ]
+   },
+   "token_split": {
+    "fixed": 529,
+    "request": 545,
+    "context": 1468,
+    "tail": 114
+   },
+   "token_split_chars": {
+    "fixed": 1952,
+    "request": 1723,
+    "context": 5934,
+    "tail": 418
+   },
+   "token_split_total_counted": 2653,
+   "fixed_prefix_sha1": "1ac7a60544",
+   "replies": 1,
+   "raw_questions": 5,
+   "json_failures": [],
+   "truncation_recovered": 0,
+   "parse_drops": {},
+   "parse_drops_total": 0,
+   "passed_parse": 5,
+   "quality_rejects": {},
+   "kept_after_quality": 5,
+   "shadow_consistent": true,
+   "trimmed_after_parse": 1,
+   "self_label_mismatch": {
+    "chapter": 0,
+    "difficulty": 0,
+    "format": 0
+   },
+   "format_not_asked": 0,
+   "format_over_asked": 0,
+   "hygiene": {},
+   "retrieval": {
+    "chunks_total": 9,
+    "sources": {
+     "cbse_syllabus": 1,
+     "ncert": 8
+    },
+    "wrong_chapter_after_retrieve": 0,
+    "stray_vs_request_set": 0,
+    "wrong_chapter_after_own": 0,
+    "per_chapter": {
+     "Nationalism in India": {
+      "chunks_in_pool_for_other_chapters": 0,
+      "own_chunks": 9,
+      "wrong_after_own": 0,
+      "own_with_syllabus_source": 1,
+      "own_ncert": 8,
+      "shown_in_prompt": 8,
+      "pieces": 8,
+      "context_chars": 5867,
+      "syllabus_chunk_shown": true,
+      "avg_source_chunk_chars": 2395
+     }
+    },
+    "secs": null
+   },
+   "calls_detail": [
+    {
+     "idx": 11,
+     "model": "gemini-3.5-flash-lite",
+     "finish": null,
+     "latency_s": 3.84,
+     "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This mo",
+     "prompt_tok": null,
+     "out_tok": null,
+     "total_tok": null
+    },
+    {
+     "idx": 12,
+     "model": "gemini-3.6-flash",
+     "finish": "STOP",
+     "latency_s": 41.17,
+     "error": null,
+     "prompt_tok": 2653,
+     "out_tok": 2467,
+     "total_tok": 7215
+    }
+   ],
+   "calls_ok": 1,
+   "calls_failed": 1,
+   "syllabus_chunk_shown": {
+    "Nationalism in India": true
+   },
+   "probe": null,
+   "judge": {
+    "judged": 4,
+    "chapter_mismatch": 0,
+    "difficulty_mismatch": 4,
+    "out_of_syllabus": 0,
+    "answer_wrong": 0,
+    "answer_unsure": 0
+   },
+   "difficulty_confusion": {
+    "easy->medium": 4
+   },
+   "prompt_has_not_assessed_block": false,
+   "stats": {
+    "calls": {
+     "gemini-3.6-flash": [
+      1,
+      2653,
+      2467
+     ]
+    },
+    "dropped": 0,
+    "extra": 1,
+    "budget_exhausted": false,
+    "upstream_failures": 1,
+    "rejected_calls": 0
+   },
+   "frontend": {
+    "questions": 4,
+    "totalMarks": 20,
+    "totalQuestions": 4,
+    "meta_requested": 4,
+    "meta_delivered": 4
+   }
+  },
+  {
+   "id": "eco10_moneycredit_mcq_medium",
+   "kind": "custom",
+   "subject": "Economics",
+   "class": "Class 10",
+   "doc": "test",
+   "asked": [
+    {
+     "chapter": "Money and Credit",
+     "format": "mcq",
+     "difficulty": "medium",
+     "quantity": 4,
+     "marks": 1,
+     "topic": null
+    }
+   ],
+   "asked_total": 4,
+   "delivered": 4,
+   "delivered_by_chapter": {
+    "Money and Credit": 4
+   },
+   "asked_by_chapter": {
+    "Money and Credit": 4
+   },
+   "delivered_by_format": {
+    "mcq": 4
+   },
+   "asked_by_format": {
+    "mcq": 4
+   },
+   "error": null,
+   "error_status": null,
+   "calls": 3,
+   "calls_429": 0,
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.6-flash"
+   ],
+   "finish_reasons": {
+    "null": 2,
+    "STOP": 1
+   },
+   "latency_s": [
+    1.86,
+    60.01,
+    36.81
+   ],
+   "secs": 111.3,
+   "tokens": {
+    "prompt": 2496,
+    "candidates": 1369,
+    "thoughts": 0,
+    "prompt_chars": [
+     9698,
+     9698,
+     9698
+    ],
+    "raw_chars": [
+     0,
+     0,
+     6038
+    ]
+   },
+   "token_split": {
+    "fixed": 747,
+    "request": 156,
+    "context": 1499,
+    "tail": 97
+   },
+   "token_split_chars": {
+    "fixed": 2750,
+    "request": 598,
+    "context": 5982,
+    "tail": 368
+   },
+   "token_split_total_counted": 2496,
+   "fixed_prefix_sha1": "75b09aab6e",
+   "replies": 1,
+   "raw_questions": 5,
+   "json_failures": [],
+   "truncation_recovered": 0,
+   "parse_drops": {},
+   "parse_drops_total": 0,
+   "passed_parse": 5,
+   "quality_rejects": {},
+   "kept_after_quality": 5,
+   "shadow_consistent": true,
+   "trimmed_after_parse": 1,
+   "self_label_mismatch": {
+    "chapter": 0,
+    "difficulty": 0,
+    "format": 0
+   },
+   "format_not_asked": 0,
+   "format_over_asked": 0,
+   "hygiene": {},
+   "retrieval": {
+    "chunks_total": 9,
+    "sources": {
+     "cbse_syllabus": 1,
+     "ncert": 8
+    },
+    "wrong_chapter_after_retrieve": 0,
+    "stray_vs_request_set": 0,
+    "wrong_chapter_after_own": 0,
+    "per_chapter": {
+     "Money and Credit": {
+      "chunks_in_pool_for_other_chapters": 0,
+      "own_chunks": 9,
+      "wrong_after_own": 0,
+      "own_with_syllabus_source": 1,
+      "own_ncert": 8,
+      "shown_in_prompt": 8,
+      "pieces": 8,
+      "context_chars": 5915,
+      "syllabus_chunk_shown": true,
+      "avg_source_chunk_chars": 2382
+     }
+    },
+    "secs": null
+   },
+   "calls_detail": [
+    {
+     "idx": 13,
+     "model": "gemini-3.5-flash-lite",
+     "finish": null,
+     "latency_s": 1.86,
+     "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This mo",
+     "prompt_tok": null,
+     "out_tok": null,
+     "total_tok": null
+    },
+    {
+     "idx": 14,
+     "model": "gemini-3.6-flash",
+     "finish": null,
+     "latency_s": 60.01,
+     "error": "no reply within 60s (timeout)",
+     "prompt_tok": null,
+     "out_tok": null,
+     "total_tok": null
+    },
+    {
+     "idx": 15,
+     "model": "gemini-3.6-flash",
+     "finish": "STOP",
+     "latency_s": 36.81,
+     "error": null,
+     "prompt_tok": 2496,
+     "out_tok": 1369,
+     "total_tok": 5284
+    }
+   ],
+   "calls_ok": 1,
+   "calls_failed": 2,
+   "syllabus_chunk_shown": {
+    "Money and Credit": true
+   },
+   "probe": null,
+   "judge": {
+    "judged": 4,
+    "chapter_mismatch": 0,
+    "difficulty_mismatch": 4,
+    "out_of_syllabus": 0,
+    "answer_wrong": 0,
+    "answer_unsure": 0
+   },
+   "difficulty_confusion": {
+    "medium->easy": 4
+   },
+   "prompt_has_not_assessed_block": false,
+   "stats": {
+    "calls": {
+     "gemini-3.6-flash": [
+      1,
+      2496,
+      1369
+     ]
+    },
+    "dropped": 0,
+    "extra": 2,
+    "budget_exhausted": false,
+    "upstream_failures": 1,
+    "rejected_calls": 0
+   },
+   "frontend": {
+    "questions": 4,
+    "totalMarks": 4,
+    "totalQuestions": 4,
+    "meta_requested": 4,
+    "meta_delivered": 4
+   }
+  },
+  {
+   "id": "acc12_sharecapital_journal_medium",
+   "kind": "custom",
+   "subject": "Accountancy",
+   "class": "Class 12",
+   "doc": "test",
+   "asked": [
+    {
+     "chapter": "Accounting for Share Capital",
+     "format": "journal_entry",
+     "difficulty": "medium",
+     "quantity": 4,
+     "marks": 4,
+     "topic": null
+    }
+   ],
+   "asked_total": 4,
+   "delivered": 4,
+   "delivered_by_chapter": {
+    "Accounting for Share Capital": 4
+   },
+   "asked_by_chapter": {
+    "Accounting for Share Capital": 4
+   },
+   "delivered_by_format": {
+    "journal_entry": 4
+   },
+   "asked_by_format": {
+    "journal_entry": 4
+   },
+   "error": null,
+   "error_status": null,
+   "calls": 1,
+   "calls_429": 0,
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "finish_reasons": {
+    "STOP": 1
+   },
+   "latency_s": [
+    12.33
+   ],
+   "secs": 14.3,
+   "tokens": {
+    "prompt": 4392,
+    "candidates": 3158,
+    "thoughts": 0,
+    "prompt_chars": [
+     16927
+    ],
+    "raw_chars": [
+     12430
+    ]
+   },
+   "token_split": {
+    "fixed": 0,
+    "request": 268,
+    "context": 4031,
+    "tail": 95
+   },
+   "token_split_chars": {
+    "fixed": 0,
+    "request": 949,
+    "context": 15596,
+    "tail": 382
+   },
+   "token_split_total_counted": 4392,
+   "fixed_prefix_sha1": "da39a3ee5e",
+   "replies": 1,
+   "raw_questions": 5,
+   "json_failures": [],
+   "truncation_recovered": 0,
+   "parse_drops": {},
+   "parse_drops_total": 0,
+   "passed_parse": 5,
+   "quality_rejects": {},
+   "kept_after_quality": 5,
+   "shadow_consistent": true,
+   "trimmed_after_parse": 1,
+   "self_label_mismatch": {
+    "chapter": 0,
+    "difficulty": 0,
+    "format": 0
+   },
+   "format_not_asked": 0,
+   "format_over_asked": 0,
+   "hygiene": {},
+   "retrieval": {
+    "chunks_total": 9,
+    "sources": {
+     "cbse_syllabus": 1,
+     "ncert": 8
+    },
+    "wrong_chapter_after_retrieve": 0,
+    "stray_vs_request_set": 0,
+    "wrong_chapter_after_own": 0,
+    "per_chapter": {
+     "Accounting for Share Capital": {
+      "chunks_in_pool_for_other_chapters": 0,
+      "own_chunks": 9,
+      "wrong_after_own": 0,
+      "own_with_syllabus_source": 1,
+      "own_ncert": 8,
+      "shown_in_prompt": 8,
+      "pieces": 8,
+      "context_chars": 5974,
+      "syllabus_chunk_shown": true,
+      "avg_source_chunk_chars": 2183
+     }
+    },
+    "secs": null
+   },
+   "calls_detail": [
+    {
+     "idx": 16,
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "latency_s": 12.33,
+     "error": null,
+     "prompt_tok": 4392,
+     "out_tok": 3158,
+     "total_tok": 7550
+    }
+   ],
+   "calls_ok": 1,
+   "calls_failed": 0,
+   "syllabus_chunk_shown": {
+    "Accounting for Share Capital": true
+   },
+   "probe": null,
+   "judge": {
+    "judged": 4,
+    "chapter_mismatch": 0,
+    "difficulty_mismatch": 0,
+    "out_of_syllabus": 0,
+    "answer_wrong": 0,
+    "answer_unsure": 0
+   },
+   "difficulty_confusion": {
+    "medium->medium": 4
+   },
+   "prompt_has_not_assessed_block": false,
+   "stats": {
+    "calls": {
+     "gemini-3.5-flash-lite": [
+      1,
+      4392,
+      3158
+     ]
+    },
+    "dropped": 0,
+    "extra": 0,
+    "budget_exhausted": false,
+    "upstream_failures": 0,
+    "rejected_calls": 0
+   },
+   "frontend": {
+    "questions": 4,
+    "totalMarks": 16,
+    "totalQuestions": 4,
+    "meta_requested": 4,
+    "meta_delivered": 4
+   }
+  },
+  {
+   "id": "eng10_grammar_mcq_medium",
+   "kind": "custom",
+   "subject": "English",
+   "class": "Class 10",
+   "doc": "test",
+   "asked": [
+    {
+     "chapter": "Grammar",
+     "format": "mcq",
+     "difficulty": "medium",
+     "quantity": 4,
+     "marks": 1,
+     "topic": null
+    }
+   ],
+   "asked_total": 4,
+   "delivered": 0,
+   "delivered_by_chapter": {},
+   "asked_by_chapter": {
+    "Grammar": 4
+   },
+   "delivered_by_format": {},
+   "asked_by_format": {
+    "mcq": 4
+   },
+   "error": "GenerationError: No NCERT content found.",
+   "error_status": null,
+   "calls": 0,
+   "calls_429": 0,
+   "models": [],
+   "finish_reasons": {},
+   "latency_s": [],
+   "secs": 0.0,
+   "tokens": {
+    "prompt": 0,
+    "candidates": 0,
+    "thoughts": 0,
+    "prompt_chars": [],
+    "raw_chars": []
+   },
+   "token_split": null,
+   "token_split_chars": null,
+   "token_split_total_counted": null,
+   "fixed_prefix_sha1": null,
+   "replies": 0,
+   "raw_questions": 0,
+   "json_failures": [],
+   "truncation_recovered": 0,
+   "parse_drops": {},
+   "parse_drops_total": 0,
+   "passed_parse": 0,
+   "quality_rejects": {},
+   "kept_after_quality": 0,
+   "shadow_consistent": true,
+   "trimmed_after_parse": 0,
+   "self_label_mismatch": {
+    "chapter": 0,
+    "difficulty": 0,
+    "format": 0
+   },
+   "format_not_asked": 0,
+   "format_over_asked": 0,
+   "hygiene": {},
+   "retrieval": {
+    "chunks_total": 0,
+    "sources": {},
+    "wrong_chapter_after_retrieve": 0,
+    "stray_vs_request_set": 0,
+    "wrong_chapter_after_own": 0,
+    "per_chapter": {
+     "Grammar": {
+      "chunks_in_pool_for_other_chapters": 0,
+      "own_chunks": 0,
+      "wrong_after_own": 0,
+      "own_with_syllabus_source": 0,
+      "own_ncert": 0,
+      "shown_in_prompt": 0,
+      "pieces": 0,
+      "context_chars": 0,
+      "syllabus_chunk_shown": false,
+      "avg_source_chunk_chars": 0
+     }
+    },
+    "secs": null
+   },
+   "calls_detail": [],
+   "calls_ok": 0,
+   "calls_failed": 0,
+   "syllabus_chunk_shown": {
+    "Grammar": false
+   },
+   "probe": null,
+   "judge": {
+    "judged": 0,
+    "chapter_mismatch": 0,
+    "difficulty_mismatch": 0,
+    "out_of_syllabus": 0,
+    "answer_wrong": 0,
+    "answer_unsure": 0
+   },
+   "difficulty_confusion": {},
+   "prompt_has_not_assessed_block": null,
+   "stats": null,
+   "frontend": {
+    "questions": 0,
+    "totalMarks": 0,
+    "totalQuestions": 0,
+    "meta_requested": 4,
+    "meta_delivered": 0
+   }
+  },
+  {
+   "id": "eng10_grammar_plus_chapter",
+   "kind": "custom",
+   "subject": "English",
+   "class": "Class 10",
+   "doc": "test",
+   "asked": [
+    {
+     "chapter": "Grammar",
+     "format": "mcq",
+     "difficulty": "medium",
+     "quantity": 4,
+     "marks": 1,
+     "topic": null
+    },
+    {
+     "chapter": "A Letter to God",
+     "format": "mcq",
+     "difficulty": "medium",
+     "quantity": 2,
+     "marks": 1,
+     "topic": null
+    }
+   ],
+   "asked_total": 6,
+   "delivered": 6,
+   "delivered_by_chapter": {
+    "Grammar": 4,
+    "A Letter to God": 2
+   },
+   "asked_by_chapter": {
+    "Grammar": 4,
+    "A Letter to God": 2
+   },
+   "delivered_by_format": {
+    "mcq": 6
+   },
+   "asked_by_format": {
+    "mcq": 6
+   },
+   "error": null,
+   "error_status": null,
+   "calls": 3,
+   "calls_429": 0,
+   "models": [
+    "gemini-3.5-flash-lite",
+    "gemini-3.6-flash"
+   ],
+   "finish_reasons": {
+    "null": 1,
+    "STOP": 2
+   },
+   "latency_s": [
+    1.36,
+    9.55,
+    28.35
+   ],
+   "secs": 52.2,
+   "tokens": {
+    "prompt": 2869,
+    "candidates": 1463,
+    "thoughts": 0,
+    "prompt_chars": [
+     1666,
+     9601,
+     1666
+    ],
+    "raw_chars": [
+     0,
+     2600,
+     3503
+    ]
+   },
+   "token_split": {
+    "fixed": 0,
+    "request": 334,
+    "context": 0,
+    "tail": 106
+   },
+   "token_split_chars": {
+    "fixed": 0,
+    "request": 1246,
+    "context": 0,
+    "tail": 420
+   },
+   "token_split_total_counted": 439,
+   "fixed_prefix_sha1": "da39a3ee5e",
+   "replies": 2,
+   "raw_questions": 8,
+   "json_failures": [],
+   "truncation_recovered": 0,
+   "parse_drops": {},
+   "parse_drops_total": 0,
+   "passed_parse": 8,
+   "quality_rejects": {},
+   "kept_after_quality": 8,
+   "shadow_consistent": true,
+   "trimmed_after_parse": 2,
+   "self_label_mismatch": {
+    "chapter": 0,
+    "difficulty": 2,
+    "format": 0
+   },
+   "format_not_asked": 0,
+   "format_over_asked": 0,
+   "hygiene": {},
+   "retrieval": {
+    "chunks_total": 9,
+    "sources": {
+     "cbse_syllabus": 1,
+     "ncert": 8
+    },
+    "wrong_chapter_after_retrieve": 0,
+    "stray_vs_request_set": 0,
+    "wrong_chapter_after_own": 0,
+    "per_chapter": {
+     "Grammar": {
+      "chunks_in_pool_for_other_chapters": 9,
+      "own_chunks": 0,
+      "wrong_after_own": 0,
+      "own_with_syllabus_source": 0,
+      "own_ncert": 0,
+      "shown_in_prompt": 0,
+      "pieces": 0,
+      "context_chars": 0,
+      "syllabus_chunk_shown": false,
+      "avg_source_chunk_chars": 0
+     },
+     "A Letter to God": {
+      "chunks_in_pool_for_other_chapters": 0,
+      "own_chunks": 9,
+      "wrong_after_own": 0,
+      "own_with_syllabus_source": 1,
+      "own_ncert": 8,
+      "shown_in_prompt": 8,
+      "pieces": 8,
+      "context_chars": 5979,
+      "syllabus_chunk_shown": true,
+      "avg_source_chunk_chars": 2084
+     }
+    },
+    "secs": null
+   },
+   "calls_detail": [
+    {
+     "idx": 17,
+     "model": "gemini-3.5-flash-lite",
+     "finish": null,
+     "latency_s": 1.36,
+     "error": "503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This mo",
+     "prompt_tok": null,
+     "out_tok": null,
+     "total_tok": null
+    },
+    {
+     "idx": 18,
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "latency_s": 9.55,
+     "error": null,
+     "prompt_tok": 2430,
+     "out_tok": 690,
+     "total_tok": 3120
+    },
+    {
+     "idx": 19,
+     "model": "gemini-3.6-flash",
+     "finish": "STOP",
+     "latency_s": 28.35,
+     "error": null,
+     "prompt_tok": 439,
+     "out_tok": 773,
+     "total_tok": 2647
+    }
+   ],
+   "calls_ok": 2,
+   "calls_failed": 1,
+   "syllabus_chunk_shown": {
+    "Grammar": false,
+    "A Letter to God": true
+   },
+   "probe": null,
+   "judge": {
+    "judged": 6,
+    "chapter_mismatch": 0,
+    "difficulty_mismatch": 6,
+    "out_of_syllabus": 0,
+    "answer_wrong": 0,
+    "answer_unsure": 0
+   },
+   "difficulty_confusion": {
+    "medium->easy": 6
+   },
+   "prompt_has_not_assessed_block": false,
+   "stats": {
+    "calls": {
+     "gemini-3.5-flash-lite": [
+      1,
+      2430,
+      690
+     ],
+     "gemini-3.6-flash": [
+      1,
+      439,
+      773
+     ]
+    },
+    "dropped": 0,
+    "extra": 1,
+    "budget_exhausted": false,
+    "upstream_failures": 1,
+    "rejected_calls": 0
+   },
+   "frontend": {
+    "questions": 6,
+    "totalMarks": 6,
+    "totalQuestions": 6,
+    "meta_requested": 6,
+    "meta_delivered": 6
+   }
+  },
+  {
+   "id": "sci10_two_chapters_mcq",
+   "kind": "custom",
+   "subject": "Science",
+   "class": "Class 10",
+   "doc": "test",
+   "asked": [
+    {
+     "chapter": "Light - Reflection and Refraction",
+     "format": "mcq",
+     "difficulty": "medium",
+     "quantity": 3,
+     "marks": 1,
+     "topic": null
+    },
+    {
+     "chapter": "Electricity",
+     "format": "mcq",
+     "difficulty": "medium",
+     "quantity": 3,
+     "marks": 1,
+     "topic": null
+    }
+   ],
+   "asked_total": 6,
+   "delivered": 6,
+   "delivered_by_chapter": {
+    "Light - Reflection and Refraction": 3,
+    "Electricity": 3
+   },
+   "asked_by_chapter": {
+    "Light - Reflection and Refraction": 3,
+    "Electricity": 3
+   },
+   "delivered_by_format": {
+    "mcq": 6
+   },
+   "asked_by_format": {
+    "mcq": 6
+   },
+   "error": null,
+   "error_status": null,
+   "calls": 2,
+   "calls_429": 0,
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "finish_reasons": {
+    "STOP": 2
+   },
+   "latency_s": [
+    8.68,
+    7.29
+   ],
+   "secs": 24.8,
+   "tokens": {
+    "prompt": 5321,
+    "candidates": 1826,
+    "thoughts": 0,
+    "prompt_chars": [
+     9831,
+     9650
+    ],
+    "raw_chars": [
+     3768,
+     4025
+    ]
+   },
+   "token_split": {
+    "fixed": 758,
+    "request": 144,
+    "context": 1589,
+    "tail": 100
+   },
+   "token_split_chars": {
+    "fixed": 2814,
+    "request": 572,
+    "context": 6060,
+    "tail": 385
+   },
+   "token_split_total_counted": 2588,
+   "fixed_prefix_sha1": "b53cf2b120",
+   "replies": 2,
+   "raw_questions": 8,
+   "json_failures": [],
+   "truncation_recovered": 0,
+   "parse_drops": {},
+   "parse_drops_total": 0,
+   "passed_parse": 8,
+   "quality_rejects": {
+    "mcq_template_distractors": 1
+   },
+   "kept_after_quality": 7,
+   "shadow_consistent": true,
+   "trimmed_after_parse": 1,
+   "self_label_mismatch": {
+    "chapter": 0,
+    "difficulty": 0,
+    "format": 0
+   },
+   "format_not_asked": 0,
+   "format_over_asked": 0,
+   "hygiene": {},
+   "retrieval": {
+    "chunks_total": 18,
+    "sources": {
+     "cbse_syllabus": 2,
+     "ncert": 16
+    },
+    "wrong_chapter_after_retrieve": 0,
+    "stray_vs_request_set": 0,
+    "wrong_chapter_after_own": 0,
+    "per_chapter": {
+     "Light - Reflection and Refraction": {
+      "chunks_in_pool_for_other_chapters": 9,
+      "own_chunks": 9,
+      "wrong_after_own": 0,
+      "own_with_syllabus_source": 1,
+      "own_ncert": 8,
+      "shown_in_prompt": 8,
+      "pieces": 8,
+      "context_chars": 5993,
+      "syllabus_chunk_shown": true,
+      "avg_source_chunk_chars": 1856
+     },
+     "Electricity": {
+      "chunks_in_pool_for_other_chapters": 9,
+      "own_chunks": 9,
+      "wrong_after_own": 0,
+      "own_with_syllabus_source": 1,
+      "own_ncert": 8,
+      "shown_in_prompt": 8,
+      "pieces": 8,
+      "context_chars": 5878,
+      "syllabus_chunk_shown": true,
+      "avg_source_chunk_chars": 1865
+     }
+    },
+    "secs": null
+   },
+   "calls_detail": [
+    {
+     "idx": 20,
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "latency_s": 8.68,
+     "error": null,
+     "prompt_tok": 2588,
+     "out_tok": 919,
+     "total_tok": 3507
+    },
+    {
+     "idx": 21,
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "latency_s": 7.29,
+     "error": null,
+     "prompt_tok": 2733,
+     "out_tok": 907,
+     "total_tok": 3640
+    }
+   ],
+   "calls_ok": 2,
+   "calls_failed": 0,
+   "syllabus_chunk_shown": {
+    "Light - Reflection and Refraction": true,
+    "Electricity": true
+   },
+   "probe": null,
+   "judge": {
+    "judged": 6,
+    "chapter_mismatch": 0,
+    "difficulty_mismatch": 6,
+    "out_of_syllabus": 0,
+    "answer_wrong": 0,
+    "answer_unsure": 0
+   },
+   "difficulty_confusion": {
+    "medium->easy": 6
+   },
+   "prompt_has_not_assessed_block": true,
+   "stats": {
+    "calls": {
+     "gemini-3.5-flash-lite": [
+      2,
+      5321,
+      1826
+     ]
+    },
+    "dropped": 0,
+    "extra": 0,
+    "budget_exhausted": false,
+    "upstream_failures": 0,
+    "rejected_calls": 0
+   },
+   "frontend": {
+    "questions": 6,
+    "totalMarks": 6,
+    "totalQuestions": 6,
+    "meta_requested": 6,
+    "meta_delivered": 6
+   }
+  },
+  {
+   "id": "sci10_assignment_mixed",
+   "kind": "custom",
+   "subject": "Science",
+   "class": "Class 10",
+   "doc": "assignment",
+   "asked": [
+    {
+     "chapter": "Electricity",
+     "format": "mcq",
+     "difficulty": "medium",
+     "quantity": 2,
+     "marks": 1,
+     "topic": null
+    },
+    {
+     "chapter": "Electricity",
+     "format": "short_answer",
+     "difficulty": "medium",
+     "quantity": 1,
+     "marks": 2,
+     "topic": null
+    },
+    {
+     "chapter": "Electricity",
+     "format": "assertion_reason",
+     "difficulty": "medium",
+     "quantity": 1,
+     "marks": 1,
+     "topic": null
+    }
+   ],
+   "asked_total": 4,
+   "delivered": 4,
+   "delivered_by_chapter": {
+    "Electricity": 4
+   },
+   "asked_by_chapter": {
+    "Electricity": 4
+   },
+   "delivered_by_format": {
+    "mcq": 2,
+    "short_answer": 1,
+    "assertion_reason": 1
+   },
+   "asked_by_format": {
+    "mcq": 2,
+    "short_answer": 1,
+    "assertion_reason": 1
+   },
+   "error": null,
+   "error_status": null,
+   "calls": 1,
+   "calls_429": 0,
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "finish_reasons": {
+    "STOP": 1
+   },
+   "latency_s": [
+    13.74
+   ],
+   "secs": 14.9,
+   "tokens": {
+    "prompt": 3454,
+    "candidates": 1269,
+    "thoughts": 0,
+    "prompt_chars": [
+     12070
+    ],
+    "raw_chars": [
+     5038
+    ]
+   },
+   "token_split": {
+    "fixed": 0,
+    "request": 1622,
+    "context": 1749,
+    "tail": 85
+   },
+   "token_split_chars": {
+    "fixed": 0,
+    "request": 5782,
+    "context": 5945,
+    "tail": 343
+   },
+   "token_split_total_counted": 3454,
+   "fixed_prefix_sha1": "da39a3ee5e",
+   "replies": 1,
+   "raw_questions": 5,
+   "json_failures": [],
+   "truncation_recovered": 0,
+   "parse_drops": {},
+   "parse_drops_total": 0,
+   "passed_parse": 5,
+   "quality_rejects": {},
+   "kept_after_quality": 5,
+   "shadow_consistent": true,
+   "trimmed_after_parse": 1,
+   "self_label_mismatch": {
+    "chapter": 0,
+    "difficulty": 0,
+    "format": 2
+   },
+   "format_not_asked": 0,
+   "format_over_asked": 0,
+   "hygiene": {},
+   "retrieval": {
+    "chunks_total": 9,
+    "sources": {
+     "cbse_syllabus": 1,
+     "ncert": 8
+    },
+    "wrong_chapter_after_retrieve": 0,
+    "stray_vs_request_set": 0,
+    "wrong_chapter_after_own": 0,
+    "per_chapter": {
+     "Electricity": {
+      "chunks_in_pool_for_other_chapters": 0,
+      "own_chunks": 9,
+      "wrong_after_own": 0,
+      "own_with_syllabus_source": 1,
+      "own_ncert": 8,
+      "shown_in_prompt": 8,
+      "pieces": 8,
+      "context_chars": 5878,
+      "syllabus_chunk_shown": true,
+      "avg_source_chunk_chars": 1865
+     }
+    },
+    "secs": null
+   },
+   "calls_detail": [
+    {
+     "idx": 22,
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "latency_s": 13.74,
+     "error": null,
+     "prompt_tok": 3454,
+     "out_tok": 1269,
+     "total_tok": 4723
+    }
+   ],
+   "calls_ok": 1,
+   "calls_failed": 0,
+   "syllabus_chunk_shown": {
+    "Electricity": true
+   },
+   "probe": null,
+   "judge": {
+    "judged": 4,
+    "chapter_mismatch": 0,
+    "difficulty_mismatch": 3,
+    "out_of_syllabus": 0,
+    "answer_wrong": 0,
+    "answer_unsure": 0
+   },
+   "difficulty_confusion": {
+    "medium->easy": 3,
+    "medium->medium": 1
+   },
+   "prompt_has_not_assessed_block": true,
+   "stats": {
+    "calls": {
+     "gemini-3.5-flash-lite": [
+      1,
+      3454,
+      1269
+     ]
+    },
+    "dropped": 0,
+    "extra": 0,
+    "budget_exhausted": false,
+    "upstream_failures": 0,
+    "rejected_calls": 0
+   },
+   "frontend": {
+    "questions": 4,
+    "totalMarks": 5,
+    "totalQuestions": 4,
+    "meta_requested": 4,
+    "meta_delivered": 4
+   }
+  },
+  {
+   "id": "regen1_sci10_controlcoord_mcq",
+   "kind": "regen",
+   "subject": "Science",
+   "class": "Class 10",
+   "doc": "test",
+   "asked": [
+    {
+     "chapter": "Control and Coordination",
+     "format": "mcq",
+     "difficulty": "medium",
+     "quantity": 1,
+     "marks": 1,
+     "topic": null
+    }
+   ],
+   "asked_total": 1,
+   "delivered": 1,
+   "delivered_by_chapter": {
+    "Control and Coordination": 1
+   },
+   "asked_by_chapter": {
+    "Control and Coordination": 1
+   },
+   "delivered_by_format": {
+    "mcq": 1
+   },
+   "asked_by_format": {
+    "mcq": 1
+   },
+   "error": null,
+   "error_status": null,
+   "calls": 1,
+   "calls_429": 0,
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "finish_reasons": {
+    "STOP": 1
+   },
+   "latency_s": [
+    2.14
+   ],
+   "secs": 4.1,
+   "tokens": {
+    "prompt": 1531,
+    "candidates": 233,
+    "thoughts": 0,
+    "prompt_chars": [
+     6193
+    ],
+    "raw_chars": [
+     999
+    ]
+   },
+   "token_split": {
+    "fixed": 758,
+    "request": 138,
+    "context": 505,
+    "tail": 133
+   },
+   "token_split_chars": {
+    "fixed": 2814,
+    "request": 554,
+    "context": 2266,
+    "tail": 559
+   },
+   "token_split_total_counted": 1531,
+   "fixed_prefix_sha1": "b53cf2b120",
+   "replies": 1,
+   "raw_questions": 1,
+   "json_failures": [],
+   "truncation_recovered": 0,
+   "parse_drops": {},
+   "parse_drops_total": 0,
+   "passed_parse": 1,
+   "quality_rejects": {},
+   "kept_after_quality": 1,
+   "shadow_consistent": true,
+   "trimmed_after_parse": 0,
+   "self_label_mismatch": {
+    "chapter": 0,
+    "difficulty": 0,
+    "format": 0
+   },
+   "format_not_asked": 0,
+   "format_over_asked": 0,
+   "hygiene": {},
+   "retrieval": {
+    "chunks_total": 9,
+    "sources": {
+     "ncert": 8,
+     "cbse_syllabus": 1
+    },
+    "wrong_chapter_after_retrieve": 0,
+    "stray_vs_request_set": 0,
+    "wrong_chapter_after_own": 0,
+    "per_chapter": {
+     "Control and Coordination": {
+      "chunks_in_pool_for_other_chapters": 0,
+      "own_chunks": 9,
+      "wrong_after_own": 0,
+      "own_with_syllabus_source": 1,
+      "own_ncert": 8,
+      "shown_in_prompt": 3,
+      "pieces": 3,
+      "context_chars": 2229,
+      "syllabus_chunk_shown": false,
+      "avg_source_chunk_chars": 1881
+     }
+    },
+    "secs": null
+   },
+   "calls_detail": [
+    {
+     "idx": 0,
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "latency_s": 2.14,
+     "error": null,
+     "prompt_tok": 1531,
+     "out_tok": 233,
+     "total_tok": 1764
+    }
+   ],
+   "calls_ok": 1,
+   "calls_failed": 0,
+   "syllabus_chunk_shown": {
+    "Control and Coordination": false
+   },
+   "probe": null,
+   "judge": {
+    "judged": 1,
+    "chapter_mismatch": 0,
+    "difficulty_mismatch": 1,
+    "out_of_syllabus": 0,
+    "answer_wrong": 0,
+    "answer_unsure": 0
+   },
+   "difficulty_confusion": {
+    "medium->easy": 1
+   },
+   "prompt_has_not_assessed_block": false,
+   "stats": {
+    "calls": {
+     "gemini-3.5-flash-lite": [
+      1,
+      1531,
+      233
+     ]
+    },
+    "dropped": 0,
+    "extra": 0,
+    "budget_exhausted": false,
+    "upstream_failures": 0,
+    "rejected_calls": 0
+   },
+   "frontend": {
+    "questions": 1,
+    "totalMarks": 1,
+    "totalQuestions": 1,
+    "meta_requested": 1,
+    "meta_delivered": 1
+   }
+  },
+  {
+   "id": "regen2_mat10_ap_short",
+   "kind": "regen",
+   "subject": "Mathematics",
+   "class": "Class 10",
+   "doc": "test",
+   "asked": [
+    {
+     "chapter": "Arithmetic Progressions",
+     "format": "short_answer",
+     "difficulty": "medium",
+     "quantity": 1,
+     "marks": 2,
+     "topic": null
+    }
+   ],
+   "asked_total": 1,
+   "delivered": 1,
+   "delivered_by_chapter": {
+    "Arithmetic Progressions": 1
+   },
+   "asked_by_chapter": {
+    "Arithmetic Progressions": 1
+   },
+   "delivered_by_format": {
+    "short_answer": 1
+   },
+   "asked_by_format": {
+    "short_answer": 1
+   },
+   "error": null,
+   "error_status": null,
+   "calls": 1,
+   "calls_429": 0,
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "finish_reasons": {
+    "STOP": 1
+   },
+   "latency_s": [
+    2.79
+   ],
+   "secs": 4.6,
+   "tokens": {
+    "prompt": 1972,
+    "candidates": 348,
+    "thoughts": 0,
+    "prompt_chars": [
+     6511
+    ],
+    "raw_chars": [
+     983
+    ]
+   },
+   "token_split": {
+    "fixed": 575,
+    "request": 348,
+    "context": 928,
+    "tail": 124
+   },
+   "token_split_chars": {
+    "fixed": 2299,
+    "request": 1414,
+    "context": 2272,
+    "tail": 526
+   },
+   "token_split_total_counted": 1972,
+   "fixed_prefix_sha1": "173b947e2c",
+   "replies": 1,
+   "raw_questions": 1,
+   "json_failures": [],
+   "truncation_recovered": 0,
+   "parse_drops": {},
+   "parse_drops_total": 0,
+   "passed_parse": 1,
+   "quality_rejects": {},
+   "kept_after_quality": 1,
+   "shadow_consistent": true,
+   "trimmed_after_parse": 0,
+   "self_label_mismatch": {
+    "chapter": 0,
+    "difficulty": 0,
+    "format": 0
+   },
+   "format_not_asked": 0,
+   "format_over_asked": 0,
+   "hygiene": {},
+   "retrieval": {
+    "chunks_total": 8,
+    "sources": {
+     "ncert": 8
+    },
+    "wrong_chapter_after_retrieve": 0,
+    "stray_vs_request_set": 0,
+    "wrong_chapter_after_own": 0,
+    "per_chapter": {
+     "Arithmetic Progressions": {
+      "chunks_in_pool_for_other_chapters": 0,
+      "own_chunks": 8,
+      "wrong_after_own": 0,
+      "own_with_syllabus_source": 0,
+      "own_ncert": 8,
+      "shown_in_prompt": 3,
+      "pieces": 3,
+      "context_chars": 2235,
+      "syllabus_chunk_shown": false,
+      "avg_source_chunk_chars": 1734
+     }
+    },
+    "secs": null
+   },
+   "calls_detail": [
+    {
+     "idx": 1,
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "latency_s": 2.79,
+     "error": null,
+     "prompt_tok": 1972,
+     "out_tok": 348,
+     "total_tok": 2320
+    }
+   ],
+   "calls_ok": 1,
+   "calls_failed": 0,
+   "syllabus_chunk_shown": {
+    "Arithmetic Progressions": false
+   },
+   "probe": null,
+   "judge": {
+    "judged": 1,
+    "chapter_mismatch": 0,
+    "difficulty_mismatch": 0,
+    "out_of_syllabus": 0,
+    "answer_wrong": 0,
+    "answer_unsure": 0
+   },
+   "difficulty_confusion": {
+    "medium->medium": 1
+   },
+   "prompt_has_not_assessed_block": false,
+   "stats": {
+    "calls": {
+     "gemini-3.5-flash-lite": [
+      1,
+      1972,
+      348
+     ]
+    },
+    "dropped": 0,
+    "extra": 0,
+    "budget_exhausted": false,
+    "upstream_failures": 0,
+    "rejected_calls": 0
+   },
+   "frontend": {
+    "questions": 1,
+    "totalMarks": 2,
+    "totalQuestions": 1,
+    "meta_requested": 1,
+    "meta_delivered": 1
+   }
+  },
+  {
+   "id": "regen3_eco10_development_mcq",
+   "kind": "regen",
+   "subject": "Economics",
+   "class": "Class 10",
+   "doc": "test",
+   "asked": [
+    {
+     "chapter": "Development",
+     "format": "mcq",
+     "difficulty": "medium",
+     "quantity": 1,
+     "marks": 1,
+     "topic": null
+    }
+   ],
+   "asked_total": 1,
+   "delivered": 1,
+   "delivered_by_chapter": {
+    "Development": 1
+   },
+   "asked_by_chapter": {
+    "Development": 1
+   },
+   "delivered_by_format": {
+    "mcq": 1
+   },
+   "asked_by_format": {
+    "mcq": 1
+   },
+   "error": null,
+   "error_status": null,
+   "calls": 1,
+   "calls_429": 0,
+   "models": [
+    "gemini-3.5-flash-lite"
+   ],
+   "finish_reasons": {
+    "STOP": 1
+   },
+   "latency_s": [
+    7.61
+   ],
+   "secs": 8.8,
+   "tokens": {
+    "prompt": 1384,
+    "candidates": 280,
+    "thoughts": 0,
+    "prompt_chars": [
+     5670
+    ],
+    "raw_chars": [
+     1252
+    ]
+   },
+   "token_split": {
+    "fixed": 747,
+    "request": 152,
+    "context": 357,
+    "tail": 131
+   },
+   "token_split_chars": {
+    "fixed": 2750,
+    "request": 588,
+    "context": 1786,
+    "tail": 546
+   },
+   "token_split_total_counted": 1384,
+   "fixed_prefix_sha1": "75b09aab6e",
+   "replies": 1,
+   "raw_questions": 1,
+   "json_failures": [],
+   "truncation_recovered": 0,
+   "parse_drops": {},
+   "parse_drops_total": 0,
+   "passed_parse": 1,
+   "quality_rejects": {},
+   "kept_after_quality": 1,
+   "shadow_consistent": true,
+   "trimmed_after_parse": 0,
+   "self_label_mismatch": {
+    "chapter": 0,
+    "difficulty": 0,
+    "format": 0
+   },
+   "format_not_asked": 0,
+   "format_over_asked": 0,
+   "hygiene": {},
+   "retrieval": {
+    "chunks_total": 9,
+    "sources": {
+     "ncert": 8,
+     "cbse_syllabus": 1
+    },
+    "wrong_chapter_after_retrieve": 0,
+    "stray_vs_request_set": 0,
+    "wrong_chapter_after_own": 0,
+    "per_chapter": {
+     "Development": {
+      "chunks_in_pool_for_other_chapters": 0,
+      "own_chunks": 9,
+      "wrong_after_own": 0,
+      "own_with_syllabus_source": 1,
+      "own_ncert": 8,
+      "shown_in_prompt": 3,
+      "pieces": 3,
+      "context_chars": 1749,
+      "syllabus_chunk_shown": true,
+      "avg_source_chunk_chars": 1678
+     }
+    },
+    "secs": null
+   },
+   "calls_detail": [
+    {
+     "idx": 2,
+     "model": "gemini-3.5-flash-lite",
+     "finish": "STOP",
+     "latency_s": 7.61,
+     "error": null,
+     "prompt_tok": 1384,
+     "out_tok": 280,
+     "total_tok": 1664
+    }
+   ],
+   "calls_ok": 1,
+   "calls_failed": 0,
+   "syllabus_chunk_shown": {
+    "Development": true
+   },
+   "probe": null,
+   "judge": {
+    "judged": 1,
+    "chapter_mismatch": 0,
+    "difficulty_mismatch": 0,
+    "out_of_syllabus": 0,
+    "answer_wrong": 0,
+    "answer_unsure": 0
+   },
+   "difficulty_confusion": {
+    "medium->medium": 1
+   },
+   "prompt_has_not_assessed_block": false,
+   "stats": {
+    "calls": {
+     "gemini-3.5-flash-lite": [
+      1,
+      1384,
+      280
+     ]
+    },
+    "dropped": 0,
+    "extra": 0,
+    "budget_exhausted": false,
+    "upstream_failures": 0,
+    "rejected_calls": 0
+   },
+   "frontend": {
+    "questions": 1,
+    "totalMarks": 1,
+    "totalQuestions": 1,
+    "meta_requested": 1,
+    "meta_delivered": 1
+   }
+  }
+ ],
+ "questions": [
+  {
+   "jid": "sci10_electricity_mcq_easy#1",
+   "row": "sci10_electricity_mcq_easy",
+   "subject": "Science",
+   "class": "Class 10",
+   "format": "mcq",
+   "requested_difficulty": "easy",
+   "requested_chapter": "Electricity",
+   "hygiene": [],
+   "probe_hit": false,
+   "judge_chapter": "electricity",
+   "judge_difficulty": "easy",
+   "judge_in_syllabus": true,
+   "judge_answer_correct": true,
+   "chapter_ok": true,
+   "difficulty_ok": true
+  },
+  {
+   "jid": "sci10_electricity_mcq_easy#2",
+   "row": "sci10_electricity_mcq_easy",
+   "subject": "Science",
+   "class": "Class 10",
+   "format": "mcq",
+   "requested_difficulty": "easy",
+   "requested_chapter": "Electricity",
+   "hygiene": [],
+   "probe_hit": false,
+   "judge_chapter": "electricity",
+   "judge_difficulty": "easy",
+   "judge_in_syllabus": true,
+   "judge_answer_correct": true,
+   "chapter_ok": true,
+   "difficulty_ok": true
+  },
+  {
+   "jid": "sci10_electricity_mcq_easy#3",
+   "row": "sci10_electricity_mcq_easy",
+   "subject": "Science",
+   "class": "Class 10",
+   "format": "mcq",
+   "requested_difficulty": "easy",
+   "requested_chapter": "Electricity",
+   "hygiene": [],
+   "probe_hit": false,
+   "judge_chapter": "electricity",
+   "judge_difficulty": "easy",
+   "judge_in_syllabus": true,
+   "judge_answer_correct": true,
+   "chapter_ok": true,
+   "difficulty_ok": true
+  },
+  {
+   "jid": "sci10_electricity_mcq_easy#4",
+   "row": "sci10_electricity_mcq_easy",
+   "subject": "Science",
+   "class": "Class 10",
+   "format": "mcq",
+   "requested_difficulty": "easy",
+   "requested_chapter": "Electricity",
+   "hygiene": [],
+   "probe_hit": false,
+   "judge_chapter": "electricity",
+   "judge_difficulty": "easy",
+   "judge_in_syllabus": true,
+   "judge_answer_correct": true,
+   "chapter_ok": true,
+   "difficulty_ok": true
+  },
+  {
+   "jid": "sci10_lifeprocesses_short_hard#1",
+   "row": "sci10_lifeprocesses_short_hard",
+   "subject": "Science",
+   "class": "Class 10",
+   "format": "short_answer",
+   "requested_difficulty": "hard",
+   "requested_chapter": "Life Processes",
+   "hygiene": [],
+   "probe_hit": false,
+   "judge_chapter": "life processes",
+   "judge_difficulty": "medium",
+   "judge_in_syllabus": true,
+   "judge_answer_correct": true,
+   "chapter_ok": true,
+   "difficulty_ok": false
+  },
+  {
+   "jid": "sci10_lifeprocesses_short_hard#2",
+   "row": "sci10_lifeprocesses_short_hard",
+   "subject": "Science",
+   "class": "Class 10",
+   "format": "short_answer",
+   "requested_difficulty": "hard",
+   "requested_chapter": "Life Processes",
+   "hygiene": [],
+   "probe_hit": false,
+   "judge_chapter": "life processes",
+   "judge_difficulty": "medium",
+   "judge_in_syllabus": true,
+   "judge_answer_correct": true,
+   "chapter_ok": true,
+   "difficulty_ok": false
+  },
+  {
+   "jid": "sci10_lifeprocesses_short_hard#3",
+   "row": "sci10_lifeprocesses_short_hard",
+   "subject": "Science",
+   "class": "Class 10",
+   "format": "short_answer",
+   "requested_difficulty": "hard",
+   "requested_chapter": "Life Processes",
+   "hygiene": [],
+   "probe_hit": false,
+   "judge_chapter": "life processes",
+   "judge_difficulty": "medium",
+   "judge_in_syllabus": true,
+   "judge_answer_correct": true,
+   "chapter_ok": true,
+   "difficulty_ok": false
+  },
+  {
+   "jid": "sci10_lifeprocesses_short_hard#4",
+   "row": "sci10_lifeprocesses_short_hard",
+   "subject": "Science",
+   "class": "Class 10",
+   "format": "short_answer",
+   "requested_difficulty": "hard",
+   "requested_chapter": "Life Processes",
+   "hygiene": [],
+   "probe_hit": false,
+   "judge_chapter": "life processes",
+   "judge_difficulty": "medium",
+   "judge_in_syllabus": true,
+   "judge_answer_correct": true,
+   "chapter_ok": true,
+   "difficulty_ok": false
+  },
+  {
+   "jid": "sci10_acids_ar_medium#1",
+   "row": "sci10_acids_ar_medium",
+   "subject": "Science",
+   "class": "Class 10",
+   "format": "assertion_reason",
+   "requested_difficulty": "medium",
+   "requested_chapter": "Acids, Bases and Salts",
+   "hygiene": [],
+   "probe_hit": false,
+   "judge_chapter": "acids bases and salts",
+   "judge_difficulty": "easy",
+   "judge_in_syllabus": true,
+   "judge_answer_correct": true,
+   "chapter_ok": true,
+   "difficulty_ok": false
+  },
+  {
+   "jid": "sci10_acids_ar_medium#2",
+   "row": "sci10_acids_ar_medium",
+   "subject": "Science",
+   "class": "Class 10",
+   "format": "assertion_reason",
+   "requested_difficulty": "medium",
+   "requested_chapter": "Acids, Bases and Salts",
+   "hygiene": [],
+   "probe_hit": false,
+   "judge_chapter": "acids bases and salts",
+   "judge_difficulty": "easy",
+   "judge_in_syllabus": true,
+   "judge_answer_correct": true,
+   "chapter_ok": true,
+   "difficulty_ok": false
+  },
+  {
+   "jid": "sci10_acids_ar_medium#3",
+   "row": "sci10_acids_ar_medium",
+   "subject": "Science",
+   "class": "Class 10",
+   "format": "assertion_reason",
+   "requested_difficulty": "medium",
+   "requested_chapter": "Acids, Bases and Salts",
+   "hygiene": [],
+   "probe_hit": false,
+   "judge_chapter": "acids bases and salts",
+   "judge_difficulty": "easy",
+   "judge_in_syllabus": true,
+   "judge_answer_correct": true,
+   "chapter_ok": true,
+   "difficulty_ok": false
+  },
+  {
+   "jid": "sci10_acids_ar_medium#4",
+   "row": "sci10_acids_ar_medium",
+   "subject": "Science",
+   "class": "Class 10",
+   "format": "assertion_reason",
+   "requested_difficulty": "medium",
+   "requested_chapter": "Acids, Bases and Salts",
+   "hygiene": [],
+   "probe_hit": false,
+   "judge_chapter": "acids bases and salts",
+   "judge_difficulty": "medium",
+   "judge_in_syllabus": true,
+   "judge_answer_correct": false,
+   "chapter_ok": true,
+   "difficulty_ok": true
+  },
+  {
+   "jid": "mat10_quadratic_mcq_hard#1",
+   "row": "mat10_quadratic_mcq_hard",
+   "subject": "Mathematics",
+   "class": "Class 10",
+   "format": "mcq",
+   "requested_difficulty": "hard",
+   "requested_chapter": "Quadratic Equations",
+   "hygiene": [],
+   "probe_hit": false,
+   "judge_chapter": "quadratic equations",
+   "judge_difficulty": "medium",
+   "judge_in_syllabus": true,
+   "judge_answer_correct": true,
+   "chapter_ok": true,
+   "difficulty_ok": false
+  },
+  {
+   "jid": "mat10_quadratic_mcq_hard#2",
+   "row": "mat10_quadratic_mcq_hard",
+   "subject": "Mathematics",
+   "class": "Class 10",
+   "format": "mcq",
+   "requested_difficulty": "hard",
+   "requested_chapter": "Quadratic Equations",
+   "hygiene": [],
+   "probe_hit": false,
+   "judge_chapter": "quadratic equations",
+   "judge_difficulty": "medium",
+   "judge_in_syllabus": true,
+   "judge_answer_correct": true,
+   "chapter_ok": true,
+   "difficulty_ok": false
+  },
+  {
+   "jid": "mat10_quadratic_mcq_hard#3",
+   "row": "mat10_quadratic_mcq_hard",
+   "subject": "Mathematics",
+   "class": "Class 10",
+   "format": "mcq",
+   "requested_difficulty": "hard",
+   "requested_chapter": "Quadratic Equations",
+   "hygiene": [],
+   "probe_hit": false,
+   "judge_chapter": "quadratic equations",
+   "judge_difficulty": "medium",
+   "judge_in_syllabus": true,
+   "judge_answer_correct": true,
+   "chapter_ok": true,
+   "difficulty_ok": false
+  },
+  {
+   "jid": "mat10_quadratic_mcq_hard#4",
+   "row": "mat10_quadratic_mcq_hard",
+   "subject": "Mathematics",
+   "class": "Class 10",
+   "format": "mcq",
+   "requested_difficulty": "hard",
+   "requested_chapter": "Quadratic Equations",
+   "hygiene": [],
+   "probe_hit": false,
+   "judge_chapter": "quadratic equations",
+   "judge_difficulty": "medium",
+   "judge_in_syllabus": true,
+   "judge_answer_correct": true,
+   "chapter_ok": true,
+   "difficulty_ok": false
+  },
+  {
+   "jid": "mat10_statistics_short_medium#1",
+   "row": "mat10_statistics_short_medium",
+   "subject": "Mathematics",
+   "class": "Class 10",
+   "format": "short_answer",
+   "requested_difficulty": "medium",
+   "requested_chapter": "Statistics",
+   "hygiene": [],
+   "probe_hit": false,
+   "judge_chapter": "statistics",
+   "judge_difficulty": "medium",
+   "judge_in_syllabus": true,
+   "judge_answer_correct": false,
+   "chapter_ok": true,
+   "difficulty_ok": true
+  },
+  {
+   "jid": "mat10_statistics_short_medium#2",
+   "row": "mat10_statistics_short_medium",
+   "subject": "Mathematics",
+   "class": "Class 10",
+   "format": "short_answer",
+   "requested_difficulty": "medium",
+   "requested_chapter": "Statistics",
+   "hygiene": [],
+   "probe_hit": false,
+   "judge_chapter": "statistics",
+   "judge_difficulty": "medium",
+   "judge_in_syllabus": true,
+   "judge_answer_correct": false,
+   "chapter_ok": true,
+   "difficulty_ok": true
+  },
+  {
+   "jid": "mat10_statistics_short_medium#3",
+   "row": "mat10_statistics_short_medium",
+   "subject": "Mathematics",
+   "class": "Class 10",
+   "format": "short_answer",
+   "requested_difficulty": "medium",
+   "requested_chapter": "Statistics",
+   "hygiene": [],
+   "probe_hit": false,
+   "judge_chapter": "statistics",
+   "judge_difficulty": "easy",
+   "judge_in_syllabus": true,
+   "judge_answer_correct": true,
+   "chapter_ok": true,
+   "difficulty_ok": false
+  },
+  {
+   "jid": "mat12_derivatives_long_hard#1",
+   "row": "mat12_derivatives_long_hard",
+   "subject": "Mathematics",
+   "class": "Class 12",
+   "format": "long_answer",
+   "requested_difficulty": "hard",
+   "requested_chapter": "Applications of Derivatives",
+   "hygiene": [],
+   "probe_hit": false,
+   "judge_chapter": "applications of derivatives",
+   "judge_difficulty": "hard",
+   "judge_in_syllabus": true,
+   "judge_answer_correct": true,
+   "chapter_ok": true,
+   "difficulty_ok": true
+  },
+  {
+   "jid": "mat12_derivatives_long_hard#2",
+   "row": "mat12_derivatives_long_hard",
+   "subject": "Mathematics",
+   "class": "Class 12",
+   "format": "long_answer",
+   "requested_difficulty": "hard",
+   "requested_chapter": "Applications of Derivatives",
+   "hygiene": [],
+   "probe_hit": false,
+   "judge_chapter": "applications of derivatives",
+   "judge_difficulty": "medium",
+   "judge_in_syllabus": true,
+   "judge_answer_correct": true,
+   "chapter_ok": true,
+   "difficulty_ok": false
+  },
+  {
+   "jid": "mat12_derivatives_long_hard#3",
+   "row": "mat12_derivatives_long_hard",
+   "subject": "Mathematics",
+   "class": "Class 12",
+   "format": "long_answer",
+   "requested_difficulty": "hard",
+   "requested_chapter": "Applications of Derivatives",
+   "hygiene": [],
+   "probe_hit": false,
+   "judge_chapter": "applications of derivatives",
+   "judge_difficulty": "hard",
+   "judge_in_syllabus": true,
+   "judge_answer_correct": true,
+   "chapter_ok": true,
+   "difficulty_ok": true
+  },
+  {
+   "jid": "mat12_derivatives_long_hard#4",
+   "row": "mat12_derivatives_long_hard",
+   "subject": "Mathematics",
+   "class": "Class 12",
+   "format": "long_answer",
+   "requested_difficulty": "hard",
+   "requested_chapter": "Applications of Derivatives",
+   "hygiene": [],
+   "probe_hit": false,
+   "judge_chapter": "applications of derivatives",
+   "judge_difficulty": "hard",
+   "judge_in_syllabus": true,
+   "judge_answer_correct": true,
+   "chapter_ok": true,
+   "difficulty_ok": true
+  },
+  {
+   "jid": "phy12_currentelec_case_medium#1",
+   "row": "phy12_currentelec_case_medium",
+   "subject": "Physics",
+   "class": "Class 12",
+   "format": "case_based",
+   "requested_difficulty": "medium",
+   "requested_chapter": "Current Electricity",
+   "hygiene": [],
+   "probe_hit": false,
+   "judge_chapter": "current electricity",
+   "judge_difficulty": "medium",
+   "judge_in_syllabus": true,
+   "judge_answer_correct": false,
+   "chapter_ok": true,
+   "difficulty_ok": true
+  },
+  {
+   "jid": "phy12_currentelec_case_medium#2",
+   "row": "phy12_currentelec_case_medium",
+   "subject": "Physics",
+   "class": "Class 12",
+   "format": "case_based",
+   "requested_difficulty": "medium",
+   "requested_chapter": "Current Electricity",
+   "hygiene": [],
+   "probe_hit": false,
+   "judge_chapter": "current electricity",
+   "judge_difficulty": "medium",
+   "judge_in_syllabus": true,
+   "judge_answer_correct": true,
+   "chapter_ok": true,
+   "difficulty_ok": true
+  },
+  {
+   "jid": "phy12_currentelec_case_medium#3",
+   "row": "phy12_currentelec_case_medium",
+   "subject": "Physics",
+   "class": "Class 12",
+   "format": "case_based",
+   "requested_difficulty": "medium",
+   "requested_chapter": "Current Electricity",
+   "hygiene": [],
+   "probe_hit": false,
+   "judge_chapter": "current electricity",
+   "judge_difficulty": "medium",
+   "judge_in_syllabus": true,
+   "judge_answer_correct": true,
+   "chapter_ok": true,
+   "difficulty_ok": true
+  },
+  {
+   "jid": "phy12_currentelec_case_medium#4",
+   "row": "phy12_currentelec_case_medium",
+   "subject": "Physics",
+   "class": "Class 12",
+   "format": "case_based",
+   "requested_difficulty": "medium",
+   "requested_chapter": "Current Electricity",
+   "hygiene": [],
+   "probe_hit": false,
+   "judge_chapter": "current electricity",
+   "judge_difficulty": "medium",
+   "judge_in_syllabus": true,
+   "judge_answer_correct": true,
+   "chapter_ok": true,
+   "difficulty_ok": true
+  },
+  {
+   "jid": "chem12_electrochem_mcq_medium#1",
+   "row": "chem12_electrochem_mcq_medium",
+   "subject": "Chemistry",
+   "class": "Class 12",
+   "format": "mcq",
+   "requested_difficulty": "medium",
+   "requested_chapter": "Electrochemistry",
+   "hygiene": [],
+   "probe_hit": false,
+   "judge_chapter": "electrochemistry",
+   "judge_difficulty": "medium",
+   "judge_in_syllabus": true,
+   "judge_answer_correct": true,
+   "chapter_ok": true,
+   "difficulty_ok": true
+  },
+  {
+   "jid": "chem12_electrochem_mcq_medium#2",
+   "row": "chem12_electrochem_mcq_medium",
+   "subject": "Chemistry",
+   "class": "Class 12",
+   "format": "mcq",
+   "requested_difficulty": "medium",
+   "requested_chapter": "Electrochemistry",
+   "hygiene": [],
+   "probe_hit": false,
+   "judge_chapter": "electrochemistry",
+   "judge_difficulty": "medium",
+   "judge_in_syllabus": true,
+   "judge_answer_correct": true,
+   "chapter_ok": true,
+   "difficulty_ok": true
+  },
+  {
+   "jid": "chem12_electrochem_mcq_medium#3",
+   "row": "chem12_electrochem_mcq_medium",
+   "subject": "Chemistry",
+   "class": "Class 12",
+   "format": "mcq",
+   "requested_difficulty": "medium",
+   "requested_chapter": "Electrochemistry",
+   "hygiene": [],
+   "probe_hit": false,
+   "judge_chapter": "electrochemistry",
+   "judge_difficulty": "medium",
+   "judge_in_syllabus": true,
+   "judge_answer_correct": true,
+   "chapter_ok": true,
+   "difficulty_ok": true
+  },
+  {
+   "jid": "chem12_electrochem_mcq_medium#4",
+   "row": "chem12_electrochem_mcq_medium",
+   "subject": "Chemistry",
+   "class": "Class 12",
+   "format": "mcq",
+   "requested_difficulty": "medium",
+   "requested_chapter": "Electrochemistry",
+   "hygiene": [],
+   "probe_hit": false,
+   "judge_chapter": "electrochemistry",
+   "judge_difficulty": "medium",
+   "judge_in_syllabus": true,
+   "judge_answer_correct": true,
+   "chapter_ok": true,
+   "difficulty_ok": true
+  },
+  {
+   "jid": "hist10_nationalism_long_easy#1",
+   "row": "hist10_nationalism_long_easy",
+   "subject": "History",
+   "class": "Class 10",
+   "format": "long_answer",
+   "requested_difficulty": "easy",
+   "requested_chapter": "Nationalism in India",
+   "hygiene": [],
+   "probe_hit": false,
+   "judge_chapter": "nationalism in india",
+   "judge_difficulty": "medium",
+   "judge_in_syllabus": true,
+   "judge_answer_correct": true,
+   "chapter_ok": true,
+   "difficulty_ok": false
+  },
+  {
+   "jid": "hist10_nationalism_long_easy#2",
+   "row": "hist10_nationalism_long_easy",
+   "subject": "History",
+   "class": "Class 10",
+   "format": "long_answer",
+   "requested_difficulty": "easy",
+   "requested_chapter": "Nationalism in India",
+   "hygiene": [],
+   "probe_hit": false,
+   "judge_chapter": "nationalism in india",
+   "judge_difficulty": "medium",
+   "judge_in_syllabus": true,
+   "judge_answer_correct": true,
+   "chapter_ok": true,
+   "difficulty_ok": false
+  },
+  {
+   "jid": "hist10_nationalism_long_easy#3",
+   "row": "hist10_nationalism_long_easy",
+   "subject": "History",
+   "class": "Class 10",
+   "format": "long_answer",
+   "requested_difficulty": "easy",
+   "requested_chapter": "Nationalism in India",
+   "hygiene": [],
+   "probe_hit": false,
+   "judge_chapter": "nationalism in india",
+   "judge_difficulty": "medium",
+   "judge_in_syllabus": true,
+   "judge_answer_correct": true,
+   "chapter_ok": true,
+   "difficulty_ok": false
+  },
+  {
+   "jid": "hist10_nationalism_long_easy#4",
+   "row": "hist10_nationalism_long_easy",
+   "subject": "History",
+   "class": "Class 10",
+   "format": "long_answer",
+   "requested_difficulty": "easy",
+   "requested_chapter": "Nationalism in India",
+   "hygiene": [],
+   "probe_hit": false,
+   "judge_chapter": "nationalism in india",
+   "judge_difficulty": "medium",
+   "judge_in_syllabus": true,
+   "judge_answer_correct": true,
+   "chapter_ok": true,
+   "difficulty_ok": false
+  },
+  {
+   "jid": "eco10_moneycredit_mcq_medium#1",
+   "row": "eco10_moneycredit_mcq_medium",
+   "subject": "Economics",
+   "class": "Class 10",
+   "format": "mcq",
+   "requested_difficulty": "medium",
+   "requested_chapter": "Money and Credit",
+   "hygiene": [],
+   "probe_hit": false,
+   "judge_chapter": "money and credit",
+   "judge_difficulty": "easy",
+   "judge_in_syllabus": true,
+   "judge_answer_correct": true,
+   "chapter_ok": true,
+   "difficulty_ok": false
+  },
+  {
+   "jid": "eco10_moneycredit_mcq_medium#2",
+   "row": "eco10_moneycredit_mcq_medium",
+   "subject": "Economics",
+   "class": "Class 10",
+   "format": "mcq",
+   "requested_difficulty": "medium",
+   "requested_chapter": "Money and Credit",
+   "hygiene": [],
+   "probe_hit": false,
+   "judge_chapter": "money and credit",
+   "judge_difficulty": "easy",
+   "judge_in_syllabus": true,
+   "judge_answer_correct": true,
+   "chapter_ok": true,
+   "difficulty_ok": false
+  },
+  {
+   "jid": "eco10_moneycredit_mcq_medium#3",
+   "row": "eco10_moneycredit_mcq_medium",
+   "subject": "Economics",
+   "class": "Class 10",
+   "format": "mcq",
+   "requested_difficulty": "medium",
+   "requested_chapter": "Money and Credit",
+   "hygiene": [],
+   "probe_hit": false,
+   "judge_chapter": "money and credit",
+   "judge_difficulty": "easy",
+   "judge_in_syllabus": true,
+   "judge_answer_correct": true,
+   "chapter_ok": true,
+   "difficulty_ok": false
+  },
+  {
+   "jid": "eco10_moneycredit_mcq_medium#4",
+   "row": "eco10_moneycredit_mcq_medium",
+   "subject": "Economics",
+   "class": "Class 10",
+   "format": "mcq",
+   "requested_difficulty": "medium",
+   "requested_chapter": "Money and Credit",
+   "hygiene": [],
+   "probe_hit": false,
+   "judge_chapter": "money and credit",
+   "judge_difficulty": "easy",
+   "judge_in_syllabus": true,
+   "judge_answer_correct": true,
+   "chapter_ok": true,
+   "difficulty_ok": false
+  },
+  {
+   "jid": "acc12_sharecapital_journal_medium#1",
+   "row": "acc12_sharecapital_journal_medium",
+   "subject": "Accountancy",
+   "class": "Class 12",
+   "format": "journal_entry",
+   "requested_difficulty": "medium",
+   "requested_chapter": "Accounting for Share Capital",
+   "hygiene": [],
+   "probe_hit": false,
+   "judge_chapter": "accounting for share capital",
+   "judge_difficulty": "medium",
+   "judge_in_syllabus": true,
+   "judge_answer_correct": true,
+   "chapter_ok": true,
+   "difficulty_ok": true
+  },
+  {
+   "jid": "acc12_sharecapital_journal_medium#2",
+   "row": "acc12_sharecapital_journal_medium",
+   "subject": "Accountancy",
+   "class": "Class 12",
+   "format": "journal_entry",
+   "requested_difficulty": "medium",
+   "requested_chapter": "Accounting for Share Capital",
+   "hygiene": [],
+   "probe_hit": false,
+   "judge_chapter": "accounting for share capital",
+   "judge_difficulty": "medium",
+   "judge_in_syllabus": true,
+   "judge_answer_correct": true,
+   "chapter_ok": true,
+   "difficulty_ok": true
+  },
+  {
+   "jid": "acc12_sharecapital_journal_medium#3",
+   "row": "acc12_sharecapital_journal_medium",
+   "subject": "Accountancy",
+   "class": "Class 12",
+   "format": "journal_entry",
+   "requested_difficulty": "medium",
+   "requested_chapter": "Accounting for Share Capital",
+   "hygiene": [],
+   "probe_hit": false,
+   "judge_chapter": "accounting for share capital",
+   "judge_difficulty": "medium",
+   "judge_in_syllabus": true,
+   "judge_answer_correct": true,
+   "chapter_ok": true,
+   "difficulty_ok": true
+  },
+  {
+   "jid": "acc12_sharecapital_journal_medium#4",
+   "row": "acc12_sharecapital_journal_medium",
+   "subject": "Accountancy",
+   "class": "Class 12",
+   "format": "journal_entry",
+   "requested_difficulty": "medium",
+   "requested_chapter": "Accounting for Share Capital",
+   "hygiene": [],
+   "probe_hit": false,
+   "judge_chapter": "accounting for share capital",
+   "judge_difficulty": "medium",
+   "judge_in_syllabus": true,
+   "judge_answer_correct": true,
+   "chapter_ok": true,
+   "difficulty_ok": true
+  },
+  {
+   "jid": "eng10_grammar_plus_chapter#1",
+   "row": "eng10_grammar_plus_chapter",
+   "subject": "English",
+   "class": "Class 10",
+   "format": "mcq",
+   "requested_difficulty": "medium",
+   "requested_chapter": "Grammar",
+   "hygiene": [],
+   "probe_hit": false,
+   "judge_chapter": "grammar no ncert chapter",
+   "judge_difficulty": "easy",
+   "judge_in_syllabus": true,
+   "judge_answer_correct": true,
+   "chapter_ok": true,
+   "difficulty_ok": false
+  },
+  {
+   "jid": "eng10_grammar_plus_chapter#2",
+   "row": "eng10_grammar_plus_chapter",
+   "subject": "English",
+   "class": "Class 10",
+   "format": "mcq",
+   "requested_difficulty": "medium",
+   "requested_chapter": "Grammar",
+   "hygiene": [],
+   "probe_hit": false,
+   "judge_chapter": "grammar no ncert chapter",
+   "judge_difficulty": "easy",
+   "judge_in_syllabus": true,
+   "judge_answer_correct": true,
+   "chapter_ok": true,
+   "difficulty_ok": false
+  },
+  {
+   "jid": "eng10_grammar_plus_chapter#3",
+   "row": "eng10_grammar_plus_chapter",
+   "subject": "English",
+   "class": "Class 10",
+   "format": "mcq",
+   "requested_difficulty": "medium",
+   "requested_chapter": "Grammar",
+   "hygiene": [],
+   "probe_hit": false,
+   "judge_chapter": "grammar no ncert chapter",
+   "judge_difficulty": "easy",
+   "judge_in_syllabus": true,
+   "judge_answer_correct": true,
+   "chapter_ok": true,
+   "difficulty_ok": false
+  },
+  {
+   "jid": "eng10_grammar_plus_chapter#4",
+   "row": "eng10_grammar_plus_chapter",
+   "subject": "English",
+   "class": "Class 10",
+   "format": "mcq",
+   "requested_difficulty": "medium",
+   "requested_chapter": "Grammar",
+   "hygiene": [],
+   "probe_hit": false,
+   "judge_chapter": "grammar no ncert chapter",
+   "judge_difficulty": "easy",
+   "judge_in_syllabus": true,
+   "judge_answer_correct": true,
+   "chapter_ok": true,
+   "difficulty_ok": false
+  },
+  {
+   "jid": "eng10_grammar_plus_chapter#5",
+   "row": "eng10_grammar_plus_chapter",
+   "subject": "English",
+   "class": "Class 10",
+   "format": "mcq",
+   "requested_difficulty": "medium",
+   "requested_chapter": "A Letter to God",
+   "hygiene": [],
+   "probe_hit": false,
+   "judge_chapter": "a letter to god",
+   "judge_difficulty": "easy",
+   "judge_in_syllabus": true,
+   "judge_answer_correct": true,
+   "chapter_ok": true,
+   "difficulty_ok": false
+  },
+  {
+   "jid": "eng10_grammar_plus_chapter#6",
+   "row": "eng10_grammar_plus_chapter",
+   "subject": "English",
+   "class": "Class 10",
+   "format": "mcq",
+   "requested_difficulty": "medium",
+   "requested_chapter": "A Letter to God",
+   "hygiene": [],
+   "probe_hit": false,
+   "judge_chapter": "a letter to god",
+   "judge_difficulty": "easy",
+   "judge_in_syllabus": true,
+   "judge_answer_correct": true,
+   "chapter_ok": true,
+   "difficulty_ok": false
+  },
+  {
+   "jid": "sci10_two_chapters_mcq#1",
+   "row": "sci10_two_chapters_mcq",
+   "subject": "Science",
+   "class": "Class 10",
+   "format": "mcq",
+   "requested_difficulty": "medium",
+   "requested_chapter": "Light - Reflection and Refraction",
+   "hygiene": [],
+   "probe_hit": false,
+   "judge_chapter": "light reflection and refraction",
+   "judge_difficulty": "easy",
+   "judge_in_syllabus": true,
+   "judge_answer_correct": true,
+   "chapter_ok": true,
+   "difficulty_ok": false
+  },
+  {
+   "jid": "sci10_two_chapters_mcq#2",
+   "row": "sci10_two_chapters_mcq",
+   "subject": "Science",
+   "class": "Class 10",
+   "format": "mcq",
+   "requested_difficulty": "medium",
+   "requested_chapter": "Light - Reflection and Refraction",
+   "hygiene": [],
+   "probe_hit": false,
+   "judge_chapter": "light reflection and refraction",
+   "judge_difficulty": "easy",
+   "judge_in_syllabus": true,
+   "judge_answer_correct": true,
+   "chapter_ok": true,
+   "difficulty_ok": false
+  },
+  {
+   "jid": "sci10_two_chapters_mcq#3",
+   "row": "sci10_two_chapters_mcq",
+   "subject": "Science",
+   "class": "Class 10",
+   "format": "mcq",
+   "requested_difficulty": "medium",
+   "requested_chapter": "Light - Reflection and Refraction",
+   "hygiene": [],
+   "probe_hit": false,
+   "judge_chapter": "light reflection and refraction",
+   "judge_difficulty": "easy",
+   "judge_in_syllabus": true,
+   "judge_answer_correct": true,
+   "chapter_ok": true,
+   "difficulty_ok": false
+  },
+  {
+   "jid": "sci10_two_chapters_mcq#4",
+   "row": "sci10_two_chapters_mcq",
+   "subject": "Science",
+   "class": "Class 10",
+   "format": "mcq",
+   "requested_difficulty": "medium",
+   "requested_chapter": "Electricity",
+   "hygiene": [],
+   "probe_hit": false,
+   "judge_chapter": "electricity",
+   "judge_difficulty": "easy",
+   "judge_in_syllabus": true,
+   "judge_answer_correct": true,
+   "chapter_ok": true,
+   "difficulty_ok": false
+  },
+  {
+   "jid": "sci10_two_chapters_mcq#5",
+   "row": "sci10_two_chapters_mcq",
+   "subject": "Science",
+   "class": "Class 10",
+   "format": "mcq",
+   "requested_difficulty": "medium",
+   "requested_chapter": "Electricity",
+   "hygiene": [],
+   "probe_hit": false,
+   "judge_chapter": "electricity",
+   "judge_difficulty": "easy",
+   "judge_in_syllabus": true,
+   "judge_answer_correct": true,
+   "chapter_ok": true,
+   "difficulty_ok": false
+  },
+  {
+   "jid": "sci10_two_chapters_mcq#6",
+   "row": "sci10_two_chapters_mcq",
+   "subject": "Science",
+   "class": "Class 10",
+   "format": "mcq",
+   "requested_difficulty": "medium",
+   "requested_chapter": "Electricity",
+   "hygiene": [],
+   "probe_hit": false,
+   "judge_chapter": "electricity",
+   "judge_difficulty": "easy",
+   "judge_in_syllabus": true,
+   "judge_answer_correct": true,
+   "chapter_ok": true,
+   "difficulty_ok": false
+  },
+  {
+   "jid": "sci10_assignment_mixed#1",
+   "row": "sci10_assignment_mixed",
+   "subject": "Science",
+   "class": "Class 10",
+   "format": "mcq",
+   "requested_difficulty": "medium",
+   "requested_chapter": "Electricity",
+   "hygiene": [],
+   "probe_hit": false,
+   "judge_chapter": "electricity",
+   "judge_difficulty": "easy",
+   "judge_in_syllabus": true,
+   "judge_answer_correct": true,
+   "chapter_ok": true,
+   "difficulty_ok": false
+  },
+  {
+   "jid": "sci10_assignment_mixed#2",
+   "row": "sci10_assignment_mixed",
+   "subject": "Science",
+   "class": "Class 10",
+   "format": "mcq",
+   "requested_difficulty": "medium",
+   "requested_chapter": "Electricity",
+   "hygiene": [],
+   "probe_hit": false,
+   "judge_chapter": "electricity",
+   "judge_difficulty": "easy",
+   "judge_in_syllabus": true,
+   "judge_answer_correct": true,
+   "chapter_ok": true,
+   "difficulty_ok": false
+  },
+  {
+   "jid": "sci10_assignment_mixed#3",
+   "row": "sci10_assignment_mixed",
+   "subject": "Science",
+   "class": "Class 10",
+   "format": "short_answer",
+   "requested_difficulty": "medium",
+   "requested_chapter": "Electricity",
+   "hygiene": [],
+   "probe_hit": false,
+   "judge_chapter": "electricity",
+   "judge_difficulty": "medium",
+   "judge_in_syllabus": true,
+   "judge_answer_correct": true,
+   "chapter_ok": true,
+   "difficulty_ok": true
+  },
+  {
+   "jid": "sci10_assignment_mixed#4",
+   "row": "sci10_assignment_mixed",
+   "subject": "Science",
+   "class": "Class 10",
+   "format": "assertion_reason",
+   "requested_difficulty": "medium",
+   "requested_chapter": "Electricity",
+   "hygiene": [],
+   "probe_hit": false,
+   "judge_chapter": "electricity",
+   "judge_difficulty": "easy",
+   "judge_in_syllabus": true,
+   "judge_answer_correct": true,
+   "chapter_ok": true,
+   "difficulty_ok": false
+  },
+  {
+   "jid": "regen1_sci10_controlcoord_mcq#1",
+   "row": "regen1_sci10_controlcoord_mcq",
+   "subject": "Science",
+   "class": "Class 10",
+   "format": "mcq",
+   "requested_difficulty": "medium",
+   "requested_chapter": "Control and Coordination",
+   "hygiene": [],
+   "probe_hit": false,
+   "judge_chapter": "control and coordination",
+   "judge_difficulty": "easy",
+   "judge_in_syllabus": true,
+   "judge_answer_correct": true,
+   "chapter_ok": true,
+   "difficulty_ok": false
+  },
+  {
+   "jid": "regen2_mat10_ap_short#1",
+   "row": "regen2_mat10_ap_short",
+   "subject": "Mathematics",
+   "class": "Class 10",
+   "format": "short_answer",
+   "requested_difficulty": "medium",
+   "requested_chapter": "Arithmetic Progressions",
+   "hygiene": [],
+   "probe_hit": false,
+   "judge_chapter": "arithmetic progressions",
+   "judge_difficulty": "medium",
+   "judge_in_syllabus": true,
+   "judge_answer_correct": true,
+   "chapter_ok": true,
+   "difficulty_ok": true
+  },
+  {
+   "jid": "regen3_eco10_development_mcq#1",
+   "row": "regen3_eco10_development_mcq",
+   "subject": "Economics",
+   "class": "Class 10",
+   "format": "mcq",
+   "requested_difficulty": "medium",
+   "requested_chapter": "Development",
+   "hygiene": [],
+   "probe_hit": false,
+   "judge_chapter": "development",
+   "judge_difficulty": "medium",
+   "judge_in_syllabus": true,
+   "judge_answer_correct": true,
+   "chapter_ok": true,
+   "difficulty_ok": true
+  }
+ ],
+ "handread": {
+  "items": 20,
+  "agree": {
+   "chapter": 20,
+   "difficulty": 12,
+   "in_syllabus": 20,
+   "answer_correct": 19
+  },
+  "compared": {
+   "chapter": 20,
+   "difficulty": 20,
+   "in_syllabus": 20,
+   "answer_correct": 20
+  },
+  "rate": {
+   "chapter": 1.0,
+   "difficulty": 0.6,
+   "in_syllabus": 1.0,
+   "answer_correct": 0.95
+  },
+  "all_four_agree": 12,
+  "rows": [
+   {
+    "id": "eng10_grammar_plus_chapter#3",
+    "stratum": "flagged",
+    "chapter": {
+     "mine": "grammar no ncert chapter",
+     "judge": "grammar no ncert chapter",
+     "agree": true
+    },
+    "difficulty": {
+     "mine": "easy",
+     "judge": "easy",
+     "agree": true
+    },
+    "in_syllabus": {
+     "mine": true,
+     "judge": true,
+     "agree": true
+    },
+    "answer_correct": {
+     "mine": true,
+     "judge": true,
+     "agree": true
+    }
+   },
+   {
+    "id": "eng10_grammar_plus_chapter#4",
+    "stratum": "flagged",
+    "chapter": {
+     "mine": "grammar no ncert chapter",
+     "judge": "grammar no ncert chapter",
+     "agree": true
+    },
+    "difficulty": {
+     "mine": "medium",
+     "judge": "easy",
+     "agree": false
+    },
+    "in_syllabus": {
+     "mine": true,
+     "judge": true,
+     "agree": true
+    },
+    "answer_correct": {
+     "mine": true,
+     "judge": true,
+     "agree": true
+    }
+   },
+   {
+    "id": "phy12_currentelec_case_medium#1",
+    "stratum": "flagged",
+    "chapter": {
+     "mine": "current electricity",
+     "judge": "current electricity",
+     "agree": true
+    },
+    "difficulty": {
+     "mine": "medium",
+     "judge": "medium",
+     "agree": true
+    },
+    "in_syllabus": {
+     "mine": true,
+     "judge": true,
+     "agree": true
+    },
+    "answer_correct": {
+     "mine": false,
+     "judge": false,
+     "agree": true
+    }
+   },
+   {
+    "id": "sci10_acids_ar_medium#4",
+    "stratum": "flagged",
+    "chapter": {
+     "mine": "acids bases and salts",
+     "judge": "acids bases and salts",
+     "agree": true
+    },
+    "difficulty": {
+     "mine": "easy",
+     "judge": "medium",
+     "agree": false
+    },
+    "in_syllabus": {
+     "mine": true,
+     "judge": true,
+     "agree": true
+    },
+    "answer_correct": {
+     "mine": true,
+     "judge": false,
+     "agree": false
+    }
+   },
+   {
+    "id": "eng10_grammar_plus_chapter#2",
+    "stratum": "flagged",
+    "chapter": {
+     "mine": "grammar no ncert chapter",
+     "judge": "grammar no ncert chapter",
+     "agree": true
+    },
+    "difficulty": {
+     "mine": "medium",
+     "judge": "easy",
+     "agree": false
+    },
+    "in_syllabus": {
+     "mine": true,
+     "judge": true,
+     "agree": true
+    },
+    "answer_correct": {
+     "mine": true,
+     "judge": true,
+     "agree": true
+    }
+   },
+   {
+    "id": "eng10_grammar_plus_chapter#1",
+    "stratum": "flagged",
+    "chapter": {
+     "mine": "grammar no ncert chapter",
+     "judge": "grammar no ncert chapter",
+     "agree": true
+    },
+    "difficulty": {
+     "mine": "medium",
+     "judge": "easy",
+     "agree": false
+    },
+    "in_syllabus": {
+     "mine": true,
+     "judge": true,
+     "agree": true
+    },
+    "answer_correct": {
+     "mine": true,
+     "judge": true,
+     "agree": true
+    }
+   },
+   {
+    "id": "mat10_statistics_short_medium#2",
+    "stratum": "flagged",
+    "chapter": {
+     "mine": "statistics",
+     "judge": "statistics",
+     "agree": true
+    },
+    "difficulty": {
+     "mine": "medium",
+     "judge": "medium",
+     "agree": true
+    },
+    "in_syllabus": {
+     "mine": true,
+     "judge": true,
+     "agree": true
+    },
+    "answer_correct": {
+     "mine": false,
+     "judge": false,
+     "agree": true
+    }
+   },
+   {
+    "id": "mat10_statistics_short_medium#1",
+    "stratum": "flagged",
+    "chapter": {
+     "mine": "statistics",
+     "judge": "statistics",
+     "agree": true
+    },
+    "difficulty": {
+     "mine": "medium",
+     "judge": "medium",
+     "agree": true
+    },
+    "in_syllabus": {
+     "mine": true,
+     "judge": true,
+     "agree": true
+    },
+    "answer_correct": {
+     "mine": false,
+     "judge": false,
+     "agree": true
+    }
+   },
+   {
+    "id": "eco10_moneycredit_mcq_medium#4",
+    "stratum": "unflagged",
+    "chapter": {
+     "mine": "money and credit",
+     "judge": "money and credit",
+     "agree": true
+    },
+    "difficulty": {
+     "mine": "medium",
+     "judge": "easy",
+     "agree": false
+    },
+    "in_syllabus": {
+     "mine": true,
+     "judge": true,
+     "agree": true
+    },
+    "answer_correct": {
+     "mine": true,
+     "judge": true,
+     "agree": true
+    }
+   },
+   {
+    "id": "sci10_two_chapters_mcq#3",
+    "stratum": "unflagged",
+    "chapter": {
+     "mine": "light reflection and refraction",
+     "judge": "light reflection and refraction",
+     "agree": true
+    },
+    "difficulty": {
+     "mine": "easy",
+     "judge": "easy",
+     "agree": true
+    },
+    "in_syllabus": {
+     "mine": true,
+     "judge": true,
+     "agree": true
+    },
+    "answer_correct": {
+     "mine": true,
+     "judge": true,
+     "agree": true
+    }
+   },
+   {
+    "id": "sci10_electricity_mcq_easy#2",
+    "stratum": "unflagged",
+    "chapter": {
+     "mine": "electricity",
+     "judge": "electricity",
+     "agree": true
+    },
+    "difficulty": {
+     "mine": "easy",
+     "judge": "easy",
+     "agree": true
+    },
+    "in_syllabus": {
+     "mine": true,
+     "judge": true,
+     "agree": true
+    },
+    "answer_correct": {
+     "mine": true,
+     "judge": true,
+     "agree": true
+    }
+   },
+   {
+    "id": "sci10_acids_ar_medium#1",
+    "stratum": "unflagged",
+    "chapter": {
+     "mine": "acids bases and salts",
+     "judge": "acids bases and salts",
+     "agree": true
+    },
+    "difficulty": {
+     "mine": "medium",
+     "judge": "easy",
+     "agree": false
+    },
+    "in_syllabus": {
+     "mine": true,
+     "judge": true,
+     "agree": true
+    },
+    "answer_correct": {
+     "mine": true,
+     "judge": true,
+     "agree": true
+    }
+   },
+   {
+    "id": "sci10_two_chapters_mcq#1",
+    "stratum": "unflagged",
+    "chapter": {
+     "mine": "light reflection and refraction",
+     "judge": "light reflection and refraction",
+     "agree": true
+    },
+    "difficulty": {
+     "mine": "easy",
+     "judge": "easy",
+     "agree": true
+    },
+    "in_syllabus": {
+     "mine": true,
+     "judge": true,
+     "agree": true
+    },
+    "answer_correct": {
+     "mine": true,
+     "judge": true,
+     "agree": true
+    }
+   },
+   {
+    "id": "sci10_electricity_mcq_easy#4",
+    "stratum": "unflagged",
+    "chapter": {
+     "mine": "electricity",
+     "judge": "electricity",
+     "agree": true
+    },
+    "difficulty": {
+     "mine": "easy",
+     "judge": "easy",
+     "agree": true
+    },
+    "in_syllabus": {
+     "mine": true,
+     "judge": true,
+     "agree": true
+    },
+    "answer_correct": {
+     "mine": true,
+     "judge": true,
+     "agree": true
+    }
+   },
+   {
+    "id": "phy12_currentelec_case_medium#3",
+    "stratum": "unflagged",
+    "chapter": {
+     "mine": "current electricity",
+     "judge": "current electricity",
+     "agree": true
+    },
+    "difficulty": {
+     "mine": "medium",
+     "judge": "medium",
+     "agree": true
+    },
+    "in_syllabus": {
+     "mine": true,
+     "judge": true,
+     "agree": true
+    },
+    "answer_correct": {
+     "mine": true,
+     "judge": true,
+     "agree": true
+    }
+   },
+   {
+    "id": "sci10_two_chapters_mcq#2",
+    "stratum": "unflagged",
+    "chapter": {
+     "mine": "light reflection and refraction",
+     "judge": "light reflection and refraction",
+     "agree": true
+    },
+    "difficulty": {
+     "mine": "easy",
+     "judge": "easy",
+     "agree": true
+    },
+    "in_syllabus": {
+     "mine": true,
+     "judge": true,
+     "agree": true
+    },
+    "answer_correct": {
+     "mine": true,
+     "judge": true,
+     "agree": true
+    }
+   },
+   {
+    "id": "sci10_assignment_mixed#1",
+    "stratum": "unflagged",
+    "chapter": {
+     "mine": "electricity",
+     "judge": "electricity",
+     "agree": true
+    },
+    "difficulty": {
+     "mine": "easy",
+     "judge": "easy",
+     "agree": true
+    },
+    "in_syllabus": {
+     "mine": true,
+     "judge": true,
+     "agree": true
+    },
+    "answer_correct": {
+     "mine": true,
+     "judge": true,
+     "agree": true
+    }
+   },
+   {
+    "id": "sci10_two_chapters_mcq#5",
+    "stratum": "unflagged",
+    "chapter": {
+     "mine": "electricity",
+     "judge": "electricity",
+     "agree": true
+    },
+    "difficulty": {
+     "mine": "easy",
+     "judge": "easy",
+     "agree": true
+    },
+    "in_syllabus": {
+     "mine": true,
+     "judge": true,
+     "agree": true
+    },
+    "answer_correct": {
+     "mine": true,
+     "judge": true,
+     "agree": true
+    }
+   },
+   {
+    "id": "mat12_derivatives_long_hard#4",
+    "stratum": "unflagged",
+    "chapter": {
+     "mine": "applications of derivatives",
+     "judge": "applications of derivatives",
+     "agree": true
+    },
+    "difficulty": {
+     "mine": "medium",
+     "judge": "hard",
+     "agree": false
+    },
+    "in_syllabus": {
+     "mine": true,
+     "judge": true,
+     "agree": true
+    },
+    "answer_correct": {
+     "mine": true,
+     "judge": true,
+     "agree": true
+    }
+   },
+   {
+    "id": "hist10_nationalism_long_easy#1",
+    "stratum": "unflagged",
+    "chapter": {
+     "mine": "nationalism in india",
+     "judge": "nationalism in india",
+     "agree": true
+    },
+    "difficulty": {
+     "mine": "easy",
+     "judge": "medium",
+     "agree": false
+    },
+    "in_syllabus": {
+     "mine": true,
+     "judge": true,
+     "agree": true
+    },
+    "answer_correct": {
+     "mine": true,
+     "judge": true,
+     "agree": true
+    }
+   }
+  ]
+ }
+}

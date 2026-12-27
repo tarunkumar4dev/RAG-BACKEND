@@ -12,7 +12,7 @@ import os
 import random
 import re
 import threading
-from collections import deque
+from collections import OrderedDict, deque
 from concurrent.futures import ThreadPoolExecutor, TimeoutError as FutureTimeout
 import time
 import uuid
@@ -23,10 +23,11 @@ from zoneinfo import ZoneInfo
 import psycopg
 from pydantic import ValidationError
 
-from . import config, routing
+from . import config, paper_intent, paper_messages, routing
 from .approval import create_approval
 from .llm import LLMAborted, LLMProvider
 from .schemas import AgentEventAdapter, SessionCtx, now_ist
+from .tools import chapter_ref
 from .tools import paper as P
 from .tools import real_paper as RP
 from .mode import READ_ONLY_MESSAGE
@@ -112,7 +113,9 @@ def _base_prompt(ctx: SessionCtx) -> str:
         "not_configured, backend_error or busy, that is a server problem: never ask for a different chapter name and "
         "do not retry more than once in the same turn. "
         "finalize_test/assign_to_section only create an approval request; never claim the action is done. "
-        "Never say 'all verified': report objective vs rubric separately."
+        "Never say 'all verified': report objective vs rubric separately. "
+        "A paper is generated only after the teacher taps Confirm on the blueprint on screen, so never say or imply "
+        "that a paper is being made before that."
     )
 
 
@@ -224,6 +227,50 @@ def clarify_chips(matches: list[dict]) -> list[dict]:
 
 def _days(res: dict) -> int:
     return (date.fromisoformat(res["date_to"]) - date.fromisoformat(res["date_from"])).days + 1
+
+
+CONFIRM_USER_TEXT = "Blueprint theek hai, paper banao"   # what the teacher's Confirm tap is stored as (user message)
+_DRAFT_LOCKS: "OrderedDict[str, threading.Lock]" = OrderedDict()   # one generation per draft at a time (this process)
+_DRAFT_LOCKS_GUARD = threading.Lock()
+CLAIM_POLL_S = 0.05            # a request that lost the generation claim looks at the winner's claim this often
+CLAIM_LEASE_MARGIN_S = 60.0    # a claim older than the paper tool timeout + this is taken over (its worker died)
+
+
+def _draft_lock(did: str) -> threading.Lock:
+    with _DRAFT_LOCKS_GUARD:
+        lock = _DRAFT_LOCKS.get(did)
+        if lock is None:
+            lock = _DRAFT_LOCKS[did] = threading.Lock()
+            while len(_DRAFT_LOCKS) > 500:
+                _DRAFT_LOCKS.popitem(last=False)
+        return lock
+
+
+class ConfirmError(Exception):
+    """A confirm that cannot start: raised BEFORE the stream opens, so the API answers 404 / 422, not a 200 with an error."""
+
+    def __init__(self, status: int, message: str):
+        super().__init__(message)
+        self.status, self.message = status, message
+
+
+class _DraftRef:
+    """Stands in for DraftArgs when the server (not the model) calls a paper tool."""
+
+    def __init__(self, did: str):
+        self.draft_id = uuid.UUID(did)
+
+
+def _same_name(a: str, b: str) -> bool:
+    k = lambda t: re.sub(r"[^a-z0-9]+", " ", (t or "").lower()).strip()   # noqa: E731
+    return k(a) == k(b)
+
+
+def _msg_view(bp: dict) -> dict:
+    """The blueprint as paper_messages reads it: one chapter label, whole numbers printed without ".0"."""
+    marks = bp.get("total_marks")
+    return {**bp, "chapter": "; ".join(bp.get("chapters") or []) or None,
+            "total_marks": int(marks) if isinstance(marks, (int, float)) and float(marks).is_integer() else marks}
 
 
 class Agent:
@@ -353,14 +400,19 @@ class Agent:
     # -- paper tools (server-side state) ----------------------------------
     def _paper_tool(self, name: str, args: Any, emit) -> dict:
         if name == "blueprint_defaults":
-            bp = P.blueprint_defaults(self.ctx, args)
-            self.blueprint = bp
-            did = str(uuid.uuid4())
-            self.drafts[did] = {"blueprint": bp, "paper": None, "summary": None}
-            self._persist(did)
-            emit(self.ev("blueprint", **{k: bp[k] for k in ("class_grade", "subject", "chapters", "total_marks",
-                                                             "duration_min", "sections")}))
-            return {"status": "ok", "draft_id": did, "sum_ok": bp["sum_ok"], "sections": bp["sections"]}
+            # "Chapter 3" / "teesra" / "light" -> the real chapter name; anything not resolved stays as the model wrote
+            # it (the generator has its own chapter check). A multi-chapter string only counts as one name when the
+            # whole string IS that name ("Acids, Bases and Salts"), never as "chapter 4" of "chapter 4 and 5".
+            ref = chapter_ref.resolve(args.class_grade, args.subject, args.chapter)
+            if ref["status"] != "ok" or (len(RP.split_chapters(args.chapter)) > 1
+                                         and not _same_name(ref["chapter"], args.chapter)):
+                ref = None
+            bp = self._build_blueprint(args, ref)
+            did = self._new_draft(bp, emit, ref["number"] if ref else None)
+            return {"status": "ok", "draft_id": did, "sum_ok": bp["sum_ok"], "sections": bp["sections"],
+                    "needs_confirmation": True,
+                    "hint": "Nothing is generated until the teacher taps Confirm on the blueprint; tell them to review "
+                            "it and confirm."}
         did = str(args.draft_id)
         d = self.drafts.get(did)
         if name == "save_draft" and self.read_only:
@@ -373,16 +425,23 @@ class Agent:
             return {"status": "read_only", "message": READ_ONLY_MESSAGE}
         if d is None:
             return {"status": "not_found"}
+        if name in ("generate_questions", "regenerate_failed") and not d.get("confirmed"):
+            # Hard gate: only Agent.run_confirm (the teacher's tap on Confirm) sets `confirmed`. The model cannot.
+            return {"status": "awaiting_confirmation",
+                    "message": "The teacher has not confirmed the blueprint yet. Do not say a paper is being made."}
         if name == "generate_questions":
             if self.read_only:
                 return self._generate_real(did, d, emit)
-            out = P.build_and_verify(self.p, d["blueprint"],
-                                     on_status=lambda k, p: emit(self.ev("thinking_status", key=k, params=p)))
-            self.tokens[0] += out["usage"][0]
-            self.tokens[1] += out["usage"][1]
-            if out.get("status") == "chapter_not_found":     # no NCERT text for the chapter: nothing generated
-                return {k: out[k] for k in ("status", "requested_chapter", "suggestions", "message")}
-            d.update(paper=out["paper"], summary=out["summary"])
+            if d.get("paper") is None:   # already generated (a repeated confirm): show it again, never regenerate
+                out = P.build_and_verify(self.p, d["blueprint"],
+                                         on_status=lambda k, p: emit(self.ev("thinking_status", key=k, params=p)))
+                self.tokens[0] += out["usage"][0]
+                self.tokens[1] += out["usage"][1]
+                if out.get("status") == "chapter_not_found":     # no NCERT text for the chapter: nothing generated
+                    return {k: out[k] for k in ("status", "requested_chapter", "suggestions", "message")}
+                d.update(paper=out["paper"], summary=out["summary"])
+        elif name == "regenerate_failed" and self.read_only:
+            return self._regenerate_real(did, d, args.question_ids, emit)
         elif name == "verify_paper":
             d["summary"] = verify_paper(d["paper"], P.make_solver(self.p, self.tokens), d["blueprint"]["chapters"])
         elif name == "regenerate_failed":
@@ -430,6 +489,11 @@ class Agent:
         """Live mode: generate the paper through the REAL test generator (quota + persistence + chapter resolution
         all handled by the backend, run as the teacher via the forwarded JWT). On success the paper is already a saved
         draft; we emit a preview and a deep link that opens it in the existing editor."""
+        if d.get("test_id") and d.get("preview"):   # generated already (a repeated confirm): replay, never spend again
+            self._emit_real_paper(did, d, emit)
+            return {"status": "ok", "draft_id": did, "test_id": d["test_id"], "replayed": True,
+                    "total_marks": d["preview"].get("total_marks"), "total_questions": len(d["preview"]["questions"]),
+                    "hint": "Paper is saved as a draft and opened in the editor; tell the teacher it is ready to review."}
         emit(self.ev("thinking_status", key="status.generating", params={"n": None}))
         res = RP.generate(self.auth_token, d["blueprint"], self.session_id, did,
                           custom_instructions=d.get("custom_instructions"))
@@ -441,27 +505,348 @@ class Agent:
             return {k: res[k] for k in res
                     if k in ("status", "message", "suggestions", "used", "limit", "retryable", "hint")}
         test_id = res.get("test_id")
+        bp = d["blueprint"]
         d["test_id"] = test_id
         d["paper"] = {"total_marks": res.get("total_marks"), "questions": res.get("questions") or []}
-        questions = [{"id": q.get("id"), "section": q.get("section"), "qtype": q.get("format"),
-                      "marks": q.get("marks"), "text": q.get("text"), "options": q.get("options") or None,
-                      "answer": q.get("correctAnswer"),
-                      "marking_scheme": [m.get("step", str(m)) if isinstance(m, dict) else str(m)
-                                         for m in (q.get("markingScheme") or [])] or None,
-                      "sub_questions": q.get("subParts") or None, "status": q.get("validationStatus")}
-                     for q in (res.get("questions") or [])]
-        bp = d["blueprint"]
-        emit(self.ev("paper_preview", draft_id=did,
-                     title=res.get("exam_title") or f"Class {bp['class_grade']} {bp['subject']}",
-                     total_marks=res.get("total_marks") or bp["total_marks"],
-                     duration_min=bp.get("duration_min", 90), questions=questions))
-        # Deep link: open the saved draft in the existing test-generator editor (frontend reads the test id param).
-        emit(self.ev("ui_action", action="navigate", route_key="test_generator.ai",
-                     params={"test": test_id, "draft": test_id}, label="Paper kholein"))
+        # The reply is in the backend's own words (format "case_based", validationStatus "needs_review", section None):
+        # it must be translated to PreviewQuestion, never copied, or every real paper failed validation here.
+        d["preview"] = {"title": res.get("exam_title") or f"Class {bp['class_grade']} {bp['subject']}",
+                        "total_marks": res.get("total_marks") or bp["total_marks"],
+                        "duration_min": bp.get("duration_min", 90),
+                        "questions": RP.preview_questions(res.get("questions"), bp)}
+        self._emit_real_paper(did, d, emit)
+        self._persist(did)
         return {"status": "ok", "draft_id": did, "test_id": test_id,
                 "total_marks": res.get("total_marks"), "total_questions": res.get("total_questions"),
                 "usage": res.get("usage"), "warnings": res.get("warnings"),
                 "hint": "Paper is saved as a draft and opened in the editor; tell the teacher it is ready to review."}
+
+    def _emit_real_paper(self, did: str, d: dict, emit) -> None:
+        pv = d["preview"]
+        emit(self.ev("paper_preview", draft_id=did, title=pv["title"], total_marks=pv["total_marks"],
+                     duration_min=pv["duration_min"], questions=pv["questions"], test_id=d.get("test_id")))
+        if d.get("test_id"):  # open the saved test in the editor: route_key + typed params, never a URL
+            emit(self.ev("ui_action", action="navigate", route_key="test_generator.ai",
+                         params={"test_id": str(d["test_id"])}, label="Paper kholein"))
+
+    def _regenerate_real(self, did: str, d: dict, question_ids: list, emit) -> dict:
+        """Live mode: replace the named questions one by one through the real one-question endpoint (no paper quota),
+        then show the updated preview. The saved test is not rewritten here: the editor saves what the teacher keeps."""
+        raw = (d.get("paper") or {}).get("questions") or []
+        if not raw or not d.get("preview"):
+            return {"status": "no_questions_yet", "hint": "call generate_questions first"}
+        bp = d["blueprint"]
+        ids = [q["id"] for q in d["preview"]["questions"]]
+        done: list[str] = []
+        for qid in dict.fromkeys(question_ids):
+            if qid not in ids:
+                continue
+            i = ids.index(qid)
+            res = RP.regenerate_question(self.auth_token, raw[i], bp, d.get("test_id"))
+            if res.get("status") != "ok":
+                if done:
+                    break   # keep what was replaced; the status below tells the teacher
+                return {k: res[k] for k in res if k in ("status", "message", "suggestions", "retryable", "hint")}
+            raw[i] = {**res["raw"], "id": qid}
+            d["preview"]["questions"][i] = {**res["question"], "id": qid}
+            done.append(qid)
+        d["paper"]["questions"] = raw
+        self._persist(did)
+        pv = d["preview"]
+        emit(self.ev("paper_preview", draft_id=did, title=pv["title"], total_marks=pv["total_marks"],
+                     duration_min=pv["duration_min"], questions=pv["questions"], test_id=d.get("test_id")))
+        return {"status": "ok", "draft_id": did, "regenerated": done, "test_id": d.get("test_id")}
+
+    # -- paper blueprint + the confirm step ---------------------------------------------------------------
+    def _build_blueprint(self, a: P.BlueprintArgs, ref: Optional[dict]) -> dict:
+        """blueprint_defaults, with the chapter replaced by the resolved real name (kept whole: a real name may contain
+        "and" or a comma, which split_chapters would cut into several chapters)."""
+        if ref is not None:
+            a = a.model_copy(update={"chapter": ref["chapter"]})
+        bp = P.blueprint_defaults(self.ctx, a)
+        if ref is not None:
+            bp["chapters"] = [ref["chapter"]]
+        return bp
+
+    def _new_draft(self, bp: dict, emit, chapter_number: Optional[int] = None) -> str:
+        """Store a draft that still needs the teacher's Confirm and show its blueprint."""
+        self.blueprint = bp
+        did = str(uuid.uuid4())
+        self.drafts[did] = {"blueprint": bp, "paper": None, "summary": None, "confirmed": False,
+                            "chapter_number": chapter_number}
+        self._persist(did)
+        emit(self.ev("blueprint", **{k: bp[k] for k in ("class_grade", "subject", "chapters", "total_marks",
+                                                         "duration_min", "sections")},
+                     draft_id=did, needs_confirmation=True, question_count=bp.get("question_count"),
+                     difficulty=bp.get("difficulty"), chapter_number=chapter_number))
+        return did
+
+    def _paper_plan(self, message: str) -> Optional[dict]:
+        """A complete paper request (class, subject, chapter, and a count or marks) answered without the model:
+        {"clarify": <chapter_ref result>} when the chapter did not resolve, {"bp", "number"} when it did, None when
+        the request is incomplete / unsupported / the chapter list is unavailable (today's model path)."""
+        try:
+            it = paper_intent.parse_paper_request(message)
+        except Exception:  # noqa: BLE001  the parser must never break a turn
+            return None
+        if not (it.is_paper_request and it.class_grade and it.subject and it.chapter_ref not in (None, "")
+                and (it.question_count or it.total_marks)):
+            return None
+        if it.question_type in ("case_study", "assertion_reason"):   # no single-type paper of those: ask the model
+            return None
+        ref = chapter_ref.resolve(it.class_grade, it.subject, it.chapter_ref)
+        if ref["status"] == "unavailable":
+            return None
+        if ref["status"] != "ok":
+            return {"clarify": ref}
+        try:
+            args = P.BlueprintArgs(class_grade=int(it.class_grade), subject=it.subject, chapter="x",
+                                   question_count=it.question_count, total_marks=it.total_marks,
+                                   difficulty=it.difficulty or "medium", question_type=it.question_type)
+        except (ValidationError, ValueError):
+            return None
+        bp = self._build_blueprint(args, ref)
+        return {"bp": bp, "number": ref["number"]} if bp.get("sum_ok") else None
+
+    def _paper_turn(self, message: str, plan: dict, t0: float) -> Iterator[dict]:
+        """The deterministic turn: show the blueprint (or the chapter chips) and wait. No model call, no tokens."""
+        from .voice.speech import classify
+        out: deque = deque()
+        if "clarify" in plan:
+            ref = plan["clarify"]
+            text = paper_messages.not_found_text(ref.get("suggestions"), self.language)
+            speech = text
+            yield self.ev("clarify", question=text,
+                          chips=[{"label": s, "value": s, "hint": None} for s in (ref.get("suggestions") or [])[:5]])
+        else:
+            bp = plan["bp"]
+            did = self._new_draft(bp, out.append, plan["number"])
+            view = {**_msg_view(bp), "chapter_number": plan["number"]}
+            text = paper_messages.confirm_text(view, self.language)
+            speech = paper_messages.confirm_speech(view, self.language)
+            while out:
+                yield out.popleft()
+            yield self.ev("text_delta", text=text)
+            if self.voice:
+                yield self.ev("ui_action", action="highlight_generate")
+        if self.voice:
+            yield self.ev("speech", text=speech, language=classify(speech))
+            if self.speech_stream is not None:
+                self.speech_stream.ensure(speech)
+                yield from self._audio_flush(deque())
+        self.history = self.history + [{"role": "user", "text": message},
+                                       {"role": "assistant", "text": text, "tool_calls": []}]
+        yield self._final(t0, route="paper_intent")
+
+    def _final(self, t0: float, route: Optional[str] = None) -> dict:
+        return self.ev("final", session_id=self.session_id, cancelled=self.cancelled,
+                       usage={"tokens_in": self.tokens[0], "tokens_out": self.tokens[1],
+                              "cost_usd": round(self.cost, 5), "tool_calls": self.tool_calls,
+                              "latency_s": round(time.time() - t0, 2), "tools_used": self.tools_used,
+                              "route": route or self.route, "cache_read_tokens": self.cache_read,
+                              "retries": self.retries})
+
+    def _draft_from_store(self, did: str) -> Optional[dict]:
+        """The agent runs on several workers (WEB_CONCURRENCY=2) and the live drafts sit in process memory, so the
+        Confirm may land on a worker that never saw the draft. Rebuild it from this owner's stored `blueprint` event of
+        this session (and the stored `paper_preview`, so a repeated confirm still replays instead of generating)."""
+        from .store import Owner, get_store
+        bp_ev = pv_ev = None
+        for m in get_store().all_messages(Owner.of(self.ctx), self.session_id):
+            for e in (m.get("events") or []):
+                if isinstance(e, dict) and e.get("draft_id") == did:
+                    if e.get("type") == "blueprint":
+                        bp_ev = e
+                    elif e.get("type") == "paper_preview":
+                        pv_ev = e
+        if bp_ev is None:
+            return None
+        secs = [dict(s) for s in bp_ev["sections"]]
+        bp = {"status": "ok", "class_grade": bp_ev["class_grade"], "subject": bp_ev["subject"],
+              "chapters": list(bp_ev["chapters"]), "total_marks": float(bp_ev["total_marks"]),
+              "duration_min": bp_ev["duration_min"], "sections": secs,
+              "sum_ok": abs(sum(s["count"] * s["marks_each"] for s in secs) - float(bp_ev["total_marks"])) < 1e-6,
+              "difficulty": bp_ev.get("difficulty") or "medium",
+              "question_count": bp_ev.get("question_count") or sum(s["count"] for s in secs)}
+        d = {"blueprint": bp, "paper": None, "summary": None, "confirmed": False,
+             "chapter_number": bp_ev.get("chapter_number")}
+        if pv_ev is not None and self.read_only and pv_ev.get("test_id"):
+            d.update(confirmed=True, test_id=pv_ev["test_id"], paper={"total_marks": pv_ev["total_marks"], "questions": []},
+                     preview={k: pv_ev[k] for k in ("title", "total_marks", "duration_min", "questions")})
+        return d
+
+    def _reload_draft(self, did: str, claimed_result: Optional[str] = None) -> None:
+        """Take the freshest copy of the draft. `claimed_result` is the finished draft the generating request stored in
+        the claim (the source of truth across workers: it is the JSON of the generated draft); without it, the copy in
+        this worker's memory / the drafts table."""
+        d = None
+        if claimed_result:
+            try:
+                d = json.loads(claimed_result)
+            except ValueError:
+                d = None
+            if isinstance(d, dict):
+                self.drafts[did] = d
+                self._persist(did)          # this worker's cache now holds the generated draft too
+                return
+        if self.mem is not None:
+            d = self.mem.load_drafts(self.session_id).get(did)
+        elif self.conn is not None:
+            row = self.conn.execute("select paper from agent_drafts where id=%s and session_id=%s and user_id=%s",
+                                    (did, self.session_id, str(self.ctx.user_id))).fetchone()
+            d = row["paper"] if row else None
+        if d is not None:
+            self.drafts[did] = d
+
+    def prepare_confirm(self, draft_id, edits=None) -> dict:
+        """Find the draft (memory, database, or rebuilt from the stored blueprint event), apply the teacher's edits and
+        mark it confirmed. Raises ConfirmError(404) for an unknown draft, ConfirmError(422) when the edited sections do
+        not add up to the draft's marks. Safe to call twice; an already generated draft is returned as it is."""
+        did = str(draft_id)
+        d = self.drafts.get(did)
+        if d is None:
+            d = self._draft_from_store(did)
+        if d is None or not isinstance(d.get("blueprint"), dict):
+            raise ConfirmError(404, "not found")
+        if d.get("paper") is not None:   # already generated: a repeated confirm replays it, edits are ignored
+            self.drafts[did] = d
+            return d
+        if edits:
+            secs = [s.model_dump() if hasattr(s, "model_dump") else dict(s) for s in edits]
+            secs = [s for s in secs if s["count"] > 0]
+            total = sum(s["count"] * s["marks_each"] for s in secs)
+            want = float(d["blueprint"]["total_marks"])
+            if abs(total - want) > 1e-6:
+                raise ConfirmError(422, f"The sections add up to {total:g} marks but the paper is {want:g} marks.")
+            d["blueprint"] = {**d["blueprint"], "sections": secs, "sum_ok": True,
+                              "question_count": sum(s["count"] for s in secs)}
+        d["confirmed"] = True
+        # Not persisted here: this copy has no paper, and writing it could overwrite a copy another request just
+        # generated (the old double-generate on a cold worker). _confirm_generate claims the draft first.
+        self.drafts[did] = d
+        return d
+
+    def run_confirm(self, draft_id, edits=None) -> Iterator[dict]:
+        """The teacher tapped Confirm: generate the paper. NO model call decides anything here. Events: session?,
+        thinking_status..., paper_preview (with test_id), ui_action navigate, text/speech "ready", final. A second
+        confirm of the same draft replays the stored paper and does not generate again."""
+        from .voice.speech import classify
+        t0 = time.time()
+        out: deque = deque()
+        did = str(draft_id)
+        if self.session_title is not None:
+            yield self.ev("session", session_id=self.session_id, title=self.session_title)
+        text = None
+        try:
+            self.prepare_confirm(did, edits)
+            ts = time.time()
+            fut = _POOL.submit(self._confirm_generate, did, out.append)
+            res = yield from self._wait(fut, t0, out, deadline=ts + config.tool_timeout_s("paper"))
+            while out:
+                yield out.popleft()
+            if res.get("status") == "ok":
+                text = paper_messages.ready_text(self.language)
+                if self.voice:
+                    speech = paper_messages.ready_speech(self.language)
+                    yield self.ev("text_delta", text=text)
+                    yield self.ev("speech", text=speech, language=classify(speech))
+                    if self.speech_stream is not None:
+                        self.speech_stream.ensure(speech)
+                        yield from self._audio_flush(deque())
+                else:
+                    yield self.ev("text_delta", text=text)
+            else:
+                text = res.get("message") or MSG_PROVIDER_FAILED
+                yield self.ev("text_delta", text=text)
+        except ConfirmError as c:   # only reachable when the caller skipped prepare_confirm
+            yield self.ev("error", code="not_found" if c.status == 404 else "invalid_input", message=c.message,
+                          partial={"tools_used": self.tools_used})
+        except Cancelled:
+            while out:
+                yield out.popleft()
+            self.cancelled = True
+        except Budget as b:
+            while out:
+                yield out.popleft()
+            yield self.ev("error", code="budget_exceeded", message=f"Budget exceeded: {b}",
+                          partial={"tools_used": self.tools_used, "drafts": list(self.drafts)})
+        except DataUnavailable as du:
+            while out:
+                yield out.popleft()
+            yield self.ev("error", code=du.code, retryable=True,
+                          message=MSG_DB_DOWN if du.code == "db_unavailable" else MSG_TOOL_TIMEOUT,
+                          partial={"tools_used": self.tools_used})
+        except Exception as e:  # noqa: BLE001  internal error -> structured error, never a stack trace
+            while out:
+                yield out.popleft()
+            yield self.ev("error", code="internal", message=type(e).__name__, partial={"tools_used": self.tools_used})
+        if text:
+            self.history = self.history + [{"role": "user", "text": CONFIRM_USER_TEXT},
+                                           {"role": "assistant", "text": text, "tool_calls": []}]
+        yield self._final(t0, route="confirm")
+
+    def _confirm_generate(self, did: str, emit) -> dict:
+        """Worker thread: generate (or replay) one confirmed draft. The in-process lock keeps this worker's requests in
+        line; the claim in the shared store (below) is what holds across workers."""
+        with _draft_lock(did):
+            self.tools_used.append("generate_questions")
+            try:
+                return self._claimed_generate(did, emit)
+            except psycopg.OperationalError:
+                return {"status": "db_unavailable"}
+
+    def _claimed_generate(self, did: str, emit) -> dict:
+        """Exactly one request generates a draft: the one that wins an atomic compare-and-set claim in the agent store
+        (works across workers). Every other request replays the winner's result, or waits for it; if the winner failed
+        and released the claim, they report the failure (the teacher confirms again), they never generate on their own.
+        The request and the confirm turn make no model call either way."""
+        d = self.drafts.get(did)
+        if d is not None and d.get("paper") is not None:     # this request already holds the generated draft: replay it
+            return self._paper_tool("generate_questions", _DraftRef(did), emit)
+        from .store import Owner, get_store
+        store, owner = get_store(), Owner.of(self.ctx)
+        timeout = config.tool_timeout_s("paper")
+        end = time.time() + timeout
+        token, waited = None, False
+        while token is None:
+            try:
+                if not waited:
+                    got = store.claim_draft(owner, self.session_id, did, timeout + CLAIM_LEASE_MARGIN_S)
+                else:                                          # lost: look at the winner's claim without taking it
+                    row = store.get_draft_claim(owner, did)
+                    got = ({"state": "done", "result": row["result"]} if row and row["status"] == "done"
+                           else {"state": "busy"} if row else {"state": "released"})
+            except Exception as e:  # noqa: BLE001  claim table missing / store down: fall back to the in-process lock only
+                _plog.warning("draft claim unavailable (%s): confirming without a cross-worker claim", type(e).__name__)
+                self._reload_draft(did)
+                return self._paper_tool("generate_questions", _DraftRef(did), emit)
+            state = got["state"]
+            if state == "won":
+                token = got["token"]
+            elif state == "done":
+                self._reload_draft(did, got.get("result"))
+                return self._paper_tool("generate_questions", _DraftRef(did), emit)   # replay, never regenerate
+            elif state == "denied":
+                return {"status": "not_found"}
+            elif state == "released":
+                return {"status": "generation_failed", "retryable": True}
+            else:                                              # busy: another request is generating this draft
+                waited = True
+                if time.time() >= end:
+                    return {"status": "generation_failed", "retryable": True}
+                time.sleep(CLAIM_POLL_S)
+        res, finished = {"status": "generation_failed", "retryable": True}, False
+        try:
+            res = self._paper_tool("generate_questions", _DraftRef(did), emit)
+            if res.get("status") == "ok":
+                finished = store.finish_draft_claim(owner, did, token, json.dumps(self.drafts[did], default=str))
+            return res
+        finally:
+            if not finished:                                   # failed, or the result could not be stored: free the claim
+                try:
+                    store.release_draft_claim(owner, did, token)
+                except Exception as e:  # noqa: BLE001
+                    _plog.warning("draft claim release failed (%s)", type(e).__name__)
 
     # -- loop ------------------------------------------------------------
     def _check_cancel(self) -> None:
@@ -646,6 +1031,10 @@ class Agent:
         self.tracer.route(self.route, self.route_reason, getattr(prov, "model", ""))
         if self.session_title is not None:
             yield self.ev("session", session_id=self.session_id, title=self.session_title)
+        plan = self._paper_plan(message)   # "Class 10 Maths, Chapter 3, 20 questions": confirm first, no model call
+        if plan is not None:
+            yield from self._paper_turn(message, plan, t0)
+            return
         try:
             for step in range(config.MAX_LLM_STEPS):
                 self._check_cancel()

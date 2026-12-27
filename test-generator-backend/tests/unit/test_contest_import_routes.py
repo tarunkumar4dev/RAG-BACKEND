@@ -149,7 +149,7 @@ def _job(env, job_id):
 def test_happy_path_202_then_done_and_upload_deleted(env, monkeypatch):
     seen = {}
 
-    def fake_import(local, pages, deadline, progress):
+    def fake_import(local, pages, deadline, progress, user_id=None):
         seen["bytes"] = open(local, "rb").read()
         progress(50)
         return RESULT

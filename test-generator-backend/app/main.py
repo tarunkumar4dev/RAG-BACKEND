@@ -15,6 +15,7 @@ from fastapi.responses import JSONResponse
 
 from app.api.v1.endpoints.test_generator import router as test_router
 from app.api.v1.endpoints.contest import router as contest_router
+from app.api.v1.endpoints.contest_proctor import router as contest_proctor_router
 from app.routers.contest_import_router import router as contest_import_router
 from app.api.v1.endpoints.payment import router as payment_router
 from app.api.v1.endpoints.community_quiz import router as community_quiz_router
@@ -24,6 +25,7 @@ from app.api.v1.endpoints.chat import router as chat_router
 from app.api.v1.endpoints.syllabus import router as syllabus_router
 from app.api.v1.endpoints.practice import router as practice_router
 from app.api.v1.endpoints.profile import router as profile_router
+from app.api.v1.endpoints.admin_costs import router as admin_costs_router
 from app.core.config import settings
 from app.core import api_errors, rate_limit
 from app.routers.smart_assignment_router import router as smart_assignment_router
@@ -107,6 +109,7 @@ _rate_store: dict[str, list[float]] = defaultdict(list)
 _rate_lock = threading.Lock()
 _last_rate_prune: float = 0.0
 RATE_LIMIT_WINDOW = rate_limit.WINDOW_S
+RATE_PRUNE_BIG_S = 5  # above 5,000 keys the store is pruned at most every 5 s (it was every request: 15-36 ms at 6-15k keys)
 RATE_LIMIT_DEFAULT = settings.RATE_LIMIT_PER_MINUTE  # 300 req/min
 
 
@@ -139,7 +142,7 @@ async def rate_limit_middleware(request: Request, call_next):
 
     with _rate_lock:
         # Periodic background pruning of expired keys (every 60s or when store grows large)
-        if now - _last_rate_prune > 60 or len(_rate_store) > 5000:
+        if now - _last_rate_prune > (RATE_PRUNE_BIG_S if len(_rate_store) > 5000 else 60):
             _last_rate_prune = now
             dead_keys = []
             for k, timestamps in list(_rate_store.items()):
@@ -263,6 +266,7 @@ app.include_router(practice_router, prefix="/api/v1")
 app.include_router(profile_router, prefix="/api/v1")
 app.include_router(contest_import_router, prefix="/api/v1")   # before contest_router: /contests/import-pdf
 app.include_router(contest_router, prefix="/api/v1")
+app.include_router(contest_proctor_router, prefix="/api/v1")   # contest mode: /attempts/{id}/events, /proctor
 app.include_router(payment_router, prefix="/api/v1")
 app.include_router(community_quiz_router, prefix="/api/v1")
 app.include_router(module_router, prefix="/api/v1")
@@ -271,6 +275,7 @@ app.include_router(chat_router, prefix="/api/v1")
 app.include_router(whatsapp_router, prefix="/api/v1")
 app.include_router(smart_assignment_router, prefix="/api/v1")
 app.include_router(copy_checker_router, prefix="/api/v1")
+app.include_router(admin_costs_router, prefix="/api/v1")   # owner cost dashboard, platform admin only
 # no prefix: the Supabase vault calls exactly /internal/jobs/run
 app.include_router(internal_jobs_router)
 

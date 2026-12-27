@@ -10,8 +10,8 @@
 #            [{"label":"A","text":"4"}] shapes are accepted.
 # ──────────────────────────────────────────────────────────
 
-from pydantic import BaseModel, Field, field_validator
-from typing import Optional, List, Literal, Any
+from pydantic import BaseModel, Field, field_validator, model_validator
+from typing import Optional, List, Literal, Any, Dict
 from datetime import datetime, timedelta, timezone
 from uuid import UUID
 
@@ -71,6 +71,14 @@ class CreateContestRequest(BaseModel):
     scheduled_at: Optional[datetime] = None
     expires_at: Optional[datetime] = None
 
+    # Contest mode (large proctored class): encrypted question bundle, per-student order, one device per student.
+    # The four switches below only count when contest_mode is true.
+    contest_mode: bool = False
+    shuffle_questions: bool = False
+    shuffle_options: bool = False
+    single_device: bool = False
+    face_check: bool = False
+
     # Questions
     questions: List[ContestQuestionIn]
 
@@ -78,6 +86,20 @@ class CreateContestRequest(BaseModel):
     @classmethod
     def _utc(cls, v: Optional[datetime]) -> Optional[datetime]:
         return to_utc(v)
+
+    @model_validator(mode="after")
+    def _contest_mode_rules(self):
+        if not self.contest_mode:
+            return self
+        if self.scheduled_at is None or self.expires_at is None:
+            raise ValueError("Contest mode needs both a start time (scheduled_at) and an end time (expires_at).")
+        if self.expires_at <= self.scheduled_at:
+            raise ValueError("Contest mode: the end time (expires_at) must be after the start time (scheduled_at).")
+        if self.answer_mode == "instant":
+            raise ValueError("Contest mode cannot show answers instantly: choose after_test, teacher_release or none.")
+        if self.max_attempts != 1:
+            raise ValueError("Contest mode allows exactly 1 attempt per student (max_attempts must be 1).")
+        return self
 
 
 class SubmitContestRequest(BaseModel):
@@ -88,6 +110,7 @@ class SubmitContestRequest(BaseModel):
     warning_count: int = 0
     warning_log: List[dict] = []    # [{"reason": "tab switch", "at": "..."}]
     time_taken_seconds: int = 0
+    session_token: Optional[str] = Field(default=None, max_length=256)   # contest mode: the device token from /start
 
 
 class ProgressRequest(BaseModel):
@@ -96,12 +119,17 @@ class ProgressRequest(BaseModel):
     current_index: int = Field(default=0, ge=0, le=1000)
     warning_count: int = Field(default=0, ge=0, le=1000)
     warning_log: List[dict] = Field(default=[], max_length=200)  # [{"type", "at", "detail"}]
+    session_token: Optional[str] = Field(default=None, max_length=256)   # contest mode: the device token from /start
 
 
 class StartAttemptRequest(BaseModel):
     """Student starts a contest attempt"""
     student_name: Optional[str] = None
     student_email: Optional[str] = None
+    # contest mode: the bundle version the browser downloaded early (the key is released only for this version), and,
+    # on a refresh of the same browser, the token it already holds (so a refresh is not counted as another device)
+    bundle_version: Optional[str] = Field(default=None, max_length=64)
+    session_token: Optional[str] = Field(default=None, max_length=256)
 
 
 # ═══════════════════════════════════════════════════════════
@@ -154,6 +182,7 @@ class ContestInfoResponse(BaseModel):
     class_grade: str
     board: str
     logo_base64: Optional[str] = None
+    logo_url: Optional[str] = None              # contest mode: the logo is fetched (and CDN-cached) from here, not inlined
     duration_minutes: int
     total_questions: int
     total_marks: int
@@ -164,6 +193,13 @@ class ContestInfoResponse(BaseModel):
     status: str
     teacher_name: Optional[str] = None
     institute_name: Optional[str] = None
+    # added with contest mode (old clients ignore them)
+    contest_mode: bool = False
+    face_check: bool = False
+    single_device: bool = False
+    shuffle_questions: bool = False             # the lobby explains "different order for everyone" when either is true
+    shuffle_options: bool = False
+    bundle_version: Optional[str] = None        # ?v= of GET /contests/{code}/bundle; None outside contest mode
 
 
 class ContestDataResponse(BaseModel):
@@ -188,6 +224,14 @@ class ContestDataResponse(BaseModel):
     resumed: bool = False                       # True: the same unsubmitted attempt as before the refresh
     progress: Optional[dict] = None             # resumed: {answers, current_index, warning_count, warning_log}
     retry_of: Optional[str] = None              # this attempt is a retry of that attempt (technical / teacher)
+    # added with contest mode; the first five are filled only in contest mode (None / defaults otherwise)
+    question_order: Optional[List[str]] = None              # question ids in this attempt's display order
+    option_order: Optional[Dict[str, List[str]]] = None     # {question id: ORIGINAL option labels in display order}
+    bundle_key: Optional[str] = None                        # base64 AES key; with it `questions` is [] (use the bundle)
+    session_token: Optional[str] = None                     # this device's token; send it on progress / events / submit
+    save_every_s: int = 15                                  # 30 in contest mode
+    contest_mode: bool = False
+    face_check: bool = False
 
 
 class SubmitContestResponse(BaseModel):
@@ -233,6 +277,38 @@ class AttemptSummary(BaseModel):
     is_me: bool = False
     retry: bool = False                         # the row is a retry (latest submitted attempt of its chain)
     retry_of: Optional[str] = None
+
+
+class ProctorEventsAccepted(BaseModel):
+    """POST /contests/{id}/attempts/{attempt_id}/events (202)."""
+    accepted: int
+
+
+class ProctorAttemptSummary(BaseModel):
+    """One row of the teacher's live panel: counts per event type for one attempt."""
+    attempt_id: str
+    student_name: Optional[str] = None
+    status: Optional[str] = None
+    warning_count: int = 0
+    device_switches: int = 0
+    last_event_at: Optional[str] = None
+    counts: Dict[str, int] = {}
+
+
+class ProctorEventOut(BaseModel):
+    attempt_id: str
+    student_name: Optional[str] = None
+    type: str
+    at: str
+    detail: Optional[Any] = None
+
+
+class ProctorSummaryResponse(BaseModel):
+    """GET /contests/{id}/proctor[?since=ISO]: attempts = whole contest; events = newest 200 after `since`, oldest first."""
+    contest_id: str
+    attempts: List[ProctorAttemptSummary]
+    events: List[ProctorEventOut]
+    counts_included: bool = True        # false when asked with ?counts=false: attempts is [] (events only)
 
 
 class ContestLeaderboardResponse(BaseModel):
