@@ -93,8 +93,10 @@ class TestMarksAndInstructions:
         assert "(3 × 1 = 3 Marks)" in text and "(3 × 5 = 15 Marks)" in text
         assert "Time Allowed" not in text and "Section A" not in text
 
-    def test_time_allowed_only_when_set(self):
-        assert "Time Allowed: 45 Minutes" in _text(es.generate_pdf(**_kw(duration="45 Minutes")))
+    def test_assignment_never_prints_a_time(self):
+        # the product has no duration for assignments, so a stray duration must not print one
+        assert "Time Allowed" not in _text(es.generate_pdf(**_kw(duration="45 Minutes")))
+        assert "Time Allowed" not in _docx_text(es.generate_docx(**_kw(duration="45 Minutes")))
 
     def test_no_marks_printed_when_paper_has_none(self):
         qs = _qs()
@@ -141,3 +143,40 @@ class TestWatermarkBehindText:
         pm = pymupdf.open(stream=out, filetype="pdf")[0].get_pixmap(dpi=72, clip=pymupdf.Rect(100, 365, 500, 405))
         dark = sum(1 for x in range(pm.width) for y in range(pm.height) if sum(pm.pixel(x, y)[:3]) < 120)
         assert dark > 150, f"text was painted over by the watermark ({dark} dark pixels)"
+
+
+def _docx_text(blob: bytes) -> str:
+    from docx import Document
+    d = Document(io.BytesIO(blob))
+    parts = [p.text for p in d.paragraphs]
+    for t in d.tables:
+        for row in t.rows:
+            parts += [c.text for c in row.cells]
+    return "\n".join(parts)
+
+
+class TestWordExport:
+    def test_q5_nested_braces_are_correct_in_word(self):
+        qs = _qs()
+        qs[4]["text"] = "Find " + Q5
+        text = _docx_text(es.generate_docx(**_kw(questions=qs)))
+        assert "√(r^2+h^2) = √(7^2+24^2) = √(49+576)" in text
+        assert "√(r^2)+h" not in text and "^{" not in text
+
+    def test_word_paper_has_marks_time_instruction_and_one_pi_note(self):
+        text = _docx_text(es.generate_docx(**_kw()))
+        assert "Total Marks: 24" in text
+        assert text.count("[1 Mark]") == 3 and text.count("[2 Marks]") == 3 and text.count("[5 Marks]") == 3
+        assert "(3 × 1 = 3 Marks)" in text
+        assert text.count("22/7") == 1 and "(Take" not in text
+
+    def test_word_without_marks_or_time_prints_neither(self):
+        qs = _qs()
+        for q in qs:
+            q.pop("marks")
+        text = _docx_text(es.generate_docx(**_kw(questions=qs)))
+        assert "Total Marks" not in text and "Mark]" not in text
+
+    def test_word_answer_key_carries_marks(self):
+        text = _docx_text(es.generate_answer_key_docx(include_explanations=True, **_kw()))
+        assert "Total Marks: 24" in text and "[5 Marks]" in text

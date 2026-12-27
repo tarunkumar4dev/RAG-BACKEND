@@ -69,10 +69,10 @@ def get_document_presentation_config(document_type: Optional[str] = "test") -> D
             title_label="ASSIGNMENT",
             answer_key_title="ANSWER KEY",
             end_marker="— End of Assignment —",
-            # A real assignment states its marks and (when set) its time; each is printed only if the
-            # paper carries it. CBSE Section A-E headings and the marking scheme stay test-only.
+            # A real assignment states its marks (only if the paper carries them). It has no time: the
+            # product offers no duration for assignments. CBSE Section A-E headings and the marking scheme stay test-only.
             show_marks=True,
-            show_duration=True,
+            show_duration=False,
             show_instructions=True,
             show_sections=False,
             show_marking_scheme=False,
@@ -360,7 +360,6 @@ def generate_pdf_assignment(
     topic: Optional[str] = None,
     compact_layout: bool = False,
     pdf_font: str = "arial",
-    duration: Optional[str] = None,
 ) -> bytes:
     from reportlab.lib.colors import HexColor
     from reportlab.lib.enums import TA_CENTER, TA_JUSTIFY, TA_LEFT, TA_RIGHT
@@ -379,7 +378,6 @@ def generate_pdf_assignment(
     total_q = sum(len(b["items"]) for b in blocks)
     display_date = es._format_date_for_display(paper_date)
     total_marks = assignment_total_marks(blocks) if cfg.show_marks else None
-    time_allowed = re.sub(r"[\x00-\x1f\x7f]", "", str(duration or "")).strip() if cfg.show_duration else ""
     instructions = assignment_instructions(blocks) if cfg.show_instructions else []
     pi_value = assignment_pi_value(blocks)
 
@@ -460,8 +458,6 @@ def generate_pdf_assignment(
     score_bits = []
     if total_marks is not None:
         score_bits.append(f"Total Marks: {_num(total_marks)}")
-    if time_allowed:
-        score_bits.append(f"Time Allowed: {time_allowed}")
     if score_bits:
         header_stack.append(P(es._esc("  •  ".join(score_bits)), "AsgClass"))
     if topic_clean and (not sub_clean or topic_clean.lower() not in sub_clean.lower()):
@@ -672,7 +668,7 @@ def generate_pdf_assignment(
 def _append_assignment_answer_key_pdf_elements(
     story, blocks, exam_title, class_grade, subject, display_date, teacher_name, institute_name, tpl, W,
     include_explanations=False, standalone=True, logo_base64=None, topic=None,
-    pdf_font: str = "arial", duration: Optional[str] = None,
+    pdf_font: str = "arial",
 ):
     from reportlab.lib.colors import HexColor
     from reportlab.lib.enums import TA_CENTER, TA_LEFT, TA_RIGHT
@@ -707,7 +703,6 @@ def _append_assignment_answer_key_pdf_elements(
     sub_clean = _optional_subtitle(exam_title)
     total_q = sum(len(b["items"]) for b in blocks)
     total_marks = assignment_total_marks(blocks)
-    time_allowed = re.sub(r"[\x00-\x1f\x7f]", "", str(duration or "")).strip()
 
     if standalone:
         logo = es._logo_flowable(logo_base64, 1.8 * cm, 1.8 * cm)
@@ -723,8 +718,6 @@ def _append_assignment_answer_key_pdf_elements(
         sub_line += f"  •  {sub_clean}"
     if total_marks is not None:
         sub_line += f"  •  Total Marks: {_num(total_marks)}"
-    if time_allowed:
-        sub_line += f"  •  Time Allowed: {time_allowed}"
     story.append(Paragraph(es._esc(sub_line), styles["AkSub"]))
     if standalone and topic and str(topic).strip():
         story.append(Paragraph(es._esc(f"Topic: {str(topic).strip()}"), styles["AkSub"]))
@@ -792,7 +785,6 @@ def generate_pdf_assignment_answer_key(
     institute_name: Optional[str] = None,
     topic: Optional[str] = None,
     pdf_font: str = "arial",
-    duration: Optional[str] = None,
 ) -> bytes:
     from reportlab.lib.pagesizes import A4
     from reportlab.lib.units import cm
@@ -818,7 +810,7 @@ def generate_pdf_assignment_answer_key(
     _append_assignment_answer_key_pdf_elements(
         story, blocks, exam_title, class_grade, subject, display_date, teacher_name, institute_name, tpl, W,
         include_explanations=include_explanations, standalone=True, logo_base64=logo_base64, topic=topic,
-        pdf_font=pdf_font, duration=duration,
+        pdf_font=pdf_font,
     )
     doc.build(story, canvasmaker=_make_assignment_canvas(fb, margin_cm=1.6))
     buffer.seek(0)
@@ -856,6 +848,9 @@ def generate_docx_assignment(
     blocks = organize_assignment_blocks(questions)
     total_q = sum(len(b["items"]) for b in blocks)
     display_date = es._format_date_for_display(paper_date)
+    total_marks = assignment_total_marks(blocks) if cfg.show_marks else None
+    instructions = assignment_instructions(blocks) if cfg.show_instructions else []
+    pi_value = assignment_pi_value(blocks)
 
     doc = Document()
     font_name = tpl.get("docx_font", "Calibri")
@@ -930,6 +925,11 @@ def generate_docx_assignment(
     if sub_clean:
         _center(sub_clean, 10.5, bold=True)
     _center(f"{_class_display(class_grade)}  •  {subject}", 10, color=muted)
+    score_bits = []
+    if total_marks is not None:
+        score_bits.append(f"Total Marks: {_num(total_marks)}")
+    if score_bits:
+        _center("  •  ".join(score_bits), 10, color=muted)
     if topic_clean and (not sub_clean or topic_clean.lower() not in sub_clean.lower()):
         _center(f"Topic: {topic_clean}", 9.5, color=muted)
 
@@ -956,13 +956,22 @@ def generate_docx_assignment(
 
     doc.add_paragraph("─" * 68).paragraph_format.space_after = Pt(4)
 
+    if instructions:
+        p_in = doc.add_paragraph()
+        p_in.paragraph_format.space_after = Pt(4)
+        p_in.add_run("Instructions: ").bold = True
+        r_in = p_in.add_run(" ".join(f"({i}) {t}" for i, t in enumerate(instructions, 1)))
+        r_in.font.size = Pt(9.5)
+        r_in.font.color.rgb = es._rgb(muted)
+
     for block in blocks:
-        if block["heading"]:
+        heading = _heading_with_marks(block) if total_marks is not None else block["heading"]
+        if heading:
             p_h = doc.add_paragraph()
             p_h.paragraph_format.space_before = Pt(8)
             p_h.paragraph_format.space_after = Pt(2)
             p_h.paragraph_format.keep_with_next = True
-            rh = p_h.add_run(block["heading"])
+            rh = p_h.add_run(heading)
             rh.bold = True
             rh.font.size = Pt(11)
             rh.font.name = font_name
@@ -991,10 +1000,19 @@ def generate_docx_assignment(
                 p_lead.font.name = font_name
             if is_ar:
                 raw = es._ar_text(raw)
+            if pi_value:                   # said once in the instructions, not on some questions only
+                raw = strip_pi_note(raw)
 
             r_body = p_q.add_run(es._latex_to_plain(raw))
             r_body.font.size = Pt(10.5)
             r_body.font.name = font_name
+            q_marks = _marks_of(q) if total_marks is not None else None
+            if q_marks is not None:
+                r_mk = p_q.add_run(f"   [{_marks_label(q_marks)}]")
+                r_mk.bold = True
+                r_mk.font.size = Pt(9)
+                r_mk.font.name = font_name
+                r_mk.font.color.rgb = es._rgb(primary)
 
             if qt:
                 es._render_question_table_docx(doc, qt)
@@ -1025,7 +1043,8 @@ def generate_docx_assignment(
                     p_sp = doc.add_paragraph()
                     p_sp.paragraph_format.left_indent = Cm(0.6)
                     p_sp.paragraph_format.space_after = Pt(1.5)
-                    r_sp = p_sp.add_run(f"({sp_lbl}) {es._latex_to_plain(str(sp.get('text') or ''))}")
+                    sp_raw = str(sp.get("text") or "")
+                    r_sp = p_sp.add_run(f"({sp_lbl}) {es._latex_to_plain(strip_pi_note(sp_raw) if pi_value else sp_raw)}")
                     r_sp.font.size = Pt(10)
                     r_sp.font.name = font_name
 
@@ -1089,6 +1108,9 @@ def _append_assignment_ak_docx(
     _center("ASSIGNMENT — ANSWER KEY", 13, bold=True, color=primary)
     sub_clean = _optional_subtitle(exam_title)
     sub_line = f"{_class_display(class_grade)}  •  {subject}" + (f"  •  {sub_clean}" if sub_clean else "")
+    total_marks = assignment_total_marks(blocks)
+    if total_marks is not None:
+        sub_line += f"  •  Total Marks: {_num(total_marks)}"
     _center(sub_line, 10, color="#475569")
     tchr_clean = str(teacher_name or "").strip()
     total_q = sum(len(b["items"]) for b in blocks)
@@ -1112,6 +1134,11 @@ def _append_assignment_ak_docx(
             rn = p.add_run(f"Q{num}. ")
             rn.bold = True
             rn.font.color.rgb = es._rgb(primary)
+            q_marks = _marks_of(q)
+            if q_marks is not None:
+                rm = p.add_run(f"[{_marks_label(q_marks)}]  ")
+                rm.font.size = Pt(8.5)
+                rm.font.color.rgb = es._rgb("#64748B")
             sub_parts = es._get_sub_parts(q)
             options = q.get("options") or []
             corr = q.get("correctAnswer", q.get("correct_answer", ""))

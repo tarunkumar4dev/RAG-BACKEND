@@ -2136,7 +2136,7 @@ def generate_pdf(
             include_answers=include_answers, include_explanations=include_explanations,
             logo_base64=logo_base64, paper_date=paper_date, tpl=tpl,
             teacher_name=teacher_name, institute_name=institute_name,
-            topic=topic, compact_layout=compact_layout, pdf_font=pdf_font, duration=duration,
+            topic=topic, compact_layout=compact_layout, pdf_font=pdf_font,
         )
 
     # Route Accountancy to authentic CBSE Accountancy Tabular layout
@@ -3917,7 +3917,7 @@ def generate_answer_key_pdf(
             include_explanations=include_explanations,
             logo_base64=logo_base64, paper_date=paper_date, tpl=tpl,
             teacher_name=teacher_name, institute_name=institute_name,
-            topic=topic, pdf_font=pdf_font, duration=duration,
+            topic=topic, pdf_font=pdf_font,
         )
     if tpl.get("layout_style") in ("cbse_exam_paper", "case_study_paper"):
         return _generate_pdf_cbse_answer_key(

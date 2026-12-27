@@ -180,7 +180,8 @@ class TestAssignmentExportsNoMarksOrSections:
         text = _extract_docx_all_text(docx_bytes)
         assert "ASSIGNMENT" in text
         assert "DELHI PUBLIC SCHOOL" in text.upper()
-        for forbidden in ("Max Marks", "Time Allowed", "General Instructions", "Section A", "SECTION A", "[5]", "[1 Mark"):
+        # Assignments now print total marks and per-question marks in Word too (see test_assignment_pdf_quality)
+        for forbidden in ("Max Marks", "Time Allowed", "General Instructions", "Section A", "SECTION A", "[5]"):
             assert forbidden not in text
 
         ak_docx = export_service.generate_answer_key_docx(
@@ -193,7 +194,7 @@ class TestAssignmentExportsNoMarksOrSections:
         )
         ak_text = _extract_docx_all_text(ak_docx)
         assert "ANSWER KEY" in ak_text
-        for forbidden in ("Total Marks", "Max Marks", "Marking Scheme", "Mark]", "Marks]"):
+        for forbidden in ("Max Marks", "Marking Scheme"):
             assert forbidden not in ak_text
 
     def test_test_mode_baseline_preserved(self):
