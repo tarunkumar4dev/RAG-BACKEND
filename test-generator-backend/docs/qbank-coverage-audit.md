@@ -262,7 +262,7 @@ Checked: every row's words were compared with the source PDF (one model slip, "p
 python scripts/qbank_ingest_chapter.py --rollback C:\Users\dubey\OneDrive\Desktop\backend_new\qbank_backups\qbank_ingest_<batch tag>.json
 ```
 
-It sets `quality_status = 'junk'` (hidden by the read path) for the ids in that file, only while they still carry the batch tag. Then run `python scripts/qbank_cleanup.py verify --plan <any plan>` for the 0-orphan check. The status backups of the classification step are the `qbank_backup_20261226-164846.json` and `qbank_backup_2026122[78]-*.json` files in the same folder.
+It sets `quality_status = 'junk'` (hidden by the read path) for the ids in that file, only while they still carry the batch tag. Then run `python scripts/qbank_cleanup.py verify --plan <any plan>` for the 0-orphan check. The status backups of the classification step are the `qbank_backup_20261226-164846.json` and `qbank_backup_20261228-004808.json, -004814, -004821` files in the same folder.
 
 ### Skipped, and why
 
