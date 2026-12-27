@@ -757,7 +757,8 @@ class JobWorker:
                             try:
                                 rubric = svc.build_rubric(qp, key or None,
                                                           **({"teacher_total": total} if total else {}),
-                                                          **({"strengthen": True} if keyed else {}))
+                                                          **({"strengthen": True} if keyed else {}),
+                                                          **({"accept": True} if prior.get("verify_accepted") else {}))
                             finally:
                                 self._run_usage = add_usage(self._run_usage, meter.as_dict())
                 rubric["source_fingerprint"] = fingerprint
@@ -768,6 +769,13 @@ class JobWorker:
         except Exception as e:
             if isinstance(e, scheme_verify.SchemeMismatch):   # CHECKER_VERIFY: still does not add up after re-reads
                 logger.warning(f"[jobs] {self._job_tag} session scheme blocked: {e}")
+                if e.rubric is not None:              # keep it so the teacher can "check anyway" without a rebuild
+                    blocked = {k: v for k, v in e.rubric.items() if not k.startswith("_") and k != "build"}
+                    blocked["verify_blocked"] = {"problems": e.problems, "message": e.message}
+                    try:
+                        self.store.save_rubric_failed(session["id"], blocked, e.message)
+                    except Exception as se:  # noqa: BLE001 — the block still stands even if we could not store it
+                        logger.warning(f"[jobs] {self._job_tag} could not store blocked scheme: {type(se).__name__}")
                 raise JobError("KEY_MISSING", str(e), final=True)
             if isinstance(e, svc.ReplyTooLong):      # the photos are fine; the scheme is bigger than one reply
                 logger.warning(f"[jobs] {self._job_tag} session scheme too long even compact: split the paper")
@@ -1004,6 +1012,10 @@ class JobWorker:
         number_guard.scrub(result, rubric)             # CHECKER_NUMBER_GUARD: drop a remark that quotes a wrong amount
         map_detect.annotate(result, rubric)            # CHECKER_HINDI_SST: a drawn answer is the teacher's to mark
         scheme_verify.guard_result(result, rubric)     # CHECKER_VERIFY: no question above its max; total re-summed
+        if (rubric or {}).get("verify_accepted"):      # accepted mismatch → hold every copy for the teacher
+            _vp = scheme_verify.verify_scheme(rubric)  # (top-level or per-question) until it is approved
+            if _vp:
+                result["scheme_mismatch_unconfirmed"] = scheme_verify.describe(_vp)
         reasons, confidence, by_q = portal_result.review(result, rubric)
         blocking, integrity = portal_result.copy_integrity(result, sheet.get("pages"))
         model = (next((m for m in graded_by if m != svc.CHECKER_MODEL), None) or self._run_usage.get("model")
@@ -1058,6 +1070,10 @@ class JobWorker:
         number_guard.scrub(result, rubric)             # CHECKER_NUMBER_GUARD: drop a remark that quotes a wrong amount
         map_detect.annotate(result, rubric)            # CHECKER_HINDI_SST: a drawn answer is the teacher's to mark
         scheme_verify.guard_result(result, rubric)     # CHECKER_VERIFY: no question above its max; total re-summed
+        if (rubric or {}).get("verify_accepted"):      # accepted mismatch → hold every copy for the teacher
+            _vp = scheme_verify.verify_scheme(rubric)  # (top-level or per-question) until it is approved
+            if _vp:
+                result["scheme_mismatch_unconfirmed"] = scheme_verify.describe(_vp)
         reasons, confidence, by_q = portal_result.review(result, rubric)
         blocking, integrity = portal_result.copy_integrity(result, sheet.get("pages"))
         model = (next((m for m in graded_by if m != svc.CHECKER_MODEL), None) or self._run_usage.get("model")

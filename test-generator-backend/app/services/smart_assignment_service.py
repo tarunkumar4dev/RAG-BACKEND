@@ -1330,7 +1330,7 @@ def _rubric_json(client, files: list, prompt: str, max_retries: int, tag: str = 
 
 
 def _build_rubric_from_files(qp_files, key_files, max_retries: int = 2, teacher_total: Optional[float] = None,
-                             split_basis: bool = False) -> dict:
+                             split_basis: bool = False, accept: bool = False) -> dict:
     """qp_files / key_files: one Gemini file or a list (multi-page photos). key_files may be empty.
     teacher_total: the paper's total marks as the teacher stated it (the truth when the paper doesn't print marks).
     split_basis: CHECKER_KEY_CONFIRM is on — each leaf also says whether its split follows CBSE step marking."""
@@ -1355,7 +1355,9 @@ def _build_rubric_from_files(qp_files, key_files, max_retries: int = 2, teacher_
     # CHECKER_VERIFY: read the paper up to MAX_SCHEME_READS times (build, targeted re-read, independent read)
     # and block if the marks still do not add up, instead of grading against a silently-adjusted total. Off: the
     # original two-read loop below, which sets marks_mismatch and grades against what it saw.
-    verify_on = scheme_verify.enabled()
+    # accept: the teacher chose to check against a scheme that does not add up — behave like the flag-off loop
+    # for the block (set marks_mismatch, grade against what we saw), but stamp verify_accepted so no path blocks.
+    verify_on = scheme_verify.enabled() and not accept
     reads = max(max_retries, scheme_verify.MAX_SCHEME_READS) if verify_on else max_retries
     for attempt in range(1, reads + 1):
         with call_settings(max_output_tokens=RUBRIC_MAX_OUTPUT_TOKENS):
@@ -1395,18 +1397,26 @@ def _build_rubric_from_files(qp_files, key_files, max_retries: int = 2, teacher_
     if verify_on:
         problems = scheme_verify.verify_scheme(rubric)
         if problems:                                         # three reads and still wrong → block, never adjust
-            raise scheme_verify.SchemeMismatch(scheme_verify.describe(problems), problems)
+            # attach the scheme as read, graded against the real counted total (never the padded stated one),
+            # so "check anyway" promotes a scheme that adds up to what is actually on the paper.
+            stated, computed = rubric["stated_max_marks"], rubric["_computed_total"]
+            if stated and abs(stated - computed) > 0.01:
+                rubric["marks_mismatch"] = f"Questions add up to {computed:g}, paper says {stated:g}"
+                rubric["total_marks"] = computed
+            raise scheme_verify.SchemeMismatch(scheme_verify.describe(problems), problems, rubric)
         return rubric
 
     stated, computed = rubric["stated_max_marks"], rubric["_computed_total"]
     if stated and abs(stated - computed) > 0.01:
         rubric["marks_mismatch"] = f"Questions add up to {computed:g}, paper says {stated:g}"
         rubric["total_marks"] = computed  # grade against what we can actually see
+    if accept:                                               # the teacher accepted this mismatch: never blocks again
+        rubric["verify_accepted"] = True
     return rubric
 
 
 def build_rubric(question_paper_path, answer_key_path=None, max_retries: int = 2,
-                 teacher_total: Optional[float] = None, strengthen: bool = False) -> dict:
+                 teacher_total: Optional[float] = None, strengthen: bool = False, accept: bool = False) -> dict:
     """Pass 1 on its own: rubric for a paper + key (reusable for every student of the class).
     Each argument is a path or a list of paths (multi-page photos); the key may be None / [].
     strengthen: Check Copies with CHECKER_KEY_CONFIRM on — answers not taken from a teacher's key are solved twice
@@ -1416,7 +1426,8 @@ def build_rubric(question_paper_path, answer_key_path=None, max_retries: int = 2
     start = time.time()
     qp_parts, key_parts = upload_file_groups([qp, key])
     try:
-        rubric = _build_rubric_from_files(qp_parts, key_parts, max_retries, teacher_total, split_basis=strengthen)
+        rubric = _build_rubric_from_files(qp_parts, key_parts, max_retries, teacher_total,
+                                          split_basis=strengthen, accept=accept)
         if strengthen:
             _strengthen(rubric, qp_parts)
     finally:

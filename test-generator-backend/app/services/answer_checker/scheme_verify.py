@@ -36,9 +36,9 @@ class SchemeMismatch(Exception):
     structured list from verify_scheme. NOT a ValueError: callers map it to their own block, not to
     "unreadable paper"."""
 
-    def __init__(self, message: str, problems: list):
+    def __init__(self, message: str, problems: list, rubric: dict | None = None):
         super().__init__(message)
-        self.message, self.problems = message, problems
+        self.message, self.problems, self.rubric = message, problems, rubric
 
 
 def enabled() -> bool:
@@ -199,6 +199,8 @@ def reusable(rubric: dict) -> bool:
     """Flag on: a cached / reused scheme may only be reused if it still adds up — after an any-N repair, which
     is itself gated on CHECKER_ANY_N and a no-op otherwise. Off: always reusable (today's behaviour)."""
     if not enabled() or not isinstance(rubric, dict):
+        return True
+    if rubric.get("verify_accepted"):     # the teacher chose to check against this mismatch already
         return True
     or_groups.repair_any_n(rubric)        # in place; brings an older "any N of M" scheme up to its real marks
     return not verify_scheme(rubric)
