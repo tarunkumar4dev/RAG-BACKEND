@@ -197,9 +197,10 @@ ERROR_LABEL = {
 }
 
 _ADVICE_PROMPT = """\
-You are an experienced CBSE examiner and a kind tutor. A class {class_grade} student just got this answer
-sheet back. The MARKS ARE FINAL — never change or question them. Your job is to explain them, step by step,
-the way a great teacher would in a one-to-one review. Write every text field in {language}.
+You are a strict but fair CBSE examiner. A class {class_grade} student just got this answer sheet back.
+The MARKS ARE FINAL — never change or question them. Your job is to say, briefly, why each mark was lost,
+the way a teacher writes in the margin. Write every text field in plain English, whatever the language of
+the paper (quoted student words stay as written).
 
 For EACH question below you have: the question, what the student wrote, every marking point with its
 marks, the examiner's verdict, the student's words that earned it (evidence) and the examiner's reason,
@@ -221,9 +222,8 @@ For every entry return:
   Each: {{"step": "what the scheme expects (short)", "status": "correct|partial|missing|wrong",
   "note": "what the student actually did, quoting their words when possible (max 15 words)"}}.
   Full marks or not attempted → "steps": [].
-- "fixes": 1-2 personal fixes for lost marks: what they wrote → what was needed → one concrete thing to do.
-  Quote the student's own words. Full marks → [].
-- "encouragement": one short line on what was good in this answer (empty if nothing).
+- "fixes": 1-2 fixes for lost marks, one line each: the correct answer, then what was written. Full marks → [].
+- "encouragement": one short line (max 8 words) on what was right in this answer (empty if nothing).
 
 An entry marked "full": true already has full marks and is sent in short form — there is nothing to
 fix. For those return ONLY "concept", "error_type": "none", "steps": [], "fixes": [] and a one-line
@@ -236,7 +236,7 @@ Paper level:
   (e.g. task "Write the 3 laws of refraction from memory, check against the book", why "lost 2 marks in Q4").
 - "teacher_note": one line for the teacher about this student's pattern (e.g. "Knows concepts, loses marks on units").
   This one line is for the teacher only and is never shown to the student.
-""" + report_language.PROMPT_RULE + """
+""" + report_language.PROMPT_RULE + report_language.TEACHER_VOICE_RULE + """
 
 GRADED QUESTIONS:
 {graded_json}
@@ -251,22 +251,22 @@ Respond ONLY with JSON (no markdown):
       "error_type": "incomplete",
       "steps": [
         {{"step": "Define refraction (bending when light enters obliquely)", "status": "partial",
-          "note": "Wrote 'bending of light from one medium to another' — 'obliquely' missing"}},
+          "note": "'Obliquely' missing."}},
         {{"step": "First law: incident ray, refracted ray, normal in one plane", "status": "missing",
-          "note": "Not written"}},
-        {{"step": "Snell's law: sin i / sin r = constant", "status": "correct", "note": "Stated with formula"}}
+          "note": "Not written."}},
+        {{"step": "Snell's law: sin i / sin r = constant", "status": "correct", "note": "Correct."}}
       ],
       "fixes": [
-        "You wrote 'bending of light from one medium to another' — add 'obliquely': light bends only when it enters at an angle.",
-        "The first law was missing. Learn it as one sentence: incident ray, refracted ray and normal lie in the same plane."
+        "Definition: 'obliquely' missing.",
+        "First law missing: incident ray, refracted ray, normal in one plane."
       ],
-      "encouragement": "Your Snell's law statement was exact — keep writing formulas this clearly."
+      "encouragement": "Snell's law correct."
     }}
   ],
   "strengths": ["Numericals (Q7, Q9) fully correct with units"],
   "focus": ["Definitions: include every keyword the scheme asks for"],
   "study_plan": [{{"task": "Write both laws of refraction from memory and check", "why": "Lost 2 marks in Q4"}}],
-  "teacher_note": "Understands concepts; loses marks on incomplete definitions."
+  "teacher_note": "Knows concepts; definitions incomplete, keywords missing."
 }}
 
 One entry per question without sub-parts, one per sub-part (with sub_id). Cover EVERY entry below.

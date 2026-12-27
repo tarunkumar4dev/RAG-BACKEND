@@ -1,4 +1,4 @@
-# a4ai Agent API v2 (contract 1.3)
+# a4ai Agent API v2 (contract 1.6)
 
 Status: **stable**. 1.2 from commit "agent: API v2 contract"; 1.3 (v3, additive) from commit "agent v3: contract 1.3".
 Nothing in 1.1 / 1.2 was renamed or removed. Pydantic models: `agent/schemas.py` (events, `ChatRequest`) and
@@ -215,3 +215,41 @@ e.g. the PDF path), `cancelled`, or `expired` (computed when `expires_at` has pa
 ```
 
 `scope: institute` = the institute's daily token budget is used up (resets at midnight IST).
+
+## 1.6: confirm before generating (voice paper flow; all additive)
+
+A paper asked for by chat (typed or voice) is not generated straight away. The agent first streams a `blueprint` that
+asks for confirmation; nothing is generated, saved or charged until the teacher taps Confirm.
+
+New optional fields (a 1.5 payload without them still validates; clients that ignore them keep working):
+
+| Where | Field | Meaning |
+|---|---|---|
+| `blueprint` event | `draft_id` (string) | id of the pending draft; echo it back as `confirm_draft_id` |
+| | `question_count` (int), `difficulty` (string), `chapter_number` (int) | the values the agent understood, for display |
+| | `needs_confirmation` (bool, default `false`) | `true`: show Confirm and wait; `false`: a plain blueprint, as in 1.5 |
+| `paper_preview` event | `test_id` (string) | the saved test the paper was generated into |
+| `ui_action` event | `action: "highlight_generate"` | point at the Confirm / Generate button (voice never confirms by itself) |
+| `POST /agent/chat` body | `confirm_draft_id` (uuid string) | the teacher tapped Confirm on that blueprint |
+| | `blueprint_edits` (`BlueprintSection[]`, max 6) | sections the teacher changed before confirming |
+
+`ChatRequest` rules: `confirm_draft_id` needs `session_id` (else 422). `message` stays required, except when
+`confirm_draft_id` is set (or with `regenerate_from_seq`, as before). `VoiceChatRequest` inherits the same fields.
+
+```json
+{ "session_id": "uuid",
+  "confirm_draft_id": "0b6c3a52-3f1d-4a5e-9c52-6e0f4f1d2a77",
+  "blueprint_edits": [ {"section": "A", "qtype": "mcq", "count": 5, "marks_each": 1} ] }   // edits optional, no message
+```
+
+Flow:
+
+1. `POST /agent/chat {"message": "class 10 science acids ka 5 question ka paper banao", "session_id"?}`
+2. stream: `session` -> ... -> `blueprint {needs_confirmation: true, draft_id, question_count, difficulty, chapter_number, sections, ...}`
+   (voice turns may add `ui_action {action: "highlight_generate"}`) -> `final`.
+3. The teacher reviews the blueprint and taps **Confirm** (the UI may let them edit sections first).
+4. `POST /agent/chat {"session_id", "confirm_draft_id" [, "blueprint_edits"]}` -> `session` -> ... ->
+   `paper_preview {draft_id, test_id, questions}` -> `verification_summary` -> `ui_action {action: "navigate", route_key, params}`
+   (opens the saved test) -> `final`.
+
+The contract only describes the shapes; the server side of steps 2 and 4 is built in the agent tools, not in this file.
