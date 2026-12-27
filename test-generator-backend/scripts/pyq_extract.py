@@ -937,6 +937,8 @@ def main() -> None:
     ap.add_argument("--total-marks", type=int, help="maximum marks printed on the paper (read from page 1 when it has a text layer)")
     ap.add_argument("--keys", choices=("replace", "flag"), default="replace",
                     help="marking-scheme MCQ keys: replace the model's letters, or only list the disagreements")
+    ap.add_argument("--max-tokens", type=int, help="output limit per call (default: the paper config, else 60000); "
+                                                   "a repetition loop runs to the limit, so keep it low")
     ap.add_argument("--generic-rules", action="store_true",
                     help="use the section rules that name no question number (a year whose layout differs from the configured one)")
     ap.add_argument("--rasterize", action="store_true",
@@ -1007,7 +1009,7 @@ def main() -> None:
             CALL_LABEL = f"{code} Q{label}"
             text = prompt(first, last, chapters, paper["rules"], level, only,
                           paper.get("text_rules", TEXT_RULES), bool(scheme_b64))
-            reply = call_gemini(pdf_b64, text, body_schema, models, keys, paper.get("max_tokens", 60000),
+            reply = call_gemini(pdf_b64, text, body_schema, models, keys, args.max_tokens or paper.get("max_tokens", 60000),
                                 scheme_b64=scheme_b64)
             got = reply.get("questions") or []
             kept = in_range(got, first, last, seen, set(only or []))

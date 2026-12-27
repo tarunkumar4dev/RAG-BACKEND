@@ -1,0 +1,287 @@
+{
+ "exam": "CBSE",
+ "year": 2022,
+ "subject": "Accountancy",
+ "class_grade": "12",
+ "paper": "67/2/1",
+ "source_pdf": "67_2_1_Accountancy.pdf",
+ "questions": [
+  {
+   "question_number": "1",
+   "part": "A",
+   "chapter": "Accounting for Partnership Basic Concepts",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "easy",
+   "en": {
+    "text": "Distinguish between ‘Receipts and Payments Account’ and ‘Income and Expenditure Account’ on the basis of the following : (a) Nature of items (b) Opening balance",
+    "options": []
+   },
+   "hi": {
+    "text": "निम्नलिखित के आधार पर ‘प्राप्ति एवं भुगतान खाते’ तथा ‘आय एवं व्यय खाते’ में अन्तरभेद कीजिए : (क) मदों की प्रकृति (ख) आरंभिक शेष",
+    "options": []
+   },
+   "answer": "Nature of items: Receipts and Payments Account records receipts and payments of revenue as well as capital nature, whereas Income and Expenditure Account records income and expenditure of revenue nature only. Opening balance: Receipts and Payments Account has an opening balance representing cash in hand/bank/overdraft, whereas Income and Expenditure Account has no opening balance."
+  },
+  {
+   "question_number": "2",
+   "part": "A",
+   "chapter": "Dissolution of a Partnership Firm",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "Pass the necessary journal entry on dissolution of a partnership firm if an unrecorded creditor of ₹ 40,000 was paid by a partner, Amar, at a discount of 10%.",
+    "options": []
+   },
+   "hi": {
+    "text": "एक साझेदारी फर्म के विघटन के समय आवश्यक रोज़नामचा प्रविष्टि कीजिए यदि ₹ 40,000 के एक अलिखित लेनदार को एक साझेदार, अमर, द्वारा 10% बट्टे पर भुगतान कर दिया गया ।",
+    "options": []
+   },
+   "answer": "Realization A/c Dr. 36,000; To Amar’s Capital A/c 36,000; (Unrecorded creditor paid by Partner Amar at 10% discount)"
+  },
+  {
+   "question_number": "3",
+   "part": "A",
+   "chapter": "Reconstitution of a Partnership Firm – RetirementDeath of a Partner",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "Suman, Shubham and Siya were partners in a firm sharing profits and losses in the ratio of 5 : 3 : 2. Shubham retired from the firm and Suman and Siya decided to continue the business. Their gaining ratio was 3 : 2. Calculate the new profit sharing ratio of Suman and Siya.",
+    "options": []
+   },
+   "hi": {
+    "text": "सुमन, शुभम तथा सिया एक फर्म के साझेदार थे तथा 5 : 3 : 2 के अनुपात में लाभ-हानि बाँटते थे । शुभम ने फर्म से सेवानिवृत्ति ली तथा सुमन एवं सिया ने व्यवसाय चालू रखने का निर्णय किया । उनका अधिलाभ अनुपात 3 : 2 था । सुमन तथा सिया के नए लाभ विभाजन अनुपात की गणना कीजिए ।",
+    "options": []
+   },
+   "answer": "Old Profit Sharing Ratio: Suman 5/10, Shubham 3/10, Siya 2/10. Shubham’s share = 3/10. Gaining ratio of Suman and Siya = 3:2. Suman’s gain = 3/5 * 3/10 = 9/50. Siya’s gain = 2/5 * 3/10 = 6/50. Suman’s new share = 5/10 + 9/50 = 34/50. Siya’s new share = 2/10 + 6/50 = 16/50. New profit sharing ratio of Suman and Siya = 34:16 = 17:8."
+  },
+  {
+   "question_number": "4(a)",
+   "part": "A",
+   "chapter": "Accounting for Partnership Basic Concepts",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "(a) From the following information of ‘Kapoor Sports Club’, calculate the amount of ‘sports material’ to be debited to ‘Income and Expenditure Account’ for the year ended 31st March, 2021 :\n\n| Details | Amount ₹ |\n|---|---|\n| Stock of sports material as on 1st April, 2020 | 40,000 |\n| Creditors for sports material as on 1st April, 2020 | 8,000 |\n| Stock of sports material as on 31st March, 2021 | 20,000 |\n| Amount paid for sports material during the year 2020 – 21 | 90,000 |\n| Creditors for sports material as on 31st March, 2021 | 10,000 |",
+    "options": []
+   },
+   "hi": {
+    "text": "(क) ‘कपूर स्पोर्ट्स क्लब’ की निम्नलिखित सूचना से, 31 मार्च, 2021 को समाप्त हुए वर्ष के लिए ‘आय एवं व्यय खाते’ के नाम पक्ष में लिखी जाने वाली ‘खेल सामग्री’ की राशि की गणना कीजिए :\n\n| विवरण | राशि ₹ |\n|---|---|\n| 1 अप्रैल, 2020 को खेल सामग्री का स्टॉक | 40,000 |\n| 1 अप्रैल, 2020 को खेल सामग्री के लेनदार | 8,000 |\n| 31 मार्च, 2021 को खेल सामग्री का स्टॉक | 20,000 |\n| वर्ष 2020 – 21 के दौरान खेल सामग्री के लिए भुगतान की गई राशि | 90,000 |\n| 31 मार्च, 2021 को खेल सामग्री के लेनदार | 10,000 |",
+    "options": []
+   },
+   "answer": "Amount paid for sports material: 90,000. Less creditors for sports material as on 1.4.20: (8,000). Add creditors for sports material as on 31.3.21: 10,000. Add stock of sports material as on 1.4.20: 40,000. Less stock of sports material on 31.3.21: (20,000). Amount to be debited to Income & Expenditure A/c: 1,12,000."
+  },
+  {
+   "question_number": "4(b)",
+   "part": "A",
+   "chapter": "Accounting for Partnership Basic Concepts",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "(b) Show the following information in the Balance Sheet of ‘Royal Sports Club’ for the year ended 31st March, 2021 :\n\n| Details | Amount ₹ |\n|---|---|\n| Match expenses | 10,000 |\n| Match fund | 70,000 |\n| Donation for Match fund | 20,000 |\n| Sale of match tickets | 10,000 |",
+    "options": []
+   },
+   "hi": {
+    "text": "(ख) 31 मार्च, 2021 को समाप्त हुए वर्ष के लिए ‘रॉयल स्पोर्ट्स क्लब’ के स्थिति विवरण में निम्नलिखित सूचना दर्शाइए :\n\n| विवरण | राशि ₹ |\n|---|---|\n| मैच व्यय | 10,000 |\n| मैच कोष | 70,000 |\n| मैच कोष के लिए दान | 20,000 |\n| मैच टिकटों की बिक्री | 10,000 |",
+    "options": []
+   },
+   "answer": "Balance Sheet of Royal Sports Club as at 31st March, 2021: Liabilities: Match fund 70,000 + Donation for match fund 20,000 + Sale of match tickets 10,000 - Match expenses (10,000) = 90,000."
+  },
+  {
+   "question_number": "5",
+   "part": "A",
+   "chapter": "Reconstitution of a Partnership Firm – RetirementDeath of a Partner",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Ramesh, Rajesh and Raman are partners in a firm sharing profits and losses in the ratio of 2 : 2 : 1. On 30th June, 2021, Ramesh died. Sales for the year ended 31st March, 2021 were ₹ 12,00,000 and profits were ₹ 1,20,000. The sales for the period from 1st April, 2021 to 30th June, 2021 amounted to ₹ 4,00,000. Accounts are closed on 31st March every year. Calculate Ramesh's share of profit till the date of his death and pass the necessary journal entry for the same in the books of the firm.",
+    "options": []
+   },
+   "hi": {
+    "text": "रमेश, राजेश तथा रमन एक फर्म के साझेदार हैं तथा 2 : 2 : 1 के अनुपात में लाभ-हानि बाँटते हैं । 30 जून, 2021 को रमेश की मृत्यु हो गई । 31 मार्च, 2021 को समाप्त हुए वर्ष में विक्रय ₹ 12,00,000 तथा लाभ ₹ 1,20,000 थे । 1 अप्रैल, 2021 से 30 जून, 2021 तक की अवधि की विक्रय राशि ₹ 4,00,000 थी । खाते प्रति वर्ष 31 मार्च को बंद किए जाते हैं । रमेश की मृत्यु की तिथि तक लाभ में उसके भाग की गणना कीजिए तथा फर्म की पुस्तकों में आवश्यक रोज़नामा प्रविष्टि कीजिए ।",
+    "options": []
+   },
+   "answer": "Sales for 3 months = ₹ 4,00,000; Profit for 3 months = ₹ 40,000; Ramesh's share of profit = ₹ 16,000; Profit & Loss Suspense A/c Dr. ₹ 16,000 to Ramesh's Capital A/c ₹ 16,000"
+  },
+  {
+   "question_number": "6(a)",
+   "part": "A",
+   "chapter": "Issue and Redemption of Debentures",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Khandelwal Ltd. took over assets of Sharma Ltd. of ₹ 25,00,000 and liabilities amounting to ₹ 7,80,000 for a purchase consideration of ₹ 27,00,000. The payment to Sharma Ltd. was made by issuing 10% Debentures of ₹ 100 each at a discount of 10%. Pass the necessary journal entries for the above transactions in the books of Khandelwal Ltd.",
+    "options": []
+   },
+   "hi": {
+    "text": "खण्डेलवाल लिमिटेड ने शर्मा लिमिटेड की ₹ 25,00,000 की परिसम्पत्तियों तथा ₹ 7,80,000 की देयताओं का अधिग्रहण ₹ 27,00,000 के क्रय मूल्य पर किया । शर्मा लिमिटेड को भुगतान ₹ 100 प्रत्येक के 10% ऋणपत्रों को 10% बट्टे पर निर्गम करके किया गया । खण्डेलवाल लिमिटेड की पुस्तकों में उपर्युक्त लेन-देन के लिए आवश्यक रोज़नामा प्रविष्टियाँ कीजिए ।",
+    "options": []
+   },
+   "answer": "Sundry Assets A/c Dr. ₹ 25,00,000, Goodwill A/c Dr. ₹ 9,80,000 to Sundry Liabilities A/c ₹ 7,80,000, To Sharma Ltd. ₹ 27,00,000; Sharma Ltd. Dr. ₹ 27,00,000, Loss/Discount on issue of Debentures A/c Dr. ₹ 3,00,000 to 10% Debentures A/c ₹ 30,00,000"
+  },
+  {
+   "question_number": "6(b)",
+   "part": "A",
+   "chapter": "Issue and Redemption of Debentures",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "easy",
+   "en": {
+    "text": "Explain the meaning of issue of debentures as collateral security with the help of an example.",
+    "options": []
+   },
+   "hi": {
+    "text": "एक उदाहरण की सहायता से ऋणपत्रों के सम्पारशिव्र्क प्रतिभूतियों के रूप में निर्गम का अर्थ समझाइए ।",
+    "options": []
+   },
+   "answer": "Collateral security is a secondary security besides primary security when a company obtains loan from a bank or any other financial institution; Issue of its own debentures to lenders in addition to some other assets already pledged is debentures issued as collateral security; Example: Ananda Ltd. took a loan of ₹ 50 lakhs from Sind Bank and issued 9% debenture of ₹ 60 lakhs (₹ 100 each) as a collateral security."
+  },
+  {
+   "question_number": "7(a)",
+   "part": "A",
+   "chapter": "Dissolution of a Partnership Firm",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "hard",
+   "en": {
+    "text": "A and B are partners sharing profits and losses equally. On 31st March, 2021, they decided to dissolve their firm. On the date of dissolution, their Balance Sheet was as under :\n| Liabilities | Amount ₹ | Assets | Amount ₹ |\n|---|---|---|---|\n| Creditors | 3,00,000 | Bank | 3,00,000 |\n| A's Loan | 60,000 | Stock | 2,40,000 |\n| Mrs. A's Loan | 70,000 | Furniture | 2,00,000 |\n| Capitals : | | Plant and Machinery | 1,00,000 |\n| A | 2,30,000 | Profit and Loss A/c | 50,000 |\n| B | 2,30,000 | | |\n| | 4,60,000 | | |\n| | 8,90,000 | | 8,90,000 |\n\nThe assets were realised and liabilities were paid as under :\n(i) Creditors were paid at 20% less.\n(ii) Furniture was taken over by A for ₹ 1,80,000 and Plant and Machinery was sold for ₹ 80,000.\n(iii) B took over the stock at ₹ 1,80,000.\n(iv) A promised to pay Mrs. A's loan.\n(v) Realisation expenses of ₹ 20,000 were paid by B.\nPrepare Realisation Account.",
+    "options": []
+   },
+   "hi": {
+    "text": "क तथा ख साझेदार हैं तथा लाभ-हानि बराबर-बराबर अनुपात में बाँटते हैं । 31 मार्च, 2021 को उन्होंने फर्म के विघटन का निर्णय किया । विघटन की तिथि को उनका स्थिति विवरण निम्न प्रकार था :\n31 मार्च, 2021 को क तथा ख का स्थिति विवरण\n| देयताएँ | राशि ₹ | परिसम्पत्तियाँ | राशि ₹ |\n|---|---|---|---|\n| लेनदार | 3,00,000 | रोकड़ | 3,00,000 |\n| क का ऋण | 60,000 | स्टॉक | 2,40,000 |\n| श्रीमती क का ऋण | 70,000 | फर्नीचर | 2,00,000 |\n| पूँजी : | | संयंत्र तथा मशीनरी | 1,00,000 |\n| क | 2,30,000 | लाभ-हानि खाता | 50,000 |\n| ख | 2,30,000 | | |\n| | 4,60,000 | | |\n| | 8,90,000 | | 8,90,000 |\n\nपरिसम्पत्तियों की वसूली तथा देयताओं का भुगतान निम्न प्रकार किया गया :\n(i) लेनदारों को 20% कम भुगतान किया गया ।\n(ii) क ने ₹ 1,80,000 में फर्नीचर ले लिया तथा ₹ 80,000 में संयंत्र तथा मशीनरी का विक्रय किया गया ।\n(iii) ख ने ₹ 1,80,000 में स्टॉक ले लिया ।\n(iv) क ने श्रीमती क के ऋण का भुगतान करने का वचन दिया ।\n(v) वसूली व्यय ₹ 20,000 का भुगतान ख द्वारा किया गया ।\nवसूली खाता तैयार कीजिए ।",
+    "options": []
+   },
+   "answer": "Realisation Account debit side: To Sundry Assets: Stock ₹ 2,40,000, Furniture ₹ 2,00,000, Plant & Machinery ₹ 1,00,000 (Total ₹ 5,40,000); To Bank (Creditors) ₹ 2,40,000; To A's Capital A/c (Mrs. A's loan) ₹ 70,000; To B's Capital A/c (Realisation Expenses) ₹ 20,000; Credit side: By Sundry Liabilities: Creditors ₹ 3,00,000, Mrs. A's loan ₹ 70,000 (Total ₹ 3,70,000); By A's Capital A/c (Furniture) ₹ 1,80,000; By Bank A/c (Plant and Machinery) ₹ 80,000; By B's Capital A/c (Stock) ₹ 1,80,000; By Loss Transferred to: A's Capital A/c ₹ 30,000, B's Capital A/c ₹ 30,000 (Total ₹ 60,000); Total of Realisation Account ₹ 8,70,000."
+  },
+  {
+   "question_number": "7(b)",
+   "part": "A",
+   "chapter": "Reconstitution of a Partnership Firm – RetirementDeath of a Partner",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "hard",
+   "en": {
+    "text": "Vidit, Vinay and Siya were partners in a firm. On 31st March, 2021, their Balance Sheet was as follows :\nBalance Sheet of Vidit, Vinay and Siya as at 31st March, 2021\n| Liabilities | Amount ₹ | Assets | Amount ₹ |\n|---|---|---|---|\n| Creditors | 72,000 | Cash | 28,000 |\n| Bank Loan | 18,000 | Stock | 46,000 |\n| General Reserve | 18,000 | Debtors | 34,000 |\n| | | Building | 30,000 |\n| Capitals : | | Plant and Machinery | 66,000 |\n| Vidit | 48,000 | | |\n| Vinay | 16,000 | | |\n| Siya | 32,000 | 96,000 | | |\n| | | 2,04,000 | | 2,04,000 |\n\nOn the above date, Vinay retired and it was agreed that :\n(i) The value of stock will be reduced by ₹ 10,000.\n(ii) Plant and Machinery will be valued at ₹ 80,000.\n(iii) An amount of ₹ 4,500 included in creditors is not likely to be claimed.\n(iv) Debtors to be valued at ₹ 30,000.\n(v) Amount due to Vinay will be transferred to Vinay's Loan Account.\nPrepare Revaluation Account and Vinay's Capital Account.",
+    "options": []
+   },
+   "hi": {
+    "text": "विदित, विनय तथा सिया एक फर्म के साझेदार थे । 31 मार्च, 2021 को उनका स्थिति विवरण निम्न प्रकार था :\n31 मार्च, 2021 को विदित, विनय तथा सिया का स्थिति विवरण\n| देयताएँ | राशि ₹ | परिसम्पत्तियाँ | राशि ₹ |\n|---|---|---|---|\n| लेनदार | 72,000 | रोकड़ | 28,000 |\n| बैंक ऋण | 18,000 | स्टॉक | 46,000 |\n| सामान्य संचय | 18,000 | देनदार | 34,000 |\n| | | भवन | 30,000 |\n| पूँजी : | | संयंत्र तथा मशीनरी | 66,000 |\n| विदित | 48,000 | | |\n| विनय | 16,000 | | |\n| सिया | 32,000 | 96,000 | | |\n| | | 2,04,000 | | 2,04,000 |\n\nउपयुक्त तिथि को, विनय सेवानिवृत्त हो गया तथा निम्न पर सहमति हुई :\n(i) स्टॉक के मूल्य को ₹ 10,000 से कम कर दिया जाएगा ।\n(ii) संयंत्र तथा मशीनरी का मूल्यांकन ₹ 80,000 पर किया जाएगा ।\n(iii) लेनदारों में सम्मिलित ₹ 4,500 की राशि का दावा नहीं किया जाएगा ।\n(iv) देनदारों का मूल्यांकन ₹ 30,000 किया गया ।\n(v) विनय को देय राशि विनय के ऋण खाते में स्थानान्तरित की जाएगी ।\nपुनर्मूल्यांकन खाता तथा विनय का पूँजी खाता तैयार कीजिए ।",
+    "options": []
+   },
+   "answer": "Revaluation Account: Debit side: To Stock A/c ₹ 10,000, To Debtors A/c ₹ 4,000, To Gain on Revaluation transferred to Partners' Capital Accounts (Vidit ₹ 1,500, Vinay ₹ 1,500, Siya ₹ 1,500) ₹ 4,500; Credit side: By Plant A/c ₹ 14,000, By Creditor A/c ₹ 4,500 (Total ₹ 18,500); Vinay's Capital Account: Debit side: To Vinay's Loan A/c ₹ 23,500; Credit side: By Balance b/d ₹ 16,000, By Revaluation A/c ₹ 1,500, By General Reserve ₹ 6,000 (Total ₹ 23,500)."
+  },
+  {
+   "question_number": "8",
+   "part": "A",
+   "chapter": "Issue and Redemption of Debentures",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "Pass the necessary journal entries in the books of Pankaj Limited for the issue of Debentures in the following cases :\n(a) Issued 7500, 10% Debentures of ₹ 100 each at a discount of ₹ 10,000 redeemable at a premium of 5%.\n(b) Issued 5000, 10% Debentures of ₹ 100 each at a premium of 10% redeemable at a premium of 10%.\n(c) Issued 1000, 9% Debentures of ₹ 100 each at par redeemable at par.\n(d) Issued ₹ 2,00,000, 9% Debentures of ₹ 100 each at a discount of 10% redeemable at par.\n(e) Issued 5000, 9% Debentures of ₹ 100 each at 20% premium redeemable at par.",
+    "options": []
+   },
+   "hi": {
+    "text": "निम्नलिखित स्थितियों में पंकज लिमिटेड की पुस्तकों में ऋणपत्रों के निर्गम की आवश्यक रोज़नामा प्रविष्टियाँ कीजिए :\n(क) ₹ 100 प्रत्येक के 7500, 10% ऋणपत्रों का निर्गम ₹ 10,000 के बट्टे पर किया गया, जिनका शोधन 5% के प्रीमियम पर करना है ।\n(ख) ₹ 100 प्रत्येक के 5000, 10% ऋणपत्रों का निर्गम 10% प्रीमियम पर किया गया, जिनका शोधन 10% प्रीमियम पर करना है ।\n(ग) ₹ 100 प्रत्येक के 1000, 9% ऋणपत्रों का निर्गम सममूल्य पर किया गया, जिनका शोधन सममूल्य पर करना है ।\n(घ) ₹ 100 प्रत्येक के ₹ 2,00,000, 9% ऋणपत्रों का निर्गम 10% के बट्टे पर किया गया, जिनका शोधन सममूल्य पर करना है ।\n(ङ) ₹ 100 प्रत्येक के 5000, 9% ऋणपत्रों का निर्गम 20% प्रीमियम पर किया गया, जिनका शोधन सममूल्य पर करना है ।",
+    "options": []
+   },
+   "answer": "(a) Bank A/c Dr. ₹ 7,40,000 to Debentures Application and Allotment A/c ₹ 7,40,000; Debentures Application and Allotment A/c Dr. ₹ 7,40,000, Loss on issue of Debenture A/c Dr. ₹ 47,500 to 10% Debentures A/c ₹ 7,50,000, To Premium on Redemption of Debentures A/c ₹ 37,500; (b) Bank A/c Dr. ₹ 5,50,000 to Debenture Application and Allotment A/c ₹ 5,50,000; Debenture Application and Allotment A/c Dr. ₹ 5,50,000, Loss on issue of Debenture A/c Dr. ₹ 50,000 to 10% Debenture A/c ₹ 5,00,000, To Premium on Redemption of Debentures A/c ₹ 50,000, To Securities Premium Reserve A/c ₹ 50,000; (c) Bank A/c Dr. ₹ 1,00,000 to Debentures Application and Allotment A/c ₹ 1,00,000; Debentures Application and Allotment A/c Dr. ₹ 1,00,000 to 9% Debentures A/c ₹ 1,00,000; (d) Bank A/c Dr. ₹ 1,80,000 to Debentures Application and Allotment A/c ₹ 1,80,000; Debentures Application and Allotment A/c Dr. ₹ 1,80,000, Loss/Discount on issue of Debentures A/c Dr. ₹ 20,000 to 9% Debentures A/c ₹ 2,00,000; (e) Bank A/c Dr. ₹ 6,00,000 to Debentures Application and Allotment A/c ₹ 6,00,000; Debentures Application and Allotment A/c Dr. ₹ 6,00,000 to 9% Debentures A/c ₹ 5,00,000, To Securities Premium Reserve A/c ₹ 1,00,000."
+  },
+  {
+   "question_number": "9",
+   "part": "A",
+   "chapter": "Accounting for Partnership Basic Concepts",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "From the following Receipts and Payments Account of Ziya Educational Society for the year ended 31st March, 2021, prepare Income and Expenditure Account for the year ended 31st March, 2021 :\n\nReceipts and Payments Account of Ziya Educational Society\nfor the year ended 31st March, 2021\n\n| Receipts | Amount (₹) | Payments | Amount (₹) |\n|---|---|---|---|\n| Balance b/d | 25,500 | Honorarium | 2,000 |\n| Subscriptions | 34,000 | Computer | 10,000 |\n| Sale of old newspapers | 700 | Repairs | 1,000 |\n| Interest on Investments | 2,800 | Salaries | 13,000 |\n| | | Sundry Expenses | 1,000 |\n| | | Balance c/d | 36,000 |\n| | 63,000 | | 63,000 |\n\nAdditional Information :\n(i) Subscriptions outstanding on 1st April, 2020 were ₹ 900 and Subscriptions outstanding on 31st March, 2021 were ₹ 1,900.\n(ii) Salaries outstanding on 31st March, 2021 were ₹ 2,000.",
+    "options": []
+   },
+   "hi": {
+    "text": "31 मार्च, 2021 को समाप्त हुए वर्ष के लिए ‘जिया एजुकेशनल सोसायटी’ के निम्नलिखित प्राप्ति एवं भुगतान खाते से 31 मार्च, 2021 को समाप्त हुए वर्ष के लिए आय एवं व्यय खाता तैयार कीजिए :\n\n31 मार्च, 2021 को समाप्त हुए वर्ष के लिए जिया एजुकेशनल सोसायटी का\nप्राप्ति एवं भुगतान खाता\n\n| प्राप्तियाँ | राशि (₹) | भुगतान | राशि (₹) |\n|---|---|---|---|\n| शेष आगे लाए | 25,500 | मानदेय | 2,000 |\n| चन्दा | 34,000 | कम्प्यूटर | 10,000 |\n| पुराने समाचार-पत्रों का विक्रय | 700 | मरम्मत | 1,000 |\n| निवेश पर ब्याज | 2,800 | वेतन | 13,000 |\n| | | विविध व्यय | 1,000 |\n| | | शेष आगे ले गए | 36,000 |\n| | 63,000 | | 63,000 |\n\nअतिरिक्त सूचना :\n(i) 1 अप्रैल, 2020 को अदत्त चन्दा ₹ 900 तथा 31 मार्च, 2021 को अदत्त चन्दा ₹ 1,900 था ।\n(ii) 31 मार्च, 2021 को अदत्त वेतन ₹ 2,000 था ।",
+    "options": []
+   },
+   "answer": "Income and Expenditure Account showing Honorarium ₹ 2,000, Repairs ₹ 1,000, Salaries ₹ 15,000 (including outstanding ₹ 2,000), Sundry expenses ₹ 1,000, Subscription ₹ 35,000 (34,000 + 1,900 - 900), Sale of old newspapers ₹ 700, Interest on investment ₹ 2,800, and Excess of Income over Expenditure (Surplus) ₹ 19,500."
+  },
+  {
+   "question_number": "10",
+   "part": "B-I",
+   "chapter": "Cash Flow Statement",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "easy",
+   "en": {
+    "text": "State with reason, whether ‘Redemption of Debentures’ would result in inflow, outflow or no flow of cash while preparing Cash Flow Statement.",
+    "options": []
+   },
+   "hi": {
+    "text": "रोकड़ प्रवाह विवरण तैयार करते समय ‘ऋणपत्रों के शोधन’ का परिणाम रोकड़ का अन्तर्वाह, बहिरवाह अथवा कोई प्रवाह नहीं होगा, कारण सहित बताइए ।",
+    "options": []
+   },
+   "answer": "Redemption of debentures would result in outflow of cash. Reason: It involves use of cash for the payment of debentures."
+  },
+  {
+   "question_number": "11(a)",
+   "part": "B-I",
+   "chapter": "Analysis of Financial Statements",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "From the following information of Shruti Ltd., prepare Comparative Statement of Profit and Loss :\n\n| Particulars | 2020 – 21 (₹) | 2019 – 20 (₹) |\n|---|---|---|\n| Revenue from operations | 15,00,000 | 10,00,000 |\n| Expenses | 3,00,000 | 2,00,000 |\n| Tax Rate 30% | | |",
+    "options": []
+   },
+   "hi": {
+    "text": "(क) श्रुति लिमिटेड की निम्नलिखित सूचना से, तुलनात्मक लाभ-हानि विवरण तैयार कीजिए :\n\n| विवरण | 2020 – 21 (₹) | 2019 – 20 (₹) |\n|---|---|---|\n| प्रचालनों से आगम | 15,00,000 | 10,00,000 |\n| व्यय | 3,00,000 | 2,00,000 |\n| कर दर 30% | | |",
+    "options": []
+   },
+   "answer": "Revenue from operations: Absolute Change ₹ 5,00,000, % Change 50. Less expenses: Absolute Change ₹ 1,00,000, % Change 50. Profit before Tax: Absolute Change ₹ 4,00,000, % Change 50. Less Tax 30%: Absolute Change ₹ 1,20,000, % Change 50. Profit after Tax: Absolute Change ₹ 2,80,000, % Change 50."
+  },
+  {
+   "question_number": "11(b)",
+   "part": "B-I",
+   "chapter": "Analysis of Financial Statements",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "From the following Balance Sheet of Avinash Ltd. as on 31st March, 2021, prepare a Comparative Balance Sheet :\n\nBalance Sheet of Avinash Ltd. as at 31st March, 2021\n\n| Particulars | Note No. | 31.3.2021 (₹) | 31.3.2020 (₹) |\n|---|---|---|---|\n| I – Equity and Liabilities : | | | |\n| 1. Shareholders’ Funds | | | |\n| Share Capital | | 30,00,000 | 20,00,000 |\n| 2. Non-Current Liabilities | | | |\n| Long-term Borrowings | | — | — |\n| 3. Current Liabilities | | | |\n| Trade Payables | | 6,00,000 | 5,00,000 |\n| Total | | 36,00,000 | 25,00,000 |\n| II – Assets : | | | |\n| 1. Non-Current Assets | | | |\n| Fixed Assets | | 24,00,000 | 15,00,000 |\n| 2. Current Assets | | | |\n| Inventories | | 12,00,000 | 10,00,000 |\n| Total | | 36,00,000 | 25,00,000 |",
+    "options": []
+   },
+   "hi": {
+    "text": "(ख) 31 मार्च, 2021 को अविनाश लिमिटेड के निम्नलिखित स्थिति विवरण से तुलनात्मक स्थिति विवरण तैयार कीजिए :\n\n31 मार्च, 2021 को अविनाश लिमिटेड का स्थिति विवरण\n\n| विवरण | नोट सं. | 31.3.2021 (₹) | 31.3.2020 (₹) |\n|---|---|---|---|\n| I – समता तथा देयताएँ : | | | |\n| 1. अंशधारक निधियाँ | | | |\n| अंश पूँजी | | 30,00,000 | 20,00,000 |\n| 2. अचल देयताएँ | | | |\n| दीर्घकालीन उधार | | — | — |\n| 3. चालू देयताएँ | | | |\n| व्यापारिक देय | | 6,00,000 | 5,00,000 |\n| कुल | | 36,00,000 | 25,00,000 |\n| II – परिसम्पत्तियाँ : | | | |\n| 1. अचल परिसम्पत्तियाँ | | | |\n| स्थायी परिसम्पत्तियाँ | | 24,00,000 | 15,00,000 |\n| 2. चालू परिसम्पत्तियाँ | | | |\n| मालसूची (स्टॉक) | | 12,00,000 | 10,00,000 |\n| कुल | | 36,00,000 | 25,00,000 |",
+    "options": []
+   },
+   "answer": "Shareholder's funds: Absolute Change ₹ 10,00,000, Percentage Change 50. Current Liabilities: Absolute Change ₹ 1,00,000, Percentage Change 20. Total Equity and Liabilities: Absolute Change ₹ 11,00,000, Percentage Change 44. Non-Current Assets: Absolute Change ₹ 9,00,000, Percentage Change 60. Current Assets: Absolute Change ₹ 2,00,000, Percentage Change 20. Total Assets: Absolute Change ₹ 11,00,000, Percentage Change 44."
+  },
+  {
+   "question_number": "12",
+   "part": "B-I",
+   "chapter": "Cash Flow Statement",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "hard",
+   "en": {
+    "text": "Calculate ‘Cash Flows from Operating Activities’ for the year ended 31st March, 2021 from the following Balance Sheet of Raman Ltd. as at 31st March, 2021 :\n\nBalance Sheet of Raman Ltd. as at 31st March, 2021\n\n| Particulars | Note No. | 31.3.2021 (₹) | 31.3.2020 (₹) |\n|---|---|---|---|\n| I – Equity and Liabilities : | | | |\n| 1. Shareholders’ Funds | | | |\n| (a) Share Capital | | 7,50,000 | 7,00,000 |\n| (b) Reserves and Surplus | 1 | 1,25,000 | 55,000 |\n| 2. Non-Current Liabilities | | | |\n| Long-term Borrowings | | 1,00,000 | 62,500 |\n| 3. Current Liabilities | | | |\n| (a) Short-term Borrowings | 2 | 6,000 | 5,000 |\n| (b) Trade Payables | | 7,500 | 41,500 |\n| (c) Short-term Provisions | 3 | 9,000 | 5,500 |\n| Total | | 9,97,500 | 8,69,500 |\n| II – Assets : | | | |\n| 1. Non-Current Assets | | | |\n| Fixed Assets | | | |\n| (a) Tangible Assets | 4 | 9,30,000 | 8,05,000 |\n| (b) Intangible Assets | 5 | 25,00,000 | 15,000 |\n| 2. Current Assets | | | |\n| (a) Current Investments | | 4,000 | 2,500 |\n| (b) Inventories | | 18,500 | 29,500 |\n| (c) Trade Receivables | | 13,000 | 11,500 |\n| (d) Cash and Cash Equivalents | | 7,000 | 6,000 |\n| Total | | 9,97,500 | 8,69,500 |\n\nNotes to Accounts :\n\n| Note No. | Particulars | 31.3.2021 (₹) | 31.3.2020 (₹) |\n|---|---|---|---|\n| 1 | Reserves and Surplus (Balance in Statement of Profit and Loss) | 1,25,000 | 55,000 |\n| 2 | Short-term Borrowings (Bank Overdraft) | 6,000 | 5,000 |\n| 3 | Short-term Provisions (Provision for Tax) | 9,000 | 5,500 |\n| 4 | Tangible Assets (Machinery Less Accumulated Depreciation) | 10,00,000 (70,000) 9,30,000 | 8,50,000 (45,000) 8,05,000 |\n| 5 | Intangible Assets (Patents) | 25,000 | 15,000 |\n\nAdditional Information :\nTax paid during the year amounted to ₹ 6,500.",
+    "options": []
+   },
+   "hi": {
+    "text": "31 मार्च, 2021 को रमन लिमिटेड के निम्नलिखित स्थिति विवरण से 31 मार्च, 2021 को समाप्त हुए वर्ष के लिए ‘प्रचालन गतिविधियों से रोकड़ प्रवाह’ की गणना कीजिए :\n\n31 मार्च, 2021 को रमन लिमिटेड का स्थिति विवरण\n\n| विवरण | नोट सं. | 31.3.2021 (₹) | 31.3.2020 (₹) |\n|---|---|---|---|\n| I – समता तथा देयताएँ : | | | |\n| 1. अंशधारक निधियाँ | | | |\n| (क) अंश पूँजी | | 7,50,000 | 7,00,000 |\n| (ख) संचय एवं आधिक्य | 1 | 1,25,000 | 55,000 |\n| 2. अचल देयताएँ | | | |\n| दीर्घकालीन उधार | | 1,00,000 | 62,500 |\n| 3. चालू देयताएँ | | | |\n| (क) लघुकालीन उधार | 2 | 6,000 | 5,000 |\n| (ख) व्यापारिक देय | | 7,500 | 41,500 |\n| (ग) लघुकालीन प्रावधान | 3 | 9,000 | 5,500 |\n| कुल | | 9,97,500 | 8,69,500 |\n| II – परिसम्पत्तियाँ : | | | |\n| 1. अचल परिसम्पत्तियाँ | | | |\n| स्थायी परिसम्पत्तियाँ | | | |\n| (क) मूर्त परिसम्पत्तियाँ | 4 | 9,30,000 | 8,05,000 |\n| (ख) अमूर्त परिसम्पत्तियाँ | 5 | 25,000 | 15,000 |\n| 2. चालू परिसम्पत्तियाँ | | | |\n| (क) चालू निवेश | | 4,000 | 2,500 |\n| (ख) मालसूची (स्टॉक) | | 18,500 | 29,500 |\n| (ग) व्यापारिक प्राप्य | | 13,000 | 11,500 |\n| (घ) रोकड़ एवं रोकड़ तुल्य | | 7,000 | 6,000 |\n| कुल | | 9,97,500 | 8,69,500 |\n\nखातों के नोट्स\n\n| नोट सं. | विवरण | 31.3.2021 (₹) | 31.3.2020 (₹) |\n|---|---|---|---|\n| 1 | संचय एवं आधिक्य (अर्थात् लाभ-हानि विवरण का शेष) | 1,25,000 | 55,000 |\n| 2 | लघुकालीन उधार (बैंक अधिविकर्ष) | 6,000 | 5,000 |\n| 3 | लघुकालीन प्रावधान (कर प्रावधान) | 9,000 | 5,500 |\n| 4 | मूर्त परिसम्पत्तियाँ (मशीनरी कम एकत्रित मूल्यह्रास) | 10,00,000 (70,000) 9,30,000 | 8,50,000 (45,000) 8,05,000 |\n| 5 | अमूर्त परिसम्पत्तियाँ (पेटेण्ट्स) | 25,000 | 15,000 |\n\nअतिरिक्त सूचना :\nवर्ष में ₹ 6,500 का कर भुगतान किया गया ।",
+    "options": []
+   },
+   "answer": "Net profit before tax and extraordinary items ₹ 80,000, Add Depreciation ₹ 25,000, Net profit before changes in working capital ₹ 1,05,000, Inventories decrease ₹ 11,000, Trade Receivables increase (1,500), Trade payables decrease (34,000), Cash generated from operations ₹ 80,500, Less Tax paid (6,500), Cash Flow from operating activities ₹ 74,000."
+  }
+ ],
+ "marking_scheme": "MS_67_2_1_Accountancy.pdf",
+ "key_disagreements": [],
+ "total_marks": 40,
+ "omitted": [],
+ "marks_reviewed": "marks are as printed (2, 3, 5 per question, total 40); the part labels A / B-I come from the config, not the paper"
+}

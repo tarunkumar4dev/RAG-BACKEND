@@ -1,0 +1,933 @@
+{
+ "exam": "CBSE",
+ "year": 2025,
+ "subject": "Science",
+ "class_grade": "10",
+ "paper": "31/1/1",
+ "source_pdf": "31_1_1_Science.pdf",
+ "questions": [
+  {
+   "question_number": "1",
+   "part": "A",
+   "chapter": "Chemical Reactions and Equations",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Electrolysis of water is a decomposition reaction. The mass ratio (M_H : M_O) of hydrogen and oxygen gases liberated at the electrodes during electrolysis of water is :",
+    "options": [
+     "8 : 1",
+     "2 : 1",
+     "1 : 2",
+     "1 : 8"
+    ]
+   },
+   "hi": {
+    "text": "जल का विद्युत-अपघटन एक वियोजन (अपघटन) अभिक्रिया है। जल के विद्युत-अपघटन के समय इलेक्ट्रोडों पर मुक्त गैसों – हाइड्रोजन और ऑक्सीजन के द्रव्यमानों का अनुपात (M_H : M_O) होता है :",
+    "options": [
+     "8 : 1",
+     "2 : 1",
+     "1 : 2",
+     "1 : 8"
+    ]
+   },
+   "answer": "D: 1:8"
+  },
+  {
+   "question_number": "2",
+   "part": "A",
+   "chapter": "Metals and Non-metals",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "The products formed when Aluminium and Magnesium are burnt in the presence of air respectively are :",
+    "options": [
+     "Al_3O_4 and MgO_2",
+     "Al_2O_3 and MgO",
+     "Al_3O_4 and MgO",
+     "Al_2O_3 and MgO_2"
+    ]
+   },
+   "hi": {
+    "text": "वायु की उपस्थिति में ऐलुमिनियम और मैग्नीशियम के दहन होने पर बनने वाले उत्पाद क्रमशः हैं :",
+    "options": [
+     "Al_3O_4 और MgO_2",
+     "Al_2O_3 और MgO",
+     "Al_3O_4 और MgO",
+     "Al_2O_3 और MgO_2"
+    ]
+   },
+   "answer": "B: Al2O3 and MgO"
+  },
+  {
+   "question_number": "3",
+   "part": "A",
+   "chapter": "Acids, Bases and Salts",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "The following table shows the pH values of four solutions A, B, C and D on a pH scale :\n\n| 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| | | (D) | | (A) | | (B) | | | | | | (C) | |\n\nThe solutions A, B, C and D respectively are of a",
+    "options": [
+     "Strong acid, weak acid, neutral, strong base",
+     "Weak acid, neutral, weak base, strong base",
+     "Weak acid, neutral, strong base, weak base",
+     "Weak acid, neutral, strong base, strong acid"
+    ]
+   },
+   "hi": {
+    "text": "निम्नलिखित तालिका में pH स्केल पर चार विलयनों A, B, C और D के pH मान दर्शाए गए हैं :\n\n| 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| | | (D) | | (A) | | (B) | | | | | | (C) | |\n\nये चारों विलयन A, B, C और D क्रमशः हैं",
+    "options": [
+     "प्रबल अम्ल, दुर्बल अम्ल, उदासीन, प्रबल क्षारक",
+     "दुर्बल अम्ल, उदासीन, दुर्बल क्षारक, प्रबल क्षारक",
+     "दुर्बल अम्ल, उदासीन, प्रबल क्षारक, दुर्बल क्षारक",
+     "दुर्बल अम्ल, उदासीन, प्रबल क्षारक, प्रबल अम्ल"
+    ]
+   },
+   "answer": "D: Weak acid, neutral, strong base, strong acid"
+  },
+  {
+   "question_number": "4",
+   "part": "A",
+   "chapter": "Acids, Bases and Salts",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Consider the following reactions :\n(i) Dilute hydrochloric acid reacts with sodium hydroxide.\n(ii) Magnesium oxide reacts with dilute hydrochloric acid.\n(iii) Carbon dioxide reacts with sodium hydroxide.\nIt is found that in each case :\n(A) Salt and water is formed.\n(B) Neutral salts are formed.\n(C) Hydrogen gas is formed.\n(D) Acidic salts are formed.",
+    "options": [
+     "Salt and water is formed.",
+     "Neutral salts are formed.",
+     "Hydrogen gas is formed.",
+     "Acidic salts are formed."
+    ]
+   },
+   "hi": {
+    "text": "निम्नलिखित अभिक्रियाओं पर विचार कीजिए :\n(i) तनु हाइड्रोक्लोरिक अम्ल, सोडियम हाइड्रोक्साइड से अभिक्रिया करता है।\n(ii) मैग्नीशियम ऑक्साइड, तनु हाइड्रोक्लोरिक अम्ल से अभिक्रिया करता है।\n(iii) कार्बन डाइऑक्साइड, सोडियम हाइड्रोक्साइड से अभिक्रिया करती है।\nयह पाया जाता है कि प्रत्येक प्रकरण में :\n(A) लवण और जल बनता है।\n(B) उदासीन लवण बनते हैं।\n(C) हाइड्रोजन गैस बनती है।\n(D) अम्लीय लवण बनते हैं।",
+    "options": [
+     "लवण और जल बनता है।",
+     "उदासीन लवण बनते हैं।",
+     "हाइड्रोजन गैस बनती है।",
+     "अम्लीय लवण बनते हैं।"
+    ]
+   },
+   "answer": "A: Salt and water is formed"
+  },
+  {
+   "question_number": "5",
+   "part": "A",
+   "chapter": "Metals and Non-metals",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "hard",
+   "en": {
+    "text": "Reaction between two elements A and B, forms a compound C. A loses electrons and B gains electrons. Which one of the following properties will not be shown by compound C ?",
+    "options": [
+     "It has high melting point.",
+     "It is highly soluble in water.",
+     "It has weak electrostatic forces of attraction between its oppositely charged ions.",
+     "It conducts electricity in its molten state or aqueous solution."
+    ]
+   },
+   "hi": {
+    "text": "दो तत्त्वों A और B के बीच अभिक्रिया से कोई यौगिक C बनता है। A इलेक्ट्रॉन खोता है तथा B इलेक्ट्रॉन ग्रहण करता है। यौगिक C निम्नलिखित में से कौन-सा एक गुण नहीं दर्शाएगा ?",
+    "options": [
+     "इसका गलनांक उच्च है।",
+     "यह जल में अत्यधिक विलेय है।",
+     "इसके विजातीय (विपरीत आवेशित) आयनों के बीच दुर्बल स्थिर-वैद्युत आकर्षण बल है।",
+     "यह अपनी गलित अवस्था अथवा जलीय विलयन में विद्युत चालन करता है।"
+    ]
+   },
+   "answer": "C: It has weak electrostatic forces of attraction between its oppositely charged ions."
+  },
+  {
+   "question_number": "6",
+   "part": "A",
+   "chapter": "Metals and Non-metals",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "The metals obtained from their molten chlorides by the process of electrolytic reduction are :",
+    "options": [
+     "Gold and silver",
+     "Calcium and magnesium",
+     "Aluminium and silver",
+     "Sodium and iron"
+    ]
+   },
+   "hi": {
+    "text": "विद्युत-अपघटनी अपचयन प्रक्रिया द्वारा गलित क्लोराइडों से प्राप्त होने वाली धातुएँ हैं :",
+    "options": [
+     "गोल्ड और सिल्वर",
+     "कैल्शियम और मैग्नीशियम",
+     "ऐलुमिनियम और सिल्वर",
+     "सोडियम और आयरन"
+    ]
+   },
+   "answer": "B: Calcium and Magnesium"
+  },
+  {
+   "question_number": "8",
+   "part": "A",
+   "chapter": "Life Processes",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Secretion of less saliva in mouth will effect the conversion of :",
+    "options": [
+     "proteins into amino acids",
+     "fats into fatty acids and glycerol",
+     "starch into simple sugars",
+     "sugars into alcohol"
+    ]
+   },
+   "hi": {
+    "text": "मुँह में लार का कम मात्रा में स्रावित होना किस परिवर्तन को प्रभावित करता है ?",
+    "options": [
+     "प्रोटीनों से ऐमीनो अम्ल",
+     "वसा से वसीय अम्ल और ग्लिसरॉल",
+     "स्टार्च से सरल शर्करा",
+     "शर्करा से ऐल्कोहॉल"
+    ]
+   },
+   "answer": "C: starch into simple sugars"
+  },
+  {
+   "question_number": "9",
+   "part": "A",
+   "chapter": "Control and Coordination",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "The plant hormone whose concentration stimulates the cells to grow longer on the side of the shoot which is away from light is :",
+    "options": [
+     "Cytokinins",
+     "Gibberellins",
+     "Adrenaline",
+     "Auxins"
+    ]
+   },
+   "hi": {
+    "text": "वह कौन-सा पादप हॉर्मोन है जिसकी सांद्रता, प्ररोह के प्रकाश से दूर वाले भाग की कोशिकाओं को लम्बाई में वृद्धि के लिए उद्दीपित करती है ?",
+    "options": [
+     "साइटोकाइिन",
+     "जिब्बरेलिन",
+     "ऐड्रिनलीन",
+     "ऑक्सिन"
+    ]
+   },
+   "answer": "D: Auxins"
+  },
+  {
+   "question_number": "10",
+   "part": "A",
+   "chapter": "How do Organisms Reproduce",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "The correct/true statement(s) for a bisexual flower is/are :\n(i) They possess both stamen and pistil.\n(ii) They possess either stamen or pistil.\n(iii) They exhibit either self-pollination or cross-pollination.\n(iv) They cannot produce fruits on their own.",
+    "options": [
+     "(i) only",
+     "(iv) only",
+     "(i) and (iii)",
+     "(i) and (iv)"
+    ]
+   },
+   "hi": {
+    "text": "उभयलिंगी पुष्प के विषय में सही कथन है/हैं :\n(i) इनमें पुंकेशर और स्त्रीकेशर दोनों होते हैं।\n(ii) इनमें या तो पुंकेशर होता है अथवा स्त्रीकेशर होता है।\n(iii) ये या तो स्वपरागण दर्शाते हैं अथवा परपरागण दर्शाते हैं।\n(iv) ये अपने आप फल उत्पन्न नहीं कर सकते हैं।",
+    "options": [
+     "केवल (i)",
+     "केवल (iv)",
+     "(i) और (iii)",
+     "(i) और (iv)"
+    ]
+   },
+   "answer": "C: (i) and (iii)"
+  },
+  {
+   "question_number": "11",
+   "part": "A",
+   "chapter": "Heredity",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "If pea plants with round and green seeds (RRyy) are crossed with pea plants having wrinkled and yellow seeds (rrYY), the seeds developed by the plants of F1 generation will be :",
+    "options": [
+     "50% round and green",
+     "75% wrinkled and green",
+     "100% round and yellow",
+     "75% wrinkled and yellow"
+    ]
+   },
+   "hi": {
+    "text": "गोल और हरे (RRyy) बीजों वाले मटर के पौधों की झुर्रीदार और पीले (rrYY) बीजों वाले मटर के पौधों के साथ संकरण कराया गया । F1 संतति के पौधों द्वारा विकसित बीज होंगे :",
+    "options": [
+     "50% गोल और हरे",
+     "75% झुर्रीदार और हरे",
+     "100% गोल और पीले",
+     "75% झुर्रीदार और पीले"
+    ]
+   },
+   "answer": "C: 100% round and yellow"
+  },
+  {
+   "question_number": "12",
+   "part": "A",
+   "chapter": "Life Processes",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "The breakdown of glucose has taken the following pathway : Glucose -> (a) -> Pyruvate + Energy -> (b) -> Lactic acid + Energy. The sites 'a' and 'b' respectively are :",
+    "options": [
+     "Mitochondria and Oxygen deficient muscle cells",
+     "Cytoplasm and Oxygen rich muscle cells",
+     "Cytoplasm and Yeast cells",
+     "Cytoplasm and Oxygen deficient muscle cells"
+    ]
+   },
+   "hi": {
+    "text": "निम्नलिखित ग्लूकोज़ के विखण्डन का पथ दर्शाया गया है : ग्लूकोज़ -> (a) -> पायरुवेट + ऊर्जा -> (b) -> लैैक्टिक अम्ल + ऊर्जा. स्थल 'a' और 'b' क्रमशः हैं :",
+    "options": [
+     "माइटोकॉन्ड्रिया और ऑक्सीजन के अभाव वाली पेशीय कोशिकाएँ",
+     "कोशिकाद्रव्य और ऑक्सीजन प्रचुर पेशीय कोशिकाएँ",
+     "कोशिकाद्रव्य और यीस्ट कोशिकाएँ",
+     "कोशिकाद्रव्य और ऑक्सीजन के अभाव वाली पेशीय कोशिकाएँ"
+    ]
+   },
+   "answer": "D: Cytoplasm and Oxygen deficient muscle cells"
+  },
+  {
+   "question_number": "13",
+   "part": "A",
+   "chapter": "Light Reflection and Refraction",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Mirror 'X' is used to concentrate sunlight in solar furnace and Mirror 'Y' is fitted on the side of the vehicle to see the traffic behind the driver. Which of the following statements are true for the two mirrors ?\n(i) The image formed by mirror 'X' is real, diminished and at its focus.\n(ii) The image formed by mirror 'Y' is virtual, diminished and erect.\n(iii) The image formed by mirror 'X' is virtual, diminished and erect.\n(iv) The image formed by mirror 'Y' is real, diminished and at its focus.",
+    "options": [
+     "(i) and (ii)",
+     "(ii) and (iii)",
+     "(iii) and (iv)",
+     "(i) and (iv)"
+    ]
+   },
+   "hi": {
+    "text": "दर्पण 'X' सूर्य के प्रकाश को सौर भट्टी में सांद्रित करता है तथा दर्पण 'Y' वाहनों के पार्श्व में ड्राइवरों को पीछे के ट्रैफिक को देखने के लिए लगाया जाता है । इन दो दर्पणों के विषय में निम्नलिखित में से कौन-से कथन सही हैं ?\n(i) दर्पण 'X' द्वारा बना प्रतिबिम्ब वास्तविक, छोटा और इसके फोकस पर होता है ।\n(ii) दर्पण 'Y' द्वारा बना प्रतिबिम्ब आभासी, छोटा और सीधा होता है ।\n(iii) दर्पण 'X' द्वारा बना प्रतिबिम्ब आभासी, छोटा और सीधा है ।\n(iv) दर्पण 'Y' द्वारा बना प्रतिबिम्ब वास्तविक, छोटा और इसके फोकस पर होता है ।",
+    "options": [
+     "(i) और (ii)",
+     "(ii) और (iii)",
+     "(iii) और (iv)",
+     "(i) और (iv)"
+    ]
+   },
+   "answer": "A: (i) and (ii)"
+  },
+  {
+   "question_number": "14",
+   "part": "A",
+   "chapter": "The Human Eye and Colorful World",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "An old person is suffering from an eye defect caused by weakening of ciliary muscles and diminishing flexibility of the eye lens. If the defect of vision is 'a' which can be corrected by lens 'b', then 'a' and 'b' respectively are :",
+    "options": [
+     "hypermetropia and convex lens",
+     "presbyopia and bifocal lens",
+     "myopia and concave lens",
+     "myopia and bifocal lens"
+    ]
+   },
+   "hi": {
+    "text": "कोई वृद्ध व्यक्ति पक्षमाबी पेशियों की दुर्बलता तथा अभिनेत्र लेंस के लचीलेपन में कमी होने के कारण दृष्टिदोष से पीड़ित है । यदि यह दृष्टिदोष 'a' है जिसका संशोधन लेंस 'b' द्वारा किया जा सकता है, तो 'a' और 'b' क्रमशः हैं :",
+    "options": [
+     "दीर्घ दृष्टि दोष और उत्तल लेंस",
+     "जरा दूरदृष्टिता और द्वifokसी लेंस",
+     "निकट दृष्टि दोष और अवतल लेंस",
+     "निकट दृष्टि दोष और द्विफोकसी लेंस"
+    ]
+   },
+   "answer": "B: Presbyopia and bifocal lens"
+  },
+  {
+   "question_number": "15",
+   "part": "A",
+   "chapter": "Our Environment",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Which of the following groups do not constitute a food chain ?\n(i) Wolf, rabbit, grass, lion\n(ii) Plankton, man, grasshopper, fish\n(iii) Hawk, grass, snake, grasshopper, frog\n(iv) Grass, snake, wolf, tiger",
+    "options": [
+     "(i) and (iv)",
+     "(i) and (iii)",
+     "(ii) and (iii)",
+     "(ii) and (iv)"
+    ]
+   },
+   "hi": {
+    "text": "निम्नलिखित में से कौन-कौन से समूह कोई आहार श्रृंखला नहीं बनाते हैं ?\n(i) भेड़िया, खरगोश, घास, शेर\n(ii) प्लवक, मानव, टिड्ड्डा, मछली\n(iii) बाज, घास, सर्प, टिड्ड्डा, मेंढक\n(iv) घास, सर्प, भेड़िया, बाघ",
+    "options": [
+     "(i) और (iv)",
+     "(i) और (iii)",
+     "(ii) और (iii)",
+     "(ii) और (iv)"
+    ]
+   },
+   "answer": "D: (ii) and (iv)"
+  },
+  {
+   "question_number": "16",
+   "part": "A",
+   "chapter": "Our Environment",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "The percentage of solar energy which is not converted into food energy by the leaves of green plants in a terrestrial ecosystem is about :",
+    "options": [
+     "1%",
+     "10%",
+     "90%",
+     "99%"
+    ]
+   },
+   "hi": {
+    "text": "किसी स्थलीय पारितंत्र में हरे पादपों की पत्तियों द्वारा प्राप्त सौर ऊर्जा का लगभग कितने प्रतिशत भाग खाद्य ऊर्जा में परिवर्तित नहीं होता है ?",
+    "options": [
+     "1%",
+     "10%",
+     "90%",
+     "99%"
+    ]
+   },
+   "answer": "D: 99%"
+  },
+  {
+   "question_number": "17",
+   "part": "A",
+   "chapter": "Chemical Reactions and Equations",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Assertion (A) : Decomposition reactions are generally endothermic reactions.\nReason (R) : Decomposition of organic matter into compost is an exothermic process.",
+    "options": [
+     "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+     "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+     "Assertion (A) is true, but Reason (R) is false.",
+     "Assertion (A) is false, but Reason (R) is true."
+    ]
+   },
+   "hi": {
+    "text": "अभिकथन (A) : अपघटन अभिक्रियाएँ सामान्यतः ऊष्माशोषी अभिक्रियाएँ होती हैं ।\nकारण (R) : कार्बनिक पदार्थ का कम्पोस्ट में अपघटन ऊष्माक्षेपी प्रक्रिया/अभिक्रिया है ।",
+    "options": [
+     "अभिकथन (A) और कारण (R) दोनों सही हैं और कारण (R), अभिकथन (A) की सही व्याख्या करता है ।",
+     "अभिकथन (A) और कारण (R) दोनों सही हैं, परन्तु कारण (R), अभिकथन (A) की सही व्याख्या नहीं करता है ।",
+     "अभिकथन (A) सही है, परन्तु कारण (R) ग़लत है ।",
+     "अभिकथन (A) ग़लत है, परन्तु कारण (R) सही है ।"
+    ]
+   },
+   "answer": "B: Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A)."
+  },
+  {
+   "question_number": "18",
+   "part": "A",
+   "chapter": "Heredity",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Assertion (A) : A human child bears all the basic features of human beings.\nReason (R) : It looks exactly like its parents, showing very little variations.",
+    "options": [
+     "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+     "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+     "Assertion (A) is true, but Reason (R) is false.",
+     "Assertion (A) is false, but Reason (R) is true."
+    ]
+   },
+   "hi": {
+    "text": "अभिकथन (A) : मानव संतान में मानवों के सभी आधारभूत लक्षण होते हैं ।\nकारण (R) : मानव संतान बहुत कम विभिन्नताएँ दर्शाते हुए तथ्यतः अपने माता-पिता जैसी ही दिखाई देती है ।",
+    "options": [
+     "अभिकथन (A) और कारण (R) दोनों सही हैं और कारण (R), अभिकथन (A) की सही व्याख्या करता है ।",
+     "अभिकथन (A) और कारण (R) दोनों सही हैं, परन्तु कारण (R), अभिकथन (A) की सही व्याख्या नहीं करता है ।",
+     "अभिकथन (A) सही है, परन्तु कारण (R) ग़लत है ।",
+     "अभिकथन (A) ग़लत है, परन्तु कारण (R) सही है ।"
+    ]
+   },
+   "answer": "C: Assertion (A) is true, but Reason (R) is false."
+  },
+  {
+   "question_number": "19",
+   "part": "A",
+   "chapter": "Magnetic Effects of Electric Current",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Assertion (A) : No two magnetic field lines are found to cross each other.\nReason (R) : The compass needle cannot point towards two directions at the point of intersection of two magnetic field lines.",
+    "options": [
+     "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+     "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+     "Assertion (A) is true, but Reason (R) is false.",
+     "Assertion (A) is false, but Reason (R) is true."
+    ]
+   },
+   "hi": {
+    "text": "अभिकथन (A) : दो चुम्बकीय क्षेत्र रेखाएँ परस्पर एक-दूसरे का प्रतिच्छेदन नहीं करती हैं ।\nकारण (R) : दिक्-सूचक सुई दो चुम्बकीय क्षेत्र रेखाओं के प्रतिच्छेदन बिन्दु पर दो दिशाओं की ओर संकेत नहीं कर सकती है ।",
+    "options": [
+     "अभिकथन (A) और कारण (R) दोनों सही हैं और कारण (R), अभिकथन (A) की सही व्याख्या करता है ।",
+     "अभिकथन (A) और कारण (R) दोनों सही हैं, परन्तु कारण (R), अभिकथन (A) की सही व्याख्या नहीं करता है ।",
+     "अभिकथन (A) सही है, परन्तु कारण (R) ग़लत है ।",
+     "अभिकथन (A) ग़लत है, परन्तु कारण (R) सही है ।"
+    ]
+   },
+   "answer": "A: Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A)."
+  },
+  {
+   "question_number": "20",
+   "part": "A",
+   "chapter": "Our Environment",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Assertion (A) : The amount of ozone in the atmosphere began to drop sharply in the 1980s.\nReason (R) : The oxygen atoms combine with molecular oxygen to form ozone.",
+    "options": [
+     "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+     "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+     "Assertion (A) is true, but Reason (R) is false.",
+     "Assertion (A) is false, but Reason (R) is true."
+    ]
+   },
+   "hi": {
+    "text": "अभिकथन (A) : 1980 से वायुमंडल में ओजोन की मात्रा में तीव्रता से गिरावट आने लगी ।\nकारण (R) : ऑक्सीजन के परमाणु, ऑक्सीजन के अणुओं से संयुक्त होकर ओजोन बनाते हैं ।",
+    "options": [
+     "अभिकथन (A) और कारण (R) दोनों सही हैं और कारण (R), अभिकथन (A) की सही व्याख्या करता है ।",
+     "अभिकथन (A) और कारण (R) दोनों सही हैं, परन्तु कारण (R), अभिकथन (A) की सही व्याख्या नहीं करता है ।",
+     "अभिकथन (A) सही है, परन्तु कारण (R) ग़लत है ।",
+     "अभिकथन (A) ग़लत है, परन्तु कारण (R) सही है ।"
+    ]
+   },
+   "answer": "B: Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A)."
+  },
+  {
+   "question_number": "21",
+   "part": "B",
+   "chapter": "Chemical Reactions and Equations",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "easy",
+   "en": {
+    "text": "A student performs the following experiment in his school laboratory.\n\nList two observations to justify that in this experiment a chemical change has taken place.",
+    "options": []
+   },
+   "hi": {
+    "text": "कोई छात्र अपने विद्यालय की प्रयोगशाला में निम्नलिखित प्रयोग करता है :\n\nऐसे दो प्रेक्षणों की सूची बनाइए जो यह पुष्टि करते हैं कि इस प्रयोग में कोई रासायनिक परिवर्तन हुआ है।",
+    "options": []
+   },
+   "answer": "• Evolution of gas\n• Change / Rise in temperature"
+  },
+  {
+   "question_number": "22",
+   "part": "B",
+   "chapter": "How do Organisms Reproduce",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "Draw labelled diagrams to show different stages of budding in Hydra.",
+    "options": []
+   },
+   "hi": {
+    "text": "नामांकित आरेख खींचकर हाइड्रा में मुकुलन के विभिन्न चरण दर्शाइए।",
+    "options": []
+   },
+   "answer": "diagram\nlabelling"
+  },
+  {
+   "question_number": "23(a)",
+   "part": "B",
+   "chapter": "Life Processes",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "Besides minimising the loss of blood, why is it essential to plug any leak in a blood vessel ? Name the component of blood which helps in this process and state how this component perform this function.",
+    "options": []
+   },
+   "hi": {
+    "text": "(क) रुधिर की हानि कम-से-कम होने के अतिरिक्त किसी वाहिनी से रक्तस्राव को अवरुद्ध करना (रोकना) क्यों अनिवार्य है ? रुधिर के उस संघटक का नाम लिखिए जो इस प्रक्रिया में सहायता करता है तथा उल्लेख कीजिए कि इस संघटक द्वारा इस कार्य का सम्पादन किस प्रकार किया जाता है।",
+    "options": []
+   },
+   "answer": "• Plugging of the leak in blood vessels prevents lowering of the blood pressure / maintains the efficiency of the pumping system.\n• Platelets\n• Help to clot the blood at the site of injury."
+  },
+  {
+   "question_number": "23(b)",
+   "part": "B",
+   "chapter": "Life Processes",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "(i) The transport system in plants is relatively slower than in animals. Give reasons.\n(ii) State the role of phloem in the transport of materials in plants.",
+    "options": []
+   },
+   "hi": {
+    "text": "अथवा\n(ख) (i) पादपों की वहन तंत्र प्रणाली जन्तुओं की अपेक्षा धीमी होती है । कारण दीजिए।\n(ii) पादपों में पदार्थों के स्थानान्तरण/परिवहन में फ़्लोएम की भूमिका का उल्लेख कीजिए।",
+    "options": []
+   },
+   "answer": "• Plants have low energy needs because they have a large proportion of dead cells in many tissues / Plants have low energy needs as they do not move\n• Translocation of soluble products of photosynthesis from leaves to other parts of the plant / It transports amino acids and other substances to storage organs of roots, fruits and seeds and to growing organs."
+  },
+  {
+   "question_number": "24",
+   "part": "B",
+   "chapter": "Light Reflection and Refraction",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "An object is placed at a distance of 60 cm from a concave lens of focal length 30 cm. Use lens formula to find the position of the image formed in this case.",
+    "options": []
+   },
+   "hi": {
+    "text": "कोई बिम्ब 30 cm फोकस दूरी के किसी अवतल लेंस से 60 cm दूरी पर स्थित है । लेंस सूत्र का उपयोग करके इस प्रकरण में प्रतिबिम्ब की स्थिति ज्ञात कीजिए।",
+    "options": []
+   },
+   "answer": "u = - 60 cm, f = -30 cm\n1/f = 1/v - 1/u\n1/(-30) = 1/v - 1/(-60)\n1/v = 1/(-30) - 1/60 = -3/60\nv = -20 cm\nPosition of image is 20 cm from a concave lens."
+  },
+  {
+   "question_number": "25(a)",
+   "part": "B",
+   "chapter": "Electricity",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "(a) A wire of resistance R is cut into three equal parts. If these three parts are then joined in parallel, calculate the total resistance of the combination so formed.",
+    "options": []
+   },
+   "hi": {
+    "text": "(क) प्रतिरोध R के किसी तार को तीन बराबर भागों में काटा गया है । यदि इन तीनों भागों को पार्श्वक्रम में संयोजित किया गया है, तो इस संयोजन का कुल प्रतिरोध परिकलित कीजिए।",
+    "options": []
+   },
+   "answer": "Resistance of each part = R/3\n1/Rp = 1/R1 + 1/R2 + 1/R3 = 3/R + 3/R + 3/R = 9/R\nRp = R/9"
+  },
+  {
+   "question_number": "25(b)",
+   "part": "B",
+   "chapter": "Electricity",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "easy",
+   "en": {
+    "text": "(b) Define electric power. When do we say that the power consumed in an electric circuit is 1 watt ?",
+    "options": []
+   },
+   "hi": {
+    "text": "अथवा\n(ख) विद्युत शक्ति की परिभाषा लिखिए । हम यह कब कहते हैं कि किसी विद्युत परिपथ में उपभुक्त शक्ति 1 वाट है ?",
+    "options": []
+   },
+   "answer": "• Electric power is the rate at which electrical energy is consumed or dissipated in an electrical circuit. / Electric power is electrical energy consumed per unit time.\n• When 1A current at 1V potential difference flows in a circuit. / Power consumed is 1W when 1J electrical energy is consumed in 1 s."
+  },
+  {
+   "question_number": "26",
+   "part": "B",
+   "chapter": "Our Environment",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "easy",
+   "en": {
+    "text": "\"Excessive use of chemicals and pesticides in agriculture adversely effect the environment.\" Justify this statement.",
+    "options": []
+   },
+   "hi": {
+    "text": "\"कृषि में रसायनों और पीड़नाशकों का अत्यधिक उपयोग पर्यावरण पर दुष्प्रभाव डालता है ।\" इस कथन की पुष्टि कीजिए।",
+    "options": []
+   },
+   "answer": "Chemicals/pesticides used by farmers get washed down into the soil or water bodies and affect biotic and abiotic components of the ecosystem. These chemicals are mostly non-biodegradable and get accumulated progressively at each trophic level (Biological magnification). Thus, the health of the organisms of all trophic levels is affected."
+  },
+  {
+   "question_number": "27(a)",
+   "part": "C",
+   "chapter": "Metals and Non-metals",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "\"Displacement reactions also play a key role in extracting metals in the middle of the reactivity series.\" Justify this statement with two examples.",
+    "options": []
+   },
+   "hi": {
+    "text": "\"सक्रियता श्रेणी में मध्य की धातुओं के निष्कर्षण में भी विस्थापन अभिक्रियाओं की मुख्य भूमिका होती है।\" दो उदाहरण देकर इस कथन की पुष्टि कीजिए।",
+    "options": []
+   },
+   "answer": "3 MnO2(s) + 4 Al(s) -> 3 Mn(l) + 2 Al2O3(s) + heat\nFe2O3(s) + 2 Al(s) -> 2 Fe(l) + Al2O3(s) + heat\nMetals towards the top of the reactivity series (Na, Mg, Ca) have more affinity for oxygen than carbon."
+  },
+  {
+   "question_number": "27(b)",
+   "part": "C",
+   "chapter": "Metals and Non-metals",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Why can metals high up in the reactivity series not be obtained by reduction of their oxides by carbon ?",
+    "options": []
+   },
+   "hi": {
+    "text": "सक्रियता श्रेणी में सबसे ऊपर स्थित धातुओं को उनके ऑक्साइडों को कार्बन द्वारा अपचायित करके प्राप्त क्यों नहीं किया जा सकता है ?",
+    "options": []
+   },
+   "answer": "Metals towards the top of the reactivity series (Na, Mg, Ca) have more affinity for oxygen than carbon."
+  },
+  {
+   "question_number": "28(a)",
+   "part": "C",
+   "chapter": "Metals and Non-metals",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "With the help of an activity, explain the conditions under which iron articles get rusted.",
+    "options": []
+   },
+   "hi": {
+    "text": "किसी क्रियाकलाप की सहायता से उन परिस्थितियों की व्याख्या कीजिए जिनमें लोहे (आयरन) की वस्तुओं पर जंग लगती है।",
+    "options": []
+   },
+   "answer": "Take three test tubes and place clean iron nails in each of them.\nLabel these test tubes A, B and C.\nPour some water in test tube A and cork it.\nPour boiled distilled water in test tube B, add about 1 mL of oil and cork it. The oil will float on water and prevent the air from dissolving in the water.\nPut some anhydrous calcium chloride in test tube C and cork it. Anhydrous calcium chloride will absorb the moisture, if any, from the air.\nIron nails rust in test tube A, but they do not rust in test tubes B and C.\nRusting of iron takes place when exposed to both air and water."
+  },
+  {
+   "question_number": "28(b)",
+   "part": "C",
+   "chapter": "Metals and Non-metals",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "(i) Name two metals which react violently with cold water. List any three observations which a student notes when these metal are dropped in a beaker containing water.\n(ii) Write a test to identify the gas evolved (if any) during the reaction of these metals with water.",
+    "options": []
+   },
+   "hi": {
+    "text": "(i) उन दो धातुओं के नाम लिखिए जो ठंडे जल के साथ तीक्ष्णता से अभिक्रिया करती हैं। उन तीन प्रेक्षणों की सूची बनाइए जिन्हें कोई छात्र इन धातुओं को जल से भरे बीकर में डालने पर नोट करेगा।\n(ii) इन धातुओं की जल के साथ अभिक्रिया में निकलने वाली गैस (यदि कोई है) की पहचान के लिए कोई परीक्षण लिखिए।",
+    "options": []
+   },
+   "answer": "Sodium, Potassium, Lithium\nA violent reaction occurs.\nLarge amount of heat is evolved.\nEvolved gas may catch fire.\nThe gas (bubbles) burns with a pop sound"
+  },
+  {
+   "question_number": "29",
+   "part": "C",
+   "chapter": "Control and Coordination",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Plants have neither a nervous system nor muscles, even then they respond to stimuli. For example, the leaves of chhui-mui (touch-me-not) plant when touched begin to fold up and droop.\n(a) How is the information communicated in \"touch-me-not\" plants ?\n(b) What enables the plant cells to bring out the observable response ?\n(c) Differentiate the movement mentioned above from the movement of tendrils in a pea plant.",
+    "options": []
+   },
+   "hi": {
+    "text": "पादपों में न तो तंत्रिका तंत्र होता है और न ही पेशियाँ होती हैं फिर भी वे उद्दीपन से अनुक्रिया करते हैं। उदाहरण के लिए छुई-मुई के पौधे की पत्तियाँ स्पर्श किए जाने पर मुड़कर मुरझा जाती हैं।\n(क) \"छुई-मुई\" के पौधों में सूचना का संचार किस प्रकार होता है ?\n(ख) पादप कोशिकाओं को दर्शनीय अनुक्रिया करने योग्य कौन बनाता है ?\n(ग) उपर्युक्त उल्लिखित गति और मटर के पौधे के प्रतानें की गति के बीच अन्तर स्पष्ट कीजिए।",
+    "options": []
+   },
+   "answer": "Plant cells use electrical– chemical means to convey information.\nPlant cells change shape by changing the amount of water in them (swelling or shrinking).\nIt is growth independent vs It is growth dependent"
+  },
+  {
+   "question_number": "30(a)",
+   "part": "C",
+   "chapter": "Heredity",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "What are chromosomes ?",
+    "options": []
+   },
+   "hi": {
+    "text": "गुणसूत्र क्या होते हैं ?",
+    "options": []
+   },
+   "answer": "Chromosomes carry genes which control the traits of an organism/chromosomes contain information for inheritance of features from parents to next generation in the form of DNA(Deoxy ribonucleic acid) molecule."
+  },
+  {
+   "question_number": "30(b)",
+   "part": "C",
+   "chapter": "Heredity",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Explain in brief how stability of DNA content of a species is ensured in sexually reproducing organisms ?",
+    "options": []
+   },
+   "hi": {
+    "text": "व्याख्या कीजिए कि लैंगिक जनन करने वाले जीवों की स्पीशीज़ में DNA की मात्रा का स्थायित्व किस प्रकार सुनिश्चित होता है ?",
+    "options": []
+   },
+   "answer": "Each cell has two copies of each chromosome, one from male and the other from female parents which get halved during the formation of germ cells/gametes.\nAfter fusion of the germ cells zygote is formed which restores the normal number of chromosomes and the same amount of DNA in the progeny."
+  },
+  {
+   "question_number": "31",
+   "part": "C",
+   "chapter": "Light Reflection and Refraction",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Draw ray diagrams to show the nature, position and relative size of the image formed by a convex mirror when the object is placed (i) at infinity and (ii) between infinity and pole P of the mirror.",
+    "options": []
+   },
+   "hi": {
+    "text": "किसी उत्तल दर्पण द्वारा बनने वाले प्रतिबिंब की प्रकृति, स्थिति और सापेक्ष साइज़ को दर्शाने के लिए उस प्रकरण में किरण आरेख खींचिए जिसमें बिम्ब (i) अनन्त पर स्थित है तथा (ii) दर्पण के ध्रुव P और अनन्त के बीच स्थित है।",
+    "options": []
+   },
+   "answer": "(i) IMAGE \n OBJECT \n1 1/2 \n(ii) IMAGE \n OBJECT \n1 1/2 \n(Note: Deduct 1/2 mark if arrows are not drawn.)"
+  },
+  {
+   "question_number": "32",
+   "part": "C",
+   "chapter": "Electricity",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Consider the following electric circuit :\nCalculate the values of the following :\n(a) The total resistance of the circuit\n(b) The total current drawn from the source\n(c) Potential difference across the parallel combination of 10 Ω and 15 Ω resistors",
+    "options": []
+   },
+   "hi": {
+    "text": "निम्नलिखित विद्युत परिपथ पर विचार कीजिए :\nनिम्नलिखित के मान परिकलित कीजिए :\n(क) परिपथ का कुल प्रतिरोध\n(ख) विद्युत स्रोत से ली गई कुल धारा\n(ग) 10 Ω और 15 Ω प्रतिरोधकों के पार्श्वक्रम संयोजन के सिरों पर विभवांतर",
+    "options": []
+   },
+   "answer": "(a) R1 = 6 Ω, R2 = 24 Ω, Rtotal = 30 Ω \n(b) I = 0.5 A \n(c) V = 3.0 V"
+  },
+  {
+   "question_number": "33",
+   "part": "C",
+   "chapter": "Electricity",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "(a) Write the relationship between resistivity and resistance of a cylindrical conductor of length l and area of cross-section A. Hence derive the SI unit of resistivity.\n(b) Why are alloys used in electrical heating devices?",
+    "options": []
+   },
+   "hi": {
+    "text": "(क) लम्बाई l और अनुप्रस्थ-काट क्षेत्रफल A के किसी बेलनाकार चालक के प्रतिरोध और उसकी प्रतिरोधकता के बीच संबंध लिखिए। इस संबंध का उपयोग करके प्रतिरोधकता का SI मात्रक व्युत्पन्न कीजिए।\n(ख) विद्युत तापन युक्तियों में मिश्रधातुओं का उपयोग क्यों किया जाता है ?",
+    "options": []
+   },
+   "answer": "(a) R = ρ(l/A), ρ = RA/l, SI unit = ohm meter \n(b) Resistivity of alloy is higher than pure metals. / They do not oxidise (burn) readily at high temperatures."
+  },
+  {
+   "question_number": "34(a)",
+   "part": "D",
+   "chapter": "Carbon and its Compounds",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "hard",
+   "en": {
+    "text": "(i) Draw two isomeric structures of Butene (C4H8). (ii) Name the following compounds: (I) H-C-C-C-Cl (with H atoms) (II) H-C-C-C-C-H (with H and =O) (iii) Write the chemical equations for the following reactions. Mention one essential condition each for these reactions to take place. (I) Ethanol undergoes complete oxidation (II) Propene undergoes hydrogenation (III) Ethanoic acid reacts with ethanol",
+    "options": []
+   },
+   "hi": {
+    "text": "(i) ब्यूटीन (C4H8) की दो समावयवी संरचनाएँ खींचिए। (ii) निम्नलिखित यौगिकों के नाम लिखिए : (I) H-C-C-C-Cl (III) H-C-C-C-C-H (iii) निम्नलिखित अभिक्रियाओं के रासायनिक समीकरण लिखिए तथा प्रत्येक प्रकरण में अभिक्रिया होने के लिए आवश्यक एक शर्त/परिस्थिति का उल्लेख भी कीजिए। (I) एथेनॉल का पूर्ण ऑक्सीकरण (II) प्रोपीन का हाइड्रोजनीकरण (III) एथेनॉइक अम्ल की एथेनॉल से अभिक्रिया",
+    "options": []
+   },
+   "answer": "• (i) C=C-C-C, C-C=C-C (any two) • (ii) (I) Chloropropane (II) Butanone/ Butan-2-one • (iii) (I) CH3CH2OH + Alkaline KMnO4 + Heat -> CH3COOH (II) CH3CH=CH2 + H2 -> CH3CH2CH3 (Ni/Pd) (III) CH3COOH + C2H5OH -> Acid -> CH3COOC2H5 + H2O"
+  },
+  {
+   "question_number": "34(b)",
+   "part": "D",
+   "chapter": "Carbon and its Compounds",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "hard",
+   "en": {
+    "text": "(i) A carbon compound X is a good solvent. On reaction with sodium, X forms two products Y and Z. Z is used to convert vegetable oil into vegetable ghee. Identify and name X, Y and Z. Also write the equation of reaction of X with sodium to justify your answer. (ii) Write chemical equation to show what happens when ethanol : (I) burns in oxygen/air. (II) is heated at 443 K in excess conc. H2SO4. (III) reacts with acidified potassium dichromate.",
+    "options": []
+   },
+   "hi": {
+    "text": "(i) कोई कार्बन यौगिक X अच्छा विलायक है। सोडियम से अभिक्रिया करके, X दो उत्पाद Y और Z बनाता है। Z का उपयोग वनस्पति तेल को वनस्पति घी में परिवर्तित करने में किया जाता है। X, Y और Z को पहचानिए और इनके नाम लिखिए। अपने उत्तर की पुष्टि के लिए X की सोडियम से अभिक्रिया का समीकरण भी लिखिए। (ii) यह दर्शाने के लिए रासायनिक समीकरण लिखिए कि क्या होता है जब : (I) एथेनॉल का ऑक्सीजन/वायु में दहन होता है। (II) एथेनॉल को 443 K पर आधिक्य सांद्र H2SO4 के साथ गर्म किया जाता है। (III) एथेनॉल अम्लीयकृत पोटैशियम डाइक्रोमेट के साथ अभिक्रिया करता है।",
+    "options": []
+   },
+   "answer": "• X = Ethanol/ Ethyl alcohol/ C2H5OH • Y = Sodium ethoxide/ C2H5ONa • Z = Hydrogen/H2 • 2C2H5OH + 2Na -> 2C2H5ONa + H2 • (ii) (I) C2H5OH + 3O2 -> 2CO2 + 3H2O + Heat + Light • (II) C2H5OH -> 443 K / Conc. H2SO4 -> C2H4 + H2O • (III) C2H5OH + Acidified K2Cr2O7 -> CH3COOH"
+  },
+  {
+   "question_number": "36(a)",
+   "part": "D",
+   "chapter": "Light Reflection and Refraction",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "hard",
+   "en": {
+    "text": "(i) The power of a lens 'X' is -2.5 D. Name the lens and determine its focal length in cm. For which eye defect of vision will an optician prescribe this type of lens as a corrective lens ? (ii) 'The value of magnification 'm' for a lens is -2.' Using new Cartesian Sign Convention and considering that an object is placed at a distance of 20 cm from the optical centre of this lens, state : (I) the nature of the image formed; (II) size of the image compared to the size of the object; (III) position of the image, and (IV) sign of the height of the image. (iii) The numerical values of the focal lengths of two lenses A and B are 10 cm and 20 cm respectively. Which one of the two will show higher degree of convergence/divergence ? Give reason to justify your answer.",
+    "options": []
+   },
+   "hi": {
+    "text": "(i) ਕਿਸी लेंस 'X' की क्षमता -2.5 D है। इस लेंस का नाम लिखिए और इसकी फोकस दूरी cm में निर्धारित कीजिए। नेत्र चिकित्सक किस दृष्टि दोष के संशोधन के लिए इस प्रकार के लेंस को संशोधक लेंस के रूप में निर्धारित करते हैं ? (ii) 'किसी लेंस के लिए आवर्धन 'm' का मान -2 है।' नई कार्तीय चिन्ह परिपाटी का उपयोग करते हुए और यह मानते हुए कि कोई बिम्ब इस लेंस के प्रकाशीय केन्द्र से 20 cm की दूरी पर है, निम्नलिखित का उल्लेख कीजिए : (I) बनने वाले प्रतिबिंब की प्रकृति; (II) बिम्ब के साइज की तुलना में प्रतिबिंब का साइज; (III) प्रतिबिंब की स्थिति, तथा (IV) प्रतिबिंब की ऊँचाई का चिह्न। (iii) दो लेंसों A और B की फोकस दूरी के संख्यात्मक मान क्रमशः 10 cm और 20 cm हैं। इन दोनों में से कौन-सा लेंस अभिसारिता/अपसरिता की उच्चतर कोटि दर्शाएगा ? अपने उत्तर की कारण सहित पुष्टि कीजिए।",
+    "options": []
+   },
+   "answer": "• (i) Concave lens, f = -40 cm, Myopia • (ii) (I) Real and inverted, (II) magnified image /size of image is double the size of object, (III) beyond 2F/ on the other side as that of object, (IV) Negative • (iii) The lens with focal length 10 cm, less focal length, more converging/diverging power"
+  },
+  {
+   "question_number": "36(b)",
+   "part": "D",
+   "chapter": "Light Reflection and Refraction",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "hard",
+   "en": {
+    "text": "(i) Draw a ray diagram to show the refraction of a ray of light through a rectangular glass slab when it falls obliquely from air into glass. (ii) State Snell's law of refraction of light. (iii) Differentiate between the virtual images formed by a convex lens and a concave lens on the basis of : (I) object distance, and (II) magnification.",
+    "options": []
+   },
+   "hi": {
+    "text": "(i) किसी काँच के आयताकार स्लैब से प्रकाश की किसी किरण का अपवर्तित होना दर्शाने के लिए किरण आरेख खींचिए जबकि प्रकाश किरण वायु से काँच में तिर्यकतः आपतन कर रही है। (ii) प्रकाश के अपवर्तन का स्नेल का नियम लिखिए। (iii) (I) बिम्ब दूरी तथा (II) आवर्धन के आधार पर किसी उत्तल लेंस और किसी अवतल लेंस द्वारा बने आभासी प्रतिबिंबों के बीच विभेदन कीजिए।",
+    "options": []
+   },
+   "answer": "• (i) Ray diagram showing refraction through rectangular glass slab • (ii) The ratio of sine of angle of incidence to the sine of angle of refraction is a constant, for the light of a given colour and for a given pair of media. • (iii) Convex Lens: (I) Object to be placed between O and F, (II) Magnified image. Concave Lens: (I) Object can be placed anywhere in front of the lens, (II) Diminished/smaller image"
+  }
+ ],
+ "marking_scheme": "MS_31_1_1-2-3_Science.pdf",
+ "key_disagreements": [
+  [
+   11,
+   "C",
+   "A"
+  ]
+ ],
+ "total_marks": 80,
+ "omitted": [
+  {
+   "number": "7",
+   "marks": 1,
+   "why": "figure"
+  },
+  {
+   "number": "35",
+   "marks": 5,
+   "why": "figure"
+  },
+  {
+   "number": "37",
+   "marks": 4,
+   "why": "case study read as separate sub-parts, dropped"
+  },
+  {
+   "number": "38",
+   "marks": 4,
+   "why": "case study read as separate sub-parts, dropped"
+  },
+  {
+   "number": "39",
+   "marks": 4,
+   "why": "case study read as separate sub-parts, dropped"
+  }
+ ]
+}
