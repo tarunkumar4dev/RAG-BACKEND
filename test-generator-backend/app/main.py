@@ -25,6 +25,7 @@ from app.api.v1.endpoints.chat import router as chat_router
 from app.api.v1.endpoints.syllabus import router as syllabus_router
 from app.api.v1.endpoints.practice import router as practice_router
 from app.api.v1.endpoints.profile import router as profile_router
+from app.api.v1.endpoints.admin_costs import router as admin_costs_router
 from app.core.config import settings
 from app.core import api_errors, rate_limit
 from app.routers.smart_assignment_router import router as smart_assignment_router
@@ -274,6 +275,7 @@ app.include_router(chat_router, prefix="/api/v1")
 app.include_router(whatsapp_router, prefix="/api/v1")
 app.include_router(smart_assignment_router, prefix="/api/v1")
 app.include_router(copy_checker_router, prefix="/api/v1")
+app.include_router(admin_costs_router, prefix="/api/v1")   # owner cost dashboard, platform admin only
 # no prefix: the Supabase vault calls exactly /internal/jobs/run
 app.include_router(internal_jobs_router)
 

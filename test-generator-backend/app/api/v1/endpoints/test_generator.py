@@ -1993,6 +1993,12 @@ async def _ncert_question_stats_impl(subject: str = "Science", class_grade: str 
 # OTHER ENDPOINTS (hardened)
 # ═══════════════════════════════════════════════════════════════════════
 
+def _log_generate_usage(stats, user_id, outcome, request_id) -> None:
+    u = stats.as_usage()
+    if u["calls"]:
+        log_usage("paper", user_id, u, outcome=outcome, est_cost_usd=u.get("est_cost_usd"), request_id=request_id)
+
+
 @router.post("/generate", response_model=TestGenerationResponse)
 async def generate(request: TestGenerationRequest, user: AuthUser = Depends(require_teacher),
                    idempotency_key: Optional[str] = Header(None, alias="Idempotency-Key", max_length=80)):
@@ -2047,7 +2053,13 @@ async def generate(request: TestGenerationRequest, user: AuthUser = Depends(requ
                 logger.warning("Maths RAG warnings: %s", "; ".join(rag_warnings))
         else:
             context_chunks = retrieve_context(chapters, topics, request.subject, request.class_grade, seed=idempotency_key)
-        result = generate_test(request, context_chunks)
+        with paper_usage() as stats:         # same usage record as /generate-frontend
+            try:
+                result = generate_test(request, context_chunks)
+            except BaseException:
+                _log_generate_usage(stats, user.id, "failed", idempotency_key)
+                raise
+        _log_generate_usage(stats, user.id, "ok", idempotency_key)
         consume(rsv)
         return result
     except HTTPException:

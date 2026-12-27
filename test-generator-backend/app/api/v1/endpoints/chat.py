@@ -37,6 +37,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, ConfigDict, Field
 from starlette.concurrency import run_in_threadpool
 
+from app.core import usage_sink
 from app.core.auth import AuthUser, require_user
 from app.core.config import settings
 from app.core.database import get_supabase_admin
@@ -198,7 +199,7 @@ def clean_response(text: str) -> str:
     return text.strip()
 
 
-async def _complete(api_key: str, messages: List[dict]) -> Tuple[str, str]:
+async def _complete(api_key: str, messages: List[dict], user_id: Optional[str] = None) -> Tuple[str, str]:
     headers = {
         "Authorization": f"Bearer {api_key}",
         "Content-Type": "application/json",
@@ -225,10 +226,14 @@ async def _complete(api_key: str, messages: List[dict]) -> Tuple[str, str]:
                 logger.warning("OpenRouter %s returned HTTP %s", model, res.status_code)
                 continue
             try:
-                raw = res.json()["choices"][0]["message"]["content"] or ""
+                body = res.json()
+                raw = body["choices"][0]["message"]["content"] or ""
             except (ValueError, KeyError, IndexError, TypeError):
                 logger.warning("OpenRouter %s returned an unexpected payload", model)
                 continue
+            use = body.get("usage") if isinstance(body, dict) else None
+            if isinstance(use, dict):   # billed by the provider even when the reply is then discarded as empty
+                usage_sink.emit("chat", model, use.get("prompt_tokens"), use.get("completion_tokens"), user_id=user_id)
             cleaned = clean_response(raw)
             if cleaned or raw.strip():
                 return (cleaned or raw.strip()), model
@@ -276,7 +281,7 @@ async def chat(body: ChatRequest, user: AuthUser = Depends(require_user)):
                     "limit": limit},
         )
 
-    content, model = await _complete(api_key, messages)
+    content, model = await _complete(api_key, messages, user.id)
     remaining = quota.get("remaining")
     unlimited = bool(quota.get("paid")) and remaining is None
     return ChatResponse(content=content, model=model,
