@@ -1079,7 +1079,7 @@ def repair_roman_subparts(rubric: dict) -> bool:
             continue
         for s in wrong:
             s["or_group"] = None
-        q["marks"] = _counted_sub_total(subs)
+        q["marks"] = _counted_sub_total(subs, q)
         changed = True
     if changed:
         total = _counted_total(rubric["questions"])
@@ -1158,7 +1158,7 @@ def _fix_or_subparts_letter(subs: list, q_no: str) -> None:
             m["or_group"] = base
 
 
-def _counted_sub_total(subs: list) -> float:
+def _counted_sub_total(subs: list, question: Optional[dict] = None) -> float:
     """Sub-part total accounting for internal choice (or_group on sub-parts)."""
     total = 0.0
     groups: dict = {}
@@ -1169,7 +1169,8 @@ def _counted_sub_total(subs: list) -> float:
         else:
             total += s["marks"]
     for members in groups.values():
-        total += max(m["marks"] for m in members)
+        need = or_groups.sub_need(members, question, len(subs))
+        total += sum(sorted((m["marks"] for m in members), reverse=True)[:need])
     return total
 
 
@@ -1242,7 +1243,8 @@ def _validate_rubric(rubric: dict) -> dict:
                     s["marks"] = m
             _fix_or_subparts(subs, q["q_no"], q.get("or_group"))
             or_groups.group_subpart_or(q, subs)        # CHECKER_SUBPART_OR: a/b sub-part internal choice (gated)
-            sub_sum = _counted_sub_total(subs)
+            or_groups.group_any_n(q, subs)             # CHECKER_ANY_N_OF_M (gated)
+            sub_sum = _counted_sub_total(subs, q)
             if abs(sub_sum - q["marks"]) > 0.01:
                 if or_context_on():
                     # Neither number is trusted: the paper printed one, the sub-parts add to another. Keep the
@@ -2042,6 +2044,7 @@ def _score(grading: dict, rubric: dict) -> dict:
     graded = []
     repair_roman_subparts(rubric)              # stored rubrics from before the (i)/(ii) fix
     or_groups.repair_subpart_or(rubric)        # CHECKER_SUBPART_OR: stored rubrics from before the a/b fix (gated)
+    or_groups.repair_any_n(rubric)             # CHECKER_ANY_N_OF_M: stored rubrics that counted one part (gated)
     level = cbse_policy.active_level(rubric)   # None unless CHECKER_LENIENCY=cbse
     for q in rubric["questions"]:
         atype = q.get("answer_type", "")
@@ -2070,9 +2073,13 @@ def _score(grading: dict, rubric: dict) -> dict:
                 if og:
                     _sub_or.setdefault(og, []).append(s)
             for members in _sub_or.values():
-                best = max(members, key=lambda s: s["marks_awarded"])
+                need = or_groups.sub_need(members, q, len(subs))
+                # ties: an answered part outranks a blank one, so the blank is the one left out
+                rank = (lambda s: (s["marks_awarded"], not s["not_attempted"])) if or_groups.any_n_on() \
+                    else (lambda s: s["marks_awarded"])
+                best = sorted(members, key=rank, reverse=True)[:need]
                 for s in members:
-                    s["counted"] = s is best
+                    s["counted"] = any(s is b for b in best)
                     if not s["counted"] and s["not_attempted"]:
                         s["needs_review"] = False
                         s["review_reasons"] = []

@@ -65,6 +65,8 @@ def _annotate_group(members: list, q_no: str, records: list) -> bool:
     for m in suppressed:
         reason = (f"You attempted both — {win_label} was your stronger answer and was the one counted; "
                   f"this alternative was not added.")
+        if any_n_on() and sum(1 for c in members if c.get("counted") is not False) > 1:
+            reason = "You answered more parts than asked — your best answers were counted; this one was not added."
         m["or_suppressed"] = True
         m["suppressed_reason"] = reason
         records.append({"q_no": q_no, "answer": _label(m), "counted_answer": win_label,
@@ -175,7 +177,66 @@ def _letter_base(sub_id, q_no) -> Optional[str]:
     return base
 
 
-def _counted(subs: list) -> float:
+def any_n_on() -> bool:
+    """CHECKER_ANY_N_OF_M: "answer any 4 of 5" sub-parts count the best 4, not the best 1. Off by default."""
+    return os.getenv("CHECKER_ANY_N_OF_M", "off").strip().lower() in ("on", "true", "1")
+
+
+def sub_need(members: list, question: Optional[dict], n_subs: int) -> int:
+    """How many parts of one sub-part choice group count. 1 (an ordinary OR) unless the flag is on and the
+    scheme says more: attempt_count on the parts, or on the question when the group is all of its parts."""
+    if not any_n_on() or not members:
+        return 1
+    need = int(_num(members[0].get("attempt_count")))
+    if not need and question and len(members) == n_subs:
+        need = int(_num(question.get("attempt_count")))
+    return max(need, 1)
+
+
+def group_any_n(q: dict, subs: list) -> None:
+    """The builder sometimes records "any N" on the question only and leaves the parts ungrouped, which counts
+    all M. Group them, but only when the best N add up to exactly the marks printed on the question."""
+    need = int(_num(q.get("attempt_count")))
+    if not any_n_on() or q.get("or_group") or not 1 < need < len(subs) or any(s.get("or_group") for s in subs):
+        return
+    best = sum(sorted((_num(s.get("marks")) for s in subs), reverse=True)[:need])
+    if abs(best - _num(q.get("marks"))) > 0.01:
+        return
+    for s in subs:
+        s["or_group"], s["attempt_count"] = str(q.get("q_no")), need
+
+
+def repair_any_n(rubric: dict) -> bool:
+    """A stored scheme built while "any N of M" counted as one part has too few marks on that question
+    (Hindi Q2: 4 x 1 mark stored as 1). Give the question its best-N sum back. True if changed."""
+    if not any_n_on():
+        return False
+    changed = False
+    for q in (rubric or {}).get("questions") or []:
+        subs = q.get("subparts") or []
+        groups: dict = {}
+        for s in subs:
+            if s.get("or_group"):
+                groups.setdefault(str(s["or_group"]), []).append(s)
+        if not any(sub_need(m, q, len(subs)) > 1 for m in groups.values()):
+            continue
+        right = _counted(subs, q)
+        if right > _num(q.get("marks")) + 0.01:      # only ever gives lost marks back
+            q["marks"] = right
+            q.pop("marks_conflict", None)
+            changed = True
+    if changed:
+        total = _counted_total(rubric["questions"])
+        rubric["_computed_total"] = rubric["total_marks"] = total
+        stated = _num(rubric.get("teacher_total") or rubric.get("stated_max_marks"))
+        if stated and abs(stated - total) > 0.01:
+            rubric["marks_mismatch"] = f"Questions add up to {total:g}, paper says {stated:g}"
+        else:
+            rubric.pop("marks_mismatch", None)
+    return changed
+
+
+def _counted(subs: list, question: Optional[dict] = None) -> float:
     """Sub-part total with the current or_group grouping honoured (mirror of svc._counted_sub_total)."""
     total = 0.0
     groups: dict = {}
@@ -186,7 +247,8 @@ def _counted(subs: list) -> float:
         else:
             total += _num(s.get('marks'))
     for members in groups.values():
-        total += max(_num(m.get('marks')) for m in members)
+        need = sub_need(members, question, len(subs))
+        total += sum(sorted((_num(m.get('marks')) for m in members), reverse=True)[:need])
     return total
 
 
@@ -250,7 +312,7 @@ def group_subpart_or(q: dict, subs: list) -> list:
     if not subpart_or_enabled() or len(subs or []) < 2:
         return []
     printed = _num(q.get('marks'))
-    base_counted = _counted(subs)
+    base_counted = _counted(subs, q)
     q_text = q.get('question_text') or q.get('text') or ''
     cands = _letter_candidates(subs, q.get('q_no', ''))
     single = len(cands) == 1
@@ -280,7 +342,7 @@ def _recompute(rubric: dict) -> None:
     for q in questions:
         subs = q.get('subparts') or []
         if subs:
-            q['marks'] = _counted(subs)
+            q['marks'] = _counted(subs, q)
     total = _counted_total(questions)
     rubric['_computed_total'] = total
     rubric['total_marks'] = total
