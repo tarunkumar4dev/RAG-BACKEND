@@ -556,13 +556,6 @@ Output as JSON:
 ]}}
 Output ONLY valid JSON, no markdown, no backticks."""
 
-<<<<<<< Updated upstream
-        model_name = settings.GEMINI_MODEL
-        response = client.models.generate_content(
-            model=model_name,
-            contents=prompt,
-            config={"temperature": 0.3, "max_output_tokens": 16000, "response_mime_type": "application/json"})
-=======
         # ── Junior Zone (Class 1–5): override with an age-appropriate prompt ──
         import re as _re
         _cls_m = _re.search(r"\d+", str(class_level))
@@ -738,7 +731,6 @@ Output ONLY valid JSON (no markdown, no backticks):
                 if code in (429, 500, 503, 504):
                     raise ai_busy()
                 raise
->>>>>>> Stashed changes
         u = usage_from_response(model_name, response)
         log_usage("worksheet_direct", user.id, u,
                   est_cost_usd=(u["input_tokens"] * 0.30 + u["output_tokens"] * 2.50) / 1e6
