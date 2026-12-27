@@ -15,7 +15,7 @@ Written 27 Dec 2026 by the Point 7 / W7a run (branch `add/pyq-science-10`). Numb
 | subject | 2022 | 2023 | 2024 | 2025 | 2026 |
 |---|---:|---:|---:|---:|---:|
 | Science | - | - | 203 | - | - |
-| Mathematics | - | - | - | 810 | 207 |
+| Mathematics | 50 | 137 | 144 | 810 | 207 |
 | History | - | - | - | - | json only |
 | Geography | - | - | - | - | json only |
 | Political Science | - | - | - | - | json only |
@@ -26,9 +26,9 @@ Written 27 Dec 2026 by the Point 7 / W7a run (branch `add/pyq-science-10`). Numb
 
 | subject | 2022 | 2023 | 2024 | 2025 | 2026 |
 |---|---:|---:|---:|---:|---:|
-| Physics | - | - | - | 370 | 313 |
+| Physics | 29 | 72 | 67 | 370 | 313 |
 | Chemistry | - | - | - | - | 207 |
-| Biology | - | 196 | 307 | 423 | 338 |
+| Biology | 160 | 196 | 307 | 423 | 338 |
 | Mathematics | - | - | 148 | 59 | 262 |
 | Accountancy | - | 114 | 57 | 182 | 228 |
 | Economics | - | - | - | - | - |
@@ -44,13 +44,13 @@ Class 10 History / Geography / Political Science / Economics are the four parts 
 
 | class | subject | years in the bank | questions |
 |---|---|---|---:|
-| 10 | Mathematics | 2025, 2026 | 1017 |
+| 10 | Mathematics | 2022, 2023, 2024, 2025, 2026 | 1348 |
 | 10 | Science | 2024 | 203 |
 | 12 | Accountancy | 2023, 2024, 2025, 2026 | 581 |
-| 12 | Biology | 2023, 2024, 2025, 2026 | 1264 |
+| 12 | Biology | 2022, 2023, 2024, 2025, 2026 | 1424 |
 | 12 | Chemistry | 2026 | 207 |
 | 12 | Mathematics | 2024, 2025, 2026 | 469 |
-| 12 | Physics | 2025, 2026 | 683 |
+| 12 | Physics | 2022, 2023, 2024, 2025, 2026 | 851 |
 
 ## What this run added (batches, all rows tagged `quality_flags.ingest_batch`)
 
@@ -58,6 +58,18 @@ Class 10 History / Geography / Political Science / Economics are the four parts 
 |---|---|---|---:|---:|
 | `pyq-sci10-2024-a` | 10 / Science / 2024 | 31/1/1, 31/2/1, 31/3/1, 31/4/1, 31/5/1 | 203 | 406 |
 | `pyq-chem12-2026-a` | 12 / Chemistry / 2026 | 56/4/1, 56/5/1 | 76 | 152 |
+| `pyq-sci10-2024-b`, `pyq-chem12-2026-b` | corrections of one question each (the earlier row was hidden by pair id) | | 2 | 4 |
+| `pyq-math10-2022-std-a` | 10 / Mathematics / 2022 Standard (Term 2) | 30/1/1, 30/3/1 | 23 | 46 |
+| `pyq-math10-2022-basic-a` | 10 / Mathematics / 2022 Basic (Term 2) | 430/1/1, 430/3/1 | 27 | 54 |
+| `pyq-math10-2023-std-a` | 10 / Mathematics / 2023 Standard | 30/1/1, 30/2/1 | 66 | 132 |
+| `pyq-math10-2023-basic-a` | 10 / Mathematics / 2023 Basic | 430/1/1, 430/2/1 | 71 | 142 |
+| `pyq-math10-2024-std-a` | 10 / Mathematics / 2024 Standard | 30/2/1, 30/3/1 | 73 | 146 |
+| `pyq-math10-2024-basic-a` | 10 / Mathematics / 2024 Basic | 430/2/1, 430/3/1 | 71 | 142 |
+| `pyq-phys12-2022-a` | 12 / Physics / 2022 (Term 2, 35 marks) | 55/1/1, 55/2/1 | 29 | 58 |
+| `pyq-phys12-2023-a` | 12 / Physics / 2023 | 55/1/1, 55/3/1 | 72 | 144 |
+| `pyq-phys12-2024-a` | 12 / Physics / 2024 | 55/1/1, 55/2/1 | 67 | 134 |
+
+Class 10 Maths 2022 is Term 2 (40 marks); Standard and Basic papers carry the section tag `CBSE <year> · Standard` / `· Basic`, a different pair_id and are never merged or de-duplicated against each other. Case studies (Q36-38 / Q13-14) are blocked by the model as recitation, so they are recorded as `omitted` with their marks, as are figure questions and numbers the model did not return.
 
 Existing rows were not changed (the pre-apply backup slices were compared field by field afterwards: 262 rows, 0 changed).
 

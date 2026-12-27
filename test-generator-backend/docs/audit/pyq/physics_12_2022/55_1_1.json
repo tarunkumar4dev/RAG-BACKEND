@@ -1,0 +1,269 @@
+{
+ "exam": "CBSE",
+ "year": 2022,
+ "subject": "Physics",
+ "class_grade": "12",
+ "paper": "55/1/1",
+ "source_pdf": "55_1_1_Physics.pdf",
+ "questions": [
+  {
+   "question_number": "1",
+   "part": "A",
+   "chapter": "Semiconductor Electronics Materials, Devices and Simple Circuits",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "Draw energy band diagrams of n-type and p-type semiconductors at temperature T > 0K, depicting the donor and acceptor energy levels. Mention the significance of these levels.",
+    "options": []
+   },
+   "hi": {
+    "text": "दाता और ग्राही स्तरों को चित्रित करते हुए तापमान T > 0K पर n-प्रकार और p-प्रकार के अर्द्धचालकों के ऊर्जा बैण्ड आरेख खींचिए। इन स्तरों के महत्व का उल्लेख कीजिए।",
+    "options": []
+   },
+   "answer": "Energy band diagram\nn-type semiconductors - small energy gap between donor level and conduction band which can be easily covered by thermally excited electrons.\np-type semiconductors - small energy gap between acceptor level and valence band which can be easily covered by thermally excited electrons."
+  },
+  {
+   "question_number": "2(a)",
+   "part": "A",
+   "chapter": "Atoms",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "Draw the graph showing the variation of the number (N) of scattered alpha particles with scattering angle (θ) in Geiger - Marsden experiment. Infer two conclusions from the graph.",
+    "options": []
+   },
+   "hi": {
+    "text": "(a) गाइगर-मार्सडेन प्रयोग में प्रकीर्णन कोण (θ) के साथ प्रकीर्णित अल्फा कणों की संख्या (N) का विचरण दर्शाने वाला ग्राफ खींचिए। इस ग्राफ से दो निष्कर्ष निकालिए।",
+    "options": []
+   },
+   "answer": "Graph\nMost of the alpha particles pass undeviated through the gold foil.\nA few alpha particles, get deflected through 90° or more."
+  },
+  {
+   "question_number": "2(b)",
+   "part": "A",
+   "chapter": "Dual Nature of Radiation and Matter",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "Plot suitable graphs to show the variation of photoelectric current with the collector plate potential for the incident radiation of\n(i) the same intensity but different frequencies v_1, v_2 and v_3 (v_1 < v_2 < v_3)\n(ii) the same frequency but different intensities I_1, I_2 and I_3 (I_1 < I_2 < I_3)",
+    "options": []
+   },
+   "hi": {
+    "text": "(b) आपतित विकिरणों के लिए संग्राही प्लेट विभव के साथ प्रकाश-विद्युत धारा का विचरण दर्शाने के लिए उचित ग्राफ खींचिए :\n(i) विकिरणों की समान तीव्रता परन्तु विभिन्न आवृत्तियाँ v_1, v_2 और v_3 (v_1 < v_2 < v_3)\n(ii) विकिरणों की समान आवृत्ति परन्तु विभिन्न तीव्रताएँ I_1, I_2 और I_3 (I_1 < I_2 < I_3)",
+    "options": []
+   },
+   "answer": "i) Same intensity different frequency\nii) Same frequency different intensity"
+  },
+  {
+   "question_number": "3",
+   "part": "A",
+   "chapter": "Semiconductor Electronics Materials, Devices and Simple Circuits",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "easy",
+   "en": {
+    "text": "Write the characteristics of a p-n junction which make it suitable for rectification.",
+    "options": []
+   },
+   "hi": {
+    "text": "p-n संधि के वह अभिलक्षण लिखिए जो उसे दिष्टकरण के लिए उपयुक्त बनाते हैं।",
+    "options": []
+   },
+   "answer": "The unidirectional property of a diode makes it suitable for rectification."
+  },
+  {
+   "question_number": "4",
+   "part": "B",
+   "chapter": "Atoms",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Define the term - Distance of closest approach. How will it be affected, for an alpha - particle, if kinetic energy of the particle is doubled ?",
+    "options": []
+   },
+   "hi": {
+    "text": "उपगमन की समीपस्थ दूरी की परिभाषा लिखिए। यदि किसी alpha-कण की गतििज ऊर्जा दो गुनी कर दी जाए तो इस दूरी पर क्या प्रभाव पड़ेगा ?",
+    "options": []
+   },
+   "answer": "Definition of distance of closest approach\nEffect on distance of closest approach due to change in K.E.\nDistance r_0 is halved."
+  },
+  {
+   "question_number": "5",
+   "part": "B",
+   "chapter": "Ray Optics and Optical Instruments",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "A point source in air is kept 24 cm in front of a concave spherical glass surface (^aμ_g = 1.5) and radius of curvature 60 cm. Find the nature of the image formed and its distance from the point source.",
+    "options": []
+   },
+   "hi": {
+    "text": "60 cm वक्रता त्रिज्या के काँच के गोलीय अवतल पृष्ठ (^aμ_g = 1.5) के सामने वायु में 24 cm दूरी पर कोई बिन्दु स्रोत स्थित है। बनने वाले प्रतिबिम्ब की प्रकृति और उसकी स्रोत से दूरी ज्ञात कीजिए।",
+    "options": []
+   },
+   "answer": "Relation for concave spherical surface: -μ_1/u + μ_2/v = (μ_2 - μ_1)/R\n-1/(-24) + 1.5/v = (1.5 - 1)/-60\nv = -30 cm\nDistance of image from point source = 6 cm\nNature of image = Virtual image"
+  },
+  {
+   "question_number": "6",
+   "part": "B",
+   "chapter": "Nuclei",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Calculate the energy released in MeV in the following reaction :\n^2_1H + ^3_1H -> ^4_2He + n\nGiven : m(^2_1H) = 2.014102 u\nm(^3_1H) = 3.016049 u\nm(^4_2He) = 4.002603 u\nm_n = 1.008665 u",
+    "options": []
+   },
+   "hi": {
+    "text": "नीचे दी गयी अभिक्रिया में मुक्त ऊर्जा MeV में परिकलित कीजिए :\n^2_1H + ^3_1H -> ^4_2He + n\nदिया है: m(^2_1H) = 2.014102 u\nm(^3_1H) = 3.016049 u\nm(^4_2He) = 4.002603 u\nm_n = 1.008665 u",
+    "options": []
+   },
+   "answer": "Mass defect = mass of reactants - mass of products\nΔm = m(^2_1H + ^3_1H) - m(^4_2He + n) = 0.018883 u\nEnergy released = Δm × 931.5 MeV = 17.58 MeV"
+  },
+  {
+   "question_number": "7",
+   "part": "B",
+   "chapter": "Ray Optics and Optical Instruments",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Explain with the help of a suitable diagram, the phenomenon on which an optical fibre works. Mention any two uses of optical fibres.",
+    "options": []
+   },
+   "hi": {
+    "text": "उपयुक्त आरेख की सहायता से उस परिघटना की व्याख्या कीजिए जिस पर कोई प्रकाशिक तंतु कार्य करता है। प्रकाशिक तंतु के दो उपयोगों का उल्लेख कीजिए।",
+    "options": []
+   },
+   "answer": "An optical fibre works on the principle of Total internal reflection.\nDiagram of TIR\nUses of optical fibres (any two): Medical and optical examination (endoscopy), Transmission and reception of signals, Photometric sensors."
+  },
+  {
+   "question_number": "8(a)",
+   "part": "B",
+   "chapter": "Wave Optics",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "A parallel beam of light of wavelength 600 nm is incident normally on a slit of width 0.2 mm. If the resulting diffraction pattern is observed on a screen 1 m away, find the distance of\n(i) first minimum, and\n(ii) second maximum, from the central maximum.",
+    "options": []
+   },
+   "hi": {
+    "text": "600 nm तरंगदैर्ध्य का कोई समान्तर किरण पुंज 0.2 mm चौड़ाई की किसी झिरी पर अभिलम्बवत आपतन करता है। यदि परिणामी विवर्तन पैटर्न का प्रेक्षण 1 m दूरी पर स्थित पर्दे पर किया जाता है, तो केंद्रीय उच्चिष्ठ से\n(i) प्रथम निम्निष्ठ की दूरी, तथा\n(ii) द्वितीय उच्चिष्ठ की दूरी ज्ञात कीजिए।",
+    "options": []
+   },
+   "answer": "(i) y = λD/a = 3 mm\n(ii) y = (n + 1/2)λD/a = 7.5 mm"
+  },
+  {
+   "question_number": "8(b)",
+   "part": "B",
+   "chapter": "Ray Optics and Optical Instruments",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "hard",
+   "en": {
+    "text": "A thin equiconvex lens of radius of curvature R made of material of refractive index μ_1 is kept coaxially, in contact with an equiconcave lens of the same radius of curvature and refractive index μ_2 (>μ_1). Find :\n(i) the ratio of their powers, and\n(ii) the power of the combination and its nature.",
+    "options": []
+   },
+   "hi": {
+    "text": "अपवर्तनांक μ_1 के पदार्थ से बना वक्रता त्रिज्या R का कोई पतला समोत्तल लेंस अपवर्तनांक μ_2 (>μ_1) के समान वक्रता त्रिज्या के किसी समोत्तल लेंस के समाक्ष संपर्क में रखा गया है। ज्ञात कीजिए :\n(i) इन लेंसों की क्षमताओं का अनुपात, और\n(ii) इस लेंस संयोजन की क्षमता और उसकी प्रकृति।",
+    "options": []
+   },
+   "answer": "(i) P_1/P_2 = (μ_1 - 1)/(1 - μ_2)\n(ii) P = 2(μ_1 - μ_2)/R, As μ_2 > μ_1, P is negative so nature is diverging."
+  },
+  {
+   "question_number": "9",
+   "part": "B",
+   "chapter": "Dual Nature of Radiation and Matter",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Photoelectrons are emitted from a metal surface when illuminated with UV light of wavelength 330 nm. The minimum amount of energy required to emit the electrons from the surface is 3.5 x 10^-19 J. Calculate :\n(i) the energy of the incident radiation, and\n(ii) the kinetic energy of the photoelectron.",
+    "options": []
+   },
+   "hi": {
+    "text": "जब किसी धातु के पृष्ठ को 330 nm तरंगदैर्ध्य के पराबैंगनी प्रकाश द्वारा प्रदीप्त किया जाता है तो उससे प्रकाशिक इलेक्ट्रॉन उत्सर्जित होते हैं । इस पृष्ठ से इलेक्ट्रॉन उत्सर्जन के लिए 3.5 x 10^-19 J की न्यूनतम ऊर्जा चाहिए । परिकलित कीजिए :\n(i) आपतित विकिरणों की ऊर्जा, तथा\n(ii) प्रकाशिक इलेक्ट्रॉन की गतिज ऊर्जा",
+    "options": []
+   },
+   "answer": "Energy of incident radiation = 6.027 x 10^-19 J. Kinetic energy of photoelectron = 2.527 x 10^-19 J."
+  },
+  {
+   "question_number": "10",
+   "part": "B",
+   "chapter": "Semiconductor Electronics Materials, Devices and Simple Circuits",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "easy",
+   "en": {
+    "text": "State the working principle of an LED. Write any two important advantages and two disadvantages of LED.",
+    "options": []
+   },
+   "hi": {
+    "text": "किसी LED के कार्यकारी सिद्धान्त का उल्लेख कीजिए । LED के दो महत्वपूर्ण लाभ और दो हानियाँ लिखिए ।",
+    "options": []
+   },
+   "answer": "When the diode is forward biased, excess minority carriers recombine with majority carriers and energy is released in the form of photons. Advantages: Low operational voltage, Less power consumption. Disadvantages: High cost, Can get damaged due to overheating."
+  },
+  {
+   "question_number": "11(a)",
+   "part": "B",
+   "chapter": "Ray Optics and Optical Instruments",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "(i) Monochromatic light is incident on a surface separating two media. The frequency of the light after refraction remains unaffected but its wavelength changes. Why ?\n(ii) The frequency of an electromagnetic radiation is 1.0 x 10^11 Hz. Identify the radiation and mention its two uses.",
+    "options": []
+   },
+   "hi": {
+    "text": "(i) दो माध्यमों को पृथक करने वाले किसी पृष्ठ पर कोई एकवर्णी प्रकाश आपतन कर रहा है । अपवर्तन के पश्चात् इस प्रकाश की आवृत्ति प्रभावित नहीं होती परन्तु इसकी तरंगदैर्ध्य परिवर्तित हो जाती है । क्यों ?\n(ii) किसी विद्युत-चुम्बकीय विकिरण की आवृत्ति 1.0 x 10^11 Hz है । इस विकिरण को पहचानिए और इसके दो उपयोग लिखिए ।",
+    "options": []
+   },
+   "answer": "Refraction arises through interaction of incident light with atomic constituents of matter, causing forced oscillations; frequency remains that of source. Microwaves. Uses: Radar System, Microwave ovens."
+  },
+  {
+   "question_number": "11(b)",
+   "part": "B",
+   "chapter": "Ray Optics and Optical Instruments",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "hard",
+   "en": {
+    "text": "(i) Trace the path of a ray of light PQ which is incident at an angle i on one face of a glass prism of angle A. It then emerges out from the other face at an angle e. Use the ray diagram to prove that the angle through which the ray is deviated is given by delta = i + e - A.\n(ii) What will be the minimum value of delta if the ray passes symmetrically through the prism ?",
+    "options": []
+   },
+   "hi": {
+    "text": "(i) प्रकाश किरण PQ के पथ को आरेखित कीजिए जो आरेख में दर्शाए अनुसार कोण A के किसी कांच के प्रिज्म के एक फलक पर किसी कोण i पर आपतन करती है । इसके पश्चात् यह किरण दूसरे फलक से कोण e पर निर्गत होती है । इस किरण आरेख का उपयोग यह सिद्ध करने के लिए कीजिए कि जिस कोण पर किरण विचलित होती है वह कोण delta = i + e - A द्वारा दिया गया है ।\n(ii) delta का न्यूनतम मान क्या होगा जब किरण प्रिज्म के भीतर से सममिततः गुजरती है ?",
+    "options": []
+   },
+   "answer": "Delta = (i - r1) + (e - r2) and A = r1 + r2 yielding delta = i + e - A. For minimum deviation, i = e and r1 = r2."
+  },
+  {
+   "question_number": "12",
+   "part": "C",
+   "chapter": "Wave Optics",
+   "question_type": "case_study",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "The principle of superposition is used to understand the phenomenon of interference of light waves. The principle states that at a particular point, the resultant displacement produced by a number of waves is the vector sum of the displacements produced by each wave. Light waves from two coherent sources produce interference pattern. Thomas Young devised a way to obtain two coherent sources using two identical pinholes (S_1 and S_2) illuminated by a single monochromatic pinhole source S. Using these sources in his experiment known as Young's double slit experiment, Young studied the interference pattern. The pattern consists of alternate bright and dark fringes. The distance between two successive bright or dark finges depends on the distance between S_1 and S_2, the distance of the screen from the plane of S_1S_2 and the wavelength of light used.\n\nI. Consider the following waves :\n(i) y_1 = a sin omega t\n(ii) y_2 = a sin 2 omega t\n(iii) y_3 = a sin (2 omega t + phi)\n(iv) y_4 = a sin (4 omega t + pi/2)\nWhich pair of the waves coming from two sources S_1 and S_2 will produce interference ?\n(A) (i) and (ii)\n(B) (ii) and (iii)\n(C) (iii) and (iv)\n(D) (iv) and (i)\n\nII. Two light waves of the same intensity I_0 each, having a path difference of lambda/4, emanating from two coherent sources, meet at a point. The resultant intensity at the point will be\n(A) Zero\n(B) I_0\n(C) 2 I_0\n(D) 4 I_0\n\nIII. Vandana performs Young's double slit experiment by using orange, green and red lights successively. If the fringe widths measured in the three cases are omega_1, omega_2 and omega_3 respectively, then which of the following is correct ?\n(A) omega_2 > omega_1 > omega_3\n(B) omega_1 > omega_2 > omega_3\n(C) omega_2 > omega_3 > omega_1\n(D) omega_3 > omega_1 > omega_2\n\nIV. In a Young's double slit experiment, the slit separation is 0.8 mm and the interference pattern is obtained on a screen kept 50 cm from the plane of the slits S_1 and S_2. If the first bright fringe is formed 0.4 mm from the central maximum, the wavelength of light used is\n(A) 480 nm\n(B) 560 nm\n(C) 640 nm\n(D) 680 nm\n\nV. Consider the effect on the angular separation of the fringes in a Young's double slit experiment due to the following operations :\n(i) the screen is moved away from the plane of the slits,\n(ii) the separation between the two slits is increased till fringes are observed.\nWhich of the following options is correct ?\n(A) It remains constant in both cases.\n(B) It decreases in both cases.\n(C) It remains constant in (i) but decreases in (ii).\n(D) It decreases in (i) but remains constant in (ii).",
+    "options": []
+   },
+   "hi": {
+    "text": "अध्यारोपण के सिद्धान्त का उपयोग प्रकाश तरंगों के व्यतिकरण की व्याख्या करने में किया जाता है । यह सिद्धान्त उल्लेख करता है कि किसी विशेष बिन्दु पर कई तरंगों द्वारा उत्पन्न परिणामी विस्थापन प्रत्येक तरंग द्वारा उत्पन्न अलग-अलग विस्थापनों का सदिश योग होता है । दो कलासंबद्ध प्रकाश तरंग स्रोत व्यतिकरण पैटर्न उत्पन्न करते हैं । थामस यंग ने किसी एकल एकवर्णी सूची छिद्र स्रोत (S) द्वारा प्रदिप्त दो समसम सुची छिद्रों (S_1 और S_2) का उपयोग करके दो कलासंबद्ध स्रोत प्राप्त करने का तरीका व्युत्पन्न किया । इन स्रोतों का अपने प्रयोग में, जिसे यंग का द्वि-छिद्री प्रयोग कहते हैं, उपयोग करके यंग ने व्यतिकरण पैटर्न का अध्ययन किया । इस पैटर्न में एकान्तर (हर तीसरी) चमकीली और काली फ्रिंज होती है । दो लगातार चमकीली अथवा काली फ्रिंजों के बीच की दूरी S_1 और S_2 के बीच की दूरी, S_1S_2 तल से पर्दे की दूरी तथा उपयोग किए गए प्रकाश की तरंगदैर्ध्य पर निर्भर करती है ।\n\nI. नीचे दी गयी तरंगों पर विचार कीजिए :\n(i) y_1 = a sin omega t\n(ii) y_2 = a sin 2 omega t\n(iii) y_3 = a sin (2 omega t + phi)\n(iv) y_4 = a sin (4 omega t + pi/2)\nदो स्रोतों, S_1 और S_2 आने वाली तरंगों के किस युगल से व्यतिकरण होगा ?\n(A) (i) और (ii)\n(B) (ii) और (iii)\n(C) (iii) और (iv)\n(D) (iv) और (i)\n\nII. दो कलासंबद्ध स्रोतों से निर्गमन करने वाली दो प्रकाश तरंगें जिनमें प्रत्येक की तीव्रता समान I_0 है, जिनके बीच lambda/4 का पथांतर है, किसी बिन्दु पर मिलती है । इस बिन्दु पर परिणामी तीव्रता होगी\n(A) शून्य\n(B) I_0\n(C) 2 I_0\n(D) 4 I_0\n\nIII. वन्दना ने यंग का द्वि-छिद्री प्रयोग क्रमागत रूप से नारंगी, हरे और लाल प्रकाश का उपयोग करके किया । यदि इन तीनों प्रकरण में फ्रिंज चौड़ाई क्रमशः omega_1, omega_2 और omega_3 हैं, तो नीचे दिया गया कौन सा संबंध सही है ?\n(A) omega_2 > omega_1 > omega_3\n(B) omega_1 > omega_2 > omega_3\n(C) omega_2 > omega_3 > omega_1\n(D) omega_3 > omega_1 > omega_2\n\nIV. यंग के द्वि-छिद्री प्रयोग में यदि झिरी-पृथकन 0.8 mm है तथा व्यतिकरण पैटर्न झिरियों S_1 और S_2 के तल से 50 cm दूरी पर स्थित पर्दे पर प्राप्त होता है । यदि प्रथम चमकीली फ्रिंज केन्द्रीय उच्चिष्ठ से 0.4 mm दूरी पर बनती है, तो उपयोग किए गए प्रकाश की तरंगदैर्ध्य\n(A) 480 nm\n(B) 560 nm\n(C) 640 nm\n(D) 680 nm\n\nV. नीचे दिए गए प्रचालनों के कारण यंग के द्वि-छिद्री प्रयोग में फ्रिंजों के कोणीय पृथकन पर होने वाले प्रभाव पर विचार कीजिए :\n(i) पर्दे को झिरियों के तल से दूर ले जाने पर\n(ii) फ्रिंजों के प्रेक्षित होने तक दोनों झिरियों के बीच पृथकन में वृद्धि करना ।\nनीचे दिया गया कौन सा विकल्प सही है ?\n(A) यह दोनों प्रकरणों में नियत रहता है ।\n(B) यह दोनों प्रकरणों में घट जाता है ।\n(C) यह पहले प्रकरण में नियत रहता है परन्तु दूसरे प्रकरण में घट जाता है ।\n(D) यह पहले प्रकरण में घटता है परन्तु दूसरे प्रकरण में नियत रहता है ।",
+    "options": []
+   },
+   "answer": "I (B), II (C), III (D), IV (C), V (C)."
+  }
+ ],
+ "marking_scheme": "MS_55_1_1-2-3_Physics.pdf",
+ "key_disagreements": [],
+ "total_marks": 35,
+ "omitted": []
+}

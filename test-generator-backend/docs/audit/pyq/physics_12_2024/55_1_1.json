@@ -1,0 +1,786 @@
+{
+ "exam": "CBSE",
+ "year": 2024,
+ "subject": "Physics",
+ "class_grade": "12",
+ "paper": "55/1/1",
+ "source_pdf": "55_1_1_Physics.pdf",
+ "questions": [
+  {
+   "question_number": "1",
+   "part": "A",
+   "chapter": "Electric Charges and Fields",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "A thin plastic rod is bent into a circular ring of radius R. It is uniformly charged with charge density λ. The magnitude of the electric field at its centre is :",
+    "options": [
+     "λ / (2 ε0 R)",
+     "Zero",
+     "λ / (4 π ε0 R)",
+     "λ / (4 ε0 R)"
+    ]
+   },
+   "hi": {
+    "text": "किसी पतली प्लास्टिक की छड़ को त्रिज्या R के वृत्ताकार वलय के रूप में मोड़ा गया है । इसे आवेश घनत्व λ से एकसमान आवेशित किया गया है । इसके केन्द्र पर विद्युत-क्षेत्र का परिमाण है :",
+    "options": [
+     "λ / (2 ε0 R)",
+     "शून्य",
+     "λ / (4 π ε0 R)",
+     "λ / (4 ε0 R)"
+    ]
+   },
+   "answer": "B: Zero"
+  },
+  {
+   "question_number": "2",
+   "part": "A",
+   "chapter": "Electrostatic Potential and Capacitance",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Ten capacitors, each of capacitance 1 μF, are connected in parallel to a source of 100 V. The total energy stored in the system is equal to :",
+    "options": [
+     "10^-2 J",
+     "10^-3 J",
+     "0.5 × 10^-3 J",
+     "5.0 × 10^-2 J"
+    ]
+   },
+   "hi": {
+    "text": "दस संधारित्र, जिनमें प्रत्येक की धारिता 1 μF है, को 100 V के स्रोत से पार्श्व में संयोजित किया गया है । इस निकाय में संचित कुल ऊर्जा है :",
+    "options": [
+     "10^-2 J",
+     "10^-3 J",
+     "0.5 × 10^-3 J",
+     "5.0 × 10^-2 J"
+    ]
+   },
+   "answer": "D: 5.0 × 10^-2 J"
+  },
+  {
+   "question_number": "4",
+   "part": "A",
+   "chapter": "Moving Charges and Magnetism",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "A loop carrying a current I clockwise is placed in x - y plane, in a uniform magnetic field directed along z-axis. The tendency of the loop will be :",
+    "options": [
+     "move along x-axis",
+     "move along y-axis",
+     "shrink",
+     "expand"
+    ]
+   },
+   "hi": {
+    "text": "कोई पाश, जिससे धारा I दक्षिणावर्त प्रवाहित हो रही है, x - y तल में, z-अक्ष के अनुदिश किसी एकसमान चुम्बकीय क्षेत्र में स्थित है । इस पाश की प्रवृत्ति होगी :",
+    "options": [
+     "x-अक्ष के अनुदिश गति करने की",
+     "y-अक्ष के अनुदिश गति करने की",
+     "सिकुड़ने की",
+     "फैलने की"
+    ]
+   },
+   "answer": "C: Shrink"
+  },
+  {
+   "question_number": "5",
+   "part": "A",
+   "chapter": "Moving Charges and Magnetism",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "A 10 cm long wire lies along y-axis. It carries a current of 1.0 A in positive y-direction. A magnetic field B = (5 mT)^j - (8 mT)^k exists in the region. The force on the wire is :",
+    "options": [
+     "(0.8 mN)^i",
+     "- (0.8 mN)^i",
+     "(80 mN)^i",
+     "- (80 mN)^i"
+    ]
+   },
+   "hi": {
+    "text": "कोई 10 cm लम्बा तार y-अक्ष के अनुदिश रखा है । इससे धनात्मक y-दिशा में 1.0 A की धारा प्रवाहित हो रही है । इस क्षेत्र में कोई चुम्बकीय क्षेत्र B = (5 mT)^j - (8 mT)^k विद्यमान है । इस तार पर बल है :",
+    "options": [
+     "(0.8 mN)^i",
+     "- (0.8 mN)^i",
+     "(80 mN)^i",
+     "- (80 mN)^i"
+    ]
+   },
+   "answer": "B: (-0.8 mN)^i"
+  },
+  {
+   "question_number": "6",
+   "part": "A",
+   "chapter": "Moving Charges and Magnetism",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "A galvanometer of resistance G Ω is converted into an ammeter of range 0 to I A. If the current through the galvanometer is 0.1% of I A, the resistance of the ammeter is :",
+    "options": [
+     "(G / 999) Ω",
+     "(G / 1000) Ω",
+     "(G / 1001) Ω",
+     "(G / 100.1) Ω"
+    ]
+   },
+   "hi": {
+    "text": "प्रतिरोध G Ω के किसी गैल्वेनोमीटर को 0 से I A परिसर के एमीटर में परिवर्तित किया गया है । यदि इस गैल्वेनोमीटर में प्रवाहित धारा I A की 0.1% है, तो एमीटर का प्रतिरोध है :",
+    "options": [
+     "(G / 999) Ω",
+     "(G / 1000) Ω",
+     "(G / 1001) Ω",
+     "(G / 100.1) Ω"
+    ]
+   },
+   "answer": "B: G/1000 Ω"
+  },
+  {
+   "question_number": "7",
+   "part": "A",
+   "chapter": "Alternating Current (AC)",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "The reactance of a capacitor of capacitance C connected to an ac source of frequency ω is 'X'. If the capacitance of the capacitor is doubled and the frequency of the source is tripled, the reactance will become :",
+    "options": [
+     "X / 6",
+     "6X",
+     "(2 / 3)X",
+     "(3 / 2)X"
+    ]
+   },
+   "hi": {
+    "text": "आवृत्ति ω के किसी ac स्रोत से संयोजित धारिता C के किसी संधारित्र की प्रतिघात 'X' है । यदि संधारित्र की धारिता को दो गुना और स्रोत की आवृत्ति को तीन गुना कर दिया जाए, तो प्रतिघात हो जाएगी :",
+    "options": [
+     "X / 6",
+     "6X",
+     "(2 / 3)X",
+     "(3 / 2)X"
+    ]
+   },
+   "answer": "A: X / 6"
+  },
+  {
+   "question_number": "8",
+   "part": "A",
+   "chapter": "Electromagnetic Waves (EM Waves)",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "In the four regions, I, II, III and IV, the electric fields are described as :\nRegion I : Ex = E0 sin (kz - ωt)\nRegion II : Ex = E0\nRegion III : Ex = E0 sin kz\nRegion IV : Ex = E0 cos kz\nThe displacement current will exist in the region :",
+    "options": [
+     "I",
+     "IV",
+     "II",
+     "III"
+    ]
+   },
+   "hi": {
+    "text": "चार क्षेत्र I, II, III तथा IV में विद्युत-क्षेत्र निम्नलिखित रूप में वर्णित हैं :\nक्षेत्र I : Ex = E0 sin (kz - ωt)\nक्षेत्र II : Ex = E0\nक्षेत्र III : Ex = E0 sin kz\nक्षेत्र IV : Ex = E0 cos kz\nकिस क्षेत्र में विस्थापन धारा होगी ?",
+    "options": [
+     "I",
+     "IV",
+     "II",
+     "III"
+    ]
+   },
+   "answer": "A: I"
+  },
+  {
+   "question_number": "9",
+   "part": "A",
+   "chapter": "Atoms",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "The transition of electron that gives rise to the formation of the second spectral line of the Balmer series in the spectrum of hydrogen atom corresponds to :",
+    "options": [
+     "nf = 2 and ni = 3",
+     "nf = 3 and ni = 4",
+     "nf = 2 and ni = 4",
+     "nf = 2 and ni = ∞"
+    ]
+   },
+   "hi": {
+    "text": "इलेक्ट्रॉन का वह संक्रमण, जिसके द्वारा हाइड्रोजन परमाणु के स्पेक्ट्रम में बामर श्रेणी की दूसरी स्पेक्ट्रमी रेखा प्राप्त होती है, संगत होता है :",
+    "options": [
+     "nf = 2 तथा ni = 3",
+     "nf = 3 तथा ni = 4",
+     "nf = 2 तथा ni = 4",
+     "nf = 2 तथा ni = ∞"
+    ]
+   },
+   "answer": "C: nf = 2 and ni = 4"
+  },
+  {
+   "question_number": "10",
+   "part": "A",
+   "chapter": "Semiconductor Electronics Materials, Devices and Simple Circuits",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Ge is doped with As. Due to doping,",
+    "options": [
+     "the structure of Ge lattice is distorted.",
+     "the number of conduction electrons increases.",
+     "the number of holes increases.",
+     "the number of conduction electrons decreases."
+    ]
+   },
+   "hi": {
+    "text": "Ge का मादन As के साथ किया गया है । इसके कारण :",
+    "options": [
+     "Ge के जालक की संरचना विकृत हो जाती है ।",
+     "चालन इलेक्ट्रॉनों की संख्या में वृद्धि होती है ।",
+     "होलों की संख्या में वृद्धि होती है ।",
+     "चालन इलेक्ट्रॉनों की संख्या में ह्रास होता है ।"
+    ]
+   },
+   "answer": "B: the number of conduction electrons increases"
+  },
+  {
+   "question_number": "11",
+   "part": "A",
+   "chapter": "Dual Nature of Radiation and Matter",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Two beams, A and B whose photon energies are 3.3 eV and 11.3 eV respectively, illuminate a metallic surface (work function 2.3 eV) successively. The ratio of maximum speed of electrons emitted due to beam A to that due to beam B is :",
+    "options": [
+     "3",
+     "9",
+     "1/3",
+     "1/9"
+    ]
+   },
+   "hi": {
+    "text": "दो पुंज, A और B जिनके फ़ोटॉनों की ऊर्जा क्रमश: 3.3 eV और 11.3 eV हैं, क्रमवार किसी धात्विक पृष्ठ (कार्य-फलन 2.3 eV) को प्रदीप्त करते हैं । पुंज A के कारण उत्सर्जित इलेक्ट्रॉनों की अधिकतम चाल का पुंज B के कारण उत्सर्जित इलेक्ट्रॉनों की अधिकतम चाल से अनुपात है :",
+    "options": [
+     "3",
+     "9",
+     "1/3",
+     "1/9"
+    ]
+   },
+   "answer": "C: 1/3"
+  },
+  {
+   "question_number": "12",
+   "part": "A",
+   "chapter": "Dual Nature of Radiation and Matter",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "The waves associated with a moving electron and a moving proton have the same wavelength lambda. It implies that they have the same :",
+    "options": [
+     "momentum",
+     "angular momentum",
+     "speed",
+     "energy"
+    ]
+   },
+   "hi": {
+    "text": "किसी गतिमान इलेक्ट्रॉन और किसी गतिमान प्रोटॉन से सम्बद्ध तरंगों का तरंगदैर्ध्य lambda समान है । इसका यह अभिप्राय है कि इनका/इनकी समान है :",
+    "options": [
+     "संवेग",
+     "कोणीय संवेग",
+     "चाल",
+     "ऊर्जा"
+    ]
+   },
+   "answer": "A: momentum"
+  },
+  {
+   "question_number": "13",
+   "part": "A",
+   "chapter": "Dual Nature of Radiation and Matter",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Assertion (A) : In photoelectric effect, the kinetic energy of the emitted photoelectrons increases with increase in the intensity of the incident light.\nReason (R) : Photoelectric current depends on the wavelength of the incident light.",
+    "options": [
+     "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
+     "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A).",
+     "Assertion (A) is true, but Reason (R) is false.",
+     "Assertion (A) is false and Reason (R) is also false."
+    ]
+   },
+   "hi": {
+    "text": "अभिकथन (A) : प्रकाश-विद्युत प्रभाव में, उत्सर्जित फ़ोटो-इलेक्ट्रॉनों की गतिि ऊर्जा में आपतित प्रकाश की तीव्रता में वृद्धि के साथ वृद्धि होती है ।\nकारण (R) : प्रकाश-विद्युत धारा आपतित प्रकाश की तरंगदैर्ध्य पर निर्भर करती है ।",
+    "options": [
+     "अभिकथन (A) और कारण (R) दोनों सही हैं और कारण (R), अभिकथन (A) की सही व्याख्या करता है ।",
+     "अभिकथन (A) और कारण (R) दोनों सही हैं, परन्तु कारण (R), अभिकथन (A) की सही व्याख्या नहीं करता है ।",
+     "अभिकथन (A) सही है, परन्तु कारण (R) ग़लत है ।",
+     "अभिकथन (A) ग़लत है तथा कारण (R) भी ग़लत है ।"
+    ]
+   },
+   "answer": "D: Assertion (A) is false and reason (R) is also false."
+  },
+  {
+   "question_number": "14",
+   "part": "A",
+   "chapter": "Electromagnetic Induction (EMI)",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Assertion (A) : The mutual inductance between two coils is maximum when the coils are wound on each other.\nReason (R) : The flux linkage between two coils is maximum when they are wound on each other.",
+    "options": [
+     "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
+     "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A).",
+     "Assertion (A) is true, but Reason (R) is false.",
+     "Assertion (A) is false and Reason (R) is also false."
+    ]
+   },
+   "hi": {
+    "text": "अभिकथन (A) : जब दो कुण्डलियों को एक-दूसरे के ऊपर लपेटा जाता है, तो उनके बीच अन्योन्य प्रेरकत्व अधिकतम होता है ।\nकारण (R) : जब दो कुण्डलियाँ एक-दूसरे पर लिपटी होती हैं, तब उनके बीच फ्लक्स संबद्धता अधिकतम होती है ।",
+    "options": [
+     "अभिकथन (A) और कारण (R) दोनों सही हैं और कारण (R), अभिकथन (A) की सही व्याख्या करता है ।",
+     "अभिकथन (A) और कारण (R) दोनों सही हैं, परन्तु कारण (R), अभिकथन (A) की सही व्याख्या नहीं करता है ।",
+     "अभिकथन (A) सही है, परन्तु कारण (R) ग़लत है ।",
+     "अभिकथन (A) ग़लत है तथा कारण (R) भी ग़लत है ।"
+    ]
+   },
+   "answer": "A: Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A)"
+  },
+  {
+   "question_number": "15",
+   "part": "A",
+   "chapter": "Moving Charges and Magnetism",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Assertion (A) : Two long parallel wires, freely suspended and connected in series to a battery, move apart.\nReason (R) : Two wires carrying current in opposite directions repel each other.",
+    "options": [
+     "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
+     "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A).",
+     "Assertion (A) is true, but Reason (R) is false.",
+     "Assertion (A) is false and Reason (R) is also false."
+    ]
+   },
+   "hi": {
+    "text": "अभिकथन (A) : किसी बैटरी से श्रेणी में संयोजित और स्वतंत्रतापूर्वक निलंबित दो लंबे समान्तर तार एक-दूसरे से दूर हटते हैं ।\nकारण (R) : विपरीत दिशाओं में प्रवाहित धारावाही दो तार एक-दूसरे को प्रतिकर्षित करते हैं ।",
+    "options": [
+     "अभिकथन (A) और कारण (R) दोनों सही हैं और कारण (R), अभिकथन (A) की सही व्याख्या करता है ।",
+     "अभिकथन (A) और कारण (R) दोनों सही हैं, परन्तु कारण (R), अभिकथन (A) की सही व्याख्या नहीं करता है ।",
+     "अभिकथन (A) सही है, परन्तु कारण (R) ग़लत है ।",
+     "अभिकथन (A) ग़लत है तथा कारण (R) भी ग़लत है ।"
+    ]
+   },
+   "answer": "A: Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A)"
+  },
+  {
+   "question_number": "16",
+   "part": "A",
+   "chapter": "Ray Optics and Optical Instruments",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Assertion (A) : Plane and convex mirrors cannot produce real images under any circumstance.\nReason (R) : A virtual image cannot serve as an object to produce a real image.",
+    "options": [
+     "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
+     "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A).",
+     "Assertion (A) is true, but Reason (R) is false.",
+     "Assertion (A) is false and Reason (R) is also false."
+    ]
+   },
+   "hi": {
+    "text": "अभिकथन (A) : समतल दर्पण और उत्तल दर्पण किसी भी परिस्थिति में वास्तविक प्रतिबिम्ब नहीं बना सकते हैं ।\nकारण (R) : कोई आभासी प्रतिबिम्ब वास्तविक प्रतिबिम्ब बनाने के लिए बिम्ब की भाँति कार्य नहीं कर सकता है ।",
+    "options": [
+     "अभिकथन (A) और कारण (R) दोनों सही हैं और कारण (R), अभिकथन (A) की सही व्याख्या करता है ।",
+     "अभिकथन (A) और कारण (R) दोनों सही हैं, परन्तु कारण (R), अभिकथन (A) की सही व्याख्या नहीं करता है ।",
+     "अभिकथन (A) सही है, परन्तु कारण (R) ग़लत है ।",
+     "अभिकथन (A) ग़लत है तथा कारण (R) भी ग़लत है ।"
+    ]
+   },
+   "answer": "D: Assertion (A) is false and reason (R) is also false."
+  },
+  {
+   "question_number": "17(a)",
+   "part": "B",
+   "chapter": "Current Electricity",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "easy",
+   "en": {
+    "text": "Find the temperature at which the resistance of a wire made of silver will be twice its resistance at 20°C. Take 20°C as the reference temperature and temperature coefficient of resistance of silver at 20°C = 4.0 x 10^–3 K^–1.",
+    "options": []
+   },
+   "hi": {
+    "text": "वह ताप ज्ञात कीजिए जिस पर किसी सिल्वर से बने तार का प्रतिरोध उसके 20°C पर प्रतिरोध का दो गुना होगा । 20°C को संदर्भ ताप मान लीजिए और 20°C पर सिल्वर के प्रतिरोध का ताप गुणांक = 4.0 x 10^–3 K^–1 लीजिए ।",
+    "options": []
+   },
+   "answer": "R = R_0[1 + alpha(T - T_0)]\nR = 2R_0\n2R_0 = R_0[1 + alpha(T - T_0)]\nT = T_0 + 250\nT = 270°C or 543 K"
+  },
+  {
+   "question_number": "18(a)",
+   "part": "B",
+   "chapter": "Ray Optics and Optical Instruments",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "Monochromatic light of frequency 5.0 x 10^14 Hz passes from air into a medium of refractive index 1.5. Find the wavelength of the light (i) reflected, and (ii) refracted at the interface of the two media.",
+    "options": []
+   },
+   "hi": {
+    "text": "(क) आवृत्ति 5.0 x 10^14 Hz का एकवर्णी प्रकाश वायु से अपवर्तनांक 1.5 वाले माध्यम में गमन करता है । दोनों माध्यमों के अंतरापृष्ठ पर (i) परावर्तित प्रकाश, तथा (ii) अपवर्तित प्रकाश की तरंगदैर्ध्य ज्ञात कीजिए ।",
+    "options": []
+   },
+   "answer": "v = nu lambda\n3 x 10^8 = 5 x 10^14 x lambda\nlambda = 600 nm or 6 x 10^–7 m\nlambda_medium = lambda_air / mu\nlambda_medium = 600 nm / 1.5 = 400 nm or 4 x 10^–7 m"
+  },
+  {
+   "question_number": "18(b)",
+   "part": "B",
+   "chapter": "Ray Optics and Optical Instruments",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "A plano-convex lens of focal length 16 cm is made of a material of refractive index 1.4. Calculate the radius of the curved surface of the lens.",
+    "options": []
+   },
+   "hi": {
+    "text": "(ख) 16 cm फोकस दूरी का कोई समतलोत्तल लेंस अपवर्तनांक 1.4 के पदार्थ का बना है । लेंस के वक्रित पृष्ठ की त्रिज्या परिकलित कीजिए ।",
+    "options": []
+   },
+   "answer": "1/f = (mu - 1)(1/R_1 - 1/R_2)\n1/16 = (1.4 - 1)(1/R - 1/infinity)\n1/16 = 0.4 x 1/R\nR = 16 x 0.4 = 6.4 cm"
+  },
+  {
+   "question_number": "19",
+   "part": "B",
+   "chapter": "Ray Optics and Optical Instruments",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "easy",
+   "en": {
+    "text": "An object is placed 30 cm in front of a concave mirror of radius of curvature 40 cm. Find the (i) position of the image formed and (ii) magnification of the image.",
+    "options": []
+   },
+   "hi": {
+    "text": "कोई बिम्ब 40 cm वक्रता त्रिज्या के किसी अवतल दर्पण के सामने 30 cm दूरी पर स्थित है ।\n(i) बने प्रतिबिम्ब की स्थिति तथा (ii) प्रतिबिम्ब का आवर्धन ज्ञात कीजिए ।",
+    "options": []
+   },
+   "answer": "1/v + 1/u = 1/f\n1/v + 1/(-30) = 1/(-20)\nv = -60 cm\nm = -v/u\nm = -(-60 / -30) = -2"
+  },
+  {
+   "question_number": "20",
+   "part": "B",
+   "chapter": "Dual Nature of Radiation and Matter",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "Consider a neutron (mass m) of kinetic energy E and a photon of the same energy. Let lambda_n and lambda_p be the de Broglie wavelength of neutron and the wavelength of photon respectively. Obtain an expression for lambda_n / lambda_p.",
+    "options": []
+   },
+   "hi": {
+    "text": "गतिज ऊर्जा E के किसी न्यूट्रॉन (द्रव्यमान m) तथा समान ऊर्जा के किसी फ़ोटॉन पर विचार कीजिए । मान लीजिए न्यूट्रॉन की दे ब्रॉग्ली तरंगदैर्ध्य lambda_n तथा फ़ोटॉन की तरंगदैर्ध्य lambda_p है । lambda_n / lambda_p के लिए व्यंजक प्राप्त कीजिए ।",
+    "options": []
+   },
+   "answer": "E = hc / lambda_p => lambda_p = hc / E\nlambda_n = h / p = h / sqrt(2mE)\nlambda_n / lambda_p = (h / sqrt(2mE)) x (E / hc)\nlambda_n / lambda_p = sqrt(E / 2mc^2)"
+  },
+  {
+   "question_number": "21",
+   "part": "B",
+   "chapter": "Semiconductor Electronics Materials, Devices and Simple Circuits",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "Plot a graph showing the variation of current with voltage for the material GaAs. On the graph, mark the region where :\n(a) resistance is negative, and\n(b) Ohm's law is obeyed.",
+    "options": []
+   },
+   "hi": {
+    "text": "पदार्थ GaAs के लिए वोल्टता के साथ धारा के विचरण को दर्शाने वाला ग्राफ आरेखित कीजिए । इस ग्राफ पर वह क्षेत्र अंकित कीजिए जहाँ :\n(क) प्रतिरोध ऋणात्मक है, तथा\n(ख) ओम के नियम का पालन होता है ।",
+    "options": []
+   },
+   "answer": "Plotting the graph: 1\nMarking the region where:\n(a) resistance is negative: 1/2\n(b) Ohm's law is obeyed: 1/2"
+  },
+  {
+   "question_number": "23(a)",
+   "part": "C",
+   "chapter": "Current Electricity",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Define 'current density'. Is it a scalar or a vector ? An electric field E is maintained in a metallic conductor. If n be the number of electrons (mass m, charge – e) per unit volume in the conductor and tau its relaxation time, show that the current density j = alpha E, where alpha = (n e^2/m) tau.",
+    "options": []
+   },
+   "hi": {
+    "text": "(क) 'धारा घनत्व' को परिभाषित कीजिए । क्या यह अदिश है या सदिश ? किसी धातु के चालक में कोई विद्युत-क्षेत्र E बनाए रखा गया है । यदि इस चालक के प्रति एकांक आयतन में इलेक्ट्रॉनों (द्रव्यमान m, आवेश – e) की संख्या n है तथा इसका विश्रान्ति काल tau है, तो यह दर्शाइए कि धारा घनत्व j = alpha E, जहाँ alpha = (n e^2/m) tau है ।",
+    "options": []
+   },
+   "answer": "Defining current density: 1/2\nWhether scalar or vector: 1/2\nShowing j = alpha E: 2\nCurrent density is the amount of charge flowing per second per unit area normal to the flow or j = I/A\nIt is a vector quantity."
+  },
+  {
+   "question_number": "23(b)",
+   "part": "C",
+   "chapter": "Current Electricity",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "What is a Wheatstone bridge ? Obtain the necessary conditions under which the Wheatstone bridge is balanced.",
+    "options": []
+   },
+   "hi": {
+    "text": "(ख) व्हीटस्टोन सेतु किसे कहते हैं ? व्हीटस्टोन सेतु के संतुलन के लिए आवश्यक शर्तें प्राप्त कीजिए ।",
+    "options": []
+   },
+   "answer": "Defining Wheatstone bridge: 1\nObtaining balancing conditions: 2\nR2/R1 = R4/R3"
+  },
+  {
+   "question_number": "24",
+   "part": "C",
+   "chapter": "Moving Charges and Magnetism",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "A proton with kinetic energy 1.3384 x 10^–14 J moving horizontally from north to south, enters a uniform magnetic field B of 2.0 mT directed eastward. Calculate :\n(a) the speed of the proton\n(b) the magnitude of acceleration of the proton\n(c) the radius of the path traced by the proton\n[Take (q/m) for proton = 1.0 x 10^8 C/kg]",
+    "options": []
+   },
+   "hi": {
+    "text": "1.3384 x 10^–14 J गतिज ऊर्जा का कोई प्रोटॉन, पूर्व दिशा के अनुदिश दिशिक 2.0 mT के किसी एकसमान चुंबकीय क्षेत्र B में, उत्तर से दक्षिण की ओर क्षैतिजः गतिमान होते हुए प्रवेश करता है । परिकलित कीजिए :\n(क) प्रोटॉन की चाल\n(ख) प्रोटॉन में उत्पन्न त्वरण का परिमाण\n(ग) प्रोटॉन के गमन पथ की त्रिज्या\n[प्रोटॉन के लिए (q/m) = 1.0 x 10^8 C/kg लीजिए]",
+    "options": []
+   },
+   "answer": "Calculating the speed of the proton: 1\nCalculating the magnitude of the acceleration of the proton: 1\nCalculating the radius of the path traced by the proton: 1\nv = 4 x 10^6 m/s\nacceleration = 8 x 10^11 m/s^2\nr = 20 m"
+  },
+  {
+   "question_number": "25",
+   "part": "C",
+   "chapter": "Alternating Current (AC)",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "An inductor, a capacitor and a resistor are connected in series with an ac source v = v_m sin wt. Derive an expression for the average power dissipated in the circuit. Also obtain the expression for the resonant frequency of the circuit.",
+    "options": []
+   },
+   "hi": {
+    "text": "कोई प्रेरक, कोई संधारित्र और कोई प्रतिरोधक किसी ac स्रोत v = v_m sin wt से श्रेणी में संयोजित हैं । परिपथ में क्षयित औसत शक्ति के लिए व्यंजक व्युत्पन्न कीजिए । परिपथ की अनुनाद आवृत्ति के लिए भी व्यंजक प्राप्त कीजिए ।",
+    "options": []
+   },
+   "answer": "Deriving an expression for the average power dissipated in series LCR circuit: P = (v_m * i_m / 2) cos phi. Obtaining expression for the resonant frequency: nu = 1 / (2 * pi * sqrt(LC))."
+  },
+  {
+   "question_number": "26(a)",
+   "part": "C",
+   "chapter": "Electromagnetic Waves (EM Waves)",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "(a) \"The wavelength of the electromagnetic wave is often correlated with the characteristic size of the system that radiates.\" Give two examples to justify this statement.",
+    "options": []
+   },
+   "hi": {
+    "text": "(क) \"विद्युत-चुम्बकीय तरंग की तरंगदैर्ध्य को प्रायः विकिरण उत्पन्न करने वाले निकाय के अभिलाक्षणिक साइज़ से संबंधित किया जाता है ।\" इस कथन की पुष्टि के लिए दो उदाहरण दीजिए ।",
+    "options": []
+   },
+   "answer": "Gamma radiation having wavelength of 10^-14 m to 10^-15 m, typically originate from an atomic nucleus. X-rays are emitted from heavy atoms."
+  },
+  {
+   "question_number": "26(b)",
+   "part": "C",
+   "chapter": "Electromagnetic Waves (EM Waves)",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "(b) (i) Long distance radio broadcasts use short-wave bands. Why?\n(ii) Optical and radio telescopes are built on the ground, but X-ray astronomy is possible only from satellites orbiting the Earth. Why?",
+    "options": []
+   },
+   "hi": {
+    "text": "(ख) (i) लम्बी दूरियों के रेडियो प्रसारण के लिए लघु-तरंग बैण्ड का उपयोग किया जाता है । क्यों ?\n(ii) प्रकाशिक और रेडियो दूरबीन (दूरदर्शक) धरती पर स्थापित की जाती हैं, परन्तु X-किरण खगोलिकी केवल पृथ्वी की कक्षा में परिक्रमा करने वाले उपग्रहों से ही संभव है । क्यों ?",
+    "options": []
+   },
+   "answer": "Ionosphere reflects waves in these bands. Atmosphere absorbs x-rays, while visible and radio waves can penetrate it."
+  },
+  {
+   "question_number": "27",
+   "part": "C",
+   "chapter": "Atoms",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Write the drawbacks of Rutherford's atomic model. How did Bohr remove them? Show that different orbits in Bohr's atom are not equally spaced.",
+    "options": []
+   },
+   "hi": {
+    "text": "रदरफोर्ड के परमाणु मॉडल की कमियाँ लिखिए । बोर ने उन्हें किस प्रकार दूर किया ? यह दर्शाइए कि बोर परमाणु की विभिन्न कक्षाओं के बीच की दूरियाँ समान नहीं होती हैं ।",
+    "options": []
+   },
+   "answer": "Drawbacks: According to classical electromagnetic theory, an accelerating charged particle emits radiation in the form of electromagnetic waves, so atom cannot be stable; continuous spectrum should be observed in contradiction to line spectrum. Bohr's explanation: Bohr postulated stable orbits in which electrons do not radiate energy. Showing that different orbits are not equally spaced: r_n proportional to n^2, so difference in radius of consecutive orbits is k(2n + 1) which depends on n."
+  },
+  {
+   "question_number": "28(a)",
+   "part": "C",
+   "chapter": "Nuclei",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "easy",
+   "en": {
+    "text": "(a) State any two properties of a nucleus.",
+    "options": []
+   },
+   "hi": {
+    "text": "(क) नाभिक के किन्हीं दो गुणों को लिखिए ।",
+    "options": []
+   },
+   "answer": "The nucleus is positively charged. The nucleus consists of protons and neutrons."
+  },
+  {
+   "question_number": "31(a)",
+   "part": "E",
+   "chapter": "Electrostatic Potential and Capacitance",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "hard",
+   "en": {
+    "text": "(i) Derive an expression for potential energy of an electric dipole p in an external uniform electric field E. When is the potential energy of the dipole (1) maximum, and (2) minimum?\n(ii) An electric dipole consists of point charges -1.0 pC and +1.0 pC located at (0, 0) and (3 mm, 4 mm) respectively in x-y plane. An electric field E = (1000 V/m) i is switched on in the region. Find the torque acting on the dipole.",
+    "options": []
+   },
+   "hi": {
+    "text": "(i) किसी बाह्य एकसमान विद्युत-क्षेत्र E में किसी विद्युत द्विध्रुव p की स्थिति ऊर्जा के लिए कोई व्यंजक व्युत्पन्न कीजिए। इस द्विध्रुव की स्थिति ऊर्जा कब (1) अधिकतम, और (2) न्यूनतम होती है?\n(ii) कोई विद्युत द्विध्रुव बिन्दु आवेश -1.0 pC और +1.0 pC जो x - y तल में क्रमशः (0, 0) और (3 mm, 4 mm) पर स्थित हैं, से मिलकर बना है। इस प्रदेश में कोई विद्युत-क्षेत्र E = (1000 V/m) i को लगाया गया है। द्विध्रुव पर कार्यरत बल-आघूर्ण tau ज्ञात कीजिए।",
+    "options": []
+   },
+   "answer": "Deriving the expression for potential energy U = - p.E. Maximum when theta = 180 or pi radians, minimum when theta = 0. Torque tau = 4 x 10^-12 Nm along -ve Z direction."
+  },
+  {
+   "question_number": "31(b)",
+   "part": "E",
+   "chapter": "Electrostatic Potential and Capacitance",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "hard",
+   "en": {
+    "text": "(i) An electric dipole (dipole moment p = pi), consisting of charges -q and q, separated by distance 2a, is placed along the x-axis, with its centre at the origin. Show that the potential V, due to this dipole, at a point x, (x >> a) is equal to (1 / (4πε0)) * (p.i / x^2).\n(ii) Two isolated metallic spheres S1 and S2 of radii 1 cm and 3 cm respectively are charged such that both have the same charge density (2/π) x 10^-9 C/m^2. They are placed far away from each other and connected by a thin wire. Calculate the new charge on sphere S1.",
+    "options": []
+   },
+   "hi": {
+    "text": "(i) 2a दूरी के पृथकन और -q और q आवेशों से बना, कोई विद्युत द्विध्रुव (द्विध्रुव आघूर्ण p = pi) x-अक्ष के अनुदिश अपने केन्द्र को मूल-बिन्दु पर रखते हुए स्थित है। यह दर्शाइए कि इस द्विध्रुव के कारण किसी बिन्दु x, (x >> a) पर विभव V, (1 / (4πε0)) * (p.i / x^2) है।\n(ii) क्रमशः त्रिज्या 1 cm और 3 cm के दो वियुक्त धातुक गोलों S1 तथा S2 को इस प्रकार आवेशित किया गया है कि उनके आवेश घनत्व समान ((2/π) x 10^-9 C/m^2) हैं। इन दोनों गोलों को एक-दूसरे से अत्यधिक दूरी पर रखकर किसी पतले तार से संयोजित किया गया है। गोले S1 पर नया आवेश परिकलित कीजिए।",
+    "options": []
+   },
+   "answer": "Deriving expression for potential V = (1 / (4πε0)) * (p.i / x^2). New charge on sphere S1 is 2 x 10^-12 C."
+  },
+  {
+   "question_number": "32(a)",
+   "part": "E",
+   "chapter": "Alternating Current (AC)",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "hard",
+   "en": {
+    "text": "(i) A resistor and a capacitor are connected in series to an ac source v = v_m sin ωt. Derive an expression for the impedance of the circuit.\n(ii) When does an inductor act as a conductor in a circuit ? Give reason for it.\n(iii) An electric lamp is designed to operate at 110 V dc and 11 A current. If the lamp is operated at 220 V, 50 Hz ac source with a coil in series, then find the inductance of the coil.",
+    "options": []
+   },
+   "hi": {
+    "text": "(i) किसी ac स्रोत v = v_m sin ωt से किसी प्रतिरोधक और किसी संधारित्र को श्रेणी में संयोजित किया गया है। परिपथ की प्रतिबाधा के लिए व्यंजक व्युत्पन्न कीजिए।\n(ii) कोई प्रेरक किसी परिपथ में चालक के रूप में कब कार्य करता है ? इसके लिए कारण दीजिए।\n(iii) किसी विद्युत लैम्प की अभिकल्पना 110 V dc और 11 A विद्युत धारा पर प्रचालन के लिए की गई है। यदि इस लैम्प को 220 V, 50 Hz के ac स्रोत पर श्रेणी में किसी कुण्डली के साथ प्रचालित किया जाता है, तो कुण्डली का प्रेरकत्व ज्ञात कीजिए।",
+    "options": []
+   },
+   "answer": "Deriving expression for impedance Z = sqrt(R^2 + X_c^2). For direct current (dc), frequency nu = 0 so X_L = 0, behaving as a conductor. Inductance L = sqrt(3)/(10pi) H."
+  },
+  {
+   "question_number": "32(b)",
+   "part": "E",
+   "chapter": "Alternating Current (AC)",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "hard",
+   "en": {
+    "text": "(i) Draw a labelled diagram of a step-up transformer and describe its working principle. Explain any three causes for energy losses in a real transformer.\n(ii) A step-up transformer converts a low voltage into high voltage. Does it violate the principle of conservation of energy ? Explain.\n(iii) A step-up transformer has 200 and 3000 turns in its primary and secondary coils respectively. The input voltage given to the primary coil is 90 V. Calculate :\n(1) The output voltage across the secondary coil\n(2) The current in the primary coil if the current in the secondary coil is 2.0 A.",
+    "options": []
+   },
+   "hi": {
+    "text": "(i) किसी उच्चायी ट्रांसफॉर्मर का नामांकित आरेख खींचकर उसके कार्यकारी सिद्धान्त का वर्णन कीजिए। किसी वास्तविक ट्रांसफॉर्मर में होने वाले ऊर्जा हास के किन्हीं तीन कारणों की व्याख्या कीजिए।\n(ii) कोई उच्चायी ट्रांसफॉर्मर किसी निम्न वोल्टता को उच्च वोल्टता में परिवर्तित करता है। क्या यह ऊर्जा संरक्षण नियम का उल्लंघन करता है ? व्याख्या कीजिए।\n(iii) किसी उच्चायी ट्रांसफॉर्मर की प्राथमिक और द्वितीयक कुण्डलियों में फेरों की संख्या क्रमशः 200 और 3000 है। प्राथमिक कुण्डली को दी गई निवेश वोल्टता 90 V है। परिकलित कीजिए :\n(1) द्वितीयक कुण्डली के सिरों पर निर्गत वोल्टता\n(2) यदि द्वितीयक कुण्डली में धारा 2.0 A है, तो प्राथमिक कुण्डली में धारा",
+    "options": []
+   },
+   "answer": "Diagram and working principle of transformer based on mutual induction. Energy losses: flux leakage, resistance of windings, eddy currents, hysteresis. Does not violate conservation of energy as current changes correspondingly. (1) Output voltage = 1350 V, (2) Primary current = 30 A."
+  },
+  {
+   "question_number": "33(a)",
+   "part": "E",
+   "chapter": "Ray Optics and Optical Instruments",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "hard",
+   "en": {
+    "text": "(i) A ray of light passes through a triangular prism. Show graphically, how the angle of deviation varies with the angle of incidence ? Hence define the angle of minimum deviation.\n(ii) A ray of light is incident normally on a refracting face of a prism of prism angle A and suffers a deviation of angle δ. Prove that the refractive index n of the material of the prism is given by n = sin(A + δ) / sin A.\n(iii) The refractive index of the material of a prism is sqrt(2). If the refracting angle of the prism is 60°, find the\n(1) angle of minimum deviation, and\n(2) angle of incidence.",
+    "options": []
+   },
+   "hi": {
+    "text": "(i) कोई प्रकाश किरण किसी त्रिभुजाकार प्रिज्म से गुजरती है। आपतन कोण के साथ विचलन कोण किस प्रकार विचरण करता है ? ग्राफ द्वारा दर्शाइए। अतः न्यूनतम विचलन कोण परिभाषित कीजिए।\n(ii) कोई प्रकाश किरण प्रिज्म कोण A के किसी प्रिज्म के एक अपवर्तनांक फलक पर अभिलम्बवत् आपतन करके कोण delta से विचलित होती है। सिद्ध कीजिए कि प्रिज्म के पदार्थ का अपवर्तनांक n = sin(A + delta) / sin A है।\n(iii) किसी प्रिज्म के पदार्थ का अपवर्तनांक sqrt(2) है। यदि प्रिज्म का अपवर्तक कोण 60° है, तो ज्ञात कीजिए :\n(1) न्यूनतम विचलन कोण, तथा\n(2) आपतन कोण।",
+    "options": []
+   },
+   "answer": "Graph of angle of deviation vs angle of incidence. Minimum deviation angle is defined as angle at which angle of incidence equals angle of emergence. Proof of refractive index n = sin(A + delta) / sin A. (1) Angle of minimum deviation = 30°, (2) Angle of incidence = 45°."
+  },
+  {
+   "question_number": "33(b)",
+   "part": "E",
+   "chapter": "Wave Optics",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "hard",
+   "en": {
+    "text": "(i) State Huygens' principle. A plane wave is incident at an angle i on a reflecting surface. Construct the corresponding reflected wavefront. Using this diagram, prove that the angle of reflection is equal to the angle of incidence.\n(ii) What are the coherent sources of light ? Can two independent sodium lamps act like coherent sources ? Explain.\n(iii) A beam of light consisting of a known wavelength 520 nm and an unknown wavelength lambda, used in Young's double slit experiment produces two interference patterns such that the fourth bright fringe of unknown wavelength coincides with the fifth bright fringe of known wavelength. Find the value of lambda.",
+    "options": []
+   },
+   "hi": {
+    "text": "(i) हाइगेन्स का सिद्धान्त लिखिए। कोई समतल तरंग किसी परावर्ती पृष्ठ पर कोण i पर आपतन करती है। तदनुरूपी परावर्तित तरंगाग्र की रचना कीजिए। इस आरेख का उपयोग करके, सिद्ध कीजिए कि परावर्तन कोण आपतन कोण के बराबर होता है।\n(ii) प्रकाश के कला-संबंध स्रोत क्या होते हैं ? क्या दो स्वतंत्र सोडियम लैम्प कला-संबंध स्रोत के रूप में कार्य कर सकते हैं ? व्याख्या कीजिए।\n(iii) यंग के द्विझिरी प्रयोग में किसी प्रकाश पुंज द्वारा, जिसमें दो तरंगदैर्ध्य, एक ज्ञात तरंगदैर्ध्य 520 nm की तथा दूसरी अज्ञात तरंगदैर्ध्य lambda की है, दो ऐसे व्यतिकरण पैटर्न उत्पन्न करते हैं, जिनमें अज्ञात तरंगदैर्ध्य की चतुर्थ दीप्त फ्रिंज ज्ञात तरंगदैर्ध्य की पंचम दीप्त फ्रिंज के संपाती है। lambda का मान ज्ञात कीजिए।",
+    "options": []
+   },
+   "answer": "Statement of Huygens' principle, construction and proof that angle of i = angle of r. Coherent sources definition: phase difference does not change with time. Two independent sodium lamps cannot be coherent. Wavelength lambda = 650 nm."
+  }
+ ],
+ "marking_scheme": "MS_55_1_1-2-3_Physics.pdf",
+ "key_disagreements": [
+  [
+   11,
+   "C",
+   "A"
+  ]
+ ],
+ "total_marks": 70,
+ "omitted": [
+  {
+   "number": "22",
+   "marks": 3,
+   "why": "figure"
+  },
+  {
+   "number": "29",
+   "marks": 4,
+   "why": "case study (read as separate 1-mark parts, dropped)"
+  },
+  {
+   "number": "30",
+   "marks": 4,
+   "why": "case study (read as separate 1-mark parts, dropped)"
+  },
+  {
+   "number": "3",
+   "marks": 1,
+   "why": "not in the model's reply"
+  }
+ ]
+}
