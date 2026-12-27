@@ -124,6 +124,7 @@ def _paper(questions, omitted=()):
 def test_marks_count_one_side_of_a_choice_skip_visually_impaired_and_add_the_omitted_marks():
     paper = _paper([_q("1", 1), _q("2(a)", 2, "short_answer", "x", ()), _q("2(b)", 2, "short_answer", "x", ()),
                     _q("2(VI)", 2, "short_answer", "x", ())], omitted=[{"number": "3", "marks": 4, "why": "figure"}])
+    paper["marks_reviewed"] = "fixture mixes marks in one section"
     assert pyq_ingest.paper_marks(paper) == {"counted": 3, "omitted": 4, "total": 7, "problems": []}
     assert pyq_ingest.check_paper(paper, 7) == []
     assert "marks add up to 7" in pyq_ingest.check_paper(paper, 80)[0]
@@ -456,3 +457,10 @@ def test_a_letter_that_does_not_match_the_option_the_answer_quotes_is_a_batch_pr
     assert pyq_ingest.check_paper(_paper([ok]), 1) == []
     working = _q("1", answer="B: x = 3 because the equation reduces to two")      # a line of working is not an option
     assert pyq_ingest.check_paper(_paper([working]), 1) == []
+
+
+def test_one_section_with_two_mark_values_is_a_misread_unless_the_paper_is_marked_reviewed():
+    paper = _paper([_q("1", 2, "short_answer", "x", ()), _q("2", 3, "short_answer", "x", ())])
+    assert any("section A has questions with different marks" in p for p in pyq_ingest.check_paper(paper, 5))
+    paper["marks_reviewed"] = "printed that way"
+    assert pyq_ingest.check_paper(paper, 5) == []
