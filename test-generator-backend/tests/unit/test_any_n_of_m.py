@@ -1,5 +1,5 @@
 """
-CHECKER_ANY_N_OF_M (27 Dec 2026): "answer any 4 of 5" sub-parts counted as ONE part, so a Hindi paper of 35
+CHECKER_ANY_N (27 Dec 2026): "answer any 4 of 5" sub-parts counted as ONE part, so a Hindi paper of 35
 marks built as 32 (Q2: पाँच में से किन्हीं चार, 4 x 1). Mock data only.
 """
 import copy
@@ -27,12 +27,12 @@ def _rubric(text, grouped=True, q_marks=4):
 
 @pytest.fixture
 def on(monkeypatch):
-    monkeypatch.setenv("CHECKER_ANY_N_OF_M", "on")
+    monkeypatch.setenv("CHECKER_ANY_N", "on")
 
 
 @pytest.fixture
 def off(monkeypatch):
-    monkeypatch.delenv("CHECKER_ANY_N_OF_M", raising=False)
+    monkeypatch.delenv("CHECKER_ANY_N", raising=False)
 
 
 def _grade(rubric, awarded):
@@ -90,12 +90,12 @@ def test_answered_zero_outranks_blank(on):
 
 
 def test_stored_wrong_scheme_is_repaired_at_scoring(monkeypatch):
-    monkeypatch.delenv("CHECKER_ANY_N_OF_M", raising=False)
+    monkeypatch.delenv("CHECKER_ANY_N", raising=False)
     stored = svc._validate_rubric(_rubric(HINDI))                  # built with the flag off
     stored.update({"teacher_total": 5, "total_marks": 2, "marks_mismatch": "Questions add up to 2, paper says 5"})
     before = copy.deepcopy(stored)
     assert or_groups.repair_any_n(stored) is False and stored == before
-    monkeypatch.setenv("CHECKER_ANY_N_OF_M", "on")
+    monkeypatch.setenv("CHECKER_ANY_N", "on")
     res, q2 = _grade(stored, {"2i": 1, "2ii": 1, "2iii": 1, "2iv": 1})
     assert q2["max_marks"] == 4 and q2["marks_awarded"] == 4 and res["max_marks"] == 5
     assert "marks_mismatch" not in stored and stored["total_marks"] == 5

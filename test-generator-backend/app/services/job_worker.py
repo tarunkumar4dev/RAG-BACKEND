@@ -50,7 +50,7 @@ from app.services import smart_assignment_service as svc
 from app.services.answer_checker import (
     advanced, answer_mapping, cbse_policy, copy_check, key_confirm, leniency, map_detect, name_check,
     number_guard, or_groups, paper_max, portal_result, preprocess, reliability, result_fingerprint,
-    scheme_cache, upload_validation, verify,
+    scheme_cache, scheme_verify, upload_validation, verify,
 )
 from app.services.answer_checker.usage_cost import (
     _COUNTERS, _CHECKER_PRICES_USD, INR_PER_USD, _price_inr, add_usage, emit_usage_event, est_cost_inr,
@@ -581,6 +581,31 @@ class JobWorker:
                     f"gemini={gemini:.1f}s pages={gusage.get('pages')} calls={gusage.get('gemini_calls')}")
         return result, ordered, gusage
 
+    def _reread_if_near_zero(self, temps: list, rubric: dict, strictness: str, result, ordered, gusage):
+        """CHECKER_VERIFY: a copy that came back looking unread (nothing located, or near-zero) is read once
+        more before it is saved for review — but only when the per-copy billed-call budget and the run
+        deadline still allow a Gemini call. Keeps whichever read scored higher; never lowers marks and never
+        fails the copy on its own (a failed re-read keeps the first result). Returns (result, ordered, gusage)."""
+        if not scheme_verify.looks_unread(result):
+            return result, ordered, gusage
+        prior = int((self._run_usage or {}).get("billed_calls") or 0) \
+            + int(((getattr(self, "_job", None) or {}).get("usage") or {}).get("billed_calls") or 0)
+        left = (self._deadline - time.monotonic()) if self._deadline else None
+        if prior >= svc.MAX_BILLED_PER_COPY - 1 or (left is not None and left < GRADE_CALL_TIMEOUT_S + 20):
+            logger.info(f"[jobs] {self._job_tag} copy looks unread, but no budget/time for a re-read")
+            return result, ordered, gusage
+        t = time.time()
+        logger.info(f"[jobs] {self._job_tag} copy looks unread — reading once more")
+        try:
+            r2, o2, g2 = self._grade(temps, rubric, strictness)
+        except Exception as e:      # noqa: BLE001 — a failed re-read must never lose the first result
+            logger.warning(f"[jobs] {self._job_tag} re-read failed ({type(e).__name__}); keeping the first read")
+            return result, ordered, gusage
+        first = float(result.get("total_marks_awarded") or 0)
+        second = float(r2.get("total_marks_awarded") or 0)
+        logger.info(f"[jobs] {self._job_tag} re-read {second:g} vs first {first:g} in {time.time() - t:.1f}s")
+        return (r2, o2, g2) if second > first else (result, ordered, gusage)
+
     # ── rubric: ONE job per assignment + answer-key version, cached in check_sessions.rubric ──
     def _rubric_for_copy(self, job: dict, sheet: dict, session: dict, asg: dict, key: dict) -> Optional[dict]:
         """The cached rubric of the copy's key version, or None after parking the copy (rubric job queued /
@@ -711,6 +736,9 @@ class JobWorker:
                 reused = None if prior else self._reusable_rubric(job["teacher_id"], fps, session["id"])
                 if reused is None and not prior:     # the teacher's sessions with this paper may have been deleted
                     reused = scheme_cache.load(getattr(self, "storage", None), job["teacher_id"], fps)
+                if reused and not scheme_verify.reusable(reused):   # CHECKER_VERIFY: a cached scheme must still add up
+                    logger.info(f"[jobs] {self._job_tag} reused scheme does not add up — building a fresh one")
+                    reused = None
                 if reused:
                     rubric = {**reused, "reused_from_scheme": True}
                     logger.info(f"[jobs] {self._job_tag} same paper as an earlier check: scheme reused, no AI call")
@@ -738,6 +766,9 @@ class JobWorker:
         except JobError:
             raise
         except Exception as e:
+            if isinstance(e, scheme_verify.SchemeMismatch):   # CHECKER_VERIFY: still does not add up after re-reads
+                logger.warning(f"[jobs] {self._job_tag} session scheme blocked: {e}")
+                raise JobError("KEY_MISSING", str(e), final=True)
             if isinstance(e, svc.ReplyTooLong):      # the photos are fine; the scheme is bigger than one reply
                 logger.warning(f"[jobs] {self._job_tag} session scheme too long even compact: split the paper")
                 raise JobError("KEY_MISSING", MSG["PAPER_TOO_LARGE"], final=True)
@@ -883,6 +914,8 @@ class JobWorker:
                     raise JobError("BAD_FILE", result_fingerprint.duplicate_message(
                         dup, str(dup.get("session_id")) == str(session["id"])), final=True)
             result, ordered, gusage = self._grade(temps, rubric, strictness)
+            if scheme_verify.enabled():                # CHECKER_VERIFY: an unread-looking copy gets one more read
+                result, ordered, gusage = self._reread_if_near_zero(temps, rubric, strictness, result, ordered, gusage)
             result["_fp"] = fp
             with self._stage("save_pages"):
                 result["norm_pages"] = self._save_pages(job, ordered, "p", 0)
@@ -970,6 +1003,7 @@ class JobWorker:
         portal_result.fill_deduction_reasons(result)
         number_guard.scrub(result, rubric)             # CHECKER_NUMBER_GUARD: drop a remark that quotes a wrong amount
         map_detect.annotate(result, rubric)            # CHECKER_HINDI_SST: a drawn answer is the teacher's to mark
+        scheme_verify.guard_result(result, rubric)     # CHECKER_VERIFY: no question above its max; total re-summed
         reasons, confidence, by_q = portal_result.review(result, rubric)
         blocking, integrity = portal_result.copy_integrity(result, sheet.get("pages"))
         model = (next((m for m in graded_by if m != svc.CHECKER_MODEL), None) or self._run_usage.get("model")
@@ -1023,6 +1057,7 @@ class JobWorker:
         portal_result.fill_deduction_reasons(result)
         number_guard.scrub(result, rubric)             # CHECKER_NUMBER_GUARD: drop a remark that quotes a wrong amount
         map_detect.annotate(result, rubric)            # CHECKER_HINDI_SST: a drawn answer is the teacher's to mark
+        scheme_verify.guard_result(result, rubric)     # CHECKER_VERIFY: no question above its max; total re-summed
         reasons, confidence, by_q = portal_result.review(result, rubric)
         blocking, integrity = portal_result.copy_integrity(result, sheet.get("pages"))
         model = (next((m for m in graded_by if m != svc.CHECKER_MODEL), None) or self._run_usage.get("model")

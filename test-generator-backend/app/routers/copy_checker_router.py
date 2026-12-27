@@ -36,7 +36,7 @@ from app.routers.smart_assignment_router import (
 )
 from app.services.answer_checker import (
     answer_mapping, caps, cbse_policy, half_marks, key_confirm, name_check, or_groups, paper_max, preprocess,
-    result_fingerprint, scheme_cache, teacher_edit,
+    result_fingerprint, scheme_cache, scheme_verify, teacher_edit,
 )
 from app.services.answer_checker.copy_check import grade_copy
 from app.core.api_errors import AI_BUSY_MSG, ai_busy
@@ -244,6 +244,9 @@ def _build_session_rubric(c: _Caller, session_id: str, force: bool, deadline: fl
             fps = [f for f in (fingerprint, content_fp) if f]
             reused = (None if force or prior or not s.get("teacher_id")
                       else _reusable_rubric(s["teacher_id"], fps, session_id))
+            if reused and not scheme_verify.reusable(reused):   # CHECKER_VERIFY: a cached scheme must still add up
+                logger.info("[checker] reused scheme does not add up — building a fresh one")
+                reused = None
             if reused:
                 rubric = {**reused, "reused_from_scheme": True}
                 logger.info("[checker] same paper as an earlier check: scheme reused, no AI call")
@@ -265,6 +268,7 @@ def _build_session_rubric(c: _Caller, session_id: str, force: bool, deadline: fl
     except Exception as e:
         logger.warning(f"Rubric failed for session {session_id}: {type(e).__name__}: {str(e)[:600]}")
         msg = (BUSY_MSG if isinstance(e, GeminiBusy) or is_timeout(e) else
+               str(e) if isinstance(e, scheme_verify.SchemeMismatch) else   # CHECKER_VERIFY: names the questions
                PAPER_UNREADABLE_MSG if isinstance(e, ValueError) else RUBRIC_FAILED_MSG)
         spent = meter.as_dict() if meter is not None else None
         if has_tokens(spent):                  # replies came back (billed) but the build still failed
@@ -573,7 +577,7 @@ def _repair_rubric_total(c: _Caller, session: dict) -> None:
     questions = rubric["questions"]
     roman_fixed = repair_roman_subparts(rubric)
     or_fixed = or_groups.repair_subpart_or(rubric)     # CHECKER_SUBPART_OR: a/b sub-part choice (gated no-op when off)
-    any_n_fixed = or_groups.repair_any_n(rubric)       # CHECKER_ANY_N_OF_M (gated)
+    any_n_fixed = or_groups.repair_any_n(rubric)       # CHECKER_ANY_N (gated)
     _auto_or_groups(questions)
     correct = _counted_total(questions)
     if not correct or (abs(correct - float(rubric.get("total_marks") or 0)) < 0.01 and not roman_fixed and not or_fixed

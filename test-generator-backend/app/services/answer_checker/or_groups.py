@@ -178,8 +178,8 @@ def _letter_base(sub_id, q_no) -> Optional[str]:
 
 
 def any_n_on() -> bool:
-    """CHECKER_ANY_N_OF_M: "answer any 4 of 5" sub-parts count the best 4, not the best 1. Off by default."""
-    return os.getenv("CHECKER_ANY_N_OF_M", "off").strip().lower() in ("on", "true", "1")
+    """CHECKER_ANY_N: "answer any 4 of 5" sub-parts count the best 4, not the best 1. Off by default."""
+    return os.getenv("CHECKER_ANY_N", "off").strip().lower() in ("on", "true", "1")
 
 
 def sub_need(members: list, question: Optional[dict], n_subs: int) -> int:

@@ -47,7 +47,7 @@ from app.services.math_spans import protect_math_json
 from app.core.config import settings
 from app.services.answer_checker import answer_mapping, cbse_policy, confidence as confidence_rules, crosscheck, or_groups
 from app.services.answer_checker import mcq_normalize
-from app.services.answer_checker import read_guard, report_language
+from app.services.answer_checker import read_guard, report_language, scheme_verify
 from app.services.answer_checker.usage_cost import call_cost_inr
 
 logger = logging.getLogger(__name__)
@@ -1243,7 +1243,7 @@ def _validate_rubric(rubric: dict) -> dict:
                     s["marks"] = m
             _fix_or_subparts(subs, q["q_no"], q.get("or_group"))
             or_groups.group_subpart_or(q, subs)        # CHECKER_SUBPART_OR: a/b sub-part internal choice (gated)
-            or_groups.group_any_n(q, subs)             # CHECKER_ANY_N_OF_M (gated)
+            or_groups.group_any_n(q, subs)             # CHECKER_ANY_N (gated)
             sub_sum = _counted_sub_total(subs, q)
             if abs(sub_sum - q["marks"]) > 0.01:
                 if or_context_on():
@@ -1352,7 +1352,12 @@ def _build_rubric_from_files(qp_files, key_files, max_retries: int = 2, teacher_
     rubric: dict = {}
     # A scheme is the longest reply the checker ever asks for (one entry per question AND per sub-part), so it
     # gets its own output budget instead of the grading one.
-    for attempt in range(1, max_retries + 1):
+    # CHECKER_VERIFY: read the paper up to MAX_SCHEME_READS times (build, targeted re-read, independent read)
+    # and block if the marks still do not add up, instead of grading against a silently-adjusted total. Off: the
+    # original two-read loop below, which sets marks_mismatch and grades against what it saw.
+    verify_on = scheme_verify.enabled()
+    reads = max(max_retries, scheme_verify.MAX_SCHEME_READS) if verify_on else max_retries
+    for attempt in range(1, reads + 1):
         with call_settings(max_output_tokens=RUBRIC_MAX_OUTPUT_TOKENS):
             rubric = _validate_rubric(_rubric_json(client, files, prompt, max_retries))
         if teacher_total:
@@ -1365,15 +1370,33 @@ def _build_rubric_from_files(qp_files, key_files, max_retries: int = 2, teacher_
                 for s in q["subparts"]:
                     s["scheme_source"] = "estimated"
         stated, computed = rubric["stated_max_marks"], rubric["_computed_total"]
-        if not stated or abs(stated - computed) <= 0.01 or attempt == max_retries:
+        total_ok = not stated or abs(stated - computed) <= 0.01
+        problems = scheme_verify.verify_scheme(rubric) if verify_on else []
+        if (total_ok and not problems) or attempt == reads:
             break
-        # Printed max marks is the truth — questions or section-wise marks were missed. Retry once.
-        found = ", ".join(f"Q{q['q_no']}={q['marks']:g}" for q in rubric["questions"])
-        logger.warning(f"[RUBRIC] marks sum {computed:g} != stated {stated:g} ({found}), retrying")
-        prompt = (base +
-                  f"\n\nCORRECTION: a previous reading found only {found} (sum {computed:g}), but the paper "
-                  f"states Maximum Marks = {stated:g}. Re-read every page and section and return the "
-                  f"complete structure.")
+        # A read remains — take it only if a Gemini call can still finish inside the request's deadline;
+        # otherwise stop here and let the block below fire rather than be killed mid-call. Only under
+        # CHECKER_VERIFY: the flag-off loop below is left exactly as it was, deadline handled by call_settings.
+        left = _seconds_left()
+        if verify_on and left is not None and left < RUBRIC_CALL_TIMEOUT_S + DEADLINE_MARGIN_S:
+            logger.warning(f"[RUBRIC] marks still do not add up but no time for another read ({left:.0f}s left); blocking")
+            break
+        if problems:                                         # CHECKER_VERIFY: name the exact questions
+            logger.warning(f"[RUBRIC] scheme does not add up ({scheme_verify.describe(problems)}), re-reading")
+            prompt = base + scheme_verify.correction_note(problems)
+        else:
+            found = ", ".join(f"Q{q['q_no']}={q['marks']:g}" for q in rubric["questions"])
+            logger.warning(f"[RUBRIC] marks sum {computed:g} != stated {stated:g} ({found}), retrying")
+            prompt = (base +
+                      f"\n\nCORRECTION: a previous reading found only {found} (sum {computed:g}), but the paper "
+                      f"states Maximum Marks = {stated:g}. Re-read every page and section and return the "
+                      f"complete structure.")
+
+    if verify_on:
+        problems = scheme_verify.verify_scheme(rubric)
+        if problems:                                         # three reads and still wrong → block, never adjust
+            raise scheme_verify.SchemeMismatch(scheme_verify.describe(problems), problems)
+        return rubric
 
     stated, computed = rubric["stated_max_marks"], rubric["_computed_total"]
     if stated and abs(stated - computed) > 0.01:
@@ -2044,7 +2067,7 @@ def _score(grading: dict, rubric: dict) -> dict:
     graded = []
     repair_roman_subparts(rubric)              # stored rubrics from before the (i)/(ii) fix
     or_groups.repair_subpart_or(rubric)        # CHECKER_SUBPART_OR: stored rubrics from before the a/b fix (gated)
-    or_groups.repair_any_n(rubric)             # CHECKER_ANY_N_OF_M: stored rubrics that counted one part (gated)
+    or_groups.repair_any_n(rubric)             # CHECKER_ANY_N: stored rubrics that counted one part (gated)
     level = cbse_policy.active_level(rubric)   # None unless CHECKER_LENIENCY=cbse
     for q in rubric["questions"]:
         atype = q.get("answer_type", "")
