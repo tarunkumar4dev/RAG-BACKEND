@@ -33,11 +33,14 @@ from app.core.config import settings
 from app.core.database import get_supabase_admin, get_supabase_for_user
 from app.core.api_errors import AI_BUSY_MSG, ai_busy
 from app.services.smart_assignment_service import (
-    MAX_GEMINI_CALLS_PER_SHEET, GeminiBusy, build_rubric, call_settings, check_assignment, grade_sheet, request_deadline,
+    MAX_GEMINI_CALLS_PER_SHEET, CallCapExceeded, GeminiBusy, build_rubric, call_settings, check_assignment, grade_sheet, request_deadline,
     usage_meter,
 )
 
 logger = logging.getLogger(__name__)
+# A run that hit its Gemini call budget (the meters above cap it). Same wording the job worker gives a capped copy
+# (job_worker MSG["CALL_CAP"]); 422 like the other "this input could not be processed" answers of this router.
+CALL_CAP_MSG = "AI call limit reached for this copy. Please check it manually."
 router = APIRouter(prefix="/smart-assignment-checker", tags=["Smart Assignment Checker"])
 
 MAX_FILE_SIZE = 20 * 1024 * 1024
@@ -221,6 +224,8 @@ async def check(
         raise
     except GeminiBusy:
         raise ai_busy()
+    except CallCapExceeded:
+        raise HTTPException(status_code=422, detail=CALL_CAP_MSG)
     except ValueError as e:
         raise HTTPException(status_code=422, detail=str(e))
     except Exception as e:
@@ -446,6 +451,8 @@ async def assignment_rubric(assignment_id: str, body: RubricRequest = RubricRequ
         raise
     except GeminiBusy:
         raise ai_busy()
+    except CallCapExceeded:
+        raise HTTPException(status_code=422, detail=CALL_CAP_MSG)
     except ValueError as e:
         raise HTTPException(status_code=422, detail=f"Could not read the question paper / answer key: {e}")
     except Exception as e:
@@ -497,7 +504,7 @@ def _check_submission(c: _Caller, assignment_id: str, submission_id: str) -> dic
         result["_meta"] = {"strictness": key.get("strictness") or "medium",
                            "grade_time_s": result.pop("_grade_time_s", round(time.time() - start, 2))}
     except Exception as e:
-        safe = (AI_BUSY_MSG if isinstance(e, GeminiBusy) else e.detail if isinstance(e, HTTPException)
+        safe = (AI_BUSY_MSG if isinstance(e, GeminiBusy) else CALL_CAP_MSG if isinstance(e, CallCapExceeded) else e.detail if isinstance(e, HTTPException)
                 else str(e) if isinstance(e, ValueError) else "AI check failed. Please try again.")
         with_retry(lambda: c.db.table("submissions").update({"ai_status": "failed", "ai_error": str(safe)[:300]})
                    .eq("id", submission_id).execute())
@@ -548,6 +555,8 @@ async def check_submission(assignment_id: str, submission_id: str, c: _Caller = 
         raise
     except GeminiBusy:
         raise ai_busy()
+    except CallCapExceeded:
+        raise HTTPException(status_code=422, detail=CALL_CAP_MSG)
     except ValueError as e:
         raise HTTPException(status_code=422, detail=str(e))
     except Exception as e:

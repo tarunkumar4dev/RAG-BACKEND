@@ -224,9 +224,64 @@ def test_verify_answers_route_one_event(monkeypatch):
     assert logged == [("paper_verify", UID, 1)]
 
 
+# ── a run that hits its call cap: clear 422, not 500, and still exactly one (failed) event ───────────────────────────
+
+def _cap_provider(tag):
+    provider_call(tag)
+    raise svc.CallCapExceeded("[GRADE] more than 12 Gemini calls for one sheet")
+
+
+def test_capped_assignment_check_is_422_with_a_message_and_one_event(check_client, events, monkeypatch):
+    monkeypatch.setattr(sar, "check_assignment", lambda **kw: _cap_provider("GRADE"))
+    r = check_client.post("/api/v1/smart-assignment-checker/check", files=FILES)
+    assert r.status_code == 422 and r.json()["detail"] == sar.CALL_CAP_MSG
+    assert [(e["feature"], e["outcome"]) for e in events] == [("assignment_check", "failed")]
+
+
+def _rubric_env(monkeypatch):
+    monkeypatch.setattr(sar, "_get_assignment", lambda c, a: {"file_url": "x/q.pdf"})
+    monkeypatch.setattr(sar, "_get_ai_key", lambda c, a: {"answer_key_path": "k.pdf"})
+    monkeypatch.setattr(sar, "_storage_path", lambda u, b: "q.pdf")
+    monkeypatch.setattr(sar, "_download_to_temp", lambda *a, **k: "tmp")
+    monkeypatch.setattr(sar, "_cleanup", lambda *a: None)
+    monkeypatch.setattr(sar, "build_rubric", lambda qp, ak: _cap_provider("RUBRIC"))
+
+
+def test_capped_rubric_build_route_is_422_with_a_message_and_one_event(check_client, events, monkeypatch):
+    from app.main import app
+    _rubric_env(monkeypatch)
+    app.dependency_overrides[sar.require_caller] = lambda: SimpleNamespace(user=SimpleNamespace(id=UID), db=_Db())
+    r = check_client.post("/api/v1/smart-assignment-checker/assignments/" + str(__import__("uuid").uuid4()) + "/rubric",
+                          json={"force": True})
+    assert r.status_code == 422 and r.json()["detail"] == sar.CALL_CAP_MSG
+    assert [(e["feature"], e["outcome"]) for e in events] == [("assignment_check", "failed")]
+
+
+def test_capped_submission_grading_route_is_422_marks_the_submission_and_one_event(check_client, events, monkeypatch):
+    from app.main import app
+    import uuid
+    sub = {"id": "s1", "assignment_id": "a1", "student_id": "st1", "file_url": None, "file_name": None,
+           "text_answer": "my answer", "status": "submitted"}
+    db = _Db(submissions=[sub], students=[])
+    monkeypatch.setattr(sar, "_ensure_rubric", lambda c, a: ({"title": "T"}, {"rubric": {"total_marks": 10}}))
+    monkeypatch.setattr(sar, "_cleanup", lambda *a: None)
+    monkeypatch.setattr(sar, "grade_sheet", lambda *a, **k: _cap_provider("GRADE"))
+    saved = []
+    monkeypatch.setattr(sar, "with_retry", lambda f: saved.append(1) or f())
+    app.dependency_overrides[sar.require_caller] = lambda: SimpleNamespace(user=SimpleNamespace(id=UID), db=db)
+    a, s = str(uuid.uuid4()), str(uuid.uuid4())
+    r = check_client.post(f"/api/v1/smart-assignment-checker/assignments/{a}/submissions/{s}/check")
+    assert r.status_code == 422 and r.json()["detail"] == sar.CALL_CAP_MSG
+    assert [(e["feature"], e["outcome"]) for e in events] == [("assignment_check", "failed")]
+    assert saved                                       # the submission was marked failed, with the same message
+
+
 # ── no paid call path may be unmetered: checked in the code of every function that makes one ─────────────────────────
 
-PAID_CALLS = {"generate_test", "verify_paper", "generate_one_question", "build_rubric", "build_rubric_from_test",
+# The scan follows calls by NAME. Not reached by name, and covered by their own tests instead: /chat (the provider URL is a
+# module constant, tested in test_usage_sink_sites.py) and /generate-frontend (called through an indirection; its record is
+# test_fix8_usage_attribution.py). Do not read this set as complete coverage.
+PAID_CALLS = {"_generate_json", "_call", "generate_test", "verify_paper", "generate_one_question", "build_rubric", "build_rubric_from_test",
               "grade_sheet", "check_assignment", "generate_questions"}
 RECORDERS = {"log_usage", "_log_generate_usage", "_log_failed_paper", "usage_meter", "emit_meter", "emit_usage_event",
              "paper_usage", "emit_paper", "emit_response", "emit"}
@@ -290,7 +345,8 @@ def test_the_set_of_paid_functions_is_pinned():
         ("test_generator.py", "regenerate_question"), ("whatsapp.py", "generate_worker"), ("whatsapp.py", "heavy_work"),
         ("copy_checker_router.py", "_build_session_rubric"), ("smart_assignment_router.py", "_check_submission"),
         ("smart_assignment_router.py", "_ensure_rubric"), ("smart_assignment_router.py", "check"),
-        ("copy_check.py", "grade_copy"), ("job_worker.py", "_rubric_job"), ("job_worker.py", "_session_rubric_job")])
+        ("copy_check.py", "grade_copy"), ("job_worker.py", "_rubric_job"), ("job_worker.py", "_session_rubric_job"),
+        ("job_worker.py", "_advice_job"), ("job_worker.py", "_second_check"), ("job_worker.py", "_solutions_job")])
 
 
 if __name__ == "__main__":
