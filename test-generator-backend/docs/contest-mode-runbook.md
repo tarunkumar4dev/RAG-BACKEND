@@ -22,6 +22,13 @@
 - The teacher panel: `GET /contests/{id}/proctor` counts are cached 15 s per contest per instance; the finished JSON
   bytes of the attempts are cached with them. `?counts=false` skips the counts (events only, `counts_included: false`).
 
+## Rate limit of the teacher panel
+
+`GET /contests/{id}/proctor` is limited to 600 requests per minute per account (it was 120), with a ceiling of 3,000 per
+minute per IP (`PROCTOR_IP_CEILING`) so forged logins cannot each get a bucket. Reason: the panel polls events every 3 s, 20
+per minute per tab, and load-testing 20 tabs on one account got 46% 429s. It is safe because the route is teacher-only and the
+database cost does not grow with tabs (counts cached 15 s, events window 2 s, per contest). Other routes are unchanged.
+
 ## Rollback
 
 Hide contest mode by not setting `contest_mode` when creating contests. The SQL only adds columns / functions; do not drop

@@ -113,7 +113,7 @@ ROUTE_LIMITS = {
     "GET /api/v1/contests/{short_code}/bundle": 3000,
     "GET /api/v1/contests/{contest_id}/logo": 3000,         # same: one cached image for the whole class
     "POST /api/v1/contests/{contest_id}/attempts/{attempt_id}/events": 30,  # proctoring event batches, per attempt
-    "GET /api/v1/contests/{contest_id}/proctor": 120,                       # the teacher's live view polls it
+    "GET /api/v1/contests/{contest_id}/proctor": 600,                       # live panel: 20/min per tab (3 s poll), several tabs per login
     # progress autosave every ~15 s: ~1 per 3 s per attempt allowed (a resumed tab + retries)
     "PUT /api/v1/contests/{contest_id}/attempts/{attempt_id}/progress": 20,
     # public share page (G6): token guessing protection
@@ -142,6 +142,8 @@ EVENTS_PATH_RE = re.compile(r"^/api/v1/contests/[^/]+/attempts/([A-Za-z0-9_-]{1,
 # bucket forever. Above the biggest class (2-3k) with room for retries.
 START_TEMPLATE = "/api/v1/contests/{short_code}/start"
 START_IP_CEILING = 6000
+PROCTOR_TEMPLATE = "/api/v1/contests/{contest_id}/proctor"
+PROCTOR_IP_CEILING = 3000       # all proctor reads from one IP per minute (5 accounts at the full 600); forged user ids can't each get a bucket
 EVENTS_IP_CEILING = 60000       # all events routes from one IP per minute: a whole school at once fits, made-up ids don't
 _current_path: ContextVar[str] = ContextVar("rate_limit_path", default="")
 
@@ -230,4 +232,6 @@ def checks(method: str, template: str, authorization: Optional[str], client_ip: 
         out.append((f"attip:{client_ip}|{method} {template}", ATTEMPT_IP_CEILING))
     elif who.startswith("u:") and template == START_TEMPLATE:
         out.append((f"startip:{client_ip}|{method} {template}", START_IP_CEILING))
+    elif who.startswith("u:") and template == PROCTOR_TEMPLATE:
+        out.append((f"proctorip:{client_ip}|{method} {template}", PROCTOR_IP_CEILING))
     return out
