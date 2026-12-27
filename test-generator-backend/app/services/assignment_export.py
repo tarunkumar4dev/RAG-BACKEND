@@ -69,9 +69,11 @@ def get_document_presentation_config(document_type: Optional[str] = "test") -> D
             title_label="ASSIGNMENT",
             answer_key_title="ANSWER KEY",
             end_marker="— End of Assignment —",
-            show_marks=False,
-            show_duration=False,
-            show_instructions=False,
+            # A real assignment states its marks and (when set) its time; each is printed only if the
+            # paper carries it. CBSE Section A-E headings and the marking scheme stay test-only.
+            show_marks=True,
+            show_duration=True,
+            show_instructions=True,
             show_sections=False,
             show_marking_scheme=False,
         )
@@ -162,6 +164,152 @@ def _class_display(class_grade: str) -> str:
     return s if s.lower().startswith("class") else f"Class {s}"
 
 
+# ── Readability: the body font draws lowercase l and capital I as the same bar ──────────────
+_ITALIC_VAR_FONT = "Times-Italic"          # Times body: its italic l has a curved foot, so it never reads as I or 1
+_MONO_OBLIQUE = "DejaVuSansMono-Oblique"   # Arial body: Helvetica has no such face, and a mono l has a foot, I has serifs
+_MARKUP_SPLIT = re.compile(r"(<[^>]*>)")
+_LONE_LETTER = re.compile(r"(?<![\w&;#\\'’])([A-Za-z])(?![\w&;'’])")
+_CTX_BEFORE = "=+−-×÷·(√^/π*"
+_CTX_AFTER = "=+−-×÷·)^/π*"
+
+
+def _var_font_for(pdf_font: Optional[str]) -> str:
+    """The italic face for variables that matches the chosen body font (Arial never gets a Times face)."""
+    from app.services import export_service as es
+    if es._normalize_pdf_font(pdf_font) == "times_new_roman":
+        return _ITALIC_VAR_FONT
+    try:
+        import os
+        from reportlab.pdfbase import pdfmetrics
+        from reportlab.pdfbase.ttfonts import TTFont
+        if _MONO_OBLIQUE not in pdfmetrics.getRegisteredFontNames():
+            path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "fonts", "DejaVuSansMono-Oblique.ttf")
+            pdfmetrics.registerFont(TTFont(_MONO_OBLIQUE, path))
+        return _MONO_OBLIQUE
+    except Exception as e:
+        logger.warning("Could not register the variable font: %s", e)
+        return "Helvetica-Oblique"
+
+
+def _italicise_variables(markup: str, font: str = _ITALIC_VAR_FONT) -> str:
+    """Single-letter variables in Paragraph markup go into an italic face (the usual maths convention). The
+    letter l always does; other lowercase letters only next to an operator, a bracket or pi, so units
+    ("25 m"), the words "a" / "I" and option labels "(b)" stay as they are."""
+    if not markup:
+        return markup
+    parts = _MARKUP_SPLIT.split(markup)
+    open_fonts = 0
+    for i, part in enumerate(parts):
+        if i % 2:
+            low = part.lower()
+            if low.startswith("<font"):
+                open_fonts += 1
+            elif low.startswith("</font") and open_fonts:
+                open_fonts -= 1
+            continue
+        if not part or open_fonts:
+            continue
+
+        def pick(m, seg=part):
+            ch = m.group(1)
+            before, after = seg[:m.start()].rstrip(), seg[m.end():].lstrip()
+            if ch != "l":
+                if not ch.islower() or ch == "a":
+                    return ch
+                if before.endswith("(") and after.startswith(")"):
+                    return ch
+                if not ((before and before[-1] in _CTX_BEFORE) or (after and after[0] in _CTX_AFTER)):
+                    return ch
+            return f'<font name="{font}">{ch}</font>'
+
+        parts[i] = _LONE_LETTER.sub(pick, part)
+    return "".join(parts)
+
+
+def _math_para(text: str, font: str = _ITALIC_VAR_FONT) -> str:
+    """The proven maths-to-markup conversion of the test paper (export_service), plus italic variables."""
+    from app.services import export_service as es
+    return _italicise_variables(es._latex_to_paragraph(text), font)
+
+
+# ── Marks ───────────────────────────────────────────────────────────────────────────────
+def _marks_of(q: dict) -> Optional[float]:
+    raw = (q or {}).get("marks")
+    try:
+        v = float(raw)
+    except (TypeError, ValueError):
+        return None
+    return v if v > 0 else None
+
+
+def _num(v: float) -> str:
+    return str(int(v)) if float(v).is_integer() else f"{v:g}"
+
+
+def _marks_label(v: float) -> str:
+    return f"{_num(v)} {'Mark' if v == 1 else 'Marks'}"
+
+
+def assignment_total_marks(blocks: List[dict]) -> Optional[float]:
+    """Sum of the questions' marks; None when no question carries any (then the paper prints none)."""
+    vals = [_marks_of(q) for b in blocks for _, q in b["items"]]
+    vals = [v for v in vals if v is not None]
+    return sum(vals) if vals else None
+
+
+def _heading_with_marks(block: dict) -> Optional[str]:
+    """"Multiple Choice Questions  (4 x 1 = 4 Marks)": the section heading plus what the section is worth."""
+    heading = block.get("heading")
+    if not heading:
+        return heading
+    vals = [_marks_of(q) for _, q in block["items"]]
+    if not vals or any(v is None for v in vals):
+        return heading
+    total = sum(vals)
+    if len(set(vals)) == 1 and len(vals) > 1:
+        return f"{heading}  ({len(vals)} × {_num(vals[0])} = {_num(total)} Marks)"
+    return f"{heading}  ({_marks_label(total)})"
+
+
+# ── One "Take pi = 22/7" instruction instead of a hit-and-miss note on some questions ──────
+_PI_NOTE = re.compile(
+    r"\s*[\(\[]?\s*(?:take|taking|use|using|assume|assuming)\s+\$?\s*(?:π|\\pi|pi)\s*=\s*"
+    r"(\\frac\s*\{\s*22\s*\}\s*\{\s*7\s*\}|22\s*/\s*7|3\.14(?:16)?)\s*\$?\s*[\)\]]?[ \t]*\.?",
+    re.IGNORECASE,
+)
+
+
+def _pi_value(raw: str) -> str:
+    return "3.14" if raw.strip().startswith("3.14") else "22/7"
+
+
+def assignment_pi_value(blocks: List[dict]) -> Optional[str]:
+    """The value of pi the questions ask for, when they all ask for the same one; else None (notes stay)."""
+    seen = set()
+    for b in blocks:
+        for _, q in b["items"]:
+            texts = [str(q.get("text") or q.get("question_text") or "")]
+            texts += [str(sp.get("text") or "") for sp in (q.get("sub_parts") or q.get("subParts") or []) if isinstance(sp, dict)]
+            for t in texts:
+                seen.update(_pi_value(m.group(1)) for m in _PI_NOTE.finditer(t))
+    return seen.pop() if len(seen) == 1 else None
+
+
+def strip_pi_note(text: str) -> str:
+    out = re.sub(r"[ \t]{2,}", " ", _PI_NOTE.sub(" ", text or ""))
+    return re.sub(r" +([.,;:?])", r"\1", out).strip()
+
+
+def assignment_instructions(blocks: List[dict]) -> List[str]:
+    lines: List[str] = []
+    if assignment_total_marks(blocks) is not None:
+        lines.append("Marks are shown against each question.")
+    pi = assignment_pi_value(blocks)
+    if pi:
+        lines.append(f"Take π = {pi} wherever required.")
+    return lines
+
+
 def _make_assignment_canvas(font_regular: str = "Helvetica", margin_cm: float = 1.6):
     from reportlab.lib.colors import HexColor
     from reportlab.lib.units import cm
@@ -212,6 +360,7 @@ def generate_pdf_assignment(
     topic: Optional[str] = None,
     compact_layout: bool = False,
     pdf_font: str = "arial",
+    duration: Optional[str] = None,
 ) -> bytes:
     from reportlab.lib.colors import HexColor
     from reportlab.lib.enums import TA_CENTER, TA_JUSTIFY, TA_LEFT, TA_RIGHT
@@ -224,9 +373,15 @@ def generate_pdf_assignment(
     tpl = tpl or es._get_template("modern")
     cfg = get_document_presentation_config("assignment")
     es._register_devanagari_fonts()
+    var_font = _var_font_for(pdf_font)
+    _math_para = lambda t: globals()["_math_para"](t, var_font)  # noqa: E731  (module function, this paper's face)
     blocks = organize_assignment_blocks(questions)
     total_q = sum(len(b["items"]) for b in blocks)
     display_date = es._format_date_for_display(paper_date)
+    total_marks = assignment_total_marks(blocks) if cfg.show_marks else None
+    time_allowed = re.sub(r"[\x00-\x1f\x7f]", "", str(duration or "")).strip() if cfg.show_duration else ""
+    instructions = assignment_instructions(blocks) if cfg.show_instructions else []
+    pi_value = assignment_pi_value(blocks)
 
     buffer = io.BytesIO()
     if compact_layout:
@@ -279,6 +434,8 @@ def generate_pdf_assignment(
         "OptCorrect": dict(fontName=fbd, fontSize=opt_fs, leading=opt_ld, textColor=correct_col, leftIndent=sub_indent, bulletIndent=0, bulletFontName=fbd, bulletFontSize=opt_fs),
         "AnswerLine": dict(fontName=fbd, fontSize=opt_fs, leading=opt_ld, textColor=correct_col, spaceBefore=2),
         "AsgExpl": dict(fontName=fb, fontSize=8.5 if compact_layout else 9, leading=11 if compact_layout else 12, textColor=muted, spaceBefore=1),
+        "AsgMarks": dict(fontName=fbd, fontSize=8.5, leading=11, alignment=TA_RIGHT, textColor=primary),
+        "AsgInstr": dict(fontName=fb, fontSize=9, leading=12, alignment=TA_LEFT, textColor=muted),
         "AsgEnd": dict(fontName=fbd, fontSize=9.5, leading=12, alignment=TA_CENTER, textColor=muted, spaceBefore=8 if compact_layout else 12),
     }.items():
         if name not in styles:
@@ -300,6 +457,13 @@ def generate_pdf_assignment(
     if sub_clean:
         header_stack.append(P(es._esc(sub_clean), "AsgSub"))
     header_stack.append(P(es._esc(f"{_class_display(class_grade)}  •  {subject}"), "AsgClass"))
+    score_bits = []
+    if total_marks is not None:
+        score_bits.append(f"Total Marks: {_num(total_marks)}")
+    if time_allowed:
+        score_bits.append(f"Time Allowed: {time_allowed}")
+    if score_bits:
+        header_stack.append(P(es._esc("  •  ".join(score_bits)), "AsgClass"))
     if topic_clean and (not sub_clean or topic_clean.lower() not in sub_clean.lower()):
         header_stack.append(P(es._esc(f"Topic: {topic_clean}"), "AsgClass"))
 
@@ -323,7 +487,10 @@ def generate_pdf_assignment(
     st_tbl = Table([[P("<b>Name:</b> ___________________________________", "AsgMetaL"), P("<b>Roll No.:</b> ______________", "AsgMetaR")]], colWidths=[W * 0.65, W * 0.35])
     st_tbl.setStyle(TableStyle([("LEFTPADDING", (0, 0), (-1, -1), 0), ("RIGHTPADDING", (0, 0), (-1, -1), 0)]))
     story.append(st_tbl)
-    story.append(HRFlowable(width="100%", thickness=0.4, color=HexColor("#CBD5E1"), spaceBefore=3, spaceAfter=5 if compact_layout else 8))
+    story.append(HRFlowable(width="100%", thickness=0.4, color=HexColor("#CBD5E1"), spaceBefore=3, spaceAfter=4 if instructions else (5 if compact_layout else 8)))
+    if instructions:
+        story.append(P("<b>Instructions:</b> " + " ".join(f"({i}) {es._esc(t)}" for i, t in enumerate(instructions, 1)), "AsgInstr"))
+        story.append(HRFlowable(width="100%", thickness=0.4, color=HexColor("#CBD5E1"), spaceBefore=4, spaceAfter=5 if compact_layout else 8))
 
     header_flows = list(story) if compact_layout else None
     if compact_layout:
@@ -341,7 +508,7 @@ def generate_pdf_assignment(
         avail = INNER - indent
         cols = es._option_columns([es._latex_to_plain(es._strip_option_prefix(o)) for o in options], avail, fb, opt_fs)
         cells = [
-            P(es._latex_to_paragraph(es._strip_option_prefix(o)),
+            P(_math_para(es._strip_option_prefix(o)),
               "OptCorrect" if (include_answers and i == idx) else "Option",
               bulletText=f"({chr(65 + i)})")
             for i, o in enumerate(options)
@@ -359,6 +526,8 @@ def generate_pdf_assignment(
         is_ar = es._is_assertion_reason(q)
         qt = es._get_question_table(q)
         raw = str(q.get("text") or q.get("question_text") or "")
+        if pi_value:                  # said once in the instructions, not on some questions only
+            raw = strip_pi_note(raw)
         if qt:
             raw = es._strip_markdown_table_from_text(raw)
         if sub_parts:
@@ -378,7 +547,7 @@ def generate_pdf_assignment(
         placed = False
         for seg in es._split_text_and_tables(raw):
             if seg["type"] == "text":
-                markup = es._latex_to_paragraph(seg["content"] or "")
+                markup = _math_para(seg["content"] or "")
                 if is_ar:
                     markup = es._bold_ar_labels(markup)
                 if markup:
@@ -399,7 +568,13 @@ def generate_pdf_assignment(
         if options and not sub_parts:
             body.extend(_render_options(options, correct_answer))
 
-        rows = [[P(f"Q{number}.", "AsgNum"), body[0]]]
+        q_marks = _marks_of(q) if total_marks is not None else None
+        first = body[0]
+        if q_marks is not None:        # the marks sit at the right edge of the question's first line
+            mw = 1.9 * cm
+            first = Table([[body[0], P(f"[{_marks_label(q_marks)}]", "AsgMarks")]], colWidths=[CW - mw - 4, mw])
+            first.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"), ("LEFTPADDING", (0, 0), (-1, -1), 0), ("RIGHTPADDING", (0, 0), (-1, -1), 0), ("TOPPADDING", (0, 0), (-1, -1), 0), ("BOTTOMPADDING", (0, 0), (-1, -1), 0)]))
+        rows = [[P(f"Q{number}.", "AsgNum"), first]]
         rows += [["", f] for f in body[1:]]
 
         # Keep passage + first sub-part (i) together on same page unless passage alone spans >1 page
@@ -408,14 +583,14 @@ def generate_pdf_assignment(
             first_sp_row_idx = len(rows)
             for i, sp in enumerate(sub_parts):
                 sp_lbl = str(sp.get("label") or (es._ROMAN[i] if i < len(es._ROMAN) else i + 1)).strip("() ")
-                rows.append(["", P(es._latex_to_paragraph(str(sp.get("text") or "")), "AsgSubPart", bulletText=f"({sp_lbl})")])
+                rows.append(["", P(_math_para(strip_pi_note(str(sp.get("text") or "")) if pi_value else str(sp.get("text") or "")), "AsgSubPart", bulletText=f"({sp_lbl})")])
                 sp_opts = sp.get("options") or []
                 sp_corr = sp.get("correctAnswer", sp.get("correct_answer", "")) or sp.get("answer", "")
                 if sp_opts:
                     for opt_f in _render_options(sp_opts, sp_corr, indent=sub_indent):
                         rows.append(["", opt_f])
                 elif include_answers and include_explanations and sp_corr:
-                    for ans_f in _indent_flow([P(f"Ans. {es._latex_to_paragraph(str(sp_corr))}", "AnswerLine")], sub_indent):
+                    for ans_f in _indent_flow([P(f"Ans. {_math_para(str(sp_corr))}", "AnswerLine")], sub_indent):
                         rows.append(["", ans_f])
 
         if include_answers and include_explanations and not sub_parts:
@@ -424,11 +599,11 @@ def generate_pdf_assignment(
                 for af in es._render_answer_table_pdf(tbl_ans, styles, INNER):
                     rows.append(["", af])
             elif not options and correct_answer:
-                rows.append(["", P(f"Ans. {es._latex_to_paragraph(str(correct_answer))}", "AnswerLine")])
+                rows.append(["", P(f"Ans. {_math_para(str(correct_answer))}", "AnswerLine")])
             model = es._get_model_answer(q)
             if model:
-                rows.append(["", P(f"Answer: {es._latex_to_paragraph(model)}", "AnswerLine")])
-            exp = es._latex_to_paragraph(q.get("explanation", "") or "")
+                rows.append(["", P(f"Answer: {_math_para(model)}", "AnswerLine")])
+            exp = _math_para(q.get("explanation", "") or "")
             if exp:
                 rows.append(["", P(f"<b>Explanation:</b> {exp}", "AsgExpl")])
 
@@ -452,7 +627,8 @@ def generate_pdf_assignment(
 
     body_col_cap = usable_h * 0.72
     for block in blocks:
-        lead = [P(es._esc(block["heading"]), "AsgGroup")] if block["heading"] else []
+        heading = _heading_with_marks(block) if total_marks is not None else block["heading"]
+        lead = [P(es._esc(heading), "AsgGroup")] if heading else []
         for num, q in block["items"]:
             q_flows = _question_flowables(q, num)
             if compact_layout:
@@ -496,7 +672,7 @@ def generate_pdf_assignment(
 def _append_assignment_answer_key_pdf_elements(
     story, blocks, exam_title, class_grade, subject, display_date, teacher_name, institute_name, tpl, W,
     include_explanations=False, standalone=True, logo_base64=None, topic=None,
-    pdf_font: str = "arial",
+    pdf_font: str = "arial", duration: Optional[str] = None,
 ):
     from reportlab.lib.colors import HexColor
     from reportlab.lib.enums import TA_CENTER, TA_LEFT, TA_RIGHT
@@ -510,6 +686,8 @@ def _append_assignment_answer_key_pdf_elements(
     primary = HexColor(tpl.get("accent") or tpl.get("primary") or "#047857")
     muted = HexColor("#475569")
     fb, fbd, _, _ = es._resolve_pdf_font_family(pdf_font)
+    var_font = _var_font_for(pdf_font)
+    _math_para = lambda t: globals()["_math_para"](t, var_font)  # noqa: E731
 
     for name, props in {
         "AkInst": dict(fontName=fbd, fontSize=14, leading=17, alignment=TA_CENTER, textColor=ink),
@@ -528,6 +706,8 @@ def _append_assignment_answer_key_pdf_elements(
     tchr_clean = str(teacher_name or "").strip()
     sub_clean = _optional_subtitle(exam_title)
     total_q = sum(len(b["items"]) for b in blocks)
+    total_marks = assignment_total_marks(blocks)
+    time_allowed = re.sub(r"[\x00-\x1f\x7f]", "", str(duration or "")).strip()
 
     if standalone:
         logo = es._logo_flowable(logo_base64, 1.8 * cm, 1.8 * cm)
@@ -541,6 +721,10 @@ def _append_assignment_answer_key_pdf_elements(
     sub_line = f"{_class_display(class_grade)}  •  {subject}"
     if sub_clean:
         sub_line += f"  •  {sub_clean}"
+    if total_marks is not None:
+        sub_line += f"  •  Total Marks: {_num(total_marks)}"
+    if time_allowed:
+        sub_line += f"  •  Time Allowed: {time_allowed}"
     story.append(Paragraph(es._esc(sub_line), styles["AkSub"]))
     if standalone and topic and str(topic).strip():
         story.append(Paragraph(es._esc(f"Topic: {str(topic).strip()}"), styles["AkSub"]))
@@ -564,26 +748,28 @@ def _append_assignment_answer_key_pdf_elements(
             model = es._get_model_answer(q)
             exp = q.get("explanation", "") or ""
             raw_table = q.get("answer_table") or q.get("answerTable")
+            q_marks = _marks_of(q)
+            qn = f"<b>Q{num}.</b>" + (f' <font size="8" color="#64748B">[{_marks_label(q_marks)}]</font>' if q_marks is not None else "")
 
             if isinstance(raw_table, dict) and raw_table:
-                items.append(Paragraph(f"<b>Q{num}.</b>", styles["AkLine"]))
+                items.append(Paragraph(qn, styles["AkLine"]))
                 items.extend(es._render_answer_table_pdf(raw_table, styles, W))
             elif sub_parts:
                 sp_texts = []
                 for idx_sp, sp in enumerate(sub_parts):
                     sp_lbl = str(sp.get("label") or (es._ROMAN[idx_sp] if idx_sp < len(es._ROMAN) else idx_sp + 1)).strip("() ")
                     sp_ans = sp.get("correctAnswer", sp.get("correct_answer", "")) or sp.get("answer", "") or "—"
-                    sp_texts.append(f"<b>({sp_lbl})</b> {es._latex_to_paragraph(str(sp_ans).strip())}")
-                items.append(Paragraph(f"<b>Q{num}.</b> &nbsp; " + " &nbsp;&nbsp; ".join(sp_texts), styles["AkLine"]))
+                    sp_texts.append(f"<b>({sp_lbl})</b> {_math_para(str(sp_ans).strip())}")
+                items.append(Paragraph(f"{qn} &nbsp; " + " &nbsp;&nbsp; ".join(sp_texts), styles["AkLine"]))
             elif options:
-                ans_text = es._ak_option_answer(options, correct_answer, es._latex_to_paragraph)
-                items.append(Paragraph(f"<b>Q{num}.</b> &nbsp; {ans_text}", styles["AkLine"]))
+                ans_text = es._ak_option_answer(options, correct_answer, _math_para)
+                items.append(Paragraph(f"{qn} &nbsp; {ans_text}", styles["AkLine"]))
             else:
-                ans_text = es._latex_to_paragraph(model or correct_answer or "—")
-                items.append(Paragraph(f"<b>Q{num}.</b> &nbsp; {ans_text}", styles["AkLine"]))
+                ans_text = _math_para(model or correct_answer or "—")
+                items.append(Paragraph(f"{qn} &nbsp; {ans_text}", styles["AkLine"]))
 
             if include_explanations and exp and exp.strip():
-                items.append(Paragraph(f"<i>Explanation:</i> {es._latex_to_paragraph(exp)}", styles["AkExpl"]))
+                items.append(Paragraph(f"<i>Explanation:</i> {_math_para(exp)}", styles["AkExpl"]))
 
             if lead:
                 story.append(KeepTogether(lead + items))
@@ -606,6 +792,7 @@ def generate_pdf_assignment_answer_key(
     institute_name: Optional[str] = None,
     topic: Optional[str] = None,
     pdf_font: str = "arial",
+    duration: Optional[str] = None,
 ) -> bytes:
     from reportlab.lib.pagesizes import A4
     from reportlab.lib.units import cm
@@ -631,7 +818,7 @@ def generate_pdf_assignment_answer_key(
     _append_assignment_answer_key_pdf_elements(
         story, blocks, exam_title, class_grade, subject, display_date, teacher_name, institute_name, tpl, W,
         include_explanations=include_explanations, standalone=True, logo_base64=logo_base64, topic=topic,
-        pdf_font=pdf_font,
+        pdf_font=pdf_font, duration=duration,
     )
     doc.build(story, canvasmaker=_make_assignment_canvas(fb, margin_cm=1.6))
     buffer.seek(0)

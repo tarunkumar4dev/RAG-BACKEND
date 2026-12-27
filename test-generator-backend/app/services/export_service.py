@@ -882,6 +882,69 @@ BARE_COMMANDS = {
     'textbf': '', 'textit': '', 'overline': '', 'underline': '',
 }
 
+def _brace_arg(s: str, i: int):
+    """s[i] is "{": return (inner, index after the matching "}"), counting nested braces; None if unclosed."""
+    depth = 0
+    for j in range(i, len(s)):
+        if s[j] == "{":
+            depth += 1
+        elif s[j] == "}":
+            depth -= 1
+            if depth == 0:
+                return s[i + 1:j], j + 1
+    return None
+
+
+def _sub_braced(text: str, head: "re.Pattern", nargs: int, build) -> str:
+    """Replace every `head` + nargs balanced {...} groups with build(match, *args). The old [^}]* regexes
+    stopped at the FIRST "}", so \\sqrt{r^{2}+h^{2}} closed after "r^{2" and left a raw caret behind."""
+    out, pos = [], 0
+    while True:
+        m = head.search(text, pos)
+        if not m:
+            out.append(text[pos:])
+            return "".join(out)
+        j, args = m.end(), []
+        for _ in range(nargs):
+            while j < len(text) and text[j] == " ":
+                j += 1
+            grp = _brace_arg(text, j) if j < len(text) and text[j] == "{" else None
+            if grp is None:
+                args = None
+                break
+            args.append(grp[0])
+            j = grp[1]
+        if args is None:                      # not a well-formed command: leave it, the old fallbacks may still fix it
+            out.append(text[pos:m.end()])
+            pos = m.end()
+            continue
+        out.append(text[pos:m.start()])
+        out.append(build(m, *args))
+        pos = j
+
+
+_SQRT_HEAD = re.compile(r"\\sqrt(?:\[([^\]]*)\])?\s*(?=\{)")
+_FRAC_HEAD = re.compile(r"\\(?:dfrac|tfrac|frac)\s*(?=\{)")
+_WRAP_HEAD = re.compile(r"\\(?:text|mathrm|mathbf|textbf|textit|mathit|overline|underline|bar|hat|tilde|vec)\s*(?=\{)")
+_SUP_HEAD = re.compile(r"\^(?=\{)")
+_SUB_HEAD = re.compile(r"_(?=\{)")
+
+
+def _resolve_braced_latex(text: str, use_tags: bool) -> str:
+    """sqrt, frac, text-style wrappers and ^{..} / _{..} with nested braces, innermost first."""
+    r = _resolve_braced_latex
+    text = _sub_braced(text, _SQRT_HEAD, 1, lambda m, a: f"{m.group(1) or ''}√({r(a, use_tags)})")
+    text = _sub_braced(text, _FRAC_HEAD, 2, lambda m, a, b: f"({r(a, use_tags)}/{r(b, use_tags)})")
+    text = _sub_braced(text, _WRAP_HEAD, 1, lambda m, a: r(a, use_tags))
+    if use_tags:
+        text = _sub_braced(text, _SUP_HEAD, 1, lambda m, a: f"<super>{r(a, use_tags)}</super>")
+        text = _sub_braced(text, _SUB_HEAD, 1, lambda m, a: f"<sub>{r(a, use_tags)}</sub>")
+    else:
+        text = _sub_braced(text, _SUP_HEAD, 1, lambda m, a: f"^{r(a, use_tags)}")
+        text = _sub_braced(text, _SUB_HEAD, 1, lambda m, a: f"_{r(a, use_tags)}")
+    return text
+
+
 def _process_latex(text: str, use_tags: bool = False) -> str:
     if not text:
         return ""
@@ -906,6 +969,7 @@ def _process_latex(text: str, use_tags: bool = False) -> str:
         result = result.replace(f'mathbb{{{letter}}}', symbol)
         result = re.sub(rf'(?<![a-zA-Z])mathbb\s*{letter}(?![a-zA-Z])', symbol, result)
 
+    result = _resolve_braced_latex(result, use_tags)
     result = re.sub(r'\\(?:text|mathrm|mathbf|textbf|textit|mathit)\{([^}]*)\}', r'\1', result)
     result = re.sub(r'\\(?:overline|underline|bar|hat|tilde|vec)\{([^}]*)\}', r'\1', result)
 
@@ -2072,7 +2136,7 @@ def generate_pdf(
             include_answers=include_answers, include_explanations=include_explanations,
             logo_base64=logo_base64, paper_date=paper_date, tpl=tpl,
             teacher_name=teacher_name, institute_name=institute_name,
-            topic=topic, compact_layout=compact_layout, pdf_font=pdf_font,
+            topic=topic, compact_layout=compact_layout, pdf_font=pdf_font, duration=duration,
         )
 
     # Route Accountancy to authentic CBSE Accountancy Tabular layout
@@ -3853,7 +3917,7 @@ def generate_answer_key_pdf(
             include_explanations=include_explanations,
             logo_base64=logo_base64, paper_date=paper_date, tpl=tpl,
             teacher_name=teacher_name, institute_name=institute_name,
-            topic=topic, pdf_font=pdf_font,
+            topic=topic, pdf_font=pdf_font, duration=duration,
         )
     if tpl.get("layout_style") in ("cbse_exam_paper", "case_study_paper"):
         return _generate_pdf_cbse_answer_key(
