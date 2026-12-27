@@ -257,7 +257,8 @@ def _build_session_rubric(c: _Caller, session_id: str, force: bool, deadline: fl
                 # the stage timeout, not the global 60 s: a rubric call takes ~75 s on a 30-mark paper
                 with usage_meter() as meter, call_settings(timeout_s=RUBRIC_CALL_TIMEOUT_S, deadline=deadline):
                     rubric = build_rubric(qp, key, **({"teacher_total": total} if total else {}),
-                                          **({"strengthen": True} if keyed else {}))
+                                          **({"strengthen": True} if keyed else {}),
+                                          **({"accept": True} if prior.get("verify_accepted") else {}))   # carried past a re-build
                 logger.info(f"[checker] rubric usage: {meter.as_dict()}")
             rubric["source_fingerprint"] = fingerprint
             if content_fp:
@@ -275,7 +276,14 @@ def _build_session_rubric(c: _Caller, session_id: str, force: bool, deadline: fl
             _record_failed_build(session_id, spent)
         emit_usage_event(_db_connect(), kind="rubric", route="sync", ok=False, usage=spent,
                          session_id=session_id, error_code=type(e).__name__)
-        _update_session(c, session_id, {"rubric_status": "failed", "rubric_error": msg})
+        fail_fields = {"rubric_status": "failed", "rubric_error": msg}
+        if isinstance(e, scheme_verify.SchemeMismatch) and e.rubric is not None:
+            # keep the scheme we read, marked blocked, so "check anyway" has something to promote (no rebuild).
+            blocked = {k: v for k, v in e.rubric.items() if not k.startswith("_") and k != "build"}
+            blocked["verify_blocked"] = {"problems": e.problems, "message": e.message}
+            fail_fields["rubric"] = blocked
+            fail_fields["total_marks"] = blocked.get("total_marks")
+        _update_session(c, session_id, fail_fields)
         raise
     finally:
         _cleanup(*paths)
@@ -766,6 +774,34 @@ async def edit_question_marks(sheet_id: str, body: MarkEdit, c: _Caller = Depend
     except Exception as e:
         logger.error(f"Mark edit failed: {e}", exc_info=True)
         raise HTTPException(status_code=500, detail="Could not save the marks. Please try again.")
+
+
+# ── Accept a scheme that does not add up and check against it anyway (CHECKER_VERIFY) ──────────────
+
+def _accept_scheme(c: _Caller, session_id: str) -> dict:
+    """Promote a scheme that CHECKER_VERIFY blocked (rubric.verify_blocked) to 'ready', marked verify_accepted
+    so no path blocks it again. The marks are NOT padded — total_marks stays what we read, and marks_mismatch is
+    kept so the warning shows. Copies checked against it are held for review until the teacher approves each."""
+    s = _get_session(c, session_id)                      # owner-only (RLS)
+    rubric = s.get("rubric") or {}
+    blocked = rubric.get("verify_blocked")
+    if not blocked:
+        raise HTTPException(status_code=409, detail="There is nothing to accept on this scheme.")
+    rubric = {k: v for k, v in rubric.items() if k != "verify_blocked"}
+    rubric["verify_accepted"] = True
+    if not rubric.get("marks_mismatch"):                 # keep the warning the teacher is accepting
+        rubric["marks_mismatch"] = blocked.get("message") or scheme_verify.describe(blocked.get("problems") or [])
+    _update_session(c, session_id, {"rubric": rubric, "rubric_status": "ready", "rubric_error": None,
+                                    "total_marks": rubric.get("total_marks")})
+    # Copies that failed only because the scheme was not ready can be checked now; the client re-queues them.
+    return {"ok": True, "full_rubric": without_build(rubric)}
+
+
+@router.post("/sessions/{session_id}/accept-scheme")
+async def accept_scheme(session_id: str, c: _Caller = Depends(require_caller)):
+    """The teacher accepts a marks mismatch and checks against the scheme as read (CHECKER_VERIFY block only)."""
+    _uuid_or_404(session_id, "Check")
+    return await run_in_threadpool(_accept_scheme, c, session_id)
 
 
 # ── Name written on the sheet ≠ the student row (CHECKER_MAPPING=v2) ──────────────────────
