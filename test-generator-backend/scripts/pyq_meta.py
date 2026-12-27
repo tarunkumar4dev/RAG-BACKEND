@@ -76,17 +76,138 @@ def year_of_paper(pdf_path: str, scan_pages: int = 3):
     return None, "no printed year and no creation date in Feb-Jul: ask the owner"
 
 
-_KEY_LINE = re.compile(r"^\s*(\d{1,2})\s*\n\s*\(([A-Da-d])\)", re.M)   # set 1 of 2024 prints "(b)" in lower case
+_NUM_LINE = re.compile(r"^\s*(?:Q\.?\s*)?(\d{1,2})\s*[.)]?\s*(.*)$")
+_LETTER_LINE = re.compile(r"^\(?([A-Da-d])\)?(?:\s*[/.:)-]|\s|$)")
 
 
 def scheme_mcq_keys(text: str, last: int = 20) -> dict:
-    """{question number: letter} for the 1-mark choice questions of a marking scheme's SECTION A (text layer:
-    a line with the number, then '(C) / 2,2,4'). The first entry for a number wins (a scheme repeats a number in
-    its notes). Numbers above `last` are ignored: a later '(a)' sub-part must not become a key."""
-    keys = {}
-    head = re.split(r"SECTION\s*B", text or "", maxsplit=1, flags=re.I)[0]
-    for m in _KEY_LINE.finditer(head):
+    """{question number: letter} for the choice questions of a marking scheme (text layer). Every layout seen so far:
+    '1' then '(C) /2,2,4'; '1.' then 'D / text'; '1.' then 'Sol.' then '(B) 2'; '1. (A) text' on one line.
+    After a number the next few lines are searched for the first option letter. The first entry for a number wins
+    (notes repeat numbers); only SECTION A is read when the scheme names its sections."""
+    head = re.split(r"SECTION\s*[-–]?\s*B\b", text or "", maxsplit=1, flags=re.I)[0]
+    lines = [ln.strip() for ln in head.splitlines()]
+    keys, n_lines = {}, len(lines)
+    for i, ln in enumerate(lines):
+        m = _NUM_LINE.match(ln)
+        if not m:
+            continue
         n = int(m.group(1))
-        if 1 <= n <= last and n not in keys:
-            keys[n] = m.group(2).upper()
+        if not 1 <= n <= last or n in keys:
+            continue
+        rest = [m.group(2).strip()] if m.group(2).strip() else []
+        look = rest + [x for x in lines[i + 1:i + 6] if x]
+        for cand in look:
+            if re.fullmatch(r"Sol\.?|Ans\.?|Answer\s*:?", cand, re.I):
+                continue
+            lm = _LETTER_LINE.match(cand)
+            if lm:
+                keys[n] = lm.group(1).upper()
+            break
     return keys
+
+
+def auto_ranges(n: int) -> list:
+    """Question ranges per Gemini call for a paper of n questions whose layout has no config (a Term 2 paper, a new
+    subject): up to 10 per call for the objective block when the paper is a full one, then 4 per call (a bilingual
+    long answer with an OR choice is long: a longer reply runs out of tokens)."""
+    out, first = [], 1
+    if n >= 33:
+        out, first = [(1, 10), (11, 20)], 21
+    while first <= n:
+        last = min(first + 3, n)
+        out.append((first, last))
+        first = last + 1
+    return out
+
+
+_MAX_MARKS = re.compile(r"Maximum\s+Marks\s*[:\-]?\s*(\d{2,3})", re.I)
+_N_QUESTIONS = re.compile(r"(?:contains?|has)\s+(\d{1,2})\s+questions", re.I)
+
+
+def max_marks_from_text(text: str):
+    """'Maximum Marks : 80' -> 80 (the first printed value), None when the page has none (a scan)."""
+    m = _MAX_MARKS.search(text or "")
+    return int(m.group(1)) if m else None
+
+
+def question_count_from_text(text: str):
+    """'this question paper contains 39 questions' -> 39."""
+    m = _N_QUESTIONS.search(text or "")
+    return int(m.group(1)) if m else None
+
+
+_SYMBOLS = {
+    "times": "×", "cdot": "·", "div": "÷", "Rightarrow": "⇒", "rightarrow": "→", "to": "→", "Leftrightarrow": "⇔",
+    "perp": "⊥", "angle": "∠", "triangle": "△", "circ": "°", "degree": "°", "pi": "π", "theta": "θ", "alpha": "α",
+    "beta": "β", "gamma": "γ", "lambda": "λ", "mu": "μ", "omega": "ω", "Omega": "Ω", "Delta": "Δ", "sigma": "σ",
+    "phi": "φ", "rho": "ρ", "epsilon": "ε", "le": "≤", "leq": "≤", "ge": "≥", "geq": "≥", "neq": "≠", "ne": "≠",
+    "pm": "±", "infty": "∞", "therefore": "∴", "because": "∵", "sim": "~", "cong": "≅", "parallel": "∥",
+    "approx": "≈", "ldots": "…", "dots": "…", "cdots": "…", "in": "∈", "cup": "∪", "cap": "∩", "subset": "⊂",
+    "quad": " ", "qquad": " ", "sin": "sin", "cos": "cos", "tan": "tan", "cot": "cot", "sec": "sec",
+    "csc": "cosec", "log": "log", "ln": "ln", "lim": "lim", "overline": "", "bar": "", "vec": "", "hat": "",
+}
+_OUTSIDE = re.compile(r"(\$\$.*?\$\$|\$.*?\$)", re.S)
+
+
+def _arg(text: str) -> str:
+    t = text.strip()
+    return t if re.fullmatch(r"[\w.]+", t) else f"({t})"
+
+
+def _delatex_plain(t: str) -> str:
+    bs = chr(92)
+    for _ in range(4):                                  # nested \frac{\sqrt{x}}{y}
+        t = re.sub(re.escape(bs) + r"[dt]?frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}", lambda m: f"{_arg(m.group(1))}/{_arg(m.group(2))}", t)
+        t = re.sub(re.escape(bs) + r"sqrt\s*\{([^{}]*)\}", lambda m: "√" + _arg(m.group(1)), t)
+        t = re.sub(re.escape(bs) + r"(?:text|mathrm|mathbf|operatorname)\s*\{([^{}]*)\}", r"\1", t)
+    t = re.sub(re.escape(bs) + r"(?:left|right|,|;|!)", "", t)
+    t = re.sub(re.escape(bs) + r"([A-Za-z]+)", lambda m: _SYMBOLS.get(m.group(1), m.group(0)), t)
+    return t
+
+
+def delatex_outside_math(text: str) -> str:
+    """LaTeX commands outside $...$ become plain unicode (\\frac{a}{b} -> a/b, \\times -> ×, \\sqrt{3} -> √3): the app
+    renders only what is between dollar signs, the rest is shown as it is. Text inside $...$ is never touched; a
+    command that is not in the table stays (the batch check reports it)."""
+    parts = _OUTSIDE.split(text or "")
+    return "".join(p if i % 2 else _delatex_plain(p) for i, p in enumerate(parts))
+
+
+_OR_EN = re.compile(r"\n\s*OR\s*\n", re.I)
+_OR_HI = re.compile(r"\n\s*(?:अथवा|OR)\s*\n")
+
+
+def split_or_question(q: dict):
+    """A question that holds both choices of an OR ("(a) ... OR (b) ...", Hindi with अथवा, the answer with an OR line)
+    becomes the two questions N(a) and N(b): the bank stores each choice on its own. Returns [q1, q2], or None when
+    the question is not such a merged choice or any of its three texts does not split in two."""
+    en, hi = q.get("en") or {}, q.get("hi") or {}
+    number = str(q.get("question_number", "")).replace(" ", "")
+    if q.get("question_type") == "case_study" or not re.fullmatch(r"\d+", number):
+        return None
+    if en.get("options") or hi.get("options"):
+        return None
+    parts = [_OR_EN.split(en.get("text") or ""), _OR_HI.split(hi.get("text") or ""), _OR_EN.split(q.get("answer") or "")]
+    if any(len(x) != 2 for x in parts):
+        return None
+    out = []
+    for i, letter in enumerate("ab"):
+        item = {**q, "question_number": f"{number}({letter})", "en": {**en, "text": parts[0][i].strip()},
+                "hi": {**hi, "text": parts[1][i].strip()}, "answer": parts[2][i].strip()}
+        out.append(item)
+    return out
+
+
+def split_or_questions(questions: list) -> list:
+    """Applies split_or_question to a paper's questions; returns the numbers that were split."""
+    done, out = [], []
+    for q in questions:
+        two = split_or_question(q)
+        if two:
+            out += two
+            done.append(q["question_number"])
+        else:
+            out.append(q)
+    questions[:] = out
+    return done

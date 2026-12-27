@@ -616,11 +616,11 @@
    "marks": 3,
    "difficulty": "medium",
    "en": {
-    "text": "OR\n(i) How many geometrical isomers are possible in each of the following complexes ?\n(I) [Cr(C2O4)3]^3–\n(II) [Co(NH3)3Cl3]\n(ii) [Co(NH3)6]^3+ is an inner orbital complex whereas [Ni(NH3)6]^2+ is an outer orbital complex. Why ? [Atomic number : Co = 27, Ni = 28]\n(iii) Write the formula of Wilkinson catalyst and its use.",
+    "text": "(i) How many geometrical isomers are possible in each of the following complexes ?\n(I) [Cr(C2O4)3]^3–\n(II) [Co(NH3)3Cl3]\n(ii) [Co(NH3)6]^3+ is an inner orbital complex whereas [Ni(NH3)6]^2+ is an outer orbital complex. Why ? [Atomic number : Co = 27, Ni = 28]\n(iii) Write the formula of Wilkinson catalyst and its use.",
     "options": []
    },
    "hi": {
-    "text": "अथवा\n(ख) (i) निम्नलिखित प्रत्येक संकुल में कितने ज्यामितीय समावयव सम्भव हैं ?\n(I) [Cr(C2O4)3]^3–\n(II) [Co(NH3)3Cl3]\n(ii) [Co(NH3)6]^3+ एक आंतरिक कक्षाक संकुल है जबकि [Ni(NH3)6]^2+ एक बाह्य कक्षाक संकुल है । क्यों ?\n[परमाणु क्रमांक : Co = 27, Ni = 28]\n(iii) विल्किंसन उत्प्रेरक का सूत्र एवं इसका उपयोग लिखिए ।",
+    "text": "(ख) (i) निम्नलिखित प्रत्येक संकुल में कितने ज्यामितीय समावयव सम्भव हैं ?\n(I) [Cr(C2O4)3]^3–\n(II) [Co(NH3)3Cl3]\n(ii) [Co(NH3)6]^3+ एक आंतरिक कक्षाक संकुल है जबकि [Ni(NH3)6]^2+ एक बाह्य कक्षाक संकुल है । क्यों ?\n[परमाणु क्रमांक : Co = 27, Ni = 28]\n(iii) विल्किंसन उत्प्रेरक का सूत्र एवं इसका उपयोग लिखिए ।",
     "options": []
    },
    "answer": "(i) (I) 0 (optical isomers exist, but geometrical isomers = 0), (II) 2 (fac and mer). (ii) Co^3+ has 6 d-electrons allowing d^2sp^3 pairing (inner orbital), while Ni^2+ has 8 d-electrons forming sp^3d^2 (outer orbital). (iii) [(PPh3)3RhCl], used as a catalyst in hydrogenation of alkenes."

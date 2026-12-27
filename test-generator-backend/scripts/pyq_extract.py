@@ -252,6 +252,66 @@ CHAPTERS[("chemistry", "12")] = {
         "protein structures, denaturation, vitamins, nucleic acids (DNA/RNA, nucleoside/nucleotide)",
 }
 
+# Class 12 Physics (CBSE 042) and Biology (044): names copied byte for byte from ncert_questions (26 Dec 2026), the
+# same names the PYQ rows already in the bank use.
+CHAPTERS[("physics", "12")] = {
+    "Electric Charges and Fields": "Coulomb's law, electric field and field lines, dipole, Gauss's law and its uses",
+    "Electrostatic Potential and Capacitance":
+        "potential, equipotential surfaces, dipole in a field, capacitors, dielectrics, energy stored",
+    "Current Electricity":
+        "drift velocity, Ohm's law, resistivity, cells, Kirchhoff's laws, Wheatstone bridge, meter bridge, potentiometer",
+    "Moving Charges and Magnetism":
+        "Lorentz force, Biot-Savart, Ampere's law, solenoid, force between wires, torque on a loop, cyclotron, "
+        "galvanometer, ammeter and voltmeter",
+    "Magnetism and Matter": "bar magnet, magnetic dipole, Earth's magnetism, dia/para/ferromagnetism, hysteresis",
+    "Electromagnetic Induction (EMI)":
+        "Faraday's and Lenz's laws, motional emf, eddy currents, self and mutual inductance",
+    "Alternating Current (AC)":
+        "rms values, LCR circuits, resonance, power factor, transformer, LC oscillations, AC generator",
+    "Electromagnetic Waves (EM Waves)": "displacement current, properties and spectrum of electromagnetic waves",
+    "Ray Optics and Optical Instruments":
+        "reflection, refraction, total internal reflection, lenses, lens maker's formula, prism, microscope, telescope",
+    "Wave Optics": "Huygens principle, interference, Young's experiment, diffraction, polarisation, Brewster's law",
+    "Dual Nature of Radiation and Matter":
+        "photoelectric effect, Einstein's equation, de Broglie wavelength, Davisson-Germer",
+    "Atoms": "Rutherford and Bohr models, hydrogen spectrum, energy levels",
+    "Nuclei": "nuclear size, mass defect, binding energy, radioactivity, fission and fusion",
+    "Semiconductor Electronics Materials, Devices and Simple Circuits":
+        "p-n junction, diode, rectifier, Zener, LED, photodiode, solar cell, logic gates, transistor",
+}
+CHAPTERS[("biology", "12")] = {
+    "Sexual Reproduction in Flowering Plants":
+        "flower, pollination, double fertilisation, endosperm, embryo, seed, apomixis, polyembryony",
+    "Human Reproduction":
+        "male and female reproductive systems, gametogenesis, menstrual cycle, fertilisation, implantation, pregnancy, "
+        "parturition, lactation",
+    "Reproductive Health":
+        "contraception, MTP, STDs, infertility, ART (IVF, ZIFT, GIFT, ICSI, AI), amniocentesis, population control",
+    "Principles of Inheritance and Variation":
+        "Mendel's laws, incomplete dominance, co-dominance, multiple alleles, sex determination, linkage, "
+        "pedigree, genetic disorders",
+    "Molecular Basis of Inheritance":
+        "DNA structure, replication, transcription, genetic code, translation, lac operon, Human Genome Project, "
+        "DNA fingerprinting",
+    "Evolution": "origin of life, evidence, Darwin, Hardy-Weinberg, adaptive radiation, human evolution",
+    "Human Health and Disease":
+        "pathogens, immunity, vaccination, allergy, AIDS, cancer, drugs and alcohol abuse",
+    "Microbes in Human Welfare":
+        "household and industrial products, sewage treatment, biogas, biocontrol agents, biofertilisers",
+    "Biotechnology Principles and Processes":
+        "recombinant DNA technology, restriction enzymes, vectors, PCR, gel electrophoresis, bioreactors",
+    "Biotechnology and its Applications":
+        "Bt crops, RNAi, gene therapy, transgenic animals, biopiracy, insulin, molecular diagnosis",
+    "Organisms and Populations":
+        "ecology, adaptations, population attributes, growth models, life history, interactions between species",
+    "Ecosystem":
+        "structure and function, productivity, decomposition, energy flow, ecological pyramids, succession, "
+        "nutrient cycling, ecosystem services",
+    "Biodiversity and Conservation":
+        "patterns of biodiversity, species-area relationship, loss of biodiversity, conservation, hotspots, "
+        "Ramsar, sacred groves",
+}
+
 # The subject a chapter is stored under, where a paper spans several subjects (Class 10 Social Science).
 SUBJECT_OF_CHAPTER = {
     ("social science", "10"): {name: hint.split(":", 1)[0]
@@ -344,9 +404,20 @@ SOCIAL_SCIENCE_RULES = """- The paper has four sections: Section A History, Sect
   names; for a case_study the answer to each sub-question). Be factually careful; if the printed question is
   ambiguous say so."""
 
-MATHEMATICS_RULES = """- Extract exact mathematical expressions cleanly in plain text or LaTeX ($...$).
+MATHEMATICS_RULES = """- Write EVERY mathematical expression in LaTeX between dollar signs, e.g. $x^2 + 5x + 6 = 0$, $\\frac{a}{b}$,
+  $\\sqrt{3}$, $\\angle ABC = 90^\\circ$; a LaTeX command (backslash) is never written outside $...$, and words stay
+  plain text outside the dollars.
 - Include every MCQ choice without (A)/(B) prefix in options[]; [] for subjective questions.
-- question_type: mcq (1 mark), short_answer (2 or 3 marks), long_answer (5 marks), case_study (4 marks)."""
+- question_type: mcq (1 mark), short_answer (2 or 3 marks), long_answer (4 or 5 marks), case_study (4 marks).
+- part: the section letter the question is printed in ("A" … "E"); a Term 2 paper has only some of them.
+- An internal choice ("… OR …", अथवा) is TWO questions: question_number "21(a)" and "21(b)" (lower-case letters). A case-based
+  question (a passage, then (i), (ii), … with their own marks) is ONE question of type case_study; an "OR" inside one of
+  its sub-questions stays in its text.
+- Leave OUT a question that cannot be answered without its figure ("in the adjoining figure", a drawn network, a graph,
+  a table that is a picture): never write a placeholder like "[Diagram omitted]". Keep a question that gives all its data
+  in words or in a table.
+- answer: for mcq the letter of the correct option, a colon, and the option; for every other type the working a CBSE
+  marking scheme would accept, short, with the final value; for a case_study the answer to each sub-question."""
 
 SCIENCE_RULES = """- The paper has five sections: A (questions 1-20, 1-mark multiple choice; the last four, 17-20, are
   assertion-reason), B (21-26, very short answer, 2 marks), C (27-33, short answer, 3 marks), D (34-36, long
@@ -425,8 +496,48 @@ points, one per line, in the scheme's own words (no extra points, no working of 
 "Any two" choose the first two it lists. For a question with an internal choice give the scheme's answer to that
 alternative."""
 
+# Layout rules shared by the papers whose question numbers change from year to year (Class 12 Physics / Biology, Term 2
+# papers): nothing here names a question number, the model reads the sections from the paper.
+COMMON_SECTION_RULES = """- part: the section letter the question is printed in ("A", "B", "C", "D" or "E").
+- A question printed for Visually Impaired candidates only is its own question: question_number "21(VI)".
+- A question with an internal choice ("(a) … OR (b) …", also printed "(A) … OR (B) …", or अथवा) is TWO questions:
+  question_number "17(a)" and "17(b)", always lower-case letters, each with the marks printed once.
+- Parts (a) and (b) with NO "OR" line between them and a margin mark like "1+1" or "1 + 2" are both compulsory: ONE
+  question (plain number, marks = the sum), both parts in its text.
+- A case-based / source-based question (a passage, then sub-questions with their own marks) is ONE question of type
+  case_study; its marks are the total. An "OR" INSIDE a case-based question stays in its text on its own line.
+- Assertion–reason questions: the four codes are printed once above the first of them; copy them as the options of EACH
+  assertion–reason question. The text is "Assertion (A) : …" then a new line "Reason (R) : …".
+- Leave OUT a question that cannot be answered without its figure (a circuit, ray diagram, graph, picture, labelled
+  diagram, map): its Visually Impaired alternative covers it. Keep a question that only asks the student to DRAW or
+  LABEL something. Never write a placeholder like "[Diagram omitted]". Keep data given as a table (markdown table).
+- question_type: mcq (1-mark choice questions, including assertion–reason), short_answer (2 or 3 marks), long_answer
+  (4 or 5 marks), case_study.
+- marks: as printed on the right margin.
+- answer: for mcq, the letter of the correct option, a colon, and one short line. For every other type, the points a
+  CBSE marking scheme would accept, one point per mark as short lines, the final value with its unit for a numerical.
+  Work it out carefully; if the printed question is ambiguous say so."""
+
+PHYSICS_TEXT_RULES = (
+    "Copy the wording exactly as printed (do not paraphrase, do not translate). Write physics as plain text: "
+    "superscripts as ^ (10^–19 C, m s^–2), subscripts inline (R1, V_rms), fractions as a/b, square roots as sqrt(), "
+    "Greek letters, Ω, μ, °, ×, ± as these characters, units as printed. Vectors as plain letters. Never use LaTeX. "
+    "Put every data table inside the text as a markdown table (header row, |---| separator, one row per printed "
+    "line). List sub-parts (a), (b), (i), (ii)… on separate lines. Do not include the question number or the marks."
+)
+BIOLOGY_TEXT_RULES = (
+    "Copy the wording exactly as printed (do not paraphrase, do not translate). Plain text: scientific names as "
+    "printed, superscripts as ^, fractions as a/b. Put every table inside the text as a markdown table (header row, "
+    "|---| separator, one row per printed line). List sub-parts (a), (b), (i), (ii)… on separate lines. Do not "
+    "include the question number or the marks in the text."
+)
+
 PAPERS = {
     ("accountancy", "12"): {"parts": ["A", "B-I", "B-II"], "ranges": RANGES, "rules": ACCOUNTANCY_RULES},
+    ("physics", "12"): {"parts": ["A", "B", "C", "D", "E"], "ranges": pyq_meta.auto_ranges(33),
+                        "rules": COMMON_SECTION_RULES, "text_rules": PHYSICS_TEXT_RULES, "max_tokens": 16000},
+    ("biology", "12"): {"parts": ["A", "B", "C", "D", "E"], "ranges": pyq_meta.auto_ranges(33),
+                        "rules": COMMON_SECTION_RULES, "text_rules": BIOLOGY_TEXT_RULES, "max_tokens": 16000},
     ("chemistry", "12"): {"parts": ["A", "B", "C", "D", "E"],
                           "ranges": [(1, 16), (17, 23), (24, 30), (31, 33)],
                           "rules": CHEMISTRY_RULES, "text_rules": CHEMISTRY_TEXT_RULES, "total_marks": 70},
@@ -629,7 +740,9 @@ def in_range(questions: list, first: int, last: int, seen: set, numbers: set = N
     kept = []
     for q in questions:
         m = re.match(r"\s*(\d+)", str(q.get("question_number", "")))
-        key = (str(q.get("question_number", "")).replace(" ", ""), q.get("part"))
+        # the same number with another text is another question (both choices of "1" returned as "1"): kept, and
+        # renumbered 1(a) / 1(b) by fix_repeated_numbers
+        key = (str(q.get("question_number", "")).replace(" ", ""), q.get("part"), _norm((q.get("en") or {}).get("text"))[:80])
         wanted = m and (int(m.group(1)) in numbers if numbers else first <= int(m.group(1)) <= last)
         if wanted and key not in seen:
             seen.add(key)
@@ -721,9 +834,11 @@ def reuse_from_siblings(pdf: Path, out_dir: Path, code: str, more_dirs: list = (
     return copied
 
 
-def reconcile_mcq_keys(questions: list, keys: dict) -> list:
+def reconcile_mcq_keys(questions: list, keys: dict, replace: bool = True) -> list:
     """The marking scheme's letter wins over the model's. Only plain numbers ("7", not "7(a)" or "25(VI)") are
-    touched. Returns [(number, model's letter or '', official letter)] for every answer that was changed."""
+    touched. Returns [(number, model's letter or '', official letter)] for every answer that was changed.
+    replace=False: change nothing, only report the disagreements (a scheme layout the parser has not been checked
+    on can give a wrong letter: a person decides)."""
     changed = []
     for q in questions:
         m = re.fullmatch(r"\s*(\d+)\s*", str(q.get("question_number", "")))
@@ -733,6 +848,10 @@ def reconcile_mcq_keys(questions: list, keys: dict) -> list:
         got = re.match(r"\s*([A-D])\b", q.get("answer") or "")
         options = (q.get("en") or {}).get("options") or []
         i = "ABCD".index(keys[n])
+        if not replace:
+            if not (got and got.group(1) == keys[n]):
+                changed.append((n, got.group(1) if got else "", keys[n]))
+            continue
         # always the clean form "C: option text": the scheme prints "(C) / option" and the model copies the artefact
         q["answer"] = f"{keys[n]}: {options[i] if i < len(options) else ''}".strip()
         if not (got and got.group(1) == keys[n]):
@@ -757,10 +876,31 @@ def rasterized_pdf_b64(pdf: Path, dpi: int = 110, quality: int = 72) -> str:
     return base64.b64encode(out.tobytes(deflate=True)).decode("ascii")
 
 
+def pdf_head_text(path: Path, pages: int = 3) -> str:
+    import fitz  # PyMuPDF
+    doc = fitz.open(str(path))
+    return chr(10).join(doc[i].get_text() for i in range(min(pages, doc.page_count)))
+
+
 def pdf_text(path: Path) -> str:
     import fitz  # PyMuPDF
     doc = fitz.open(str(path))
     return "\n".join(page.get_text() for page in doc)
+
+
+def fix_repeated_numbers(questions: list) -> list:
+    """Two different questions with the same plain number and part are the two choices of that number: "1", "1" ->
+    "1(a)", "1(b)" (in the order they came). Returns the numbers that were renamed."""
+    groups = {}
+    for q in questions:
+        groups.setdefault((str(q.get("question_number", "")).replace(" ", ""), q.get("part")), []).append(q)
+    renamed = []
+    for (number, _part), group in groups.items():
+        if len(group) > 1 and re.fullmatch(r"\d+", number):
+            for letter, q in zip("abcdef", group):
+                q["question_number"] = f"{number}({letter})"
+            renamed.append(number)
+    return renamed
 
 
 def number_order(q: dict) -> tuple:
@@ -790,6 +930,13 @@ def main() -> None:
                     help="folder that gets <subject>_<class>_<year>/ (default data/pyq; docs/audit/pyq for batches)")
     ap.add_argument("--reuse-from", type=Path, action="append", default=[],
                     help="with --reuse: more folders of already-read sets of the same exam (e.g. the loaded sets)")
+    ap.add_argument("--variant", help="paper variant stored in the section text and the pair_id, e.g. Basic or Standard "
+                                      "(Class 10 Maths): the two never merge; its own folder <subject>_<class>_<year>_<variant>")
+    ap.add_argument("--questions", type=int, help="number of questions of this paper (page 1: 'contains N questions'): "
+                                                  "question ranges are chosen automatically (Term 2 papers, new subjects)")
+    ap.add_argument("--total-marks", type=int, help="maximum marks printed on the paper (read from page 1 when it has a text layer)")
+    ap.add_argument("--keys", choices=("replace", "flag"), default="replace",
+                    help="marking-scheme MCQ keys: replace the model's letters, or only list the disagreements")
     ap.add_argument("--rasterize", action="store_true",
                     help="send the paper as page images (no text layer): use when the Hindi comes back as mojibake")
     ap.add_argument("--scheme", action="append", default=[], metavar="CODE=PDF",
@@ -806,7 +953,8 @@ def main() -> None:
         raise SystemExit("Set PYQ_GEMINI_API_KEYS (or the rotation keys GEMINI_API_KEY_2…) in .env")
     models = [m.strip() for m in os.getenv("CONTEST_IMPORT_MODELS", "gemini-3-flash-preview,gemini-3.8-flash")
               .split(",") if m.strip()]
-    out_dir = args.out_root.resolve() / f"{subj_key.replace(' ', '_')}_{args.class_grade}_{args.year}"
+    out_dir = args.out_root.resolve() / (f"{subj_key.replace(' ', '_')}_{args.class_grade}_{args.year}"
+                                         + (f"_{args.variant.lower()}" if args.variant else ""))
     out_dir.mkdir(parents=True, exist_ok=True)
     global CALL_LOG, CALL_LABEL, AI_EVENTS_FEATURE
     CALL_LOG = out_dir.parent / "_gemini_calls.jsonl"
@@ -818,7 +966,7 @@ def main() -> None:
     paper = PAPERS[(subj_key, args.class_grade)]
     body_schema = schema(list(chapters), paper["parts"])
     ranges = ([tuple(int(n) for n in r.split("-")) for r in args.ranges.split(",")] if args.ranges
-              else paper["ranges"])
+              else pyq_meta.auto_ranges(args.questions) if args.questions else paper["ranges"])
     level = f"Class {args.class_grade}"
 
     for pdf in args.pdfs:
@@ -827,6 +975,7 @@ def main() -> None:
         if out.exists() and not args.force:
             print(f"{code}: {out.relative_to(ROOT)} exists, skipped (--force to redo)")
             continue
+        total_marks = args.total_marks or pyq_meta.max_marks_from_text(pdf_head_text(pdf))
         pdf_b64 = rasterized_pdf_b64(pdf) if args.rasterize else base64.b64encode(pdf.read_bytes()).decode("ascii")
         scheme_pdf = schemes.get(code)
         scheme_b64 = base64.b64encode(scheme_pdf.read_bytes()).decode("ascii") if scheme_pdf else None
@@ -866,18 +1015,32 @@ def main() -> None:
             partial.write_text(json.dumps(done, ensure_ascii=False), encoding="utf-8")
         if args.reuse:  # copied and read questions come in two batches: put them back in paper order
             questions.sort(key=number_order)
+        merged = pyq_meta.split_or_questions(questions)
+        if merged:
+            print(f"{code}: a choice that came back as one question, split into (a)/(b): {merged}", flush=True)
+        renamed = fix_repeated_numbers(questions)
+        if renamed:
+            print(f"{code}: the same number twice, renamed (a)/(b): {renamed}", flush=True)
         for q in questions:
             q["question_number"] = pyq_meta.canonical_number(q.get("question_number"))
+            for lang in ("en", "hi"):
+                v = q.get(lang) or {}
+                v["text"] = pyq_meta.delatex_outside_math(v.get("text"))
+                v["options"] = [pyq_meta.delatex_outside_math(o) for o in v.get("options") or []]
+            q["answer"] = pyq_meta.delatex_outside_math(q.get("answer"))
         key_changes = []
         if scheme_pdf:
             official = pyq_meta.scheme_mcq_keys(pdf_text(scheme_pdf))
-            key_changes = reconcile_mcq_keys(questions, official)
-            print(f"{code}: marking scheme keys for {len(official)} MCQs; {len(key_changes)} model answers "
-                  f"replaced {key_changes}", flush=True)
+            key_changes = reconcile_mcq_keys(questions, official, replace=args.keys == "replace")
+            print(f"{code}: marking scheme keys for {len(official)} numbers; {len(key_changes)} model answers "
+                  f"{'replaced' if args.keys == 'replace' else 'DISAGREE (not changed)'} {key_changes}", flush=True)
         out.write_text(json.dumps({
             "exam": args.exam, "year": args.year, "subject": args.subject, "class_grade": args.class_grade,
             "paper": code, "source_pdf": pdf.name, "questions": questions,
-            **({"marking_scheme": scheme_pdf.name, "scheme_key_changes": key_changes} if scheme_pdf else {}),
+            **({"marking_scheme": scheme_pdf.name, "scheme_key_changes" if args.keys == "replace" else "key_disagreements":
+                key_changes} if scheme_pdf else {}),
+            **({"variant": args.variant} if args.variant else {}),
+            **({"total_marks": total_marks} if total_marks else {}),
         }, ensure_ascii=False, indent=1), encoding="utf-8")
         partial.unlink()
         print(f"{code}: {len(questions)} questions → {out.relative_to(ROOT) if ROOT in out.parents else out}")

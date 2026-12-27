@@ -54,7 +54,11 @@ FIGURE_WORDS = re.compile(
     r"the (circuit|diagram|figure|graph) (given|shown)|\b[IV]-[IV] graph|following organism\s*:?\s*$|combinations? of resistors|"
     r"\bstructure [A-D]\b", re.I | re.M)
 
-PLACEHOLDER = re.compile(r"\[\s*(?:diagram|figure|image|picture|graph|circuit|table|map)[^\]]*\]|omitted|not shown", re.I)
+PLACEHOLDER = re.compile(r"\[\s*(?:diagram|figure|image|picture|graph|circuit|table|map)[^\]]*\]|\bomitted\b|\bnot shown\b", re.I)
+
+OUTSIDE_MATH = re.compile(r"\$\$.*?\$\$|\$.*?\$", re.S)
+LATEX_COMMAND = re.compile(r"\\[A-Za-z]{2,}")
+
 
 # ── text helpers (the same normalisation as qbank_cleanup._n) ──────────────────────────────────────────────────────
 _NORM = re.compile(r"[^0-9a-zऀ-ॿ]+")
@@ -144,6 +148,12 @@ def strictly_same(new: dict, old: dict) -> tuple:
     return True, ""
 
 
+def variant_of(row: dict) -> str:
+    """'CBSE 2025 · Basic' -> 'Basic', 'CBSE 2025' -> '' (the paper variant is the text after the dot in `section`)."""
+    section = row.get("section") or ""
+    return section.split("·", 1)[1].strip() if "·" in section else ""
+
+
 def decide(new_en: dict, existing_en: list) -> dict:
     """{'decision': 'new'|'duplicate', 'reason', 'match_id', 'repeat_of_year'}.
     existing_en: visible English PYQ rows of the same class + subject (any year)."""
@@ -152,6 +162,8 @@ def decide(new_en: dict, existing_en: list) -> dict:
     for old in existing_en:
         if old.get("pair_id") == new_en.get("pair_id"):
             return {"decision": "duplicate", "reason": "same pair_id", "match_id": old.get("id")}
+        if variant_of(old) != variant_of(new_en):        # Basic and Standard are other papers: never merged
+            continue
         ok, _ = strictly_same(new_en, old)
         if not ok:
             continue
@@ -221,7 +233,13 @@ def check_paper(paper: dict, total_marks: int) -> list:
     for q in paper["questions"]:
         n = q["question_number"]
         en, hi = q.get("en") or {}, q.get("hi") or {}
+        if q.get("question_type") != "case_study" and re.search(r"^\s*OR\s*$", en.get("text") or "", re.M):
+            problems.append(f"{code} Q{n}: both choices of an OR are in one question (its answer covers only one): "
+                            f"read it again, or list it under 'omitted'")
         for field, value in (("English", en.get("text")), ("Hindi", hi.get("text")), ("answer", q.get("answer"))):
+            if LATEX_COMMAND.search(OUTSIDE_MATH.sub(" ", value or "")):
+                problems.append(f"{code} Q{n}: the {field} text has a LaTeX command outside $...$ "
+                                f"({LATEX_COMMAND.search(OUTSIDE_MATH.sub(' ', value)).group(0)!r})")
             if PLACEHOLDER.search(value or ""):
                 problems.append(f"{code} Q{n}: the {field} text has a placeholder for something the model could not "
                                 f"read ({PLACEHOLDER.search(value).group(0)[:30]!r}): the question needs its figure")
@@ -254,6 +272,61 @@ def number_warnings(paper: dict) -> list:
         if a != b:
             out.append(f"{paper['paper']} Q{q['question_number']}: English numbers {' '.join(a)[:50]} | Hindi {' '.join(b)[:50]}")
     return out
+
+
+def _base(number) -> str:
+    return re.match(r"\d+", str(number)).group(0)
+
+
+def question_flag(q: dict) -> str:
+    """Why a question cannot go into the bank as it is ('' = it can): it points at a figure, carries a placeholder, holds
+    both choices of an OR in one text, or still has a LaTeX command the clean-up does not know."""
+    en, hi = q.get("en") or {}, q.get("hi") or {}
+    text = (en.get("text") or "") + " " + " ".join(option_list(en.get("options")))
+    if FIGURE_WORDS.search(text):
+        return "figure"
+    if any(PLACEHOLDER.search(v or "") for v in (en.get("text"), hi.get("text"), q.get("answer"))):
+        return "figure (placeholder in the text)"
+    if q.get("question_type") != "case_study" and re.search(r"^\s*OR\s*$", en.get("text") or "", re.M):
+        return "both choices of an OR in one question, answer for one"
+    if any(LATEX_COMMAND.search(OUTSIDE_MATH.sub(" ", v or "")) for v in (en.get("text"), hi.get("text"), q.get("answer"))):
+        return "LaTeX the clean-up does not know"
+    return ""
+
+
+def triage_paper(paper: dict, total_marks: int | None = None, n_questions: int | None = None) -> list:
+    """Leaves out, and records under `omitted` with their marks, every question question_flag() names, a question
+    printed under two numbers (the later one) and, when exactly one number is missing from the reply, that number
+    with the marks that are left. Edits `paper` in place; returns the log lines."""
+    log, seen, omitted = [], {}, paper.setdefault("omitted", [])
+    have = {o["number"] for o in omitted}
+    drop = {}
+    for q in paper["questions"]:
+        base = _base(q["question_number"])
+        why = question_flag(q)
+        key = _n((q.get("en") or {}).get("text"))
+        if not why and key in seen and seen[key] != base:
+            why = f"same text as Q{seen[key]}"
+        seen.setdefault(key, base)
+        if why and base not in drop:
+            drop[base] = (q["marks"], why)
+    for base, (marks, why) in drop.items():
+        paper["questions"] = [q for q in paper["questions"] if _base(q["question_number"]) != base]
+        if base not in have:
+            omitted.append({"number": base, "marks": marks, "why": why})
+        log.append(f"Q{base} ({marks} marks) left out: {why}")
+    total = total_marks or paper.get("total_marks")
+    present = {_base(q["question_number"]) for q in paper["questions"]} | {_base(o["number"]) for o in omitted}
+    top = n_questions or (max(int(b) for b in present) if present else 0)
+    missing = [str(n) for n in range(1, top + 1) if str(n) not in present]
+    if total:
+        gap = total - paper_marks(paper)["total"]
+        if gap and len(missing) == 1:
+            omitted.append({"number": missing[0], "marks": gap, "why": "not in the model's reply (a figure question)"})
+            log.append(f"Q{missing[0]} missing from the reply, recorded as omitted with the {gap} marks that are left")
+        elif gap:
+            log.append(f"UNRESOLVED: {gap} marks short, missing numbers {missing}")
+    return log
 
 
 def check_rows(rows: list) -> list:
@@ -337,11 +410,13 @@ def build_plan(folders: list, batch: str, existing_rows: list | None, total_mark
             q["question_number"] = pyq_meta.canonical_number(q["question_number"])
     first = papers[0]
     cfg = pyq_extract.PAPERS.get((first["subject"].lower(), str(first["class_grade"])), {})
-    total_marks = total_marks or cfg.get("total_marks")
     errors = []
     for p in papers:
-        if total_marks:
-            errors += check_paper(p, total_marks)
+        total = total_marks or p.get("total_marks") or cfg.get("total_marks")      # the paper's own printed total first
+        if total:
+            errors += check_paper(p, total)
+        else:
+            errors.append(f"{p['paper']}: no maximum marks known (pass --total-marks)")
     rows, load_errors = pyq_load.build_rows(papers)
     errors += load_errors + check_rows(rows)
 
@@ -454,11 +529,14 @@ def verify_batch(api: Rest, batch: str, expect_rows: int | None = None) -> list:
     return problems
 
 
-def set_batch_status(batch: str, backup_dir: str, hide: bool) -> int:
+def set_batch_status(batch: str, backup_dir: str, hide: bool, pair_ids: list | None = None) -> int:
     """hide: visible rows of the batch -> 'junk'. unhide: the batch's 'junk' rows -> visible again. Rows of
-    other batches are never touched, and nothing is deleted."""
+    other batches are never touched, and nothing is deleted. pair_ids: only these questions of the batch (a
+    question of mine that has to be replaced by a corrected one)."""
     api = Rest()
-    rows = api.select_all({"select": "id,quality_status,duplicate_of,quality_flags", "quality_flags->>ingest_batch": f"eq.{batch}"})
+    rows = api.select_all({"select": "id,pair_id,quality_status,duplicate_of,quality_flags", "quality_flags->>ingest_batch": f"eq.{batch}"})
+    if pair_ids:
+        rows = [r for r in rows if r.get("pair_id") in set(pair_ids)]
     pick = [r for r in rows if (visible(r) if hide else r.get("quality_status") == "junk")]
     os.makedirs(backup_dir, exist_ok=True)
     path = os.path.join(backup_dir, f"pyq_{'hide' if hide else 'unhide'}_{batch}_{_stamp()}.json")
@@ -506,6 +584,11 @@ def main() -> int:
         h = sub.add_parser(name)
         h.add_argument("--batch", required=True)
         h.add_argument("--backup-dir", required=True)
+        h.add_argument("--pairs", help="comma-separated pair_ids of this batch: only these questions")
+    t = sub.add_parser("triage", help="leave out figure / merged-OR / repeated questions and record their marks")
+    t.add_argument("files", nargs="+")
+    t.add_argument("--total-marks", type=int)
+    t.add_argument("--questions", type=int)
     v = sub.add_parser("verify")
     v.add_argument("--batch", required=True)
     args = ap.parse_args()
@@ -531,13 +614,25 @@ def main() -> int:
             json.dump(plan, f, ensure_ascii=False)
         print(f"\nplan written to {args.out}; nothing was written to the database")
         return 0
+    if args.cmd == "triage":
+        for path in args.files:
+            paper = json.load(open(path, encoding="utf-8"))
+            log = triage_paper(paper, args.total_marks, args.questions)
+            json.dump(paper, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+            m = paper_marks(paper)
+            print(f"{paper['paper']}: {len(paper['questions'])} questions, marks {m['counted']} + {m['omitted']} omitted"
+                  f" = {m['total']} (paper {args.total_marks or paper.get('total_marks')})")
+            for line in log:
+                print("   " + line)
+        return 0
     if args.cmd == "apply":
         return apply_plan(json.load(open(args.plan, encoding="utf-8")), args.backup_dir, args.canary)
     if args.cmd == "verify":
         problems = verify_batch(Rest(), args.batch)
         print("ok" if not problems else problems)
         return 1 if problems else 0
-    return set_batch_status(args.batch, args.backup_dir, hide=args.cmd == "hide")
+    return set_batch_status(args.batch, args.backup_dir, hide=args.cmd == "hide",
+                            pair_ids=[x for x in (args.pairs or "").split(",") if x] or None)
 
 
 if __name__ == "__main__":
