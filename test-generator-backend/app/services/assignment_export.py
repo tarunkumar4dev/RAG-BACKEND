@@ -428,6 +428,9 @@ def generate_pdf_assignment(
             model = es._get_model_answer(q)
             if model:
                 rows.append(["", P(f"Answer: {es._latex_to_paragraph(model)}", "AnswerLine")])
+            ms = es._latex_to_paragraph(es._format_marking_scheme_text(es._get_marking_scheme(q)))
+            if ms:
+                rows.append(["", P(f"<b>Marking scheme:</b> {ms}", "AsgExpl")])
             exp = es._latex_to_paragraph(q.get("explanation", "") or "")
             if exp:
                 rows.append(["", P(f"<b>Explanation:</b> {exp}", "AsgExpl")])
@@ -582,6 +585,10 @@ def _append_assignment_answer_key_pdf_elements(
                 ans_text = es._latex_to_paragraph(model or correct_answer or "—")
                 items.append(Paragraph(f"<b>Q{num}.</b> &nbsp; {ans_text}", styles["AkLine"]))
 
+            if include_explanations and not sub_parts:
+                ms = es._latex_to_paragraph(es._format_marking_scheme_text(es._get_marking_scheme(q)))
+                if ms:
+                    items.append(Paragraph(f"<b>Marking scheme:</b> {ms}", styles["AkExpl"]))
             if include_explanations and exp and exp.strip():
                 items.append(Paragraph(f"<i>Explanation:</i> {es._latex_to_paragraph(exp)}", styles["AkExpl"]))
 
@@ -854,6 +861,11 @@ def generate_docx_assignment(
                         ra = p_a.add_run(f"Ans. {es._latex_to_plain(str(ans))}")
                         ra.bold = True
                         ra.font.color.rgb = es._rgb(correct_hex)
+                ms = es._latex_to_plain(es._format_marking_scheme_text(es._get_marking_scheme(q)))
+                if ms:
+                    p_ms = doc.add_paragraph()
+                    p_ms.paragraph_format.left_indent = Cm(0.6)
+                    p_ms.add_run(f"Marking scheme: {ms}").font.color.rgb = es._rgb(muted)
                 exp = q.get("explanation", "") or ""
                 if exp:
                     p_e = doc.add_paragraph()
@@ -945,6 +957,12 @@ def _append_assignment_ak_docx(
             else:
                 p.add_run(es._latex_to_plain(model or corr or "—"))
 
+            if include_explanations and not sub_parts:
+                ms = es._latex_to_plain(es._format_marking_scheme_text(es._get_marking_scheme(q)))
+                if ms:
+                    p_ms = doc.add_paragraph()
+                    p_ms.paragraph_format.left_indent = Cm(0.5)
+                    p_ms.add_run(f"Marking scheme: {ms}")
             if include_explanations and exp and exp.strip():
                 p_e = doc.add_paragraph()
                 p_e.paragraph_format.left_indent = Cm(0.5)
