@@ -45,10 +45,11 @@ class CalibrationConfig:
     prior_easy: float = 0.80                    # prior mean for a question labelled ... (inside its band)
     prior_medium: float = 0.55
     prior_hard: float = 0.35                    # above the band centre: a 4-option MCQ guessed blind scores 0.25
-    prior_strength: float = 10.0                # k: the label is worth k responses
+    prior_strength: float = 5.0                 # k: the label is worth k responses (10 needed ~400 to overturn a label)
     min_n: int = 30
     min_sessions: int = 2
     min_teachers: int = 2
+    min_minor_responses: int = 5                # responses outside the biggest session AND outside the biggest teacher
     interval: float = 0.90
     exclude_low_confidence: bool = True
 
@@ -57,6 +58,21 @@ class CalibrationConfig:
 
 
 DEFAULT_CONFIG = CalibrationConfig()
+
+
+BIGINT_MAX = 9223372036854775807
+
+
+def positive_bigint(v) -> Optional[int]:
+    """A positive integer that fits Postgres bigint, from an int or a string of ASCII digits; else None (never guessed:
+    str.isdigit() accepts Arabic-Indic digits and would point at the wrong row)."""
+    if isinstance(v, bool):
+        return None
+    s = str(v).strip() if v is not None else ""
+    if not (s.isascii() and s.isdigit()):
+        return None
+    n = int(s)
+    return n if 0 < n <= BIGINT_MAX else None
 
 
 def normalize_label(value) -> Optional[str]:
@@ -202,7 +218,7 @@ class QuestionStat:
         bank = self.question_ref.split(":", 1)[1] if self.question_ref.startswith("bank:") else None
         return {
             "question_ref": self.question_ref,
-            "bank_question_id": int(bank) if bank and bank.isdigit() else None,
+            "bank_question_id": positive_bigint(bank),
             "source": self.source, "n": self.n, "n_skipped": self.skipped, "sessions": self.sessions,
             "teachers": self.teachers,
             "p_raw": None if self.p_raw is None else round(self.p_raw, 4),
@@ -231,7 +247,15 @@ def aggregate(responses: Iterable[Response], cfg: CalibrationConfig = DEFAULT_CO
         teachers = len({r.teacher for r in scored})
         sources = {r.source for r in rs}
         conf = band_of_interval(post["ci_low"], post["ci_high"], cfg)
-        measured = n >= cfg.min_n and sessions >= cfg.min_sessions and teachers >= cfg.min_teachers
+        by_session, by_teacher = {}, {}
+        for r in scored:
+            by_session[r.session] = by_session.get(r.session, 0) + 1
+            by_teacher[r.teacher] = by_teacher.get(r.teacher, 0) + 1
+        # two sessions / teachers must both really contribute: 29 from one class + 1 from another is one class's result
+        minor_session = n - max(by_session.values(), default=0)
+        minor_teacher = n - max(by_teacher.values(), default=0)
+        measured = (n >= cfg.min_n and sessions >= cfg.min_sessions and teachers >= cfg.min_teachers
+                    and minor_session >= cfg.min_minor_responses and minor_teacher >= cfg.min_minor_responses)
         out.append(QuestionStat(
             question_ref=ref, source=next(iter(sources)) if len(sources) == 1 else "mixed", n=n, skipped=skipped,
             sessions=sessions, teachers=teachers, successes=successes, p_raw=post["p_raw"], p_shrunk=post["p_shrunk"],
@@ -439,7 +463,9 @@ def split_inline_options(text) -> tuple[str, list[str]]:
     t = _clean(text)
     marks = [(m.start(), m.end(), m.group(1).lower()) for m in _INLINE_OPT.finditer(t)]
     seq = []
-    for m in marks:                             # keep the a, b, c, d run only
+    for m in marks:                             # keep the first a, b, c, d run only (a second "(a)" starts another part)
+        if len(seq) >= 4:
+            break
         if m[2] == "abcd"[len(seq)]:
             seq.append(m)
     if len(seq) < 2:

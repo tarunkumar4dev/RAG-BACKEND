@@ -39,6 +39,7 @@ from app.api.v1.endpoints.chat import _SlidingWindow
 from starlette.concurrency import run_in_threadpool
 from app.services.rag_service import retrieve_context, ChapterContextMissing, chapter_choices
 from app.services.ncert_dedupe import dedupe_ncert_rows
+from app.services.difficulty_calibration import positive_bigint
 from app.services import cbse_syllabus, maths_syllabus, ncert_library, practice_security, pyq_bilingual
 from app.api.v1.endpoints.practice import is_verified_staff
 from app.services.ncert_options import decode_options, strip_option_labels
@@ -2188,9 +2189,6 @@ def _question_row_ids(supabase, test_id: str, questions: list) -> list:
     return ids
 
 
-_BIGINT_MAX = 9223372036854775807
-
-
 def _bank_question_id(q: dict, is_manual: bool):
     """The ncert_questions id of a question-bank (library) question, else None.
 
@@ -2198,15 +2196,7 @@ def _bank_question_id(q: dict, is_manual: bool):
     flagged). A bilingual pair keeps the English row's id. Used by the difficulty calibration to link real
     results back to the bank; never read by the paper itself.
     """
-    def positive_int(v):
-        # ASCII digits only (str.isdigit accepts Arabic-Indic digits) and within bigint, else no link
-        if isinstance(v, bool):
-            return None
-        s = str(v).strip() if v is not None else ""
-        if not (s.isascii() and s.isdigit()):
-            return None
-        n = int(s)
-        return n if 0 < n <= _BIGINT_MAX else None
+    positive_int = positive_bigint      # ASCII digits only, within bigint (shared with the calibration rows)
 
     if is_manual:
         return None

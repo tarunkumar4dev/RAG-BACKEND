@@ -5,37 +5,38 @@
   "prior_easy": 0.8,
   "prior_medium": 0.55,
   "prior_hard": 0.35,
-  "prior_strength": 10.0,
+  "prior_strength": 5.0,
   "min_n": 30,
   "min_sessions": 2,
   "min_teachers": 2,
+  "min_minor_responses": 5,
   "interval": 0.9,
   "exclude_low_confidence": true,
   "seed": 20261225,
   "text_match": true
  },
  "sheets": {
-  "with_per_question": 280,
-  "checked_or_approved": 276,
+  "with_per_question": 293,
+  "checked_or_approved": 289,
   "by_session_kind": {
-   "upload": 253,
+   "upload": 266,
    "assignment": 23
   },
-  "sessions": 86,
+  "sessions": 90,
   "teachers": 14
  },
  "questions_column_bank_question_id_exists": false,
  "evidence": {
   "checker, upload copies": {
-   "rows": 3393,
+   "rows": 3691,
    "linked_rows": 21,
    "linked_questions": 13,
    "via_direct": 0,
    "via_text": 21,
-   "responses": 2848,
-   "skipped": 486,
-   "skip_rate": 0.1458,
-   "sessions": 85,
+   "responses": 3125,
+   "skipped": 506,
+   "skip_rate": 0.1394,
+   "sessions": 89,
    "teachers": 13
   },
   "checker, test copies": {
@@ -89,12 +90,12 @@
  },
  "tallies": {
   "checker": {
-   "entries": 3646,
+   "entries": 3944,
    "usable": 20,
    "skipped": 1,
-   "not_counted": 59,
+   "not_counted": 60,
    "low_confidence_excluded": 0,
-   "unlinked": 3566,
+   "unlinked": 3863,
    "bad_marks": 0,
    "sheet_not_checked": 0,
    "malformed": 0
@@ -137,18 +138,18 @@
  },
  "confusion_all": {
   "easy": {
-   "easy": 31,
-   "medium": 0,
+   "easy": 27,
+   "medium": 4,
    "hard": 0
   },
   "medium": {
-   "easy": 9,
-   "medium": 136,
-   "hard": 1
+   "easy": 12,
+   "medium": 127,
+   "hard": 7
   },
   "hard": {
-   "easy": 0,
-   "medium": 16,
+   "easy": 2,
+   "medium": 14,
    "hard": 56
   }
  },
@@ -521,5 +522,5 @@
    "labelled": "medium"
   }
  ],
- "run_id": "diffcal-20261227-082208"
+ "run_id": "diffcal-20261227-153748"
 }

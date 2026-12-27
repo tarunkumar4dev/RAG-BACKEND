@@ -400,3 +400,23 @@ def test_malformed_json_rows_do_not_abort_the_run(tmp_path):
     assert s["measured"] == 1                                  # the good data is scored as before
     md = (tmp_path / "d.md").read_text(encoding="utf-8")
     assert "malformed entries skipped" in md and "malformed answers skipped" in md
+
+
+BS = chr(92)      # a backslash, built so no escape sequence is involved
+
+
+def test_quote_helper_escapes_backslash_and_quote():
+    assert dr._quote('a"b' + BS + 'c,d)') == '"a' + BS + '"b' + BS + BS + 'c,d)"'
+
+
+def test_hostile_ref_cannot_add_a_filter_when_rollback_hides_rows(tmp_path):
+    hostile = 'contest:a",hidden.eq.false,question_ref.neq."'
+    backup = tmp_path / "b.json"
+    json.dump({"table": "question_difficulty_stats", "previous_rows": [], "created_refs": [hostile, "bank:1"], "run_id": "r"},
+              open(backup, "w", encoding="utf-8"))
+    api = world()
+    api.tables["question_difficulty_stats"] = []
+    dr.main(["--rollback", str(backup)], api=api)
+    patch = [p for m, _, p, _ in api.bodies if m == "PATCH"][0]
+    expected = ('in.("contest:a' + BS + '",hidden.eq.false,question_ref.neq.' + BS + '"","bank:1")')
+    assert patch["question_ref"] == expected          # every quote inside the first item is escaped: one item, no extra filter

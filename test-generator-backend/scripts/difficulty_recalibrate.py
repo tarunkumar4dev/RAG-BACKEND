@@ -496,6 +496,19 @@ def render_doc(res: dict, run_id: str) -> str:
         "Test Builder and `/save` keep the bank row id (`questions.bank_question_id`), so a library question used in many teachers' papers "
         "collects results under one identity. Re-run this script monthly; `--apply` writes only questions that pass the rule.",
         "",
+        "### What this changes today: nothing",
+        "",
+        "No question's label changes, and nothing reads `question_difficulty_stats`: no generator prompt, selection rule or screen uses it. "
+        "A row with `label_challenged = true` is therefore inert, a recorded finding and not an action. The next step that would close the ask "
+        "is a consumer: a generator prompt hint (added at the END of the prompt, cached prefix) or a Test Builder badge that shows the "
+        "measured band beside the stored label. Until one exists, running `--apply` only keeps a record.",
+        "",
+        "Rules worth knowing: a question is measured only with n >= 30, >= 2 sessions, >= 2 teachers, and at least "
+        f"{cfg['min_minor_responses']} responses outside its biggest session AND outside its biggest teacher (29 from one class plus 1 from "
+        "another is one class's result). The label counts for k = 5 responses (was 10): at 30 responses a truly hard question labelled easy now reads 0.40 instead of 0.45. "
+        "Overturning a label is still deliberately slow, about 330 responses (k = 10: about 390), because the whole 90% interval must sit "
+        "inside the other band; that, not k, is the sticky part, and it is kept so that noise never relabels a question.",
+        "",
         "## 7. Run it",
         "",
         "```",
@@ -545,6 +558,12 @@ def apply_stats(api, stats: list, run_id: str, backup_dir: str, computed_at: str
     return {"backup": backup, "written": len(rows)}
 
 
+def _quote(ref: str) -> str:
+    """A PostgREST in.(...) list item: double-quoted with backslash and quote escaped, so a ref can never end the item
+    or add a filter (commas and parentheses are literal inside the quotes)."""
+    return '"' + str(ref).replace("\\", "\\\\").replace('"', '\\"') + '"'
+
+
 def rollback(api, backup_path: str) -> int:
     data = json.load(open(backup_path, encoding="utf-8"))
     if data.get("table") != STATS_TABLE:
@@ -557,7 +576,7 @@ def rollback(api, backup_path: str) -> int:
             raise SystemExit(f"restore failed (HTTP {r.status_code}): {r.text[:300]}")
     created = data.get("created_refs") or []
     for part in _chunks(created, IN_CHUNK * 5):                # rows the run added: hidden, never deleted
-        refs = ",".join('"' + x + '"' for x in part)
+        refs = ",".join(_quote(x) for x in part)
         r = api.call("PATCH", STATS_TABLE, params={"question_ref": f"in.({refs})"}, json_body={"hidden": True},
                      prefer="return=minimal")
         if r.status_code >= 300:

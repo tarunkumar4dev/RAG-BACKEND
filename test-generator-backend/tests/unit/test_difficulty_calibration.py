@@ -54,7 +54,7 @@ def test_no_responses_gives_the_prior_of_the_label():
 
 
 def test_posterior_mean_is_the_beta_binomial_formula():
-    k, m = 10.0, 0.55
+    k, m = DEFAULT_CONFIG.prior_strength, 0.55
     p = posterior(12.0, 20, "medium")
     assert p["p_shrunk"] == pytest.approx((k * m + 12.0) / (k + 20))
     assert p["p_raw"] == pytest.approx(0.6)
@@ -128,7 +128,7 @@ def test_measured_needs_n_sessions_and_teachers():
 
 
 def test_min_n_is_configurable():
-    cfg = CalibrationConfig(min_n=5)
+    cfg = CalibrationConfig(min_n=5, min_minor_responses=1)
     assert aggregate(many(3, 2), cfg)[0].measured
 
 
@@ -428,3 +428,56 @@ def test_contest_responses_skip_and_count_malformed_answers(bad):
 def test_dict_rows_none_and_empty_are_not_malformed():
     assert dc.dict_rows(None) == ([], 0) and dc.dict_rows([]) == ([], 0)
     assert dc.dict_rows([{"a": 1}, None]) == ([{"a": 1}], 1)
+
+
+# ── review fixes: 5th inline option, balance gate, bigint refs ─────────────────
+
+def test_second_part_with_its_own_options_does_not_crash_the_option_split():
+    t = "Part 1 (a) x (b) y (c) z (d) w  Part 2 (a) p (b) q (c) r (d) s"
+    stem, opts = dc.split_inline_options(t)
+    assert stem == "Part 1" and opts[:3] == ["x", "y", "z"] and len(opts) == 4
+    assert len(dc.split_inline_options("(a) 1 (b) 2 (c) 3 (d) 4 (a) 5 (b) 6 (c) 7 (d) 8 (a) 9")[1]) == 4
+
+
+def _split(a, b, ta=("t1", "t2"), sa=("s1", "s2")):
+    rs = [Response(ref="bank:1", source="checker", session=sa[0], teacher=ta[0], score=1.0, labelled="medium") for _ in range(a)]
+    rs += [Response(ref="bank:1", source="checker", session=sa[1], teacher=ta[1], score=1.0, labelled="medium") for _ in range(b)]
+    return aggregate(rs)[0]
+
+
+@pytest.mark.parametrize("a,b,ok", [(29, 1, False), (26, 4, False), (25, 5, True), (15, 15, True)])
+def test_measured_needs_a_real_contribution_from_the_second_session_and_teacher(a, b, ok):
+    assert _split(a, b).measured is ok
+
+
+def test_balanced_sessions_but_one_teacher_dominating_is_not_measured():
+    rs = [Response(ref="bank:1", source="checker", session=f"s{i % 2}", teacher="t1" if i < 29 else "t2", score=1.0, labelled="medium")
+          for i in range(30)]
+    assert not aggregate(rs)[0].measured
+
+
+def test_a_29_to_1_split_never_challenges_a_label():
+    rs = [Response(ref="bank:1", source="checker", session="s1", teacher="t1", score=0.0, labelled="easy") for _ in range(29)]
+    rs.append(Response(ref="bank:1", source="checker", session="s2", teacher="t2", score=1.0, labelled="easy"))
+    assert not aggregate(rs)[0].label_challenged
+
+
+def test_stats_row_bank_id_is_ascii_and_bigint_safe():
+    def bank_id(ref):
+        s = _split(15, 15)
+        s.question_ref = ref
+        return s.row("r", "now")["bank_question_id"]
+    assert bank_id("bank:48213") == 48213
+    assert bank_id("bank:١٢") is None and bank_id("bank:" + "9" * 25) is None
+    assert bank_id("bank:9223372036854775807") == 9223372036854775807 and bank_id("bank:9223372036854775808") is None
+    assert bank_id("contest:7") is None
+
+
+def test_label_is_worth_five_responses_and_a_wrong_easy_label_is_overturned_only_with_hundreds_of_results():
+    assert DEFAULT_CONFIG.prior_strength == 5.0
+    # truly hard (p 0.35) labelled easy. n=30: the estimate is 0.40, almost the right band (k=10 gave 0.45).
+    # The challenge needs the whole 90% interval inside the other band, which is what takes ~330 responses (k=10: ~390).
+    at30 = aggregate(many(10, 20, label="easy", sessions=4, teachers=3))[0]
+    assert at30.measured and not at30.label_challenged and abs(at30.p_shrunk - 0.40) < 0.02
+    at400 = aggregate(many(140, 260, label="easy", sessions=4, teachers=3))[0]
+    assert at400.measured and at400.label_challenged and at400.confident_band == "hard"
