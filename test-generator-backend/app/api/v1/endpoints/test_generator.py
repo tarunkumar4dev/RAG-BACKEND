@@ -39,6 +39,7 @@ from app.api.v1.endpoints.chat import _SlidingWindow
 from starlette.concurrency import run_in_threadpool
 from app.services.rag_service import retrieve_context, ChapterContextMissing, chapter_choices
 from app.services.ncert_dedupe import dedupe_ncert_rows
+from app.services.difficulty_calibration import positive_bigint
 from app.services import cbse_syllabus, maths_syllabus, ncert_library, practice_security, pyq_bilingual
 from app.api.v1.endpoints.practice import is_verified_staff
 from app.services.ncert_options import decode_options, strip_option_labels
@@ -2200,13 +2201,34 @@ def _question_row_ids(supabase, test_id: str, questions: list) -> list:
     return ids
 
 
+def _bank_question_id(q: dict, is_manual: bool):
+    """The ncert_questions id of a question-bank (library) question, else None.
+
+    Library questions reach /save with the bank row's integer id (generated ones carry a UUID, manual ones are
+    flagged). A bilingual pair keeps the English row's id. Used by the difficulty calibration to link real
+    results back to the bank; never read by the paper itself.
+    """
+    positive_int = positive_bigint      # ASCII digits only, within bigint (shared with the calibration rows)
+
+    if is_manual:
+        return None
+    explicit = positive_int(q.get("bankQuestionId", q.get("bank_question_id")))
+    if explicit:
+        return explicit
+    en = q.get("en")
+    if isinstance(en, dict) and positive_int(en.get("id")):
+        return positive_int(en.get("id"))
+    return positive_int(q.get("id"))
+
+
 def _question_row(test_id: str, position: int, q: dict, row_id: str) -> dict:
     is_manual = bool(
         q.get('isManual')
         or q.get('is_manual')
         or q.get('validationStatus') == 'manual'
     )
-    return {
+    bank_id = _bank_question_id(q, is_manual)
+    row = {
         "id": row_id,
         "test_id": test_id,
         "position": position,
@@ -2233,9 +2255,13 @@ def _question_row(test_id: str, position: int, q: dict, row_id: str) -> dict:
         "model_answer": q.get("modelAnswer") or q.get("model_answer"),
         "common_mistakes": q.get("commonMistakes") or q.get("common_mistakes"),
     }
+    if bank_id is not None:     # column added by migration 74; left out for generated rows so they need no new column
+        row["bank_question_id"] = bank_id
+    return row
 
 
 _RICH_FIELDS = ("question_table", "is_or", "sub_parts", "marking_scheme", "model_answer", "common_mistakes")
+_BANK_LINK_FIELD = "bank_question_id"
 
 
 def _store_questions(supabase, rows: list) -> None:
@@ -2248,14 +2274,23 @@ def _store_questions(supabase, rows: list) -> None:
         if "column" not in err and "schema" not in err:
             logger.error(f"Failed to save questions: {e}")
             raise HTTPException(status_code=500, detail="Failed to save questions. Please try again.")
-        # The rich-field migration has not run yet: keep the paper, drop the extras.
+        # A migration has not run yet: keep the paper, drop the extras. When the error names only the bank link
+        # (migration 74) just that field goes first, so the rich fields are not lost with it; if the retry then
+        # names a rich column too, those go as well (a database with neither migration still saves, as before).
         logger.warning(f"questions saved without rich fields (migration pending?): {e}")
-    try:
-        supabase.table("questions").upsert([{k: v for k, v in r.items() if k not in _RICH_FIELDS} for r in rows],
-                                           on_conflict="id").execute()
-    except Exception as e:
-        logger.error(f"Save retry without rich fields also failed: {e}")
-        raise HTTPException(status_code=500, detail="Failed to save questions. Please try again.")
+    everything = set(_RICH_FIELDS) | {_BANK_LINK_FIELD}
+    drops = [{_BANK_LINK_FIELD}, everything] if _BANK_LINK_FIELD in err else [everything]
+    for n, drop in enumerate(drops):
+        try:
+            supabase.table("questions").upsert([{k: v for k, v in r.items() if k not in drop} for r in rows],
+                                               on_conflict="id").execute()
+            return
+        except Exception as e:
+            err = str(e).lower()
+            last = n == len(drops) - 1
+            if last or ("column" not in err and "schema" not in err):
+                logger.error(f"Save retry without rich fields also failed: {e}")
+                raise HTTPException(status_code=500, detail="Failed to save questions. Please try again.")
 
 
 def _remove_dropped_questions(supabase, test_id: str, keep_ids: list) -> None:
