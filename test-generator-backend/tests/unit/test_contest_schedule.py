@@ -54,6 +54,11 @@ def env(monkeypatch):
     db = SimpleNamespace(contest=dict(CONTEST), inserts=[])
     db.table = lambda name: _Q(db, name)
     monkeypatch.setattr(contest_service, "get_supabase_admin", lambda: db)
+    monkeypatch.setattr(contest_service, "_questions_cache", {})      # scale caches off: the fake contest row changes
+    monkeypatch.setattr(contest_service, "_contest_cache", {})
+    monkeypatch.setattr(contest_service, "QUESTIONS_TTL_S", 0)
+    monkeypatch.setattr(contest_service, "CONTEST_TTL_S", 0)
+    monkeypatch.setattr(contest_service, "_bump_rpc_missing_until", float("inf"))     # fake db has no rpc: old count
     main._rate_store.clear()
     return SimpleNamespace(client=TestClient(main.app), db=db)
 

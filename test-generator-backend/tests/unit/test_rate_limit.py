@@ -86,6 +86,33 @@ def test_attempt_identity_and_ip_fallback():
     assert rl.attempt_id("bad id with spaces") is None
 
 
+def test_contest_scale_route_limits():
+    """bundle 120, events 30, proctor 600; /start 30 per identity but 1,200 for an IP with no identity (the first
+    /start of a class behind one WiFi has no attempt id); submit stays 30 / 1,200."""
+    bundle, events, proctor = ("/api/v1/contests/{short_code}/bundle",
+                               "/api/v1/contests/{contest_id}/attempts/{attempt_id}/events",
+                               "/api/v1/contests/{contest_id}/proctor")
+    assert rl.limit_for("GET", bundle, 300, "ip:1.2.3.4") == 3000      # public cached ciphertext: a whole school, one IP
+    assert rl.limit_for("POST", events, 300, "att:x") == 30
+    assert rl.limit_for("GET", proctor, 300, "u:teacher") == 600
+    start = "/api/v1/contests/{short_code}/start"
+    assert rl.limit_for("POST", start, 300, "u:stu") == 30
+    assert rl.limit_for("POST", start, 300, "att:abc") == 30
+    assert rl.limit_for("POST", start, 300, "ip:1.2.3.4") == 1200
+    submit = "/api/v1/contests/{contest_id}/submit"
+    assert rl.limit_for("POST", submit, 300, "att:x") == 30 and rl.limit_for("POST", submit, 300, "ip:1.1.1.1") == 1200
+    # end to end through the key builder: 40 logged-in students behind one IP each get their own /start bucket
+    keys = {rl.checks("POST", start, _token({"sub": f"s{i}"}), "9.9.9.9", None, 300)[0] for i in range(40)}
+    assert len(keys) == 40 and {limit for _, limit in keys} == {30}
+    assert rl.checks("POST", start, None, "9.9.9.9", None, 300) == [("ip:9.9.9.9|POST " + start, 1200)]
+
+
+def test_start_route_in_the_real_app_matches_the_configured_template():
+    """The /start limit is keyed by the real route template, so a rename of the path parameter would drop it."""
+    from app.main import app as real_app
+    assert rl.route_template(real_app, "POST", "/api/v1/contests/abc123/start") == "/api/v1/contests/{short_code}/start"
+
+
 def _client_with_limit(monkeypatch, limit: int, ceiling: int = None):
     from fastapi.testclient import TestClient
     from app import main
@@ -125,7 +152,7 @@ def test_every_configured_limit_is_a_real_route():
     """A typo in ROUTE_LIMITS would silently fall back to the default limit."""
     from app.main import app as real_app
     real = {f"{m} {r.path}" for r in real_app.router.routes if isinstance(r, APIRoute) for m in r.methods}
-    future = {"GET /r/{token}"}                # G6 share page
+    future = {"GET /r/{token}"}                # G6 share page; the contest routes (bundle, events, proctor) are live now
     missing = (set(rl.ROUTE_LIMITS) | set(rl.IP_FALLBACK_LIMITS)) - real - future
     assert not missing, missing
 
@@ -136,3 +163,39 @@ def test_cors_allows_the_attempt_header():
     from app import main
     cors = next(m for m in main.app.user_middleware if m.cls is CORSMiddleware)
     assert "X-Attempt-Id" in cors.kwargs["allow_headers"]
+
+
+def test_proctor_panel_polling_from_one_teacher_account_is_not_refused_and_the_ip_ceiling_still_trips():
+    proctor = rl.PROCTOR_TEMPLATE
+    keys = rl.checks("GET", proctor, _token({"sub": "teacher"}), "5.5.5.5", None, 300)
+    assert keys == [(f"u:teacher|GET {proctor}", 600), (f"proctorip:5.5.5.5|GET {proctor}", rl.PROCTOR_IP_CEILING)]
+    assert rl.PROCTOR_IP_CEILING > 600 and rl.PROCTOR_IP_CEILING < 60000
+    # other routes keep their limits and get no proctor ceiling
+    submit = "/api/v1/contests/{contest_id}/submit"
+    assert rl.checks("POST", submit, _token({"sub": "t"}), "5.5.5.5", None, 300) == [(f"u:t|POST {submit}", 30)]
+    assert rl.limit_for("POST", "/api/v1/contests/{contest_id}/attempts/{attempt_id}/events", 300, "att:x") == 30
+    assert len(rl.checks("GET", proctor, None, "5.5.5.5", None, 300)) == 1
+
+
+def test_500_proctor_reads_a_minute_from_one_login_get_no_429_and_forged_logins_hit_the_ip_ceiling(monkeypatch):
+    from fastapi.testclient import TestClient
+    from app import main
+    from app.api.v1.endpoints import contest as endpoints
+    main._rate_store.clear()
+
+    async def user(request):
+        return "teacher-1"
+    monkeypatch.setattr(endpoints, "get_optional_user_id", user)
+    from app.services import contest_proctor, contest_service
+    monkeypatch.setattr(contest_proctor, "get_supabase_admin", lambda: None)
+    monkeypatch.setattr(contest_service, "contest_by_id", lambda cid, db=None: None)      # 404, no database
+    client = TestClient(main.app)
+    url = "/api/v1/contests/00000000-0000-4000-8000-000000000001/proctor"
+    codes = [client.get(url, headers={"Authorization": "Bearer " + _token({"sub": "teacher-1"}), "X-Forwarded-For": "7.7.7.7"}).status_code
+             for _ in range(500)]
+    assert set(codes) == {404}                                                # every one reached the route: none refused
+    monkeypatch.setattr(rl, "PROCTOR_IP_CEILING", 50)
+    forged = [client.get(url, headers={"Authorization": "Bearer " + _token({"sub": f"forged{i}"}), "X-Forwarded-For": "8.8.8.8"}).status_code
+              for i in range(60)]
+    assert set(forged[:50]) == {404} and forged[50:] == [429] * 10
+    main._rate_store.clear()
