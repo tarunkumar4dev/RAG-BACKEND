@@ -51,6 +51,12 @@ class Tracer:
         except OSError:  # tracing must never break a chat turn (bad path, locked file on Windows)
             pass
 
+    def _sink(self, rec: dict) -> None:
+        """Billed records also go to the cost sink (public.ai_events): ids, tokens, costs only, never blocks."""
+        from . import cost_sink
+        cost_sink.record({**rec, "request_id": self.request_id, "institute_id": self.institute_id,
+                          "feature": self.feature})
+
     def tool(self, name: str, args: dict, latency_ms: float, ok: bool, status: str = "") -> None:
         self._write({"kind": "tool", "tool": name, "arg_keys": sorted(args.keys()), "latency_ms": round(latency_ms, 1),
                      "ok": ok, "status": status[:32]})
@@ -65,6 +71,8 @@ class Tracer:
                      "latency_ms": round(latency_ms, 1), "cost_usd": round(cost, 6)})
         from .metrics import METRICS
         METRICS.llm(model, latency_ms / 1000, tokens_in, tokens_out, cache_read, cache_write, cost)
+        self._sink({"kind": "llm", "model": model, "tokens_in": tokens_in, "tokens_out": tokens_out,
+                    "cache_read": cache_read, "cache_write": cache_write, "cost_usd": cost})
         return cost
 
     def route(self, route: str, reason: str, model: str) -> None:
@@ -105,3 +113,5 @@ class Tracer:
         self._write(rec)
         from .metrics import METRICS
         METRICS.voice(endpoint, outcome, provider, stages_ms, cost_inr)
+        self._sink({"kind": "voice", "endpoint": endpoint, "outcome": outcome, "provider": provider, "model": model,
+                    "cost_inr": cost_inr})
