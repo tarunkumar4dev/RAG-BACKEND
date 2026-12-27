@@ -85,6 +85,18 @@ create table if not exists voice_usage (
   updated_at real not null,
   primary key (institute_id, user_id, period)
 );
+-- paper generation claim (voice paper flow): one row per draft, taken by compare-and-set, so only ONE of several
+-- simultaneous confirms (on any worker) calls the generator. status generating -> done (result = the finished draft).
+create table if not exists draft_claims (
+  draft_id text primary key,
+  user_id text not null,
+  institute_id text not null,
+  session_id text not null,
+  token text not null,
+  status text not null check (status in ('generating', 'done')),
+  claimed_at real not null,
+  result text
+);
 """
 
 
@@ -422,6 +434,49 @@ class SQLiteStore:
         return self._tx(lambda c: c.execute("delete from queries where user_id = ? and institute_id = ?",
                                             (o.user_id, o.institute_id)).rowcount)
 
+    # -- paper generation claim ---------------------------------------------
+    def claim_draft(self, o: Owner, sid: str, did: str, lease_s: float) -> dict:
+        """Atomic compare-and-set: the ONE caller that gets {"state": "won", "token": ...} may generate this draft.
+        {"state": "busy"}: another request holds a live claim (younger than `lease_s`; an older one is taken over, its
+        owner died). {"state": "done", "result": <json text>}: already generated. {"state": "denied"}: not this owner's."""
+        token = uuid.uuid4().hex
+
+        def run(c):
+            now = self.clock()
+            row = c.execute("select user_id, institute_id, status, claimed_at, result from draft_claims where draft_id = ?",
+                            (did,)).fetchone()
+            if row is None:
+                c.execute("insert into draft_claims (draft_id, user_id, institute_id, session_id, token, status, claimed_at) "
+                          "values (?,?,?,?,?, 'generating', ?)", (did, o.user_id, o.institute_id, sid, token, now))
+                return {"state": "won", "token": token}
+            if (row["user_id"], row["institute_id"]) != (o.user_id, o.institute_id):
+                return {"state": "denied"}
+            if row["status"] == "done":
+                return {"state": "done", "result": row["result"]}
+            if now - row["claimed_at"] > lease_s:
+                c.execute("update draft_claims set token = ?, claimed_at = ? where draft_id = ? and status = 'generating'",
+                          (token, now, did))
+                return {"state": "won", "token": token}
+            return {"state": "busy"}
+        return self._tx(run)
+
+    def finish_draft_claim(self, o: Owner, did: str, token: str, result: str) -> bool:
+        """The claim holder stores the finished draft; waiting requests replay it. False when the claim was lost."""
+        return self._tx(lambda c: c.execute(
+            "update draft_claims set status = 'done', result = ? where draft_id = ? and token = ? and status = 'generating' "
+            "and user_id = ? and institute_id = ?", (result, did, token, o.user_id, o.institute_id)).rowcount > 0)
+
+    def release_draft_claim(self, o: Owner, did: str, token: str) -> bool:
+        """Generation failed: free the claim so the teacher can confirm again."""
+        return self._tx(lambda c: c.execute(
+            "delete from draft_claims where draft_id = ? and token = ? and status = 'generating' "
+            "and user_id = ? and institute_id = ?", (did, token, o.user_id, o.institute_id)).rowcount > 0)
+
+    def get_draft_claim(self, o: Owner, did: str) -> Optional[dict]:
+        rows = self._q("select status, result from draft_claims where draft_id = ? and user_id = ? and institute_id = ?",
+                       (did, o.user_id, o.institute_id))
+        return {"status": rows[0]["status"], "result": rows[0]["result"]} if rows else None
+
     # -- feedback ----------------------------------------------------------
     def set_feedback(self, o: Owner, sid: str, seq: int, rating: str, note: Optional[str]) -> bool:
         """Only on an assistant message of the caller's own session; one rating per message (replace)."""
@@ -456,6 +511,7 @@ class SQLiteStore:
             c.execute("delete from messages where session_id not in (select id from sessions)")
             c.execute("delete from feedback where session_id not in (select id from sessions)")
             nq = c.execute("delete from queries where last_used_at < ?", (cutoff,)).rowcount
+            c.execute("delete from draft_claims where claimed_at < ?", (cutoff,))
             return {"sessions": len(old), "queries": nq}
         return self._tx(run)
 

@@ -473,13 +473,14 @@ def insert_rows(insert: Callable[[dict], None], rows: list) -> None:
 def reuse_objective(prior, rubric, digest, strictness):
     """Re-score an explicit, narrow key edit against the same readable evidence, never a fresh upload."""
     from app.services import smart_assignment_service as svc
-    from app.services.answer_checker import evidence, evidence_rules
+    from app.services.answer_checker import cbse_policy, evidence, evidence_rules
 
     plan = prior.get("key_recheck") or {}
     affected = {str(q) for q in plan.get("affected") or []}
     pin = pin_of(rubric)
     stamp = prior.get("assessment_version") or {}
-    if (not affected or not digest or prior.get("source_digest") != digest
+    if (prior.get("incomplete_read") or prior.get("not_located")
+            or not affected or not digest or prior.get("source_digest") != digest
             or (prior.get("meta") or {}).get("strictness") != strictness
             or not prior.get("norm_pages") or stamp.get("rules") != evidence_rules.VERSION
             or stamp.get("paper") != rubric.get("source_fingerprint")
@@ -503,6 +504,7 @@ def reuse_objective(prior, rubric, digest, strictness):
                 or q.get("key_conflict") or q.get("scheme_warning") or q.get("ambiguity")
                 or len(q.get("points", [])) != 1 or len(g.get("points", [])) != 1
                 or q["points"][0]["id"] != g["points"][0]["id"]
+                or g.get("review_required") or (g.get("second_check") or {}).get("agree") is False
                 or g.get("legibility_issue") or g.get("alternatives") or g.get("not_attempted")
                 or g.get("read_status") not in ("attempted", "replaced")
                 or (pin["status"] == "edited" and q.get("provenance") != "teacher_edited")
@@ -512,11 +514,12 @@ def reuse_objective(prior, rubric, digest, strictness):
         answer = {"student_answer": text, "page_index": g.get("page_index"), "y_start": g.get("y_start"),
                   "read_status": g["read_status"], "points": [{"id": pt["id"], "verdict": pt["verdict"],
                   "evidence": text, **(pt.get("region") or {})}]}
-        grade = svc._score_leaf(q, answer, "mcq", q["scheme_source"], approved=True)
+        grade = svc._score_leaf(q, answer, "mcq", q["scheme_source"],
+                                policy_level=cbse_policy.active_level(rubric), approved=True)
         grades[i] = dict(grade, q_no=no, counted=True, has_subparts=False, subpart_grades=[],
                          scheme_source=q["scheme_source"], or_group=None)
     result = {k: copy.deepcopy(prior[k]) for k in ("norm_pages", "sheet_flags", "name_on_sheet",
-              "mapping", "readability_score", "source_digest") if k in prior}
+              "mapping", "readability_score", "read_retry", "source_digest") if k in prior}
     result["graded_questions"] = grades
     result["max_marks"] = rubric["total_marks"]
     result["assessment_version"] = dict(stamp, scheme=pin["hash"], version=pin["version"])

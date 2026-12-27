@@ -546,6 +546,11 @@ def test_targeted_rescore_rejects_mismatched_evidence_and_preserves_overrides():
     rubric["key_pin"] = kc.make_pin(rubric, 2, status="edited", by="teacher")
     assert kc.reuse_objective(grade, rubric, "changed", "medium") is None
     assert kc.reuse_objective(grade, rubric, "source", "strict") is None
+    unread = dict(grade, incomplete_read={"not_located": ["1"]})
+    assert kc.reuse_objective(unread, rubric, "source", "medium") is None
+    held = copy.deepcopy(grade)
+    held["graded_questions"][0]["review_required"] = True
+    assert kc.reuse_objective(held, rubric, "source", "medium") is None
     result = kc.reuse_objective(grade, rubric, "source", "medium")
     assert result["usage"]["billed_calls"] == 0
     kc.merge_recheck(grade, result, grade["key_recheck"], rubric)

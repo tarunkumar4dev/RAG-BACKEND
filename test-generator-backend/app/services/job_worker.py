@@ -48,8 +48,9 @@ from app.routers.copy_checker_router import _compact, consistency_extras, key_re
 from app.routers.smart_assignment_router import DAILY_LIMIT, _storage_path, day_start_ist
 from app.services import smart_assignment_service as svc
 from app.services.answer_checker import (
-    advanced, answer_mapping, copy_check, key_confirm, leniency, portal_result, preprocess, reliability,
-    result_fingerprint, scheme_cache, upload_validation, verify,
+    advanced, answer_mapping, cbse_policy, copy_check, key_confirm, leniency, map_detect, name_check,
+    number_guard, or_groups, paper_max, portal_result, preprocess, reliability, result_fingerprint,
+    scheme_cache, upload_validation, verify,
 )
 from app.services.answer_checker.usage_cost import (
     _COUNTERS, _CHECKER_PRICES_USD, INR_PER_USD, _price_inr, add_usage, emit_usage_event, est_cost_inr,
@@ -123,6 +124,7 @@ MSG = {
     "TEST_MISSING": "Test not found in your Test History.",
     "TEST_NO_QUESTIONS": "This test's answers were not saved. Start a new check with a photo of the paper.",
     "QP_MISSING": "Upload the question paper first.",
+    "PAPER_MAX": "Paper max does not match the marking scheme total. Check the paper / OR choices, then confirm it.",
     "PAPER_UNREADABLE": "Could not read the question paper. Check that the photos are clear and try again.",
     # Not a photo problem: the scheme itself did not fit one reply even after the compact retry.
     "PAPER_TOO_LARGE": "Too many questions for one marking scheme. Split the paper into two checks.",
@@ -458,6 +460,10 @@ class JobWorker:
         rubric = self._rubric_for_copy(job, sheet, session, asg, key)
         if rubric is None:
             return
+        block = paper_max.blocking(rubric)       # paper max vs scheme total off by > 1: stop the batch (30.5/30 shape)
+        if block:
+            self.store.finish(job["id"], False, "PAPER_MAX", block)
+            return
         self.store.mark_sheet_checking(sheet["id"])
 
         with self._stage("download_validate"):
@@ -538,8 +544,22 @@ class JobWorker:
         self._meter_end(job, checked=False)
         logger.info(f"[jobs] attempt {str(sub['id'])[:8]} rejected: {[p['code'] for p in problems]}")
 
+    def _with_leniency(self, rubric: dict, teacher_id, strictness: str) -> dict:
+        """CHECKER_LENIENCY=cbse: the rubric with the leniency level this copy is marked at — the teacher's institute's
+        setting, else the session's strictness (cbse_policy.level_for). Unchanged when the policy is off or the level
+        is already set. A failed lookup (migration not applied yet) falls back to the strictness."""
+        if not cbse_policy.enabled() or not isinstance(rubric, dict) or rubric.get("leniency_level"):
+            return rubric
+        level = None
+        try:
+            level = self.store.checker_leniency(str(teacher_id)) if teacher_id else None
+        except Exception as e:      # noqa: BLE001 — the setting is optional; never fail a copy over it
+            logger.warning(f"[jobs] leniency setting unreadable ({type(e).__name__}): using the session's strictness")
+        return cbse_policy.with_level(rubric, level, strictness)
+
     def _grade(self, temps: list, rubric: dict, strictness: str) -> tuple:
         """grade_copy with the grade stage's per-call timeout; logs page prep and the Gemini call separately."""
+        rubric = self._with_leniency(rubric, (getattr(self, "_job", None) or {}).get("teacher_id"), strictness)
         t = time.time()
         prior = int(((getattr(self, "_job", None) or {}).get("usage") or {}).get("billed_calls") or 0)
         with svc.call_settings(timeout_s=GRADE_CALL_TIMEOUT_S), \
@@ -780,7 +800,9 @@ class JobWorker:
         or failing it with the scheme's reason (scheme job failed: the teacher's Retry on the scheme re-opens it)."""
         if session.get("rubric_status") == "ready" and session.get("rubric"):
             rubric = session["rubric"]
-            if svc.repair_roman_subparts(rubric):   # built before the (i)/(ii)/(iii) fix: parts were lost as "OR"
+            roman_fixed = svc.repair_roman_subparts(rubric)   # built before the (i)/(ii)/(iii) fix: parts lost as "OR"
+            or_fixed = or_groups.repair_subpart_or(rubric)    # CHECKER_SUBPART_OR: a/b sub-part choice (gated no-op)
+            if roman_fixed or or_fixed:
                 try:
                     self.store.save_rubric(session["id"], rubric)
                     logger.info(f"[jobs] {self._job_tag} scheme repaired: (i)/(ii) parts all count, "
@@ -830,6 +852,10 @@ class JobWorker:
         rubric = self._session_rubric_for_copy(job, sheet, session)
         if rubric is None:
             return
+        block = paper_max.blocking(rubric)       # paper max vs scheme total off by > 1: stop the batch (30.5/30 shape)
+        if block:
+            self.store.finish(job["id"], False, "PAPER_MAX", block)
+            return
         pages = sheet.get("pages") or []
         if not pages:
             raise JobError("BAD_FILE", MSG["NO_PAGES"])
@@ -845,6 +871,7 @@ class JobWorker:
                     self._sheet_file(path, folder, f"p{i}_", MSG["PAGE_MISSING"], temps)
             t0 = time.time()
             strictness = session.get("strictness") or "medium"
+            rubric = self._with_leniency(rubric, job["teacher_id"], strictness)   # before the fingerprint reads it
             fp = None
             if answer_mapping.enabled():
                 # Same pages already checked under another student of this teacher → stop, don't grade silently.
@@ -909,7 +936,8 @@ class JobWorker:
                             raw = svc._generate_json(svc._get_client(), [prompt], "VERIFY", max_retries=1)
                         finally:
                             self._run_usage = add_usage(self._run_usage, meter.as_dict())
-                stats = verify.apply(result, rubric, keys, verify.parse(raw))
+                key_checks = verify.parse_key_checks(raw) if verify.arithmetic_on() else None
+                stats = verify.apply(result, rubric, keys, verify.parse(raw), key_checks)
                 result["needs_review_count"] = sum(1 for gq in result.get("graded_questions") or []
                                                    if gq.get("needs_review") and gq.get("counted") is not False)
                 logger.info(f"[jobs] {self._job_tag} second check: {stats['checked']}/{len(keys)} re-marked, "
@@ -950,6 +978,8 @@ class JobWorker:
             logger.info(f"[jobs] {self._job_tag} {raised} question(s) already given to the class applied here")
         portal_result.drop_unfit_language(result)      # before the line below, so it fills the gaps
         portal_result.fill_deduction_reasons(result)
+        number_guard.scrub(result, rubric)             # CHECKER_NUMBER_GUARD: drop a remark that quotes a wrong amount
+        map_detect.annotate(result, rubric)            # CHECKER_HINDI_SST: a drawn answer is the teacher's to mark
         reasons, confidence, by_q = portal_result.review(result, rubric)
         blocking, integrity = portal_result.copy_integrity(result, sheet.get("pages"))
         model = (next((m for m in graded_by if m != svc.CHECKER_MODEL), None) or self._run_usage.get("model")
@@ -1001,6 +1031,8 @@ class JobWorker:
         result["sheet_flags"] = (result.get("sheet_flags") or []) + flags
         portal_result.drop_unfit_language(result)      # before the line below, so it fills the gaps
         portal_result.fill_deduction_reasons(result)
+        number_guard.scrub(result, rubric)             # CHECKER_NUMBER_GUARD: drop a remark that quotes a wrong amount
+        map_detect.annotate(result, rubric)            # CHECKER_HINDI_SST: a drawn answer is the teacher's to mark
         reasons, confidence, by_q = portal_result.review(result, rubric)
         blocking, integrity = portal_result.copy_integrity(result, sheet.get("pages"))
         model = (next((m for m in graded_by if m != svc.CHECKER_MODEL), None) or self._run_usage.get("model")

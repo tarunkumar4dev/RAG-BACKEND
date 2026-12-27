@@ -21,6 +21,8 @@ import logging
 import math
 from typing import Callable, Optional
 
+from app.services.answer_checker.read_guard import INCOMPLETE_MESSAGE, NOT_READ
+
 logger = logging.getLogger(__name__)
 
 RENDER_DPI = 150                       # preprocess.RENDER_DPI — the norm pages are rendered at this
@@ -246,6 +248,9 @@ def _margin_notes(questions, norm_pages):
         y = q.get("y_start")
         anchor = page if page in usable else fallback
         score = "Pending" if held and not q.get("_review_released") else label_of(q) or "Not attempted"
+        if q.get("not_located") and not override:
+            result[anchor].append((1000, f"{qid}: {NOT_READ}", None, "", None))
+            continue
         note = q.get("teacher_note") or ""
         result[anchor].append((y if anchor == page and type(y) in (int, float) else 1000, qid + "   " + score,
                                None, note, None))
@@ -317,7 +322,9 @@ def _evidence_page(doc, pm, img, width, height, entries, heading, name):
             labels.append((y, latin(label), kind))
     strip = 148
     lines = [line for note in notes for line in textwrap.wrap(note, max(16, int((width + strip - 36) / 10)))]
-    body = max(height, 70 + 20 * len(labels))
+    headers = [*heading.splitlines(), name]
+    top = 55 + 16 * (len(headers) - 2)
+    body = max(height, top + 15 + 20 * len(labels))
     page = doc.new_page(width=width + strip, height=body + (44 + 14 * len(lines) if lines else 0))
     if img:
         try:
@@ -327,12 +334,12 @@ def _evidence_page(doc, pm, img, width, height, entries, heading, name):
     else:
         _placeholder(page, pm)
     page.draw_rect(pm.Rect(width, 0, width + strip, body), color=None, fill=(0.97, 0.98, 0.99))
-    for i, text in enumerate([heading, name]):
+    for i, text in enumerate(headers):
         if text:
             clean = latin(text)
             size = min(11, (strip - 18) / max(1, pm.get_text_length(clean, fontname=FONT, fontsize=1)))
             page.insert_text((width + 9, 20 + i*16), clean, fontsize=size, fontname=FONT, color=RED)
-    positions = place([height * y / 1000 for y, *_ in labels], 55, body - 12, 20)
+    positions = place([height * y / 1000 for y, *_ in labels], top, body - 12, 20)
     for (anchor, text, kind), y in zip(labels, positions):
         if kind and abs(height * anchor / 1000 - y) < 20:
             _symbol(page, pm, kind, width + 10, y, 11)
@@ -345,8 +352,10 @@ def _evidence_page(doc, pm, img, width, height, entries, heading, name):
 
 
 def render_marked_copy(images: list, graded_questions: list, norm_pages: list, total_marks, max_marks,
-                       student_name: Optional[str] = None) -> bytes:
-    """The PDF, from page JPEGs already in hand (images[i] belongs to norm_pages[i]; None = could not be fetched)."""
+                       student_name: Optional[str] = None, incomplete: bool = False) -> bytes:
+    """The PDF, from page JPEGs already in hand (images[i] belongs to norm_pages[i]; None = could not be fetched).
+    incomplete (read_guard INCOMPLETE_READ, CHECKER_NOT_LOCATED_GUARD): page 1's box opens with a red
+    "Some answers not read. Do not send." and the total is marked not final."""
     from app.services.pdf_branding import _PYMUPDF_LOCK     # pymupdf is not thread-safe: one lock for the app
     pm = _pymupdf()
     on_page, unplaced = split_by_page(graded_questions, norm_pages)
@@ -354,7 +363,13 @@ def render_marked_copy(images: list, graded_questions: list, norm_pages: list, t
     margin = _margin_notes(graded_questions, norm_pages) if any(
         "read_status" in q or "points" in q or q.get("subpart_grades") and any(
             s.get("read_status") for s in q["subpart_grades"]) for q in counted(graded_questions)) else None
-    extra = [f"Q{q.get('q_no')}: {label_of(q) or '-'}" for q in unplaced]
+    margin_title = total_text
+    extra = [f"Q{q.get('q_no')}: {NOT_READ if q.get('not_located') else (label_of(q) or '-')}" for q in unplaced]
+    if incomplete:                                   # the warning opens the box (big, red), the total is not final
+        first, _, rest = INCOMPLETE_MESSAGE.partition(". ")
+        extra = ([rest] if rest else []) + [f"{total_text} (not final)"] + extra
+        total_text = first + ("." if rest else "")
+        margin_title = "\n".join([total_text, rest, f"{margin_title} (not final)"])
 
     with _PYMUPDF_LOCK:
         doc = pm.open()
@@ -368,7 +383,7 @@ def render_marked_copy(images: list, graded_questions: list, norm_pages: list, t
                     preview = total_marks is None
                     _evidence_page(doc, pm, img, float(w_px) * PT_PER_PX, float(h_px) * PT_PER_PX,
                                    margin[int(np_.get("index", i))],
-                                   "Provisional review" if preview else total_text if i == 0 else f"Page {i+1}",
+                                   margin_title if i == 0 or preview else f"Page {i+1}",
                                    student_name if preview or i == 0 else None)
                     continue
                 page = doc.new_page(width=float(w_px) * PT_PER_PX, height=float(h_px) * PT_PER_PX)
@@ -440,7 +455,7 @@ def _storage_fetch(path: str) -> bytes:
 async def generate_marked_copy(graded_questions: list, norm_pages: list, total_marks, max_marks,
                                student_name: Optional[str] = None,
                                fetch: Optional[Callable[[str], bytes]] = None,
-                               budget: int = RESPONSE_BUDGET) -> bytes:
+                               budget: int = RESPONSE_BUDGET, incomplete: bool = False) -> bytes:
     """Downloads the norm pages and returns the marked copy as PDF bytes.
 
     `fetch(path) -> bytes` reads one page; the default is the service-role storage client, so the CALLER must make
@@ -448,14 +463,15 @@ async def generate_marked_copy(graded_questions: list, norm_pages: list, total_m
     pages = sorted((p for p in norm_pages or [] if isinstance(p, dict)), key=lambda p: int(p.get("index", 0)))
     images = await fetch_pages([p.get("path") for p in pages], fetch or _storage_fetch)
 
-    pdf = await asyncio.to_thread(render_marked_copy, images, graded_questions, pages, total_marks, max_marks, student_name)
+    pdf = await asyncio.to_thread(render_marked_copy, images, graded_questions, pages, total_marks, max_marks, student_name,
+                                  incomplete)
     for quality, scale in RECOMPRESS_STEPS:
         if len(pdf) <= budget:
             return pdf
         logger.info(f"[marked-copy] {len(pdf)} bytes over budget; re-compressing at q{quality} x{scale}")
         smaller = [recompress(img, quality, scale) for img in images]
         pdf = await asyncio.to_thread(render_marked_copy, smaller, graded_questions, pages, total_marks, max_marks,
-                                      student_name)
+                                      student_name, incomplete)
     if len(pdf) > budget:
         raise MarkedCopyTooLarge(f"{len(pdf)} bytes")
     return pdf
@@ -480,7 +496,7 @@ def copy_total(sheet: dict, paper_max=None) -> Optional[dict]:
          otherwise, once checked → teacher_total, else total_marks_awarded, else ai_marks, else counted questions.
       2. neither (not approved and no ai_result) → None.
       3. grace on top, lowered (half marks) so earned + grace never passes the paper maximum; earned is never cut.
-      4. total = earned + grace, one decimal.
+      4. total = earned + grace, rounded to two decimals.
 
     Returns {"earned", "grace", "total", "max"} or None."""
     result = sheet.get("ai_result") or None

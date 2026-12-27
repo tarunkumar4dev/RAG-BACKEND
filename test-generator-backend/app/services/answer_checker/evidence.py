@@ -11,7 +11,7 @@ from typing import Literal
 
 from pydantic import BaseModel, Field, StrictBool
 
-from app.services.answer_checker import crosscheck
+from app.services.answer_checker import crosscheck, mcq_normalize
 from app.services.answer_checker import key_math as km
 from app.services.answer_checker import partnership as accounts
 
@@ -55,7 +55,7 @@ def identifier(answer):
     ).strip()
 
 
-def validate(grading, rubric, pages=None):
+def validate(grading, rubric, pages=None, *, missing=None):
     """Reject duplicates before building any by-id dictionary (including stored older rubrics)."""
     from app.services.answer_checker.key_generation import leaves
 
@@ -81,7 +81,7 @@ def validate(grading, rubric, pages=None):
             sum(p["marks"] for p in leaf["points"]), leaf["marks"], abs_tol=1e-6
         ):
             raise ValueError("Invalid criterion marks")
-        expected[lid] = (str(q["q_no"]), set(ids))
+        expected[lid] = (str(q["q_no"]), set(ids), leaf is not q)
     if not expected or not isinstance(grading.get("answers"), list):
         raise ValueError("Missing answer list")
     for raw in grading["answers"]:
@@ -90,7 +90,10 @@ def validate(grading, rubric, pages=None):
         lid = identifier(raw)
         if lid not in expected:
             raise ValueError("Duplicate or unknown answer")
-        parent, ids = expected.pop(lid)
+        parent, ids, is_subpart = expected.pop(lid)
+        # A globally unique sub_id is sufficient in older replies. An explicit parent must agree.
+        if is_subpart and raw.get("q_no") is None and raw.get("sub_id") is not None:
+            raw["q_no"] = parent
         if str(raw.get("q_no")) != parent:
             raise ValueError("Wrong parent for subpart")
         ans = Answer.model_validate(raw)
@@ -125,7 +128,7 @@ def validate(grading, rubric, pages=None):
                     obj["page_index"] = None
                     obj.pop("bbox", None)
                     obj.pop("y_start", None)
-    if expected:
+    if expected.keys() - set(missing or []):
         raise ValueError("Not all questions were evaluated")
 
 
@@ -163,6 +166,9 @@ def objective(leaf, answer):
         return None, "No authoritative option"
     text = answer.strip().casefold().translate(str.maketrans("ⓐⓑⓒⓓ①②③④", "abcd1234"))
     text = re.sub(r"^(?:ans(?:wer)?|option)\s*[:.-]?\s*", "", text)
+    normal = mcq_normalize.decide(answer, letter, texts) if mcq_normalize.enabled() else None
+    if normal == "multi":
+        return None, "More than one option marked — teacher's call"
     choices = crosscheck.student_options(text)
     if len(choices) > 1 or re.fullmatch(r"[a-d]\s*(?:[,/&+]|or|and)\s*[a-d]", text):
         return None, "Conflicting option choices"
@@ -182,6 +188,8 @@ def objective(leaf, answer):
         return None, "Duplicate option text"
     if matches:
         return matches[0] in accepted, None
+    if normal == "correct" and letter in accepted:
+        return True, None
     if _plain(text) and _plain(text) in map(_plain, texts):
         return True, None
     return None, "Option could not be resolved"
@@ -342,7 +350,7 @@ def assess(leaf, ans, answer_type, approved):
     """Resolve only supported facts. Keep the examiner's verdict on uncertainty, with a publication hold."""
     transcript = str(ans.get("student_answer") or "")
     # Never accept a model's assertion that a fact was independently verified.
-    allowed = set(Point.model_fields) | {"bbox", "page_index"}
+    allowed = set(Point.model_fields) | {"bbox", "page_index", "did"}
     verdicts = {
         str(v["id"]): {k: val for k, val in v.items() if k in allowed}
         for v in ans.get("points", [])
