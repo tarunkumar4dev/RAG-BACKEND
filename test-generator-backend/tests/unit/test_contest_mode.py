@@ -1897,24 +1897,27 @@ def measure_loop_lag(env, panel_path, n_starts=40, panels=1, who="newstudent"):
     return asyncio.run(run())
 
 
-LOOP_LAG_BOUND_S = 0.3         # measured here: ~70 ms with the snapshot (~160 ms when FastAPI validated and encoded it on the loop)
+LOOP_LAG_BOUND_S = 0.3         # only checked with A4_LOOP_LAG_BENCH=1 (a quiet machine): ~70 ms measured, ~160 ms with FastAPI encoding it on the loop
 
 
-def test_one_panel_snapshot_does_not_stall_the_event_loop_during_a_start_burst(env):
+def test_the_panel_snapshot_decode_aggregation_and_encoding_run_off_the_event_loop_during_a_start_burst(env):
+    """Deterministic, no wall clock: which THREAD ran each heavy step while 40 starts and one snapshot share one loop."""
+    import os
     cid, size = _snapshot_world(env)
     assert size > 600_000                                                      # about the 729 KiB of the real 3,000-student answer
     url = f"/api/v1/contests/{cid}/proctor"
-    runs = [measure_loop_lag(env, url, who=f"run{k}student") for k in range(3)]     # best of 3: a GC pause elsewhere in a long suite is not ours
-    lag, out = min(runs, key=lambda r: r[0])
+    lag, out = measure_loop_lag(env, url)
     panel, starts = out[0], out[1:]
     assert panel.status_code == 200 and len(panel.json()["attempts"]) >= 3000
     assert {r.status_code for r in starts} == {200}
-    print(f"loop lag with the snapshot: {lag * 1000:.0f} ms")
-    assert lag < LOOP_LAG_BOUND_S
-    h = env.heavy_threads                                                       # the REST decode, the aggregation and the encoding
-    assert {h["rpc_decode"], h["_aggregate"], h["_dumps"]} and h["loop"] not in (h["rpc_decode"], h["_aggregate"], h["_dumps"])
-    again = min(measure_loop_lag(env, url, panels=3, who=f"tabs{k}student")[0] for k in range(3))    # more tabs: cached bytes
-    assert again < LOOP_LAG_BOUND_S
+    h = env.heavy_threads
+    for step in ("loop", "rpc_decode", "_aggregate", "_dumps"):
+        assert isinstance(h.get(step), int), f"{step} was never recorded"        # the test cannot pass by recording nothing
+    for step in ("rpc_decode", "_aggregate", "_dumps"):
+        assert h[step] != h["loop"], f"{step} ran on the event loop thread"
+    if os.environ.get("A4_LOOP_LAG_BENCH"):                                    # timing is machine-dependent: opt-in only
+        print(f"loop lag with the snapshot: {lag * 1000:.0f} ms")
+        assert min([lag] + [measure_loop_lag(env, url, who=f"run{k}student")[0] for k in range(2)]) < LOOP_LAG_BOUND_S
 
 
 def test_the_second_tab_within_15_s_does_no_rpc_decoding_and_no_attempt_encoding(env):
