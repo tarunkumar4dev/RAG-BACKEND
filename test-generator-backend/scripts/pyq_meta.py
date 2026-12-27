@@ -165,15 +165,25 @@ def _arg(text: str) -> str:
     return t if re.fullmatch(r"[\w.]+", t) else f"({t})"
 
 
+_ENV = re.compile(r"\\begin\{(\w+\*?)\}.*?\\end\{\1\}", re.S)
+
+
 def _delatex_plain(t: str) -> str:
     bs = chr(92)
+    # a matrix / array written outside the dollars is math: wrap it whole and leave its inside alone
+    kept = []
+    t = _ENV.sub(lambda m: kept.append(m.group(0)) or f"\x00{len(kept) - 1}\x00", t)
+    for _ in range(3):                                  # x^{2} -> x^2, x_{12} -> x_12, so a \frac{x^{2}}{2} can be read
+        t = re.sub(r"\^\{([^{}]*)\}", lambda m: "^" + _arg(m.group(1)), t)
+        t = re.sub(r"_\{([^{}]*)\}", lambda m: "_" + _arg(m.group(1)), t)
+    t = re.sub(re.escape(bs) + r"(?:big|Big|bigg|Bigg)[lrm]?(?![A-Za-z])", "", t)
     for _ in range(4):                                  # nested \frac{\sqrt{x}}{y}
         t = re.sub(re.escape(bs) + r"[dt]?frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}", lambda m: f"{_arg(m.group(1))}/{_arg(m.group(2))}", t)
         t = re.sub(re.escape(bs) + r"sqrt\s*\{([^{}]*)\}", lambda m: "√" + _arg(m.group(1)), t)
         t = re.sub(re.escape(bs) + r"(?:text|mathrm|mathbf|operatorname)\s*\{([^{}]*)\}", r"\1", t)
     t = re.sub(re.escape(bs) + r"(?:left|right|,|;|!)", "", t)
     t = re.sub(re.escape(bs) + r"([A-Za-z]+)", lambda m: _SYMBOLS.get(m.group(1), m.group(0)), t)
-    return t
+    return re.sub("\x00(\\d+)\x00", lambda m: "$" + kept[int(m.group(1))] + "$", t)
 
 
 def delatex_outside_math(text: str) -> str:

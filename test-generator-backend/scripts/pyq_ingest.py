@@ -57,6 +57,7 @@ FIGURE_WORDS = re.compile(
 
 PLACEHOLDER = re.compile(r"\[\s*(?:diagram|figure|image|picture|graph|circuit|table|map)[^\]]*\]|\bomitted\b|\bnot shown\b", re.I)
 
+GARBLE = re.compile(r"<[a-z]>|\{[A-Za-z]{1,3}\}")
 OUTSIDE_MATH = re.compile(r"\$\$.*?\$\$|\$.*?\$", re.S)
 LATEX_COMMAND = re.compile(r"\\[A-Za-z]{2,}")
 
@@ -222,6 +223,15 @@ def check_paper(paper: dict, total_marks: int) -> list:
     if m["total"] != total_marks:
         problems.append(f"{code}: marks add up to {m['total']} ({m['counted']} + {m['omitted']} omitted), "
                         f"the paper has {total_marks}")
+    # a section of a board paper has one mark value (case studies aside): two values mean a mis-read margin mark
+    by_part = {}
+    for q in paper["questions"]:
+        if q.get("question_type") != "case_study":
+            by_part.setdefault(q.get("part"), {}).setdefault(q["marks"], set()).add(re.match(r"\d+", str(q["question_number"])).group(0))
+    for part, values in ({} if paper.get("marks_reviewed") else by_part).items():
+        if len(values) > 1:
+            detail = "; ".join(f"{m} marks: Q{', Q'.join(sorted(n, key=int))}" for m, n in sorted(values.items()))
+            problems.append(f"{code} section {part} has questions with different marks ({detail}): one is mis-read")
     omitted_numbers = {re.match(r"\d+", str(o["number"])).group(0) for o in paper.get("omitted", [])}
     # one printed question under two numbers = the model repeated one and lost the other (the loader would merge them)
     seen = {}
@@ -296,6 +306,8 @@ def question_flag(q: dict) -> str:
         return "figure (placeholder in the text)"
     if q.get("question_type") != "case_study" and re.search(r"^\s*OR\s*$", en.get("text") or "", re.M):
         return "both choices of an OR in one question, answer for one"
+    if any(GARBLE.search(OUTSIDE_MATH.sub(" ", v or "")) for v in (en.get("text"), q.get("answer"))):
+        return "text-layer garbage in the text or answer (<i>, {AD}: symbols the PDF text lost)"
     if any(LATEX_COMMAND.search(OUTSIDE_MATH.sub(" ", v or "")) for v in (en.get("text"), hi.get("text"), q.get("answer"))):
         cmds = sorted({m for v in (en.get("text"), hi.get("text"), q.get("answer"))
                        for m in LATEX_COMMAND.findall(OUTSIDE_MATH.sub(" ", v or ""))})

@@ -937,6 +937,8 @@ def main() -> None:
     ap.add_argument("--total-marks", type=int, help="maximum marks printed on the paper (read from page 1 when it has a text layer)")
     ap.add_argument("--keys", choices=("replace", "flag"), default="replace",
                     help="marking-scheme MCQ keys: replace the model's letters, or only list the disagreements")
+    ap.add_argument("--generic-rules", action="store_true",
+                    help="use the section rules that name no question number (a year whose layout differs from the configured one)")
     ap.add_argument("--rasterize", action="store_true",
                     help="send the paper as page images (no text layer): use when the Hindi comes back as mojibake")
     ap.add_argument("--scheme", action="append", default=[], metavar="CODE=PDF",
@@ -964,6 +966,8 @@ def main() -> None:
         scheme_code, _, scheme_path = item.partition("=")
         schemes[scheme_code.strip()] = Path(scheme_path.strip())
     paper = PAPERS[(subj_key, args.class_grade)]
+    if args.generic_rules:
+        paper = {**paper, "rules": COMMON_SECTION_RULES}
     body_schema = schema(list(chapters), paper["parts"])
     ranges = ([tuple(int(n) for n in r.split("-")) for r in args.ranges.split(",")] if args.ranges
               else pyq_meta.auto_ranges(args.questions) if args.questions else paper["ranges"])
