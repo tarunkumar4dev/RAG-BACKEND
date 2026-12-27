@@ -144,10 +144,20 @@ _SYMBOLS = {
     "phi": "φ", "rho": "ρ", "epsilon": "ε", "le": "≤", "leq": "≤", "ge": "≥", "geq": "≥", "neq": "≠", "ne": "≠",
     "pm": "±", "infty": "∞", "therefore": "∴", "because": "∵", "sim": "~", "cong": "≅", "parallel": "∥",
     "approx": "≈", "ldots": "…", "dots": "…", "cdots": "…", "in": "∈", "cup": "∪", "cap": "∩", "subset": "⊂",
+    "implies": "⇒", "impliedby": "⇐", "iff": "⇔", "equiv": "≡", "propto": "∝", "leftarrow": "←", "Leftarrow": "⇐",
+    "uparrow": "↑", "downarrow": "↓", "emptyset": "∅", "forall": "∀", "exists": "∃", "nu": "ν", "tau": "τ", "psi": "ψ",
+    "chi": "χ", "eta": "η", "zeta": "ζ", "kappa": "κ", "xi": "ξ", "delta": "δ", "Sigma": "Σ", "Pi": "Π", "Phi": "Φ",
+    "Theta": "Θ", "Lambda": "Λ", "Gamma": "Γ", "nabla": "∇", "partial": "∂", "int": "∫", "sum": "∑", "prod": "∏",
+    "setminus": "∖", "mid": "|", "hline": "", "measuredangle": "∠", "bigtriangleup": "△", "square": "□", "ell": "ℓ",
+    "mathbb": "", "mathcal": "", "underline": "", "boxed": "", "displaystyle": "", "textbf": "", "textit": "",
     "quad": " ", "qquad": " ", "sin": "sin", "cos": "cos", "tan": "tan", "cot": "cot", "sec": "sec",
     "csc": "cosec", "log": "log", "ln": "ln", "lim": "lim", "overline": "", "bar": "", "vec": "", "hat": "",
 }
 _OUTSIDE = re.compile(r"(\$\$.*?\$\$|\$.*?\$)", re.S)
+# Symbol-font glyphs of a PDF text layer ("sin θ = 1  x = 2"): the ones seen are mapped, any other private-use
+# character is dropped
+_PUA = {**{c: None for c in range(0xE000, 0xF900)}, 0xF0DE: "⇒", 0xF0E0: "→", 0xF0AE: "→", 0xF0B4: "×",
+        0xF0B9: "≠", 0xF0A3: "≤", 0xF0B3: "≥", 0xF0B1: "±", 0xF0D6: "√", 0xF0B0: "°"}
 
 
 def _arg(text: str) -> str:
@@ -170,7 +180,10 @@ def delatex_outside_math(text: str) -> str:
     """LaTeX commands outside $...$ become plain unicode (\\frac{a}{b} -> a/b, \\times -> ×, \\sqrt{3} -> √3): the app
     renders only what is between dollar signs, the rest is shown as it is. Text inside $...$ is never touched; a
     command that is not in the table stays (the batch check reports it)."""
-    parts = _OUTSIDE.split(text or "")
+    text = (text or "").translate(_PUA)
+    # a literal backslash-n the model wrote for a line break ("Assertion ...\nReason ..."); \neq, \nabla ... stay
+    text = re.sub(r"\\n(?!eq|e\b|u\b|abla|otin|ot\b|i\b|leq|geq|mid|eg\b|parallel)", "\n", text)
+    parts = _OUTSIDE.split(text)
     return "".join(p if i % 2 else _delatex_plain(p) for i, p in enumerate(parts))
 
 
@@ -211,3 +224,12 @@ def split_or_questions(questions: list) -> list:
             out.append(q)
     questions[:] = out
     return done
+
+
+_MCQ_ANSWER = re.compile(r"^\s*\(?([A-Da-d])\)?\s*[:.\-)]\s*(.*)$", re.S)
+
+
+def normalize_mcq_answer(answer: str) -> str:
+    """'b:4/8' / 'b. 4/8' / '(b) 4/8' -> 'B: 4/8' (the bank and the key check use the upper-case letter)."""
+    m = _MCQ_ANSWER.match(answer or "")
+    return f"{m.group(1).upper()}: {m.group(2).strip()}" if m else answer

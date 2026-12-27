@@ -107,7 +107,8 @@ def check_question(q: dict, where: str, chapters: set) -> list:
     if "hi" in q and q["hi"].get("text") and not re.search(r"[ऀ-ॿ]", q["hi"]["text"]):
         errors.append(f"{where}: hi text has no Devanagari")
     texts = [q.get("answer") or ""] + [(q.get(lang) or {}).get("text") or "" for lang in ("en", "hi")]
-    if any("\\n" in t for t in texts):  # the model escaped its line breaks: tables would not render
+    # the model escaped its line breaks: tables would not render (LaTeX \neq, \nabla, \notin ... are not line breaks)
+    if any(re.search(r"\\n(?!eq|e\b|u\b|abla|otin|ot\b|i\b|leq|geq|mid|eg\b|parallel)", t) for t in texts):
         errors.append(f"{where}: literal \\n in the text — replace it with a real line break")
     return errors
 

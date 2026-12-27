@@ -447,3 +447,12 @@ def test_latex_outside_dollars_and_placeholders_are_batch_problems():
     assert any("LaTeX command outside" in p for p in pyq_ingest.check_paper(_paper([q]), 2))
     q2 = _q("1", 2, "short_answer", "x", (), text="Find x [Diagram omitted]")
     assert any("placeholder" in p for p in pyq_ingest.check_paper(_paper([q2]), 2))
+
+
+def test_a_letter_that_does_not_match_the_option_the_answer_quotes_is_a_batch_problem():
+    q = _q("1", answer="D: three")                      # options: one, two, three, four -> "three" is C
+    assert any("says D but its text is option C" in p for p in pyq_ingest.check_paper(_paper([q]), 1))
+    ok = _q("1", answer="C: three")
+    assert pyq_ingest.check_paper(_paper([ok]), 1) == []
+    working = _q("1", answer="B: x = 3 because the equation reduces to two")      # a line of working is not an option
+    assert pyq_ingest.check_paper(_paper([working]), 1) == []

@@ -1,0 +1,879 @@
+{
+ "exam": "CBSE",
+ "year": 2024,
+ "subject": "Mathematics",
+ "class_grade": "10",
+ "paper": "430/2/1",
+ "source_pdf": "430_2_1_Mathematics_Basic.pdf",
+ "questions": [
+  {
+   "question_number": "1",
+   "part": "A",
+   "chapter": "Real Numbers",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "The HCF of smallest 2 - digit number and smallest composite number is :",
+    "options": [
+     "2",
+     "20",
+     "40",
+     "4"
+    ]
+   },
+   "hi": {
+    "text": "सबसे छोटी 2-अंकी संख्या और सबसे छोटी भाज्य संख्या का HCF है :",
+    "options": [
+     "2",
+     "20",
+     "40",
+     "4"
+    ]
+   },
+   "answer": "A: 2"
+  },
+  {
+   "question_number": "2",
+   "part": "A",
+   "chapter": "Pair of Linear Equations in Two Variables",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "The value of 'k' for which the pair of linear equations $x + y - 4 = 0$ and $2x + ky - 8 = 0$ has infinitely many solutions, is",
+    "options": [
+     "k ≠ 2",
+     "k ≠ -2",
+     "k = 2",
+     "k = -2"
+    ]
+   },
+   "hi": {
+    "text": "'k' का मान जिसके लिए रैखिक समीकरण युग्म $x + y - 4 = 0$ और $2x + ky - 8 = 0$ के अपरिमित रूप से अनेक हल हैं, है :",
+    "options": [
+     "k ≠ 2",
+     "k ≠ -2",
+     "k = 2",
+     "k = -2"
+    ]
+   },
+   "answer": "C: k = 2"
+  },
+  {
+   "question_number": "3",
+   "part": "A",
+   "chapter": "Quadratic Equations",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Which of the following equations has 2 as a root ?",
+    "options": [
+     "x^2 - 4x + 5 = 0",
+     "x^2 + 3x - 12 = 0",
+     "2x^2 - 7x + 6 = 0",
+     "3x^2 - 6x - 2 = 0"
+    ]
+   },
+   "hi": {
+    "text": "निम्न में से किस समीकरण का मूल 2 है ?",
+    "options": [
+     "x^2 - 4x + 5 = 0",
+     "x^2 + 3x - 12 = 0",
+     "2x^2 - 7x + 6 = 0",
+     "3x^2 - 6x - 2 = 0"
+    ]
+   },
+   "answer": "C: 2x^2 – 7x + 6 = 0"
+  },
+  {
+   "question_number": "4",
+   "part": "A",
+   "chapter": "Arithmetic Progressions",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "In an A.P., if $d = -4$ and $a_7 = 4$, then the first term 'a' is equal to",
+    "options": [
+     "6",
+     "7",
+     "20",
+     "28"
+    ]
+   },
+   "hi": {
+    "text": "एक समांतर श्रेढ़ी में, यदि $d = -4$ और $a_7 = 4$ है, तो इसका पहला पद 'a' बराबर है :",
+    "options": [
+     "6",
+     "7",
+     "20",
+     "28"
+    ]
+   },
+   "answer": "D: 28"
+  },
+  {
+   "question_number": "5",
+   "part": "A",
+   "chapter": "Coordinate Geometry",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "The distance of the point $(5, 4)$ from the origin is",
+    "options": [
+     "41",
+     "√41",
+     "3",
+     "9"
+    ]
+   },
+   "hi": {
+    "text": "मूल बिंदु से बिंदु $(5, 4)$ की दूरी है :",
+    "options": [
+     "41",
+     "√41",
+     "3",
+     "9"
+    ]
+   },
+   "answer": "B: √41"
+  },
+  {
+   "question_number": "6",
+   "part": "A",
+   "chapter": "Introduction to Trigonometry",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "If $\\sin A = \\frac{3}{5}$, then value of $\\cot A$ is :",
+    "options": [
+     "3/4",
+     "4/3",
+     "4/5",
+     "5/4"
+    ]
+   },
+   "hi": {
+    "text": "यदि $\\sin A = \\frac{3}{5}$ है, तो $\\cot A$ का मान है :",
+    "options": [
+     "3/4",
+     "4/3",
+     "4/5",
+     "5/4"
+    ]
+   },
+   "answer": "B: 4/3"
+  },
+  {
+   "question_number": "7",
+   "part": "A",
+   "chapter": "Introduction to Trigonometry",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "$\\frac{1 + \\tan^2 A}{1 + \\cot^2 A}$ is equal to",
+    "options": [
+     "sec^2 A",
+     "-1",
+     "cot^2 A",
+     "tan^2 A"
+    ]
+   },
+   "hi": {
+    "text": "$\\frac{1 + \\tan^2 A}{1 + \\cot^2 A}$ बराबर है :",
+    "options": [
+     "sec^2 A",
+     "-1",
+     "cot^2 A",
+     "tan^2 A"
+    ]
+   },
+   "answer": "D: tan^2 A"
+  },
+  {
+   "question_number": "8",
+   "part": "A",
+   "chapter": "Introduction to Trigonometry",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "$\\frac{2 \\tan 30^\\circ}{1 - \\tan^2 30^\\circ}$ is equal to",
+    "options": [
+     "cos 60^°",
+     "sin 60^°",
+     "tan 60^°",
+     "sin 30^°"
+    ]
+   },
+   "hi": {
+    "text": "$\\frac{2 \\tan 30^\\circ}{1 - \\tan^2 30^\\circ}$ बराबर है :",
+    "options": [
+     "cos 60^°",
+     "sin 60^°",
+     "tan 60^°",
+     "sin 30^°"
+    ]
+   },
+   "answer": "C: tan 60^°"
+  },
+  {
+   "question_number": "9",
+   "part": "A",
+   "chapter": "Polynomials",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "A quadratic polynomial, the sum of whose zeroes is $-5$ and their product is $6$, is",
+    "options": [
+     "x^2 + 5x + 6",
+     "x^2 - 5x + 6",
+     "x^2 - 5x - 6",
+     "-x^2 + 5x + 6"
+    ]
+   },
+   "hi": {
+    "text": "द्विघात बहुपद जिसके शून्यांकों का योग $-5$ और गुणनफल $6$ है, है :",
+    "options": [
+     "x^2 + 5x + 6",
+     "x^2 - 5x + 6",
+     "x^2 - 5x - 6",
+     "-x^2 + 5x + 6"
+    ]
+   },
+   "answer": "A: x^2 + 5x + 6"
+  },
+  {
+   "question_number": "10",
+   "part": "A",
+   "chapter": "Polynomials",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "The zeroes of the polynomial $3x^2 + 11x - 4$ are :",
+    "options": [
+     "1/3, 4",
+     "(-1)/3, -4",
+     "1/3, -4",
+     "(-1)/3, 4"
+    ]
+   },
+   "hi": {
+    "text": "बहुपद $3x^2 + 11x - 4$ के शून्यांक हैं :",
+    "options": [
+     "1/3, 4",
+     "(-1)/3, -4",
+     "1/3, -4",
+     "(-1)/3, 4"
+    ]
+   },
+   "answer": "C: 1/3,–4"
+  },
+  {
+   "question_number": "11",
+   "part": "A",
+   "chapter": "Statistics",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "The annual rainfall record of a city for $66$ days is given in the following table :\n| Rainfall (in cm) : | $0-10$ | $10-20$ | $20-30$ | $30-40$ | $40-50$ | $50-60$ |\n| Number of days : | $22$ | $10$ | $8$ | $15$ | $5$ | $6$ |\nThe difference of upper limits of modal and median classes is :",
+    "options": [
+     "10",
+     "15",
+     "20",
+     "30"
+    ]
+   },
+   "hi": {
+    "text": "एक शहर का पिछले $66$ दिनों का बारिश का वार्षिक रिकार्ड नीचे तालिका में दिया है :\n| बारिश (cm में) : | $0-10$ | $10-20$ | $20-30$ | $30-40$ | $40-50$ | $50-60$ |\n| दिनों की संख्या : | $22$ | $10$ | $8$ | $15$ | $5$ | $6$ |\nबहुलक वर्ग तथा माध्यक वर्ग की ऊपरी सीमाओं का अन्तर है :",
+    "options": [
+     "10",
+     "15",
+     "20",
+     "30"
+    ]
+   },
+   "answer": "C: 20"
+  },
+  {
+   "question_number": "12",
+   "part": "A",
+   "chapter": "Probability",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "If $P(A)$ denotes the probability of an event $A$, then",
+    "options": [
+     "$P(A) < 0$",
+     "$P(A) > 1$",
+     "$0 \\le P(A) \\le 1$",
+     "$-1 \\le P(A) \\le 1$"
+    ]
+   },
+   "hi": {
+    "text": "यदि $P(A)$ किसी घटना $A$ की प्रायिकता को दर्शाता हो, तो",
+    "options": [
+     "$P(A) < 0$",
+     "$P(A) > 1$",
+     "$0 \\le P(A) \\le 1$",
+     "$-1 \\le P(A) \\le 1$"
+    ]
+   },
+   "answer": "C: $0 \\le P(A) \\le 1$"
+  },
+  {
+   "question_number": "13",
+   "part": "A",
+   "chapter": "Surface Areas and Volumes",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "The total surface area of a solid hemisphere of radius $7\\text{ cm}$ is :",
+    "options": [
+     "$98\\ \\pi\\text{ cm}^2$",
+     "$147\\ \\pi\\text{ cm}^2$",
+     "$196\\ \\pi\\text{ cm}^2$",
+     "$228\\ \\frac{2}{3}\\ \\pi\\text{ cm}^2$"
+    ]
+   },
+   "hi": {
+    "text": "$7\\text{ cm}$ त्रिज्या वाले ठोस अर्ध-गोले का कुल पृष्ठीय क्षेत्रफल है :",
+    "options": [
+     "$98\\ \\pi\\text{ cm}^2$",
+     "$147\\ \\pi\\text{ cm}^2$",
+     "$196\\ \\pi\\text{ cm}^2$",
+     "$228\\ \\frac{2}{3}\\ \\pi\\text{ cm}^2$"
+    ]
+   },
+   "answer": "B: $147\\ \\pi\\text{ cm}^2$"
+  },
+  {
+   "question_number": "14",
+   "part": "A",
+   "chapter": "Areas Related to Circles",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "The difference of the areas of a minor sector of angle $120^\\circ$ and its corresponding major sector of a circle of radius $21\\text{ cm}$, is",
+    "options": [
+     "$231\\text{ cm}^2$",
+     "$462\\text{ cm}^2$",
+     "$346.5\\text{ cm}^2$",
+     "$693\\text{ cm}^2$"
+    ]
+   },
+   "hi": {
+    "text": "$21\\text{ cm}$ त्रिज्या के एक वृत्त के $120^\\circ$ के कोण के लघु त्रिज्यखंड और संगत दीर्घ त्रिज्यखंड के क्षेत्रफलों का अन्तर है :",
+    "options": [
+     "$231\\text{ cm}^2$",
+     "$462\\text{ cm}^2$",
+     "$346.5\\text{ cm}^2$",
+     "$693\\text{ cm}^2$"
+    ]
+   },
+   "answer": "B: $462\\text{ cm}^2$"
+  },
+  {
+   "question_number": "15",
+   "part": "A",
+   "chapter": "Pair of Linear Equations in Two Variables",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "The graph of a pair of linear equations $a_1x + b_1y = c_1$ and $a_2x + b_2y = c_2$ in two variables $x$ and $y$ represents parallel lines, if",
+    "options": [
+     "$\\frac{a_1}{a_2} \\neq \\frac{b_1}{b_2}$",
+     "$\\frac{a_1}{a_2} = \\frac{b_1}{b_2} = \\frac{c_1}{c_2}$",
+     "$\\frac{a_1}{a_2} = \\frac{b_1}{b_2} \\neq \\frac{c_1}{c_2}$",
+     "$\\frac{a_1}{a_2} \\neq \\frac{b_1}{b_2} = \\frac{c_1}{c_2}$"
+    ]
+   },
+   "hi": {
+    "text": "दो चरों $x$ और $y$ में बने रैखिक समीकरण युग्म $a_1x + b_1y = c_1$ और $a_2x + b_2y = c_2$ का आलेख समांतर रेखाएँ निरूपित करता है, यदि",
+    "options": [
+     "$\\frac{a_1}{a_2} \\neq \\frac{b_1}{b_2}$",
+     "$\\frac{a_1}{a_2} = \\frac{b_1}{b_2} = \\frac{c_1}{c_2}$",
+     "$\\frac{a_1}{a_2} = \\frac{b_1}{b_2} \\neq \\frac{c_1}{c_2}$",
+     "$\\frac{a_1}{a_2} \\neq \\frac{b_1}{b_2} = \\frac{c_1}{c_2}$"
+    ]
+   },
+   "answer": "C: $\\frac{a_1}{a_2} = \\frac{b_1}{b_2} \\neq \\frac{c_1}{c_2}$"
+  },
+  {
+   "question_number": "17",
+   "part": "A",
+   "chapter": "Circles",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "A line intersecting a circle in two distinct points is called a",
+    "options": [
+     "secant",
+     "chord",
+     "diameter",
+     "tangent"
+    ]
+   },
+   "hi": {
+    "text": "एक रेखा जो एक वृत्त को दो अलग-अलग बिंदुओं पर काटती है, कहलाती है :",
+    "options": [
+     "छेदक रेखा",
+     "जीवा",
+     "व्यास",
+     "स्पर्श-रेखा"
+    ]
+   },
+   "answer": "A: secant"
+  },
+  {
+   "question_number": "18",
+   "part": "A",
+   "chapter": "Some Applications of Trigonometry",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "If a pole $6\\text{ m}$ high casts a shadow $2\\sqrt{3}\\text{ m}$ long on the ground, then the sun's elevation is",
+    "options": [
+     "$30^\\circ$",
+     "$45^\\circ$",
+     "$60^\\circ$",
+     "$90^\\circ$"
+    ]
+   },
+   "hi": {
+    "text": "यदि एक $6\\text{ m}$ ऊँचे खंबे की छाया भूमि पर $2\\sqrt{3}\\text{ m}$ लम्बी है, तो सूर्य का उन्नतांश है :",
+    "options": [
+     "$30^\\circ$",
+     "$45^\\circ$",
+     "$60^\\circ$",
+     "$90^\\circ$"
+    ]
+   },
+   "answer": "C: $60^\\circ$"
+  },
+  {
+   "question_number": "19",
+   "part": "A",
+   "chapter": "Triangles",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Assertion (A) : A line drawn parallel to any one side of a triangle intersects the other two sides in the same ratio.\nReason (R) : Parallel lines cannot be drawn to any side of a triangle.",
+    "options": [
+     "Both Assertion (A) and Reason (R) are correct and Reason (R) is the correct explanation of Assertion (A).",
+     "Both Assertion (A) and Reason (R) are correct but Reason (R) is not the correct explanation of Assertion (A).",
+     "Assertion (A) is true, but Reason (R) is false.",
+     "Assertion (A) is false, but Reason (R) is true."
+    ]
+   },
+   "hi": {
+    "text": "अभिकथन (A) : यदि किसी त्रिभुज की एक भुजा के समांतर अन्य दो भुजाओं को भिन्न-भिन्न बिंदुओं पर प्रतिच्छेदन करने के लिए एक रेखा खींची जाए, तो ये अन्य दो भुजाएँ एक ही अनुपात में विभाजित हो जाती हैं।\nतर्क (R) : त्रिभुज की किसी भी भुजा के समांतर रेखाएँ नहीं खींची जा सकती हैं।",
+    "options": [
+     "अभिकथन (A) तथा तर्क (R) दोनों सत्य हैं और तर्क (R) अभिकथन (A) की पूरी व्याख्या करता है।",
+     "अभिकथन (A) तथा तर्क (R) दोनों सत्य हैं, परंतु तर्क (R) अभिकथन (A) की सही व्याख्या नहीं करता है।",
+     "अभिकथन (A) सत्य है, परन्तु तर्क (R) सत्य नहीं है।",
+     "अभिकथन (A) असत्य है, परन्तु तर्क (R) सत्य है।"
+    ]
+   },
+   "answer": "C: Assertion (A) is true, but Reason (R) is false"
+  },
+  {
+   "question_number": "20",
+   "part": "A",
+   "chapter": "Coordinate Geometry",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Assertion (A) : The point $(0, 4)$ lies on $y-\\text{axis}$.\nReason (R) : The $x$-coordinate of a point, lying on $y-\\text{axis}$, is zero.",
+    "options": [
+     "Both Assertion (A) and Reason (R) are correct and Reason (R) is the correct explanation of Assertion (A).",
+     "Both Assertion (A) and Reason (R) are correct but Reason (R) is not the correct explanation of Assertion (A).",
+     "Assertion (A) is true, but Reason (R) is false.",
+     "Assertion (A) is false, but Reason (R) is true."
+    ]
+   },
+   "hi": {
+    "text": "अभिकथन (A) : बिंदु $(0, 4)$, $y$-अक्ष पर स्थित है।\nतर्क (R) : एक बिंदु, जो $y$-अक्ष पर स्थित है, का $x$-निर्देशांक शून्य होता है।",
+    "options": [
+     "अभिकथन (A) तथा तर्क (R) दोनों सत्य हैं और तर्क (R) अभिकथन (A) की पूरी व्याख्या करता है।",
+     "अभिकथन (A) तथा तर्क (R) दोनों सत्य हैं, परंतु तर्क (R) अभिकथन (A) की सही व्याख्या नहीं करता है।",
+     "अभिकथन (A) सत्य है, परन्तु तर्क (R) सत्य नहीं है।",
+     "अभिकथन (A) असत्य है, परन्तु तर्क (R) सत्य है।"
+    ]
+   },
+   "answer": "A: Both Assertion (A) and Reason (R) are correct and Reason (R) is the correct explanation of Assertion (A)."
+  },
+  {
+   "question_number": "21",
+   "part": "B",
+   "chapter": "Real Numbers",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "easy",
+   "en": {
+    "text": "Find the HCF of 84 and 144 by prime factorisation method.",
+    "options": []
+   },
+   "hi": {
+    "text": "अभाज्य गुणनखंड विधि से, संख्या 84 और 144 का HCF ज्ञात कीजिए।",
+    "options": []
+   },
+   "answer": "$84 = 2 \\times 2 \\times 3 \\times 7$\n$144 = 2 \\times 2 \\times 2 \\times 2 \\times 3 \\times 3$\n$\\therefore \\text{HCF} = 2 \\times 2 \\times 3 = 12$"
+  },
+  {
+   "question_number": "22(a)",
+   "part": "B",
+   "chapter": "Pair of Linear Equations in Two Variables",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "The sum of two natural numbers is 70 and their difference is 10. Find the natural numbers.",
+    "options": []
+   },
+   "hi": {
+    "text": "(a) दो प्राकृत संख्याओं का योग 70 है और उनका अंतर 10 है। प्राकृत संख्याएँ ज्ञात कीजिए।",
+    "options": []
+   },
+   "answer": "Let the numbers be $x$ & $y$\n$x + y = 70$\n$x - y = 10$\nSolving to get $x = 40$ and $y = 30$"
+  },
+  {
+   "question_number": "22(b)",
+   "part": "B",
+   "chapter": "Pair of Linear Equations in Two Variables",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "Solve for $x$ and $y$ :\n$x - 3y = 7$\n$3x - 3y = 5$",
+    "options": []
+   },
+   "hi": {
+    "text": "(b) $x$ और $y$ के लिए हल कीजिए :\n$x - 3y = 7$\n$3x - 3y = 5$",
+    "options": []
+   },
+   "answer": "$x - 3y = 7$ & $3x - 3y = 5$\nSolving to get $x = -1$\n$y = -\\frac{8}{3}$"
+  },
+  {
+   "question_number": "23",
+   "part": "B",
+   "chapter": "Probability",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "easy",
+   "en": {
+    "text": "15 defective pens are accidentally mixed with 145 good ones. One pen is taken out at random from this lot. Determine the probability that the pen taken out is a good one.",
+    "options": []
+   },
+   "hi": {
+    "text": "गलती से 15 खराब पेन 145 अच्छे पेनों में मिल गए हैं। एक पेन यादृच्छया इस मिश्रण से निकाला जाता है। निकाले गए पेन के अच्छा पेन होने की प्रायिकता ज्ञात कीजिए।",
+    "options": []
+   },
+   "answer": "Total pens = $145 + 15 = 160$\n$P(\\text{Good pen}) = \\frac{145}{160}$ or $\\frac{29}{32}$"
+  },
+  {
+   "question_number": "25",
+   "part": "B",
+   "chapter": "Circles",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "Prove that the tangents drawn at the ends of a diameter of a circle are parallel to each other.",
+    "options": []
+   },
+   "hi": {
+    "text": "सिद्ध कीजिए कि किसी वृत्त के किसी व्यास के सिरों पर खींची गई स्पर्श-रेखाएँ परस्पर समांतर होती हैं।",
+    "options": []
+   },
+   "answer": "Tangents $l$ and $m$ are drawn at the end points $A$ & $B$ of diameter of the circle with centre $O$. For fig. $1/2$. To prove: $l \\parallel m$. Proof $\\rightarrow \\angle 1 = 90^\\circ$ ($\\because \\text{radius} \\perp \\text{tangent}$). $\\angle 2 = 90^\\circ$. $\\Rightarrow \\angle 1 = \\angle 2$. But these are alternate interior angles. $\\therefore l \\parallel m$."
+  },
+  {
+   "question_number": "26",
+   "part": "C",
+   "chapter": "Probability",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Two dice are tossed simultaneously. Find the probability of getting\n(a) an even number on both the dice.\n(b) the sum of two numbers more than 9.",
+    "options": []
+   },
+   "hi": {
+    "text": "दो पासे एक साथ उछाले जाते हैं। प्रायिकता ज्ञात कीजिए :\n(a) दोनों पासे पर एक सम संख्या प्राप्त होने की।\n(b) दोनों पासे पर आने वाली संख्याओं का योग $9$ से अधिक होने की।",
+    "options": []
+   },
+   "answer": "Total outcomes = 36. (i) Even number on both the dice: $\\{(2, 2), (2, 4), (2, 6), (4, 2), (4, 4), (4, 6), (6, 2), (6, 4), (6, 6)\\}$. Favourable outcomes = 9. Required probability = $\\frac{9}{36}$ or $\\frac{1}{4}$. (ii) Sum of two numbers more than 9: $\\{(4, 6), (5, 5), (5, 6), (6, 4), (6, 5), (6, 6)\\}$. Favourable outcomes = 6. Required probability = $\\frac{6}{36}$ or $\\frac{1}{6}$."
+  },
+  {
+   "question_number": "27(a)",
+   "part": "C",
+   "chapter": "Circles",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "In two concentric circles, a chord of length $24\\text{ cm}$ of larger circle touches the smaller circle, whose radius is $5\\text{ cm}$. Find the radius of the larger circle.",
+    "options": []
+   },
+   "hi": {
+    "text": "दो संकेंद्रीय वृत्तों में, बड़े वृत्त की एक जीवा, जिसकी लंबाई $24\\text{ cm}$ है, छोटे वृत्त, जिसकी त्रिज्या $5\\text{ cm}$ है, को स्पर्श करती है। बड़े वृत्त की त्रिज्या ज्ञात कीजिए।",
+    "options": []
+   },
+   "answer": "For fig. $1/2$. In $\\triangle OAP$, $AP = \\frac{1}{2} (24) = 12$. $(OA)^2 = (5)^2 + (12)^2$. $OA = 13$. $\\therefore$ radius of the larger circle be $13\\text{ cm}$."
+  },
+  {
+   "question_number": "27(b)",
+   "part": "C",
+   "chapter": "Circles",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "hard",
+   "en": {
+    "text": "Prove that the angle between the two tangents drawn from an external point to a circle is supplementary to the angle subtended by the line segment joining the points of contact at the centre.",
+    "options": []
+   },
+   "hi": {
+    "text": "सिद्ध कीजिए कि किसी बाह्य बिंदु से किसी वृत्त पर खींची गई दो स्पर्श-रेखाओं के बीच का कोण स्पर्श बिंदुओं को मिलाने वाले रेखाखण्ड द्वारा केंद्र पर अंतरित कोण का संपूरक होता है।",
+    "options": []
+   },
+   "answer": "For fig. $1/2$. Let $PQ$ and $PR$ be the tangents drawn from an external point $P$ to the circle with centre $O$. To Prove: $\\angle QPR + \\angle QOR = 180^\\circ$. Proof – $\\angle OQP = 90^\\circ$, $\\angle ORP = 90^\\circ$ (radius $\\perp$ tangent). In Quadrilateral $OQPR$, $\\angle OQP + \\angle QPR + \\angle ORP + \\angle QOR = 360^\\circ$. $90^\\circ + \\angle QPR + 90^\\circ + \\angle QOR = 360^\\circ$. $\\angle QPR + \\angle QOR = 180^\\circ$."
+  },
+  {
+   "question_number": "28",
+   "part": "C",
+   "chapter": "Real Numbers",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Prove that $7 - 3\\sqrt{5}$ is an irrational number, given that $\\sqrt{5}$ is an irrational number.",
+    "options": []
+   },
+   "hi": {
+    "text": "सिद्ध कीजिए कि $7 - 3\\sqrt{5}$ एक अपरिमेय संख्या है, दिया गया है कि $\\sqrt{5}$ एक अपरिमेय संख्या है।",
+    "options": []
+   },
+   "answer": "Let us assume that $x = 7 - 3\\sqrt{5}$ is a rational number. $\\Rightarrow \\sqrt{5} = \\frac{7-x}{3}$. RHS is rational $\\Rightarrow \\sqrt{5}$ is rational. Which contradicts the fact that $\\sqrt{5}$ is an irrational number. $\\therefore$ our assumption is wrong. Hence, $7 - 3\\sqrt{5}$ is irrational."
+  },
+  {
+   "question_number": "29(a)",
+   "part": "C",
+   "chapter": "Polynomials",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Zeroes of the quadratic polynomial $x^2 - 3x + 2$ are $\\alpha$ and $\\beta$. Construct a quadratic polynomial whose zeroes are $2\\alpha + 1$ and $2\\beta + 1$.",
+    "options": []
+   },
+   "hi": {
+    "text": "द्विघात बहुपद $x^2 - 3x + 2$ के शून्यक $\\alpha$ और $\\beta$ हैं। एक द्विघात बहुपद की रचना कीजिए जिसके शून्यक $2\\alpha + 1$ और $2\\beta + 1$ हैं।",
+    "options": []
+   },
+   "answer": "p(x) = x^2 – 3x + 2\nα, β are its zeroes\n∴ α + β = -b/a = 3\nαβ = 2\nRequired sum of zeroes = (2α+1) + (2β+1) = 2 (α + β) +2 = 8\nRequired product of zeroes = (2α+1) (2β+1) = 4αβ +2 (α + β) +1 = 4 × 2+2 × 3 +1= 15\nRequired quadratic polynomial is k (x^2 – 8x + 15) or x^2 – 8x + 15"
+  },
+  {
+   "question_number": "29(b)",
+   "part": "C",
+   "chapter": "Polynomials",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "easy",
+   "en": {
+    "text": "Find the zeroes of the polynomial $4x^2 - 4x + 1$ and verify the relationship between the zeroes and the coefficients.",
+    "options": []
+   },
+   "hi": {
+    "text": "बहुपद $4x^2 - 4x + 1$ के शून्यक ज्ञात कीजिए और शून्यकों तथा गुणाकों के बीच के संबंध की सत्यता की जाँच कीजिए।",
+    "options": []
+   },
+   "answer": "p(x) = 4x^2 – 4x + 1 = (2x – 1) (2x – 1)\n∴ Zeroes are 1/2 and 1/2\nSum of zeroes = 1/2 + 1/2 = 1 = -(-4)/(4) = -Coeff. of x / Coeff. of x^2\nProduct of zeroes = (1/2)(1/2) = 1/4 = Constant term / Coeff. of x^2"
+  },
+  {
+   "question_number": "30",
+   "part": "C",
+   "chapter": "Introduction to Trigonometry",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "hard",
+   "en": {
+    "text": "Prove that $\\frac{\\tan \\theta}{1 - \\cot \\theta} + \\frac{\\cot \\theta}{1 - \\tan \\theta} = 1 + \\sec \\theta \\csc \\theta$",
+    "options": []
+   },
+   "hi": {
+    "text": "सिद्ध कीजिए कि $\\frac{\\tan \\theta}{1 - \\cot \\theta} + \\frac{\\cot \\theta}{1 - \\tan \\theta} = 1 + \\sec \\theta \\csc \\theta$",
+    "options": []
+   },
+   "answer": "LHS = (tan^2 θ)/(tan θ - 1) + 1/(tan θ(1 - tan θ))\n= (tan^3 θ - 1)/(tan θ(tan θ - 1))\n= ((tan θ - 1)(tan^2 θ + tan θ + 1))/(tan θ(tan θ - 1))\n= ((sec^2 θ + tan θ))/(tan θ)\n= (sec^2 θ)/(tan θ) + 1\n= sec θ cosec θ + 1 = RHS"
+  },
+  {
+   "question_number": "31",
+   "part": "C",
+   "chapter": "Areas Related to Circles",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "A car has two wipers which do not overlap. Each wiper has a blade of length $21\\text{ cm}$ sweeping through an angle of $120^\\circ$. Find the area cleaned at each sweep of the blades.",
+    "options": []
+   },
+   "hi": {
+    "text": "किसी कार के दो वाइपर (wipers) हैं, जो परस्पर कभी आच्छादित नहीं होते हैं। प्रत्येक वाइपर की पत्ती की लंबाई $21\\text{ cm}$ है और $120^\\circ$ के कोण तक घूमकर सफाई कर सकता है। पत्तियों की प्रत्येक बुहार के साथ जितना क्षेत्रफल साफ हो जाता है, ज्ञात कीजिए।",
+    "options": []
+   },
+   "answer": "r = 21 cm, θ = 120^°\nArea cleaned by one wiper = (π r^2 θ)/(360^°)\n= 22/7 × 21 × 21 × 120/360\n= 462 cm^2\nHence, total area cleaned by two wipers\n= 2 × 462 = 924 cm^2"
+  },
+  {
+   "question_number": "32",
+   "part": "D",
+   "chapter": "Quadratic Equations",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "A cottage industry produces a certain number of toys in a day. The cost of production of each toy (in rupees) was found to be 55 minus the number of toys produced in a day. On a particular day, the total cost of production was ₹ 750. Find the total number of toys produced on that day.",
+    "options": []
+   },
+   "hi": {
+    "text": "एक कुटीर उद्योग एक दिन में कुछ खिलौनों का निर्माण करता है। एक विशेष दिन यह देखा गया कि प्रत्येक खिलौने की निर्माण लागत (₹ में) उस दिन के निर्माण किए खिलौनों की संख्या को 55 में से घटकर थी। यदि उस दिन की कुल निर्माण लागत ₹ 750 थी, तो उस दिन निर्मित खिलौनों की संख्या ज्ञात कीजिए।",
+    "options": []
+   },
+   "answer": "Let the number of toys produced on that day be x\nA.T.Q., x(55 – x) = 750\n⇒ x^2 – 55x + 750 = 0\n⇒ (x – 25) (x – 30) = 0\n⇒ x = 25, x = 30\n∴ Number of toys produced are 25 or 30."
+  },
+  {
+   "question_number": "33",
+   "part": "D",
+   "chapter": "Some Applications of Trigonometry",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "A TV tower stands vertically on a bank of a canal. From a point on the other bank exactly opposite the tower, the angle of elevation of the top of the tower is $60^\text{o}$. From another point $20\text{ m}$ away from this point on the line joining this point to the foot of the tower, the angle of elevation of the top of the tower is $30^\text{o}$. Find the height of the tower and the width of the canal. [Use $\\sqrt{3} = 1.732$]",
+    "options": []
+   },
+   "hi": {
+    "text": "एक नहर के एक तट पर एक टी.वी. टावर ऊर्ध्वाधरतः खड़ा है। टावर के ठीक सामने दूसरे तट के एक अन्य बिंदु से टावर के शिखर का उन्नयन कोण $60^\text{o}$ है। इसी तट पर इस बिंदु से $20\text{ m}$ दूर और इस बिंदु को टावर के पाद से मिलाने वाली रेखा पर स्थित एक अन्य बिंदु से टावर के शिखर का उन्नयन कोण $30^\text{o}$ है। टावर की ऊँचाई और नहर की चौड़ाई ज्ञात कीजिए। [$\\sqrt{3} = 1.732$ का प्रयोग करें।]",
+    "options": []
+   },
+   "answer": "For fig. 1\nIn right $\\triangle ABC$, $\\frac{h}{x} = \\tan 60^\\circ$\n$h = \\sqrt{3}x$ (i)\nIn right $\\triangle ABD$, $\\frac{h}{x + 20} = \\tan 30^\\circ = \\frac{1}{\\sqrt{3}}$\n$\\sqrt{3}h = x + 20 \\Rightarrow x = 10$ ( from (i))\nHeight of tower $(h) = \\sqrt{3}x = 17.32\\text{ m}$\nWidth of canal $= 10\\text{ m}$"
+  },
+  {
+   "question_number": "35(a)",
+   "part": "D",
+   "chapter": "Surface Areas and Volumes",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "A textile industry runs in a shed. This shed is in the shape of a cuboid surmounted by a half cylinder. If the base of the industry is of dimensions $14\\text{ m} \\times 20\\text{ m}$ and the height of the cuboidal portion is $7\\text{ m}$, find the volume of air that the industry can hold. Further, suppose the machinery in the industry occupies a total space of $400\\text{ m}^3$. Then, how much space is left in the industry ?",
+    "options": []
+   },
+   "hi": {
+    "text": "एक कपड़ा उद्योग किसी शेड (shed) में चलता है। यह शेड एक घनाभ के आकार का है जिस पर एक अर्धबेलन आरोपित है। यदि इस शेड के आधार की विमाएँ $14\\text{ m} \\times 20\\text{ m}$ है तथा घनाभाकार भाग की ऊँचाई $7\\text{ m}$ है, तो शेड में समावेशित हो सकने वाली हवा का आयतन ज्ञात कीजिए। आगे, मान लीजिए कि उद्योग के लिए मशीनरी ने शेड का कुल स्थान $400\\text{ m}^3$ ही घेरा है, तो शेड की कितनी जगह अभी भी बची है।",
+    "options": []
+   },
+   "answer": "Volume of cuboid $= 20 \\times 14 \\times 7 = 1960\\text{ m}^3$\nFor half cylinder: $r = \\frac{14}{2}\\text{ m}, h = 20\\text{ m}$\nVolume of half cylinder $= \\frac{1}{2}\\pi r^2h$\n$= \\frac{1}{2} \\times \\frac{22}{7} \\times 7 \\times 7 \\times 20 = 1540\\text{ m}^3$\n$\\therefore$ Required volume of air $= 1960 + 1540 = 3500\\text{ m}^3$\nSpace occupied by machinery $= 400\\text{ m}^3$\n$\\therefore$ Space left $= 3500 - 400$\n$= 3100\\text{ m}^3$"
+  },
+  {
+   "question_number": "35(b)",
+   "part": "D",
+   "chapter": "Surface Areas and Volumes",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "hard",
+   "en": {
+    "text": "From a solid cylinder of height $8\\text{ cm}$ and radius $6\\text{ cm}$, a conical cavity of the same height and same radius is carved out. Find the total surface area of the remaining solid. (Take $\\pi = 3.14$)",
+    "options": []
+   },
+   "hi": {
+    "text": "$8\\text{ cm}$ ऊँचाई तथा $6\\text{ cm}$ त्रिज्या वाले एक ठोस बेलन में से एक शंकारकार कोलर काटकर निकाल दिया जाता है जिसकी ऊँचाई तथा त्रिज्या बेलन की ऊँचाई और त्रिज्या के समान हैं। शेष बचे ठोस का सम्पूर्ण पृष्ठ क्षेत्रफल ज्ञात कीजिए। ($\\pi = 3.14$ लीजिए।)",
+    "options": []
+   },
+   "answer": "$l = \\sqrt{6^2 + 8^2} = 10\\text{ cm}$\nRequired Surface Area of the remaining solid $= 2\\pi rh + \\pi r^2 + \\pi rl$\n$= 2\\pi (6) \\cdot 8 + \\pi (6)^2 + \\pi \\times 6 \\times 10$\n$= 192 \\pi$\n$= 602.88\\text{ m}^2$"
+  },
+  {
+   "question_number": "36",
+   "part": "E",
+   "chapter": "Arithmetic Progressions",
+   "question_type": "case_study",
+   "marks": 4,
+   "difficulty": "medium",
+   "en": {
+    "text": "Saving money is a good habit and it should be inculcated in children right from the beginning. Rehan's mother brought a piggy bank for Rehan and puts one ₹ 5 coin of her savings in the piggy bank on the first day. She increases his savings by one ₹ 5 coin daily.\nBased on the above information, answer the following questions :\n(i) How many coins were added to the piggy bank on $8^{\\text{th}}$ day ?\n(ii) How much money will be there in the piggy bank after $8$ days ?\n(iii) (a) If the piggy bank can hold one hundred twenty ₹ 5 coins in all, find the number of days she can contribute to put ₹ 5 coins into it.\nOR\n(iii) (b) Find the total money saved, when the piggy bank is full.",
+    "options": []
+   },
+   "hi": {
+    "text": "पैसा बचाना एक अच्छी आदत है और इसे बच्चों में शुरू से ही डालना चाहिए। रेहान की माँ रेहान के लिए गुल्लक लेकर आई और पहले दिन अपनी बचत में से एक ₹ 5 का सिक्का गुल्लक में डालती है। वह प्रतिदिन उसकी बचत में ₹ 5 का एक सिक्का बढ़ाती है।\nउपरोक्त जानकारी के आधार पर, निम्न प्रश्नों का उत्तर दीजिए :\n(i) $8$ वें दिन गुल्लक में कितने सिक्के डाले गए ?\n(ii) $8$ दिनों के बाद गुल्लक में कितनी राशि होगी ?\n(iii) (a) यदि गुल्लक में ₹ 5 के कुल $120$ सिक्के आ सकते हों, तो माँ को कितने दिनों तक ₹ 5 के सिक्के गुल्लक में डालने होंगे ?\nअथवा\n(iii) (b) बचत की कुल राशि ज्ञात कीजिए, जब गुल्लक पूरी भर जाए।",
+    "options": []
+   },
+   "answer": "(i) 8 coins\n(ii) Money in the piggy bank day wise 5, 10, 15, 20 .............. Money after 8 days = ₹ 180\n(iii) (a) We can have at most 120 coins.\n$\\frac{n}{2}$[2(1) + (n – 1) 1] = 120\n$\\text{n}^2$ + n – 240 = 0\nSolving for n, we get, n = 15 as n $\\neq$ – 16\nNumber of days = 15\nOR\n(iii) (b) Total money saved = 120 $\\times$ 5 = ₹ 600"
+  }
+ ],
+ "marking_scheme": "MS_430_2_1_Mathematics_Basic.pdf",
+ "key_disagreements": [
+  [
+   1,
+   "A",
+   "C"
+  ],
+  [
+   11,
+   "C",
+   "A"
+  ]
+ ],
+ "variant": "Basic",
+ "total_marks": 80,
+ "answer_review": [
+  {
+   "number": "15",
+   "was": "D: $\\frac{a_1}{a_2} = \\frac{b_1}{b_2} \\neq \\frac{c_1}{c_2}$",
+   "now": "C: $\\frac{a_1}{a_2} = \\frac{b_1}{b_2} \\neq \\frac{c_1}{c_2}$",
+   "why": "parallel lines need a1/a2 = b1/b2 != c1/c2: the model wrote letter D with option C's text"
+  }
+ ],
+ "omitted": [
+  {
+   "number": "34",
+   "marks": 5,
+   "why": "figure"
+  },
+  {
+   "number": "16",
+   "marks": 1,
+   "why": "not in the model's reply"
+  },
+  {
+   "number": "24",
+   "marks": 2,
+   "why": "not in the model's reply"
+  },
+  {
+   "number": "37",
+   "marks": 4,
+   "why": "case study (not read)"
+  },
+  {
+   "number": "38",
+   "marks": 4,
+   "why": "case study (not read)"
+  }
+ ]
+}

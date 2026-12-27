@@ -1018,6 +1018,9 @@ def main() -> None:
         merged = pyq_meta.split_or_questions(questions)
         if merged:
             print(f"{code}: a choice that came back as one question, split into (a)/(b): {merged}", flush=True)
+        for q in questions:
+            if q.get("question_type") == "mcq":
+                q["answer"] = pyq_meta.normalize_mcq_answer(q.get("answer"))
         renamed = fix_repeated_numbers(questions)
         if renamed:
             print(f"{code}: the same number twice, renamed (a)/(b): {renamed}", flush=True)

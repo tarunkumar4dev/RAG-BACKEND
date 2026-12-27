@@ -1,0 +1,825 @@
+{
+ "exam": "CBSE",
+ "year": 2023,
+ "subject": "Mathematics",
+ "class_grade": "10",
+ "paper": "30/1/1",
+ "source_pdf": "30_1_1_Mathematics.pdf",
+ "questions": [
+  {
+   "question_number": "2",
+   "part": "A",
+   "chapter": "Pair of Linear Equations in Two Variables",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "The value of $k$ for which the pair of equations $kx = y + 2$ and $6x = 2y + 3$ has infinitely many solutions,",
+    "options": [
+     "is $k = 3$",
+     "does not exist",
+     "is $k = -3$",
+     "is $k = 4$"
+    ]
+   },
+   "hi": {
+    "text": "$k$ का वह मान, जिसके लिए समीकरणों के युग्म $kx = y + 2$ तथा $6x = 2y + 3$ के अपरिमित रूप से अनेक हल होते हैं, है :",
+    "options": [
+     "$k = 3$ है।",
+     "मौजूद नहीं है।",
+     "$k = -3$ है।",
+     "$k = 4$ है।"
+    ]
+   },
+   "answer": "B: does not exist"
+  },
+  {
+   "question_number": "3",
+   "part": "A",
+   "chapter": "Arithmetic Progressions",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "If $p - 1$, $p + 1$ and $2p + 3$ are in A.P., then the value of $p$ is",
+    "options": [
+     "-2",
+     "4",
+     "0",
+     "2"
+    ]
+   },
+   "hi": {
+    "text": "यदि $p - 1$, $p + 1$ और $2p + 3$ एक A.P. के तीन क्रमागत पद हैं, तो $p$ का मान है",
+    "options": [
+     "-2",
+     "4",
+     "0",
+     "2"
+    ]
+   },
+   "answer": "C: 0"
+  },
+  {
+   "question_number": "4",
+   "part": "A",
+   "chapter": "Coordinate Geometry",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "In what ratio, does $x$-axis divide the line segment joining the points $A(3, 6)$ and $B(-12, -3)$ ?",
+    "options": [
+     "1:2",
+     "1:4",
+     "4:1",
+     "2:1"
+    ]
+   },
+   "hi": {
+    "text": "बिंदुओं $A(3, 6)$ और $B(-12, -3)$ को जोड़ने वाले रेखाखंड को $x$-अक्ष किस अनुपात में विभाजित करता है ?",
+    "options": [
+     "1:2",
+     "1:4",
+     "4:1",
+     "2:1"
+    ]
+   },
+   "answer": "D: 2 : 1"
+  },
+  {
+   "question_number": "6",
+   "part": "A",
+   "chapter": "Introduction to Trigonometry",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "If $2\\tan A = 3$, then the value of $\\frac{4\\sin A + 3\\cos A}{4\\sin A - 3\\cos A}$ is",
+    "options": [
+     "7/(√13)",
+     "1/(√13)",
+     "3",
+     "does not exist"
+    ]
+   },
+   "hi": {
+    "text": "यदि $2\\tan A = 3$, तो $\\frac{4\\sin A + 3\\cos A}{4\\sin A - 3\\cos A}$ का मान है",
+    "options": [
+     "7/(√13)",
+     "1/(√13)",
+     "3",
+     "मौजूद नहीं है।"
+    ]
+   },
+   "answer": "C: 3"
+  },
+  {
+   "question_number": "7",
+   "part": "A",
+   "chapter": "Polynomials",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "If $\\alpha, \\beta$ are the zeroes of a polynomial $p(x) = x^2 + x - 1$, then $\\frac{1}{\\alpha} + \\frac{1}{\\beta}$ equals to",
+    "options": [
+     "1",
+     "2",
+     "-1",
+     "(-1)/2"
+    ]
+   },
+   "hi": {
+    "text": "यदि बहुपद $p(x) = x^2 + x - 1$ के शून्यक $\\alpha$ और $\\beta$ हैं, तो $\\frac{1}{\\alpha} + \\frac{1}{\\beta}$ बराबर है",
+    "options": [
+     "1",
+     "2",
+     "-1",
+     "(-1)/2"
+    ]
+   },
+   "answer": "A: 1"
+  },
+  {
+   "question_number": "8",
+   "part": "A",
+   "chapter": "Quadratic Equations",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "The least positive value of $k$, for which the quadratic equation $2x^2 + kx - 4 = 0$ has rational roots, is",
+    "options": [
+     "±2√2",
+     "2",
+     "±2",
+     "√2"
+    ]
+   },
+   "hi": {
+    "text": "$k$ का वह न्यूनतम धनात्मक मान, जिसके लिए द्विघात समीकरण $2x^2 + kx - 4 = 0$ के परिमेय मूल हैं, है :",
+    "options": [
+     "±2√2",
+     "2",
+     "±2",
+     "√2"
+    ]
+   },
+   "answer": "B: 2"
+  },
+  {
+   "question_number": "9",
+   "part": "A",
+   "chapter": "Introduction to Trigonometry",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "$\\left[\\frac{3}{4}\\tan^2 30^\\circ - \\sec^2 45^\\circ + \\sin^2 60^\\circ\\right]$ is equal to",
+    "options": [
+     "-1",
+     "5/6",
+     "(-3)/2",
+     "1/6"
+    ]
+   },
+   "hi": {
+    "text": "$\\left[\\frac{3}{4}\\tan^2 30^\\circ - \\sec^2 45^\\circ + \\sin^2 60^\\circ\\right]$ बराबर है",
+    "options": [
+     "-1",
+     "5/6",
+     "(-3)/2",
+     "1/6"
+    ]
+   },
+   "answer": "A: – 1"
+  },
+  {
+   "question_number": "10",
+   "part": "A",
+   "chapter": "Surface Areas and Volumes",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Curved surface area of a cylinder of height $5\\text{ cm}$ is $94.2\\text{ cm}^2$. Radius of the cylinder is (Take $\\pi = 3.14$)",
+    "options": [
+     "2 cm",
+     "3 cm",
+     "2.9 cm",
+     "6 cm"
+    ]
+   },
+   "hi": {
+    "text": "$5\\text{ cm}$ ऊँचाई के एक बेलन का वक्र पृष्ठीय क्षेत्रफल $94.2\\text{ cm}^2$ है। इस बेलन की त्रिज्या है : ($\\pi = 3.14$ लीजिए।)",
+    "options": [
+     "2 cm",
+     "3 cm",
+     "2.9 cm",
+     "6 cm"
+    ]
+   },
+   "answer": "B: 3"
+  },
+  {
+   "question_number": "11",
+   "part": "A",
+   "chapter": "Statistics",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "The distribution below gives the marks obtained by 80 students on a test :\n| Marks | Less than 10 | Less than 20 | Less than 30 | Less than 40 | Less than 50 | Less than 60 |\n|---|---|---|---|---|---|---|\n| Number of Students | 3 | 12 | 27 | 57 | 75 | 80 |\nThe modal class of this distribution is :",
+    "options": [
+     "10 - 20",
+     "20 - 30",
+     "30 - 40",
+     "50 - 60"
+    ]
+   },
+   "hi": {
+    "text": "नीचे दिया हुआ बंटन 80 विद्यार्थियों द्वारा, एक परीक्षा में, प्राप्त अंकों को दर्शाता है :\n| प्राप्तांक | 10 से कम | 20 से कम | 30 से कम | 40 से कम | 50 से कम | 60 से कम |\n|---|---|---|---|---|---|---|\n| विद्यार्थियों की संख्या | 3 | 12 | 27 | 57 | 75 | 80 |\nइस बंटन का बहुलक वर्ग है :",
+    "options": [
+     "10 - 20",
+     "20 - 30",
+     "30 - 40",
+     "50 - 60"
+    ]
+   },
+   "answer": "C: 30 – 40"
+  },
+  {
+   "question_number": "12",
+   "part": "A",
+   "chapter": "Surface Areas and Volumes",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "The curved surface area of a cone having height $24\\text{ cm}$ and radius $7\\text{ cm}$, is",
+    "options": [
+     "$528\\text{ cm}^2$",
+     "$1056\\text{ cm}^2$",
+     "$550\\text{ cm}^2$",
+     "$500\\text{ cm}^2$"
+    ]
+   },
+   "hi": {
+    "text": "त्रिज्या $7\\text{ cm}$ और ऊँचाई $24\\text{ cm}$ के एक शंकु का वक्र पृष्ठीय क्षेत्रफल है :",
+    "options": [
+     "$528\\text{ cm}^2$",
+     "$1056\\text{ cm}^2$",
+     "$550\\text{ cm}^2$",
+     "$500\\text{ cm}^2$"
+    ]
+   },
+   "answer": "C: $550\\text{cm}^2$"
+  },
+  {
+   "question_number": "13",
+   "part": "A",
+   "chapter": "Coordinate Geometry",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "The distance between the points $(0, 2\\sqrt{5})$ and $(-2\\sqrt{5}, 0)$ is",
+    "options": [
+     "$2\\sqrt{10}\\text{ units}$",
+     "$4\\sqrt{10}\\text{ units}$",
+     "$2\\sqrt{20}\\text{ units}$",
+     "$0$"
+    ]
+   },
+   "hi": {
+    "text": "बिंदुओं $(0, 2\\sqrt{5})$ और $(-2\\sqrt{5}, 0)$ के बीच की दूरी है :",
+    "options": [
+     "$2\\sqrt{10}\\text{ इकाई}$",
+     "$4\\sqrt{10}\\text{ इकाई}$",
+     "$2\\sqrt{20}\\text{ इकाई}$",
+     "$0\\text{ इकाई}$"
+    ]
+   },
+   "answer": "A: $2\\sqrt{10}\\text{ units}$"
+  },
+  {
+   "question_number": "14",
+   "part": "A",
+   "chapter": "Polynomials",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Which of the following is a quadratic polynomial having zeroes $\\frac{-2}{3}$ and $\\frac{2}{3}$ ?",
+    "options": [
+     "$4x^2 - 9$",
+     "$\\frac{4}{9}(9x^2 + 4)$",
+     "$x^2 + \\frac{9}{4}$",
+     "$5(9x^2 - 4)$"
+    ]
+   },
+   "hi": {
+    "text": "निम्न में कौन से बहुपद के शून्यक $\\frac{-2}{3}$ और $\\frac{2}{3}$ हैं ?",
+    "options": [
+     "$4x^2 - 9$",
+     "$\\frac{4}{9}(9x^2 + 4)$",
+     "$x^2 + \\frac{9}{4}$",
+     "$5(9x^2 - 4)$"
+    ]
+   },
+   "answer": "D: $5 (9x^2 \\u2013 4)$"
+  },
+  {
+   "question_number": "15",
+   "part": "A",
+   "chapter": "Statistics",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "If the value of each observation of a statistical data is increased by $3$, then the mean of the data",
+    "options": [
+     "remains unchanged",
+     "increases by $3$",
+     "increases by $6$",
+     "increases by $3n$"
+    ]
+   },
+   "hi": {
+    "text": "यदि एक सांख्यिकी आँकड़ों के प्रत्येक प्रेक्षण के मान में $3$ की वृद्धि कर दी जाए, तो आँकड़ों का माध्य",
+    "options": [
+     "बदलता नहीं है ।",
+     "में $3$ की वृद्धि हो जाती है ।",
+     "में $6$ की वृद्धि हो जाती है ।",
+     "$3n$ की वृद्धि हो जाती है ।"
+    ]
+   },
+   "answer": "B: increases by 3"
+  },
+  {
+   "question_number": "16",
+   "part": "A",
+   "chapter": "Probability",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Probability of happening of an event is denoted by $p$ and probability of non-happening of the event is denoted by $q$. Relation between $p$ and $q$ is",
+    "options": [
+     "$p + q = 1$",
+     "$p = 1, q = 1$",
+     "$p = q - 1$",
+     "$p + q + 1 = 0$"
+    ]
+   },
+   "hi": {
+    "text": "एक घटना के घटित होने की प्रायिकता ' $p$ ' और उसके न घटने की प्रायिकता ' $q$ ' है, तो ' $p$ ' और ' $q$ ' का संबंध है",
+    "options": [
+     "$p + q = 1$",
+     "$p = 1, q = 1$",
+     "$p = q - 1$",
+     "$p + q + 1 = 0$"
+    ]
+   },
+   "answer": "A: p + q = 1"
+  },
+  {
+   "question_number": "17",
+   "part": "A",
+   "chapter": "Probability",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "A girl calculates that the probability of her winning the first prize in a lottery is $0.08$. If $6000$ tickets are sold, how many tickets has she bought ?",
+    "options": [
+     "$40$",
+     "$240$",
+     "$480$",
+     "$750$"
+    ]
+   },
+   "hi": {
+    "text": "एक लड़की गणना करती है कि लॉटरी में उसके प्रथम पुरस्कार जीतने की प्रायिकता $0.08$ है । यदि कुल $6000$ टिकटें बिके हो, तो लड़की ने कितनी टिकटें खरीदी थीं ?",
+    "options": [
+     "$40$",
+     "$240$",
+     "$480$",
+     "$750$"
+    ]
+   },
+   "answer": "C: 480"
+  },
+  {
+   "question_number": "18",
+   "part": "A",
+   "chapter": "Probability",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "In a group of $20$ people, $5$ can't swim. If one person is selected at random, then the probability that he/she can swim, is",
+    "options": [
+     "$\\frac{3}{4}$",
+     "$\\frac{1}{3}$",
+     "$1$",
+     "$\\frac{1}{4}$"
+    ]
+   },
+   "hi": {
+    "text": "$20$ व्यक्तियों के एक समूह में, $5$ व्यक्ति तैर नहीं सकते हैं । यदि एक व्यक्ति यादृच्छया चुना जाता है, तो उसके तैर सकने की प्रायिकता होगी :",
+    "options": [
+     "$\\frac{3}{4}$",
+     "$\\frac{1}{3}$",
+     "$1$",
+     "$\\frac{1}{4}$"
+    ]
+   },
+   "answer": "A: 3/4"
+  },
+  {
+   "question_number": "19",
+   "part": "A",
+   "chapter": "Coordinate Geometry",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Assertion (A) : Point $P(0, 2)$ is the point of intersection of $y$-axis with the line $3x + 2y = 4$.\nReason (R) : The distance of point $P(0, 2)$ from $x$-axis is $2$ units.",
+    "options": [
+     "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+     "Both Assertion (A) and Reason (R) are true but Reason (R) is not the correct explanation of Assertion (A).",
+     "Assertion (A) is true but Reason (R) is false.",
+     "Assertion (A) is false but Reason (R) is true."
+    ]
+   },
+   "hi": {
+    "text": "अभिकथन (A) : बिंदु $P(0, 2)$, रेखा $3x + 2y = 4$ और $y$-अक्ष का प्रतिच्छेदन बिंदु है ।\nकारण (R) : बिंदु $P(0, 2)$ की दूरी $x$-अक्ष से $2$ इकाई है ।",
+    "options": [
+     "(A) तथा (R) दोनों सत्य हैं तथा अभिकथन (A) की सही व्याख्या करता है ।",
+     "(A) तथा (R) दोनों सत्य हैं, परन्तु (R), अभिकथन (A) की सही व्याख्या नहीं करता है ।",
+     "(A) सत्य है, परन्तु (R) असत्य है ।",
+     "(A) असत्य है जबकि (R) सत्य है ।"
+    ]
+   },
+   "answer": "B: Both Assertion (A) and Reason ( R) are correct but Reason ( R) is not the correct explanation of Assertion (A)"
+  },
+  {
+   "question_number": "21(a)",
+   "part": "B",
+   "chapter": "Pair of Linear Equations in Two Variables",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "(a) Solve the pair of equations $x = 3$ and $y = -4$ graphically.",
+    "options": []
+   },
+   "hi": {
+    "text": "(a) समीकरणों $x = 3$ और $y = -4$ का हल ग्राफिय विधि से ज्ञात कीजिए।",
+    "options": []
+   },
+   "answer": "Correct graph of both the equations. Solution of equation is x = 3, y = – 4"
+  },
+  {
+   "question_number": "21(b)",
+   "part": "B",
+   "chapter": "Pair of Linear Equations in Two Variables",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "(b) Using graphical method, find whether following system of linear equations is consistent or not: $x = 0$ and $y = -7$",
+    "options": []
+   },
+   "hi": {
+    "text": "(b) ग्राफिय विधि के प्रयोग से, यह जाँच कीजिए कि क्या निम्न समीकरणों का निकाय संगत है या नहीं : $x = 0$ और $y = -7$",
+    "options": []
+   },
+   "answer": "Correct graph of y = – 7 and x = 0. As y = – 7 is intersecting x = 0 at (0, – 7). So, system of equations is consistent"
+  },
+  {
+   "question_number": "23(a)",
+   "part": "B",
+   "chapter": "Introduction to Trigonometry",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "(a) If $\\sin \\theta + \\cos \\theta = \\sqrt{3}$, then find the value of $\\sin \\theta \\cdot \\cos \\theta$.",
+    "options": []
+   },
+   "hi": {
+    "text": "(a) यदि $\\sin \\theta + \\cos \\theta = \\sqrt{3}$ है, तो $\\sin \\theta \\cdot \\cos \\theta$ का मान ज्ञात कीजिए।",
+    "options": []
+   },
+   "answer": "sin θ + cos θ = √3 squaring both sides sin2 θ + cos2 θ + 2 sinθ cos θ = 3 ⇒ 1 + 2 sin θ cos θ = 3 ⇒ sin θ cos θ = 1"
+  },
+  {
+   "question_number": "23(b)",
+   "part": "B",
+   "chapter": "Introduction to Trigonometry",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "(b) If $\\sin \\alpha = \\frac{1}{\\sqrt{2}}$ and $\\cot \\beta = \\sqrt{3}$, then find the value of $\\csc \\alpha + \\csc \\beta$.",
+    "options": []
+   },
+   "hi": {
+    "text": "(b) यदि $\\sin \\alpha = \\frac{1}{\\sqrt{2}}$ और $\\cot \\beta = \\sqrt{3}$, तो $\\csc \\alpha + \\csc \\beta$ का मान ज्ञात कीजिए।",
+    "options": []
+   },
+   "answer": "cosec α = 1/sin α = √2 cosec β = √(1 + cot2 β) = √(1 + 3) = 2 ∴ cosec α + cosec β = √2 + 2 or √2 (√2 + 1)"
+  },
+  {
+   "question_number": "24",
+   "part": "B",
+   "chapter": "Real Numbers",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "Find the greatest number which divides 85 and 72 leaving remainders 1 and 2 respectively.",
+    "options": []
+   },
+   "hi": {
+    "text": "वह बड़ी-से-बड़ी संख्या ज्ञात कीजिए जिससे 85 और 72 को भाग करने पर क्रमशः शेषफल 1 और 2 आते हैं।",
+    "options": []
+   },
+   "answer": "We have to find HCF of 85 – 1 = 84 and 72 – 2 = 70. HCF of 84 and 70 = 14"
+  },
+  {
+   "question_number": "25",
+   "part": "B",
+   "chapter": "Probability",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "easy",
+   "en": {
+    "text": "A bag contains 4 red, 3 blue and 2 yellow balls. One ball is drawn at random from the bag. Find the probability that drawn ball is (i) red (ii) yellow.",
+    "options": []
+   },
+   "hi": {
+    "text": "एक थैले में 4 लाल, 3 नीली और 2 पीले गेंदें हैं। एक गेंद थैले से यादृच्छया निकाली जाती है । प्रायिकता ज्ञात कीजिए कि यह गेंद (i) लाल है (ii) पीली है।",
+    "options": []
+   },
+   "answer": "Total No of Balls=9\n(i) P(drawn ball is red) = 4/9\n(ii) P(drawn ball is yellow) = 2/9"
+  },
+  {
+   "question_number": "26",
+   "part": "C",
+   "chapter": "Pair of Linear Equations in Two Variables",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Half of the difference between two numbers is 2. The sum of the greater number and twice the smaller number is 13. Find the numbers.",
+    "options": []
+   },
+   "hi": {
+    "text": "दो संख्याओं के अन्तर का आधा 2 है । बड़ी संख्या का और छोटी संख्या के दुगुने का योगफल 13 है । संख्याएँ ज्ञात कीजिए।",
+    "options": []
+   },
+   "answer": "Let the numbers be x and y, x > y\nTherefore 1/2(x – y) = 2 — (i)\nand 2y + x = 13 — (ii)\nSolving equations (i) and (ii)\nx = 7, y = 3"
+  },
+  {
+   "question_number": "27",
+   "part": "C",
+   "chapter": "Real Numbers",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Prove that $\\sqrt{5}$ is an irrational number.",
+    "options": []
+   },
+   "hi": {
+    "text": "सिद्ध कीजिए कि $\\sqrt{5}$ एक अपरिमेय संख्या है।",
+    "options": []
+   },
+   "answer": "Let $\\sqrt{5}$ be a rational number.\n$\\therefore \\sqrt{5} = \\frac{p}{q}$, where q$\\neq$0 and let p & q be co-primes.\n$5q^2 = p^2 \\implies p^2$ is divisible by 5 $\\implies$ p is divisible by 5\n$\\implies p = 5a$, where 'a' is some integer ----- (i)\n$25a^2 = 5q^2 \\implies q^2 = 5a^2 \\implies q^2$ is divisible by 5 $\\implies$ q is divisible by 5\n$\\implies q = 5b$, where 'b' is some integer ----- (ii)\n(i) and (ii) leads to contradiction as 'p' and 'q' are co-primes.\n$\\therefore \\sqrt{5}$ is an irrational number."
+  },
+  {
+   "question_number": "28",
+   "part": "C",
+   "chapter": "Coordinate Geometry",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "hard",
+   "en": {
+    "text": "If $(-5, 3)$ and $(5, 3)$ are two vertices of an equilateral triangle, then find coordinates of the third vertex, given that origin lies inside the triangle. (Take $\\sqrt{3} = 1.7$)",
+    "options": []
+   },
+   "hi": {
+    "text": "यदि $(-5, 3)$ और $(5, 3)$ एक समबाहु त्रिभुज के दो शीर्ष हैं, तो तीसरे शीर्ष के निर्देशांक ज्ञात कीजिए, दिया गया है कि मूल बिन्दु त्रिभुज के अंतः भाग में है । ($\\sqrt{3} = 1.7$ लीजिए)",
+    "options": []
+   },
+   "answer": "Let the third vertex be (x,y)\nA (-5,3) B(5,3) C(x,y)\nAB=10=AC\n$AC^2=100$\n$(-5-x)^2+(3-y)^2 = (5-x)^2+(3-y)^2$\n$20x =0$\nx=0\n$(3-y)^2=75$\n$3-y = \\pm 5\\sqrt{3}$\n$y=3-5\\sqrt{3}$\ny= -5.5\nThe coordinates of the third vertex are (0,-5.5)"
+  },
+  {
+   "question_number": "29(a)",
+   "part": "C",
+   "chapter": "Circles",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Two tangents TP and TQ are drawn to a circle with centre O from an external point T. Prove that $\\angle PTQ = 2\\angle OPQ$.",
+    "options": []
+   },
+   "hi": {
+    "text": "केंद्र O वाले वृत्त पर बाह्य बिंदु T से दो स्पर्श-रेखाएँ TP और TQ खींची गई हैं। सिद्ध कीजिए कि $\\angle PTQ = 2\\angle OPQ$।",
+    "options": []
+   },
+   "answer": "TP = TQ\n$\\Rightarrow \\angle TPQ = \\angle TQP$\nLet $\\angle PTQ$ be $\\theta$\n$\\Rightarrow \\angle TPQ = \\angle TQP = \\frac{180^\\circ - \\theta}{2} = 90^\\circ - \\frac{\\theta}{2}$\nNow $\\angle OPT = 90^\\circ$\n$\\Rightarrow \\angle OPQ = 90^\\circ - (90^\\circ - \\frac{\\theta}{2}) = \\frac{\\theta}{2}$\n$\\angle PTQ = 2\\angle OPQ$"
+  },
+  {
+   "question_number": "30",
+   "part": "C",
+   "chapter": "Introduction to Trigonometry",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "hard",
+   "en": {
+    "text": "Prove that: $\\frac{\\tan\\theta + \\sec\\theta - 1}{\\tan\\theta - \\sec\\theta + 1} = \\frac{1 + \\sin\\theta}{\\cos\\theta}$",
+    "options": []
+   },
+   "hi": {
+    "text": "सिद्ध कीजिए कि: $\\frac{\\tan\\theta + \\sec\\theta - 1}{\\tan\\theta - \\sec\\theta + 1} = \\frac{1 + \\sin\\theta}{\\cos\\theta}$",
+    "options": []
+   },
+   "answer": "LHS= $\\frac{(\\tan\\theta + \\sec\\theta) - (\\sec^2\\theta - \\tan^2\\theta)}{\\tan\\theta - \\sec\\theta + 1}$\n= $\\frac{(\\tan\\theta + \\sec\\theta)(1 - \\sec\\theta + \\tan\\theta)}{\\tan\\theta - \\sec\\theta + 1}$\n= $\\tan\\theta + \\sec\\theta$\n= $\\frac{1 + \\sin\\theta}{\\cos\\theta}$ = RHS"
+  },
+  {
+   "question_number": "31(a)",
+   "part": "C",
+   "chapter": "Surface Areas and Volumes",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "A room is in the form of cylinder surmounted by a hemi-spherical dome. The base radius of hemisphere is one-half the height of cylindrical part. Find total height of the room if it contains $\\left(\\frac{1408}{21}\\right)\\text{ m}^3$ of air. (Take $\\pi = \\frac{22}{7}$)",
+    "options": []
+   },
+   "hi": {
+    "text": "एक कमरा एक बेलन के आकार का है जिसके ऊपर एक अर्द्धगोलीय गुंबद अध्यारोपित है। अर्द्धगोल के आधार की त्रिज्या, बेलनाकार हिस्से की ऊँचाई की आधी है। यदि कमरे में $\\left(\\frac{1408}{21}\\right)\\text{ m}^3$ हवा हो, तो कमरे की ऊँचाई ज्ञात कीजिए। ($\\pi = \\frac{22}{7}$ लीजिए।)",
+    "options": []
+   },
+   "answer": "Let h be height of cylindrical part and r be radius of hemisphere\nVolume of room = $2\\pi r^3 + \\frac{2}{3}\\pi r^3 = \\frac{1408}{21}$\n$\\Rightarrow r = 2$\nTherefore, h=4\nHeight of the room is = 6m"
+  },
+  {
+   "question_number": "31(b)",
+   "part": "C",
+   "chapter": "Surface Areas and Volumes",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "hard",
+   "en": {
+    "text": "An empty cone is of radius $3$ cm and height $12$ cm. Ice-cream is filled in it so that lower part of the cone which is $\\left(\\frac{1}{6}\\right)^{\\text{th}}$ of the volume of the cone is unfilled but hemisphere is formed on the top. Find volume of the ice-cream. (Take $\\pi = 3.14$)",
+    "options": []
+   },
+   "hi": {
+    "text": "एक खोखले शंकु की त्रिज्या $3$ cm और ऊँचाई $12$ cm है। इस शंकु में आइसक्रीम इस प्रकार भरी जाती है कि शंकु के निचले हिस्से जो पूरे शंकु के आयतन का $\\left(\\frac{1}{6}\\right)^{\\text{th}}$ भाग है, आइसक्रीम नहीं भरी गई है पर शंकु के ऊपर एक अर्द्ध-गोलीय आकार में आइसक्रीम है। आइसक्रीम का आयतन ज्ञात कीजिए। ($\\pi = 3.14$ लीजिए।)",
+    "options": []
+   },
+   "answer": "Volume of the cone = $\\frac{1}{3}\\times\\pi\\times 9\\times 12 = 36\\pi\\text{ cm}^3$\nVolume of ice-cream in the cone = $\\frac{5}{6}\\times 36\\times\\pi = 30\\pi\\text{ cm}^3$\nVolume of ice-cream on top = $\\frac{2}{3}\\times 27\\times\\pi = 18\\pi\\text{ cm}^3$\nTotal volume of the ice-cream = $(30\\pi + 18\\pi) = 48\\pi\\text{ cm}^3$\n= $48\\times 3.14 = 150.72\\text{ cm}^3$"
+  },
+  {
+   "question_number": "32",
+   "part": "D",
+   "chapter": "Triangles",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "hard",
+   "en": {
+    "text": "If a line is drawn parallel to one side of a triangle to intersect the other two sides at distinct points, prove that the other two sides are divided in the same ratio.",
+    "options": []
+   },
+   "hi": {
+    "text": "यदि किसी त्रिभुज की एक भुजा के समांतर अन्य दो भुजाओं को भिन्न-भिन्न बिंदुओं पर प्रतिच्छेदन करने के लिए खींचा जाए, तो सिद्ध कीजिए कि अन्य दो भुजाएँ एक ही अनुपात में विभाजित होती हैं।",
+    "options": []
+   },
+   "answer": "Correct Given, to prove, figure, construction\nCorrect proof"
+  },
+  {
+   "question_number": "33(a)",
+   "part": "D",
+   "chapter": "Some Applications of Trigonometry",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "(a) The angle of elevation of the top of a tower $24\\text{ m}$ high from the foot of another tower in the same plane is $60^\\circ$. The angle of elevation of the top of second tower from the foot of the first tower is $30^\\circ$. Find the distance between two towers and the height of the other tower. Also, find the length of the wire attached to the tops of both the towers.",
+    "options": []
+   },
+   "hi": {
+    "text": "(a) एक मीनार के पाद-बिंदु से $24\\text{ m}$ ऊँची दूसरी मीनार के शिखर का उन्नयन कोण $60^\\circ$ है और $24\\text{ m}$ ऊँची दूसरी मीनार के पाद-बिंदु से पहली मीनार के शिखर का उन्नयन कोण $30^\\circ$ है। दो मीनारॊं के बीच की दूरी और पहली मीनार की ऊँचाई ज्ञात कीजिए। दोनों मीनारों के शिखरों को जोड़ने वाली तार की लंबाई भी ज्ञात कीजिए।",
+    "options": []
+   },
+   "answer": "tan 30^° = 1/(√3) = h/x ⇒ x = h√3  (i), tan 60^° = √3 = 24/x ⇒ x = 24/(√3)  or  8√3  (ii), x = 8√3  and  h = 8, length of wire = √(BE^2 + x^2) = √(256 + 192) = √448 m = 8√7 m"
+  },
+  {
+   "question_number": "33(b)",
+   "part": "D",
+   "chapter": "Some Applications of Trigonometry",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "hard",
+   "en": {
+    "text": "(b) A spherical balloon of radius r subtends an angle of $60^\\circ$ at the eye of an observer. If the angle of elevation of its centre is $45^\\circ$ from the same point, then prove that height of the centre of the balloon is $\\sqrt{2}$ times its radius.",
+    "options": []
+   },
+   "hi": {
+    "text": "(b) त्रिज्या '$r$' का एक गोलाकार गुब्बारा एक प्रेक्षक की आँख पर $60^\\circ$ का कोण अंतरित करता है। यदि उसके केंद्र का प्रेक्षण कोण उसी बिंदु से $45^\\circ$ है, तो सिद्ध कीजिए कि गुब्बारे के केंद्र की ऊँचाई उसकी त्रिज्या की $\\sqrt{2}$ गुनी है।",
+    "options": []
+   },
+   "answer": "Let Point B represents observer, ∴ ∠ QBP = 60^°; ∠ ABO = 45^°, Using geometry  ∠ PBO = 1/2 × 60^° = 30^°, r/OB = sin 30^° = 1/2 ⇒ OB = 2r  (i), OA/OB = sin 45^° = 1/(√2) ⇒ OB = OA√2  (ii), Using (i) and (ii)  OA = √2r  or height of center of balloon = √2r  units"
+  },
+  {
+   "question_number": "34",
+   "part": "D",
+   "chapter": "Areas Related to Circles",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "A chord of a circle of radius $14\\text{ cm}$ subtends an angle of $60^\\circ$ at the centre. Find the area of the corresponding minor segment of the circle. Also find the area of the major segment of the circle.",
+    "options": []
+   },
+   "hi": {
+    "text": "$14\\text{ cm}$ त्रिज्या वाले एक वृत्त की एक जीवा वृत्त के केंद्र पर $60^\\circ$ का कोण बनाती है। संगत लघु वृत्त खण्ड का क्षेत्रफल ज्ञात कीजिए। अतः दीर्घ वृत्त खण्ड का क्षेत्रफल भी ज्ञात कीजिए।",
+    "options": []
+   },
+   "answer": "Area of minor segment = 22/7 × 14 × 14 × 60/360 - 1/2 × 14 × 14 × (√3)/2 = (308/3 - 49√3) cm^2  or  17.9 cm^2, Area of major segment = 22/7 × 14 × 14 - (308/3 - 49√3) = (1540/3 + 49√3) cm^2  or  598.1 cm^2"
+  }
+ ],
+ "marking_scheme": "MS_30_1_1_Mathematics.pdf",
+ "key_disagreements": [
+  [
+   3,
+   "C",
+   "A"
+  ],
+  [
+   12,
+   "C",
+   "A"
+  ],
+  [
+   13,
+   "A",
+   "B"
+  ],
+  [
+   17,
+   "C",
+   "A"
+  ]
+ ],
+ "variant": "Standard",
+ "total_marks": 80,
+ "omitted": [
+  {
+   "number": "20",
+   "marks": 1,
+   "why": "figure"
+  },
+  {
+   "number": "35",
+   "marks": 5,
+   "why": "LaTeX the clean-up does not know"
+  },
+  {
+   "number": "36",
+   "marks": 4,
+   "why": "LaTeX the clean-up does not know"
+  },
+  {
+   "number": "1",
+   "marks": 1,
+   "why": "not in the model's reply"
+  },
+  {
+   "number": "5",
+   "marks": 1,
+   "why": "not in the model's reply"
+  },
+  {
+   "number": "22",
+   "marks": 2,
+   "why": "not in the model's reply"
+  },
+  {
+   "number": "37",
+   "marks": 4,
+   "why": "case study (not read)"
+  },
+  {
+   "number": "38",
+   "marks": 4,
+   "why": "case study (not read)"
+  }
+ ]
+}

@@ -33,6 +33,7 @@ import json
 import os
 import random
 import re
+import shutil
 import sys
 import time
 import unicodedata
@@ -249,6 +250,12 @@ def check_paper(paper: dict, total_marks: int) -> list:
         if q.get("question_type") == "mcq":
             options = option_list(en.get("options"))
             letter = re.match(r"\s*([A-D])\b", q.get("answer") or "")
+            if letter and "ABCD".index(letter.group(1)) < len(options):
+                said = _n(re.sub(r"^\s*[A-D]\s*[:.)]\s*", "", q.get("answer") or ""))
+                others = [i for i, o in enumerate(options) if said and _n(o) == said]
+                if others and "ABCD".index(letter.group(1)) not in others:
+                    problems.append(f"{code} Q{n}: the answer says {letter.group(1)} but its text is option "
+                                    f"{'ABCD'[others[0]]}")
             if not letter or "ABCD".index(letter.group(1)) >= len(options):
                 problems.append(f"{code} Q{n}: the answer does not start with the letter of an option: "
                                 f"{(q.get('answer') or '')[:30]!r}")
@@ -290,7 +297,9 @@ def question_flag(q: dict) -> str:
     if q.get("question_type") != "case_study" and re.search(r"^\s*OR\s*$", en.get("text") or "", re.M):
         return "both choices of an OR in one question, answer for one"
     if any(LATEX_COMMAND.search(OUTSIDE_MATH.sub(" ", v or "")) for v in (en.get("text"), hi.get("text"), q.get("answer"))):
-        return "LaTeX the clean-up does not know"
+        cmds = sorted({m for v in (en.get("text"), hi.get("text"), q.get("answer"))
+                       for m in LATEX_COMMAND.findall(OUTSIDE_MATH.sub(" ", v or ""))})
+        return "LaTeX the clean-up does not know: " + " ".join(cmds)
     return ""
 
 
@@ -617,6 +626,8 @@ def main() -> int:
     if args.cmd == "triage":
         for path in args.files:
             paper = json.load(open(path, encoding="utf-8"))
+            if not os.path.exists(path + ".bak"):       # triage deletes questions: keep the file as it was read
+                shutil.copyfile(path, path + ".bak")
             log = triage_paper(paper, args.total_marks, args.questions)
             json.dump(paper, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
             m = paper_marks(paper)
