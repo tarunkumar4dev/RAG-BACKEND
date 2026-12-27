@@ -59,5 +59,5 @@ def test_positions_are_on_final_pages(checked):
 def test_gemini_calls_counted(checked):
     _, rubric_meter, _, _, usage = checked
     assert rubric_meter.calls == 1
-    assert usage["gemini_calls"] == 1
+    assert usage["gemini_calls"] == 2                          # grading + the orientation check (one page is turned)
     assert (usage["pages"], usage["pages_sent"]) == (7, 7)
