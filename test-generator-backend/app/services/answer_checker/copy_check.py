@@ -10,7 +10,7 @@ import os
 import tempfile
 
 from app.services import smart_assignment_service as svc
-from app.services.answer_checker import answer_mapping, preprocess
+from app.services.answer_checker import answer_mapping, orientation, preprocess, read_guard
 
 # Long edge per attempt when the pages don't fit Gemini's inline request budget
 LONG_EDGES = (preprocess.MAX_LONG_EDGE, 1600, 1280)
@@ -52,6 +52,7 @@ def grade_copy(source_paths: list, rubric: dict, strictness: str = "medium") -> 
         with svc.usage_meter() as meter:
             try:
                 result = svc.grade_sheet(temps, rubric, strictness, require_identity=False, page_meta=True)
+                result["_page_meta"] = orientation.confirm(norm, graded_index, result.get("_page_meta") or [])
             except Exception as e:
                 e.usage = meter.as_dict()      # billed calls of a failed run still count (Gate 2 #4)
                 raise
@@ -65,6 +66,7 @@ def grade_copy(source_paths: list, rubric: dict, strictness: str = "medium") -> 
     preprocess.remap_positions(result, old_to_new)
     answer_mapping.remap(result.get("mapping"), old_to_new)
     result["sheet_flags"] = sheet_flags
+    read_guard.annotate(result, ordered)       # CHECKER_NOT_LOCATED_GUARD: on the final page order; no-op when off
     result.pop("_grade_time_s", None)
     return result, ordered, {**meter.as_dict(), "pages": len(norm), "pages_sent": len(graded_index),
                              "long_edge": max(max(p.w, p.h) for p in norm),

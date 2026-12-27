@@ -27,9 +27,10 @@ import tempfile
 import os
 import time
 
-from app.core.auth import AuthUser, require_user
+from app.core.auth import AuthUser, ensure_teacher, require_teacher, require_user
 from app.core.config import settings
 from app.core.database import get_supabase_admin, get_supabase_for_user
+from app.core.quota import ACTION_SHEET, metered
 from app.core.api_errors import AI_BUSY_MSG, ai_busy
 from app.services.smart_assignment_service import (
     GeminiBusy, build_rubric, call_settings, check_assignment, grade_sheet, request_deadline,
@@ -141,6 +142,12 @@ def _checks_today(user_id: str) -> int:
     return r.count or 0
 
 
+def counted_check(user_id: str, fn, *args, **kwargs):
+    """Runs one AI copy check (worker thread) as one counted unit of the teacher's plan; a failed check is not counted."""
+    with metered(user_id, ACTION_SHEET):
+        return fn(*args, **kwargs)
+
+
 # ═══════════════════════════════════════════════════════════════════════
 # ENDPOINT: Check
 # ═══════════════════════════════════════════════════════════════════════
@@ -153,7 +160,7 @@ async def check(
     strictness: str = Form("medium", description="easy | medium | hard | extreme"),
     class_grade: str = Form("", description="Class/Grade (e.g. Class 10)"),
     subject: str = Form("", description="Subject"),
-    user: AuthUser = Depends(require_user),
+    user: AuthUser = Depends(require_teacher),
 ):
     """
     Upload question paper + answer key + student sheet → graded result.
@@ -185,7 +192,7 @@ async def check(
         start = time.time()
         # Blocking (Gemini calls, ~30 s) → worker thread, so the server keeps serving other requests
         result = await run_in_threadpool(
-            check_assignment,
+            counted_check, user.id, check_assignment,
             question_paper_path=qp_path,
             answer_key_path=ak_path,
             student_sheet_path=ss_path,
@@ -230,7 +237,7 @@ async def check(
 # ═══════════════════════════════════════════════════════════════════════
 
 @router.get("/result/{check_id}")
-async def get_result(check_id: str, user: AuthUser = Depends(require_user)):
+async def get_result(check_id: str, user: AuthUser = Depends(require_teacher)):
     try:
         uuid.UUID(check_id)
     except ValueError:
@@ -253,7 +260,7 @@ async def get_result(check_id: str, user: AuthUser = Depends(require_user)):
 # ═══════════════════════════════════════════════════════════════════════
 
 @router.get("/history")
-async def get_history(limit: int = 20, offset: int = 0, user: AuthUser = Depends(require_user)):
+async def get_history(limit: int = 20, offset: int = 0, user: AuthUser = Depends(require_teacher)):
     limit = max(1, min(limit, 100))
     offset = max(0, offset)
     try:
@@ -327,6 +334,7 @@ class _Caller:
 async def require_caller(request: Request) -> _Caller:
     user = await require_user(request)
     token = request.headers.get("authorization", "").partition(" ")[2].strip()
+    await ensure_teacher(user, token)
     return _Caller(user, token)
 
 
@@ -536,7 +544,7 @@ async def check_submission(assignment_id: str, submission_id: str, c: _Caller = 
                             detail=f"Daily limit reached ({DAILY_LIMIT} sheets). Try again tomorrow.")
 
     try:
-        result = await run_in_threadpool(_check_submission, c, assignment_id, submission_id)
+        result = await run_in_threadpool(counted_check, c.user.id, _check_submission, c, assignment_id, submission_id)
     except HTTPException:
         raise
     except GeminiBusy:

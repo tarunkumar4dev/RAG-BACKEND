@@ -110,9 +110,9 @@ def test_generator_no_top_up_rounds(gen):
     short = fake_parse_batch_factory()
     calls = []
 
-    def parse(raw, chapter, request, section_key=None):
+    def parse(raw, chapter, request, section_key=None, context_chunks=None):
         calls.append(1)
-        return short(raw, chapter, request, section_key)[:2]
+        return short(raw, chapter, request, section_key, context_chunks=context_chunks)[:2]
     import app.services.test_generator_service as mod
     mod._parse_batch = parse
     models = gen(lambda n: json.dumps({"questions": []}))

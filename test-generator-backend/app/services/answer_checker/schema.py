@@ -19,7 +19,12 @@ MistakeType = Literal["calculation", "concept_formula", "incomplete", "wrong_opt
 FlagCode = Literal["MISLABELED", "DUPLICATE_LABEL", "BOTH_CHOICES_ATTEMPTED", "NOT_ATTEMPTED",
                    "NOTE_TO_EXAMINER_IGNORED", "PAGES_REORDERED", "PAGE_ROTATED", "BLANK_PAGE", "POOR_SCAN",
                    "CONTINUED_ANSWER", "UNSUPPORTED_EVIDENCE", "LOW_CONFIDENCE", "RUBRIC_MAX_MISMATCH",
-                   "STUDENT_MISMATCH", "TEACHER_EDITED", "STALE_RUBRIC"]
+                   "STUDENT_MISMATCH", "TEACHER_EDITED", "STALE_RUBRIC",
+                   "TOTAL_CLAMPED", "Q_CLAMPED",       # caps.py: total/question capped to the paper/question max
+                   "ANSWER_KEY_MISMATCH",               # verify.py: the moderator's own working disagrees with the key
+                   "INCOMPLETE_READ",                   # read_guard.py: answers not located on the pages
+                   "MAP_DIAGRAM_REVIEW",                # map_detect.py: a drawn answer, for the teacher
+                   "NUMBER_UNVERIFIED"]                 # number_guard.py: a remark quoted an amount not on copy/key
 
 Status = Literal["correct", "partial", "wrong", "not_attempted", "needs_review", "not_evaluated_choice"]
 
