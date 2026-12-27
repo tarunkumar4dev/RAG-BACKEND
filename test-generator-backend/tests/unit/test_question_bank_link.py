@@ -111,8 +111,43 @@ def test_rich_field_fallback_still_drops_the_rich_fields():
     assert "sub_parts" not in db.payloads[1][0] and "bank_question_id" not in db.payloads[1][0]
 
 
-def test_a_second_failure_is_still_a_500():
-    db = _Db([BANK_MISSING, ("Could not find the 'sub_parts' column", "sub_parts")])
+def test_database_with_neither_migration_still_saves_like_main():
+    db = _Db([BANK_MISSING, RICH_MISSING])
+    ep._store_questions(db, [row({"id": "915", "text": "lib", "subParts": ["a"]})])
+    assert len(db.payloads) == 3
+    assert "sub_parts" not in db.payloads[2][0] and "bank_question_id" not in db.payloads[2][0]
+
+
+def test_a_failure_that_is_not_a_missing_column_is_still_a_500():
+    db = _Db([BANK_MISSING, ("connection reset by peer", "sub_parts")])
     with pytest.raises(HTTPException) as e:
         ep._store_questions(db, [row({"id": "915", "text": "lib", "subParts": ["a"]})])
     assert e.value.status_code == 500 and len(db.payloads) == 2
+
+
+def test_failure_after_every_extra_is_dropped_is_a_500():
+    db = _Db([BANK_MISSING, RICH_MISSING, ("Could not find the 'text' column", "text")])
+    with pytest.raises(HTTPException) as e:
+        ep._store_questions(db, [row({"id": "915", "text": "lib", "subParts": ["a"]})])
+    assert e.value.status_code == 500 and len(db.payloads) == 3
+
+
+BIGINT_MAX = 9223372036854775807
+
+
+@pytest.mark.parametrize("bad", ["9" * 40, 10 ** 30, BIGINT_MAX + 1, str(BIGINT_MAX + 1), "٣", "١٢", "１２", 3.5, True])
+def test_oversized_or_non_ascii_ids_save_no_link(bad):
+    r = row({"id": bad, "text": "q"})
+    assert "bank_question_id" not in r
+    r = row({"id": UUID, "text": "q", "bankQuestionId": bad})
+    assert "bank_question_id" not in r
+
+
+def test_bigint_boundary_value_is_kept_and_one_above_is_not():
+    assert row({"id": BIGINT_MAX, "text": "q"})["bank_question_id"] == BIGINT_MAX
+    assert row({"id": str(BIGINT_MAX), "text": "q"})["bank_question_id"] == BIGINT_MAX
+    assert "bank_question_id" not in row({"id": BIGINT_MAX + 1, "text": "q"})
+
+
+def test_oversized_english_id_falls_back_to_the_pair_id_or_nothing():
+    assert row({"id": "7002", "text": "q", "en": {"id": "9" * 40}})["bank_question_id"] == 7002

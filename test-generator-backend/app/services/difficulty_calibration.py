@@ -280,6 +280,17 @@ def aggregates_by_group(stats: Iterable[QuestionStat]) -> list[dict]:
 TRUSTED_SHEET_STATUS = ("checked", "approved")
 
 
+def dict_rows(value) -> tuple[list, int]:
+    """(the dict items of a JSON list column, how many items were not usable). A column that is not a list
+    (a string, a number, an object) counts as one bad item; null/empty is simply no items."""
+    if value is None or value == [] or value == "":
+        return [], 0
+    if not isinstance(value, list):
+        return [], 1
+    good = [x for x in value if isinstance(x, dict)]
+    return good, len(value) - len(good)
+
+
 def checker_responses(sheets: Iterable[dict], links: dict, teacher_marked: Optional[set] = None,
                       cfg: CalibrationConfig = DEFAULT_CONFIG) -> tuple[list[Response], dict]:
     """check_sheets rows -> responses.
@@ -291,10 +302,14 @@ def checker_responses(sheets: Iterable[dict], links: dict, teacher_marked: Optio
     """
     teacher_marked = teacher_marked or set()
     tally = {"entries": 0, "usable": 0, "skipped": 0, "not_counted": 0, "low_confidence_excluded": 0, "unlinked": 0,
-             "bad_marks": 0, "sheet_not_checked": 0}
+             "bad_marks": 0, "sheet_not_checked": 0, "malformed": 0}
     out: list[Response] = []
     for sh in sheets:
-        entries = sh.get("per_question") or []
+        if not isinstance(sh, dict):
+            tally["malformed"] += 1
+            continue
+        entries, bad = dict_rows(sh.get("per_question"))
+        tally["malformed"] += bad
         if sh.get("status") not in TRUSTED_SHEET_STATUS:
             tally["sheet_not_checked"] += len(entries)
             continue
@@ -344,16 +359,21 @@ def contest_responses(attempts: Iterable[dict], questions: dict, links: dict, co
     (question_ref, labelled)} (a bank match); a question with no link keeps its own contest ref and label.
     contest_teacher: {contest_id: teacher_id}. Only submitted attempts count; an empty choice is a skip.
     """
-    tally = {"attempts": 0, "answers": 0, "usable": 0, "skipped": 0, "unknown_question": 0, "no_key": 0}
+    tally = {"attempts": 0, "answers": 0, "usable": 0, "skipped": 0, "unknown_question": 0, "no_key": 0, "malformed": 0}
     out: list[Response] = []
     for at in attempts:
+        if not isinstance(at, dict):
+            tally["malformed"] += 1
+            continue
         if at.get("status") not in ("submitted", "auto_submitted"):
             continue
         tally["attempts"] += 1
-        for a in at.get("answers") or []:
+        answers, bad = dict_rows(at.get("answers"))
+        tally["malformed"] += bad
+        for a in answers:
             tally["answers"] += 1
             q = questions.get(str(a.get("questionId")))
-            if q is None:
+            if q is None or not isinstance(q, dict):
                 tally["unknown_question"] += 1
                 continue
             ref, label = links.get(str(a.get("questionId"))) or (f"contest:{a.get('questionId')}", q.get("difficulty"))

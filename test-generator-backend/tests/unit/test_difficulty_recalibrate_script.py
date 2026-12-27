@@ -384,3 +384,19 @@ def test_rollback_rejects_a_backup_of_another_table(tmp_path):
 def test_config_flags_reach_the_estimator(tmp_path):
     _, s = run(world(), tmp_path, "--min-n", "100")
     assert s["measured"] == 0 and s["config"]["min_n"] == 100
+
+
+def test_malformed_json_rows_do_not_abort_the_run(tmp_path):
+    api = world()
+    for i, bad in enumerate(["abc", 5, [None], ["x"], [{"q_no": "1", "confidence": "low"}, None]]):
+        api.tables["check_sheets"].append({"id": f"bad{i}", "session_id": "S1", "teacher_id": "T1", "status": "approved",
+                                           "per_question": bad})
+    api.tables["contest_attempts"] = [{"id": f"at{i}", "contest_id": "C1", "status": "submitted", "answers": bad}
+                                      for i, bad in enumerate(["x", 3, [None], ["x"]])]
+    api.tables["check_sessions"][2]["rubric"] = {"questions": "not a list"}
+    api.tables["check_sessions"][1]["rubric"] = {"questions": [None, 4]}
+    rc, s = run(api, tmp_path)
+    assert rc == 0 and api.methods() == ["GET"]
+    assert s["measured"] == 1                                  # the good data is scored as before
+    md = (tmp_path / "d.md").read_text(encoding="utf-8")
+    assert "malformed entries skipped" in md and "malformed answers skipped" in md

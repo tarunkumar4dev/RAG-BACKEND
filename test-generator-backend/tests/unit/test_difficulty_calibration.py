@@ -399,3 +399,32 @@ def test_rapidfuzz_and_fallback_agree_when_rapidfuzz_is_installed():
     pytest.importorskip("rapidfuzz")
     item = Item("r1", STEM + "\n(a) 4/5 (b) 3/4 (c) 3/5 (d) 5/3", answer="(a) 4/5")
     assert dc.BankIndex(BANK, use_rapidfuzz=True).find(item) == idx().find(item)
+
+
+# ── malformed JSON columns: skipped and counted, never a crash ─────────────────
+
+@pytest.mark.parametrize("bad", ["abc", 5, [None], ["x"], {"q_no": "1"}, [1, "x", None]])
+def test_checker_responses_skip_and_count_malformed_per_question(bad):
+    good = {"q_no": "1", "max_marks": 1, "marks": 1, "counted": True}
+    sheets = [{"id": "a", "session_id": "s1", "teacher_id": "t1", "status": "approved", "per_question": bad},
+              {"id": "b", "session_id": "s1", "teacher_id": "t1", "status": "approved", "per_question": [good]},
+              None, "junk"]
+    out, tally = dc.checker_responses(sheets, {("s1", "1"): ("bank:1", "medium")})
+    assert len(out) == 1 and tally["usable"] == 1
+    expected_bad = 1 if not isinstance(bad, list) else len(bad)
+    assert tally["malformed"] == expected_bad + 2          # + the two non-dict sheets
+
+
+@pytest.mark.parametrize("bad", ["abc", 5, [None], ["x"], [1, None]])
+def test_contest_responses_skip_and_count_malformed_answers(bad):
+    qs = {"q1": {"contest_id": "c1", "correct_answer": "A", "difficulty": "easy"}}
+    attempts = [{"status": "submitted", "answers": bad},
+                {"status": "submitted", "answers": [{"questionId": "q1", "selected": "A"}]}, None, 7]
+    out, tally = dc.contest_responses(attempts, qs, {}, {"c1": "t1"})
+    assert len(out) == 1 and tally["usable"] == 1
+    assert tally["malformed"] == (1 if not isinstance(bad, list) else len(bad)) + 2
+
+
+def test_dict_rows_none_and_empty_are_not_malformed():
+    assert dc.dict_rows(None) == ([], 0) and dc.dict_rows([]) == ([], 0)
+    assert dc.dict_rows([{"a": 1}, None]) == ([{"a": 1}], 1)

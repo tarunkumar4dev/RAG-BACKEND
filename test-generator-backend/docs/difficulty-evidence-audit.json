@@ -15,27 +15,27 @@
   "text_match": true
  },
  "sheets": {
-  "with_per_question": 277,
-  "checked_or_approved": 272,
+  "with_per_question": 280,
+  "checked_or_approved": 276,
   "by_session_kind": {
-   "upload": 249,
+   "upload": 253,
    "assignment": 23
   },
-  "sessions": 85,
+  "sessions": 86,
   "teachers": 14
  },
  "questions_column_bank_question_id_exists": false,
  "evidence": {
   "checker, upload copies": {
-   "rows": 3333,
-   "linked_rows": 19,
-   "linked_questions": 11,
+   "rows": 3393,
+   "linked_rows": 21,
+   "linked_questions": 13,
    "via_direct": 0,
-   "via_text": 19,
-   "responses": 2809,
-   "skipped": 473,
-   "skip_rate": 0.1441,
-   "sessions": 84,
+   "via_text": 21,
+   "responses": 2848,
+   "skipped": 486,
+   "skip_rate": 0.1458,
+   "sessions": 85,
    "teachers": 13
   },
   "checker, test copies": {
@@ -89,14 +89,15 @@
  },
  "tallies": {
   "checker": {
-   "entries": 3586,
-   "usable": 18,
+   "entries": 3646,
+   "usable": 20,
    "skipped": 1,
-   "not_counted": 51,
+   "not_counted": 59,
    "low_confidence_excluded": 0,
-   "unlinked": 3516,
+   "unlinked": 3566,
    "bad_marks": 0,
-   "sheet_not_checked": 0
+   "sheet_not_checked": 0,
+   "malformed": 0
   },
   "contest": {
    "attempts": 60,
@@ -104,7 +105,8 @@
    "usable": 1149,
    "skipped": 250,
    "unknown_question": 0,
-   "no_key": 0
+   "no_key": 0,
+   "malformed": 0
   },
   "practice": {
    "attempts": 18,
@@ -112,8 +114,8 @@
    "unverified_or_ungraded": 18
   }
  },
- "responses": 1418,
- "questions_with_results": 247,
+ "responses": 1420,
+ "questions_with_results": 249,
  "measured": 0,
  "label_challenged": [],
  "confusion": {
@@ -141,13 +143,13 @@
   },
   "medium": {
    "easy": 9,
-   "medium": 135,
+   "medium": 136,
    "hard": 1
   },
   "hard": {
    "easy": 0,
    "medium": 16,
-   "hard": 55
+   "hard": 56
   }
  },
  "groups": [
@@ -186,6 +188,18 @@
    "successes": 422.0,
    "challenged": 0,
    "p_raw": 0.5994
+  },
+  {
+   "class_grade": "10",
+   "subject": "Mathematics",
+   "chapter": "Circles",
+   "labelled": "medium",
+   "questions": 1,
+   "measured": 0,
+   "n": 1,
+   "successes": 1.0,
+   "challenged": 0,
+   "p_raw": 1.0
   },
   {
    "class_grade": "10",
@@ -249,6 +263,18 @@
   },
   {
    "class_grade": "12",
+   "subject": "Chemistry",
+   "chapter": "Solutions",
+   "labelled": "hard",
+   "questions": 1,
+   "measured": 0,
+   "n": 1,
+   "successes": 0.4,
+   "challenged": 0,
+   "p_raw": 0.4
+  },
+  {
+   "class_grade": "12",
    "subject": "Mathematics",
    "chapter": "RELATIONS AND FUNCTIONS",
    "labelled": "medium",
@@ -284,52 +310,16 @@
    "p_raw": 0.8333
   }
  ],
- "text_matches": 12,
+ "text_matches": 14,
  "sample": [
   {
-   "session_id": "66ca7938-88c6-4363-9432-91a438663322",
-   "q_no": "11",
-   "bank_id": 35394,
-   "ratio": 1.0,
-   "text": "Show that the relation R defined in the set A of all polygons as R = {(P1, P2) : P1 and P2 have same number of sides}, is an equivalence relation. What is the set of all elements in A related to the right angle triangle T with sides 3, 4, and 5?",
-   "bank_text": "Show that the relation R defined in the set A of all polygons as R = {(P1, P2) : P1 and P2 have same number of sides}, is an equivalence relation. What is the set of all elements in A related to the right angle triangle T with sides 3, 4 and 5?",
+   "session_id": "6552026d-b3ff-42c6-952b-c415c4812588",
+   "q_no": "8",
+   "bank_id": 36144,
+   "ratio": 0.974,
+   "text": "What were the factors that forced Gorbachev to initiate reforms in the USSR?",
+   "bank_text": "What were the factors that forced Gorbachev to initiate the reforms in the USSR?",
    "bank_label": "medium"
-  },
-  {
-   "session_id": "40e01e8c-2088-47b0-8426-bb659440d832",
-   "q_no": "34",
-   "bank_id": 2961,
-   "ratio": 1.0,
-   "text": "A straight highway leads to the foot of a tower. A man standing at the top of the tower observes a car at an angle of depression of 30°, which is approaching the foot of the tower with a uniform speed. Six seconds later, the angle of depression of the car is found to be 60°. Find the time taken by the car to reach the foot of the tower from this point.",
-   "bank_text": "A straight highway leads to the foot of a tower. A man standing at the top of the tower observes a car at an angle of depression of 30°, which is approaching the foot of the tower with a uniform speed. Six seconds later, the angle of depression of the car is found to be 60°. Find the time taken by the car to reach the foot of the tower from this point.",
-   "bank_label": "hard"
-  },
-  {
-   "session_id": "4ea12d21-86f4-4987-b84e-bd153f4963af",
-   "q_no": "17",
-   "bank_id": 8321,
-   "ratio": 1.0,
-   "text": "Why does the colour of copper sulphate solution change when an iron nail is dipped in it?",
-   "bank_text": "Why does the colour of copper sulphate solution change when an iron nail is dipped in it?",
-   "bank_label": "easy"
-  },
-  {
-   "session_id": "46c842b7-a200-428d-982d-6609d557fe55",
-   "q_no": "3",
-   "bank_id": 119155,
-   "ratio": 0.994,
-   "text": "Two coins are tossed simultaneously. The probability of getting at least one head is:",
-   "bank_text": "Two coins are tossed simultaneously. The probability of getting atleast one head is",
-   "bank_label": "easy"
-  },
-  {
-   "session_id": "ae1346b8-4e8c-455d-8234-fc239ba6e65a",
-   "q_no": "1",
-   "bank_id": 96539,
-   "ratio": 0.9888,
-   "text": "Filiform apparatus in the embryo sac of an angiosperm is present at the micropyler tip of",
-   "bank_text": "Filiform apparatus in the embryo sac of an angiosperm is present at the micropylar tip of :",
-   "bank_label": "easy"
   },
   {
    "session_id": "ae1346b8-4e8c-455d-8234-fc239ba6e65a",
@@ -341,30 +331,12 @@
    "bank_label": "easy"
   },
   {
-   "session_id": "6552026d-b3ff-42c6-952b-c415c4812588",
-   "q_no": "8",
-   "bank_id": 36144,
-   "ratio": 0.974,
-   "text": "What were the factors that forced Gorbachev to initiate reforms in the USSR?",
-   "bank_text": "What were the factors that forced Gorbachev to initiate the reforms in the USSR?",
-   "bank_label": "medium"
-  },
-  {
-   "session_id": "1207a7ac-9bcc-4472-8f42-e9bb9c48ad7f",
-   "q_no": "34",
-   "bank_id": 2961,
+   "session_id": "40e01e8c-2088-47b0-8426-bb659440d832",
+   "q_no": "29",
+   "bank_id": 123156,
    "ratio": 1.0,
-   "text": "A straight highway leads to the foot of a tower. A man standing at the top of the tower observes a car at an angle of depression of 30°, which is approaching the foot of the tower with a uniform speed. Six seconds later, the angle of depression of the car is found to be 60°. Find the time taken by the car to reach the foot of the tower from this point.",
-   "bank_text": "A straight highway leads to the foot of a tower. A man standing at the top of the tower observes a car at an angle of depression of 30°, which is approaching the foot of the tower with a uniform speed. Six seconds later, the angle of depression of the car is found to be 60°. Find the time taken by the car to reach the foot of the tower from this point.",
-   "bank_label": "hard"
-  },
-  {
-   "session_id": "78fb1d2d-a0cd-432d-88e6-82fc5c15dd64",
-   "q_no": "13",
-   "bank_id": 44645,
-   "ratio": 1.0,
-   "text": "Which of the slides will result in the largest magnitude of velocity for the child at its bottom?",
-   "bank_text": "Which of the slides will result in the largest magnitude of velocity for the child at its bottom?",
+   "text": "Prove that the tangents drawn from an external point to a circle are equal in length.",
+   "bank_text": "Prove that the tangents drawn from an external point to a circle are equal in length.",
    "bank_label": "medium"
   },
   {
@@ -377,13 +349,58 @@
    "bank_label": "easy"
   },
   {
-   "session_id": "d140fd38-7105-4f81-852b-47d3add80f19",
-   "q_no": "3",
-   "bank_id": 94231,
+   "session_id": "40e01e8c-2088-47b0-8426-bb659440d832",
+   "q_no": "34",
+   "bank_id": 2961,
    "ratio": 1.0,
-   "text": "If HCF (850, 325) is 25, then LCM (850, 325) is :",
-   "bank_text": "If HCF (850, 325) is 25, then LCM (850, 325) is :",
+   "text": "A straight highway leads to the foot of a tower. A man standing at the top of the tower observes a car at an angle of depression of 30°, which is approaching the foot of the tower with a uniform speed. Six seconds later, the angle of depression of the car is found to be 60°. Find the time taken by the car to reach the foot of the tower from this point.",
+   "bank_text": "A straight highway leads to the foot of a tower. A man standing at the top of the tower observes a car at an angle of depression of 30°, which is approaching the foot of the tower with a uniform speed. Six seconds later, the angle of depression of the car is found to be 60°. Find the time taken by the car to reach the foot of the tower from this point.",
+   "bank_label": "hard"
+  },
+  {
+   "session_id": "ae1346b8-4e8c-455d-8234-fc239ba6e65a",
+   "q_no": "1",
+   "bank_id": 96539,
+   "ratio": 0.9888,
+   "text": "Filiform apparatus in the embryo sac of an angiosperm is present at the micropyler tip of",
+   "bank_text": "Filiform apparatus in the embryo sac of an angiosperm is present at the micropylar tip of :",
    "bank_label": "easy"
+  },
+  {
+   "session_id": "78fb1d2d-a0cd-432d-88e6-82fc5c15dd64",
+   "q_no": "13",
+   "bank_id": 44645,
+   "ratio": 1.0,
+   "text": "Which of the slides will result in the largest magnitude of velocity for the child at its bottom?",
+   "bank_text": "Which of the slides will result in the largest magnitude of velocity for the child at its bottom?",
+   "bank_label": "medium"
+  },
+  {
+   "session_id": "4ea12d21-86f4-4987-b84e-bd153f4963af",
+   "q_no": "17",
+   "bank_id": 8321,
+   "ratio": 1.0,
+   "text": "Why does the colour of copper sulphate solution change when an iron nail is dipped in it?",
+   "bank_text": "Why does the colour of copper sulphate solution change when an iron nail is dipped in it?",
+   "bank_label": "easy"
+  },
+  {
+   "session_id": "1207a7ac-9bcc-4472-8f42-e9bb9c48ad7f",
+   "q_no": "34",
+   "bank_id": 2961,
+   "ratio": 1.0,
+   "text": "A straight highway leads to the foot of a tower. A man standing at the top of the tower observes a car at an angle of depression of 30°, which is approaching the foot of the tower with a uniform speed. Six seconds later, the angle of depression of the car is found to be 60°. Find the time taken by the car to reach the foot of the tower from this point.",
+   "bank_text": "A straight highway leads to the foot of a tower. A man standing at the top of the tower observes a car at an angle of depression of 30°, which is approaching the foot of the tower with a uniform speed. Six seconds later, the angle of depression of the car is found to be 60°. Find the time taken by the car to reach the foot of the tower from this point.",
+   "bank_label": "hard"
+  },
+  {
+   "session_id": "66ca7938-88c6-4363-9432-91a438663322",
+   "q_no": "11",
+   "bank_id": 35394,
+   "ratio": 1.0,
+   "text": "Show that the relation R defined in the set A of all polygons as R = {(P1, P2) : P1 and P2 have same number of sides}, is an equivalence relation. What is the set of all elements in A related to the right angle triangle T with sides 3, 4, and 5?",
+   "bank_text": "Show that the relation R defined in the set A of all polygons as R = {(P1, P2) : P1 and P2 have same number of sides}, is an equivalence relation. What is the set of all elements in A related to the right angle triangle T with sides 3, 4 and 5?",
+   "bank_label": "medium"
   },
   {
    "session_id": "78fb1d2d-a0cd-432d-88e6-82fc5c15dd64",
@@ -393,6 +410,33 @@
    "text": "What will be the magnitude of velocity of the child at the bottom of the blue slide?",
    "bank_text": "What will be the magnitude of velocity of the child at the bottom of the blue slide?",
    "bank_label": "medium"
+  },
+  {
+   "session_id": "46c842b7-a200-428d-982d-6609d557fe55",
+   "q_no": "3",
+   "bank_id": 119155,
+   "ratio": 0.994,
+   "text": "Two coins are tossed simultaneously. The probability of getting at least one head is:",
+   "bank_text": "Two coins are tossed simultaneously. The probability of getting atleast one head is",
+   "bank_label": "easy"
+  },
+  {
+   "session_id": "d140fd38-7105-4f81-852b-47d3add80f19",
+   "q_no": "3",
+   "bank_id": 94231,
+   "ratio": 1.0,
+   "text": "If HCF (850, 325) is 25, then LCM (850, 325) is :",
+   "bank_text": "If HCF (850, 325) is 25, then LCM (850, 325) is :",
+   "bank_label": "easy"
+  },
+  {
+   "session_id": "b5b577e1-89b6-4f86-9289-9f83616e2199",
+   "q_no": "12",
+   "bank_id": 32692,
+   "ratio": 0.9962,
+   "text": "How many mL of 0.1 M HCl are required to react completely with 1g mixture of Na2CO3 and NaHCO3 containing equimolar amounts of both?",
+   "bank_text": "How many mL of 0.1 M HCl are required to react completely with 1 g mixture of Na2CO3 and NaHCO3 containing equimolar amounts of both?",
+   "bank_label": "hard"
   }
  ],
  "near_measured": [
@@ -477,5 +521,5 @@
    "labelled": "medium"
   }
  ],
- "run_id": "diffcal-20261227-072755"
+ "run_id": "diffcal-20261227-082208"
 }

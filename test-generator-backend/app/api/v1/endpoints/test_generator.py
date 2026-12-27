@@ -2188,6 +2188,9 @@ def _question_row_ids(supabase, test_id: str, questions: list) -> list:
     return ids
 
 
+_BIGINT_MAX = 9223372036854775807
+
+
 def _bank_question_id(q: dict, is_manual: bool):
     """The ncert_questions id of a question-bank (library) question, else None.
 
@@ -2196,10 +2199,14 @@ def _bank_question_id(q: dict, is_manual: bool):
     results back to the bank; never read by the paper itself.
     """
     def positive_int(v):
+        # ASCII digits only (str.isdigit accepts Arabic-Indic digits) and within bigint, else no link
         if isinstance(v, bool):
             return None
         s = str(v).strip() if v is not None else ""
-        return int(s) if s.isdigit() and int(s) > 0 else None
+        if not (s.isascii() and s.isdigit()):
+            return None
+        n = int(s)
+        return n if 0 < n <= _BIGINT_MAX else None
 
     if is_manual:
         return None
@@ -2266,15 +2273,22 @@ def _store_questions(supabase, rows: list) -> None:
             logger.error(f"Failed to save questions: {e}")
             raise HTTPException(status_code=500, detail="Failed to save questions. Please try again.")
         # A migration has not run yet: keep the paper, drop the extras. When the error names only the bank link
-        # (migration 74) just that field goes, so the rich fields are not lost with it.
+        # (migration 74) just that field goes first, so the rich fields are not lost with it; if the retry then
+        # names a rich column too, those go as well (a database with neither migration still saves, as before).
         logger.warning(f"questions saved without rich fields (migration pending?): {e}")
-    drop = {_BANK_LINK_FIELD} if _BANK_LINK_FIELD in err else set(_RICH_FIELDS) | {_BANK_LINK_FIELD}
-    try:
-        supabase.table("questions").upsert([{k: v for k, v in r.items() if k not in drop} for r in rows],
-                                           on_conflict="id").execute()
-    except Exception as e:
-        logger.error(f"Save retry without rich fields also failed: {e}")
-        raise HTTPException(status_code=500, detail="Failed to save questions. Please try again.")
+    everything = set(_RICH_FIELDS) | {_BANK_LINK_FIELD}
+    drops = [{_BANK_LINK_FIELD}, everything] if _BANK_LINK_FIELD in err else [everything]
+    for n, drop in enumerate(drops):
+        try:
+            supabase.table("questions").upsert([{k: v for k, v in r.items() if k not in drop} for r in rows],
+                                               on_conflict="id").execute()
+            return
+        except Exception as e:
+            err = str(e).lower()
+            last = n == len(drops) - 1
+            if last or ("column" not in err and "schema" not in err):
+                logger.error(f"Save retry without rich fields also failed: {e}")
+                raise HTTPException(status_code=500, detail="Failed to save questions. Please try again.")
 
 
 def _remove_dropped_questions(supabase, test_id: str, keep_ids: list) -> None:

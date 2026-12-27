@@ -8,6 +8,8 @@ app/services/difficulty_calibration.py), and estimates a difficulty per question
 stored label's band, 90% interval). It writes docs/difficulty-evidence-audit.md and a JSON summary.
 
   python scripts/difficulty_recalibrate.py                         # dry run: GET requests only, writes the two files
+                                                                   # (it OVERWRITES docs/difficulty-evidence-audit.md/.json; pass
+                                                                   #  --doc PATH --json-out PATH to write elsewhere)
   python scripts/difficulty_recalibrate.py --no-match              # skip the whole-bank text match (direct links only)
   python scripts/difficulty_recalibrate.py --apply --backup-dir D  # upserts question_difficulty_stats (migration 74) ONLY
   python scripts/difficulty_recalibrate.py --rollback D/difficulty_stats_backup_<stamp>.json
@@ -171,7 +173,7 @@ def fetch_test_questions(api, test_ids: list) -> tuple[list[dict], bool]:
 
 def fetch_teacher_marks(api, sheets: list[dict]) -> set:
     """{(sheet_id, q_no)} where the teacher typed the marks - only looked up for sheets with a low-confidence entry."""
-    need = [s["id"] for s in sheets if any(str(e.get("confidence") or "").lower() == "low" for e in s.get("per_question") or [])]
+    need = [s["id"] for s in sheets if any(str(e.get("confidence") or "").lower() == "low" for e in dc.dict_rows(s.get("per_question"))[0])]
     marked: set = set()
     for i in range(0, len(need), IN_CHUNK):
         chunk = need[i:i + IN_CHUNK]
@@ -201,7 +203,7 @@ def build_links(sessions: dict, sheets: list[dict], rubrics: dict, test_question
     tq_by_test: dict[str, dict[str, dict]] = defaultdict(dict)
     for q in test_questions:
         tq_by_test[str(q["test_id"])][str(q.get("position"))] = q
-    needed = {(s["session_id"], str(e.get("q_no"))) for s in sheets for e in s.get("per_question") or []}
+    needed = {(s["session_id"], str(e.get("q_no"))) for s in sheets for e in dc.dict_rows(s.get("per_question"))[0]}
     links, meta, matches, kinds = {}, {}, [], {}
 
     def link(session_id, q_no, bank_id, how, text, ratio=None):
@@ -228,7 +230,7 @@ def build_links(sessions: dict, sheets: list[dict], rubrics: dict, test_question
             item = dc.Item((session_id, q_no), str(tq.get("text") or ""), [str(o) for o in opts],
                            str(tq.get("correct_answer") or ""), (tq.get("format") == "mcq") if tq.get("format") else None)
         else:
-            rq = next((x for x in (rubrics.get(session_id) or []) if str(x.get("q_no")) == q_no), None)
+            rq = next((x for x in dc.dict_rows(rubrics.get(session_id))[0] if str(x.get("q_no")) == q_no), None)
             if rq is None:
                 continue
             at = str(rq.get("answer_type") or "").lower()
@@ -258,7 +260,7 @@ def compute(api, cfg: dc.CalibrationConfig, match: bool = True, seed: int = 2026
     sessions = {s["id"]: s for s in get_all(api, "check_sessions",
                                             "id,teacher_id,source,test_id,assignment_id,subject,class_grade,rubric_status,rubric")}
     sheets = get_all(api, "check_sheets", "id,session_id,teacher_id,status,per_question", {"per_question": "not.is.null"})
-    sheets = [s for s in sheets if s.get("per_question")]
+    sheets = [s for s in sheets if isinstance(s, dict) and s.get("per_question")]
     trusted = [s for s in sheets if s.get("status") in dc.TRUSTED_SHEET_STATUS]
     rubrics = {sid: (s.get("rubric") or {}).get("questions") or [] for sid, s in sessions.items()
                if isinstance(s.get("rubric"), dict)}
@@ -319,7 +321,7 @@ def compute(api, cfg: dc.CalibrationConfig, match: bool = True, seed: int = 2026
         for s in trusted:
             if (sessions.get(s["session_id"]) or {}).get("source") != kind:
                 continue
-            for e in s.get("per_question") or []:
+            for e in dc.dict_rows(s.get("per_question"))[0]:
                 rows += 1
                 key = (s["session_id"], str(e.get("q_no")))
                 if key in links:
@@ -339,9 +341,9 @@ def compute(api, cfg: dc.CalibrationConfig, match: bool = True, seed: int = 2026
     c_rows = c_linked = c_resp_n = c_skip = 0
     c_sess, c_teach = set(), set()
     for at in attempts:
-        if at.get("status") not in ("submitted", "auto_submitted"):
+        if not isinstance(at, dict) or at.get("status") not in ("submitted", "auto_submitted"):
             continue
-        for a in at.get("answers") or []:
+        for a in dc.dict_rows(at.get("answers"))[0]:
             c_rows += 1
             c_linked += str(a.get("questionId")) in contest_links
             q = contest_q.get(str(a.get("questionId")))
@@ -439,9 +441,10 @@ def render_doc(res: dict, run_id: str) -> str:
         "",
         f"- checker: {t['checker']['usable']} used; {t['checker']['skipped']} skipped (not attempted: skip rate, not a zero); "
         f"{t['checker']['not_counted']} not counted (OR alternatives); {t['checker']['low_confidence_excluded']} low-confidence without teacher marks; "
-        f"{t['checker']['unlinked']} with no bank question; {t['checker']['bad_marks']} unusable marks; {t['checker']['sheet_not_checked']} on sheets not yet checked.",
+        f"{t['checker']['unlinked']} with no bank question; {t['checker']['bad_marks']} unusable marks; {t['checker']['sheet_not_checked']} on sheets not yet checked; "
+        f"{t['checker']['malformed']} malformed entries skipped.",
         f"- contests: {t['contest']['attempts']} submitted attempts, {t['contest']['answers']} answers, {t['contest']['usable']} scored, {t['contest']['skipped']} skipped, "
-        f"{t['contest']['unknown_question']} for an unknown question, {t['contest']['no_key']} without a letter key.",
+        f"{t['contest']['unknown_question']} for an unknown question, {t['contest']['no_key']} without a letter key; {t['contest']['malformed']} malformed answers skipped.",
         f"- practice: {t['practice']['attempts']} attempts, {t['practice']['usable']} verified and graded, {t['practice']['unverified_or_ungraded']} not usable.",
         "",
         "## 4. Result",
@@ -496,7 +499,7 @@ def render_doc(res: dict, run_id: str) -> str:
         "## 7. Run it",
         "",
         "```",
-        "python scripts/difficulty_recalibrate.py                          # dry run, GET only; rewrites this file and the JSON",
+        "python scripts/difficulty_recalibrate.py                          # dry run, GET only; OVERWRITES this file and the JSON (use --doc / --json-out to write elsewhere)",
         "python scripts/difficulty_recalibrate.py --apply --backup-dir <dir>   # needs migration 74; writes question_difficulty_stats only",
         "python scripts/difficulty_recalibrate.py --rollback <dir>/difficulty_stats_backup_<stamp>.json",
         "```",
