@@ -1221,7 +1221,12 @@ def _flag_key_conflict(item: dict, question_text: str) -> None:
         item["key_conflict"] = note
 
 
+def _reconcile_on() -> bool:
+    return os.getenv("CHECKER_MARKS_RECONCILE", "off").strip().lower() in ("on", "true", "1")
+
+
 def _validate_rubric(rubric: dict) -> dict:
+    reconcile = _reconcile_on()
     questions = [q for q in (rubric.get("questions") or []) if isinstance(q, dict)]
     for q in questions:
         _clean_option(q)
@@ -1229,7 +1234,10 @@ def _validate_rubric(rubric: dict) -> dict:
             if isinstance(sp, dict):
                 _clean_option(sp)
         q["q_no"] = str(q.get("q_no") or "").strip() or "?"
-        q["marks"] = _num(q.get("marks"), 1.0)
+        raw_marks = q.get("marks")
+        q["marks"] = _num(raw_marks, 1.0)
+        if reconcile and (raw_marks is None or (isinstance(raw_marks, str) and not raw_marks.strip())):
+            q["marks_unresolved"] = True
         sec = str(q.get("section") or "").strip()
         q["section"] = re.sub(r"(?i)^section\s*", "", sec).upper() or None
         q["or_group"] = str(q["or_group"]) if q.get("or_group") not in (None, "", "null") else None
@@ -1272,7 +1280,25 @@ def _validate_rubric(rubric: dict) -> dict:
     rubric["questions"] = questions
     rubric["stated_max_marks"] = _num(rubric.get("stated_max_marks")) or None
     rubric["_computed_total"] = _counted_total(questions)
-    rubric["total_marks"] = rubric["stated_max_marks"] or rubric["_computed_total"]
+
+    stated = rubric["stated_max_marks"]
+    computed = rubric["_computed_total"]
+    has_unresolved = any(q.get("marks_unresolved") for q in questions)
+
+    if reconcile and stated and (abs(stated - computed) > 0.01 or has_unresolved):
+        rubric["marks_reconciliation_status"] = "mismatch"
+        rubric["marks_reconciliation_evidence"] = {
+            "stated_total": stated,
+            "computed_total": computed,
+            "unresolved_questions": [q["q_no"] for q in questions if q.get("marks_unresolved")],
+            "per_question": {q["q_no"]: q["marks"] for q in questions},
+        }
+        rubric["total_marks"] = computed
+        logger.info(f"[RUBRIC] marks reconciliation mismatch: stated {stated:g}, computed {computed:g}, "
+                    f"unresolved {[q['q_no'] for q in questions if q.get('marks_unresolved')]}")
+    else:
+        rubric["total_marks"] = stated or computed
+
     rubric["total_questions"] = len({q["q_no"].replace("-OR", "") for q in questions})
     return rubric
 

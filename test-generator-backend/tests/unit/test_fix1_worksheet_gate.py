@@ -21,6 +21,7 @@ OTHER = "99999999-2222-3333-4444-555555555555"
 @pytest.fixture
 def ws(monkeypatch, no_network):  # noqa: F811
     prompts, usage = [], {"checks": 0, "records": 0, "allowed": True}
+    monkeypatch.delenv("WORKSHEET_DEV_UNLIMITED", raising=False)   # a developer's local .env must not skip the gate
 
     async def verify(token):
         return auth.AuthUser(id=USER, email=None, is_anonymous=False, role="authenticated") if token == "good" else None
