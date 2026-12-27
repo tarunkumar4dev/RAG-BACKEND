@@ -12,8 +12,9 @@ from typing import Optional, List
 from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel, Field, field_validator
 
-from app.core.auth import verify_token
+from app.core.auth import require_teacher, require_user, verify_token
 from app.core.database import get_supabase_admin
+from app.core.quota import ACTION_QUIZ, consume, meter, release
 from app.services.youtube_transcript_service import (
     fetch_video_data,
     TranscriptFetchError,
@@ -41,10 +42,8 @@ async def get_optional_user_id(request: Request) -> Optional[str]:
 
 
 async def get_required_user_id(request: Request) -> str:
-    user_id = await get_optional_user_id(request)
-    if not user_id:
-        raise HTTPException(status_code=401, detail="Authentication required")
-    return user_id
+    """The signed-in teacher (every caller below is a teacher endpoint)."""
+    return (await require_teacher(request, await require_user(request))).id
 
 
 # ═══════════════════════════════════════════════════════════
@@ -224,6 +223,7 @@ async def create_quiz(payload: CreateQuizRequest, request: Request):
         except TranscriptFetchError as e:
             raise HTTPException(status_code=400, detail={"code": e.code, "message": e.message})
 
+        rsv = meter(teacher_id, ACTION_QUIZ)
         try:
             questions = generate_questions_from_transcript(
                 transcript=transcript_text,
@@ -234,8 +234,12 @@ async def create_quiz(payload: CreateQuizRequest, request: Request):
                 focus=payload.focus,
                 user_id=teacher_id,
             )
-        except QuestionGenerationError as e:
+        except Exception as e:
+            release(rsv)
+            if not isinstance(e, QuestionGenerationError):
+                raise
             raise HTTPException(status_code=500, detail={"code": e.code, "message": e.message})
+        consume(rsv)
 
     elif payload.source_type == "manual":
         if not payload.manual_questions:

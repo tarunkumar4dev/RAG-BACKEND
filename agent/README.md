@@ -192,7 +192,7 @@ one short spoken sentence. Hindi, English and Roman Hinglish. Plan, data flow, l
 - Usage counts (day + month) live in the agent store table `voice_usage` (institute_id + user_id + period): shared
   by every process, restart-safe; checked before a paid request (plan/month → 403, today → 429 + Retry-After),
   +1 after success. `GET /agent/admin/voice-usage?month=YYYY-MM` (institute admin: own; `AGENT_METRICS_TOKEN`: all).
-  The monthly plan limit: `plans.voice_monthly_limit` via `a4_voice_allowance` (product migration 32); demo
+  The monthly plan limit: `entitlements` `voice_query` via `a4_voice_allowance` (product migration 70); demo
   `VOICE_DEMO_MONTHLY_LIMIT` (100).
 - Startup: one shared keep-alive HTTP client for Sarvam; `warmup()` makes one tiny STT + TTS call so the connection
   is open and a bad `SARVAM_API_KEY` is logged at boot (`VOICE_WARMUP=0` to skip). Every trace record carries

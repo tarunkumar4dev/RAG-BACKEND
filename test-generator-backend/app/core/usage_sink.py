@@ -44,7 +44,7 @@ PROVIDER_CALL_SITES = {
     "app/services/worksheet_service.py": ("ai_events", "worksheet_module"),
     "app/api/v1/endpoints/modules.py": ("ai_events", "worksheet_direct"),
     "app/services/smart_assignment_service.py": ("checker", "checker_usage_events"),
-    "app/services/module_service.py": ("sink", "module_process / module_test"),
+    "app/services/module_service.py": ("ai_events", "module_ocr / module_process / module_test (_log_module_usage)"),
     "app/services/contest_import_gemini.py": ("via", "app/services/contest_import_service.py"),
     "app/services/community_quiz_generator.py": ("sink", "community_quiz"),
     "app/api/v1/endpoints/chat.py": ("sink", "chat"),

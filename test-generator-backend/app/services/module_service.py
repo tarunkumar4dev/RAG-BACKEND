@@ -70,16 +70,20 @@ def _gemini_api_key() -> str:
     return k
 
 
-def _call_gemini_with_fallback(contents, config=None, model=None, feature=None, user_id=None):
-    """ONE Gemini generate_content call (the name is kept for callers). No key rotation, no retry.
-    feature (module_process / module_test): the call's tokens go to the cost dashboard (app/core/usage_sink)."""
+def _call_gemini_with_fallback(contents, config=None, model=None):
+    """ONE Gemini generate_content call (the name is kept for callers). No key rotation, no retry."""
     genai = get_genai()
     client = genai.Client(api_key=_gemini_api_key())
-    response = client.models.generate_content(model=model or GEMINI_MODEL, contents=contents, config=config)
-    if feature:
-        from app.core import usage_sink
-        usage_sink.emit_response(feature, model or GEMINI_MODEL, response, user_id=user_id)
-    return response
+    return client.models.generate_content(model=model or GEMINI_MODEL, contents=contents, config=config)
+
+
+def _log_module_usage(feature, user_id, response, outcome="ok"):
+    """One ai_events row per paid call. Never breaks the work it describes."""
+    try:
+        from app.core.usage_log import log_usage, usage_from_response
+        log_usage(feature, user_id, usage_from_response(GEMINI_MODEL, response), outcome=outcome)
+    except Exception as e:
+        logger.warning(f"usage log skipped ({feature}): {type(e).__name__}")
 
 
 # ═══════════════════════════════════════════════════════════
@@ -272,7 +276,7 @@ class ModuleService:
         return full_text, page_count, False
 
     @staticmethod
-    def _extract_with_gemini(file_bytes, teacher_id=None):
+    def _extract_with_gemini(file_bytes, user_id=None):
         """Use Gemini to OCR a scanned PDF: one upload, one call (no key rotation)."""
         genai = get_genai()
         client = genai.Client(api_key=_gemini_api_key())
@@ -292,8 +296,7 @@ class ModuleService:
                 ],
                 config={"temperature": 0.1, "max_output_tokens": 65000},
             )
-            from app.core import usage_sink
-            usage_sink.emit_response("module_process", GEMINI_MODEL, response, user_id=teacher_id)
+            _log_module_usage("module_ocr", user_id, response)
             return response.text
         finally:
             import os as _os
@@ -346,7 +349,7 @@ class ModuleService:
 
 
     @staticmethod
-    def _generate_summary(full_text, subject, class_level, page_count, teacher_id=None):
+    def _generate_summary(full_text, subject, class_level, page_count, user_id=None):
         """Generate comprehensive, detailed module summary using Gemini with key fallback."""
         text_for_prompt = full_text[:800000]
 
@@ -461,9 +464,8 @@ CRITICAL RULES:
         response = _call_gemini_with_fallback(
             contents=prompt,
             config={"temperature": 0.2, "max_output_tokens": 65000, "response_mime_type": "application/json"},
-            feature="module_process", user_id=teacher_id,
         )
-
+        _log_module_usage("module_process", user_id, response)
 
         try:
             return json.loads(response.text)
@@ -789,11 +791,13 @@ Output ONLY valid JSON."""
             response = _call_gemini_with_fallback(
                 contents=prompt,
                 config={"temperature": 0.4, "max_output_tokens": 16000, "response_mime_type": "application/json"},
-                feature="module_test", user_id=teacher_id,
             )
-
-
-            test_data = json.loads(response.text)
+            try:
+                test_data = json.loads(response.text)
+            except Exception:
+                _log_module_usage("module_test", teacher_id, response, outcome="failed")
+                raise
+            _log_module_usage("module_test", teacher_id, response)
             test_data["module_id"] = module_id
             test_data["source"] = "module"
 

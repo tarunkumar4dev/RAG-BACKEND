@@ -32,24 +32,27 @@ class _Genai:
 
 @pytest.fixture
 def module_service(monkeypatch):
+    """Modules are recorded by main's module_service._log_module_usage -> usage_log.log_usage (ai_events), not the sink."""
     from app.services import module_service as ms
+    from app.core import usage_log
     monkeypatch.setenv("GEMINI_API_KEY", "test-key-not-real")
     monkeypatch.setattr(ms, "get_genai", lambda: _Genai())
+    ms.logged = []
+    monkeypatch.setattr(usage_log, "log_usage", lambda feature, uid, u, **k: ms.logged.append((feature, uid, k.get("outcome", "ok"), u["input_tokens"], u["output_tokens"])) or {})
     return ms
 
 
-def test_module_summary_is_module_process_with_the_teacher(module_service, rows):
+def test_module_summary_is_module_process_with_the_teacher(module_service):
     module_service.ModuleService._generate_summary("text " * 20, "Science", "10", 3, UID)
-    assert [(r["feature"], r["user_id"]) for r in rows] == [("module_process", UID)]
-    assert (rows[0]["input_tokens"], rows[0]["output_tokens"]) == (1000, 320)
+    assert module_service.logged == [("module_process", UID, "ok", 1000, 320)]
 
 
-def test_module_scanned_pdf_ocr_is_module_process(module_service, rows):
+def test_module_scanned_pdf_ocr_is_recorded(module_service):
     module_service.ModuleService._extract_with_gemini(b"%PDF-1.4 x", UID)
-    assert [(r["feature"], r["user_id"]) for r in rows] == [("module_process", UID)]
+    assert [(f, u) for f, u, *_ in module_service.logged] == [("module_ocr", UID)]
 
 
-def test_module_to_test_is_module_test(module_service, rows, monkeypatch):
+def test_module_to_test_is_module_test(module_service, monkeypatch):
     class Conn:
         def cursor(self):
             return self
@@ -62,18 +65,7 @@ def test_module_to_test_is_module_test(module_service, rows, monkeypatch):
     monkeypatch.setattr(module_service, "get_db_connection", lambda: Conn())
     data, err = module_service.ModuleService.generate_test_from_module("m1", UID, num_questions=2)
     assert err is None and data["source"] == "module"
-    assert [(r["feature"], r["user_id"]) for r in rows] == [("module_test", UID)]
-
-
-def test_module_call_without_a_feature_records_nothing(module_service, rows):
-    module_service._call_gemini_with_fallback("hello")
-    assert rows == []
-
-
-def test_module_reply_without_usage_is_not_recorded(module_service, rows, monkeypatch):
-    monkeypatch.setattr(module_service, "get_genai", lambda: _Genai(um=None))
-    module_service._call_gemini_with_fallback("hello", feature="module_process", user_id=UID)
-    assert rows == []
+    assert [(f, u) for f, u, *_ in module_service.logged] == [("module_test", UID)]
 
 
 def test_chat_emits_chat_event_with_provider_tokens(rows, monkeypatch):

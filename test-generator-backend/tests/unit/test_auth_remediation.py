@@ -93,6 +93,9 @@ def test_module_endpoints_require_jwt_and_reject_mismatches(monkeypatch):
     monkeypatch.setattr(ModuleService, "delete_module", staticmethod(lambda mid, tid: (tid == uid and mid == "mod-1", None)))
     monkeypatch.setattr(ModuleService, "process_module", staticmethod(lambda mid: {"success": True, "module_id": mid}))
     monkeypatch.setattr(ModuleService, "generate_test_from_module", staticmethod(lambda **kw: ({"questions": []}, None)))
+    # plan quota has its own tests (test_entitlements_pg.py); here it always allows
+    monkeypatch.setattr("app.api.v1.endpoints.modules.reserve", lambda *a: None)
+    monkeypatch.setattr("app.api.v1.endpoints.modules.meter", lambda *a: None)
 
     try:
         # Mismatched teacher_id -> 403 across all module endpoints

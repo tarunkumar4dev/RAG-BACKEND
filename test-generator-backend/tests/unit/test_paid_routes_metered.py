@@ -42,6 +42,9 @@ def provider_call(tag="GRADE", model="gemini-3.8-flash"):
 def check_client(monkeypatch):
     from app.main import app
     app.dependency_overrides[require_user] = lambda: AuthUser(id=UID, email="t@x.in", is_anonymous=False, role="authenticated")
+    app.dependency_overrides[sar.require_teacher] = app.dependency_overrides[require_user]
+    import contextlib
+    monkeypatch.setattr(sar, "metered", lambda uid, action: contextlib.nullcontext())   # the plan counter has its own tests
     monkeypatch.setattr(sar, "_checks_today", lambda uid: 0)
     monkeypatch.setattr(sar, "_save_to_db", lambda **k: None)
     yield TestClient(app, raise_server_exceptions=False)
@@ -320,9 +323,16 @@ def _paid_functions():
                     yield rel, fn, used
 
 
+# Metered by the function that calls them, inside its usage_meter (checked by test_covered_by_caller_really_is).
+COVERED_BY_CALLER = {("app/services/answer_checker/orientation.py", "confirm"):
+                     ("app/services/answer_checker/copy_check.py", "grade_copy")}
+
+
 def test_every_function_that_makes_a_paid_call_records_it():
     bad = []
     for rel, fn, used in _paid_functions():
+        if (rel, fn.name) in COVERED_BY_CALLER:
+            continue
         if not (_names(fn) & RECORDERS):
             bad.append(f"{rel}:{fn.name} calls {sorted(used)} with no usage recording in the same function")
     assert not bad, "\n".join(bad)
@@ -338,6 +348,18 @@ def test_contest_import_records_once_per_import(events, monkeypatch):
     assert [(e["feature"], e["user_id"], e["outcome"]) for e in events] == [("contest_import", UID, "ok")]
 
 
+def test_covered_by_caller_really_is():
+    """The caller must run the paid function INSIDE a `with usage_meter()` block."""
+    for (rel, name), (caller_rel, caller) in COVERED_BY_CALLER.items():
+        tree = ast.parse((APP.parent / caller_rel).read_text(encoding="utf-8"))
+        fn = next(f for f in ast.walk(tree) if isinstance(f, ast.FunctionDef) and f.name == caller)
+        ok = any(isinstance(w, ast.With) and any("usage_meter" in _names(i.context_expr) for i in w.items)
+                 and name in {n.func.attr for b in w.body for n in ast.walk(b)
+                              if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute)}
+                 for w in ast.walk(fn))
+        assert ok, f"{caller_rel}:{caller} no longer calls {name} inside usage_meter()"
+
+
 def test_the_set_of_paid_functions_is_pinned():
     """A new function that makes a paid call must be added here on purpose (and metered: the test above)."""
     assert sorted({(r.split("/")[-1], f.name) for r, f, _ in _paid_functions()}) == sorted([
@@ -346,7 +368,7 @@ def test_the_set_of_paid_functions_is_pinned():
         ("copy_checker_router.py", "_build_session_rubric"), ("smart_assignment_router.py", "_check_submission"),
         ("smart_assignment_router.py", "_ensure_rubric"), ("smart_assignment_router.py", "check"),
         ("copy_check.py", "grade_copy"), ("job_worker.py", "_rubric_job"), ("job_worker.py", "_session_rubric_job"),
-        ("job_worker.py", "_advice_job"), ("job_worker.py", "_second_check"), ("job_worker.py", "_solutions_job")])
+        ("orientation.py", "confirm"), ("job_worker.py", "_advice_job"), ("job_worker.py", "_second_check"), ("job_worker.py", "_solutions_job")])
 
 
 if __name__ == "__main__":

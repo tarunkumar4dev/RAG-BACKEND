@@ -7,20 +7,19 @@ institute and teacher, in rupees. No new database table or SQL: it reads what is
 
 | Feature key | Source rows | Written by |
 |---|---|---|
-| `paper_generator` | `ai_events.feature` = paper, paper_cbse, paper_whatsapp, worksheet_*, module_test | `usage_log.log_usage` (both `/generate` and `/generate-frontend`, worksheets); `usage_sink` (WhatsApp papers, module tests) |
+| `paper_generator` | `ai_events.feature` = paper, paper_cbse, paper_whatsapp, worksheet_*, module_test | `usage_log.log_usage` (both `/generate` and `/generate-frontend`, worksheets); `usage_sink` (WhatsApp papers); module tests by `module_service._log_module_usage` |
 | `regenerate_question` | question_regen | `usage_log.log_usage` |
 | `answer_key` | paper_verify | `usage_log.log_usage` |
 | `test_checker` | every `checker_usage_events` row, and `ai_events.feature` = assignment_check | answer checker (`usage_cost.emit_usage_event`); the assignment checker routes (`/smart-assignment-checker/check`, rubric build, submission grading) through `usage_sink` |
 | `voice_agent` | agent, voice | the voice agent (separate worker) |
 | `practice` | practice* | nothing yet (practice makes no model calls) |
 | `pyq_extract` | pyq_extract | nothing yet |
-| `other` | everything else: module_process, contest_import, chat, community_quiz | `usage_sink` |
+| `other` | everything else: module_process, module_ocr, contest_import, chat, community_quiz | `module_service._log_module_usage` (modules), `usage_sink` (the rest) |
 
 `ai_events` is in dollars and is converted at **84 rupees per dollar** (`USD_TO_INR` env overrides). The checker table is
 already in rupees. All eight feature keys are always in the answer, with zeros when nothing was spent.
 
-New in this change: `app/core/usage_sink.py` records the call sites that used to be unrecorded (module processing and
-module-to-test, contest import, WhatsApp papers, chat, community quiz) as `ai_events` rows. It queues the row in memory and a
+New in this change: `app/core/usage_sink.py` records the call sites that used to be unrecorded (contest import, WhatsApp papers, chat, community quiz) as `ai_events` rows. It queues the row in memory and a
 background thread writes it at once (a row on an empty queue goes out within about 50 ms; while an insert is slow the next
 insert takes up to 20 rows; 2.5 s timeout). It never blocks or fails the user's request; a
 failed insert drops the batch and logs `usage sink: dropped N ai_events rows`. A row queued just before a serverless instance

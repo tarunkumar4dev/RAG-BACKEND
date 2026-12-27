@@ -104,10 +104,8 @@ async def create_contest(
     Returns a shareable link.
     """
     try:
-        teacher_id = await get_optional_user_id(request)
-        if not teacher_id and request.headers.get("Authorization", "").startswith("Bearer "):
-            # unchanged behaviour (old clients), but no longer silent: this contest gets no teacher_id
-            logger.warning("Create contest: a bearer token was sent but did not verify; the contest has no teacher")
+        from app.core.auth import require_teacher, require_user
+        teacher_id = (await require_teacher(request, await require_user(request))).id  # students can't host contests
 
         if not body.questions or len(body.questions) == 0:
             raise HTTPException(status_code=400, detail="At least 1 question is required")

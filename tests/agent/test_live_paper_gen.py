@@ -1,5 +1,6 @@
 """Live-mode paper generation wiring (agent/core.py _generate_real): routes to the real generator, emits a preview
-and a deep link, marks the draft saved. No network: real_paper.generate is monkeypatched."""
+and a deep link, marks the draft saved. No network: real_paper.generate is monkeypatched. Generation needs the
+teacher's Confirm (draft["confirmed"], set by Agent.prepare_confirm): without it the tools answer awaiting_confirmation."""
 import uuid
 
 import pytest
@@ -33,14 +34,22 @@ def _blueprint(agent, emit):
 
 
 class _Args:
-    def __init__(self, did):
+    def __init__(self, did, question_ids=()):
         self.draft_id = uuid.UUID(did)
+        self.question_ids = list(question_ids)
+
+
+def _confirmed(agent, emit):
+    """A blueprint the teacher has confirmed (the on-screen Confirm), ready for generate_questions."""
+    did = _blueprint(agent, emit)
+    agent.prepare_confirm(did)
+    return did
 
 
 def test_generate_live_routes_to_real_generator(monkeypatch):
     agent = _agent()
     events = []
-    did = _blueprint(agent, events.append)
+    did = _confirmed(agent, events.append)
 
     def fake_generate(jwt, bp, session_id, draft_id, custom_instructions=None):
         assert jwt == "JWT"
@@ -58,7 +67,7 @@ def test_generate_live_routes_to_real_generator(monkeypatch):
     types = [e["type"] for e in events]
     assert "paper_preview" in types
     nav = [e for e in events if e["type"] == "ui_action" and e.get("action") == "navigate"]
-    assert nav and nav[0]["params"]["test"] == "T-123"
+    assert nav and nav[0]["params"] == {"test_id": "T-123"}   # the registry's typed param (query name "test")
     # the draft now carries the real test id, so save_draft confirms instead of refusing
     saved = agent._paper_tool("save_draft", _Args(did), events.append)
     assert saved["status"] == "saved" and saved["test_id"] == "T-123"
@@ -67,7 +76,7 @@ def test_generate_live_routes_to_real_generator(monkeypatch):
 def test_generate_live_chapter_not_found_emits_chips(monkeypatch):
     agent = _agent()
     events = []
-    did = _blueprint(agent, events.append)
+    did = _confirmed(agent, events.append)
     monkeypatch.setattr(RP, "generate", lambda *a, **k: {
         "status": "chapter_not_found", "suggestions": ["Life Processes", "Control and Coordination"],
         "message": "Us chapter ka source nahi mila. Kya aapka matlab tha: Life Processes?"})
@@ -80,11 +89,57 @@ def test_generate_live_chapter_not_found_emits_chips(monkeypatch):
 def test_generate_live_limit_reached_relayed(monkeypatch):
     agent = _agent()
     events = []
-    did = _blueprint(agent, events.append)
+    did = _confirmed(agent, events.append)
     monkeypatch.setattr(RP, "generate", lambda *a, **k: {
         "status": "limit_reached", "used": 30, "limit": 30, "message": "Limit poori ho gayi."})
     res = agent._paper_tool("generate_questions", _Args(did), events.append)
     assert res["status"] == "limit_reached" and res["message"] == "Limit poori ho gayi."
+
+
+def test_generate_and_regenerate_wait_for_confirm(monkeypatch):
+    """The hard gate: the model can never generate on its own, whatever it calls."""
+    calls = []
+    monkeypatch.setattr(RP, "generate", lambda *a, **k: calls.append("generate") or {"status": "ok"})
+    monkeypatch.setattr(RP, "regenerate_question", lambda *a, **k: calls.append("regen") or {"status": "ok"})
+    agent = _agent()
+    events = []
+    did = _blueprint(agent, events.append)
+    for tool in ("generate_questions", "regenerate_failed"):
+        res = agent._paper_tool(tool, _Args(did, ["q1"]), events.append)
+        assert res["status"] == "awaiting_confirmation", tool
+    assert calls == [] and not [e for e in events if e["type"] in ("paper_preview", "ui_action")]
+    bp_ev = [e for e in events if e["type"] == "blueprint"][0]
+    assert bp_ev["needs_confirmation"] is True and bp_ev["draft_id"] == did   # the client can confirm THIS draft
+
+
+def test_regenerate_failed_live_replaces_one_question_through_the_real_endpoint(monkeypatch):
+    agent = _agent()
+    events = []
+    did = _confirmed(agent, events.append)
+    gen = {"status": "ok", "test_id": "T-9", "exam_title": "Science", "total_marks": 20, "total_questions": 2,
+           "questions": [{"id": "q1", "text": "old one", "correctAnswer": "A", "marks": 1, "format": "mcq",
+                          "options": ["a", "b", "c", "d"], "validationStatus": "needs_review"},
+                         {"id": "q2", "text": "old two", "correctAnswer": "B", "marks": 1, "format": "mcq",
+                          "options": ["a", "b", "c", "d"], "validationStatus": "needs_review"}],
+           "usage": {}, "warnings": []}
+    monkeypatch.setattr(RP, "generate", lambda *a, **k: gen)
+    assert agent._paper_tool("generate_questions", _Args(did), events.append)["status"] == "ok"
+    seen = []
+
+    def fake_regen(jwt, q, bp, test_id=None, env=None):
+        seen.append((jwt, q["text"], test_id))
+        raw = {"text": "new one", "correctAnswer": "C", "marks": 1, "format": "mcq", "options": ["a", "b", "c", "d"],
+               "validationStatus": "needs_review"}
+        return {"status": "ok", "question": RP._preview_question(raw, bp), "raw": raw}
+
+    monkeypatch.setattr(RP, "regenerate_question", fake_regen)
+    events.clear()
+    res = agent._paper_tool("regenerate_failed", _Args(did, ["q2", "q9"]), events.append)
+    assert res["status"] == "ok" and res["regenerated"] == ["q2"]
+    assert seen == [("JWT", "old two", "T-9")]            # only q2 (q9 does not exist), as the teacher
+    pv = [e for e in events if e["type"] == "paper_preview"][0]
+    assert [q["text"] for q in pv["questions"]] == ["old one", "new one"] and pv["test_id"] == "T-9"
+    assert [q["id"] for q in pv["questions"]] == ["q1", "q2"]
 
 
 def test_save_draft_without_generation_still_read_only():
