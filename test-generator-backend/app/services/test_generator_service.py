@@ -33,7 +33,7 @@ from google.genai import types as genai_types
 
 from app.services.math_spans import MATH_SPAN, protect_math_json
 from app.core.config import settings
-from app.services import dedup_gate, maths_syllabus, question_gate as _question_gate
+from app.services import dedup_gate, maths_syllabus, paper_integrity, question_gate as _question_gate
 from app.services.generation_schema import question_reply_schema
 from app.services.rag_service import (
     ChapterContextMissing, build_context_pieces, chapters_without_context, chunks_for_chapter, is_sourceless_chapter,
@@ -2398,9 +2398,9 @@ def _dedup_text(q) -> str:
     return text
 
 
-def _dedupe_paper(questions: list) -> list:
+def _dedupe_paper(questions: list, dropped_out: Optional[list] = None) -> list:
     """Keeps the first of each duplicate group across the whole paper, in order. An OR alternative whose main
-    question was dropped goes with it."""
+    question was dropped goes with it. dropped_out, when given, receives (dropped question, the one it repeats)."""
     kept, seen, dropped_ids = [], [], set()
     for q in questions:
         if getattr(q, "_is_or", False) and getattr(q, "_or_of", None) in dropped_ids:
@@ -2426,9 +2426,85 @@ def _dedupe_paper(questions: list) -> list:
             if stats:
                 stats.add_drop()
             dropped_ids.add(q.id)
+            if dropped_out is not None:
+                dropped_out.append((q, dup_of))
             continue
         kept.append(q)
         seen.append((q, text, ek, nums, n))
+    return kept
+
+
+# Same question twice in one paper (paper_integrity.find_duplicates: same answer, same solved values, same wording).
+# Each repeat is replaced by ONE regenerated question (one model call, REGEN_CONTEXT_CHUNKS passages, the question it
+# repeated named at the END of the prompt), checked against the paper again. Capped: at most PAPER_REPAIR_MAX_CALLS
+# calls per paper in total (a normal paper makes none). A repeat that cannot be replaced is dropped, as before.
+PAPER_REPAIR_MAX_CALLS = 3
+
+
+def _row_for_question(rows, q):
+    fmt = q.format.value if hasattr(q.format, "value") else str(q.format)
+    same_chapter = [r for r in rows if r.chapter == q.chapter]
+    for r in same_chapter:
+        if (r.format.value if hasattr(r.format, "value") else str(r.format)) == fmt:
+            return r
+    return same_chapter[0] if same_chapter else None
+
+
+def _repair_paper(client, rows, request, context_chunks, models, questions: list, wording_dropped: list) -> list:
+    """questions: the paper after _dedupe_paper. wording_dropped: [(question, the one it repeated)] that _dedupe_paper
+    dropped. Returns the paper with every repeat replaced where the call cap and the model allow."""
+    kept = list(questions)
+    todo = list(wording_dropped)
+    gone = set()
+    for j, i, rule in paper_integrity.find_duplicates(kept):
+        q, twin = kept[j], kept[i]
+        logger.warning(f"  PAPER_DUPLICATE ({rule}): '{q.text[:60]}' repeats '{twin.text[:60]}'")
+        stats = _PAPER_STATS.get()
+        if stats:
+            stats.add_drop()
+        gone.add(q.id)
+        todo.append((q, twin))
+    if gone:      # an OR alternative goes with its dropped main question
+        kept = [q for q in kept if q.id not in gone and not (getattr(q, "_is_or", False) and getattr(q, "_or_of", None) in gone)]
+    if not todo:
+        return kept
+
+    stats = _PAPER_STATS.get()
+    calls = 0
+    for q, twin in todo:
+        if getattr(q, "_is_or", False):
+            continue
+        row = _row_for_question(rows, q)
+        if row is None or calls >= PAPER_REPAIR_MAX_CALLS or (stats and stats.budget_exhausted):
+            continue
+        try:
+            row1 = row.model_copy(update={"quantity": 1})
+            chunks = list(_own_chapter_chunks(row, request, context_chunks))[:REGEN_CONTEXT_CHUNKS]
+        except Exception as e:
+            logger.warning(f"  PAPER_REPAIR skipped for '{q.chapter}': {e}")
+            continue
+        avoid = re.sub(r"\s+", " ", twin.text or "").strip()[:300]
+        for attempt in range(2):
+            if calls >= PAPER_REPAIR_MAX_CALLS:
+                break
+            calls += 1
+            try:
+                made = _generate_for_chapter(client, row1, request, chunks, models[:1], errors=[], overshoot=0, avoid=avoid)
+            except Exception as e:
+                logger.warning(f"  PAPER_REPAIR call failed ({q.chapter}): {e}")
+                made = []
+            cand = made[0] if made else None
+            if cand is None:
+                continue
+            rule = paper_integrity.repeats_any(cand, kept)
+            if rule:
+                logger.warning(f"  PAPER_REPAIR: the new question repeats the paper again ({rule})")
+                avoid = (avoid + " | " + re.sub(r"\s+", " ", cand.text or "").strip()[:200])[:500]
+                continue
+            at = max((k for k, x in enumerate(kept) if x.chapter == cand.chapter), default=len(kept) - 1)
+            kept.insert(at + 1, cand)
+            logger.info(f"  PAPER_REPAIR: replaced a repeat in '{q.chapter}' ({calls} call(s) so far)")
+            break
     return kept
 
 
@@ -2797,6 +2873,17 @@ def _parse_batch(raw, chapter, request, section_key=None, context_chunks=None):
                 marking_scheme = None
         else:
             marking_scheme = None
+
+        # A mark line may only name something the question asks, and a long answer carries step-wise marks adding up
+        # to its marks (paper_integrity.align_marking: deterministic, no model call).
+        explanation, aligned, align_notes = paper_integrity.align_marking(
+            fmt, text, correct, explanation,
+            [(s.step, s.marks) for s in marking_scheme] if marking_scheme else None,
+            int(marks), has_answer_table=answer_table is not None)
+        if align_notes:
+            logger.warning(f"  MARKING_SCHEME fixed ({chapter.chapter}/{fmt}): {'; '.join(align_notes)}")
+        if aligned and fmt == "long_answer":
+            marking_scheme = [MarkingStep(step=s, marks=m) for s, m in aligned]
 
         raw_sub_parts = q.get("sub_parts")
         if isinstance(raw_sub_parts, list):
@@ -3401,7 +3488,11 @@ def _generate_for_chapter(client, chapter, request, context_chunks, models, sect
     # No top-up rounds (Gate 2 #4): a shortfall is returned as-is rather than paid for again.
 
     if len(all_qs) > target:
-        all_qs = all_qs[:target]
+        # The overshoot questions are already paid for: when the batch repeated itself, they replace the repeats
+        # (instead of cutting the tail), so a repeat costs no extra call.
+        repeats = {j for j, _i, _rule in paper_integrity.find_duplicates(all_qs)}
+        ranked = [k for k in range(len(all_qs)) if k not in repeats] + sorted(repeats)
+        all_qs = [all_qs[k] for k in sorted(ranked[:target])]
     logger.info(f"  '{chapter.chapter}': {len(all_qs)}/{target}")
     return all_qs
 
@@ -3977,7 +4068,9 @@ def generate_questions(request, context_chunks, feedback=None, cbse_pattern: boo
                 if qs:
                     all_questions.extend(qs)
 
-    all_questions = _dedupe_paper(all_questions)     # across rows (incl. the sub-rows of a Mixed row)
+    wording_dropped: list = []
+    all_questions = _dedupe_paper(all_questions, wording_dropped)     # across rows (incl. the sub-rows of a Mixed row)
+    all_questions = _repair_paper(client, valid_chapters, request, context_chunks, models, all_questions, wording_dropped)
     all_questions = _balance_mcq_keys(all_questions)
     if is_assignment:
         all_questions = organize_assignment_questions(all_questions)
