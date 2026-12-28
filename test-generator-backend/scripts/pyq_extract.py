@@ -38,6 +38,8 @@ import pyq_meta  # noqa: E402
 
 API ="https://generativelanguage.googleapis.com/v1beta/models"
 DATA_DIR = ROOT / "data" / "pyq"
+# This published collection predates variant-specific folders and question IDs.
+COMBINED_MATHS_DIR = DATA_DIR / "mathematics_10_2025"
 
 _SYLLABUS_PATH = ROOT / "syllabus" / "cbse_maths_2026_27.json"
 
@@ -330,7 +332,8 @@ TEXT_RULES = (
 )
 
 
-def schema(chapters: list, parts: list = ("A", "B-I", "B-II")) -> dict:
+def schema(chapters: list, parts: list = ("A", "B-I", "B-II"), figures: bool = False) -> dict:
+    """figures: ask, per question, whether it has a printed figure (cut from the page by scripts/pyq_figures.py)."""
     version = {
         "type": "OBJECT",
         "properties": {
@@ -357,9 +360,10 @@ def schema(chapters: list, parts: list = ("A", "B-I", "B-II")) -> dict:
                         "en": version,
                         "hi": version,
                         "answer": {"type": "STRING"},
+                        **({"figure": {"type": "BOOLEAN"}} if figures else {}),
                     },
                     "required": ["question_number", "part", "chapter", "question_type", "marks", "difficulty",
-                                 "en", "hi", "answer"],
+                                 "en", "hi", "answer"] + (["figure"] if figures else []),
                 },
             },
         },
@@ -532,6 +536,38 @@ BIOLOGY_TEXT_RULES = (
     "include the question number or the marks in the text."
 )
 
+# Class 10 Mathematics (Standard), CBSE 2025: five sections, LaTeX notation like the 2026 rows, figures cut from the
+# page by scripts/pyq_figures.py (the builder and the export show image_url; figure_ref without one = "figure missing").
+MATHS_10_TEXT_RULES = (
+    "Copy the wording exactly as printed (do not paraphrase, do not translate). Write every mathematical expression "
+    "in inline LaTeX between $…$, e.g. $\\sqrt{5}$, $\\frac{1}{4}$, $x^2 + 2x = 0$, $\\sin^2 A$, $30^\\circ$, "
+    "$\\triangle ABC \\sim \\triangle PQR$, $\\angle PQR$, $PQ \\parallel BC$, $AD \\perp BC$, $10\\sqrt{3}$ m, "
+    "$\\pi = \\frac{22}{7}$; words, names, plain numbers with units (2 cm, 4.5 cm) and single letters naming points stay "
+    "plain text. Use the same LaTeX in the Hindi version. Put a data table (class intervals and frequencies) inside "
+    "the text as a markdown table at the place it appears: a header row, a |---| separator, then one row per printed "
+    "row (a table printed as two long rows stays two rows). List sub-parts (i), (ii)… on separate lines. Do not "
+    "include the question number or the marks of the whole question in the text."
+)
+
+MATHS_10_RULES = """- Five sections: A (Q1–20, 1 mark each), B (Q21–25, 2 marks), C (Q26–31, 3 marks), D (Q32–35,
+  5 marks), E (Q36–38, case study, 4 marks). part = the section letter the question is printed in.
+- Q1–18 are MCQs. Q19 and Q20 are Assertion–Reason MCQs: the text is any lead-in line printed before the assertion
+  (e.g. "In an experiment of throwing a die,"), then "Assertion (A) : …" and "Reason (R) : …" each on its own line
+  (hi: "अभिकथन (A) : …", "तर्क (R) : …"). Their four options are printed only once, in the Directions above Q19:
+  copy those four options into EACH of Q19 and Q20, in en and in hi.
+- A case-study question (Q36–38) is ONE question of type case_study, marks 4: the passage, then each sub-question on
+  its own line — "(i) … (1 mark)", "(ii) … (1 mark)", "(iii) (a) … (2 marks)", "OR", "(iii) (b) … (2 marks)"; in hi
+  "(1 अंक)", "(2 अंक)" and "अथवा". Its (iii)(a) / (iii)(b) choice stays inside this one question.
+- figure: true when the question (or its case-study passage) has a printed figure, diagram, graph or picture, false
+  otherwise. Keep every figure question. Copy its text exactly as printed ("In the adjoining figure, …") and never
+  describe the figure in words: the figure itself is cut from the page separately.
+- question_type: mcq (Q1–20), short_answer (Q21–31), long_answer (Q32–35), case_study (Q36–38).
+- answer (in English): for mcq, the letter of the correct option, a colon and one line of working in LaTeX, e.g.
+  "B: $\\frac{AP}{PB} = \\frac{AQ}{QC}$ gives $AQ = 3$ cm". For every other type, a short answer key: the key steps
+  and the final values in LaTeX; for a proof, its main steps; for a case study (i), (ii), (iii)(a) and (iii)(b), each
+  on its own line. Work every answer out carefully and check it; if the printed question is ambiguous or flawed,
+  say so in one line."""
+
 PAPERS = {
     ("accountancy", "12"): {"parts": ["A", "B-I", "B-II"], "ranges": RANGES, "rules": ACCOUNTANCY_RULES},
     ("physics", "12"): {"parts": ["A", "B", "C", "D", "E"], "ranges": pyq_meta.auto_ranges(33),
@@ -555,7 +591,7 @@ PAPERS = {
                         "max_tokens": 16000},
     ("mathematics", "10"): {"parts": ["A", "B", "C", "D", "E"],
                             "ranges": [(1, 10), (11, 20), (21, 25), (26, 31), (32, 35), (36, 38)],
-                            "rules": MATHEMATICS_RULES},
+                            "rules": MATHS_10_RULES, "text_rules": MATHS_10_TEXT_RULES, "figures": True},
     ("mathematics", "11"): {"parts": ["A", "B", "C", "D", "E"],
                             "ranges": [(1, 10), (11, 20), (21, 25), (26, 31), (32, 35), (36, 38)],
                             "rules": MATHEMATICS_RULES},
@@ -757,7 +793,7 @@ def paper_code(pdf: Path) -> str:
     return "/".join(m.groups())
 
 
-_EN_START = re.compile(r"^\s*(\d{1,2})\.\s+(?:\([a-z]\)\s+)?[“‘\"(]?[A-Z][a-z]+", re.M)
+_EN_START = re.compile(r"^\s*(\d{1,2})\.\s+(?:\([a-z]\)\s+)?[“‘\"(]?[A-Z](?:[a-z]+|\s+[a-z])", re.M)  # "A brooch"
 _PAGE_FURNITURE = re.compile(r"^.*(?:~\d+/\d+/\d+~|P\.T\.O\.).*$|^\s*\d*\s*$", re.M)
 _MARGIN_MARKS = re.compile(r"\s{3,}(?:\d{1,2}|\d\s*[+×x]\s*\d(?:\s*=\s*\d{1,2})?)\s*$", re.M)  # "   3", "  2×1=2"
 _REFERS_TO_A_NUMBER = re.compile(r"(?:Q(?:uestion)?\.?\s*No\.?|प्रश्न\s*संख्या)\s*\d+", re.I)
@@ -786,17 +822,37 @@ def english_segments(pdf: Path) -> dict:
     return segments
 
 
+_MARK_NOTE = re.compile(r"\(\s*\d+\s*(?:marks?|अंक)\s*\)")  # "(1 mark)" added to case-study sub-parts in review
+_SEGMENT_START = 8  # normalised chars before a question's text in its segment: the number, "(a)"
+_LATEX_COMMAND = re.compile(r"\\[A-Za-z]+")  # \circ, \text, \frac: not in the PDF's text layer
+
+
+def _plain(text: str) -> str:
+    """Question text as the text layer prints it: without sub-part mark notes and LaTeX command names."""
+    return _LATEX_COMMAND.sub("", _MARK_NOTE.sub("", text or ""))
+
+
 def _printed_in(q: dict, segment: str) -> bool:
     """The question's English text is in the segment, followed by its options in the same order (a set that
     shuffles the options would make the copied answer letter wrong)."""
-    at = segment.find(_norm(q["en"]["text"]))
+    at = segment.find(_norm(_plain(q["en"]["text"])))
     if at < 0:
         return False
     for option in q["en"].get("options") or []:
-        at = segment.find(_norm(option), at)
+        at = segment.find(_norm(_plain(option)), at)
         if at < 0:
             return False
     return True
+
+
+def _copy_for(q: dict, n: int) -> dict:
+    """A sibling's question renumbered for this paper. Its cut figure (file + boxes on the sibling's pages) is not
+    copied: "figure": true stays, so pyq_figures.py cuts it from this paper's own pages."""
+    c = dict(q, question_number=re.sub(r"^\s*\d+", str(n), q["question_number"]))
+    for lang in ("en", "hi"):
+        if isinstance(c.get(lang), dict):
+            c[lang] = {k: v for k, v in c[lang].items() if k not in ("figure", "figure_box")}
+    return c
 
 
 def reuse_from_siblings(pdf: Path, out_dir: Path, code: str, more_dirs: list = ()) -> dict:
@@ -822,14 +878,17 @@ def reuse_from_siblings(pdf: Path, out_dir: Path, code: str, more_dirs: list = (
                  for q in group]
         if any(_REFERS_TO_A_NUMBER.search(t) or len(_norm(t)) < 20 for t in texts):
             continue
-        has_or = any("(a)" in q["question_number"] for q in group)
+        has_or = any("(a)" in q["question_number"] or re.search(r"^\s*OR\s*$", (q.get("en") or {}).get("text") or "", re.M)
+                     for q in group)  # a choice between questions, or inside a case study
         has_vi = any("VI" in q["question_number"] for q in group)
         for n, seg in segments.items():
             if n in copied or seg["or"] != has_or or seg["vi"] != has_vi:
                 continue
-            if all(_printed_in(q, seg["text"]) for q in group):
-                copied[n] = [dict(q, question_number=re.sub(r"^\s*\d+", str(n), q["question_number"]))
-                             for q in group]
+            # the group's first question must open the segment: a segment that runs on into the next question
+            # (its start not found) must not lend that next question to this number
+            if seg["text"].find(_norm(_plain(group[0]["en"]["text"]))) <= _SEGMENT_START and all(
+                    _printed_in(q, seg["text"]) for q in group):
+                copied[n] = [_copy_for(q, n) for q in group]
                 break
     return copied
 
@@ -930,8 +989,7 @@ def main() -> None:
                     help="folder that gets <subject>_<class>_<year>/ (default data/pyq; docs/audit/pyq for batches)")
     ap.add_argument("--reuse-from", type=Path, action="append", default=[],
                     help="with --reuse: more folders of already-read sets of the same exam (e.g. the loaded sets)")
-    ap.add_argument("--variant", help="paper variant stored in the section text and the pair_id, e.g. Basic or Standard "
-                                      "(Class 10 Maths): the two never merge; its own folder <subject>_<class>_<year>_<variant>")
+    ap.add_argument("--variant", help="paper variant, e.g. Basic or Standard. New batches use separate folders.")
     ap.add_argument("--questions", type=int, help="number of questions of this paper (page 1: 'contains N questions'): "
                                                   "question ranges are chosen automatically (Term 2 papers, new subjects)")
     ap.add_argument("--total-marks", type=int, help="maximum marks printed on the paper (read from page 1 when it has a text layer)")
@@ -957,8 +1015,9 @@ def main() -> None:
         raise SystemExit("Set PYQ_GEMINI_API_KEYS (or the rotation keys GEMINI_API_KEY_2…) in .env")
     models = [m.strip() for m in os.getenv("CONTEST_IMPORT_MODELS", "gemini-3-flash-preview,gemini-3.8-flash")
               .split(",") if m.strip()]
-    out_dir = args.out_root.resolve() / (f"{subj_key.replace(' ', '_')}_{args.class_grade}_{args.year}"
-                                         + (f"_{args.variant.lower()}" if args.variant else ""))
+    out_dir = args.out_root.resolve() / f"{subj_key.replace(' ', '_')}_{args.class_grade}_{args.year}"
+    if args.variant and out_dir != COMBINED_MATHS_DIR:
+        out_dir = out_dir.with_name(f"{out_dir.name}_{args.variant.lower()}")
     out_dir.mkdir(parents=True, exist_ok=True)
     global CALL_LOG, CALL_LABEL, AI_EVENTS_FEATURE
     CALL_LOG = out_dir.parent / "_gemini_calls.jsonl"
@@ -968,9 +1027,12 @@ def main() -> None:
         scheme_code, _, scheme_path = item.partition("=")
         schemes[scheme_code.strip()] = Path(scheme_path.strip())
     paper = PAPERS[(subj_key, args.class_grade)]
+    if subj_key == "mathematics" and args.class_grade == "10" and args.year != 2025:
+        # Earlier batches have different layouts and omit diagrams. Keep their section rules.
+        paper = {**paper, "rules": MATHEMATICS_RULES, "figures": False}
     if args.generic_rules:
-        paper = {**paper, "rules": COMMON_SECTION_RULES}
-    body_schema = schema(list(chapters), paper["parts"])
+        paper = {**paper, "rules": COMMON_SECTION_RULES, "figures": False}
+    body_schema = schema(list(chapters), paper["parts"], paper.get("figures", False))
     ranges = ([tuple(int(n) for n in r.split("-")) for r in args.ranges.split(",")] if args.ranges
               else pyq_meta.auto_ranges(args.questions) if args.questions else paper["ranges"])
     level = f"Class {args.class_grade}"
@@ -979,7 +1041,7 @@ def main() -> None:
         code = paper_code(pdf)
         out = out_dir / f"{code.replace('/', '_')}.json"
         if out.exists() and not args.force:
-            print(f"{code}: {out.relative_to(ROOT)} exists, skipped (--force to redo)")
+            print(f"{code}: {out.relative_to(ROOT) if ROOT in out.parents else out} exists, skipped (--force to redo)")
             continue
         total_marks = args.total_marks or pyq_meta.max_marks_from_text(pdf_head_text(pdf))
         pdf_b64 = rasterized_pdf_b64(pdf) if args.rasterize else base64.b64encode(pdf.read_bytes()).decode("ascii")
@@ -992,6 +1054,12 @@ def main() -> None:
         calls = [(first, last, None) for first, last in ranges]
         if args.reuse:
             copied = reuse_from_siblings(pdf, out_dir, code, args.reuse_from)
+            # A previous run may have used different batches. Prefer this paper's own complete groups.
+            resumed = {}
+            for kept in done.values():
+                for q in kept:
+                    resumed.setdefault(number_order(q)[0], []).append(q)
+            copied.update(resumed)
             for n in sorted(copied):
                 questions.extend(in_range(copied[n], n, n, seen))
             last_number = max(last for _, last in ranges)
@@ -1044,7 +1112,8 @@ def main() -> None:
             print(f"{code}: marking scheme keys for {len(official)} numbers; {len(key_changes)} model answers "
                   f"{'replaced' if args.keys == 'replace' else 'DISAGREE (not changed)'} {key_changes}", flush=True)
         out.write_text(json.dumps({
-            "exam": args.exam, "year": args.year, "subject": args.subject, "class_grade": args.class_grade,
+            "exam": args.exam, "year": args.year, "subject": "Mathematics" if subj_key == "mathematics" else args.subject,
+            "class_grade": args.class_grade,
             "paper": code, "source_pdf": pdf.name, "questions": questions,
             **({"marking_scheme": scheme_pdf.name, "scheme_key_changes" if args.keys == "replace" else "key_disagreements":
                 key_changes} if scheme_pdf else {}),

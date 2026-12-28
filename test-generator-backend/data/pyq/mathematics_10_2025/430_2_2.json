@@ -1,0 +1,1209 @@
+{
+ "exam": "CBSE",
+ "year": 2025,
+ "subject": "Mathematics",
+ "class_grade": "10",
+ "paper": "430/2/2",
+ "source_pdf": "430_2_2_Mathematics_Basic.pdf",
+ "variant": "Basic",
+ "questions": [
+  {
+   "question_number": "1",
+   "part": "A",
+   "chapter": "Coordinate Geometry",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "The mid-point of the line segment joining points (1, 3) and (1, -3) lies :",
+    "options": [
+     "at the origin",
+     "in the second quadrant",
+     "on x-axis",
+     "on y-axis"
+    ]
+   },
+   "hi": {
+    "text": "बिन्दुओं (1, 3) और (1, -3) को मिलाने वाले रेखाखंड का मध्य-बिन्दु स्थित है :",
+    "options": [
+     "मूल-बिन्दु पर",
+     "दूसरे चतुर्थांश में",
+     "x-अक्ष पर",
+     "y-अक्ष पर"
+    ]
+   },
+   "answer": "C: Mid-point = $(\\frac{1+1}{2}, \\frac{3-3}{2}) = (1, 0)$, which lies on the x-axis.",
+   "figure": false
+  },
+  {
+   "question_number": "2",
+   "part": "A",
+   "chapter": "Triangles",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "In the given figure, if $DE \\parallel BC$, AD = 1·5 cm, DB = 3 cm and EC = 2 cm, the length of AC is :",
+    "options": [
+     "1·5 cm",
+     "3 cm",
+     "3·5 cm",
+     "4·5 cm"
+    ],
+    "figure_box": [
+     [
+      3,
+      675,
+      184,
+      872,
+      433
+     ]
+    ],
+    "figure": "figures/430_2_2/2_en.png"
+   },
+   "hi": {
+    "text": "दी गई आकृति में, यदि $DE \\parallel BC$, AD = 1·5 cm, DB = 3 cm और EC = 2 cm है, तो AC की लम्बाई है :",
+    "options": [
+     "1·5 cm",
+     "3 cm",
+     "3·5 cm",
+     "4·5 cm"
+    ],
+    "figure_box": [
+     [
+      2,
+      665,
+      184,
+      865,
+      433
+     ]
+    ],
+    "figure": "figures/430_2_2/2_hi.png"
+   },
+   "answer": "B: By BPT, $\\frac{AD}{DB} = \\frac{AE}{EC} \\Rightarrow \\frac{1.5}{3} = \\frac{AE}{2} \\Rightarrow AE = 1$ cm. Then $AC = AE + EC = 1 + 2 = 3$ cm.",
+   "figure": true
+  },
+  {
+   "question_number": "3",
+   "part": "A",
+   "chapter": "Circles",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "In two concentric circles, a tangent to the smaller circle will intersect the larger circle at :",
+    "options": [
+     "zero point",
+     "one point",
+     "two points",
+     "three points"
+    ]
+   },
+   "hi": {
+    "text": "दो संकेंद्रित वृत्तों में, छोटे वृत्त की स्पर्श-रेखा बड़े वृत्त को काटती है :",
+    "options": [
+     "शून्य बिंदु पर",
+     "एक बिंदु पर",
+     "दो बिंदुओं पर",
+     "तीन बिंदुओं पर"
+    ]
+   },
+   "answer": "C: A tangent to the inner circle acts as a chord to the outer circle, intersecting it at two points.",
+   "figure": false
+  },
+  {
+   "question_number": "4",
+   "part": "A",
+   "chapter": "Introduction to Trigonometry",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "The value of $\\frac{2 \\tan 60^\\circ}{1 - \\tan^2 60^\\circ}$ is :",
+    "options": [
+     "$-3$",
+     "$\\sqrt{3}$",
+     "$-\\frac{1}{\\sqrt{3}}$",
+     "$-\\sqrt{3}$"
+    ]
+   },
+   "hi": {
+    "text": "$\\frac{2 \\tan 60^\\circ}{1 - \\tan^2 60^\\circ}$ का मान है :",
+    "options": [
+     "$-3$",
+     "$\\sqrt{3}$",
+     "$-\\frac{1}{\\sqrt{3}}$",
+     "$-\\sqrt{3}$"
+    ]
+   },
+   "answer": "D: $\\frac{2(\\sqrt{3})}{1 - (\\sqrt{3})^2} = \\frac{2\\sqrt{3}}{1 - 3} = \\frac{2\\sqrt{3}}{-2} = -\\sqrt{3}$",
+   "figure": false
+  },
+  {
+   "question_number": "5",
+   "part": "A",
+   "chapter": "Introduction to Trigonometry",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "$(\\sin \\theta + \\cos \\theta)^2 + (\\sin \\theta - \\cos \\theta)^2 =$",
+    "options": [
+     "1",
+     "2",
+     "$2 + 2 \\sin \\theta \\cos \\theta$",
+     "$2 + 4 \\sin \\theta \\cos \\theta$"
+    ]
+   },
+   "hi": {
+    "text": "$(\\sin \\theta + \\cos \\theta)^2 + (\\sin \\theta - \\cos \\theta)^2$ का मान है :",
+    "options": [
+     "1",
+     "2",
+     "$2 + 2 \\sin \\theta \\cos \\theta$",
+     "$2 + 4 \\sin \\theta \\cos \\theta$"
+    ]
+   },
+   "answer": "B: $(\\sin^2 \\theta + \\cos^2 \\theta + 2 \\sin \\theta \\cos \\theta) + (\\sin^2 \\theta + \\cos^2 \\theta - 2 \\sin \\theta \\cos \\theta) = 1 + 1 = 2$",
+   "figure": false
+  },
+  {
+   "question_number": "6",
+   "part": "A",
+   "chapter": "Some Applications of Trigonometry",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "The length of the shadow of a tower when the sun's altitude changes from $30^\\circ$ to $60^\\circ$ will :",
+    "options": [
+     "become shorter",
+     "become longer",
+     "remain same",
+     "be doubled"
+    ]
+   },
+   "hi": {
+    "text": "जब सूर्य का उन्नयन $30^\\circ$ से $60^\\circ$ में बदलता है तो एक मीनार की छाया की लम्बाई :",
+    "options": [
+     "छोटी हो जाएगी",
+     "बड़ी हो जाएगी",
+     "वही रहेगी",
+     "दुगुनी हो जाएगी"
+    ]
+   },
+   "answer": "A: Shadow length $s = h \\cot \\theta$. As $\\theta$ increases from $30^\\circ$ to $60^\\circ$, $\\cot \\theta$ decreases, so the shadow becomes shorter.",
+   "figure": false
+  },
+  {
+   "question_number": "7",
+   "part": "A",
+   "chapter": "Areas Related to Circles",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "In the given figure, the shaded region represents :",
+    "options": [
+     "minor sector",
+     "major sector",
+     "minor segment",
+     "major segment"
+    ],
+    "figure_box": [
+     [
+      5,
+      589,
+      184,
+      729,
+      382
+     ]
+    ],
+    "figure": "figures/430_2_2/7_en.png"
+   },
+   "hi": {
+    "text": "दी गई आकृति में, छायांकित भाग निरूपित करता है :",
+    "options": [
+     "लघु त्रिज्यखंड",
+     "दीर्घ त्रिज्यखंड",
+     "लघु वृत्तखंड",
+     "दीर्घ वृत्तखंड"
+    ],
+    "figure_box": [
+     [
+      4,
+      562,
+      184,
+      702,
+      382
+     ]
+    ],
+    "figure": "figures/430_2_2/7_hi.png"
+   },
+   "answer": "C: The region bounded by a chord and its corresponding arc is a segment. The shaded part is the smaller one, hence it is a minor segment.",
+   "figure": true
+  },
+  {
+   "question_number": "8",
+   "part": "A",
+   "chapter": "Areas Related to Circles",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "The area of a quadrant of a circle of radius '$2r$' is :",
+    "options": [
+     "$\\frac{1}{4} \\pi r^2$",
+     "$\\frac{1}{2} \\pi r^2$",
+     "$\\pi r^2$",
+     "$2 \\pi r^2$"
+    ]
+   },
+   "hi": {
+    "text": "त्रिज्या '$2r$' के वृत्त के एक चतुर्थांश का क्षेत्रफल है :",
+    "options": [
+     "$\\frac{1}{4} \\pi r^2$",
+     "$\\frac{1}{2} \\pi r^2$",
+     "$\\pi r^2$",
+     "$2 \\pi r^2$"
+    ]
+   },
+   "answer": "C: Area of quadrant $= \\frac{1}{4} \\pi (\\text{radius})^2 = \\frac{1}{4} \\pi (2r)^2 = \\frac{1}{4} \\pi (4r^2) = \\pi r^2$",
+   "figure": false
+  },
+  {
+   "question_number": "9",
+   "part": "A",
+   "chapter": "Surface Areas and Volumes",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "A cone of height 'h' and radius 'r' is surmounted on a solid cylinder of same dimensions. The total surface area of the entire solid will be :",
+    "options": [
+     "$2\\pi rh + \\pi r \\sqrt{h^2 + r^2}$",
+     "$2\\pi rh + \\pi r^2 + \\pi r \\sqrt{h^2 + r^2}$",
+     "$2\\pi rh + 2\\pi r^2 + \\pi r \\sqrt{h^2 + r^2}$",
+     "$2\\pi rh + \\pi r \\sqrt{h^2 + r^2} - \\pi r^2$"
+    ]
+   },
+   "hi": {
+    "text": "ऊँचाई 'h' और त्रिज्या 'r' का एक शंकु समान आयाम के एक ठोस बेलन पर अध्यारोपित है । पूरे ठोस का कुल पृष्ठीय क्षेत्रफल होगा :",
+    "options": [
+     "$2\\pi rh + \\pi r \\sqrt{h^2 + r^2}$",
+     "$2\\pi rh + \\pi r^2 + \\pi r \\sqrt{h^2 + r^2}$",
+     "$2\\pi rh + 2\\pi r^2 + \\pi r \\sqrt{h^2 + r^2}$",
+     "$2\\pi rh + \\pi r \\sqrt{h^2 + r^2} - \\pi r^2$"
+    ]
+   },
+   "answer": "B: Total Surface Area = CSA of cylinder + Area of base of cylinder + CSA of cone $= 2\\pi rh + \\pi r^2 + \\pi r \\sqrt{h^2 + r^2}$",
+   "figure": false
+  },
+  {
+   "question_number": "10",
+   "part": "A",
+   "chapter": "Statistics",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "In the formula of mode given by $\\text{mode} = l + \\frac{f_1 - f_0}{2f_1 - f_0 - f_2} \\times h$, $f_1$ denotes the :",
+    "options": [
+     "frequency of the modal class",
+     "frequency of class preceding modal class",
+     "frequency of class succeeding modal class",
+     "cumulative frequency of modal class"
+    ]
+   },
+   "hi": {
+    "text": "बहुलक के सूत्र\nबहुलक $= l + \\frac{f_1 - f_0}{2f_1 - f_0 - f_2} \\times h$\nमें $f_1$ दर्शाता है :",
+    "options": [
+     "बहुलक वर्ग की बारंबारता",
+     "बहुलक वर्ग से ठीक पहले वाले वर्ग की बारंबारता",
+     "बहुलक वर्ग के ठीक बाद में आने वाले वर्ग की बारंबारता",
+     "बहुलक वर्ग की संचयी बारंबारता"
+    ]
+   },
+   "answer": "A: By definition, $f_1$ is the frequency of the modal class.",
+   "figure": false
+  },
+  {
+   "question_number": "11",
+   "part": "A",
+   "chapter": "Statistics",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "For a distribution, if $\\text{mean} = \\text{median} = a$, then its mode is :",
+    "options": [
+     "$3a$",
+     "$2a$",
+     "$a$",
+     "$0$"
+    ]
+   },
+   "hi": {
+    "text": "किसी बंटन के लिए, यदि माध्य = माध्यक = $a$ है, तो इस बंटन का बहुलक है :",
+    "options": [
+     "$3a$",
+     "$2a$",
+     "$a$",
+     "$0$"
+    ]
+   },
+   "answer": "C: Using the empirical relationship $3 \\text{Median} = \\text{Mode} + 2 \\text{Mean}$, we get $3a = \\text{Mode} + 2a \\implies \\text{Mode} = a$.",
+   "figure": false
+  },
+  {
+   "question_number": "12",
+   "part": "A",
+   "chapter": "Probability",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "The total number of outcomes in the experiment of simultaneous throw of three dice is :",
+    "options": [
+     "6",
+     "18",
+     "36",
+     "216"
+    ]
+   },
+   "hi": {
+    "text": "तीन पासों को एक साथ फेंकने पर संभव परिणामों की कुल संख्या है :",
+    "options": [
+     "6",
+     "18",
+     "36",
+     "216"
+    ]
+   },
+   "answer": "D: $\\text{Total outcomes} = 6^3 = 216$",
+   "figure": false
+  },
+  {
+   "question_number": "13",
+   "part": "A",
+   "chapter": "Real Numbers",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "The value of $(\\text{HCF} - \\text{LCM})$ for the two numbers 3 and 5 is :",
+    "options": [
+     "2",
+     "4",
+     "14",
+     "$-14$"
+    ]
+   },
+   "hi": {
+    "text": "दो संख्याओं 3 और 5 के लिए, $(\\text{HCF} - \\text{LCM})$ का मान है :",
+    "options": [
+     "2",
+     "4",
+     "14",
+     "$-14$"
+    ]
+   },
+   "answer": "D: $\\text{HCF}(3, 5) = 1$ and $\\text{LCM}(3, 5) = 15$, so $\\text{HCF} - \\text{LCM} = 1 - 15 = -14$.",
+   "figure": false
+  },
+  {
+   "question_number": "14",
+   "part": "A",
+   "chapter": "Real Numbers",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "The number $3^n$, where $n$ is a natural number, cannot end with the digit :",
+    "options": [
+     "1",
+     "3",
+     "5",
+     "7"
+    ]
+   },
+   "hi": {
+    "text": "किसी प्राकृत संख्या $n$ के लिए, संख्या $3^n$ कभी भी समाप्त नहीं होती है अंक :",
+    "options": [
+     "1 पर",
+     "3 पर",
+     "5 पर",
+     "7 पर"
+    ]
+   },
+   "answer": "C: The prime factorization of $3^n$ is $3^n$, which does not contain the prime factor 5. Hence, $3^n$ cannot end with the digit 5.",
+   "figure": false
+  },
+  {
+   "question_number": "15",
+   "part": "A",
+   "chapter": "Pair of Linear Equations in Two Variables",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "The number of solutions of the system of equations $x = 3, y = -1$ is :",
+    "options": [
+     "0",
+     "1",
+     "2",
+     "Infinite"
+    ]
+   },
+   "hi": {
+    "text": "समीकरण निकाय $x = 3, y = -1$ के हलों की संख्या है :",
+    "options": [
+     "0",
+     "1",
+     "2",
+     "अनन्त"
+    ]
+   },
+   "answer": "B: The lines $x = 3$ and $y = -1$ intersect at exactly one point $(3, -1)$.",
+   "figure": false
+  },
+  {
+   "question_number": "16",
+   "part": "A",
+   "chapter": "Quadratic Equations",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "The value of 'a' for which the equation $x^2 + 3x + a = 0$ has real and equal roots is :",
+    "options": [
+     "$\\frac{4}{9}$",
+     "$\\frac{9}{4}$",
+     "$\\frac{3}{2}$",
+     "$\\frac{2}{3}$"
+    ]
+   },
+   "hi": {
+    "text": "समीकरण $x^2 + 3x + a = 0$ के मूल वास्तविक और बराबर रखने के लिए, 'a' का मान होता है :",
+    "options": [
+     "$\\frac{4}{9}$",
+     "$\\frac{9}{4}$",
+     "$\\frac{3}{2}$",
+     "$\\frac{2}{3}$"
+    ]
+   },
+   "answer": "B: For real and equal roots, $D = b^2 - 4ac = 0 \\Rightarrow 3^2 - 4(1)(a) = 0 \\Rightarrow 9 - 4a = 0 \\Rightarrow a = \\frac{9}{4}$.",
+   "figure": false
+  },
+  {
+   "question_number": "17",
+   "part": "A",
+   "chapter": "Quadratic Equations",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Which of the following equations is a quadratic equation ?",
+    "options": [
+     "$x^2 = (x + 1)^2$",
+     "$(x - 1) (x + 2) = 2x + 1$",
+     "$(x + 2)^3 = 2x (x^2 - 1)$",
+     "$\\sqrt{x} = x^2$"
+    ]
+   },
+   "hi": {
+    "text": "निम्नलिखित समीकरणों में से कौन-सा द्विघात समीकरण है ?",
+    "options": [
+     "$x^2 = (x + 1)^2$",
+     "$(x - 1) (x + 2) = 2x + 1$",
+     "$(x + 2)^3 = 2x (x^2 - 1)$",
+     "$\\sqrt{x} = x^2$"
+    ]
+   },
+   "answer": "B: Expanding (B) gives $x^2 + x - 2 = 2x + 1 \\implies x^2 - x - 3 = 0$, which is a quadratic equation. (A) is linear ($2x + 1 = 0$), (C) is cubic ($x^3 + \\dots$), and (D) is not a polynomial equation.",
+   "figure": false
+  },
+  {
+   "question_number": "18",
+   "part": "A",
+   "chapter": "Coordinate Geometry",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "The distance of the point (2, 3) from the origin is :",
+    "options": [
+     "2",
+     "3",
+     "5",
+     "$\\sqrt{13}$"
+    ]
+   },
+   "hi": {
+    "text": "मूल-बिन्दु से बिन्दु (2, 3) की दूरी है :",
+    "options": [
+     "2",
+     "3",
+     "5",
+     "$\\sqrt{13}$"
+    ]
+   },
+   "answer": "D: Distance = $\\sqrt{2^2 + 3^2} = \\sqrt{4 + 9} = \\sqrt{13}$",
+   "figure": false
+  },
+  {
+   "question_number": "19",
+   "part": "A",
+   "chapter": "Triangles",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Assertion (A) : All congruent triangles are similar.\nReason (R) : In congruent triangles, the ratio of corresponding sides is $1 : 1$.",
+    "options": [
+     "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+     "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+     "Assertion (A) is true, but Reason (R) is false.",
+     "Assertion (A) is false, but Reason (R) is true."
+    ]
+   },
+   "hi": {
+    "text": "अभिकथन (A) : सभी सर्वांगसम त्रिभुज, समरूप त्रिभुज होते हैं ।\nतर्क (R) : सर्वांगसम त्रिभुजों में, संगत भुजाओं का अनुपात $1 : 1$ होता है ।",
+    "options": [
+     "अभिकथन (A) और तर्क (R) दोनों सही हैं और तर्क (R), अभिकथन (A) की सही व्याख्या करता है ।",
+     "अभिकथन (A) और तर्क (R) दोनों सही हैं, परन्तु तर्क (R), अभिकथन (A) की सही व्याख्या नहीं करता है ।",
+     "अभिकथन (A) सही है, परन्तु तर्क (R) ग़लत है ।",
+     "अभिकथन (A) ग़लत है, परन्तु तर्क (R) सही है ।"
+    ]
+   },
+   "answer": "A: Congruent triangles have the same shape and size, so they are similar. The ratio of sides being $1:1$ implies similarity with scale factor 1.",
+   "figure": false
+  },
+  {
+   "question_number": "20",
+   "part": "A",
+   "chapter": "Real Numbers",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Assertion (A) : The prime numbers which divide 36 also divide 6.\nReason (R) : Any number which divides $p^2$ also divides $p$.",
+    "options": [
+     "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+     "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+     "Assertion (A) is true, but Reason (R) is false.",
+     "Assertion (A) is false, but Reason (R) is true."
+    ]
+   },
+   "hi": {
+    "text": "अभिकथन (A) : 36 को विभाजित करने वाली अभाज्य संख्याएँ 6 को भी विभाजित करती हैं ।\nतर्क (R) : कोई संख्या यदि $p^2$ को विभाजित करती है, तो वह $p$ को भी विभाजित करती है ।",
+    "options": [
+     "अभिकथन (A) और तर्क (R) दोनों सही हैं और तर्क (R), अभिकथन (A) की सही व्याख्या करता है ।",
+     "अभिकथन (A) और तर्क (R) दोनों सही हैं, परन्तु तर्क (R), अभिकथन (A) की सही व्याख्या नहीं करता है ।",
+     "अभिकथन (A) सही है, परन्तु तर्क (R) ग़लत है ।",
+     "अभिकथन (A) ग़लत है, परन्तु तर्क (R) सही है ।"
+    ]
+   },
+   "answer": "C: Assertion is true as prime factors of 36 are 2 and 3, both of which divide 6. Reason is false because it doesn't specify the divisor must be prime (e.g., 4 divides $2^2$ but 4 does not divide 2).",
+   "figure": false
+  },
+  {
+   "question_number": "21",
+   "part": "B",
+   "chapter": "Circles",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "A quadrilateral circumscribes the circle as shown in the given figure. If $AB = 5$ cm, $BC = 7$ cm and $CD = 6$ cm, then find the length of $AD$.",
+    "options": [],
+    "figure_box": [
+     [
+      11,
+      197,
+      257,
+      383,
+      576
+     ]
+    ],
+    "figure": "figures/430_2_2/21_en.png"
+   },
+   "hi": {
+    "text": "एक वृत्त के परिगत एक चतुर्भुज बना है, जैसा दी गई आकृति में दिखाया गया है । यदि $AB = 5$ cm, $BC = 7$ cm तथा $CD = 6$ cm है, तो $AD$ की लम्बाई ज्ञात कीजिए ।",
+    "options": [],
+    "figure_box": [
+     [
+      10,
+      187,
+      257,
+      373,
+      576
+     ]
+    ],
+    "figure": "figures/430_2_2/21_hi.png"
+   },
+   "answer": "In a quadrilateral circumscribing a circle, the sum of opposite sides is equal. Therefore, $AB + CD = BC + AD$. Substituting the given values: $5 + 6 = 7 + AD \\implies 11 = 7 + AD \\implies AD = 4$ cm.",
+   "figure": true
+  },
+  {
+   "question_number": "22",
+   "part": "B",
+   "chapter": "Introduction to Trigonometry",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "easy",
+   "en": {
+    "text": "Evaluate : $\\frac{\\sin 45^\\circ}{\\sec 30^\\circ - \\tan 30^\\circ}$",
+    "options": []
+   },
+   "hi": {
+    "text": "मान ज्ञात कीजिए : $\\frac{\\sin 45^\\circ}{\\sec 30^\\circ - \\tan 30^\\circ}$",
+    "options": []
+   },
+   "answer": "$\\frac{\\sin 45^\\circ}{\\sec 30^\\circ - \\tan 30^\\circ} = \\frac{1/\\sqrt{2}}{2/\\sqrt{3} - 1/\\sqrt{3}} = \\frac{1/\\sqrt{2}}{1/\\sqrt{3}} = \\frac{\\sqrt{3}}{\\sqrt{2}} = \\frac{\\sqrt{6}}{2}$.",
+   "figure": false
+  },
+  {
+   "question_number": "23(a)",
+   "part": "B",
+   "chapter": "Areas Related to Circles",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "The area of a smaller circle is equal to the area of a sector of a larger circle with central angle $120^\\circ$. The radii of the smaller and larger circles are '$r$' and '$R$' respectively. Find $r : R$.",
+    "options": []
+   },
+   "hi": {
+    "text": "एक बड़े वृत्त के त्रिज्यखण्ड, जिसका केंद्रीय कोण $120^\\circ$ है, का क्षेत्रफल एक छोटे वृत्त के क्षेत्रफल के बराबर है। छोटे वृत्त और बड़े वृत्त की त्रिज्याएँ क्रमशः '$r$' और '$R$' हैं। $r : R$ ज्ञात कीजिए।",
+    "options": []
+   },
+   "answer": "Area of smaller circle = $\\pi r^2$. Area of sector = $\\frac{120}{360} \\pi R^2 = \\frac{1}{3} \\pi R^2$. Given $\\pi r^2 = \\frac{1}{3} \\pi R^2 \\implies \\frac{r^2}{R^2} = \\frac{1}{3} \\implies \\frac{r}{R} = \\frac{1}{\\sqrt{3}}$. So, $r : R = 1 : \\sqrt{3}$.",
+   "figure": false
+  },
+  {
+   "question_number": "23(b)",
+   "part": "B",
+   "chapter": "Areas Related to Circles",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "In the given figure, $O$ is the centre of a circle of radius 7 cm. $AB$ is a chord of the circle. Find the perimeter of the shaded region.",
+    "options": [],
+    "figure_box": [
+     [
+      11,
+      588,
+      320,
+      806,
+      640,
+      "manual"
+     ]
+    ],
+    "figure": "figures/430_2_2/23b_en.png"
+   },
+   "hi": {
+    "text": "दी गई आकृति में, त्रिज्या 7 cm के वृत्त का केन्द्र $O$ है। $AB$, वृत्त की एक जीवा है। छायांकित भाग का परिमाप ज्ञात कीजिए।",
+    "options": [],
+    "figure_box": [
+     [
+      10,
+      587,
+      320,
+      806,
+      640,
+      "manual"
+     ]
+    ],
+    "figure": "figures/430_2_2/23b_hi.png"
+   },
+   "answer": "Perimeter = Length of arc $AB$ + Length of chord $AB$. Arc length = $\\frac{60}{360} \\times 2 \\times \\frac{22}{7} \\times 7 = \\frac{22}{3}$ cm. Since $\\triangle OAB$ is equilateral (radius = 7, $\\angle O = 60^\\circ$), chord $AB = 7$ cm. Perimeter = $\\frac{22}{3} + 7 = \\frac{43}{3}$ cm.",
+   "figure": true
+  },
+  {
+   "question_number": "24(a)",
+   "part": "B",
+   "chapter": "Pair of Linear Equations in Two Variables",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "Find the value of c for which the following pair of linear equations has infinitely many solutions :\n$cx + 3y = c - 3$\n$12x + cy = c$",
+    "options": []
+   },
+   "hi": {
+    "text": "$c$ का मान ज्ञात कीजिए जिसके लिए निम्नलिखित रैखिक समीकरण युग्म के अपरिमित रूप से अनेक हल हैं :\n$cx + 3y = c - 3$\n$12x + cy = c$",
+    "options": []
+   },
+   "answer": "For infinitely many solutions, $\\frac{a_1}{a_2} = \\frac{b_1}{b_2} = \\frac{c_1}{c_2}$. So, $\\frac{c}{12} = \\frac{3}{c} = \\frac{c-3}{c}$. From $\\frac{c}{12} = \\frac{3}{c}$, $c^2 = 36 \\implies c = \\pm 6$. From $\\frac{3}{c} = \\frac{c-3}{c}$, $3 = c - 3 \\implies c = 6$. Thus, $c = 6$.",
+   "figure": false
+  },
+  {
+   "question_number": "24(b)",
+   "part": "B",
+   "chapter": "Pair of Linear Equations in Two Variables",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "easy",
+   "en": {
+    "text": "Solve for $x$ and $y$ :\n$3x + 2y = 65$\n$2x + 3y = 60$",
+    "options": []
+   },
+   "hi": {
+    "text": "$x$ और $y$ के लिए हल कीजिए :\n$3x + 2y = 65$\n$2x + 3y = 60$",
+    "options": []
+   },
+   "answer": "Adding equations: $5x + 5y = 125 \\implies x + y = 25$. Subtracting equations: $x - y = 5$. Solving these: $2x = 30 \\implies x = 15$, $y = 10$.",
+   "figure": false
+  },
+  {
+   "question_number": "25",
+   "part": "B",
+   "chapter": "Triangles",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "$D$ is a point on side $BC$ of $\\triangle ABC$ such that $\\angle ADC = \\angle BAC$. Prove that $(CA)^2 = CB \\cdot CD$.",
+    "options": []
+   },
+   "hi": {
+    "text": "त्रिभुज $ABC$ की भुजा $BC$ पर एक बिंदु $D$ इस प्रकार स्थित है कि $\\angle ADC = \\angle BAC$। सिद्ध कीजिए कि $(CA)^2 = CB \\cdot CD$।",
+    "options": []
+   },
+   "answer": "In $\\triangle ADC$ and $\\triangle BAC$, $\\angle ADC = \\angle BAC$ (given) and $\\angle C = \\angle C$ (common). By AA similarity, $\\triangle ADC \\sim \\triangle BAC$. Thus, $\\frac{CA}{CB} = \\frac{CD}{CA} \\implies (CA)^2 = CB \\cdot CD$.",
+   "figure": false
+  },
+  {
+   "question_number": "26(a)",
+   "part": "C",
+   "chapter": "Pair of Linear Equations in Two Variables",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Solve graphically the following pair of linear equations :\n$2x - y = 2$ and $4x - y = 4$\nAlso, write the coordinates of the points where the lines represented by these equations cut the y-axis.",
+    "options": []
+   },
+   "hi": {
+    "text": "निम्नलिखित रैखिक समीकरण युग्म को ग्राफ़ द्वारा हल कीजिए :\n$2x - y = 2$ और $4x - y = 4$\nइन समीकरणों से निरूपित रेखाएँ, $y$-अक्ष को जिन बिंदुओं पर प्रतिच्छेदित करती हैं, उन बिंदुओं के निर्देशांक भी लिखिए ।",
+    "options": []
+   },
+   "answer": "For $2x - y = 2$: points $(0, -2), (1, 0)$. For $4x - y = 4$: points $(0, -4), (1, 0)$. Intersection point is $(1, 0)$, so $x = 1, y = 0$. Points on y-axis: $(0, -2)$ and $(0, -4)$.",
+   "figure": false
+  },
+  {
+   "question_number": "26(b)",
+   "part": "C",
+   "chapter": "Pair of Linear Equations in Two Variables",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "An academy offering cricket coaching bought 10 bats and 5 balls for ₹ 32,500. Later, the academy bought 2 bats and 8 balls for ₹ 10,000. If there is no change in the cost of the bat and of the ball, find the cost of 1 bat and 1 ball.",
+    "options": []
+   },
+   "hi": {
+    "text": "क्रिकेट कोचिंग प्रदान करने वाली एक अकादमी ने 10 बल्ले और 5 गेंदें, ₹ 32,500 में खरीदे । बाद में, अकादमी ने 2 बल्ले और 8 गेंदें, ₹ 10,000 में खरीदे । यदि बल्ले और गेंद की कीमत में कोई बदलाव नहीं हुआ हो, तो 1 बल्ले और 1 गेंद की कीमत ज्ञात कीजिए ।",
+    "options": []
+   },
+   "answer": "Let cost of 1 bat be $x$ and 1 ball be $y$. $10x + 5y = 32500 \\implies 2x + y = 6500$ (i). $2x + 8y = 10000 \\implies x + 4y = 5000$ (ii). From (i), $y = 6500 - 2x$. Substitute in (ii): $x + 4(6500 - 2x) = 5000 \\implies x + 26000 - 8x = 5000 \\implies -7x = -21000 \\implies x = 3000$. $y = 6500 - 2(3000) = 500$. Cost of 1 bat = ₹ 3,000, cost of 1 ball = ₹ 500.",
+   "figure": false
+  },
+  {
+   "question_number": "27",
+   "part": "C",
+   "chapter": "Circles",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "In the given figure, $TP$ and $TQ$ are tangents at points $P$ and $Q$ of the circle respectively. If reflex $\\angle POQ = 250^\\circ$, find the measure of each angle of quadrilateral $POQT$.",
+    "options": [],
+    "figure_box": [
+     [
+      13,
+      628,
+      263,
+      813,
+      472
+     ]
+    ],
+    "figure": "figures/430_2_2/27_en.png"
+   },
+   "hi": {
+    "text": "दी गई आकृति में, $TP$ और $TQ$, वृत्त के बिन्दुओं $P$ और $Q$ पर क्रमशः स्पर्श-रेखाएँ हैं । यदि प्रतिवर्ती $\\angle POQ = 250^\\circ$ है, तो चतुर्भुज $POQT$ के प्रत्येक कोण की माप ज्ञात कीजिए ।",
+    "options": [],
+    "figure_box": [
+     [
+      12,
+      598,
+      263,
+      783,
+      472
+     ]
+    ],
+    "figure": "figures/430_2_2/27_hi.png"
+   },
+   "answer": "$\\angle POQ = 360^\\circ - \\text{reflex } \\angle POQ = 360^\\circ - 250^\\circ = 110^\\circ$. $\\angle OPT = 90^\\circ$ and $\\angle OQT = 90^\\circ$ (radius is perpendicular to tangent at point of contact). In quadrilateral $POQT$, $\\angle POQ + \\angle OPT + \\angle OQT + \\angle PTQ = 360^\\circ \\implies 110^\\circ + 90^\\circ + 90^\\circ + \\angle PTQ = 360^\\circ \\implies \\angle PTQ = 360^\\circ - 290^\\circ = 70^\\circ$. Angles are $110^\\circ, 90^\\circ, 90^\\circ, 70^\\circ$.",
+   "figure": true
+  },
+  {
+   "question_number": "28",
+   "part": "C",
+   "chapter": "Introduction to Trigonometry",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Prove the following trigonometric identity : $\\frac{1 - \\sin \\theta}{\\cos \\theta} + \\frac{\\cos \\theta}{1 - \\sin \\theta} = 2 \\sec \\theta$",
+    "options": []
+   },
+   "hi": {
+    "text": "निम्नलिखित त्रिकोणमितीय सर्वसमिका को सिद्ध कीजिए : $\\frac{1 - \\sin \\theta}{\\cos \\theta} + \\frac{\\cos \\theta}{1 - \\sin \\theta} = 2 \\sec \\theta$",
+    "options": []
+   },
+   "answer": "LHS $= \\frac{(1 - \\sin \\theta)^2 + \\cos^2 \\theta}{\\cos \\theta (1 - \\sin \\theta)} = \\frac{1 + \\sin^2 \\theta - 2 \\sin \\theta + \\cos^2 \\theta}{\\cos \\theta (1 - \\sin \\theta)} = \\frac{2 - 2 \\sin \\theta}{\\cos \\theta (1 - \\sin \\theta)} = \\frac{2(1 - \\sin \\theta)}{\\cos \\theta (1 - \\sin \\theta)} = \\frac{2}{\\cos \\theta} = 2 \\sec \\theta = $ RHS.",
+   "figure": false
+  },
+  {
+   "question_number": "29",
+   "part": "C",
+   "chapter": "Probability",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "easy",
+   "en": {
+    "text": "A game of chance consists of spinning a wheel which comes to rest at one of the numbers from 1 to 10 (as shown in the given figure) with equal probabilities. What is the probability that the wheel stops at\n(i) a prime number greater than 2 ?\n(ii) an odd number less than 9 ?\n(iii) a multiple of 4 ?",
+    "options": [],
+    "figure_box": [
+     [
+      15,
+      142,
+      170,
+      266,
+      360,
+      "manual"
+     ]
+    ],
+    "figure": "figures/430_2_2/29_en.png"
+   },
+   "hi": {
+    "text": "संयोग (chance) के एक खेल में, एक पहिये को घुमाया जाता है, जो विश्राम में आने के बाद संख्याओं 1, 2, 3, ..., 10 (दी गई आकृति में दिखाए अनुसार) में से किसी एक संख्या को इंगित करता है। यदि सभी परिणाम समप्रायिक हैं, तो इसकी क्या प्रायिकता है कि यह पहिया :\n(i) 2 से बड़ी अभाज्य संख्या को इंगित करेगा ?\n(ii) 9 से छोटी विषम संख्या को इंगित करेगा ?\n(iii) 4 के गुणज को इंगित करेगा ?",
+    "options": [],
+    "figure_box": [
+     [
+      14,
+      146,
+      170,
+      272,
+      360,
+      "manual"
+     ]
+    ],
+    "figure": "figures/430_2_2/29_hi.png"
+   },
+   "answer": "Total outcomes = 10. (i) Prime numbers $> 2$ are {3, 5, 7}, so $P = \\frac{3}{10}$. (ii) Odd numbers $< 9$ are {1, 3, 5, 7}, so $P = \\frac{4}{10} = \\frac{2}{5}$. (iii) Multiples of 4 are {4, 8}, so $P = \\frac{2}{10} = \\frac{1}{5}$.",
+   "figure": true
+  },
+  {
+   "question_number": "30(a)",
+   "part": "C",
+   "chapter": "Real Numbers",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "easy",
+   "en": {
+    "text": "Prove that $\\sqrt{5}$ is an irrational number.",
+    "options": []
+   },
+   "hi": {
+    "text": "सिद्ध कीजिए कि $\\sqrt{5}$ एक अपरिमेय संख्या है ।",
+    "options": []
+   },
+   "answer": "Assume $\\sqrt{5} = \\frac{p}{q}$ where $p, q$ are coprime integers. $5 = \\frac{p^2}{q^2} \\implies p^2 = 5q^2$. Thus $5$ divides $p^2$, so $5$ divides $p$. Let $p = 5k$. Then $25k^2 = 5q^2 \\implies q^2 = 5k^2$. Thus $5$ divides $q^2$, so $5$ divides $q$. This contradicts that $p, q$ are coprime. Hence $\\sqrt{5}$ is irrational.",
+   "figure": false
+  },
+  {
+   "question_number": "30(b)",
+   "part": "C",
+   "chapter": "Real Numbers",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "State the \"Fundamental Theorem of Arithmetic\" and use it to find LCM of 36 and 54.",
+    "options": []
+   },
+   "hi": {
+    "text": "अंकगणित का आधारभूत प्रमेय लिखिए और इसके प्रयोग से, 36 और 54 का ल.स. (LCM) ज्ञात कीजिए ।",
+    "options": []
+   },
+   "answer": "Fundamental Theorem of Arithmetic: Every composite number can be expressed as a product of primes, and this factorisation is unique apart from the order in which the prime factors occur. Prime factorisation: $36 = 2^2 \\times 3^2$, $54 = 2 \\times 3^3$. $LCM(36, 54) = 2^2 \\times 3^3 = 4 \\times 27 = 108$.",
+   "figure": false
+  },
+  {
+   "question_number": "31",
+   "part": "C",
+   "chapter": "Polynomials",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Find the zeroes of the polynomial $p(x) = 2x^2 + 5x + 2$ and verify the relationship between zeroes of $p(x)$ and its coefficients.",
+    "options": []
+   },
+   "hi": {
+    "text": "बहुपद $p(x) = 2x^2 + 5x + 2$ के शून्यक ज्ञात कीजिए और $p(x)$ के शून्यकों तथा इसके गुणांकों के बीच संबंध की सत्यता की जाँच कीजिए ।",
+    "options": []
+   },
+   "answer": "$2x^2 + 4x + x + 2 = 0 \\Rightarrow (2x+1)(x+2)=0 \\Rightarrow$ zeroes are $-2, -1/2$. Sum $= -5/2 = -b/a$, Product $= 1 = c/a$.",
+   "figure": false
+  },
+  {
+   "question_number": "32",
+   "part": "D",
+   "chapter": "Triangles",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "hard",
+   "en": {
+    "text": "State AA criterion of similarity of two triangles and use it to prove the following.\n\nIn the given figures of $\\triangle ABC$ and $\\triangle PQR$, $AD$ and $PS$ are angle bisectors of $\\angle BAC$ and $\\angle RPQ$ respectively.\n\nIf $\\triangle ABC \\sim \\triangle PQR$, prove that $\\triangle ACD \\sim \\triangle PRS$.",
+    "options": [],
+    "figure_box": [
+     [
+      15,
+      721,
+      115,
+      869,
+      892
+     ]
+    ],
+    "figure": "figures/430_2_2/32_en.png"
+   },
+   "hi": {
+    "text": "दो त्रिभुजों की समरूपता की AA कसौटी बताइए और इसका उपयोग निम्नलिखित को सिद्ध करने के लिए कीजिए ।\n\nदी गई आकृतियों में $\\triangle ABC$ और $\\triangle PQR$ में, $AD$ और $PS$ क्रमशः $\\angle BAC$ और $\\angle RPQ$ के समद्विभाजक हैं ।\n\nयदि $\\triangle ABC \\sim \\triangle PQR$ है, तो सिद्ध कीजिए कि $\\triangle ACD \\sim \\triangle PRS$ ।",
+    "options": [],
+    "figure_box": [
+     [
+      14,
+      718,
+      100,
+      876,
+      900,
+      "manual"
+     ]
+    ],
+    "figure": "figures/430_2_2/32_hi.png"
+   },
+   "answer": "AA Criterion: If two angles of one triangle are equal to two angles of another triangle, then the triangles are similar. Proof: $\\triangle ABC \\sim \\triangle PQR \\Rightarrow \\angle C = \\angle R$ and $\\angle A = \\angle P$. Since $AD, PS$ are bisectors, $\\angle CAD = \\frac{1}{2}\\angle A = \\frac{1}{2}\\angle P = \\angle RPS$. In $\\triangle ACD$ and $\\triangle PRS$, $\\angle C = \\angle R$ and $\\angle CAD = \\angle RPS \\Rightarrow \\triangle ACD \\sim \\triangle PRS$ by AA similarity.",
+   "figure": true
+  },
+  {
+   "question_number": "33",
+   "part": "D",
+   "chapter": "Surface Areas and Volumes",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "A hemispherical depression is scooped out from the top face of a wooden cubical block of side 14 cm. If the diameter of the hemisphere is equal to the side of the cube, find the total surface area of the remaining solid block. (Use $\\pi = \\frac{22}{7}$)",
+    "options": []
+   },
+   "hi": {
+    "text": "लकड़ी के 14 cm भुजा वाले एक घनाकार ब्लॉक की ऊपरी सतह से एक अर्धगोला खोदकर निकाला जाता है । यदि अर्धगोले का व्यास घनाकार ब्लॉक की एक भुजा की लम्बाई के बराबर है, तो बचे हुए ठोस का संपूर्ण पृष्ठीय क्षेत्रफल ज्ञात कीजिए । ($\\pi = \\frac{22}{7}$ प्रयोग कीजिए)",
+    "options": []
+   },
+   "answer": "TSA $= 6a^2 - \\pi r^2 + 2\\pi r^2 = 6a^2 + \\pi r^2$. Given $a = 14$ cm, $r = 7$ cm. TSA $= 6(14)^2 + \\frac{22}{7}(7)^2 = 1176 + 154 = 1330$ cm$^2$.",
+   "figure": false
+  },
+  {
+   "question_number": "34(a)",
+   "part": "D",
+   "chapter": "Statistics",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "The lengths of 40 leaves of a plant are measured, correct to the nearest millimetre and data obtained is represented in the following table :\n\n| Length in (mm) | Number of leaves |\n|---|---|\n| 100 - 120 | 8 |\n| 120 - 140 | 9 |\n| 140 - 160 | 12 |\n| 160 - 180 | 5 |\n| 180 - 200 | 6 |\n\nFind the median length (in mm) of the leaves.",
+    "options": []
+   },
+   "hi": {
+    "text": "एक पौधे की 40 पत्तियों की लम्बाइयाँ निकटतम मिलीमीटर में मापी जाती हैं तथा प्राप्त आँकड़ों को निम्नलिखित सारणी के रूप में निरूपित किया जाता है :\n\n| लम्बाई (mm में) | पत्तियों की संख्या |\n|---|---|\n| 100 - 120 | 8 |\n| 120 - 140 | 9 |\n| 140 - 160 | 12 |\n| 160 - 180 | 5 |\n| 180 - 200 | 6 |\n\nपत्तियों की माध्यक लम्बाई (mm में) ज्ञात कीजिए।",
+    "options": []
+   },
+   "answer": "$N = 40, \\frac{N}{2} = 20$. Cumulative frequencies: 8, 17, 29, 34, 40. Median class is 140 - 160. $l = 140, cf = 17, f = 12, h = 20$. Median $= l + \\frac{\\frac{N}{2} - cf}{f} \\times h = 140 + \\frac{20 - 17}{12} \\times 20 = 140 + 5 = 145$ mm.",
+   "figure": false
+  },
+  {
+   "question_number": "34(b)",
+   "part": "D",
+   "chapter": "Statistics",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "hard",
+   "en": {
+    "text": "A class teacher has the following absentees record of 30 students of a class.\n\n| Number of days | 0 - 4 | 4 - 8 | 8 - 12 | 12 - 16 | 16 - 20 | 20 - 24 |\n|---|---|---|---|---|---|---|\n| Number of Absent students | 1 | 8 | x | 6 | 5 | y |\n\nIf the mean number of days a student was absent is 12, find the values of x and y.",
+    "options": []
+   },
+   "hi": {
+    "text": "एक कक्षा अध्यापक ने अपनी कक्षा के 30 विद्यार्थियों की अनुपस्थिति निम्नलिखित रूप में रिकॉर्ड (Record) की ।\n\n| दिनों की संख्या | 0 - 4 | 4 - 8 | 8 - 12 | 12 - 16 | 16 - 20 | 20 - 24 |\n|---|---|---|---|---|---|---|\n| अनुपस्थित विद्यार्थियों की संख्या | 1 | 8 | x | 6 | 5 | y |\n\nयदि एक विद्यार्थी की अनुपस्थिति की माध्य संख्या 12 है, तो x और y के मान ज्ञात कीजिए।",
+    "options": []
+   },
+   "answer": "Total students: $1 + 8 + x + 6 + 5 + y = 30 \\Rightarrow x + y = 10$. Mean $= \\frac{\\sum f_i x_i}{\\sum f_i} = 12 \\Rightarrow \\frac{1(2) + 8(6) + x(10) + 6(14) + 5(18) + y(22)}{30} = 12 \\Rightarrow 224 + 10x + 22y = 360 \\Rightarrow 10x + 22y = 136 \\Rightarrow 5x + 11y = 68$. Solving $x + y = 10$ and $5x + 11y = 68$ gives $y = 3$ and $x = 7$.",
+   "figure": false
+  },
+  {
+   "question_number": "35(a)",
+   "part": "D",
+   "chapter": "Quadratic Equations",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "The sum of areas of two squares is 2650 cm$^2$. If the sum of their perimeters is 280 cm, find the sides of the two given squares.",
+    "options": []
+   },
+   "hi": {
+    "text": "दो वर्गों के क्षेत्रफलों का योगफल 2650 cm$^2$ है। यदि उनके परिमापों का योगफल 280 cm है, तो दिए गए दो वर्गों की भुजाएँ ज्ञात कीजिए।",
+    "options": []
+   },
+   "answer": "Let sides be $x$ and $y$. $x^2 + y^2 = 2650$ and $4x + 4y = 280 \\Rightarrow x + y = 70$. Substituting $y = 70 - x$ into the first equation: $x^2 + (70 - x)^2 = 2650 \\Rightarrow 2x^2 - 140x + 4900 = 2650 \\Rightarrow x^2 - 70x + 1125 = 0$. Solving gives $(x - 45)(x - 25) = 0$. The sides are 45 cm and 25 cm.",
+   "figure": false
+  },
+  {
+   "question_number": "35(b)",
+   "part": "D",
+   "chapter": "Quadratic Equations",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "Express the equation $\\frac{1}{x} - \\frac{1}{x - 2} = 3, (x \\neq 0, 2)$ as a quadratic equation in standard form. Hence, find the roots of the quadratic equation so obtained.",
+    "options": []
+   },
+   "hi": {
+    "text": "समीकरण $\\frac{1}{x} - \\frac{1}{x - 2} = 3, (x \\neq 0, 2)$ को एक द्विघात समीकरण के मानक रूप में व्यक्त कीजिए। अतः, इस प्रकार प्राप्त हुए द्विघात समीकरण के मूल ज्ञात कीजिए।",
+    "options": []
+   },
+   "answer": "$\\frac{(x - 2) - x}{x(x - 2)} = 3 \\Rightarrow \\frac{-2}{x^2 - 2x} = 3 \\Rightarrow 3x^2 - 6x + 2 = 0$. Using quadratic formula: $x = \\frac{6 \\pm \\sqrt{36 - 24}}{6} = \\frac{6 \\pm 2\\sqrt{3}}{6} = 1 \\pm \\frac{\\sqrt{3}}{3}$.",
+   "figure": false
+  },
+  {
+   "question_number": "36",
+   "part": "E",
+   "chapter": "Arithmetic Progressions",
+   "question_type": "case_study",
+   "marks": 4,
+   "difficulty": "medium",
+   "en": {
+    "text": "A woman borrowed ₹ 10,00,000 from her friend and promised to return the borrowed money in monthly instalments beginning from the next month. After one month, she returned ₹ 10,000, the next month she returned ₹ 15,000, the third month she returned ₹ 20,000 and so on, thereby increasing the monthly instalment uniformly.\n\nBased on the above information, answer the following questions :\n(i) Find the amount of instalment paid in the tenth month. (1 mark)\n(ii) In which instalment did she pay ₹ 40,000 ? (1 mark)\n(iii) (a) If she returned ₹ 11,50,000 in all, how many instalments did she pay ? (2 marks)\nOR\n(b) By which instalment has she returned a total amount of ₹ 3,25,000 ? (2 marks)",
+    "options": [],
+    "figure_box": [
+     [
+      19,
+      385,
+      92,
+      607,
+      898
+     ]
+    ],
+    "figure": "figures/430_2_2/36_en.png"
+   },
+   "hi": {
+    "text": "एक महिला ने अपनी दोस्त से ₹ 10,00,000 उधार लिए और अगले महीने से मासिक किस्तों में उधार लिया हुआ पैसा वापस करने का वादा किया । एक महीने पश्चात्, उसने ₹ 10,000 वापस किए, अगले महीने उसने ₹ 15,000 वापस किए, तीसरे महीने में उसने ₹ 20,000 वापस किए और इसी तरह प्रत्येक महीने की किस्त में समान रूप से वृद्धि करते हुए वापस करती रही ।\n\nउपर्युक्त जानकारी के आधार पर, निम्नलिखित प्रश्नों के उत्तर दीजिए :\n(i) दसवें महीने में भुगतान की गई किस्त की राशि ज्ञात कीजिए । (1 अंक)\n(ii) कौन-सी किस्त में उसने ₹ 40,000 का भुगतान किया था ? (1 अंक)\n(iii) (क) कितनी किस्तों में उसने कुल ₹ 11,50,000 का भुगतान किया है ? (2 अंक)\nअथवा\n(ख) कितनी किस्तों तक, वह कुल ₹ 3,25,000 की राशि का भुगतान कर चुकी थी ? (2 अंक)",
+    "options": [],
+    "figure_box": [
+     [
+      18,
+      335,
+      92,
+      557,
+      898
+     ]
+    ],
+    "figure": "figures/430_2_2/36_hi.png"
+   },
+   "answer": "(i) $a = 10000$, $d = 5000$. $a_{10} = a + 9d = 10000 + 9(5000) = ₹ 55,000$.\n(ii) $a_n = 40000 \\implies 10000 + (n - 1)5000 = 40000 \\implies 5000(n - 1) = 30000 \\implies n = 7$th instalment.\n(iii) (a) $S_n = \\frac{n}{2}[2(10000) + (n - 1)5000] = 1150000 \\implies 2500n(n + 3) = 1150000 \\implies n^2 + 3n - 460 = 0 \\implies (n + 23)(n - 20) = 0 \\implies n = 20$ instalments.\n(iii) (b) $S_n = \\frac{n}{2}[2(10000) + (n - 1)5000] = 325000 \\implies 2500n(n + 3) = 325000 \\implies n^2 + 3n - 130 = 0 \\implies (n + 13)(n - 10) = 0 \\implies n = 10$ instalments.",
+   "figure": true
+  },
+  {
+   "question_number": "37",
+   "part": "E",
+   "chapter": "Coordinate Geometry",
+   "question_type": "case_study",
+   "marks": 4,
+   "difficulty": "medium",
+   "en": {
+    "text": "A field is in the form of a rectangle. The coordinates of the rectangular field ABCD are A(10, 10), B(40, 10), C(40, 50) and D(x, y). Anil and Anita, two friends decided to have a race. Anita started from point A and moved to point E along the diagonal AC, where E is the point of intersection of both the diagonals of ABCD. From point E, she moved to point B along the other diagonal DB and then moved back to point A along BA. While Anil started from point C and ran to point A via D along the boundary of the field.\n\nBased on the above information, answer the following questions :\n(i) Find the coordinates of point E. (1 mark)\n(ii) Find the distance between the points B and C. (1 mark)\n(iii) (a) Find the coordinates of point D and the distance BD. (2 marks)\nOR\n(b) Find the total distance travelled by Anita. (2 marks)",
+    "options": [],
+    "figure_box": [
+     [
+      21,
+      400,
+      45,
+      626,
+      960,
+      "manual"
+     ]
+    ],
+    "figure": "figures/430_2_2/37_en.png"
+   },
+   "hi": {
+    "text": "एक मैदान आयताकार है । इस आयताकार मैदान ABCD के चारों कोनों के निर्देशांक A(10, 10), B(40, 10), C(40, 50) और D(x, y) हैं । दो दोस्त अनिल और अनिता ने एक दौड़ लगाने का फैसला किया । अनिता ने बिंदु A से दौड़ना शुरू किया और वह बिन्दु E की ओर, विकर्ण AC की दिशा में, चल पड़ी, जहाँ E, ABCD के दोनों विकर्णों का प्रतिच्छेद बिन्दु है । बिन्दु E पर पहुँचकर, वह बिन्दु B की ओर, विकर्ण DB की दिशा में जाती है और बिन्दु B पर पहुँचने पर वह BA की दिशा में जाकर बिन्दु A पर वापस आती है । अनिल बिंदु C से आरम्भ करके, D से होते हुए बिन्दु A तक दौड़ लगाता है ।\n\nउपर्युक्त जानकारी के आधार पर, निम्नलिखित प्रश्नों के उत्तर दीजिए :\n(i) बिंदु E के निर्देशांक ज्ञात कीजिए । (1 अंक)\n(ii) बिंदुओं B और C के बीच की दूरी ज्ञात कीजिए । (1 अंक)\n(iii) (क) बिंदु D के निर्देशांक और दूरी BD ज्ञात कीजिए । (2 अंक)\nअथवा\n(ख) अनिता द्वारा तय की गई कुल दूरी ज्ञात कीजिए । (2 अंक)",
+    "options": [],
+    "figure_box": [
+     [
+      20,
+      371,
+      66,
+      594,
+      951
+     ]
+    ],
+    "figure": "figures/430_2_2/37_hi.png"
+   },
+   "answer": "(i) $E$ is the mid-point of $AC$: $E = \\left(\\frac{10 + 40}{2}, \\frac{10 + 50}{2}\\right) = (25, 30)$.\n(ii) $BC = \\sqrt{(40 - 40)^2 + (50 - 10)^2} = 40$ units.\n(iii) (a) Since $ABCD$ is a rectangle, mid-point of $BD$ is $E(25, 30) \\implies \\left(\\frac{40 + x}{2}, \\frac{10 + y}{2}\\right) = (25, 30) \\implies D = (10, 50)$. Distance $BD = \\sqrt{(10 - 40)^2 + (50 - 10)^2} = \\sqrt{900 + 1600} = 50$ units.\n(iii) (b) Total distance $= AE + EB + BA$. $AC = BD = 50$, so $AE = EB = 25$ units. $BA = \\sqrt{(40 - 10)^2 + (10 - 10)^2} = 30$ units. Total distance $= 25 + 25 + 30 = 80$ units.",
+   "figure": true
+  },
+  {
+   "question_number": "38",
+   "part": "E",
+   "chapter": "Some Applications of Trigonometry",
+   "question_type": "case_study",
+   "marks": 4,
+   "difficulty": "medium",
+   "en": {
+    "text": "Kite festival is a popular festival in India which takes place during Makar Sankranti. The festival is celebrated by people flying kites from their rooftops. Reena and Ravi are also flying kites to enjoy the festival. The height of Reena’s kite is 60 m above the ground. The string attached to the kite is temporarily tied to a point on the ground, and the inclination of the string with the ground is $30^\\circ$. Ravi is flying a kite from a 10 m high building. His kite is also flying 60 m above the ground and the length of the string used by Ravi is same as that of Reena’s. $\\theta$ is the angle of elevation of Ravi’s kite from a point on the rooftop.\n\nBased on the above information, answer the following questions :\n(i) Find the length of string used by Reena. (1 mark)\n(ii) Find the value of $\\sin \\theta$. (1 mark)\n(iii) (a) If $\\theta$ changes to $60^\\circ$, without changing the length of the string, what will be the height of Ravi’s kite above the ground ? (Use $\\sqrt{3} = 1.7$) (2 marks)\nOR\n(b) What would have been the height of Ravi’s kite above the ground, if the string had an inclination of $30^\\circ$ with the ground, assuming that the length of the string does not change ? (2 marks)",
+    "options": [],
+    "figure_box": [
+     [
+      23,
+      335,
+      168,
+      632,
+      903
+     ]
+    ],
+    "figure": "figures/430_2_2/38_en.png"
+   },
+   "hi": {
+    "text": "पतंग उत्सव भारत में एक लोकप्रिय त्योहार है जो मकर संक्रांति के दौरान मनाया जाता है । यह त्योहार लोगों द्वारा अपनी छतों से पतंग उड़ाकर मनाया जाता है । रीना और रवि भी त्योहार का आनंद लेने के लिए पतंग उड़ा रहे हैं । रीना की पतंग की ऊँचाई धरती से 60 m ऊपर है । पतंग से जुड़ी डोर अस्थायी रूप से धरती पर एक बिंदु से बँधी होती है, और धरती के साथ डोर का झुकाव $30^\\circ$ है । रवि 10 m ऊँची इमारत से पतंग उड़ा रहा है । उसकी पतंग भी धरती से 60 m ऊपर उड़ रही है और रवि द्वारा इस्तेमाल की गई डोर की लंबाई रीना की डोर के समान है । $\\theta$, छत के एक बिन्दु से रवि की पतंग का उन्नयन कोण है ।\n\nउपर्युक्त जानकारी के आधार पर, निम्नलिखित प्रश्नों के उत्तर दीजिए :\n(i) रीना द्वारा इस्तेमाल करने वाली डोर की लम्बाई ज्ञात कीजिए । (1 अंक)\n(ii) $\\sin \\theta$ का मान ज्ञात कीजिए । (1 अंक)\n(iii) (क) यदि डोर की लम्बाई में किसी परिवर्तन के बिना, $\\theta$ को $60^\\circ$ में बदला जाता है, तो धरती से रवि की पतंग की ऊँचाई क्या होगी ? ($\\sqrt{3} = 1.7$ प्रयोग कीजिए) (2 अंक)\nअथवा\n(ख) यदि डोरी का झुकाव धरती के साथ $30^\\circ$ है, तो रवि की पतंग की धरती से ऊँचाई कितनी होगी, यह मानते हुए कि डोरी की लम्बाई नहीं बदलती है ? (2 अंक)",
+    "options": [],
+    "figure_box": [
+     [
+      22,
+      297,
+      101,
+      633,
+      876
+     ]
+    ],
+    "figure": "figures/430_2_2/38_hi.png"
+   },
+   "answer": "(i) Length of string $L = \\frac{60}{\\sin 30^\\circ} = 120$ m\n(ii) $\\sin \\theta = \\frac{60 - 10}{120} = \\frac{5}{12}$\n(iii) (a) Height above rooftop $= 120 \\sin 60^\\circ = 60\\sqrt{3} = 60 \\times 1.7 = 102$ m; Height above ground $= 102 + 10 = 112$ m\n(iii) (b) Height above rooftop $= 120 \\sin 30^\\circ = 60$ m; Height above ground $= 60 + 10 = 70$ m",
+   "figure": true
+  }
+ ]
+}

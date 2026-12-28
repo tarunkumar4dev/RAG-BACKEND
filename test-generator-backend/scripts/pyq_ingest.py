@@ -23,7 +23,7 @@ canary of a few questions, checks them, then the rest, and writes exactly what w
 
 Batch checks (errors stop `plan` from writing a plan): marks of every paper add up to its total (70 / 80), English and
 Hindi have the same number of options, every pair_id has exactly one English and one Hindi row, every MCQ answer starts
-with a letter A-D whose option exists, a question that points at a figure is listed (it must be in `omitted`).
+with a letter A-D whose option exists, and questions that require a figure have both images or appear in `omitted`.
 """
 from __future__ import annotations
 
@@ -215,6 +215,11 @@ def paper_marks(paper: dict) -> dict:
     return {"counted": counted, "omitted": omitted, "total": counted + omitted, "problems": problems}
 
 
+def _has_figures(q: dict) -> bool:
+    # pyq_load validates the files when building the plan.
+    return bool(q.get("figure") and all((q.get(lang) or {}).get("figure") for lang in ("en", "hi")))
+
+
 def check_paper(paper: dict, total_marks: int) -> list:
     """Problems of one extracted paper (an empty list = every batch check passes)."""
     code, problems = paper["paper"], []
@@ -270,7 +275,7 @@ def check_paper(paper: dict, total_marks: int) -> list:
                 problems.append(f"{code} Q{n}: the answer does not start with the letter of an option: "
                                 f"{(q.get('answer') or '')[:30]!r}")
         text = (en.get("text") or "") + " " + " ".join(option_list(en.get("options")))
-        if FIGURE_WORDS.search(text) and re.match(r"\d+", str(n)).group(0) not in omitted_numbers:
+        if FIGURE_WORDS.search(text) and not _has_figures(q) and re.match(r"\d+", str(n)).group(0) not in omitted_numbers:
             problems.append(f"{code} Q{n}: refers to a figure that is not in the text — answerable without it? "
                             f"If not, remove it and list it under 'omitted'")
     return problems
@@ -300,7 +305,7 @@ def question_flag(q: dict) -> str:
     both choices of an OR in one text, or still has a LaTeX command the clean-up does not know."""
     en, hi = q.get("en") or {}, q.get("hi") or {}
     text = (en.get("text") or "") + " " + " ".join(option_list(en.get("options")))
-    if FIGURE_WORDS.search(text):
+    if FIGURE_WORDS.search(text) and not _has_figures(q):
         return "figure"
     if any(PLACEHOLDER.search(v or "") for v in (en.get("text"), hi.get("text"), q.get("answer"))):
         return "figure (placeholder in the text)"
@@ -501,6 +506,16 @@ def apply_plan(plan: dict, backup_dir: str, canary: int = 3) -> int:
     with open(slice_path, "w", encoding="utf-8") as f:
         json.dump(slice_rows, f, ensure_ascii=False)
     print(f"backup of the existing PYQ slice ({len(slice_rows)} rows) -> {slice_path}")
+
+    # Local figure paths are plan metadata, never database columns. Plain batches need no Storage client.
+    rows = [dict(r) for r in rows]
+    if any(r.get("_figure") for r in rows):
+        from app.core.database import get_supabase_admin
+        from pyq_load import upload_figures
+        upload_figures(get_supabase_admin(), rows)
+    else:
+        for r in rows:
+            r.pop("_figure", None)
 
     pairs = []
     for r in rows:

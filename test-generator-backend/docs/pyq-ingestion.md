@@ -4,6 +4,41 @@ First done for **Class 12 Accountancy, CBSE 2026** (papers 67/4/3, 67/2/3, 67/5/
 228 questions × English + Hindi = 456 rows, loaded 28 Nov 2026). Use this for the next subject, year or batch of
 papers. Section 9 has a ready-to-paste prompt for Claude Code.
 
+**Class 10 Mathematics Standard, CBSE 2025** (first subject with figures): 15 papers = sets 1, 2, 3, 5, 6 (30/1/1 …
+30/6/3) → 346 questions × 2 = 692 rows, 118 figure PNGs, loaded 17–19 Dec 2026. Set 4 came later (see below), 30(B)
+dropped. 30/6/2 has 43 entries (5 OR choices), the rest 44. Answer keys corrected by
+hand: 30/1/2 Q6 and 30/1/3 Q6 (D → C), 30/2/2 Q27 (re-copied from the PDF), 30/1/1 Q14 option B
+($2\cdot32\overline{6}$), 30/6/1 Q36(iii)(a) (region I is a segment, not a sector). 30/5/x, 30/6/2 and 30/6/3 were typed
+from the page images. Only change from the print: 30/5/1 Q12 Hindi is just the formula and "=", written as "… का मान है :".
+
+**Class 10 Mathematics Basic, CBSE 2025**: 15 papers = sets 1, 2, 3, 5, 6 (430/1/1 … 430/6/3), all 44 entries /
+80 marks → 338 new questions (684 with Standard, 1,368 rows; 126 questions with a figure), loaded 24 Dec 2026. Same
+skips as Standard (set 4 came later, 30(B)). Answer keys corrected by hand: 430/1/1 Q13 (B → C), 430/6/1 Q23(i) (3/4),
+430/5/1 Q37(i) and 430/5/2 Q38(i) (15°), 430/3/2 Q23 (labels). Typed from the page images: 430/6/2 (shared questions
+copied from 6/1, the 11 others typed), 430/6/3 Q31–38, 430/5/3 (shared from 5/1, 12 typed), 430/3/3 Q30–32, 34–36, 38.
+Hindi that is only a formula, written as "… का मान है :" / "… का मान :": 430/2/2 Q5, 430/2/3 Q16, 430/5/1 Q1,
+430/5/2 Q3. Figures of 3/3, 5/3, 6/2, 6/3 were cut without Gemini (quota spent): a question shared with another set
+was found on its own page by matching the other set's cut PNG (box = that PNG's ink, not its size — a cut PNG keeps
+the white where nearby text was painted out), the 5 unique ones boxed by hand with `--set`. The same load fixed 4
+Standard rows whose JSON had a tab/newline instead of `\t`/`\n` (30/2/1 Q21 = 30/2/3 Q23, 30/6/1 Q11 = 30/6/2 Q14);
+their old rows are `duplicate` of the new ones. 3 questions print in both 2025 and 2026 (√5 irrational, BPT,
+quadrilateral circumscribing a circle): the builder shows one copy, so its 2025 count is 681, not 684.
+
+**Set 4, Standard + Basic (30/4/1–3, 430/4/1–3)**, loaded 25 Dec 2026: +126 questions (810 in all, 1,620 rows, 149
+with a figure; builder 2025 count 807). Set 4 is NOT single-language: each paper is scanned, 16 pages, Hindi page then
+English page (even = Hindi, odd = English), so both languages exist. 30/4/1 and 430/4/1 came from Gemini
+(30/4/1 Q36–38 typed by hand after 503/429/RECITATION); the other four were built from them by scripts that copy the
+shared questions and type the unique ones (Hindi as printed; set 4 prints "।" without a space before it). Answers
+of every question checked; 430/4/1 Q38 (Rahim/Nadeem plots) re-solved from the figure (∠ACD = 60°, ∠CBD = 45°,
+∠FAG = 45°, ∠EBH = 30°, "10m" is HD): BC = 70.5 m, AG = 38 m, perimeter 298.5 m, AF + FE + EB = 152.82 m.
+Figures: shared questions matched on the page from the sibling PNG (`SIB=30_4_1` / `SIB=430_4_1`); matched boxes
+miss light ink (Olympic rings, drone sky, phone picture), so those and the unique figures are `--set` boxes. 30/4/1
+Q7 en was trimmed by hand after cutting (it caught the marks "1"); a later `--recrop` of it brings the "1" back.
+Not loaded: 430/4/1 Q24(a), 430/4/2 Q22(a), 430/4/3 Q21(a) — the tangents-angle proof printed for 2 marks, which is
+already live at 3 marks from 30/2/1–3 (one question keeps one marks value), so these three papers have 43 entries.
+"Opposite sides of a quadrilateral…" (30/1/x) and "the opposite sides…" (430/4/1 Q31, 430/4/3 Q26) are printed
+differently and stay two rows.
+
 ---
 
 ## 1. How it fits together
@@ -31,12 +66,13 @@ PYQs live in the same table as the textbook questions, so a PYQ id works everywh
 |---|---|---|
 | backend | `migrations/37_ncert_pyq.sql` (+ `_rollback`) | adds `source`, `language`, `pyq_year`, `pyq_exam`, `pyq_papers`, `pair_id` — **already applied** |
 | backend | `scripts/pyq_extract.py` | PDF → JSON. Holds `CHAPTERS` (per subject/class), `RANGES`, the Gemini prompt |
-| backend | `scripts/pyq_load.py` | JSON → DB. All checks; `--apply` to write |
+| backend | `scripts/pyq_figures.py` | cuts printed figures out of the PDF (papers with diagrams / photos) → `figures/<paper>/<n>_<lang>.png` |
+| backend | `scripts/pyq_load.py` | JSON → DB. All checks; `--apply` to write (also uploads figure PNGs to bucket `ncert-diagrams`) |
 | backend | `app/services/ncert_library.py` | filters, sort, stats facets for the endpoints |
 | backend | `app/services/pyq_bilingual.py` | "Both" (`language=all`): a question = the en + hi pair (`pair_id`) — one list item, one number; the export prints English then Hindi under that number |
 | backend | `app/api/v1/endpoints/test_generator.py` | endpoints; probes for the migration columns |
 | backend | `app/services/ncert_dedupe.py` | read-time dedupe never merges PYQ↔NCERT or en↔hi |
-| backend | `tests/unit/test_ncert_library_pyq.py` | 27 tests |
+| backend | `tests/unit/test_ncert_library_pyq.py` | 39 tests |
 | frontend | `src/lib/ncert/builderQuery.ts`, `src/pages/TestBuilderPage.tsx` | builder filters, badges, Hindi font |
 | frontend | `src/lib/practiceApi.ts` | practice asks for `source=ncert` |
 
@@ -142,6 +178,43 @@ D=~/Downloads/Accountancy/Accountancy
   exists every year; `pair_id` includes the year, so years never merge or overwrite each other.
 
 Expected count for Accountancy: ~56–58 entries per paper (34 numbers + OR choices split + both Part B options).
+Mathematics 10 (2025): 44 entries per paper (38 numbers + 6 OR choices; a case study is one entry).
+
+More flags:
+
+- `--variant Standard` sets the section label to `CBSE 2025 · Standard`. New batches keep Basic and
+  Standard in separate folders and use different pair IDs. Keep the published 2025 Maths papers together
+  in `data/pyq/mathematics_10_2025/` so that reloading them preserves their original IDs.
+- For new batches use the additive workflow in `scripts/pyq_ingest.py`. Cut and review both language
+  images before planning a batch that includes figures. The apply step uploads them and stores their URLs.
+- `--reuse` copies questions already read from a **sibling set** (same series, e.g. 30/2/1 → 30/2/2), matched on
+  the PDF's English text layer, and sends only the rest to Gemini — about half the calls. A copy is taken only when
+  the sibling's question opens that number's segment in this PDF; check the result anyway (section 5,
+  "segment check"). Scanned PDFs (no text layer) can't reuse.
+- `--ranges 1-8,9-16,…` smaller calls: helps against `MAX_TOKENS` and `RECITATION` replies.
+
+### 4b. Figures (papers with diagrams, graphs, photos)
+
+Questions with a printed figure are extracted with `"figure": true` (the prompt for that subject says so). Then:
+
+```bash
+.venv/bin/python scripts/pyq_figures.py data/pyq/mathematics_10_2025 --pdfs ~/Downloads/Maths10_2025 --paper 30/1/1
+.venv/bin/python scripts/pyq_figures.py data/pyq/mathematics_10_2025 --pdfs … --paper 30/1/1 --sheet /tmp/sheets
+```
+
+- Gemini finds each figure on the English and on the Hindi page (2 calls per paper); the box is snapped to the
+  figure's own ink on a 200 dpi render. Output `figures/<paper>/<n>_<lang>.png`, path in `en.figure` / `hi.figure`,
+  boxes in `figure_box`.
+- **Look at every figure** (`--sheet` = figure next to its page with the box in red). Typical faults: a label cut
+  off at the box edge, an MCQ option or a text line taken in, two figures merged (photo touching a diagram).
+- Fix one by hand: `--set 30/3/1 36 en 19 198,110,356,444` (page, ymin,xmin,ymax,xmax on a 0–1000 grid; several
+  figures: `"19;19" "box1;box2"`). A `--set` box is cut exactly as given (trimmed to its ink) and marked `"manual"`.
+- `--recrop` cuts every figure again from its saved boxes without Gemini (keeps manual boxes).
+- The loader refuses a `figure: true` question without both PNGs, and uploads each PNG once on `--apply`
+  (`ncert-diagrams/pyq/<subject>_<class>_<year>/<sha256>.png`, `image_url` on both rows).
+- Merged questions (same question in several sets) use the figure of the lowest set code.
+- Scanned sibling sets share ~32 of 44 entries: typing the ~12 new ones from the page images and copying the rest from
+  the reviewed sibling is faster than Gemini when keys are short on quota.
 
 ---
 
@@ -170,6 +243,25 @@ Check, against the PDF:
 - [ ] Marks as printed; difficulty sensible.
 - [ ] **Answer keys** are written by Gemini and can be wrong (e.g. 67/4/3 Q25(a): goodwill premium debited to
       Raghav's capital changes the capital base). Correct them or leave a note; teachers see them in the builder.
+
+Mathematics (first done for Class 10, 2025):
+
+- [ ] Maths in LaTeX `$…$` only (no `$$`), no markdown `**bold**` (the builder shows the stars).
+- [ ] Case study = one entry of 4 marks: intro, then each sub-part on its own line with its marks — `(i) … (1 mark)`,
+      `(ii) (a) … (2 marks)`, `OR` / `अथवा` on its own line, `(b) …` (as printed: no repeated `(ii)` before `(b)`).
+      Tables as markdown on their own lines with a `|---|---|` separator.
+- [ ] Solve every MCQ and short answer yourself — Gemini's keys were wrong in a few places (2025: 30/1/2 Q6).
+- [ ] **Segment check** after `--reuse`: each entry's English text must be the question printed under that number.
+      A copy once filled 30/2/2 Q27 with the next question (fixed by hand from the PDF).
+- [ ] Assertion–Reason options in Hindi: copy the spelling of that set (`ग़लत` with nukta in sets 1–3, `गलत` / `असत्य` in 5–6).
+- [ ] Broken Hindi: look for garbled matras / joined words in every Hindi text, not only a sample (30/2/3 Q1–5).
+- [ ] No LaTeX command outside `$…$` (`\frac`, `\sqrt`, `^\circ`) in text, options or answer.
+- [ ] Hindi PDFs of this series have **no Hindi text layer**: compare Hindi against page images, not `pdftotext`.
+- [ ] Near-duplicate warnings across sets: open both pages; if the print is the same, copy one version (text,
+      options, answer) into the other so they merge — but keep a real wording difference ("then find" vs "find").
+- [ ] No JSON control characters inside LaTeX: a single `\t` / `\n` in the JSON turns `\times`, `\text`, `\neq` into a
+      tab / newline + "imes" (2025: 30/2/1 Q21, 30/2/3 Q23, 30/6/1 Q11, 30/6/2 Q14, 430/1/2 Q16). Search the JSON for
+      `\t` and `\n` followed by a letter that isn't a real line break.
 
 Edit the JSON directly. Re-loading after an edit is safe (section 7).
 
@@ -242,6 +334,15 @@ The backend notices new columns within a minute; restart it if the toggle doesn'
 | Gemini `HTTP 429 … exceeded your current quota` | daily free-tier quota (20/model/day) spent on every PYQ key; add a key to `PYQ_GEMINI_API_KEYS` or re-run after ~13:30 IST |
 | Gemini `HTTP 402 … prepayment credits are depleted` | that key's AI Studio project is out of credit; the script skips the key. Top it up or remove it from `PYQ_GEMINI_API_KEYS` |
 | A call returns 20+ questions for a 4-question range | model repeated another part; dropped automatically |
+| `finishReason MAX_TOKENS` | reply too long (long answers with LaTeX); use smaller `--ranges` |
+| `finishReason RECITATION` on the same questions every time | Gemini blocks verbatim copying of some passages; the retry changes the seed — smaller `--ranges` around that number, or re-run later |
+| Gemini `HTTP 403 … billing account has a payment or verification issue` | that key's Cloud billing is blocked; fix billing or drop it from `PYQ_GEMINI_API_KEYS` |
+| `--reuse` copied the wrong question into a number | the sibling's question text ran into the next segment; fix the entry by hand from the PDF (segment check, section 5) |
+| `hi text has no Devanagari` on a formula-only Hindi question | the print has no Hindi word; add the shortest one ("का मान है :") in the JSON |
+| `$\times$` shows as a gap + "imes" (or `\neq` breaks the line) | a JSON control character (tab / newline) instead of a backslash; write `\\times` in the JSON (section 5) |
+| `--apply` stops with `violates check constraint "ncert_questions_duplicate_of_check"` | old loader marked a replaced row `duplicate` without `duplicate_of` (fixed 24 Dec: it now points at the new row). Rows were already written — re-run `--apply` |
+| A figure has a cut label / extra text / two figures merged | `pyq_figures.py --set` with an exact box (section 4b) |
+| `Coordinate 'right' is less than 'left'` while cutting figures | a bad box from Gemini; the boxes are saved before cropping — fix that one with `--set`, then `--recrop` |
 | Builder shows no PYQ controls | no PYQ rows for that class+subject, the frontend points at a backend without this code, or stale cache (hard refresh) |
 | Vite overlay `Unexpected token div. Expected jsx identifier` | the dev tagger breaks generic JSX `<Comp<T>>`; write `<Comp …>` and let TS infer |
 

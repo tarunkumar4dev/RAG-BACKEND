@@ -304,13 +304,45 @@ def _plan(pairs=5, batch="pyq-test-batch-a"):
 def test_apply_only_inserts_in_a_canary_then_the_rest_and_backs_up_what_it_inserted(monkeypatch, tmp_path):
     api = FakeApi()
     monkeypatch.setattr(pyq_ingest, "Rest", lambda: api)
-    assert pyq_ingest.apply_plan(_plan(5), str(tmp_path), canary=2) == 0
+    plan = _plan(5)
+    for row in plan["rows"]:
+        row["_figure"] = None
+    assert pyq_ingest.apply_plan(plan, str(tmp_path), canary=2) == 0
+    assert all("_figure" not in r for c in api.calls if c[0] == "POST" for r in c[3])
     methods = [c[0] for c in api.calls if c[0] != "SELECT"]
     assert methods == ["POST", "POST"] and set(methods) == {"POST"}              # no PATCH, no DELETE, no upsert
     inserted = json.loads(next(tmp_path.glob("pyq_inserted_*.json")).read_text(encoding="utf-8"))
     assert len(inserted) == 10 and all(r["quality_flags"] == {"ingest_batch": "pyq-test-batch-a"} for r in inserted)
     assert all(r["id"] > 5000 for r in inserted)                                   # the ids are in the backup
     assert list(tmp_path.glob("pyq_slice_before_*.json"))                          # the slice was read first
+
+
+def test_batch_keeps_bilingual_figures_and_only_sends_urls_to_the_database(tmp_path, monkeypatch):
+    from unittest.mock import Mock
+
+    pytest.importorskip("pyq_load")
+    from app.core import database
+
+    q = _q("1", text="Study the circuit diagram given below and find the current.")
+    q["figure"] = True
+    for lang in ("en", "hi"):
+        q[lang]["figure"] = f"{lang}.png"
+        (tmp_path / f"{lang}.png").write_bytes(lang.encode())
+    paper = dict(_paper([q]), exam="CBSE", subject="Science", class_grade="10", total_marks=1)
+    (tmp_path / "31_9_1.json").write_text(json.dumps(paper), encoding="utf-8")
+    assert not pyq_ingest.question_flag(q)
+    plan = pyq_ingest.build_plan([tmp_path], "pyq-test-batch-a", [])
+    assert not plan["errors"] and len(plan["rows"]) == 2
+
+    api, sb = FakeApi(), Mock()
+    monkeypatch.setattr(pyq_ingest, "Rest", lambda: api)
+    monkeypatch.setattr(database, "get_supabase_admin", lambda: sb)
+    bucket = sb.storage.from_.return_value
+    bucket.get_public_url.side_effect = lambda path: "https://example.invalid/" + path
+    assert pyq_ingest.apply_plan(plan, str(tmp_path)) == 0
+    sent = [r for call in api.calls if call[0] == "POST" for r in call[3]]
+    assert bucket.upload.call_count == 2 and len({r["image_url"] for r in sent}) == 2
+    assert all("_figure" not in r and r["figure_ref"] == "Figure" for r in sent)
 
 
 def test_apply_refuses_a_batch_tag_that_is_already_in_use(monkeypatch, tmp_path):
