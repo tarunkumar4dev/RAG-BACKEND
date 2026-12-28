@@ -122,9 +122,10 @@ def apply_pdf_watermark(
                 r = page.rect
                 cx, cy = r.width / 2, r.height / 2
                 if logo_png:
-                    side = min(r.width, r.height) * 0.55
+                    side = min(r.width, r.height) * 0.45
                     box = pymupdf.Rect(cx - side / 2, cy - side / 2, cx + side / 2, cy + side / 2)
-                    page.insert_image(box, stream=logo_png, keep_proportion=True, overlay=True)
+                    # overlay=False: drawn BEHIND the page's own text and lines, so it can never cover a formula
+                    page.insert_image(box, stream=logo_png, keep_proportion=True, overlay=False)
                 if text and font is not None:
                     # Fit the text along ~75% of the page diagonal, capped at a readable size.
                     diag = math.hypot(r.width, r.height)
@@ -133,7 +134,7 @@ def apply_pdf_watermark(
                     tw = pymupdf.TextWriter(r, opacity=text_opacity, color=(0.25, 0.25, 0.3))
                     tw.append((cx - width_at_1 * size / 2, cy + size / 3), text, font=font, fontsize=size)
                     angle = math.degrees(math.atan2(r.height, r.width))
-                    tw.write_text(page, morph=(pymupdf.Point(cx, cy), pymupdf.Matrix(angle)), overlay=True)
+                    tw.write_text(page, morph=(pymupdf.Point(cx, cy), pymupdf.Matrix(angle)), overlay=False)
             out = doc.tobytes(garbage=1 if fast else 3, deflate=True)
             doc.close()
         return out

@@ -320,7 +320,7 @@ def test_compact_assignment_and_appended_answer_key_modes():
     )
     doc = fitz.open(stream=asg_compact, filetype="pdf")
     mid_x = doc[0].rect.width / 2
-    anchors = _question_anchor_coords(asg_compact, prefix_re=r"^Q(\d+)\.$", max_pages=len(doc) - 1)
+    anchors = _question_anchor_coords(asg_compact, prefix_re=r"^Q(\d+)\.", max_pages=len(doc) - 1)   # no "$": MuPDF merges a bold "Q17." with a bold "Assertion (A):" run
     assert sorted(a[0] for a in anchors) == list(range(1, 19))
     assert any(a[2] > mid_x for a in anchors), "Assignment compact PDF should place questions in right column"
     # Appended Answer Key is on the final page (SingleFull template, no marks wording)
