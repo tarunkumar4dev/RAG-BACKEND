@@ -4,8 +4,9 @@ Consistency guarantee (CHECKER_MAPPING=v2): what a checked result depends on, as
   result fingerprint = sha256(page image hashes + scheme hash + prompt version + model id + scoring config)
 
 - Same fingerprint as the copy's stored result and the check is not a forced re-check → the stored result is
-  returned, no model call. A teacher's "Check again" is forced: it grades fresh, and the fresh result is compared
-  with the stored one (recorded as ai_result.recheck — the production measure of run-to-run variance).
+  returned, no model call. That includes "Check again" and the same student's copy uploaded into another check:
+  the same pages against the same scheme never get different marks. A new key, scheme, strictness, model or prompt
+  changes the fingerprint and grades fresh, as does a stored result that was held for review (can_give_again).
 - The same page images under another student row of the same teacher → the check stops with a blocking message
   ("This copy is already uploaded for <name>") instead of grading it silently. Exact file hashes, plus a 64-bit
   difference hash of each photo so a re-saved / re-compressed copy of the same photo is caught too.
@@ -93,6 +94,22 @@ def reusable(stored: Optional[dict], fp: dict) -> bool:
     """The stored result was graded from exactly these inputs."""
     old = ((stored or {}).get("fingerprints") or {}) if isinstance(stored, dict) else {}
     return bool(old.get("result")) and old.get("result") == fp.get("result")
+
+
+def can_give_again(result: Optional[dict], review_blocked) -> bool:
+    """A stored result that may be handed out again for the same inputs: a complete one, marked by the primary
+    model and not held for review. Anything else is exactly what a teacher re-checks to get a fresh reading."""
+    r = result if isinstance(result, dict) else {}
+    fallback = any((f or {}).get("code") == "FALLBACK_MODEL" for f in r.get("sheet_flags") or [])
+    return bool(r.get("graded_questions")) and not review_blocked and not fallback
+
+
+def same_inputs(fp: dict, others: list, student_name) -> list:
+    """Ids of this student's other copies graded from exactly these inputs, oldest first."""
+    name = " ".join(str(student_name or "").split()).casefold()
+    return [o["id"] for o in others
+            if name and " ".join(str(o.get("student_name") or "").split()).casefold() == name
+            and reusable(o, fp)]
 
 
 def find_duplicate(fp: dict, others: list) -> Optional[dict]:

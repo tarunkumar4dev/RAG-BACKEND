@@ -216,6 +216,7 @@ def test_recheck_after_done_grades_again(db, storage, monkeypatch):
     enqueue(db, [a])
     worker(db, storage).run()
     assert sheet(db, a)["status"] == "approved"
+    db.q("update check_sessions set strictness = 'strict' where id = %s", (sid,))   # something changed
     assert enqueue(db, [a]) == {"queued": 1}                      # "Check again" on a final copy
     assert sheet(db, a)["status"] == "checking"
     j = job_of(db, f"copy:{a}")
@@ -317,3 +318,64 @@ def test_a_copy_without_a_result_is_not_made_final(db, storage):
     a = make_sheet(db, storage, sid, "Asha Rao")
     db.q("update check_sheets set status = 'checked' where id = %s", (a,))      # no ai_result: nothing to finalise
     assert sheet(db, a)["status"] == "checked" and sheet(db, a)["final_marks"] is None
+
+
+# ── same inputs, same marks ──────────────────────────────────────────
+
+def checked_copy(db, storage, name: str = "Asha Rao") -> tuple:
+    """A session with one checked copy that is not held for review."""
+    sid = make_session(db, storage)
+    request_scheme(db, sid)
+    a = make_sheet(db, storage, sid, name)
+    enqueue(db, [a])
+    worker(db, storage).run()
+    db.q("update check_sheets set review_blocked = false where id = %s", (a,))
+    return sid, a
+
+
+def checks(db, sh: str) -> int:
+    return db.one("select count(*) from smart_assignment_checks where check_sheet_id = %s", (sh,))
+
+
+def no_model(monkeypatch):
+    def fail(*_a, **_k):
+        raise AssertionError("the model must not be called for unchanged inputs")
+    monkeypatch.setattr(job_worker.JobWorker, "_grade", fail)
+
+
+def test_check_again_with_nothing_changed_keeps_the_marks(db, storage, monkeypatch):
+    _, a = checked_copy(db, storage)
+    before = sheet(db, a)
+    no_model(monkeypatch)
+    enqueue(db, [a])
+    worker(db, storage).run()
+    after = sheet(db, a)
+    assert after["status"] == "approved" and after["final_marks"] == before["final_marks"]
+    assert after["ai_result"] == before["ai_result"]
+    assert checks(db, a) == 1 and job_of(db, f"copy:{a}")["state"] == "done"
+
+
+def test_same_copy_in_a_new_check_gets_the_same_result(db, storage, monkeypatch):
+    _, a = checked_copy(db, storage)
+    sid = make_session(db, storage)
+    request_scheme(db, sid)
+    worker(db, storage).run()                                      # same paper → same scheme
+    b = make_sheet(db, storage, sid, "asha  rao")
+    no_model(monkeypatch)
+    enqueue(db, [b])
+    worker(db, storage).run()
+    first, second = sheet(db, a), sheet(db, b)
+    assert second["status"] == "approved" and second["ai_marks"] == first["ai_marks"]
+    assert second["ai_result"]["graded_questions"] == first["ai_result"]["graded_questions"]
+    pages = second["ai_result"]["norm_pages"]
+    assert pages and all(f"/{sid}/{b}/norm/" in p["path"] and storage.download("answer-sheets", p["path"])
+                         for p in pages)
+    assert checks(db, b) == 0
+
+
+def test_a_result_held_for_review_is_read_again(db, storage):
+    _, a = checked_copy(db, storage)
+    db.q("update check_sheets set review_blocked = true where id = %s", (a,))
+    enqueue(db, [a])
+    worker(db, storage).run()
+    assert checks(db, a) == 2
