@@ -36,7 +36,7 @@ from app.routers.smart_assignment_router import (
 )
 from app.services.answer_checker import (
     answer_mapping, caps, cbse_policy, evidence, half_marks, key_confirm, name_check, or_groups, paper_max, preprocess,
-    result_fingerprint, scheme_cache, teacher_edit,
+    result_fingerprint, scheme_cache, scheme_verify, teacher_edit,
 )
 from app.services.answer_checker.copy_check import grade_copy
 from app.core.api_errors import AI_BUSY_MSG, ai_busy
@@ -250,6 +250,9 @@ def _build_session_rubric(c: _Caller, session_id: str, force: bool, deadline: fl
             fps = [f for f in (fingerprint, content_fp) if f]
             reused = (None if force or prior or not s.get("teacher_id")
                       else _reusable_rubric(s["teacher_id"], fps, session_id))
+            if reused and not scheme_verify.reusable(reused):   # CHECKER_VERIFY: a cached scheme must still add up
+                logger.info("[checker] reused scheme does not add up — building a fresh one")
+                reused = None
             if reused:
                 rubric = {**reused, "reused_from_scheme": True}
                 logger.info("[checker] same paper as an earlier check: scheme reused, no AI call")
@@ -260,7 +263,8 @@ def _build_session_rubric(c: _Caller, session_id: str, force: bool, deadline: fl
                 # the stage timeout, not the global 60 s: a rubric call takes ~75 s on a 30-mark paper
                 with usage_meter() as meter, call_settings(timeout_s=RUBRIC_CALL_TIMEOUT_S, deadline=deadline):
                     rubric = build_rubric(qp, key, **({"teacher_total": total} if total else {}),
-                                          **({"strengthen": True} if keyed else {}))
+                                          **({"strengthen": True} if keyed else {}),
+                                          **({"accept": True} if prior.get("verify_accepted") else {}))   # carried past a re-build
                 logger.info(f"[checker] rubric usage: {meter.as_dict()}")
             rubric["source_fingerprint"] = fingerprint
             if content_fp:
@@ -271,13 +275,21 @@ def _build_session_rubric(c: _Caller, session_id: str, force: bool, deadline: fl
     except Exception as e:
         logger.warning(f"Rubric failed for session {session_id}: {type(e).__name__}: {str(e)[:600]}")
         msg = (BUSY_MSG if isinstance(e, GeminiBusy) or is_timeout(e) else
+               str(e) if isinstance(e, scheme_verify.SchemeMismatch) else   # CHECKER_VERIFY: names the questions
                PAPER_UNREADABLE_MSG if isinstance(e, ValueError) else RUBRIC_FAILED_MSG)
         spent = meter.as_dict() if meter is not None else None
         if has_tokens(spent):                  # replies came back (billed) but the build still failed
             _record_failed_build(session_id, spent)
         emit_usage_event(_db_connect(), kind="rubric", route="sync", ok=False, usage=spent,
                          session_id=session_id, error_code=type(e).__name__)
-        _update_session(c, session_id, {"rubric_status": "failed", "rubric_error": msg})
+        fail_fields = {"rubric_status": "failed", "rubric_error": msg}
+        if isinstance(e, scheme_verify.SchemeMismatch) and e.rubric is not None:
+            # keep the scheme we read, marked blocked, so "check anyway" has something to promote (no rebuild).
+            blocked = {k: v for k, v in e.rubric.items() if not k.startswith("_") and k != "build"}
+            blocked["verify_blocked"] = {"problems": e.problems, "message": e.message}
+            fail_fields["rubric"] = blocked
+            fail_fields["total_marks"] = blocked.get("total_marks")
+        _update_session(c, session_id, fail_fields)
         raise
     finally:
         _cleanup(*paths)
@@ -590,9 +602,11 @@ def _repair_rubric_total(c: _Caller, session: dict) -> None:
     questions = rubric["questions"]
     roman_fixed = repair_roman_subparts(rubric)
     or_fixed = or_groups.repair_subpart_or(rubric)     # CHECKER_SUBPART_OR: a/b sub-part choice (gated no-op when off)
+    any_n_fixed = or_groups.repair_any_n(rubric)       # CHECKER_ANY_N (gated)
     _auto_or_groups(questions)
     correct = _counted_total(questions)
-    if not correct or (abs(correct - float(rubric.get("total_marks") or 0)) < 0.01 and not roman_fixed and not or_fixed):
+    if not correct or (abs(correct - float(rubric.get("total_marks") or 0)) < 0.01 and not roman_fixed and not or_fixed
+                       and not any_n_fixed):
         return
     rubric["total_marks"] = correct
     stated = rubric.get("stated_max_marks")
@@ -777,6 +791,34 @@ async def edit_question_marks(sheet_id: str, body: MarkEdit, c: _Caller = Depend
     except Exception as e:
         logger.error(f"Mark edit failed: {e}", exc_info=True)
         raise HTTPException(status_code=500, detail="Could not save the marks. Please try again.")
+
+
+# ── Accept a scheme that does not add up and check against it anyway (CHECKER_VERIFY) ──────────────
+
+def _accept_scheme(c: _Caller, session_id: str) -> dict:
+    """Promote a scheme that CHECKER_VERIFY blocked (rubric.verify_blocked) to 'ready', marked verify_accepted
+    so no path blocks it again. The marks are NOT padded — total_marks stays what we read, and marks_mismatch is
+    kept so the warning shows. Copies checked against it are held for review until the teacher approves each."""
+    s = _get_session(c, session_id)                      # owner-only (RLS)
+    rubric = s.get("rubric") or {}
+    blocked = rubric.get("verify_blocked")
+    if not blocked:
+        raise HTTPException(status_code=409, detail="There is nothing to accept on this scheme.")
+    rubric = {k: v for k, v in rubric.items() if k != "verify_blocked"}
+    rubric["verify_accepted"] = True
+    if not rubric.get("marks_mismatch"):                 # keep the warning the teacher is accepting
+        rubric["marks_mismatch"] = blocked.get("message") or scheme_verify.describe(blocked.get("problems") or [])
+    _update_session(c, session_id, {"rubric": rubric, "rubric_status": "ready", "rubric_error": None,
+                                    "total_marks": rubric.get("total_marks")})
+    # Copies that failed only because the scheme was not ready can be checked now; the client re-queues them.
+    return {"ok": True, "full_rubric": without_build(rubric)}
+
+
+@router.post("/sessions/{session_id}/accept-scheme")
+async def accept_scheme(session_id: str, c: _Caller = Depends(require_caller)):
+    """The teacher accepts a marks mismatch and checks against the scheme as read (CHECKER_VERIFY block only)."""
+    _uuid_or_404(session_id, "Check")
+    return await run_in_threadpool(_accept_scheme, c, session_id)
 
 
 # ── Name written on the sheet ≠ the student row (CHECKER_MAPPING=v2) ──────────────────────

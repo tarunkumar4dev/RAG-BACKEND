@@ -219,6 +219,15 @@ class JobStore:
                             where id = %s""",
                         (Json(rubric), rubric.get("total_marks"), rubric.get("strictness"), session_id))
 
+    def save_rubric_failed(self, session_id: str, rubric: dict, message: str) -> None:
+        """Store a scheme that CHECKER_VERIFY blocked (rubric carries verify_blocked) with rubric_status='failed',
+        so the teacher's "check anyway" can promote it without a rebuild. The marks are NOT changed."""
+        with self._cur() as cur:
+            cur.execute("""update public.check_sessions set rubric = %s, rubric_status = 'failed',
+                                  rubric_error = %s, total_marks = %s, updated_at = now()
+                            where id = %s""",
+                        (Json(rubric), (message or "")[:300], rubric.get("total_marks"), session_id))
+
     # ── answer-key versions (migration 67, CHECKER_KEY_CONFIRM) ──
     def max_key_version(self, session_id: str) -> int:
         """Highest recorded key version of this session, 0 when none (or before migration 67: the caller then

@@ -48,7 +48,7 @@ from app.core.config import settings
 from app.services.answer_checker import answer_mapping, cbse_policy, confidence as confidence_rules, crosscheck, or_groups
 from app.services.answer_checker import evidence, evidence_rules, partnership
 from app.services.answer_checker import mcq_normalize
-from app.services.answer_checker import read_guard, report_language
+from app.services.answer_checker import read_guard, report_language, scheme_verify
 from app.services.answer_checker.usage_cost import call_cost_inr
 
 logger = logging.getLogger(__name__)
@@ -1058,7 +1058,7 @@ def repair_roman_subparts(rubric: dict) -> bool:
             continue
         for s in wrong:
             s["or_group"] = None
-        q["marks"] = _counted_sub_total(subs)
+        q["marks"] = _counted_sub_total(subs, q)
         changed = True
     if changed:
         total = _counted_total(rubric["questions"])
@@ -1137,7 +1137,7 @@ def _fix_or_subparts_letter(subs: list, q_no: str) -> None:
             m["or_group"] = base
 
 
-def _counted_sub_total(subs: list) -> float:
+def _counted_sub_total(subs: list, question: Optional[dict] = None) -> float:
     """Sub-part total accounting for internal choice (or_group on sub-parts)."""
     total = 0.0
     groups: dict = {}
@@ -1148,7 +1148,8 @@ def _counted_sub_total(subs: list) -> float:
         else:
             total += s["marks"]
     for members in groups.values():
-        total += max(m["marks"] for m in members)
+        need = or_groups.sub_need(members, question, len(subs))
+        total += sum(sorted((m["marks"] for m in members), reverse=True)[:need])
     return total
 
 
@@ -1230,7 +1231,8 @@ def _validate_rubric(rubric: dict) -> dict:
                     s["marks"] = m
             _fix_or_subparts(subs, q["q_no"], q.get("or_group"))
             or_groups.group_subpart_or(q, subs)        # CHECKER_SUBPART_OR: a/b sub-part internal choice (gated)
-            sub_sum = _counted_sub_total(subs)
+            or_groups.group_any_n(q, subs)             # CHECKER_ANY_N (gated)
+            sub_sum = _counted_sub_total(subs, q)
             if abs(sub_sum - q["marks"]) > 0.01:
                 if or_context_on():
                     # Neither number is trusted: the paper printed one, the sub-parts add to another. Keep the
@@ -1317,7 +1319,7 @@ def _rubric_json(client, files: list, prompt: str, max_retries: int, tag: str = 
 
 
 def _build_rubric_from_files(qp_files, key_files, max_retries: int = 2, teacher_total: Optional[float] = None,
-                             split_basis: bool = False) -> dict:
+                             split_basis: bool = False, accept: bool = False) -> dict:
     """qp_files / key_files: one Gemini file or a list (multi-page photos). key_files may be empty.
     teacher_total: the paper's total marks as the teacher stated it (the truth when the paper doesn't print marks).
     split_basis: CHECKER_KEY_CONFIRM is on — each leaf also says whether its split follows CBSE step marking."""
@@ -1339,7 +1341,14 @@ def _build_rubric_from_files(qp_files, key_files, max_retries: int = 2, teacher_
     rubric: dict = {}
     # A scheme is the longest reply the checker ever asks for (one entry per question AND per sub-part), so it
     # gets its own output budget instead of the grading one.
-    for attempt in range(1, max_retries + 1):
+    # CHECKER_VERIFY: read the paper up to MAX_SCHEME_READS times (build, targeted re-read, independent read)
+    # and block if the marks still do not add up, instead of grading against a silently-adjusted total. Off: the
+    # original two-read loop below, which sets marks_mismatch and grades against what it saw.
+    # accept: the teacher chose to check against a scheme that does not add up — behave like the flag-off loop
+    # for the block (set marks_mismatch, grade against what we saw), but stamp verify_accepted so no path blocks.
+    verify_on = scheme_verify.enabled() and not accept
+    reads = max(max_retries, scheme_verify.MAX_SCHEME_READS) if verify_on else max_retries
+    for attempt in range(1, reads + 1):
         with call_settings(max_output_tokens=RUBRIC_MAX_OUTPUT_TOKENS):
             rubric = _validate_rubric(_rubric_json(client, files, prompt, max_retries))
         if teacher_total:
@@ -1364,31 +1373,50 @@ def _build_rubric_from_files(qp_files, key_files, max_retries: int = 2, teacher_
                 for s in q["subparts"]:
                     s["scheme_source"] = "estimated"
         stated, computed = rubric["stated_max_marks"], rubric["_computed_total"]
-        if not stated or abs(stated - computed) <= 0.01 or attempt == max_retries:
+        total_ok = not stated or abs(stated - computed) <= 0.01
+        problems = scheme_verify.verify_scheme(rubric) if verify_on else []
+        if (total_ok and not problems) or attempt == reads:
             break
-        # Printed max marks is the truth — questions or section-wise marks were missed. Retry once.
-        found = ", ".join(f"Q{q['q_no']}={q['marks']:g}" for q in rubric["questions"])
-        logger.warning(f"[RUBRIC] marks sum {computed:g} != stated {stated:g} ({found}), retrying")
-        prompt = (base +
-                  f"\n\nCORRECTION: a previous reading found only {found} (sum {computed:g}), but the paper "
-                  f"states Maximum Marks = {stated:g}. Re-read every page and section and return the "
-                  f"complete structure.")
+        # A read remains — take it only if a Gemini call can still finish inside the request's deadline;
+        # otherwise stop here and let the block below fire rather than be killed mid-call. Only under
+        # CHECKER_VERIFY: the flag-off loop below is left exactly as it was, deadline handled by call_settings.
+        left = _seconds_left()
+        if verify_on and left is not None and left < RUBRIC_CALL_TIMEOUT_S + DEADLINE_MARGIN_S:
+            logger.warning(f"[RUBRIC] marks still do not add up but no time for another read ({left:.0f}s left); blocking")
+            break
+        if problems:                                         # CHECKER_VERIFY: name the exact questions
+            logger.warning(f"[RUBRIC] scheme does not add up ({scheme_verify.describe(problems)}), re-reading")
+            prompt = base + scheme_verify.correction_note(problems)
+        else:
+            found = ", ".join(f"Q{q['q_no']}={q['marks']:g}" for q in rubric["questions"])
+            logger.warning(f"[RUBRIC] marks sum {computed:g} != stated {stated:g} ({found}), retrying")
+            prompt = (base +
+                      f"\n\nCORRECTION: a previous reading found only {found} (sum {computed:g}), but the paper "
+                      f"states Maximum Marks = {stated:g}. Re-read every page and section and return the "
+                      f"complete structure.")
 
     stated, computed = rubric["stated_max_marks"], rubric["_computed_total"]
     if stated and abs(stated - computed) > 0.01:
         rubric["marks_mismatch"] = f"Questions add up to {computed:g}, paper says {stated:g}"
         rubric["total_marks"] = computed  # grade against what we can actually see
+    # Finalize the inputs even for a blocked scheme. "Check anyway" can reuse it without a rebuild.
     if not key_files:
         partnership.verify_inputs(rubric, lambda note: _generate_json(client, [*qp_files, note], "KEY_INPUTS", 1))
     else:
         for q in rubric["questions"]:
             for leaf in q["subparts"] or [q]:
                 leaf.pop("reference", None)
+    if verify_on:
+        problems = scheme_verify.verify_scheme(rubric)
+        if problems:
+            raise scheme_verify.SchemeMismatch(scheme_verify.describe(problems), problems, rubric)
+    if accept:                                               # the teacher accepted this mismatch: never blocks again
+        rubric["verify_accepted"] = True
     return rubric
 
 
 def build_rubric(question_paper_path, answer_key_path=None, max_retries: int = 2,
-                 teacher_total: Optional[float] = None, strengthen: bool = False) -> dict:
+                 teacher_total: Optional[float] = None, strengthen: bool = False, accept: bool = False) -> dict:
     """Pass 1 on its own: rubric for a paper + key (reusable for every student of the class).
     Each argument is a path or a list of paths (multi-page photos); the key may be None / [].
     strengthen: Check Copies with CHECKER_KEY_CONFIRM on — answers not taken from a teacher's key are solved twice
@@ -1398,7 +1426,8 @@ def build_rubric(question_paper_path, answer_key_path=None, max_retries: int = 2
     start = time.time()
     qp_parts, key_parts = upload_file_groups([qp, key])
     try:
-        rubric = _build_rubric_from_files(qp_parts, key_parts, max_retries, teacher_total, split_basis=strengthen)
+        rubric = _build_rubric_from_files(qp_parts, key_parts, max_retries, teacher_total,
+                                          split_basis=strengthen, accept=accept)
         if strengthen:
             _strengthen(rubric, qp_parts)
     finally:
@@ -2036,6 +2065,7 @@ def _score(grading: dict, rubric: dict, page_order: Optional[dict] = None) -> di
     """Turns verdicts into marks. All arithmetic lives here."""
     repair_roman_subparts(rubric)
     or_groups.repair_subpart_or(rubric)
+    or_groups.repair_any_n(rubric)
     _auto_or_groups(rubric["questions"])
     try:
         # The recovery pass explicitly tracks absent answers for review. Reject all other omissions.
@@ -2069,18 +2099,24 @@ def _score(grading: dict, rubric: dict, page_order: Optional[dict] = None) -> di
                 if policy in ("first", "best"):
                     r["attempt_policy"] = policy
                 r["or_group"] = s.get("or_group")
+                if s.get("attempt_count"):
+                    r["attempt_count"] = s["attempt_count"]
                 subs.append(r)
-            # Sub-part internal choice: only the best of each OR group counts
+            # Count the required number of alternatives, respecting the paper's attempt policy.
             _sub_or: dict = {}
             for sr, s in zip(q["subparts"], subs):
                 og = sr.get("or_group")
                 if og:
                     _sub_or.setdefault(og, []).append(s)
             for members in _sub_or.values():
-                evidence.check_attempts(members, 1)
-                best = evidence.rank(members, lambda s: s["marks_awarded"], page_order)[0]
+                need = or_groups.sub_need(members, q, len(subs))
+                evidence.check_attempts(members, need)
+                # ties: an answered part outranks a blank one, so the blank is the one left out
+                rank = (lambda s: (s["marks_awarded"], not s["not_attempted"])) if or_groups.any_n_on() \
+                    else (lambda s: s["marks_awarded"])
+                best = evidence.rank(members, rank, page_order)[:need]
                 for s in members:
-                    s["counted"] = s is best
+                    s["counted"] = any(s is b for b in best)
                     if not s["counted"] and s["not_attempted"]:
                         s["needs_review"] = False
                         s["review_reasons"] = []

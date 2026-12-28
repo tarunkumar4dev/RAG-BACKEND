@@ -35,6 +35,8 @@ BLOCKING = frozenset({
     "fallback_model", "bad_scan", "blank_pages", "assessment_conflict", "mapping_conflict",
     "incomplete_read",               # answers not located on the pages (read_guard, CHECKER_NOT_LOCATED_GUARD)
     "map_or_diagram_question",       # a drawn answer the model must not mark (map_detect, CHECKER_HINDI_SST)
+    "marks_do_not_add_up",           # a question scored above its max (scheme_verify guard, CHECKER_VERIFY)
+    "scheme_mismatch_unconfirmed",   # checked against a scheme the teacher accepted despite a marks mismatch
 })
 INFORMATIONAL = frozenset({"empty_answer", "illegible", "low_confidence", "key_missing", "duplicate_pages"})
 
@@ -169,6 +171,12 @@ def copy_integrity(result: dict, pages: list | None = None) -> tuple:
     if result.get("map_diagram_questions"):    # only ever set with CHECKER_HINDI_SST=on
         codes.append("map_or_diagram_question")
         detail["map_diagram"] = list(result["map_diagram_questions"])
+    if result.get("arithmetic_violation"):     # only ever set with CHECKER_VERIFY=on
+        codes.append("marks_do_not_add_up")
+        detail["arithmetic_violation"] = list(result["arithmetic_violation"])
+    if result.get("scheme_mismatch_unconfirmed"):   # only ever set when the teacher accepted a scheme mismatch
+        codes.append("scheme_mismatch_unconfirmed")
+        detail["scheme_mismatch"] = str(result["scheme_mismatch_unconfirmed"])
     return codes, detail
 
 
