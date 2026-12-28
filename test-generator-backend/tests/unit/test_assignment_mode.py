@@ -121,9 +121,10 @@ class TestPresentationAndFilenameSanitizer:
     def test_presentation_config_contract(self):
         asg = get_document_presentation_config("assignment")
         assert asg.is_assignment is True
-        assert asg.show_marks is False
-        assert asg.show_duration is False
-        assert asg.show_instructions is False
+        # marks / instructions are shown, but only when the paper carries them (see test_assignment_pdf_quality)
+        assert asg.show_marks is True
+        assert asg.show_duration is False   # assignments have no duration in the product
+        assert asg.show_instructions is True
         assert asg.show_sections is False
         assert asg.show_marking_scheme is False
 

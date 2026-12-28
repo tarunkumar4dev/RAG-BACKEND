@@ -1,0 +1,750 @@
+{
+ "exam": "CBSE",
+ "year": 2024,
+ "subject": "Physics",
+ "class_grade": "12",
+ "paper": "55/2/1",
+ "source_pdf": "55_2_1_Physics.pdf",
+ "questions": [
+  {
+   "question_number": "1",
+   "part": "A",
+   "chapter": "Moving Charges and Magnetism",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Two charged particles P and Q, having the same charge but different masses m_P and m_Q, start from rest and travel equal distances in a uniform electric field E in time t_P and t_Q respectively. Neglecting the effect of gravity, the ratio (t_P / t_Q) is :",
+    "options": [
+     "m_P / m_Q",
+     "m_Q / m_P",
+     "sqrt(m_P / m_Q)",
+     "sqrt(m_Q / m_P)"
+    ]
+   },
+   "hi": {
+    "text": "दो आवेशित कण P और Q जिनके समान आवेश परन्तु विभिन्न द्रव्यमान m_P और m_Q हैं, विराम से आरम्भ करके किसी एकसमान विधुत क्षेत्र E में समान दूरी क्रमशः t_P और t_Q समय में तय करते हैं । गुरुत्व के प्रभाव की उपेक्षा करते हुए, अनुपात (t_P / t_Q) होगा :",
+    "options": [
+     "m_P / m_Q",
+     "m_Q / m_P",
+     "sqrt(m_P / m_Q)",
+     "sqrt(m_Q / m_P)"
+    ]
+   },
+   "answer": "C: sqrt(m_P / m_Q)"
+  },
+  {
+   "question_number": "2",
+   "part": "A",
+   "chapter": "Current Electricity",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Electrons drift with speed v_d in a conductor with potential difference V across its ends. If V is reduced to (V / 2), their drift speed will become :",
+    "options": [
+     "v_d / 2",
+     "v_d",
+     "2 v_d",
+     "4 v_d"
+    ]
+   },
+   "hi": {
+    "text": "किसी चालक में जिसके सिरों पर विभवान्तर V है इलेक्ट्रॉनों के अपवाह की चाल v_d है । यदि V घटकर (V / 2) हो जाए, तो अपवाह चाल हो जाएगी :",
+    "options": [
+     "v_d / 2",
+     "v_d",
+     "2 v_d",
+     "4 v_d"
+    ]
+   },
+   "answer": "A: v_d / 2"
+  },
+  {
+   "question_number": "3",
+   "part": "A",
+   "chapter": "Moving Charges and Magnetism",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "A wire of length 4.4 m is bent round in the shape of a circular loop and carries a current of 1.0 A. The magnetic moment of the loop will be :",
+    "options": [
+     "0.7 Am^2",
+     "1.54 Am^2",
+     "2.10 Am^2",
+     "3.5 Am^2"
+    ]
+   },
+   "hi": {
+    "text": "4.4 m लम्बे तार, जिसे वृत्ताकार पाश की आकृति में मोड़ा गया है, से 1.0 A धारा प्रवाहित हो रही है । इस पाश का चुम्बकीय आघूर्ण होगा :",
+    "options": [
+     "0.7 Am^2",
+     "1.54 Am^2",
+     "2.10 Am^2",
+     "3.5 Am^2"
+    ]
+   },
+   "answer": "B: 1.54 Am^2"
+  },
+  {
+   "question_number": "4",
+   "part": "A",
+   "chapter": "Electromagnetic Induction (EMI)",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "A circular coil of radius 10 cm is placed in a magnetic field B = (1.0 i + 0.5 j) mT such that the outward unit vector normal to the surface of the coil is (0.6 i + 0.8 j). The magnetic flux linked with the coil is :",
+    "options": [
+     "0.314 uWb",
+     "3.14 uWb",
+     "31.4 uWb",
+     "1.256 uWb"
+    ]
+   },
+   "hi": {
+    "text": "10 cm त्रिज्या की कोई वृत्ताकार कुण्डली किसी चुम्बकीय क्षेत्र B = (1.0 i + 0.5 j) mT में इस प्रकार रखी है कि कुण्डली के पृष्ठ के अभिलम्बवत बाहर की ओर एकांक सदिश का मान (0.6 i + 0.8 j) है । कुण्डली से संबद्ध चुम्बकीय फ्लक्स है :",
+    "options": [
+     "0.314 uWb",
+     "3.14 uWb",
+     "31.4 uWb",
+     "1.256 uWb"
+    ]
+   },
+   "answer": "C: 31.4 uWb"
+  },
+  {
+   "question_number": "5",
+   "part": "A",
+   "chapter": "Alternating Current (AC)",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Which of the following quantity/quantities remains same in primary and secondary coils of an ideal transformer? Current, Voltage, Power, Magnetic flux",
+    "options": [
+     "Current only",
+     "Voltage only",
+     "Power only",
+     "Magnetic flux and Power both"
+    ]
+   },
+   "hi": {
+    "text": "निम्नलिखित में से कौन-सी राशि/राशियाँ किसी आदर्श ट्रांसफॉर्मर की प्राथमिक और द्वितीयक कुण्डलियों में समान रहती है/हैं ? विधुत धारा, वोल्टता, शक्ति, चुम्बकीय फ्लक्स",
+    "options": [
+     "केवल विधुत धारा",
+     "केवल वोल्टता",
+     "केवल शक्ति",
+     "चुम्बकीय फ्लक्स और शक्ति दोनों"
+    ]
+   },
+   "answer": "D: Magnetic flux and Power both"
+  },
+  {
+   "question_number": "6",
+   "part": "A",
+   "chapter": "Alternating Current (AC)",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "A resistor and an ideal inductor are connected in series to a 100 sqrt(2) V, 50 Hz ac source. When a voltmeter is connected across the resistor or the inductor, it shows the same reading. The reading of the voltmeter is :",
+    "options": [
+     "100 sqrt(2) V",
+     "100 V",
+     "50 sqrt(2) V",
+     "50 V"
+    ]
+   },
+   "hi": {
+    "text": "किसी 100 sqrt(2) V, 50 Hz के ac स्रोत से कोई प्रतिरोधक और कोई आदर्श प्रेरक श्रेणी में संयोजित हैं । जब किसी वोल्टमीटर को प्रतिरोधक अथवा प्रेरक के सिरों से संयोजित किया जाता है, तो उसका पाठ्यांक समान होता है । वोल्टमीटर का पाठ्यांक है :",
+    "options": [
+     "100 sqrt(2) V",
+     "100 V",
+     "50 sqrt(2) V",
+     "50 V"
+    ]
+   },
+   "answer": "B: 100 V"
+  },
+  {
+   "question_number": "7",
+   "part": "A",
+   "chapter": "Electromagnetic Waves (EM Waves)",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Electromagnetic waves with wavelength 10 nm are called :",
+    "options": [
+     "Infrared waves",
+     "Ultraviolet rays",
+     "Gamma rays",
+     "X-rays"
+    ]
+   },
+   "hi": {
+    "text": "तरंगदैर्ध्य 10 nm की विधुत-चुम्बकीय तरंगों को कहते हैं :",
+    "options": [
+     "अवरक्त तरंगें",
+     "पराबैंगनी किरणें",
+     "गामा किरणें",
+     "X-किरणें"
+    ]
+   },
+   "answer": "B: Ultraviolet rays"
+  },
+  {
+   "question_number": "8",
+   "part": "A",
+   "chapter": "Dual Nature of Radiation and Matter",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "The work function for a photosensitive surface is 3.315 eV. The cut-off wavelength for photoemission of electrons from this surface is :",
+    "options": [
+     "150 nm",
+     "200 nm",
+     "375 nm",
+     "500 nm"
+    ]
+   },
+   "hi": {
+    "text": "किसी प्रकाश-सुग्राही पृष्ठ का कार्य-फलन 3.315 eV है । इस पृष्ठ से इलेक्ट्रॉनों के प्रकाश-उत्सर्जन के लिए अंतक तरंगदैर्ध्य है :",
+    "options": [
+     "150 nm",
+     "200 nm",
+     "375 nm",
+     "500 nm"
+    ]
+   },
+   "answer": "C: 375 nm"
+  },
+  {
+   "question_number": "9",
+   "part": "A",
+   "chapter": "Atoms",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Energy levels A, B and C of an atom correspond to increasing values of energy i.e. E_A < E_B < E_C. Let lambda_1, lambda_2 and lambda_3 be the wavelengths of radiation corresponding to the transitions C to B, B to A and C to A, respectively. The correct relation between lambda_1, lambda_2 and lambda_3 is :",
+    "options": [
+     "(lambda_1)^2 + (lambda_2)^2 = (lambda_3)^2",
+     "(1 / lambda_1) + (1 / lambda_2) = (1 / lambda_3)",
+     "lambda_1 + lambda_2 + lambda_3 = 0",
+     "lambda_1 + lambda_2 = lambda_3"
+    ]
+   },
+   "hi": {
+    "text": "किसी परमाणु के ऊर्जा स्तर A, B और C ऊर्जा के बढ़ते हुए मानों अर्थात् E_A < E_B < E_C के तदनुरूप हैं । मान लीजिए संक्रमण C से B, B से A तथा C से A के तदनुरूप विकिरणों के तरंगदैर्ध्य क्रमशः lambda_1, lambda_2 और lambda_3 हैं । तब lambda_1, lambda_2 और lambda_3 के बीच सही संबंध है :",
+    "options": [
+     "(lambda_1)^2 + (lambda_2)^2 = (lambda_3)^2",
+     "(1 / lambda_1) + (1 / lambda_2) = (1 / lambda_3)",
+     "lambda_1 + lambda_2 + lambda_3 = 0",
+     "lambda_1 + lambda_2 = lambda_3"
+    ]
+   },
+   "answer": "B: (1 / lambda_1) + (1 / lambda_2) = (1 / lambda_3)"
+  },
+  {
+   "question_number": "10",
+   "part": "A",
+   "chapter": "Atoms",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "An alpha particle approaches a gold nucleus in Geiger-Marsden experiment with kinetic energy K. It momentarily stops at a distance d from the nucleus and reverses its direction. Then d is proportional to :",
+    "options": [
+     "1 / sqrt(K)",
+     "sqrt(K)",
+     "1 / K",
+     "K"
+    ]
+   },
+   "hi": {
+    "text": "गाइगर-मार्सडन के किसी प्रयोग में कोई अल्फा कण किसी गोल्ड नाभिक पर गतिज ऊर्जा K से उपगमन करता है । यह नाभिक से किसी दूरी d पर क्षणिक रुकता है और अपनी दिशा उत्क्रमित कर लेता है । तब d किसके अनुक्रमानुपाती है ?",
+    "options": [
+     "1 / sqrt(K)",
+     "sqrt(K)",
+     "1 / K",
+     "K"
+    ]
+   },
+   "answer": "C: 1 / K"
+  },
+  {
+   "question_number": "11",
+   "part": "A",
+   "chapter": "Semiconductor Electronics Materials, Devices and Simple Circuits",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "An n-type semiconducting Si is obtained by doping intrinsic Si with :",
+    "options": [
+     "Al",
+     "B",
+     "P",
+     "In"
+    ]
+   },
+   "hi": {
+    "text": "किसी नैज Si को किसके साथ मादित करने पर n-प्रकार का अर्द्धचालक Si प्राप्त होता है ?",
+    "options": [
+     "Al",
+     "B",
+     "P",
+     "In"
+    ]
+   },
+   "answer": "C: P"
+  },
+  {
+   "question_number": "12",
+   "part": "A",
+   "chapter": "Semiconductor Electronics Materials, Devices and Simple Circuits",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "When a p-n junction diode is subjected to reverse biasing :",
+    "options": [
+     "the barrier height decreases and the depletion region widens.",
+     "the barrier height increases and the depletion region widens.",
+     "the barrier height decreases and the depletion region shrinks.",
+     "the barrier height increases and the depletion region shrinks."
+    ]
+   },
+   "hi": {
+    "text": "जब किसी p-n संधि डायोड को पश्चदिशिक बायसित किया जाता है, तब :",
+    "options": [
+     "रोधिका की ऊँचाई घटती है तथा हासी क्षेत्र की चौड़ाई बढ़ जाती है ।",
+     "रोधिका की ऊँचाई बढ़ती है तथा हासी क्षेत्र की चौड़ाई बढ़ जाती है ।",
+     "रोधिका की ऊँचाई घटती है तथा हासी क्षेत्र की चौड़ाई सिकुड़ जाती है ।",
+     "रोधिका की ऊँचाई बढ़ती है तथा हासी क्षेत्र की चौड़ाई सिकुड़ जाती है ।"
+    ]
+   },
+   "answer": "B: The barrier height increases and the depletion region widens."
+  },
+  {
+   "question_number": "13",
+   "part": "A",
+   "chapter": "Dual Nature of Radiation and Matter",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Assertion (A) : Photoelectric current increases with an increase in intensity of incident radiation, for a given frequency of incident radiation and the accelerating potential. Reason (R) : Increase in the intensity of incident radiation results in an increase in the number of photoelectrons emitted per second and hence an increase in the photocurrent.",
+    "options": [
+     "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
+     "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A).",
+     "Assertion (A) is true, but Reason (R) is false.",
+     "Assertion (A) is false and Reason (R) is also false."
+    ]
+   },
+   "hi": {
+    "text": "अभिकथन (A) : आपतित विकिरणों की दी गयी आवृत्ति और त्वरक विभव के लिए प्रकाश-विद्युत धारा के मान में आपतित विकिरणों की तीव्रता में वृद्धि के साथ वृद्धि होती है । कारण (R) : आपतित विकिरणों की तीव्रता में वृद्धि के फलस्वरूप प्रति सेकण्ड उत्सर्जित होने वाले प्रकाश-इलेक्ट्रॉनों की संख्या में वृद्धि होती है और इस प्रकार प्रकाश-विद्युत धारा में वृद्धि हो जाती है ।",
+    "options": [
+     "अभिकथन (A) और कारण (R) दोनों सही हैं और कारण (R), अभिकथन (A) की सही व्याख्या करता है ।",
+     "अभिकथन (A) और कारण (R) दोनों सही हैं, परन्तु कारण (R), अभिकथन (A) की सही व्याख्या नहीं करता है ।",
+     "अभिकथन (A) सही है, परन्तु कारण (R) गलत है ।",
+     "अभिकथन (A) गलत है तथा कारण (R) भी गलत है ।"
+    ]
+   },
+   "answer": "A: Both Assertion(A) and Reason (R) are true and Reason(R) is the correct explanation of the Assertion (A)"
+  },
+  {
+   "question_number": "14",
+   "part": "A",
+   "chapter": "Electromagnetic Induction (EMI)",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Assertion (A) : Lenz's law is a consequence of the law of conservation of energy. Reason (R) : There is no power loss in an ideal inductor.",
+    "options": [
+     "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
+     "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A).",
+     "Assertion (A) is true, but Reason (R) is false.",
+     "Assertion (A) is false and Reason (R) is also false."
+    ]
+   },
+   "hi": {
+    "text": "अभिकथन (A) : लेंज़ का नियम ऊर्जा संरक्षण नियम का ही एक निष्कर्ष है । कारण (R) : किसी आदर्श प्रेरक में शक्ति क्षय नहीं होता है ।",
+    "options": [
+     "अभिकथन (A) और कारण (R) दोनों सही हैं और कारण (R), अभिकथन (A) की सही व्याख्या करता है ।",
+     "अभिकथन (A) और कारण (R) दोनों सही हैं, परन्तु कारण (R), अभिकथन (A) की सही व्याख्या नहीं करता है ।",
+     "अभिकथन (A) सही है, परन्तु कारण (R) गलत है ।",
+     "अभिकथन (A) गलत है तथा कारण (R) भी गलत है ।"
+    ]
+   },
+   "answer": "B: Both Assertion(A) and Reason (R) are true but Reason(R) is not the correct explanation of the Assertion (A)"
+  },
+  {
+   "question_number": "15",
+   "part": "A",
+   "chapter": "Moving Charges and Magnetism",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Assertion (A) : An electron and a proton enter with the same momentum p in a magnetic field B such that p is perpendicular to B. Then both describe a circular path of the same radius. Reason (R) : The radius of the circular path described by the charged particle (charge q, mass m) moving in the magnetic field B is given by r = mv/(qB).",
+    "options": [
+     "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
+     "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A).",
+     "Assertion (A) is true, but Reason (R) is false.",
+     "Assertion (A) is false and Reason (R) is also false."
+    ]
+   },
+   "hi": {
+    "text": "अभिकथन (A) : कोई इलेक्ट्रॉन और कोई प्रोटॉन समान संवेग p से किसी चुम्बकीय क्षेत्र B में इस प्रकार प्रवेश करते हैं कि p लंबवत B है । तब ये दोनों समान त्रिज्या के वृत्ताकार पथ पर गमन करते हैं । कारण (R) : चुम्बकीय क्षेत्र B में गमन करने वाले द्रव्यमान m और आवेश q के आवेशित कण के वृत्ताकार पथ की त्रिज्या, r = mv/(qB) द्वारा दर्शायी जाती है ।",
+    "options": [
+     "अभिकथन (A) और कारण (R) दोनों सही हैं और कारण (R), अभिकथन (A) की सही व्याख्या करता है ।",
+     "अभिकथन (A) और कारण (R) दोनों सही हैं, परन्तु कारण (R), अभिकथन (A) की सही व्याख्या नहीं करता है ।",
+     "अभिकथन (A) सही है, परन्तु कारण (R) गलत है ।",
+     "अभिकथन (A) गलत है तथा कारण (R) भी गलत है ।"
+    ]
+   },
+   "answer": "A: Both Assertion(A) and Reason (R) are true and Reason(R) is the correct explanation of the Assertion (A)"
+  },
+  {
+   "question_number": "16",
+   "part": "A",
+   "chapter": "Ray Optics and Optical Instruments",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Assertion (A) : The magnifying power of a compound microscope is negative. Reason (R) : The final image formed is erect with respect to the object.",
+    "options": [
+     "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
+     "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A).",
+     "Assertion (A) is true, but Reason (R) is false.",
+     "Assertion (A) is false and Reason (R) is also false."
+    ]
+   },
+   "hi": {
+    "text": "अभिकथन (A) : किसी संयुक्त सूक्ष्मदर्शी की आवर्धन क्षमता ऋणात्मक होती है । कारण (R) : बिम्ब के सापेक्ष अंतिम प्रतिबिंब सीधा बनता है ।",
+    "options": [
+     "अभिकथन (A) और कारण (R) दोनों सही हैं और कारण (R), अभिकथन (A) की सही व्याख्या करता है ।",
+     "अभिकथन (A) और कारण (R) दोनों सही हैं, परन्तु कारण (R), अभिकथन (A) की सही व्याख्या नहीं करता है ।",
+     "अभिकथन (A) सही है, परन्तु कारण (R) गलत है ।",
+     "अभिकथन (A) गलत है तथा कारण (R) भी गलत है ।"
+    ]
+   },
+   "answer": "C: Assertion(A) is true, but Reason (R) is false"
+  },
+  {
+   "question_number": "17",
+   "part": "B",
+   "chapter": "Current Electricity",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "easy",
+   "en": {
+    "text": "Define resistivity of a conductor. How does the resistivity of a conductor depend upon the following : (a) Number density of free electrons in the conductor (n) (b) Their relaxation time (tau)",
+    "options": []
+   },
+   "hi": {
+    "text": "किसी चालक की प्रतिरोधकता की परिभाषा लिखिए । किसी चालक की प्रतिरोधकता निम्नलिखित पर किस प्रकार निर्भर करती है : (क) चालक में मुक्त इलेक्ट्रॉनों की संख्या घनत्व (n) (ख) उनका विश्रांति काल (tau)",
+    "options": []
+   },
+   "answer": "Resistance offered by a material of unit length and having unit cross-sectional area is called resistivity. (a) rho proportional to 1/n (b) rho proportional to 1/tau"
+  },
+  {
+   "question_number": "18(a)",
+   "part": "B",
+   "chapter": "Wave Optics",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "Two waves, each of amplitude 'a' and frequency 'omega' emanating from two coherent sources of light superpose at a point. If the phase difference between the two waves is phi, obtain an expression for the resultant intensity at that point.",
+    "options": []
+   },
+   "hi": {
+    "text": "(क) दो कलासंबंध प्रकाश स्रोतों से निकलने वाली तरंगें, जिनमें प्रत्येक का आयाम 'a' तथा आवृत्ति 'omega', किसी बिन्दु पर अध्यारोपण करती हैं । यदि इन दोनों तरंगों के बीच कलान्तर phi है, तो इस बिन्दु पर परिणामी तीव्रता के लिए व्यंजक व्युत्पन्न कीजिए ।",
+    "options": []
+   },
+   "answer": "Resultant intensity I = 4 I_0 cos^2(phi/2) where I_0 = Ka^2 is the intensity of each incident wave."
+  },
+  {
+   "question_number": "18(b)",
+   "part": "B",
+   "chapter": "Wave Optics",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "What is the effect on the interference pattern in Young's double-slit experiment when (i) the source slit is moved closer to the plane of the slits, and (ii) the separation between the two slits is increased ? Justify your answers.",
+    "options": []
+   },
+   "hi": {
+    "text": "अथवा (ख) यंग के द्विझिरी प्रयोग में व्यतिकरण पैटर्न पर क्या प्रभाव होगा जब (i) स्रोत झिरी को झिरियों के तल के निकट लाया जाए, और (ii) झिरियों के बीच पृथक्कन में वृद्धि की जाए ? अपने उत्तरों की पुष्टि कीजिए ।",
+    "options": []
+   },
+   "answer": "(i) Sharpness of interference pattern decreases / fringes disappear as S decreases because condition S < lambda*d/s is violated. (ii) Fringe width beta = lambda*D/d decreases as d increases."
+  },
+  {
+   "question_number": "19",
+   "part": "B",
+   "chapter": "Ray Optics and Optical Instruments",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "A convex lens (n = 1.52) has a focal length of 15.0 cm in air. Find its focal length when it is immersed in liquid of refractive index 1.65. What will be the nature of the lens ?",
+    "options": []
+   },
+   "hi": {
+    "text": "किसी उत्तल लेंस (n = 1.52) की वायु में फोकस दूरी 15.0 cm है । अपवर्तनांक 1.65 के द्रव में डुबोने पर इस लेंस की फोकस दूरी ज्ञात कीजिए । लेंस की प्रकृति क्या होगी ?",
+    "options": []
+   },
+   "answer": "focal length = -99 cm, Nature of the lens: Diverging / behaves like a concave lens."
+  },
+  {
+   "question_number": "20",
+   "part": "B",
+   "chapter": "Nuclei",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "The carbon isotope C-12 has a nuclear mass of 12.000000 u. Calculate the binding energy of its nucleus. Given mp = 1.007825 u; mn = 1.008665 u.",
+    "options": []
+   },
+   "hi": {
+    "text": "कार्बन के समस्थानिक C-12 का नाभिकीय द्रव्यमान 12.000000 u है । इसके नाभिक की बंधन ऊर्जा परिकलित कीजिए । दिया गया है : mp = 1.007825 u; mn = 1.008665 u.",
+    "options": []
+   },
+   "answer": "Binding Energy = 92.16 MeV"
+  },
+  {
+   "question_number": "21",
+   "part": "B",
+   "chapter": "Semiconductor Electronics Materials, Devices and Simple Circuits",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "How does the energy gap of an intrinsic semiconductor effectively change when doped with a (a) trivalent impurity, and (b) pentavalent impurity ? Justify your answer in each case.",
+    "options": []
+   },
+   "hi": {
+    "text": "किसी नैज अर्धचालक के ऊर्जा अन्तराल में क्या प्रभावी अंतर होता है जब उसे अपमिश्रित किया जाता है : (क) त्रिसंयोजि अपद्रव्य के साथ, और (ख) पंचसंयोजि अपद्रव्य के साथ ? प्रत्येक स्थिति में अपने उत्तर की पुष्टि कीजिए ।",
+    "options": []
+   },
+   "answer": "(i) Decreases\nJustification: An acceptor energy level is formed just above the top of the valence band.\n(ii) Decreases\nJustification: A donor level is formed just below the bottom of conduction band."
+  },
+  {
+   "question_number": "22",
+   "part": "C",
+   "chapter": "Current Electricity",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "hard",
+   "en": {
+    "text": "The figure shows a circuit with three ideal batteries. Find the magnitude and direction of currents in the branches AG, BF and CD.\n|---|---|---|\n| A | 2 Ω | B 2 Ω C |\n| 3 V + - | | 6 V |\n| | 4 Ω | |\n| | 6 V + - | 2 Ω |\n| G | 2 Ω | F D |",
+    "options": []
+   },
+   "hi": {
+    "text": "आरेख में तीन आदर्श बैटरियों के साथ विद्युत परिपथ दर्शाया गया है । इसकी शाखाओं AG, BF और CD में विद्युत धाराओं के परिमाण और दिशाएँ ज्ञात कीजिए ।\n|---|---|---|\n| A | 2 Ω | B 2 Ω C |\n| 3 V + - | | 6 V |\n| | 4 Ω | |\n| | 6 V + - | 2 Ω |\n| G | 2 Ω | F D |",
+    "options": []
+   },
+   "answer": "By Kirchoff's Laws (at point B)\nI1 + I2 = I3\nIn the closed loop AGFBA, I2 + I3 = 3/4\nFrom (i), 2I1 + I2 = 3/4\nIn closed loop BFDCB, I2 - I1 = 0, I2 = I1\nPutting in (3), I1 = 1/4 A\nFrom (4), I2 = 1/4 A\nFrom (2), I3 = 1/2 A"
+  },
+  {
+   "question_number": "23(a)",
+   "part": "C",
+   "chapter": "Electromagnetic Waves (EM Waves)",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "(a) On what factors does the speed of an electromagnetic wave in a medium depend ?\n(b) How is an electromagnetic wave produced ?\n(c) Sketch a schematic diagram depicting the electric and magnetic fields for an electromagnetic wave propagating along z-axis.",
+    "options": []
+   },
+   "hi": {
+    "text": "(a) किसी माध्यम में विद्युत-चुम्बकीय तरंग की चाल किन कारकों पर निर्भर करती है ?\n(b) कोई विद्युत-चुम्बकीय तरंग किस प्रकार उत्पन्न की जाती है ?\n(c) z-अक्ष के अनुदिश संचरण करती किसी विद्युत-चुम्बकीय तरंग की व्यवस्था आरेख विद्युत और चुंबकीय क्षेत्रों को चित्रित करते हुए खिंचिए ।",
+    "options": []
+   },
+   "answer": "Speed of EM waves v = 1/sqrt(mu*epsilon)\nSpeed depends upon (i) Permittivity (epsilon) of medium (ii) Magnetic permeability (mu) of medium\nAccelerated charges or oscillating charges produce electromagnetic waves\nSketch of Electromagnetic wave"
+  },
+  {
+   "question_number": "23(b)",
+   "part": "C",
+   "chapter": "Electromagnetic Waves (EM Waves)",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "This is an alternate question for 23(a), but no OR is printed for this sub-part in the PDF sequence, please refer to the standard paper format.",
+    "options": []
+   },
+   "hi": {
+    "text": "यह प्रश्न 23(a) का विकल्प है।",
+    "options": []
+   },
+   "answer": "Speed of EM waves v = 1/sqrt(mu*epsilon)\nSpeed depends upon (i) Permittivity (epsilon) of medium (ii) Magnetic permeability (mu) of medium\nAccelerated charges or oscillating charges produce electromagnetic waves\nSketch of Electromagnetic wave"
+  },
+  {
+   "question_number": "24",
+   "part": "C",
+   "chapter": "Electromagnetic Induction (EMI)",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "hard",
+   "en": {
+    "text": "A 100-turn coil of radius 1.6 cm and resistance 5.0 Ω is co-axial with a solenoid of 250 turns/cm and radius 1.8 cm. The solenoid current drops from 1.5 A to zero in 25 ms. Calculate the current induced in the coil in this duration. (Take pi^2 = 10)",
+    "options": []
+   },
+   "hi": {
+    "text": "त्रिज्या 1.6 cm तथा प्रतिरोध 5.0 Ω की 100 फेरों वाली कोई कुण्डली त्रिज्या 1.8 cm और 250 फेरे प्रति सेंटीमीटर वाली परिनालिका के समaks है । परिनालिका में विद्युत धारा 25 ms में 1.5 A से घटकर शून्य हो जाती है । इस अवधि में कुण्डली में प्रेरित धारा परिकलित कीजिए । (pi^2 = 10 लीजिए)",
+    "options": []
+   },
+   "answer": "Induced emf = 0.1536 V\nI = epsilon / R\n = 0.03 A"
+  },
+  {
+   "question_number": "25(a)",
+   "part": "C",
+   "chapter": "Moving Charges and Magnetism",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Two long, straight, parallel conductors carry steady currents in opposite directions. Explain the nature of the force of interaction between them. Obtain an expression for the magnitude of the force between the two conductors. Hence define one ampere.",
+    "options": []
+   },
+   "hi": {
+    "text": "दो लम्बे सीधे समान्तर चालकों में विपरीत दिशाओं में स्थायी धाराएँ प्रवाहित हो रही हैं । इन दोनों चालकों के बीच अन्योन्य बल की प्रकृति की व्याख्या कीजिए । दोनों चालकों के बीच बल के परिमाण के लिए व्यंजक प्राप्त कीजिए और इस प्रकार एक ऐम्पियर की परिभाषा दीजिए ।",
+    "options": []
+   },
+   "answer": "Nature of force is repulsive. Magnetic field due to current Ia at all points of conductor b B_ab = (mu_0 I_a)/(2 pi d) directed downwards. Force experienced by conductor b on its segment of length l F_ab = I_b l B_ab = (mu_0 I_a I_b l)/(2 pi d) directed towards left. Similarly Force experienced by conductor a on its segment of length l F_ba = (mu_0 I_a I_b l)/(2 pi d) directed towards right. One ampere is that steady current which when maintained in each of two very long straight parallel conductors of negligible cross- section, placed one metre apart in vacuum produces a force of 2x10^-7 N/m on each conductor."
+  },
+  {
+   "question_number": "25(b)",
+   "part": "C",
+   "chapter": "Moving Charges and Magnetism",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Obtain an expression for the torque acting on a current carrying loop in a uniform magnetic field. Draw the necessary diagram.",
+    "options": []
+   },
+   "hi": {
+    "text": "किसी एकसमान चुंबकीय क्षेत्र B में स्थित किसी धारावाही पास पर कार्यरत बल-आघूर्ण tau के लिए व्यंजक प्राप्त कीजिए । आवश्यक आरेख भी खींचिए ।",
+    "options": []
+   },
+   "answer": "Forces on arm BC and DA are equal and opposite and act along the axis of the coil. Being collinear they cancel each other. Forces on arms AB and CD are equal and opposite but not collinear. They form a couple. F_1 = F_2 = Ibb. tau = F_1 (a/2) sin theta + F_2 (a/2) sin theta. tau = IabB sin theta. tau = m x B."
+  },
+  {
+   "question_number": "26",
+   "part": "C",
+   "chapter": "Atoms",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Using Bohr's postulates, derive the expression for the radius of the n^th orbit of an electron in a hydrogen atom. Also find the numerical value of Bohr's radius a_0.",
+    "options": []
+   },
+   "hi": {
+    "text": "बोर के अभिगृहीतों का उपयोग करके हाइड्रोजन परमाणु में nवीं कक्षा के किसी इलेक्ट्रॉन की त्रिज्या के लिए व्यंजक व्युत्पन्न कीजिए । बोर त्रिज्या a_0 का संख्यात्मक मान भी ज्ञात कीजिए ।",
+    "options": []
+   },
+   "answer": "From Bohr's second postulate m v r = (n h)/(2 pi). Also (m v^2)/r = e^2/(4 pi epsilon_0 r^2) (z=1). v = e/sqrt(4 pi epsilon_0 m r). Substituting in (1) and simplifying r = (n^2 h^2 epsilon_0)/(pi m e^2). For n = 1 r = a_0 (Bohr's radius). a_0 = ((6.63 x 10^-34)^2 x 8.854 x 10^-12)/(3.14 x 9.1 x 10^-31 x (1.6 x 10^-19)^2) = 5.29 x 10^-11 m = 0.53 Angstrom."
+  },
+  {
+   "question_number": "29",
+   "part": "D",
+   "chapter": "Current Electricity",
+   "question_type": "case_study",
+   "marks": 4,
+   "difficulty": "medium",
+   "en": {
+    "text": "When the terminals of a cell are connected to a conductor of resistance R, an electric current flows through the circuit. The electrolyte of the cell also offers some resistance in the path of the current, like the conductor. This resistance offered by the electrolyte is called internal resistance of the cell (r). It depends upon the nature of the electrolyte, the area of the electrodes immersed in the electrolyte and the temperature. Due to internal resistance, a part of the energy supplied by the cell is wasted in the form of heat.\nWhen no current is drawn from the cell, the potential difference between the two electrodes in known as emf of the cell (ε). With a current drawn from the cell, the potential difference between the two electrodes is termed as terminal potential difference (V).\n(i) Choose the incorrect statement :\n(A) The potential difference (V) between the two terminals of a cell in a closed circuit is always less than its emf (ε), during discharge of the cell.\n(B) The internal resistance of a cell decreases with the decrease in temperature of the electrolyte.\n(C) When current is drawn from the cell then V = ε - Ir.\n(D) The graph between potential difference between the two terminals of the cell (V) and the current (I) through it is a straight line with a negative slope.\n(ii) Two cells of emfs 2.0 V and 6.0 V and internal resistances 0.1 Ω and 0.4 Ω respectively, are connected in parallel. The equivalent emf of the combination will be :\n(A) 2.0 V\n(B) 2.8 V\n(C) 6.0 V\n(D) 8.0 V\n(iii) Dipped in the solution, the electrode exchanges charges with the electrolyte. The positive electrode develops a potential V_+ (V_+ > 0), and the negative electrode develops a potential - (V_-) (V_- >= 0), relative to the electrolyte adjacent to it. When no current is drawn from the cell then :\n(A) ε = V_+ + V_- > 0\n(B) ε = V_+ - V_- > 0\n(C) ε = V_+ + V_- < 0\n(D) ε = V_+ + V_- = 0\n(iv) (a) Five identical cells, each of emf 2 V and internal resistance 0.1 Ω are connected in parallel. This combination in turn is connected to an external resistor of 9.98 Ω. The current flowing through the resistor is :\n(A) 0.05 A\n(B) 0.1 A\n(C) 0.15 A\n(D) 0.2 A\nOR\n(b) Potential difference across a cell in the open circuit is 6 V. It becomes 4 V when a current of 2 A is drawn from it. The internal resistance of the cell is :\n(A) 1.0 Ω\n(B) 1.5 Ω\n(C) 2.0 Ω\n(D) 2.5 Ω",
+    "options": []
+   },
+   "hi": {
+    "text": "जब किसी सेल के टर्मिनलों को किसी R प्रतिरोध के चालक से संयोजित किया जाता है, तो परिपथ से विद्युत धारा प्रवाहित होती है । सेल का विद्युत-अपघट्य भी धारा के पथ में चालक की भाँति कुछ प्रतिरोध लगाता है । विद्युत-अपघट्य द्वारा लगाए गए इस प्रतिरोध को सेल का आन्तरिक प्रतिरोध (r) कहते हैं । यह प्रतिरोध विद्युत-अपघट्य की प्रकृति, विद्युत-अपघट्य में इलेक्ट्रोडों के डूबे हुए क्षेत्रफल तथा ताप पर निर्भर करता है । आन्तरिक प्रतिरोध के कारण सेल द्वारा आपूर्तिक ऊर्जा का कुछ भाग ऊष्मा के रूप में नष्ट हो जाता है ।\nजब सेल से कोई धारा नहीं ली जा रही होती है, तो उसके दो इलेक्ट्रोडों के बीच विभवान्तर को सेल का वि.वा. बल (emf) (ε) कहते हैं । सेल से धारा लेते समय दो इलेक्ट्रोडों के बीच विभवान्तर को टर्मिनल विभवान्तर (V) कहते हैं ।\n(i) असत्य कथन चुनिए :\n(A) सेल को अनावेशित करते समय बन्द परिपथ में किसी सेल के दो टर्मिनलों के बीच विभवान्तर (V), सेल के वि.वा. बल (ε) से सदैव कम होता है ।\n(B) विद्युत-अपघट्य का ताप घटने पर सेल का आन्तरिक प्रतिरोध घट जाता है ।\n(C) सेल से धारा लेते समय V = ε - Ir होता है ।\n(D) सेल के दो टर्मिनलों के बीच विभवान्तर (V) और इससे प्रवाहित धारा (I) के बीच ग्राफ सरल रेखा होता है जिसकी प्रवणता ऋणात्मक होती है ।\n(ii) 2.0 V और 6.0 V वि.वा. बल (emf) वाले दो सेल, जिनके आन्तरिक प्रतिरोध क्रमशः 0.1 Ω और 0.4 Ω हैं, पार्श्व में संयोजित हैं । इस संयोजन का तुल्य वि.वा. बल (emf) होगा :\n(A) 2.0 V\n(B) 2.8 V\n(C) 6.0 V\n(D) 8.0 V\n(iii) विलयन में डूबे हुए इलेक्ट्रोड विद्युत-अपघट्य से आवेशों का आदान-प्रदान करते हैं । अपने से संलग्न विद्युत-अपघट्य के सापेक्ष धनात्मक इलेक्ट्रोड का विभव V_+ (V_+ > 0) तथा ऋणात्मक इलेक्ट्रोड का विभव - (V_-) (V_- >= 0) हो जाता है । जब सेल से कोई धारा नहीं ली जा रही होती है, तब\n(A) ε = V_+ + V_- > 0\n(B) ε = V_+ - V_- > 0\n(C) ε = V_+ + V_- < 0\n(D) ε = V_+ + V_- = 0\n(iv) (क) 2 V वि.वा. बल (emf) और 0.1 Ω आन्तरिक प्रतिरोध के पाँच सर्वसम सेलों को पार्श्व में संयोजित किया गया है । इस संयोजन को फिर 9.98 Ω के बाह्य प्रतिरोध से संयोजित किया गया है । प्रतिरोध से प्रवाहित धारा है :\n(A) 0.05 A\n(B) 0.1 A\n(C) 0.15 A\n(D) 0.2 A\nअथवा\n(ख) खुले परिपथ में किसी सेल के सिरों पर विभवान्तर 6 V है । 2 A विद्युत धारा लेने पर यह विभवान्तर 4 V हो जाता है । सेल का आन्तरिक प्रतिरोध है :\n(A) 1.0 Ω\n(B) 1.5 Ω\n(C) 2.0 Ω\n(D) 2.5 Ω",
+    "options": []
+   },
+   "answer": "(i) (B): The internal resistance of a cell decreases with the decrease in temperature of the electrolyte.\n(ii) (B): 2.8 V\n(iii) (A): ε = V_+ + V_- > 0\n(iv) (a) (D): 0.2A\nOR\n(b) (A): 1.0 Ω"
+  },
+  {
+   "question_number": "33(a)",
+   "part": "E",
+   "chapter": "Wave Optics",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "hard",
+   "en": {
+    "text": "(i) Give any two differences between the interference pattern obtained in Young's double-slit experiment and a diffraction pattern due to a single slit.\n(ii) Draw an intensity distribution graph in case of a double-slit interference pattern.\n(iii) In Young's double-slit experiment using monochromatic light of wavelength λ, the intensity of light at a point on the screen, where path difference is λ, is K units. Find the intensity of light at a point on the screen where the path difference is λ/6.",
+    "options": []
+   },
+   "hi": {
+    "text": "(i) यंग के द्विझिरी प्रयोग के व्यतिकरण पैटर्न और एकल झिरी के कारण विवर्तन पैटर्न के बीच कोई दो अन्तर दीजिए ।\n(ii) द्विझिरी व्यतिकरण पैटर्न के प्रकरण में तीव्रता वितरण ग्राफ खींचिए ।\n(iii) तरंगदैर्ध्य λ के एकवर्णीय प्रकाश का उपयोग करने पर यंग के द्विझिरी प्रयोग में पर्दे के जिस बिन्दु पर पान्तर λ है, वहाँ प्रकाश की तीव्रता K मात्रक है । पर्दे के जिस बिन्दु पर पान्तर λ/6 है, वहाँ प्रकाश की तीव्रता ज्ञात कीजिए ।",
+    "options": []
+   },
+   "answer": "(i) Interference: Bands are equally spaced. Intensity of bright bands is same. First maxima is at an angle λ/a\nDiffraction: Bands are not equally spaced. Intensity of maxima decreases on either side of central maxima. First minima is at an angle λ/a\n(ii) [Intensity distribution graph]\n(iii) Path difference Δ = λ => ϕ = (2*pi/λ)*λ = 2*pi\nI = 4 I_0 cos^2(ϕ/2) = 4 I_0 cos^2(pi) = 4 I_0 = K\nPath difference = λ/6 => ϕ = (2*pi/λ)*(λ/6) = pi/3\nI = 4 I_0 cos^2(pi/6) = 4 I_0 * (3/4) = (3/4)K"
+  },
+  {
+   "question_number": "33(b)",
+   "part": "E",
+   "chapter": "Ray Optics and Optical Instruments",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "hard",
+   "en": {
+    "text": "(i) Draw a labelled ray diagram of a compound microscope showing image formation at least distance of distinct vision. Derive an expression for its magnifying power.\n(ii) A telescope consists of two lenses of focal length 100 cm and 5 cm. Find the magnifying power when the final image is formed at infinity.",
+    "options": []
+   },
+   "hi": {
+    "text": "(i) किसी संयुक्त सूक्ष्मदर्शी द्वारा स्पष्ट दर्शन की न्यूनतम दूरी पर प्रतिबिम्ब बनना दर्शाने के लिए नामांकित किरण आरेख खींचिए । इसकी आवर्धन क्षमता के लिए व्यंजक व्युत्पन्न कीजिए ।\n(ii) कोई दूरदर्शी (दूरबीन) 100 cm और 5 cm फोकस दूरी के दो लेंसों से मिलकर बना है । इस स्थिति में इसकी आवर्धन क्षमता ज्ञात कीजिए जिसमें अंतिम प्रतिबिम्ब अनन्त पर बनता है ।",
+    "options": []
+   },
+   "answer": "(i) [Labelled ray diagram of compound microscope]\nm = m_o * m_e = -(v_o/u_o)*(1 + D/f_e)\n(ii) m = f_o/f_e = 100/5 = 20"
+  }
+ ],
+ "marking_scheme": "MS_55_2_1-2-3_Physics.pdf",
+ "key_disagreements": [
+  [
+   11,
+   "C",
+   "A"
+  ]
+ ],
+ "total_marks": 70,
+ "omitted": [
+  {
+   "number": "27",
+   "marks": 3,
+   "why": "figure"
+  },
+  {
+   "number": "28",
+   "marks": 3,
+   "why": "figure"
+  },
+  {
+   "number": "30",
+   "marks": 4,
+   "why": "figure"
+  },
+  {
+   "number": "31",
+   "marks": 5,
+   "why": "figure"
+  },
+  {
+   "number": "32",
+   "marks": 5,
+   "why": "figure"
+  }
+ ]
+}

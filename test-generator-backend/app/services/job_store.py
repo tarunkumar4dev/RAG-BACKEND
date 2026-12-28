@@ -441,6 +441,12 @@ class JobStore:
             cur.execute("update public.check_sheets set status = 'failed', error = %s, updated_at = now() where id = %s",
                         (message[:300], sheet_id))
 
+    def restore_checked(self, sheet_id: str) -> None:
+        """"Check again" with nothing changed: the stored result stands, the copy is checked again."""
+        with self._cur() as cur:
+            cur.execute("update public.check_sheets set status = 'checked', error = null, updated_at = now()"
+                        " where id = %s and ai_result is not null", (sheet_id,))
+
     def mark_sheet_checking(self, sheet_id: str) -> None:
         with self._cur() as cur:
             cur.execute("update public.check_sheets set status = 'checking', error = null, updated_at = now()"

@@ -1,0 +1,1267 @@
+{
+ "exam": "CBSE",
+ "year": 2025,
+ "subject": "Mathematics",
+ "class_grade": "10",
+ "paper": "430/6/2",
+ "source_pdf": "430_6_2_Mathematics_Basic.pdf",
+ "variant": "Basic",
+ "questions": [
+  {
+   "question_number": "1",
+   "part": "A",
+   "chapter": "Circles",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "In two concentric circles centred at O, a chord AB of the larger circle touches the smaller circle at C. If $OA = 3.5$ cm, $OC = 2.1$ cm, then AB is equal to",
+    "options": [
+     "5.6 cm",
+     "2.8 cm",
+     "3.5 cm",
+     "4.2 cm"
+    ],
+    "figure": "figures/430_6_2/1_en.png",
+    "figure_box": [
+     [
+      5,
+      219,
+      383,
+      337,
+      569,
+      "manual"
+     ]
+    ]
+   },
+   "hi": {
+    "text": "केन्द्र O पर संकेन्द्रित दो वृत्तों में से बड़े वृत्त की जीवा AB छोटे वृत्त को बिन्दु C पर स्पर्श करती है । यदि $OA = 3.5$ cm, $OC = 2.1$ cm हो, तो AB का मान है",
+    "options": [
+     "5.6 cm",
+     "2.8 cm",
+     "3.5 cm",
+     "4.2 cm"
+    ],
+    "figure": "figures/430_6_2/1_hi.png",
+    "figure_box": [
+     [
+      4,
+      224,
+      383,
+      342,
+      569,
+      "manual"
+     ]
+    ]
+   },
+   "answer": "A: In $\\triangle OAC$, $AC = \\sqrt{OA^2 - OC^2} = \\sqrt{3.5^2 - 2.1^2} = \\sqrt{7.84} = 2.8$ cm. $AB = 2 \\times AC = 5.6$ cm",
+   "figure": true
+  },
+  {
+   "question_number": "2",
+   "part": "A",
+   "chapter": "Probability",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Three coins are tossed together. The probability that exactly one coin shows head, is",
+    "options": [
+     "$\\frac{1}{8}$",
+     "$\\frac{1}{4}$",
+     "1",
+     "$\\frac{3}{8}$"
+    ]
+   },
+   "hi": {
+    "text": "तीन सिक्कों को एक साथ उछाला जाता है । केवल एक सिक्के पर चित आने की प्रायिकता है :",
+    "options": [
+     "$\\frac{1}{8}$",
+     "$\\frac{1}{4}$",
+     "1",
+     "$\\frac{3}{8}$"
+    ]
+   },
+   "answer": "D: Total outcomes $2^3 = 8$. Favourable outcomes (HTT, THT, TTH) = 3. $P = \\frac{3}{8}$",
+   "figure": false
+  },
+  {
+   "question_number": "3",
+   "part": "A",
+   "chapter": "Surface Areas and Volumes",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "The volume of air in a hollow cylinder is $450$ cm$^3$. A cone of same height and radius as that of cylinder is kept inside it. The volume of empty space in the cylinder is",
+    "options": [
+     "$225$ cm$^3$",
+     "$150$ cm$^3$",
+     "$250$ cm$^3$",
+     "$300$ cm$^3$"
+    ],
+    "figure": "figures/430_6_2/3_en.png",
+    "figure_box": [
+     [
+      5,
+      563,
+      401,
+      700,
+      551,
+      "manual"
+     ]
+    ]
+   },
+   "hi": {
+    "text": "एक खोखले लंबवृत्तीय बेलन में हवा का आयतन $450$ cm$^3$ है । समान त्रिज्या तथा ऊँचाई वाला एक शंकु इस बेलन के अन्दर रखा गया है । बेलन में रिक्त स्थान का आयतन है",
+    "options": [
+     "$225$ cm$^3$",
+     "$150$ cm$^3$",
+     "$250$ cm$^3$",
+     "$300$ cm$^3$"
+    ],
+    "figure": "figures/430_6_2/3_hi.png",
+    "figure_box": [
+     [
+      4,
+      560,
+      401,
+      696,
+      551,
+      "manual"
+     ]
+    ]
+   },
+   "answer": "D: Volume of cone $= \\frac{1}{3} \\times 450 = 150$ cm$^3$. Empty space $= 450 - 150 = 300$ cm$^3$",
+   "figure": true
+  },
+  {
+   "question_number": "4",
+   "part": "A",
+   "chapter": "Introduction to Trigonometry",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "In $\\triangle ABC$, $\\angle B = 90^\\circ$. If $\\frac{AB}{AC} = \\frac{1}{2}$, then $\\cos C$ is equal to",
+    "options": [
+     "$\\frac{3}{2}$",
+     "$\\frac{1}{2}$",
+     "$\\frac{\\sqrt{3}}{2}$",
+     "$\\frac{1}{\\sqrt{3}}$"
+    ]
+   },
+   "hi": {
+    "text": "$\\triangle ABC$ में, $\\angle B = 90^\\circ$ है । यदि $\\frac{AB}{AC} = \\frac{1}{2}$ है, तो $\\cos C$ का मान है",
+    "options": [
+     "$\\frac{3}{2}$",
+     "$\\frac{1}{2}$",
+     "$\\frac{\\sqrt{3}}{2}$",
+     "$\\frac{1}{\\sqrt{3}}$"
+    ]
+   },
+   "answer": "C: $\\sin C = \\frac{AB}{AC} = \\frac{1}{2} \\implies C = 30^\\circ$, so $\\cos C = \\cos 30^\\circ = \\frac{\\sqrt{3}}{2}$",
+   "figure": false
+  },
+  {
+   "question_number": "5",
+   "part": "A",
+   "chapter": "Arithmetic Progressions",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "$15^{th}$ term of the A.P. $\\frac{13}{3}, \\frac{9}{3}, \\frac{5}{3}, \\dots$ is",
+    "options": [
+     "23",
+     "$\\frac{-53}{3}$",
+     "$-11$",
+     "$\\frac{-43}{3}$"
+    ]
+   },
+   "hi": {
+    "text": "A.P. $\\frac{13}{3}, \\frac{9}{3}, \\frac{5}{3}, \\dots$ का 15वाँ पद है",
+    "options": [
+     "23",
+     "$\\frac{-53}{3}$",
+     "$-11$",
+     "$\\frac{-43}{3}$"
+    ]
+   },
+   "answer": "D: $a = \\frac{13}{3}$, $d = \\frac{9}{3} - \\frac{13}{3} = -\\frac{4}{3}$. $a_{15} = \\frac{13}{3} + 14 \\times (-\\frac{4}{3}) = \\frac{13 - 56}{3} = \\frac{-43}{3}$.",
+   "figure": false
+  },
+  {
+   "question_number": "6",
+   "part": "A",
+   "chapter": "Probability",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "If probability of happening of an event is 57%, then probability of non-happening of the event is",
+    "options": [
+     "0.43",
+     "0.57",
+     "53%",
+     "$\\frac{1}{57}$"
+    ]
+   },
+   "hi": {
+    "text": "यदि किसी घटना के घटित होने की प्रायिकता 57% है, तो उस घटना के घटित ना होने की प्रायिकता है :",
+    "options": [
+     "0.43",
+     "0.57",
+     "53%",
+     "$\\frac{1}{57}$"
+    ]
+   },
+   "answer": "A: $P(\\text{not } E) = 1 - P(E) = 100\\% - 57\\% = 43\\% = 0.43$.",
+   "figure": false
+  },
+  {
+   "question_number": "7",
+   "part": "A",
+   "chapter": "Polynomials",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "A quadratic polynomial having zeroes 0 and $-2$, is",
+    "options": [
+     "$x(x - 2)$",
+     "$4x(x + 2)$",
+     "$x^2 + 2$",
+     "$2x^2 + 2x$"
+    ]
+   },
+   "hi": {
+    "text": "एक द्विघात बहुपद जिसके शून्यक 0 तथा $-2$ हैं, है",
+    "options": [
+     "$x(x - 2)$",
+     "$4x(x + 2)$",
+     "$x^2 + 2$",
+     "$2x^2 + 2x$"
+    ]
+   },
+   "answer": "B: A polynomial with zeroes $0$ and $-2$ is $k \\cdot x(x + 2)$; with $k = 4$ this is $4x(x + 2)$.",
+   "figure": false
+  },
+  {
+   "question_number": "8",
+   "part": "A",
+   "chapter": "Areas Related to Circles",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "OAB is sector of a circle with centre O and radius 7 cm. If length of arc AB = $\\frac{22}{3}$ cm, then $\\angle AOB$ is equal to",
+    "options": [
+     "$(\\frac{120}{7})^\\circ$",
+     "$45^\\circ$",
+     "$60^\\circ$",
+     "$30^\\circ$"
+    ]
+   },
+   "hi": {
+    "text": "7 cm त्रिज्या तथा केन्द्र O वाले वृत्त का त्रिज्यखंड (sector) OAB है । यदि चाप AB = $\\frac{22}{3}$ cm है, तो $\\angle AOB$ बराबर है",
+    "options": [
+     "$(\\frac{120}{7})^\\circ$",
+     "$45^\\circ$",
+     "$60^\\circ$",
+     "$30^\\circ$"
+    ]
+   },
+   "answer": "C: Arc length $l = \\frac{\\theta}{360} \\times 2\\pi r$. $\\frac{22}{3} = \\frac{\\theta}{360} \\times 2 \\times \\frac{22}{7} \\times 7 \\Rightarrow \\frac{1}{3} = \\frac{\\theta}{180} \\Rightarrow \\theta = 60^\\circ$.",
+   "figure": false
+  },
+  {
+   "question_number": "9",
+   "part": "A",
+   "chapter": "Statistics",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "To calculate mean of a grouped data, Rahul used assumed mean method. He used $d = (x - A)$, where A is assumed mean. Then $\\bar{x}$ is equal to",
+    "options": [
+     "$A + \\bar{d}$",
+     "$A + h\\bar{d}$",
+     "$h(A + \\bar{d})$",
+     "$A - h\\bar{d}$"
+    ]
+   },
+   "hi": {
+    "text": "एक वर्गीकृत वितरण का माध्य ज्ञात करने के लिये राहुल ने कल्पित माध्य विधि का उपयोग किया । यदि $d = (x - A)$ है, जहाँ A कल्पित माध्य है, तो $\\bar{x}$ का मान है",
+    "options": [
+     "$A + \\bar{d}$",
+     "$A + h\\bar{d}$",
+     "$h(A + \\bar{d})$",
+     "$A - h\\bar{d}$"
+    ]
+   },
+   "answer": "A: In assumed mean method, $\\bar{x} = A + \\frac{\\sum f_i d_i}{\\sum f_i} = A + \\bar{d}$",
+   "figure": false
+  },
+  {
+   "question_number": "10",
+   "part": "A",
+   "chapter": "Arithmetic Progressions",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "If the sum of first $n$ terms of an A.P. is given by $S_n = \\frac{n}{2} (3n + 1)$, then the first term of the A.P. is",
+    "options": [
+     "2",
+     "$\\frac{3}{2}$",
+     "4",
+     "$\\frac{5}{2}$"
+    ]
+   },
+   "hi": {
+    "text": "यदि एक A.P. के प्रथम $n$ पदों का योग $S_n = \\frac{n}{2} (3n + 1)$ है, तो A.P. का प्रथम पद है :",
+    "options": [
+     "2",
+     "$\\frac{3}{2}$",
+     "4",
+     "$\\frac{5}{2}$"
+    ]
+   },
+   "answer": "A: $a = S_1 = \\frac{1}{2}(3(1) + 1) = \\frac{4}{2} = 2$",
+   "figure": false
+  },
+  {
+   "question_number": "11",
+   "part": "A",
+   "chapter": "Coordinate Geometry",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "ABCD is a rectangle with its vertices at $(2, -2)$, $(8, 4)$, $(4, 8)$ and $(-2, 2)$ taken in order. Length of its diagonal is",
+    "options": [
+     "$4\\sqrt{2}$",
+     "$6\\sqrt{2}$",
+     "$4\\sqrt{26}$",
+     "$2\\sqrt{26}$"
+    ]
+   },
+   "hi": {
+    "text": "बिंदु $(2, -2)$, $(8, 4)$, $(4, 8)$ तथा $(-2, 2)$ इसी क्रम में लेने पर आयत ABCD के शीर्ष बिंदु हैं । इसके विकर्ण की लम्बाई है",
+    "options": [
+     "$4\\sqrt{2}$",
+     "$6\\sqrt{2}$",
+     "$4\\sqrt{26}$",
+     "$2\\sqrt{26}$"
+    ]
+   },
+   "answer": "D: Diagonal is the distance between A $(2, -2)$ and C $(4, 8)$. $AC = \\sqrt{(4-2)^2 + (8-(-2))^2} = \\sqrt{2^2 + 10^2} = \\sqrt{4 + 100} = \\sqrt{104} = 2\\sqrt{26}$.",
+   "figure": false
+  },
+  {
+   "question_number": "12",
+   "part": "A",
+   "chapter": "Circles",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "In the given figure, PA is tangent to a circle with centre O. If $\\angle APO = 30^\\circ$ and OA = 2.5 cm, then OP is equal to",
+    "options": [
+     "2.5 cm",
+     "5 cm",
+     "$\\frac{5}{\\sqrt{3}}$ cm",
+     "2 cm"
+    ],
+    "figure": "figures/430_6_2/12_en.png",
+    "figure_box": [
+     [
+      9,
+      276,
+      357,
+      397,
+      595,
+      "manual"
+     ]
+    ]
+   },
+   "hi": {
+    "text": "दी गयी आकृति में, केन्द्र O वाले वृत्त पर स्पर्शरेखा PA खींची गयी है । यदि $\\angle APO = 30^\\circ$ तथा OA = 2.5 cm हो, तो OP बराबर है",
+    "options": [
+     "2.5 cm",
+     "5 cm",
+     "$\\frac{5}{\\sqrt{3}}$ cm",
+     "2 cm"
+    ],
+    "figure": "figures/430_6_2/12_hi.png",
+    "figure_box": [
+     [
+      8,
+      285,
+      357,
+      405,
+      595,
+      "manual"
+     ]
+    ]
+   },
+   "answer": "B: In right $\\triangle OAP$, $\\angle OAP = 90^\\circ$. $\\sin 30^\\circ = \\frac{OA}{OP} \\Rightarrow \\frac{1}{2} = \\frac{2.5}{OP} \\Rightarrow OP = 5$ cm.",
+   "figure": true
+  },
+  {
+   "question_number": "13",
+   "part": "A",
+   "chapter": "Probability",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Two dice are rolled together. The probability of getting an outcome $(a, b)$ such that $b = 2a$, is",
+    "options": [
+     "$\\frac{1}{6}$",
+     "$\\frac{1}{12}$",
+     "$\\frac{1}{36}$",
+     "$\\frac{1}{9}$"
+    ]
+   },
+   "hi": {
+    "text": "दो पासों को एक साथ उछाला जाता है । यदि परिणामों को $(a, b)$ के रूप में लिखा जाये तो इसकी प्रायिकता $b = 2a$ हो, है",
+    "options": [
+     "$\\frac{1}{6}$",
+     "$\\frac{1}{12}$",
+     "$\\frac{1}{36}$",
+     "$\\frac{1}{9}$"
+    ]
+   },
+   "answer": "B: Favourable outcomes $(1, 2), (2, 4), (3, 6)$ = 3 out of 36. Probability $= \\frac{3}{36} = \\frac{1}{12}$.",
+   "figure": false
+  },
+  {
+   "question_number": "14",
+   "part": "A",
+   "chapter": "Surface Areas and Volumes",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Two identical cones are joined as shown in the figure. If radius of base is 4 cm and slant height of the cone is 6 cm, then height of the solid is",
+    "options": [
+     "8 cm",
+     "$4\\sqrt{5}$ cm",
+     "$2\\sqrt{5}$ cm",
+     "12 cm"
+    ],
+    "figure": "figures/430_6_2/14_en.png",
+    "figure_box": [
+     [
+      9,
+      696,
+      413,
+      812,
+      539,
+      "manual"
+     ]
+    ]
+   },
+   "hi": {
+    "text": "दो समान आकार के शंकुओं को दिखाये गये चित्र के अनुसार जोड़ा गया है । यदि शंकु की आधार त्रिज्या 4 cm तथा तिर्यक ऊँचाई 6 cm हो, तो ठोस की ऊँचाई है",
+    "options": [
+     "8 cm",
+     "$4\\sqrt{5}$ cm",
+     "$2\\sqrt{5}$ cm",
+     "12 cm"
+    ],
+    "figure": "figures/430_6_2/14_hi.png",
+    "figure_box": [
+     [
+      8,
+      710,
+      413,
+      826,
+      539,
+      "manual"
+     ]
+    ]
+   },
+   "answer": "B: $h = \\sqrt{6^2 - 4^2} = 2\\sqrt{5}$ cm; total height of solid $= 2h = 4\\sqrt{5}$ cm",
+   "figure": true
+  },
+  {
+   "question_number": "15",
+   "part": "A",
+   "chapter": "Introduction to Trigonometry",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "If $\\sin \\theta = \\frac{1}{9}$, then $\\tan \\theta$ is equal to",
+    "options": [
+     "$\\frac{1}{4\\sqrt{5}}$",
+     "$\\frac{4\\sqrt{5}}{9}$",
+     "$\\frac{1}{8}$",
+     "$4\\sqrt{5}$"
+    ]
+   },
+   "hi": {
+    "text": "यदि $\\sin \\theta = \\frac{1}{9}$ है, तो $\\tan \\theta$ का मान है",
+    "options": [
+     "$\\frac{1}{4\\sqrt{5}}$",
+     "$\\frac{4\\sqrt{5}}{9}$",
+     "$\\frac{1}{8}$",
+     "$4\\sqrt{5}$"
+    ]
+   },
+   "answer": "A: $\\cos \\theta = \\sqrt{1 - \\frac{1}{81}} = \\frac{\\sqrt{80}}{9} = \\frac{4\\sqrt{5}}{9}$, so $\\tan \\theta = \\frac{\\sin \\theta}{\\cos \\theta} = \\frac{1}{4\\sqrt{5}}$.",
+   "figure": false
+  },
+  {
+   "question_number": "16",
+   "part": "A",
+   "chapter": "Triangles",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "In $\\triangle ABC$, $DE \\parallel BC$. If $AE = (2x + 1)$ cm, $EC = 4$ cm, $AD = (x + 1)$ cm and $DB = 3$ cm, then value of $x$ is",
+    "options": [
+     "1",
+     "$\\frac{1}{2}$",
+     "$-1$",
+     "$\\frac{1}{3}$"
+    ],
+    "figure": "figures/430_6_2/16_en.png",
+    "figure_box": [
+     [
+      11,
+      327,
+      356,
+      483,
+      596,
+      "manual"
+     ]
+    ]
+   },
+   "hi": {
+    "text": "$\\triangle ABC$ में, $DE \\parallel BC$ है । यदि $AE = (2x + 1)$ cm, $EC = 4$ cm, $AD = (x + 1)$ cm तथा $DB = 3$ cm है, तो $x$ का मान है",
+    "options": [
+     "1",
+     "$\\frac{1}{2}$",
+     "$-1$",
+     "$\\frac{1}{3}$"
+    ],
+    "figure": "figures/430_6_2/16_hi.png",
+    "figure_box": [
+     [
+      10,
+      336,
+      356,
+      493,
+      596,
+      "manual"
+     ]
+    ]
+   },
+   "answer": "B: By BPT, $\\frac{AD}{DB} = \\frac{AE}{EC} \\Rightarrow \\frac{x+1}{3} = \\frac{2x+1}{4} \\Rightarrow 4x+4 = 6x+3 \\Rightarrow 2x = 1 \\Rightarrow x = \\frac{1}{2}$",
+   "figure": true
+  },
+  {
+   "question_number": "17",
+   "part": "A",
+   "chapter": "Pair of Linear Equations in Two Variables",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "The value of k for which the system of equations $3x - 7y = 1$ and $kx + 14y = 6$ is inconsistent, is",
+    "options": [
+     "$-6$",
+     "$\\frac{2}{3}$",
+     "6",
+     "$\\frac{-3}{2}$"
+    ]
+   },
+   "hi": {
+    "text": "k का वह मान जिसके लिये समीकरण युग्म $3x - 7y = 1$ तथा $kx + 14y = 6$ असंगत है, है :",
+    "options": [
+     "$-6$",
+     "$\\frac{2}{3}$",
+     "6",
+     "$\\frac{-3}{2}$"
+    ]
+   },
+   "answer": "A: For inconsistency, $\\frac{3}{k} = \\frac{-7}{14} \\implies \\frac{3}{k} = -\\frac{1}{2} \\implies k = -6$",
+   "figure": false
+  },
+  {
+   "question_number": "18",
+   "part": "A",
+   "chapter": "Pair of Linear Equations in Two Variables",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "The line $2x - 3y = 6$ intersects $x$-axis at",
+    "options": [
+     "(0, -2)",
+     "(0, 3)",
+     "(-2, 0)",
+     "(3, 0)"
+    ]
+   },
+   "hi": {
+    "text": "रेखा $2x - 3y = 6, x$-अक्ष को निम्न बिंदु पर काटती है :",
+    "options": [
+     "(0, -2)",
+     "(0, 3)",
+     "(-2, 0)",
+     "(3, 0)"
+    ]
+   },
+   "answer": "D: On $x$-axis, $y = 0 \\implies 2x = 6 \\implies x = 3$, so the point is (3, 0)",
+   "figure": false
+  },
+  {
+   "question_number": "19",
+   "part": "A",
+   "chapter": "Triangles",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Assertion (A) : $\\triangle ABC \\sim \\triangle PQR$ such that $\\angle A = 65^\\circ$, $\\angle C = 60^\\circ$. Hence $\\angle Q = 55^\\circ$.\nReason (R) : Sum of all angles of a triangle is $180^\\circ$.",
+    "options": [
+     "Both Assertion (A) and Reason (R) are true and Reason (R) is correct explanation of Assertion (A).",
+     "Both Assertion (A) and Reason (R) are true, but Reason (R) is not correct explanation for Assertion (A).",
+     "Assertion (A) is true, but Reason (R) is false.",
+     "Assertion (A) is false, but Reason (R) is true."
+    ]
+   },
+   "hi": {
+    "text": "अभिकथन (A) : $\\triangle ABC \\sim \\triangle PQR$ ताकि $\\angle A = 65^\\circ$, $\\angle C = 60^\\circ$ हैं, अतः $\\angle Q = 55^\\circ$ है ।\nतर्क (R) : एक त्रिभुज के सभी कोणों का योग $180^\\circ$ होता है ।",
+    "options": [
+     "दोनों, अभिकथन (A) तथा तर्क (R) सही हैं और तर्क (R), अभिकथन (A) की सही व्याख्या करता है ।",
+     "दोनों, अभिकथन (A) तथा तर्क (R) सही हैं, परन्तु तर्क (R), अभिकथन (A) की सही व्याख्या नहीं करता ।",
+     "अभिकथन (A) सही है, परन्तु तर्क (R) गलत है ।",
+     "अभिकथन (A) गलत है, परन्तु तर्क (R) सही है ।"
+    ]
+   },
+   "answer": "A: In $\\triangle ABC$, $\\angle B = 180^\\circ - (65^\\circ + 60^\\circ) = 55^\\circ$. Since $\\triangle ABC \\sim \\triangle PQR$, $\\angle Q = \\angle B = 55^\\circ$.",
+   "figure": false
+  },
+  {
+   "question_number": "20",
+   "part": "A",
+   "chapter": "Real Numbers",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Assertion (A) : $(a + \\sqrt{b}) \\cdot (a - \\sqrt{b})$ is a rational number, where $a$ and $b$ are positive integers.\nReason (R) : Product of two irrationals is always rational.",
+    "options": [
+     "Both Assertion (A) and Reason (R) are true and Reason (R) is correct explanation of Assertion (A).",
+     "Both Assertion (A) and Reason (R) are true, but Reason (R) is not correct explanation for Assertion (A).",
+     "Assertion (A) is true, but Reason (R) is false.",
+     "Assertion (A) is false, but Reason (R) is true."
+    ]
+   },
+   "hi": {
+    "text": "अभिकथन (A) : $(a + \\sqrt{b}) \\cdot (a - \\sqrt{b})$ एक परिमेय संख्या है, जहाँ $a$ तथा $b$ धनात्मक पूर्णांक हैं ।\nतर्क (R) : दो अपरिमेय संख्याओं का गुणनफल हमेशा परिमेय होता है ।",
+    "options": [
+     "दोनों, अभिकथन (A) तथा तर्क (R) सही हैं और तर्क (R), अभिकथन (A) की सही व्याख्या करता है ।",
+     "दोनों, अभिकथन (A) तथा तर्क (R) सही हैं, परन्तु तर्क (R), अभिकथन (A) की सही व्याख्या नहीं करता ।",
+     "अभिकथन (A) सही है, परन्तु तर्क (R) गलत है ।",
+     "अभिकथन (A) गलत है, परन्तु तर्क (R) सही है ।"
+    ]
+   },
+   "answer": "C: $(a + \\sqrt{b})(a - \\sqrt{b}) = a^2 - b$ is rational. Product of irrationals like $\\sqrt{2} \\cdot \\sqrt{3} = \\sqrt{6}$ is irrational.",
+   "figure": false
+  },
+  {
+   "question_number": "21(a)",
+   "part": "B",
+   "chapter": "Introduction to Trigonometry",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "Evaluate : $\\frac{\\cos 45^\\circ}{\\tan 30^\\circ + \\sin 60^\\circ}$",
+    "options": []
+   },
+   "hi": {
+    "text": "मान ज्ञात कीजिये : $\\frac{\\cos 45^\\circ}{\\tan 30^\\circ + \\sin 60^\\circ}$",
+    "options": []
+   },
+   "answer": "$\\frac{1/\\sqrt{2}}{1/\\sqrt{3} + \\sqrt{3}/2} = \\frac{1/\\sqrt{2}}{(2+3)/(2\\sqrt{3})} = \\frac{1}{\\sqrt{2}} \\cdot \\frac{2\\sqrt{3}}{5} = \\frac{2\\sqrt{3}}{5\\sqrt{2}} = \\frac{\\sqrt{6}}{5}$.",
+   "figure": false
+  },
+  {
+   "question_number": "21(b)",
+   "part": "B",
+   "chapter": "Introduction to Trigonometry",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "easy",
+   "en": {
+    "text": "Verify that $\\sin 2A = \\frac{2 \\tan A}{1 + \\tan^2 A}$ for $A = 30^\\circ$.",
+    "options": []
+   },
+   "hi": {
+    "text": "सत्यापित कीजिये कि $A = 30^\\circ$ के लिये $\\sin 2A = \\frac{2 \\tan A}{1 + \\tan^2 A}$ है ।",
+    "options": []
+   },
+   "answer": "LHS: $\\sin(2 \\cdot 30^\\circ) = \\sin 60^\\circ = \\frac{\\sqrt{3}}{2}$. RHS: $\\frac{2 \\tan 30^\\circ}{1 + \\tan^2 30^\\circ} = \\frac{2(1/\\sqrt{3})}{1 + (1/\\sqrt{3})^2} = \\frac{2/\\sqrt{3}}{4/3} = \\frac{2}{\\sqrt{3}} \\cdot \\frac{3}{4} = \\frac{\\sqrt{3}}{2}$. LHS = RHS.",
+   "figure": false
+  },
+  {
+   "question_number": "22",
+   "part": "B",
+   "chapter": "Probability",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "A box contains 120 discs, which are numbered from 1 to 120. If one disc is drawn at random from the box, find the probability that\n(i) it bears a 2-digit number\n(ii) the number is a perfect square.",
+    "options": []
+   },
+   "hi": {
+    "text": "एक बक्से में 120 डिस्क हैं जिनमें 1 से लेकर 120 तक की संख्या अंकित हैं । बक्से में से एक डिस्क यादृच्छया निकाली जाती है । इसकी क्या प्रायिकता है कि\n(i) प्राप्त संख्या दो अंकों की संख्या है ।\n(ii) प्राप्त संख्या एक पूर्ण वर्ग है ।",
+    "options": []
+   },
+   "answer": "Total outcomes = 120. (i) 2-digit numbers are 10 to 99, i.e. 90 numbers. $P = \\frac{90}{120} = \\frac{3}{4}$. (ii) Perfect squares up to 120: 1, 4, 9, 16, 25, 36, 49, 64, 81, 100, i.e. 10 numbers. $P = \\frac{10}{120} = \\frac{1}{12}$.",
+   "figure": false
+  },
+  {
+   "question_number": "23",
+   "part": "B",
+   "chapter": "Real Numbers",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "easy",
+   "en": {
+    "text": "Using prime factorisation, find the HCF of 144, 180 and 192.",
+    "options": []
+   },
+   "hi": {
+    "text": "अभाज्य गुणनखंडन विधि द्वारा 144, 180 तथा 192 का HCF ज्ञात कीजिये ।",
+    "options": []
+   },
+   "answer": "$144 = 2^4 \\times 3^2$, $180 = 2^2 \\times 3^2 \\times 5$, $192 = 2^6 \\times 3$.\nHCF $= 2^2 \\times 3 = 12$.",
+   "figure": false
+  },
+  {
+   "question_number": "24(a)",
+   "part": "B",
+   "chapter": "Quadratic Equations",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "easy",
+   "en": {
+    "text": "Solve the equation $4x^2 - 9x + 3 = 0$, using quadratic formula.",
+    "options": []
+   },
+   "hi": {
+    "text": "द्विघाती सूत्र का प्रयोग करते हुये निम्न समीकरण को हल कीजिये :\n$4x^2 - 9x + 3 = 0$",
+    "options": []
+   },
+   "answer": "$a=4, b=-9, c=3$. $D = b^2 - 4ac = (-9)^2 - 4(4)(3) = 81 - 48 = 33$. $x = \\frac{-b \\pm \\sqrt{D}}{2a} = \\frac{9 \\pm \\sqrt{33}}{8}$.",
+   "figure": false
+  },
+  {
+   "question_number": "24(b)",
+   "part": "B",
+   "chapter": "Quadratic Equations",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "easy",
+   "en": {
+    "text": "Find the nature of roots of the equation $3x^2 - 4\\sqrt{3}x + 4 = 0$.",
+    "options": []
+   },
+   "hi": {
+    "text": "निम्न समीकरण के मूलों की प्रकृति बताइये :\n$3x^2 - 4\\sqrt{3}x + 4 = 0$.",
+    "options": []
+   },
+   "answer": "$a=3, b=-4\\sqrt{3}, c=4$. $D = b^2 - 4ac = (-4\\sqrt{3})^2 - 4(3)(4) = 48 - 48 = 0$. Since $D=0$, roots are real and equal.",
+   "figure": false
+  },
+  {
+   "question_number": "25",
+   "part": "B",
+   "chapter": "Triangles",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "In the given figure, $AB \\parallel DE$ and $BD \\parallel EF$. Prove that $DC^2 = CF \\times AC$.",
+    "options": [],
+    "figure": "figures/430_6_2/25_en.png",
+    "figure_box": [
+     [
+      15,
+      409,
+      350,
+      590,
+      603,
+      "manual"
+     ]
+    ]
+   },
+   "hi": {
+    "text": "दी गई आकृति में, $AB \\parallel DE$ तथा $BD \\parallel EF$ है । सिद्ध कीजिये कि $DC^2 = CF \\times AC$.",
+    "options": [],
+    "figure": "figures/430_6_2/25_hi.png",
+    "figure_box": [
+     [
+      14,
+      439,
+      350,
+      621,
+      603,
+      "manual"
+     ]
+    ]
+   },
+   "answer": "In $\\triangle ABC$, $DE \\parallel AB$, so by BPT $\\frac{CD}{CA} = \\frac{CE}{CB}$ ... (1)\nIn $\\triangle CDB$, $EF \\parallel DB$, so by BPT $\\frac{CF}{CD} = \\frac{CE}{CB}$ ... (2)\nFrom (1) and (2), $\\frac{CD}{CA} = \\frac{CF}{CD} \\Rightarrow DC^2 = CF \\times AC$.",
+   "figure": true
+  },
+  {
+   "question_number": "26",
+   "part": "C",
+   "chapter": "Real Numbers",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Three friends plan to go for a morning walk. They step off together and their steps measures 48 cm, 52 cm and 56 cm respectively. What is the minimum distance each should walk so that each can cover the same distance in complete steps ten times ?",
+    "options": []
+   },
+   "hi": {
+    "text": "तीन मित्र सुबह सैर पर जाने की योजना बनाते हैं । वे सैर के लिए अपना पहला कदम एक साथ रखते हैं और उनके कदमों की लम्बाइयाँ क्रमशः 48 cm, 52 cm तथा 56 cm हैं । प्रत्येक कम-से-कम कितनी दूरी तय करें कि प्रत्येक अपने-अपने कदमों से पूरी दस बार कर सके ?",
+    "options": []
+   },
+   "answer": "$48 = 2^4 \\times 3$, $52 = 2^2 \\times 13$, $56 = 2^3 \\times 7$.\nLCM $= 2^4 \\times 3 \\times 7 \\times 13 = 4368$ cm: the smallest distance all three cover in complete steps.\nTo do this ten times, each should walk $10 \\times 4368 = 43680$ cm $= 436.8$ m.",
+   "figure": false
+  },
+  {
+   "question_number": "27",
+   "part": "C",
+   "chapter": "Introduction to Trigonometry",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Prove that $\\left(1 + \\frac{1}{\\tan^2 \\theta}\\right)\\left(1 + \\frac{1}{\\cot^2 \\theta}\\right) = \\frac{1}{\\sin^2 \\theta - \\sin^4 \\theta}$",
+    "options": []
+   },
+   "hi": {
+    "text": "सिद्ध कीजिये : $\\left(1 + \\frac{1}{\\tan^2 \\theta}\\right)\\left(1 + \\frac{1}{\\cot^2 \\theta}\\right) = \\frac{1}{\\sin^2 \\theta - \\sin^4 \\theta}$",
+    "options": []
+   },
+   "answer": "LHS $= (1 + \\cot^2 \\theta)(1 + \\tan^2 \\theta) = \\operatorname{cosec}^2 \\theta \\cdot \\sec^2 \\theta = \\frac{1}{\\sin^2 \\theta \\cos^2 \\theta}$\n$= \\frac{1}{\\sin^2 \\theta (1 - \\sin^2 \\theta)} = \\frac{1}{\\sin^2 \\theta - \\sin^4 \\theta}$ = RHS.",
+   "figure": false
+  },
+  {
+   "question_number": "28",
+   "part": "C",
+   "chapter": "Areas Related to Circles",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "AB and CD are diameters of a circle with centre O and radius 7 cm. If $\\angle BOD = 30^\\circ$, then find the area and perimeter of the shaded region.",
+    "options": [],
+    "figure": "figures/430_6_2/28_en.png",
+    "figure_box": [
+     [
+      17,
+      139,
+      386,
+      284,
+      566,
+      "manual"
+     ]
+    ]
+   },
+   "hi": {
+    "text": "7 cm त्रिज्या तथा केन्द्र O वाले वृत्त के दो व्यास AB तथा CD हैं । यदि $\\angle BOD = 30^\\circ$ है, तो छायांकित भाग का क्षेत्रफल तथा परिमाप ज्ञात कीजिये ।",
+    "options": [],
+    "figure": "figures/430_6_2/28_hi.png",
+    "figure_box": [
+     [
+      16,
+      144,
+      386,
+      292,
+      566,
+      "manual"
+     ]
+    ]
+   },
+   "answer": "Area $= 2 \\times \\frac{30}{360} \\times \\pi \\times 7^2 = \\frac{1}{6} \\times \\frac{22}{7} \\times 49 = \\frac{77}{3}$ cm$^2$. Perimeter $= 2 \\times \\frac{30}{360} \\times 2 \\times \\frac{22}{7} \\times 7 + 4 \\times 7 = \\frac{22}{3} + 28 = \\frac{106}{3}$ cm.",
+   "figure": true
+  },
+  {
+   "question_number": "29(a)",
+   "part": "C",
+   "chapter": "Arithmetic Progressions",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Find the A.P. whose third term is 16 and seventh term exceeds the fifth term by 12. Also, find the sum of first 29 terms of the A.P.",
+    "options": []
+   },
+   "hi": {
+    "text": "उस A.P. को ज्ञात कीजिये जिसका तीसरा पद 16 तथा सातवाँ पद पाँचवें पद से 12 ज्यादा है । A.P. के प्रथम 29 पदों का योग भी ज्ञात कीजिये ।",
+    "options": []
+   },
+   "answer": "$a_3 = a + 2d = 16$ and $a_7 = a_5 + 12 \\implies a + 6d = a + 4d + 12 \\implies 2d = 12 \\implies d = 6$. Substituting $d$ in first equation: $a + 2(6) = 16 \\implies a = 4$. The A.P. is $4, 10, 16, \\dots$. Sum of first 29 terms $S_{29} = \\frac{29}{2} [2(4) + (29 - 1)6] = \\frac{29}{2} [8 + 168] = \\frac{29}{2} \\times 176 = 29 \\times 88 = 2552$.",
+   "figure": false
+  },
+  {
+   "question_number": "29(b)",
+   "part": "C",
+   "chapter": "Arithmetic Progressions",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Find the sum of first 20 terms of an A.P. whose $n^{th}$ term is given by $a_n = 5 + 2n$. Can 52 be a term of this A.P. ?",
+    "options": []
+   },
+   "hi": {
+    "text": "एक A.P. का $n$वाँ पद $a_n = 5 + 2n$ है । इस A.P. के प्रथम 20 पदों का योग ज्ञात कीजिये । क्या 52 इस A.P. का कोई पद हो सकता है ?",
+    "options": []
+   },
+   "answer": "$a_n = 5 + 2n \\implies a_1 = 7, a_{20} = 5 + 2(20) = 45$. $S_{20} = \\frac{20}{2}(a_1 + a_{20}) = 10(7 + 45) = 520$. For 52 to be a term: $5 + 2n = 52 \\implies 2n = 47 \\implies n = 23.5$. Since $n$ must be a positive integer, 52 is not a term of this A.P.",
+   "figure": false
+  },
+  {
+   "question_number": "30(a)",
+   "part": "C",
+   "chapter": "Polynomials",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "If $\\alpha, \\beta$ are zeroes of the polynomial $8x^2 - 5x - 1$, then form a quadratic polynomial in $x$ whose zeroes are $\\frac{2}{\\alpha}$ and $\\frac{2}{\\beta}$.",
+    "options": []
+   },
+   "hi": {
+    "text": "यदि $\\alpha, \\beta$ बहुपद $8x^2 - 5x - 1$ के मूल हैं, तो ऐसा बहुपद बनाइये जिसके मूल $\\frac{2}{\\alpha}$ तथा $\\frac{2}{\\beta}$ हों ।",
+    "options": []
+   },
+   "answer": "For $8x^2 - 5x - 1$, $\\alpha + \\beta = \\frac{5}{8}$ and $\\alpha\\beta = -\\frac{1}{8}$. New sum $S = \\frac{2}{\\alpha} + \\frac{2}{\\beta} = \\frac{2(\\alpha+\\beta)}{\\alpha\\beta} = \\frac{2(5/8)}{-1/8} = -10$. New product $P = \\frac{4}{\\alpha\\beta} = \\frac{4}{-1/8} = -32$. Polynomial: $k(x^2 - Sx + P) = k(x^2 + 10x - 32)$.",
+   "figure": false
+  },
+  {
+   "question_number": "30(b)",
+   "part": "C",
+   "chapter": "Polynomials",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "easy",
+   "en": {
+    "text": "Find the zeroes of the polynomial $p(x) = 3x^2 + x - 10$ and verify the relationship between zeroes and its coefficients.",
+    "options": []
+   },
+   "hi": {
+    "text": "बहुपद $p(x) = 3x^2 + x - 10$ के मूल ज्ञात कीजिये तथा इसके गुणांकों एवं मूलों के बीच के संबंधों की जाँच कीजिये ।",
+    "options": []
+   },
+   "answer": "$3x^2 + 6x - 5x - 10 = 0 \\implies (3x-5)(x+2) = 0$. Zeroes: $\\frac{5}{3}, -2$. Verification: Sum $= \\frac{5}{3} - 2 = -\\frac{1}{3} = -\\frac{b}{a}$; Product $= \\frac{5}{3}(-2) = -\\frac{10}{3} = \\frac{c}{a}$.",
+   "figure": false
+  },
+  {
+   "question_number": "31",
+   "part": "C",
+   "chapter": "Quadratic Equations",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "easy",
+   "en": {
+    "text": "The sum of a number and its reciprocal is $\\frac{13}{6}$. Find the number.",
+    "options": []
+   },
+   "hi": {
+    "text": "एक संख्या तथा उसके प्रतिलोम का योग $\\frac{13}{6}$ है । वह संख्या ज्ञात कीजिये ।",
+    "options": []
+   },
+   "answer": "Let the number be $x$. $x + \\frac{1}{x} = \\frac{13}{6} \\Rightarrow 6x^2 - 13x + 6 = 0 \\Rightarrow (2x - 3)(3x - 2) = 0$.\nSo the number is $\\frac{3}{2}$ or $\\frac{2}{3}$.",
+   "figure": false
+  },
+  {
+   "question_number": "32",
+   "part": "D",
+   "chapter": "Some Applications of Trigonometry",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "Two poles of equal heights are standing opposite each other on either side of the road which is 85 m wide. From a point between them on the road, the angles of elevation of the top of the poles are $60^\\circ$ and $30^\\circ$ respectively. Find the height of the poles and the distances of the point from the poles.\n(Use $\\sqrt{3} = 1.73$)",
+    "options": []
+   },
+   "hi": {
+    "text": "एक 85 m चौड़ी सड़क के दोनों ओर आमने-सामने समान ऊँचाई वाले दो खंभे लगे हुये हैं । इन दोनों खंभों के बीच सड़क के एक बिंदु से खंभों के शिखर के उन्नयन कोण क्रमशः $60^\\circ$ और $30^\\circ$ हैं । खंभों की ऊँचाई और खंभों से बिंदु की दूरियाँ ज्ञात कीजिये । ($\\sqrt{3} = 1.73$ लीजिए)",
+    "options": []
+   },
+   "answer": "Let the height be $h$ and the point be $x$ m from the first pole (elevation $60^\\circ$), so $85 - x$ m from the other.\n$\\tan 60^\\circ = \\frac{h}{x} \\Rightarrow h = \\sqrt{3} x$; $\\tan 30^\\circ = \\frac{h}{85 - x} \\Rightarrow h = \\frac{85 - x}{\\sqrt{3}}$.\n$3x = 85 - x \\Rightarrow x = 21.25$ m. $h = 21.25 \\times 1.73 = 36.76$ m (approx.).\nHeight of each pole $\\approx 36.76$ m; distances of the point from the poles: $21.25$ m and $63.75$ m.",
+   "figure": false
+  },
+  {
+   "question_number": "33(a)",
+   "part": "D",
+   "chapter": "Pair of Linear Equations in Two Variables",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "Solve the following pair of linear equations by graphical method :\n$2x + y = 9$ and $x - 2y = 2$",
+    "options": []
+   },
+   "hi": {
+    "text": "निम्नलिखित रैखिक समीकरण युग्म को ग्राफीय विधि द्वारा हल कीजिये :\n$2x + y = 9$ तथा $x - 2y = 2$",
+    "options": []
+   },
+   "answer": "For $2x + y = 9$, points are $(0, 9), (4.5, 0), (4, 1)$. For $x - 2y = 2$, points are $(2, 0), (0, -1), (4, 1)$. Plotting these on a graph, the two lines intersect at the point $(4, 1)$. Thus, the solution is $x = 4, y = 1$.",
+   "figure": false
+  },
+  {
+   "question_number": "33(b)",
+   "part": "D",
+   "chapter": "Pair of Linear Equations in Two Variables",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "hard",
+   "en": {
+    "text": "Nidhi received simple interest of ₹ 1,200 when invested ₹ $x$ at 6% p.a. and ₹ $y$ at 5% p.a. for 1 year. Had she invested ₹ $x$ at 3% p.a. and ₹ $y$ at 8% p.a. for that year, she would have received simple interest of ₹ 1,260. Find the values of $x$ and $y$.",
+    "options": []
+   },
+   "hi": {
+    "text": "निधि ने ₹ $x$ को 6% p.a. पर तथा ₹ $y$ को 5% p.a. पर एक साल के लिये साधारण ब्याज पर निवेश किया तथा उसे ₹ 1,200 की राशि मिली । यदि उसने ₹ $x$ को 3% p.a. तथा ₹ $y$ को 8% p.a. पर साधारण ब्याज पर निवेश किया होता तो उसे ₹ 1,260 की राशि मिलती । $x$ तथा $y$ का मान ज्ञात कीजिये ।",
+    "options": []
+   },
+   "answer": "Equations: $0.06x + 0.05y = 1200 \\implies 6x + 5y = 120000$ (i) and $0.03x + 0.08y = 1260 \\implies 3x + 8y = 126000$ (ii). Multiplying (ii) by 2: $6x + 16y = 252000$ (iii). Subtracting (i) from (iii): $11y = 132000 \\implies y = 12000$. Substituting $y$ in (i): $6x + 5(12000) = 120000 \\implies 6x = 60000 \\implies x = 10000$. Values are $x = 10,000$ and $y = 12,000$.",
+   "figure": false
+  },
+  {
+   "question_number": "34",
+   "part": "D",
+   "chapter": "Statistics",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "Find 'mean' and 'mode' of the following data :\n\n| Class | 0 - 15 | 15 - 30 | 30 - 45 | 45 - 60 | 60 - 75 | 75 - 90 |\n|---|---|---|---|---|---|---|\n| Frequency | 11 | 8 | 15 | 7 | 10 | 9 |",
+    "options": []
+   },
+   "hi": {
+    "text": "निम्नलिखित आँकड़ों का 'माध्य' तथा 'बहुलक' ज्ञात कीजिये :\n\n| वर्ग | 0 - 15 | 15 - 30 | 30 - 45 | 45 - 60 | 60 - 75 | 75 - 90 |\n|---|---|---|---|---|---|---|\n| बारम्बारता | 11 | 8 | 15 | 7 | 10 | 9 |",
+    "options": []
+   },
+   "answer": "Class marks $x_i$: $7.5, 22.5, 37.5, 52.5, 67.5, 82.5$; $\\Sigma f_i = 60$, $\\Sigma f_i x_i = 82.5 + 180 + 562.5 + 367.5 + 675 + 742.5 = 2610$.\nMean $= \\frac{2610}{60} = 43.5$.\nModal class $30 - 45$: $l = 30$, $f_1 = 15$, $f_0 = 8$, $f_2 = 7$, $h = 15$.\nMode $= 30 + \\frac{15 - 8}{2(15) - 8 - 7} \\times 15 = 30 + \\frac{7}{15} \\times 15 = 37$.",
+   "figure": false
+  },
+  {
+   "question_number": "35(a)",
+   "part": "D",
+   "chapter": "Circles",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "hard",
+   "en": {
+    "text": "The given figure shows a circle with centre O and radius 4 cm circumscribed by $\\triangle ABC$. BC touches the circle at D such that BD = 6 cm, DC = 10 cm. Find the length of AE.",
+    "options": [],
+    "figure": "figures/430_6_2/35a_en.png",
+    "figure_box": [
+     [
+      19,
+      413,
+      351,
+      573,
+      600,
+      "manual"
+     ]
+    ]
+   },
+   "hi": {
+    "text": "दी गयी आकृति, 4 cm त्रिज्या तथा केन्द्र O वाले वृत्त को दर्शाती है जो $\\triangle ABC$ के अन्तर्गत खींचा गया है । भुजा BC, वृत्त को बिंदु D पर स्पर्श करती है ताकि BD = 6 cm तथा DC = 10 cm हो । AE की लम्बाई ज्ञात कीजिये ।",
+    "options": [],
+    "figure": "figures/430_6_2/35a_hi.png",
+    "figure_box": [
+     [
+      18,
+      412,
+      351,
+      571,
+      600,
+      "manual"
+     ]
+    ]
+   },
+   "answer": "Let $AE = AF = x$. Then $AB = x + 6$, $AC = x + 10$, $BC = 16$. Semi-perimeter $s = \\frac{(x+6) + (x+10) + 16}{2} = x + 16$. Area of $\\triangle ABC = \\sqrt{s(s-a)(s-b)(s-c)} = \\sqrt{(x+16)(10)(6)(x)} = \\sqrt{60x(x+16)}$. Also, Area $= \\frac{1}{2} \\times \\text{radius} \\times \\text{perimeter} = \\frac{1}{2} \\times 4 \\times (2x + 32) = 4(x + 16)$. Equating: $16(x+16)^2 = 60x(x+16) \\implies 4(x+16) = 15x \\implies 11x = 64 \\implies x = \\frac{64}{11}$ cm. Length of $AE = \\frac{64}{11}$ cm.",
+   "figure": true
+  },
+  {
+   "question_number": "35(b)",
+   "part": "D",
+   "chapter": "Circles",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "hard",
+   "en": {
+    "text": "PA and PB are tangents drawn to a circle with centre O. If $\\angle AOB = 120^\\circ$ and OA = 10 cm, then\n(i) Find $\\angle OPA$. (1 mark)\n(ii) Find the perimeter of $\\triangle OAP$. (3 marks)\n(iii) Find the length of chord AB. (1 mark)",
+    "options": [],
+    "figure": "figures/430_6_2/35b_en.png",
+    "figure_box": [
+     [
+      19,
+      655,
+      354,
+      787,
+      599,
+      "manual"
+     ]
+    ]
+   },
+   "hi": {
+    "text": "PA तथा PB बाह्य बिंदु P से, O केन्द्र वाले वृत्त पर खींची गयी स्पर्श-रेखायें हैं । यदि $\\angle AOB = 120^\\circ$ तथा OA = 10 cm है, तो\n(i) $\\angle OPA$ का मान ज्ञात कीजिये । (1 अंक)\n(ii) $\\triangle OAP$ का परिमाप ज्ञात कीजिये । (3 अंक)\n(iii) जीवा AB की लम्बाई ज्ञात कीजिये । (1 अंक)",
+    "options": [],
+    "figure": "figures/430_6_2/35b_hi.png",
+    "figure_box": [
+     [
+      18,
+      650,
+      354,
+      781,
+      599,
+      "manual"
+     ]
+    ]
+   },
+   "answer": "(i) $\\angle APB = 180^\\circ - \\angle AOB = 180^\\circ - 120^\\circ = 60^\\circ$. $\\angle OPA = \\frac{1}{2} \\angle APB = 30^\\circ$.\n(ii) In right $\\triangle OAP$, $\\tan 30^\\circ = \\frac{OA}{AP} \\implies AP = 10\\sqrt{3}$ cm. $\\sin 30^\\circ = \\frac{OA}{OP} \\implies OP = 20$ cm. Perimeter $= OA + AP + OP = 10 + 10\\sqrt{3} + 20 = (30 + 10\\sqrt{3})$ cm.\n(iii) In $\\triangle OAB$, $OA = OB = 10$ cm and $\\angle AOB = 120^\\circ$. Using trigonometry in $\\triangle OAB$, $AB = 2 \\times OA \\sin 60^\\circ = 2 \\times 10 \\times \\frac{\\sqrt{3}}{2} = 10\\sqrt{3}$ cm.",
+   "figure": true
+  },
+  {
+   "question_number": "36",
+   "part": "E",
+   "chapter": "Surface Areas and Volumes",
+   "question_type": "case_study",
+   "marks": 4,
+   "difficulty": "medium",
+   "en": {
+    "text": "A hemispherical bowl is packed in a cuboidal box. The bowl just fits in the box. Inner radius of the bowl is 10 cm. Outer radius of the bowl is 10.5 cm.\n\nBased on the above, answer the following questions :\n(i) Find the dimensions of the cuboidal box. (1 mark)\n(ii) Find the total outer surface area of the box. (1 mark)\n(iii) (a) Find the difference between the capacity of the bowl and the volume of the box. (use $\\pi = 3.14$) (2 marks)\nOR\n(b) The inner surface of the bowl and the thickness is to be painted. Find the area to be painted. (2 marks)",
+    "options": [],
+    "figure": "figures/430_6_2/36_en.png",
+    "figure_box": [
+     [
+      21,
+      182,
+      125,
+      326,
+      526,
+      "manual"
+     ]
+    ]
+   },
+   "hi": {
+    "text": "एक अर्धगोलाकार कटोरा, घनाभ आकार के एक डिब्बे में रखा है । यह कटोरा डिब्बे में फिट (fit) बैठता है । कटोरे की आंतरिक त्रिज्या 10 cm है तथा कटोरे की बाहरी त्रिज्या 10.5 cm है ।\n\nउपरोक्त के आधार पर निम्न प्रश्नों के उत्तर दीजिए :\n(i) घनाभ आकार के डिब्बे की विमायें बताइये । (1 अंक)\n(ii) डिब्बे के बाहरी पृष्ठ का कुल क्षेत्रफल ज्ञात कीजिये । (1 अंक)\n(iii) (a) कटोरे की क्षमता तथा डिब्बे के आयतन के बीच अंतर ज्ञात कीजिये । ($\\pi = 3.14$ लीजिये) (2 अंक)\nअथवा\n(b) कटोरे के आंतरिक पृष्ठीय क्षेत्रफल तथा कटोरे की मोटाई (ऊपरी सतह पर) के क्षेत्रफल को रंगीन करना है । रंग किये जाने वाले क्षेत्र का क्षेत्रफल ज्ञात कीजिये । (2 अंक)",
+    "options": [],
+    "figure": "figures/430_6_2/36_hi.png",
+    "figure_box": [
+     [
+      20,
+      205,
+      125,
+      347,
+      526,
+      "manual"
+     ]
+    ]
+   },
+   "answer": "(i) Dimensions: $21$ cm $\\times 21$ cm $\\times 10.5$ cm.\n(ii) Total surface area = $2(21 \\times 21 + 21 \\times 10.5 + 10.5 \\times 21) = 1764$ cm$^2$.\n(iii) (a) Volume of box = $21 \\times 21 \\times 10.5 = 4630.5$ cm$^3$. Capacity of bowl = $\\frac{2}{3} \\times 3.14 \\times 10^3 = 2093.33$ cm$^3$. Difference = $2537.17$ cm$^3$.\n(iii) (b) Area = Inner CSA + Rim area = $2\\pi r^2 + \\pi(R^2 - r^2) = \\pi(r^2 + R^2) = \\frac{22}{7} \\times 210.25 = 660.79$ cm$^2$ (with $\\pi = 3.14$: $660.19$ cm$^2$).",
+   "figure": true
+  },
+  {
+   "question_number": "37",
+   "part": "E",
+   "chapter": "Triangles",
+   "question_type": "case_study",
+   "marks": 4,
+   "difficulty": "medium",
+   "en": {
+    "text": "A triangular window of a building is shown above. Its diagram represents a $\\triangle ABC$ with $\\angle A = 90^\\circ$ and $AB = AC$. Points $P$ and $R$ trisect $AB$ and $PQ \\parallel RS \\parallel AC$.\n\nBased on the above, answer the following questions :\n(i) Show that $\\triangle BPQ \\sim \\triangle BAC$. (1 mark)\n(ii) Prove that $PQ = \\frac{1}{3} AC$. (1 mark)\n(iii) (a) If $AB = 3$ m, find length $BQ$ and $BS$. Verify that $BQ = \\frac{1}{2} BS$. (2 marks)\nOR\n(b) Prove that $BR^2 + RS^2 = \\frac{4}{9} BC^2$. (2 marks)",
+    "options": [],
+    "figure": "figures/430_6_2/37_en.png",
+    "figure_box": [
+     [
+      21,
+      574,
+      149,
+      738,
+      594,
+      "manual"
+     ]
+    ]
+   },
+   "hi": {
+    "text": "उपरोक्त चित्र में, एक भवन की त्रिभुजीय आकार की खिड़की दिखायी गयी है । इस चित्र में $\\triangle ABC$ दिखाया गया है जहाँ $\\angle A = 90^\\circ$ तथा $AB = AC$ है । बिन्दु $P$ तथा $R$ भुजा $AB$ को समत्रिभाजित करते हैं तथा $PQ \\parallel RS \\parallel AC$ है ।\n\nउपरोक्त के आधार पर निम्न प्रश्नों के उत्तर दीजिए :\n(i) दर्शाइये कि $\\triangle BPQ \\sim \\triangle BAC$ है । (1 अंक)\n(ii) सिद्ध कीजिये कि $PQ = \\frac{1}{3} AC$. (1 अंक)\n(iii) (a) यदि $AB = 3$ m है, तो $BQ$ तथा $BS$ की लम्बाई ज्ञात कीजिये । सत्यापित कीजिये कि $BQ = \\frac{1}{2} BS$ है । (2 अंक)\nअथवा\n(b) सिद्ध कीजिये कि $BR^2 + RS^2 = \\frac{4}{9} BC^2$. (2 अंक)",
+    "options": [],
+    "figure": "figures/430_6_2/37_hi.png",
+    "figure_box": [
+     [
+      20,
+      568,
+      149,
+      730,
+      594,
+      "manual"
+     ]
+    ]
+   },
+   "answer": "(i) In $\\triangle BPQ$ and $\\triangle BAC$, $\\angle B = \\angle B$ (common) and $\\angle BPQ = \\angle BAC$ (corresponding angles as $PQ \\parallel AC$). So, $\\triangle BPQ \\sim \\triangle BAC$ by AA similarity.\n(ii) Since $P, R$ trisect $AB$, $BP = \\frac{1}{3} AB$. From $\\triangle BPQ \\sim \\triangle BAC$, $\\frac{PQ}{AC} = \\frac{BP}{AB} = \\frac{1}{3} \\implies PQ = \\frac{1}{3} AC$.\n(iii) (a) $AB = 3$ m, $AC = 3$ m. $BP = 1$ m, $BR = 2$ m. $PQ = \\frac{1}{3} AC = 1$ m, $RS = \\frac{2}{3} AC = 2$ m. $BQ = \\sqrt{1^2 + 1^2} = \\sqrt{2}$ m, $BS = \\sqrt{2^2 + 2^2} = 2\\sqrt{2}$ m. $BQ = \\frac{1}{2} BS$ is verified.\n(iii) (b) $BR = \\frac{2}{3} AB$ and $RS = \\frac{2}{3} AC$. $BR^2 + RS^2 = (\\frac{2}{3} AB)^2 + (\\frac{2}{3} AC)^2 = \\frac{4}{9} (AB^2 + AC^2) = \\frac{4}{9} BC^2$ (by Pythagoras in $\\triangle ABC$).",
+   "figure": true
+  },
+  {
+   "question_number": "38",
+   "part": "E",
+   "chapter": "Coordinate Geometry",
+   "question_type": "case_study",
+   "marks": 4,
+   "difficulty": "medium",
+   "en": {
+    "text": "Gurveer and Arushi built a robot that can paint a path as it moves on a graph paper. Some co-ordinate of points are marked on it. It starts from $(0, 0)$, moves to the points listed in order (in straight lines) and ends at $(0, 0)$.\nArushi entered the points $P(8, 6)$, $Q(12, 2)$ and $S(-6, 6)$ in order. The path drawn by robot is shown in the figure.\n\nBased on the above, answer the following questions :\n(i) Determine the distance $OP$. (1 mark)\n(ii) $QS$ is represented by equation $2x + 9y = 42$. Find the co-ordinates of the point where it intersects $y$-axis. (1 mark)\n(iii) (a) Point $R(4.8, y)$ divides the line segment $OP$ in a certain ratio, find the ratio. Hence, find the value of $y$. (2 marks)\nOR\n(b) Using distance formula, show that $\\frac{PQ}{OS} = \\frac{2}{3}$. (2 marks)",
+    "options": [],
+    "figure": "figures/430_6_2/38_en.png",
+    "figure_box": [
+     [
+      23,
+      306,
+      119,
+      494,
+      834,
+      "manual"
+     ]
+    ]
+   },
+   "hi": {
+    "text": "गुरवीर और आरुषि ने एक रोबोट बनाया जो कि ग्राफ पेपर पर चलते हुये अपने द्वारा तय किये गये रास्ते को पेन्ट (paint) करता जाता है । इसमें कुछ बिंदुओं के निर्देशांक अंकित कर दिये जाते हैं । रोबोट बिन्दु $(0, 0)$ से शुरू होता है । निर्धारित बिंदुओं पर सीधी रेखाओं में चलते हुये मूल बिंदु पर आकर रुक जाता है ।\nआरुषि ने बिंदु $P(8, 6)$, $Q(12, 2)$ तथा $S(-6, 6)$ इसी क्रम में अंकित किये । रोबोट के द्वारा तय रास्ता आकृति में दिखाया गया है ।\n\nउपरोक्त के आधार पर, निम्न प्रश्नों के उत्तर दीजिए :\n(i) $OP$ की दूरी ज्ञात कीजिये । (1 अंक)\n(ii) रेखाखंड $QS$ का समीकरण $2x + 9y = 42$ है । $QS$ तथा $y$-अक्ष के प्रतिच्छेद बिंदु के निर्देशांक ज्ञात कीजिये । (1 अंक)\n(iii) (a) बिंदु $R(4.8, y)$ $OP$ को एक निश्चित अनुपात में विभाजित करता है । वह अनुपात तथा $y$ का मान ज्ञात कीजिये । (2 अंक)\nअथवा\n(b) दूरी सूत्र का उपयोग करते हुये दर्शाइये कि $\\frac{PQ}{OS} = \\frac{2}{3}$ (2 अंक)",
+    "options": [],
+    "figure": "figures/430_6_2/38_hi.png",
+    "figure_box": [
+     [
+      22,
+      325,
+      119,
+      513,
+      834,
+      "manual"
+     ]
+    ]
+   },
+   "answer": "(i) $OP = \\sqrt{8^2 + 6^2} = 10$ units.\n(ii) For $y$-axis intersection, $x = 0 \\implies 9y = 42 \\implies y = 14/3$. Point is $(0, 14/3)$.\n(iii) (a) $4.8 = \\frac{8k}{k+1} \\implies 4.8k + 4.8 = 8k \\implies 3.2k = 4.8 \\implies k = 1.5 = 3/2$. Ratio is $3:2$. $y = \\frac{3(6) + 2(0)}{5} = 3.6$.\n(iii) (b) $PQ = \\sqrt{(12-8)^2 + (2-6)^2} = 4\\sqrt{2}$, $OS = \\sqrt{(-6-0)^2 + (6-0)^2} = 6\\sqrt{2}$. $\\frac{PQ}{OS} = \\frac{4\\sqrt{2}}{6\\sqrt{2}} = \\frac{2}{3}$.",
+   "figure": true
+  }
+ ]
+}

@@ -1,0 +1,257 @@
+{
+ "exam": "CBSE",
+ "year": 2022,
+ "subject": "Mathematics",
+ "class_grade": "10",
+ "paper": "30/1/1",
+ "source_pdf": "30_1_1_Mathematics.pdf",
+ "questions": [
+  {
+   "question_number": "1(a)",
+   "part": "A",
+   "chapter": "Arithmetic Progressions",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "(a) Find the sum of first 30 terms of AP : $-30, -24, -18, \\dots \\dots$ .",
+    "options": []
+   },
+   "hi": {
+    "text": "(क) समांतर श्रेढ़ी : $-30, -24, -18, \\dots \\dots$ के प्रथम 30 पदों का योगफल ज्ञात कीजिए ।",
+    "options": []
+   },
+   "answer": "$a = -30, d = 6, n = 30$, $S_{30} = \\frac{30}{2}[-60 + 29 \\times 6] = 1710$"
+  },
+  {
+   "question_number": "1(b)",
+   "part": "A",
+   "chapter": "Arithmetic Progressions",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "(b) In an AP if $S_n = n(4n + 1)$, then find the AP.",
+    "options": []
+   },
+   "hi": {
+    "text": "(ख) एक समांतर श्रेढ़ी में यदि $S_n = n(4n + 1)$ है, तो समांतर श्रेढ़ी ज्ञात कीजिए ।",
+    "options": []
+   },
+   "answer": "$a = S_1 = 1(4 \\times 1 + 1) = 5$, $a + (a + d) = S_2 = 2(4 \\times 2 + 1) = 18$, $\\implies d = 8$, Hence, AP is $5, 13, 21, \\dots$"
+  },
+  {
+   "question_number": "2",
+   "part": "A",
+   "chapter": "Surface Areas and Volumes",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "A solid metallic sphere of radius $10\\cdot5\\text{ cm}$ is melted and recast into a number of smaller cones, each of radius $3\\cdot5\\text{ cm}$ and height $3\\text{ cm}$. Find the number of cones so formed.",
+    "options": []
+   },
+   "hi": {
+    "text": "$10\\cdot5$ सेमी त्रिज्या वाले धातु के एक ठोस गोले को पिघलाकर, $3\\cdot5$ सेमी त्रिज्या और $3$ सेमी ऊँचाई के कुछ छोटे-छोटे शंकु बनाए जाते हैं । इस प्रकार बनाए गए शंकुओं की संख्या ज्ञात कीजिए ।",
+    "options": []
+   },
+   "answer": "$n \\times \\frac{1}{3} \\pi (3\\cdot5)^2 (3) = \\frac{4}{3} \\pi (10\\cdot5)^3$, $\\implies n = 126$"
+  },
+  {
+   "question_number": "4",
+   "part": "A",
+   "chapter": "Statistics",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "Find the mode of the following frequency distribution :\n| Class | Frequency |\n|---|---|\n| $10 - 20$ | $15$ |\n| $20 - 30$ | $10$ |\n| $30 - 40$ | $12$ |\n| $40 - 50$ | $17$ |\n| $50 - 60$ | $4$ |",
+    "options": []
+   },
+   "hi": {
+    "text": "निम्न बारंबारता बंटन का बहुलक ज्ञात कीजिए :\n| वर्ग | बारंबारता |\n|---|---|\n| $10 - 20$ | $15$ |\n| $20 - 30$ | $10$ |\n| $30 - 40$ | $12$ |\n| $40 - 50$ | $17$ |\n| $50 - 60$ | $4$ |",
+    "options": []
+   },
+   "answer": "Modal class is $40 - 50$\n$\\text{Mode} = 40 + 10 \\times \\frac{17 - 12}{34 - 12 - 4}$\n$= 42\\cdot7 \\text{ or } 42\\frac{7}{9}$"
+  },
+  {
+   "question_number": "5",
+   "part": "A",
+   "chapter": "Quadratic Equations",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "The product of Rehan's age (in years) $5$ years ago and his age $7$ years from now, is one more than twice his present age. Find his present age.",
+    "options": []
+   },
+   "hi": {
+    "text": "रेहान की $5$ वर्ष पूर्व आयु (वर्षों में) तथा अब से $7$ वर्ष उपरान्त उसकी आयु का गुणनफल उसकी वर्तमान आयु के दो गुने से एक अधिक है । उसकी वर्तमान आयु ज्ञात कीजिए ।",
+    "options": []
+   },
+   "answer": "Let Rehan's present age be $x$ years; $(x-5)(x+7) = 2x+1 \to x^2 = 36 \to x = 6$"
+  },
+  {
+   "question_number": "6",
+   "part": "A",
+   "chapter": "Circles",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "Two concentric circles are of radii $4\text{ cm}$ and $3\text{ cm}$. Find the length of the chord of the larger circle which touches the smaller circle.",
+    "options": []
+   },
+   "hi": {
+    "text": "दो संकेंद्रीय वृत्तों की त्रिज्याएँ $4$ सेमी तथा $3$ सेमी हैं । बड़े वृत्त की उस जीवा की लंबाई ज्ञात कीजिए जो छोटे वृत्त को स्पर्श करती हो ।",
+    "options": []
+   },
+   "answer": "For correct figure; Here $OB = 3\text{ cm}, OA = 4\text{ cm}$; $OB \\perp AC$; $AB = \\sqrt{4^2 - 3^2} = \\sqrt{7}\text{ cm}$; Hence $AC = 2\\sqrt{7}\text{ cm}$"
+  },
+  {
+   "question_number": "7",
+   "part": "B",
+   "chapter": "Statistics",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "For what value of $x$, is the median of the following frequency distribution $34\\cdot5$?\n| Class | Frequency |\n|---|---|\n| $0-10$ | $3$ |\n| $10-20$ | $5$ |\n| $20-30$ | $11$ |\n| $30-40$ | $10$ |\n| $40-50$ | $x$ |\n| $50-60$ | $3$ |\n| $60-70$ | $2$ |",
+    "options": []
+   },
+   "hi": {
+    "text": "$x$ के किस मान के लिए निम्नलिखित बारंबारता बंंटन का माध्यक $34\\cdot5$ है ?\n| वर्ग | बारंबारता |\n|---|---|\n| $0-10$ | $3$ |\n| $10-20$ | $5$ |\n| $20-30$ | $11$ |\n| $30-40$ | $10$ |\n| $40-50$ | $x$ |\n| $50-60$ | $3$ |\n| $60-70$ | $2$ |",
+    "options": []
+   },
+   "answer": "Median class is $30-40$; Correct table; $34\\cdot5 = 30 + \\frac{\\frac{34+x}{2} - 19}{10} \\times 10 \\to x = 13$"
+  },
+  {
+   "question_number": "8",
+   "part": "B",
+   "chapter": "Circles",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Draw a circle of radius $3\text{ cm}$. Take two points $P$ and $Q$ on one of its extended diameter each at a distance of $7\text{ cm}$ from its centre. Construct tangents to the circle from these two points $P$ and $Q$.",
+    "options": []
+   },
+   "hi": {
+    "text": "$3$ सेमी त्रिज्या का एक वृत्त खींचिए । इसके किसी बढ़ाए गए व्यास पर केंद्र से $7$ सेमी की दूरी पर दो बिंदु $P$ और $Q$ लीजिए । इन दोनों बिंदुओं $P$ और $Q$ से वृत्त पर स्पर्श-रेखाओं की रचना कीजिए ।",
+    "options": []
+   },
+   "answer": "Correct Construction."
+  },
+  {
+   "question_number": "9(a)",
+   "part": "B",
+   "chapter": "Some Applications of Trigonometry",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "(a) The angle of elevation of the top of a building from the foot of the tower is $30^\\circ$ and the angle of elevation of the top of the tower from the foot of the building is $60^\\circ$. If the tower is $50\\text{ m}$ high, then find the height of the building.",
+    "options": []
+   },
+   "hi": {
+    "text": "(क) एक मीनार के पाद-बिंदु से एक भवन के शिखर का उन्नयन कोण $30^\\circ$ है और भवन के पाद-बिंदु से मीनार के शिखर का उन्नयन कोण $60^\\circ$ है। यदि मीनार $50\\text{ मी.}$ ऊँची है, तो भवन की ऊँचाई ज्ञात कीजिए।",
+    "options": []
+   },
+   "answer": "For correct figure: 1 mark\n$\\tan 30^\\circ = \\frac{AB}{AX}$ and $\\tan 60^\\circ = \\frac{50}{AX}$\n$\\Rightarrow AB = \\frac{1}{\\sqrt{3}} AX$ and $AX = \\frac{50}{\\sqrt{3}}$: 1/2 + 1/2 mark\n$\\therefore AB = \\frac{1}{\\sqrt{3}} \\cdot \\frac{50}{\\sqrt{3}} = \\frac{50}{3}\\text{ m}$: 1 mark"
+  },
+  {
+   "question_number": "9(b)",
+   "part": "B",
+   "chapter": "Some Applications of Trigonometry",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "(b) From a point on a bridge across a river, the angles of depression of the banks on opposite sides of the river are $30^\\circ$ and $45^\\circ$ respectively. If the bridge is at a height of $3\\text{ m}$ from the banks, then find the width of the river.",
+    "options": []
+   },
+   "hi": {
+    "text": "(ख) एक नदी के पुल के एक बिंदु से नदी के सम्मुख किनारों के अवनमन कोण क्रमशः $30^\\circ$ और $45^\\circ$ हैं। यदि पुल किनारों से $3\\text{ मी.}$ की ऊँचाई पर हो, तो नदी की चौड़ाई ज्ञात कीजिए।",
+    "options": []
+   },
+   "answer": "For correct figure: 1 mark\nHere, $\\tan 30^\\circ = \\frac{PD}{AD} = \\frac{3}{AD} \\Rightarrow AD = 3\\sqrt{3}\\text{ m}$: 1/2 mark\nand $\\tan 45^\\circ = \\frac{PD}{BD} = 1 \\Rightarrow BD = 3\\text{ m}$: 1/2 mark\nSo, $AB = AD + BD = (3\\sqrt{3} + 3)\\text{ m} = 3(\\sqrt{3} + 1)\\text{ m}$: 1 mark"
+  },
+  {
+   "question_number": "10",
+   "part": "B",
+   "chapter": "Statistics",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Following is the daily expenditure on lunch by $30$ employees of a company :\n\n| Daily Expenditure (in Rupees) | Number of Employees |\n|---|---|\n| $100 - 120$ | $8$ |\n| $120 - 140$ | $3$ |\n| $140 - 160$ | $8$ |\n| $160 - 180$ | $6$ |\n| $180 - 200$ | $5$ |\n\nFind the mean daily expenditure of the employees.",
+    "options": []
+   },
+   "hi": {
+    "text": "किसी कम्पनी के $30$ कर्मचारियों के खाने के दैनिक खर्च निम्न हैं :\n\n| दैनिक खर्च (रुपयों में) | कर्मचारियों की संख्या |\n|---|---|\n| $100 - 120$ | $8$ |\n| $120 - 140$ | $3$ |\n| $140 - 160$ | $8$ |\n| $160 - 180$ | $6$ |\n| $180 - 200$ | $5$ |\n\nकर्मचारियों का माध्य दैनिक खर्च ज्ञात कीजिए ।",
+    "options": []
+   },
+   "answer": "For correct table: 2 marks\n$\\text{Mean} = 150 + \\frac{-60}{30} = 148$: 1 mark\nTherefore, mean expenditure = ₹ $148$"
+  },
+  {
+   "question_number": "11(a)",
+   "part": "C",
+   "chapter": "Surface Areas and Volumes",
+   "question_type": "long_answer",
+   "marks": 4,
+   "difficulty": "hard",
+   "en": {
+    "text": "(a) From a solid cylinder of height $30\\text{ cm}$ and radius $7\\text{ cm}$, a conical cavity of height $24\\text{ cm}$ and same radius is hollowed out. Find the total surface area of the remaining solid.",
+    "options": []
+   },
+   "hi": {
+    "text": "(क) ऊँचाई $30\\text{ सेमी}$ तथा त्रिज्या $7\\text{ सेमी}$ वाले एक ठोस बेलन में से $24\\text{ सेमी}$ ऊँचाई तथा इसी त्रिज्या वाला एक शंक्वाकार खोल काटकर निकाल लिया जाता है। शेष बचे ठोस का सम्पूर्ण पृष्ठीय क्षेत्रफल ज्ञात कीजिए।",
+    "options": []
+   },
+   "answer": "$l = \\sqrt{576 + 49} = 25\\text{ cm}$: 1 mark\n$\\text{TSA} = 2\\pi r h + \\pi r^2 + \\pi r l$\n$= \\frac{22}{7} \\times 7 [60 + 7 + 25]$: 2 marks\n$= 2024\\text{ cm}^2$: 1 mark"
+  },
+  {
+   "question_number": "11(b)",
+   "part": "C",
+   "chapter": "Surface Areas and Volumes",
+   "question_type": "long_answer",
+   "marks": 4,
+   "difficulty": "hard",
+   "en": {
+    "text": "(b) Water in a canal, $8\\text{ m}$ wide and $6\\text{ m}$ deep, is flowing with a speed of $12\\text{ km/hour}$. How much area will it irrigate in one hour, if $0.05\\text{ m}$ of standing water is required ?",
+    "options": []
+   },
+   "hi": {
+    "text": "(ख) $8\\text{ मी.}$ चौड़ी तथा $6\\text{ मी.}$ गहरी एक नहर में पानी $12\\text{ किमी/घंटे}$ की चाल से बह रहा है। $1$ घंटे में यह नहर कितने क्षेत्रफल की सिंचाई कर पाएगी, यदि सिंचाई के लिए $0.05\\text{ मी.}$ अप्रवाही पानी की आवश्यकता होती है ?",
+    "options": []
+   },
+   "answer": "$\\text{Distance covered by water in } 1\\text{ hr} = 12000\\text{ m}$: 1/2 mark\n$\\therefore \\text{Volume of water flown in } 1\\text{ hr} = 8 \\times 6 \\times 12000\\text{ m}^3$: 1 1/2 marks\n$\\text{Hence area of field} \\times 0.05 = 8 \\times 6 \\times 12000$: 1 1/2 marks\n$\\Rightarrow \\text{Area of field} = 1152 \\times 10^4\\text{ m}^2 \\text{ or } 11520000\\text{ m}^2$: 1/2 mark"
+  }
+ ],
+ "marking_scheme": "MS_30_1_1_Mathematics.pdf",
+ "key_disagreements": [],
+ "variant": "Standard",
+ "total_marks": 40,
+ "omitted": [
+  {
+   "number": "12",
+   "marks": 4,
+   "why": "figure 1 (circle on AB)"
+  },
+  {
+   "number": "13",
+   "marks": 4,
+   "why": "figure case study (matchstick pattern)"
+  },
+  {
+   "number": "14",
+   "marks": 4,
+   "why": "figure case study (tower)"
+  },
+  {
+   "number": "3",
+   "marks": 2,
+   "why": "OR choice came back as one question, answer for one choice only"
+  }
+ ]
+}

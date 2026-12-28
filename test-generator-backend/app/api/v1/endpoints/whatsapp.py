@@ -250,7 +250,13 @@ async def generate_worker(
             )
             
             # 3. Generate Questions (blocking)
-            result = await asyncio.to_thread(generate_questions, req, chunks)
+            from app.core import usage_sink
+            from app.services.test_generator_service import paper_usage
+            with paper_usage() as paper_stats:   # the phone is not stored: the event has no user
+                try:
+                    result = await asyncio.to_thread(generate_questions, req, chunks)
+                finally:
+                    usage_sink.emit_paper("paper_whatsapp", paper_stats)
             raw_questions = result if isinstance(result, list) else result.get("questions", [])
             questions_dicts = [
                 q.model_dump() if hasattr(q, "model_dump") else (q.dict() if hasattr(q, "dict") else q)

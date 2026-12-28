@@ -142,6 +142,13 @@ def env(monkeypatch):
     monkeypatch.setattr(cs, "_last_sweep", {})
     monkeypatch.setattr(cs, "_board_cache", {})
     monkeypatch.setattr(cs, "BOARD_TTL_S", 0)
+    monkeypatch.setattr(cs, "_questions_cache", {})          # scale caches off: the fake tables change between steps
+    monkeypatch.setattr(cs, "_contest_cache", {})
+    monkeypatch.setattr(cs, "QUESTIONS_TTL_S", 0)
+    monkeypatch.setattr(cs, "CONTEST_TTL_S", 0)
+    monkeypatch.setattr(cs, "_bump_rpc_missing_until", float("inf"))     # no contest_bump_attempts in this fake: old count
+    monkeypatch.setattr(_Q, "limit", lambda self, n: self, raising=False)     # fake has no .limit (sweeps stay < 200)
+    monkeypatch.setattr(_Q, "range", lambda self, a, b: self, raising=False)  # ... nor .range (fewer than 1000 rows)
 
     async def user(request):
         return who["id"]

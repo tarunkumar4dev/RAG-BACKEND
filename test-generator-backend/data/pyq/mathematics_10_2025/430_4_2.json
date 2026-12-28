@@ -1,0 +1,1205 @@
+{
+ "exam": "CBSE",
+ "year": 2025,
+ "subject": "Mathematics",
+ "class_grade": "10",
+ "paper": "430/4/2",
+ "source_pdf": "430_4_2_Mathematics_Basic.pdf",
+ "variant": "Basic",
+ "questions": [
+  {
+   "question_number": "1",
+   "part": "A",
+   "chapter": "Arithmetic Progressions",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "The $20^{\\text{th}}$ term of the A.P. : $10\\sqrt{2}, 6\\sqrt{2}, 2\\sqrt{2}, \\dots$ is :",
+    "options": [
+     "$-76 + 10\\sqrt{2}$",
+     "$-62\\sqrt{2}$",
+     "$-66\\sqrt{2}$",
+     "$86\\sqrt{2}$"
+    ]
+   },
+   "hi": {
+    "text": "A.P. : $10\\sqrt{2}, 6\\sqrt{2}, 2\\sqrt{2}, \\dots$ का $20$वां पद है :",
+    "options": [
+     "$-76 + 10\\sqrt{2}$",
+     "$-62\\sqrt{2}$",
+     "$-66\\sqrt{2}$",
+     "$86\\sqrt{2}$"
+    ]
+   },
+   "answer": "C: $a = 10\\sqrt{2}$, $d = 6\\sqrt{2} - 10\\sqrt{2} = -4\\sqrt{2}$. $a_{20} = a + 19d = 10\\sqrt{2} + 19(-4\\sqrt{2}) = 10\\sqrt{2} - 76\\sqrt{2} = -66\\sqrt{2}$",
+   "figure": false
+  },
+  {
+   "question_number": "2",
+   "part": "A",
+   "chapter": "Introduction to Trigonometry",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "If $\\sec \\theta - \\tan \\theta = 2$, then $\\sec \\theta + \\tan \\theta$ is equal to :",
+    "options": [
+     "$\\frac{1}{2}$",
+     "$\\sqrt{2}$",
+     "$\\frac{1}{\\sqrt{2}}$",
+     "2"
+    ]
+   },
+   "hi": {
+    "text": "यदि $\\sec \\theta - \\tan \\theta = 2$ है, तो $\\sec \\theta + \\tan \\theta$ का मान है :",
+    "options": [
+     "$\\frac{1}{2}$",
+     "$\\sqrt{2}$",
+     "$\\frac{1}{\\sqrt{2}}$",
+     "2"
+    ]
+   },
+   "answer": "A: Since $\\sec^2 \\theta - \\tan^2 \\theta = 1$, $(\\sec \\theta - \\tan \\theta)(\\sec \\theta + \\tan \\theta) = 1$. Given $2(\\sec \\theta + \\tan \\theta) = 1$, so $\\sec \\theta + \\tan \\theta = \\frac{1}{2}$.",
+   "figure": false
+  },
+  {
+   "question_number": "3",
+   "part": "A",
+   "chapter": "Circles",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "PQ and PR are tangents to the circle of radius 3 cm and centre O. If length of each tangent is 4 cm, then perimeter of $\\triangle OQP$ is :",
+    "options": [
+     "5 cm",
+     "12 cm",
+     "9 cm",
+     "8 cm"
+    ],
+    "figure": "figures/430_4_2/3_en.png",
+    "figure_box": [
+     [
+      3,
+      647,
+      600,
+      765,
+      835,
+      "manual"
+     ]
+    ]
+   },
+   "hi": {
+    "text": "PQ तथा PR, त्रिज्या 3 cm तथा केन्द्र O वाले, वृत्त पर खींची गयी दो स्पर्श रेखायें हैं। यदि प्रत्येक स्पर्श रेखा की लम्बाई 4 cm है, तो त्रिभुज OQP का परिमाप है :",
+    "options": [
+     "5 cm",
+     "12 cm",
+     "9 cm",
+     "8 cm"
+    ],
+    "figure": "figures/430_4_2/3_hi.png",
+    "figure_box": [
+     [
+      2,
+      646,
+      599,
+      765,
+      834,
+      "manual"
+     ]
+    ]
+   },
+   "answer": "B: In $\\triangle OQP$, $\\angle OQP = 90^\\circ$. $OP = \\sqrt{OQ^2 + QP^2} = \\sqrt{3^2 + 4^2} = 5$ cm. Perimeter $= 3 + 4 + 5 = 12$ cm.",
+   "figure": true
+  },
+  {
+   "question_number": "4",
+   "part": "A",
+   "chapter": "Pair of Linear Equations in Two Variables",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "The value of $m$ for which lines $14x + my = 20$ and $-3x + 2y = 16$ are parallel, is :",
+    "options": [
+     "$-\\frac{3}{14}$",
+     "$-\\frac{7}{3}$",
+     "$-\\frac{28}{3}$",
+     "$-\\frac{3}{28}$"
+    ]
+   },
+   "hi": {
+    "text": "$m$ का वह मान जिसके लिये रेखायें $14x + my = 20$ तथा $-3x + 2y = 16$ समान्तर हैं, है :",
+    "options": [
+     "$-\\frac{3}{14}$",
+     "$-\\frac{7}{3}$",
+     "$-\\frac{28}{3}$",
+     "$-\\frac{3}{28}$"
+    ]
+   },
+   "answer": "C: For parallel lines, $\\frac{a_1}{a_2} = \\frac{b_1}{b_2} \\neq \\frac{c_1}{c_2}$. $\\frac{14}{-3} = \\frac{m}{2} \\implies m = -\\frac{28}{3}$.",
+   "figure": false
+  },
+  {
+   "question_number": "5",
+   "part": "A",
+   "chapter": "Arithmetic Progressions",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "If $n^{th}$ term of an A.P. is $5n - 6$, then its common difference is :",
+    "options": [
+     "$-6$",
+     "$5n$",
+     "$5$",
+     "6"
+    ]
+   },
+   "hi": {
+    "text": "एक A.P. का $n$वां पद $5n - 6$ है। इसका सार्वअन्तर है :",
+    "options": [
+     "$-6$",
+     "$5n$",
+     "$5$",
+     "6"
+    ]
+   },
+   "answer": "C: $d = a_2 - a_1 = (5(2)-6) - (5(1)-6) = 4 - (-1) = 5$",
+   "figure": false
+  },
+  {
+   "question_number": "6",
+   "part": "A",
+   "chapter": "Coordinate Geometry",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "The distance between the points $(2, -7)$ and $(-2, -1)$ is :",
+    "options": [
+     "10",
+     "$2\\sqrt{13}$",
+     "8",
+     "$4\\sqrt{13}$"
+    ]
+   },
+   "hi": {
+    "text": "बिन्दुओं $(2, -7)$ तथा $(-2, -1)$ के बीच की दूरी है :",
+    "options": [
+     "10",
+     "$2\\sqrt{13}$",
+     "8",
+     "$4\\sqrt{13}$"
+    ]
+   },
+   "answer": "B: $d = \\sqrt{(-2 - 2)^2 + (-1 + 7)^2} = \\sqrt{16 + 36} = \\sqrt{52} = 2\\sqrt{13}$",
+   "figure": false
+  },
+  {
+   "question_number": "7",
+   "part": "A",
+   "chapter": "Areas Related to Circles",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "The length of arc subtending an angle of $210^\\circ$ at the centre of the circle, is $\\frac{44}{3}$ cm. The radius of the circle is :",
+    "options": [
+     "$2\\sqrt{2}$ cm",
+     "4 cm",
+     "8 cm",
+     "$\\frac{1}{4}$ cm"
+    ]
+   },
+   "hi": {
+    "text": "वृत्त के केन्द्र पर $210^\\circ$ का कोण अंतरित करने वाली चाप की लम्बाई $\\frac{44}{3}$ cm है। वृत्त की त्रिज्या है :",
+    "options": [
+     "$2\\sqrt{2}$ cm",
+     "4 cm",
+     "8 cm",
+     "$\\frac{1}{4}$ cm"
+    ]
+   },
+   "answer": "B: Length of arc $l = \\frac{\\theta}{360} \\times 2\\pi r$. $\\frac{44}{3} = \\frac{210}{360} \\times 2 \\times \\frac{22}{7} \\times r \\implies \\frac{44}{3} = \\frac{44}{12} \\times r \\implies r = 4$ cm.",
+   "figure": false
+  },
+  {
+   "question_number": "8",
+   "part": "A",
+   "chapter": "Probability",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "A card is drawn at random from a well shuffled deck of 52 playing cards. The probability that drawn card shows number '9' is :",
+    "options": [
+     "$\\frac{1}{26}$",
+     "$\\frac{4}{13}$",
+     "$\\frac{1}{52}$",
+     "$\\frac{1}{13}$"
+    ]
+   },
+   "hi": {
+    "text": "52 पत्तों वाली अच्छी प्रकार से फेंटी गयी ताशों की गड्डी में से एक पत्ता यादृच्छया निकाला गया। इसकी प्रायिकता कि निकाले गये पत्ते पर अंकित संख्या '9' है, है :",
+    "options": [
+     "$\\frac{1}{26}$",
+     "$\\frac{4}{13}$",
+     "$\\frac{1}{52}$",
+     "$\\frac{1}{13}$"
+    ]
+   },
+   "answer": "D: Total cards = 52. Number of '9's = 4. $P(9) = \\frac{4}{52} = \\frac{1}{13}$.",
+   "figure": false
+  },
+  {
+   "question_number": "9",
+   "part": "A",
+   "chapter": "Triangles",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "In $\\triangle ABC$, $PQ \\parallel BC$. It is given that $AP = 2.4$ cm, $PB = 3.6$ cm and $BC = 5.4$ cm. $PQ$ is equal to :",
+    "options": [
+     "$2.7$ cm",
+     "$1.8$ cm",
+     "$3.6$ cm",
+     "$2.16$ cm"
+    ],
+    "figure": "figures/430_4_2/9_en.png",
+    "figure_box": [
+     [
+      5,
+      374,
+      533,
+      458,
+      745,
+      "manual"
+     ]
+    ]
+   },
+   "hi": {
+    "text": "$\\triangle ABC$ में $PQ \\parallel BC$ है। दिया गया है कि $AP = 2.4$ cm, $PB = 3.6$ cm तथा $BC = 5.4$ cm है। $PQ$ की लम्बाई है :",
+    "options": [
+     "$2.7$ cm",
+     "$1.8$ cm",
+     "$3.6$ cm",
+     "$2.16$ cm"
+    ],
+    "figure": "figures/430_4_2/9_hi.png",
+    "figure_box": [
+     [
+      4,
+      406,
+      557,
+      490,
+      769,
+      "manual"
+     ]
+    ]
+   },
+   "answer": "D: $\\triangle APQ \\sim \\triangle ABC \\implies \\frac{PQ}{BC} = \\frac{AP}{AB} = \\frac{2.4}{2.4+3.6} = 0.4$, so $PQ = 0.4 \\times 5.4 = 2.16$ cm",
+   "figure": true
+  },
+  {
+   "question_number": "10",
+   "part": "A",
+   "chapter": "Circles",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "PA and PB are tangents to a circle with centre O. If $\\angle AOB = 105^\\circ$ then $\\angle OAP + \\angle APB$ is equal to :",
+    "options": [
+     "$75^\\circ$",
+     "$175^\\circ$",
+     "$180^\\circ$",
+     "$165^\\circ$"
+    ],
+    "figure": "figures/430_4_2/10_en.png",
+    "figure_box": [
+     [
+      5,
+      492,
+      556,
+      610,
+      791,
+      "manual"
+     ]
+    ]
+   },
+   "hi": {
+    "text": "PA तथा PB, केन्द्र O वाले वृत्त पर खींची गयी दो स्पर्श रेखाएँ हैं। यदि $\\angle AOB = 105^\\circ$ है तो $\\angle OAP + \\angle APB$ का मान है :",
+    "options": [
+     "$75^\\circ$",
+     "$175^\\circ$",
+     "$180^\\circ$",
+     "$165^\\circ$"
+    ],
+    "figure": "figures/430_4_2/10_hi.png",
+    "figure_box": [
+     [
+      4,
+      501,
+      567,
+      619,
+      802,
+      "manual"
+     ]
+    ]
+   },
+   "answer": "D: $\\angle OAP = 90^\\circ$ (radius $\\perp$ tangent) and $\\angle APB = 180^\\circ - \\angle AOB = 75^\\circ$, so $\\angle OAP + \\angle APB = 165^\\circ$",
+   "figure": true
+  },
+  {
+   "question_number": "11",
+   "part": "A",
+   "chapter": "Probability",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Two dice are rolled together. The probability that at least one of them shows a six, is :",
+    "options": [
+     "$\\frac{12}{36}$",
+     "$\\frac{5}{36}$",
+     "$\\frac{11}{36}$",
+     "$\\frac{6}{36}$"
+    ]
+   },
+   "hi": {
+    "text": "दो पासों को एक साथ फेंका जाता है। कम से कम एक पासे पर 6 आने की प्रायिकता है :",
+    "options": [
+     "$\\frac{12}{36}$",
+     "$\\frac{5}{36}$",
+     "$\\frac{11}{36}$",
+     "$\\frac{6}{36}$"
+    ]
+   },
+   "answer": "C: $P(\\text{no six}) = \\frac{25}{36}$, so $P(\\text{at least one six}) = 1 - \\frac{25}{36} = \\frac{11}{36}$.",
+   "figure": false
+  },
+  {
+   "question_number": "12",
+   "part": "A",
+   "chapter": "Surface Areas and Volumes",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "The curved surface area of a cone with base radius 7 cm, is 550 cm$^2$. The slant height of the cone is :",
+    "options": [
+     "25 cm",
+     "14 cm",
+     "20 cm",
+     "24 cm"
+    ]
+   },
+   "hi": {
+    "text": "7 cm आधार त्रिज्या वाले शंकु का वक्र पृष्ठीय क्षेत्रफल 550 cm$^2$ है। शंकु की तिर्यक ऊँचाई है :",
+    "options": [
+     "25 cm",
+     "14 cm",
+     "20 cm",
+     "24 cm"
+    ]
+   },
+   "answer": "A: CSA of cone = $\\pi r l$. $550 = \\frac{22}{7} \\times 7 \\times l \\implies 550 = 22l \\implies l = 25$ cm.",
+   "figure": false
+  },
+  {
+   "question_number": "13",
+   "part": "A",
+   "chapter": "Introduction to Trigonometry",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "If $\\tan A = \\frac{1}{2}$, then $\\sin A$ is equal to :",
+    "options": [
+     "$\\frac{2}{\\sqrt{5}}$",
+     "$\\frac{1}{\\sqrt{3}}$",
+     "$\\frac{1}{\\sqrt{5}}$",
+     "1"
+    ]
+   },
+   "hi": {
+    "text": "यदि $\\tan A = \\frac{1}{2}$ है, तो $\\sin A$ का मान है :",
+    "options": [
+     "$\\frac{2}{\\sqrt{5}}$",
+     "$\\frac{1}{\\sqrt{3}}$",
+     "$\\frac{1}{\\sqrt{5}}$",
+     "1"
+    ]
+   },
+   "answer": "C: Opposite side $= k$, adjacent side $= 2k$, hypotenuse $= \\sqrt{5}k$, so $\\sin A = \\frac{1}{\\sqrt{5}}$.",
+   "figure": false
+  },
+  {
+   "question_number": "14",
+   "part": "A",
+   "chapter": "Introduction to Trigonometry",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "If $\\sqrt{2} \\sin \\theta = 1$, then $\\cot \\theta \\times \\operatorname{cosec} \\theta$ is equal to :",
+    "options": [
+     "$\\frac{1}{\\sqrt{2}}$",
+     "$\\frac{1}{2\\sqrt{2}}$",
+     "$\\sqrt{2}$",
+     "$\\frac{1}{2}$"
+    ]
+   },
+   "hi": {
+    "text": "यदि $\\sqrt{2} \\sin \\theta = 1$ है, तो $\\cot \\theta \\times \\operatorname{cosec} \\theta$ बराबर है :",
+    "options": [
+     "$\\frac{1}{\\sqrt{2}}$",
+     "$\\frac{1}{2\\sqrt{2}}$",
+     "$\\sqrt{2}$",
+     "$\\frac{1}{2}$"
+    ]
+   },
+   "answer": "C: $\\sin \\theta = \\frac{1}{\\sqrt{2}} \\implies \\theta = 45^\\circ$. $\\cot 45^\\circ \\times \\operatorname{cosec} 45^\\circ = 1 \\times \\sqrt{2} = \\sqrt{2}$",
+   "figure": false
+  },
+  {
+   "question_number": "15",
+   "part": "A",
+   "chapter": "Probability",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Three coins are tossed together. The probability that only one coin shows tail, is :",
+    "options": [
+     "$\\frac{1}{2}$",
+     "$\\frac{3}{8}$",
+     "$\\frac{7}{8}$",
+     "1"
+    ]
+   },
+   "hi": {
+    "text": "तीन सिक्कों को एक साथ उछाला जाता है। इसकी प्रायिकता कि सिर्फ एक सिक्का पट (T) दर्शाये, है :",
+    "options": [
+     "$\\frac{1}{2}$",
+     "$\\frac{3}{8}$",
+     "$\\frac{7}{8}$",
+     "1"
+    ]
+   },
+   "answer": "B: $n(S) = 8$, $E = \\{HHT, HTH, THH\\}$, $P(E) = \\frac{3}{8}$",
+   "figure": false
+  },
+  {
+   "question_number": "16",
+   "part": "A",
+   "chapter": "Polynomials",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "In the given figure, graph of $p(x)$ is shown. Number of distinct zeroes of $p(x)$ is :",
+    "options": [
+     "0",
+     "1",
+     "2",
+     "many"
+    ],
+    "figure": "figures/430_4_2/16_en.png",
+    "figure_box": [
+     [
+      7,
+      245,
+      582,
+      347,
+      802,
+      "manual"
+     ]
+    ]
+   },
+   "hi": {
+    "text": "दी गयी आकृति में बहुपद $p(x)$ के ग्राफ को निरूपित किया गया है। इस बहुपद के भिन्न शून्यकों की संख्या है :",
+    "options": [
+     "0",
+     "1",
+     "2",
+     "अनेक"
+    ],
+    "figure": "figures/430_4_2/16_hi.png",
+    "figure_box": [
+     [
+      6,
+      254,
+      599,
+      357,
+      818,
+      "manual"
+     ]
+    ]
+   },
+   "answer": "B: The graph meets the $x$-axis only at the origin O, so $p(x)$ has 1 distinct zero.",
+   "figure": true
+  },
+  {
+   "question_number": "17",
+   "part": "A",
+   "chapter": "Surface Areas and Volumes",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Two right circular cylinders of equal volumes have their heights in the ratio $1:2$. The ratio of their radii is :",
+    "options": [
+     "$\\sqrt{2}:1$",
+     "$1:2$",
+     "$1:4$",
+     "$1:\\sqrt{2}$"
+    ]
+   },
+   "hi": {
+    "text": "समान आयतन वाले दो लंबवृत्तीय बेलन की ऊँचाइयों का अनुपात $1:2$ है। इनकी त्रिज्याओं का अनुपात है :",
+    "options": [
+     "$\\sqrt{2}:1$",
+     "$1:2$",
+     "$1:4$",
+     "$1:\\sqrt{2}$"
+    ]
+   },
+   "answer": "A: $V_1 = V_2 \\implies \\pi r_1^2 h_1 = \\pi r_2^2 h_2 \\implies \\frac{r_1^2}{r_2^2} = \\frac{h_2}{h_1} = \\frac{2}{1} \\implies \\frac{r_1}{r_2} = \\frac{\\sqrt{2}}{1}$",
+   "figure": false
+  },
+  {
+   "question_number": "18",
+   "part": "A",
+   "chapter": "Polynomials",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "$\\alpha, \\beta$ are zeroes of the polynomial $2x^2 + 5x + 1$. The value of $(\\frac{1}{\\alpha} + \\frac{1}{\\beta})$ is :",
+    "options": [
+     "$-\\frac{5}{4}$",
+     "5",
+     "$\\frac{5}{4}$",
+     "$-5$"
+    ]
+   },
+   "hi": {
+    "text": "बहुपद $2x^2 + 5x + 1$ के शून्यक $\\alpha$ तथा $\\beta$ हैं। $(\\frac{1}{\\alpha} + \\frac{1}{\\beta})$ का मान है :",
+    "options": [
+     "$-\\frac{5}{4}$",
+     "5",
+     "$\\frac{5}{4}$",
+     "$-5$"
+    ]
+   },
+   "answer": "D: $\\alpha + \\beta = -\\frac{5}{2}$, $\\alpha\\beta = \\frac{1}{2}$. $\\frac{1}{\\alpha} + \\frac{1}{\\beta} = \\frac{\\alpha + \\beta}{\\alpha\\beta} = \\frac{-5/2}{1/2} = -5$",
+   "figure": false
+  },
+  {
+   "question_number": "19",
+   "part": "A",
+   "chapter": "Probability",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Assertion (A) : If E is an event such that $P(E) = \\frac{1}{999}$, then $P(\\bar{E}) = 0.001$.\nReason (R) : $P(E) + P(\\bar{E}) = 1$",
+    "options": [
+     "Both, Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+     "Both, Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+     "Assertion (A) is true, but Reason (R) is false.",
+     "Assertion (A) is false, but Reason (R) is true."
+    ]
+   },
+   "hi": {
+    "text": "अभिकथन (A) : यदि घटना E के घटित होने की प्रायिकता $P(E) = \\frac{1}{999}$ है, तो $P(\\bar{E}) = 0.001$ है।\nतर्क (R) : $P(E) + P(\\bar{E}) = 1$",
+    "options": [
+     "अभिकथन (A) और तर्क (R) दोनों सही हैं और तर्क (R), अभिकथन (A) की सही व्याख्या करता है।",
+     "अभिकथन (A) और तर्क (R) दोनों सही हैं, परन्तु तर्क (R), अभिकथन (A) की सही व्याख्या नहीं करता है।",
+     "अभिकथन (A) सही है, परन्तु तर्क (R) ग़लत है।",
+     "अभिकथन (A) ग़लत है, परन्तु तर्क (R) सही है।"
+    ]
+   },
+   "answer": "D: $P(\\bar{E}) = 1 - P(E) = 1 - \\frac{1}{999} = \\frac{998}{999} \\approx 0.999 \\neq 0.001$. Assertion is false, Reason is true.",
+   "figure": false
+  },
+  {
+   "question_number": "20",
+   "part": "A",
+   "chapter": "Statistics",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Assertion (A) : Median marks of students in a class test is 16. It means half of the class got marks less than 16.\nReason (R) : Median divides the distribution in two equal parts.",
+    "options": [
+     "Both, Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+     "Both, Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+     "Assertion (A) is true, but Reason (R) is false.",
+     "Assertion (A) is false, but Reason (R) is true."
+    ]
+   },
+   "hi": {
+    "text": "अभिकथन (A) : एक कक्षा परीक्षा में विद्यार्थियों के माध्यक प्राप्तांक 16 हैं। इसका अर्थ है आधी कक्षा के प्राप्तांक 16 से कम हैं।\nतर्क (R) : माध्यक पूरे वितरण को दो बराबर भागों में बाँटता है।",
+    "options": [
+     "अभिकथन (A) और तर्क (R) दोनों सही हैं और तर्क (R), अभिकथन (A) की सही व्याख्या करता है।",
+     "अभिकथन (A) और तर्क (R) दोनों सही हैं, परन्तु तर्क (R), अभिकथन (A) की सही व्याख्या नहीं करता है।",
+     "अभिकथन (A) सही है, परन्तु तर्क (R) ग़लत है।",
+     "अभिकथन (A) ग़लत है, परन्तु तर्क (R) सही है।"
+    ]
+   },
+   "answer": "A: By definition, the median is the middle value of a data set, dividing it into two equal halves.",
+   "figure": false
+  },
+  {
+   "question_number": "21",
+   "part": "B",
+   "chapter": "Triangles",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "Two chords BA and CD intersect at point P outside the circle. Prove that $\\triangle PDA \\sim \\triangle PBC$",
+    "options": [],
+    "figure": "figures/430_4_2/21_en.png",
+    "figure_box": [
+     [
+      9,
+      190,
+      508,
+      296,
+      722,
+      "manual"
+     ]
+    ]
+   },
+   "hi": {
+    "text": "दो जीवा BA तथा CD वृत्त के बाहर बिन्दु P पर प्रतिच्छेद करती हैं। सिद्ध कीजिये $\\triangle PDA \\sim \\triangle PBC$",
+    "options": [],
+    "figure": "figures/430_4_2/21_hi.png",
+    "figure_box": [
+     [
+      8,
+      205,
+      490,
+      317,
+      704,
+      "manual"
+     ]
+    ]
+   },
+   "answer": "ABCD is a cyclic quadrilateral, so the exterior angle $\\angle PDA$ equals the interior opposite angle $\\angle ABC$, i.e. $\\angle PDA = \\angle PBC$.\nAlso $\\angle DPA = \\angle BPC$ (common angle).\nHence $\\triangle PDA \\sim \\triangle PBC$ (AA similarity).",
+   "figure": true
+  },
+  {
+   "question_number": "22(b)",
+   "part": "B",
+   "chapter": "Circles",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "Prove that the tangents drawn at the ends of a diameter of a circle are parallel.",
+    "options": []
+   },
+   "hi": {
+    "text": "सिद्ध कीजिये कि किसी वृत्त के किसी व्यास के सिरों पर खींची गई स्पर्श रेखायें समान्तर होती हैं।",
+    "options": []
+   },
+   "answer": "Let $AB$ be a diameter of a circle with centre $O$. Let $l$ and $m$ be tangents at $A$ and $B$. $OA \\perp l$ and $OB \\perp m$ (radius $\\perp$ tangent). Thus $\\angle OAX = 90^\\circ$ and $\\angle OBY = 90^\\circ$. Since alternate interior angles are equal, $l \\parallel m$.",
+   "figure": false
+  },
+  {
+   "question_number": "23",
+   "part": "B",
+   "chapter": "Coordinate Geometry",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "Find the ratio in which point $P(-1, m)$ divides the line segment joining the points $A(2, 5)$ and $B(-5, -2)$. Hence, find the value of $m$.",
+    "options": []
+   },
+   "hi": {
+    "text": "बिन्दुओं $A(2, 5)$ तथा $B(-5, -2)$ को जोड़ने वाले रेखाखंड को बिन्दु $P(-1, m)$ किस अनुपात में विभाजित करता है? अतः $m$ का मान ज्ञात कीजिये।",
+    "options": []
+   },
+   "answer": "Let the ratio be $k : 1$. Then $\\frac{-5k + 2}{k + 1} = -1 \\Rightarrow -5k + 2 = -k - 1 \\Rightarrow k = \\frac{3}{4}$, so the ratio is $3 : 4$.\n$m = \\frac{3(-2) + 4(5)}{3 + 4} = \\frac{14}{7} = 2$.",
+   "figure": false
+  },
+  {
+   "question_number": "24",
+   "part": "B",
+   "chapter": "Real Numbers",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "Show that $45^n$ can not end with the digit 0, $n$ being a natural number. Write the prime number 'a' which on multiplying with $45^n$ makes the product end with the digit 0.",
+    "options": []
+   },
+   "hi": {
+    "text": "दर्शाइये कि किसी प्राकृत संख्या $n$ के लिये संख्या $45^n$ अंक 0 पर समाप्त नहीं हो सकती। उस अभाज्य संख्या 'a' का मान बताइये जिसे $45^n$ से गुणा करने पर गुणनफल, अंक 0 पर समाप्त हो।",
+    "options": []
+   },
+   "answer": "$45^n = (3^2 \\times 5)^n = 3^{2n} \\times 5^n$. Prime factorization of $45^n$ does not contain 2. For a number to end in 0, it must have both 2 and 5 as prime factors. Thus, $45^n$ cannot end in 0. To make it end in 0, we must multiply by $a = 2$.",
+   "figure": false
+  },
+  {
+   "question_number": "25(a)",
+   "part": "B",
+   "chapter": "Probability",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "A coin is dropped at random on the rectangular region shown in the figure. What is the probability that it will land inside the circle with radius 0.7 m ?",
+    "options": [],
+    "figure": "figures/430_4_2/25a_en.png",
+    "figure_box": [
+     [
+      9,
+      579,
+      618,
+      662,
+      789,
+      "manual"
+     ]
+    ]
+   },
+   "hi": {
+    "text": "एक सिक्के को आकृति में दिखाये गये आयताकार क्षेत्र में यादृच्छया रूप से गिराया जाता है। इसकी क्या प्रायिकता है कि वह सिक्का 0.7 m त्रिज्या वाले वृत्त में गिरेगा?",
+    "options": [],
+    "figure": "figures/430_4_2/25a_hi.png",
+    "figure_box": [
+     [
+      8,
+      585,
+      671,
+      668,
+      843,
+      "manual"
+     ]
+    ]
+   },
+   "answer": "Area of rectangle $= 3 \\times 2 = 6$ m$^2$. Area of circle $= \\pi (0.7)^2 = \\frac{22}{7} \\times 0.49 = 1.54$ m$^2$. $P = \\frac{1.54}{6} = \\frac{77}{300}$.",
+   "figure": true
+  },
+  {
+   "question_number": "25(b)",
+   "part": "B",
+   "chapter": "Probability",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "A die is thrown twice. What is the probability that\n(i) difference between two numbers obtained is 3 ?\n(ii) sum of the numbers obtained is 8 ?",
+    "options": []
+   },
+   "hi": {
+    "text": "एक पासे को दो बार फेंका गया। इसकी क्या प्रायिकता है कि\n(i) दो प्राप्त संख्याओं के बीच का अंतर 3 हो।\n(ii) दो प्राप्त संख्याओं का योग 8 हो।",
+    "options": []
+   },
+   "answer": "Total outcomes $= 36$.\n(i) Favorable: $(1,4), (4,1), (2,5), (5,2), (3,6), (6,3)$; $P = \\frac{6}{36} = \\frac{1}{6}$.\n(ii) Favorable: $(2,6), (6,2), (3,5), (5,3), (4,4)$; $P = \\frac{5}{36}$.",
+   "figure": false
+  },
+  {
+   "question_number": "26(a)",
+   "part": "C",
+   "chapter": "Coordinate Geometry",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "If points $A(-5, y)$, $B(2, -2)$, $C(8, 4)$ and $D(x, 5)$ taken in order, form a parallelogram $ABCD$, then find the values of $x$ and $y$. Hence, find lengths of sides of the parallelogram.",
+    "options": []
+   },
+   "hi": {
+    "text": "यदि बिंदु $A(-5, y)$, $B(2, -2)$, $C(8, 4)$ तथा $D(x, 5)$ एक समान्तर चतुर्भुज $ABCD$ के शीर्ष इसी क्रम में हों, तो $x$ और $y$ का मान ज्ञात कीजिये। इस समान्तर चतुर्भुज की भुजाओं की लम्बाइयां ज्ञात कीजिये।",
+    "options": []
+   },
+   "answer": "Diagonals of a parallelogram bisect each other. Midpoint of $AC$ = Midpoint of $BD$. $\\left(\\frac{-5+8}{2}, \\frac{y+4}{2}\\right) = \\left(\\frac{2+x}{2}, \\frac{-2+5}{2}\\right) \\implies (1.5, \\frac{y+4}{2}) = (\\frac{2+x}{2}, 1.5)$. Equating coordinates: $1.5 = \\frac{2+x}{2} \\implies x = 1$; $\\frac{y+4}{2} = 1.5 \\implies y = -1$. Side $AB = \\sqrt{(2 - (-5))^2 + (-2 - (-1))^2} = \\sqrt{7^2 + (-1)^2} = \\sqrt{50} = 5\\sqrt{2}$ units. Side $BC = \\sqrt{(8-2)^2 + (4 - (-2))^2} = \\sqrt{6^2 + 6^2} = \\sqrt{72} = 6\\sqrt{2}$ units. Final values: $x = 1, y = -1$; sides are $5\\sqrt{2}$ units and $6\\sqrt{2}$ units.",
+   "figure": false
+  },
+  {
+   "question_number": "26(b)",
+   "part": "C",
+   "chapter": "Coordinate Geometry",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "$A(6, -3)$, $B(0, 5)$ and $C(-2, 1)$ are vertices of $\\triangle ABC$. Points $P(3, 1)$ and $Q(2, -1)$ lie on sides $AB$ and $AC$ respectively. Check whether $\\frac{AP}{PB} = \\frac{AQ}{QC}$.",
+    "options": []
+   },
+   "hi": {
+    "text": "बिन्दु $A(6, -3)$, $B(0, 5)$ तथा $C(-2, 1)$ $\\triangle ABC$ के शीर्ष बिन्दु हैं। बिन्दु $P(3, 1)$ तथा $Q(2, -1)$ क्रमशः भुजा $AB$ तथा $AC$ पर स्थित हैं। जाँच कीजिये कि क्या $\\frac{AP}{PB} = \\frac{AQ}{QC}$ है।",
+    "options": []
+   },
+   "answer": "$AP = \\sqrt{(6-3)^2 + (-3-1)^2} = \\sqrt{3^2 + (-4)^2} = 5$. $PB = \\sqrt{(3-0)^2 + (1-5)^2} = \\sqrt{3^2 + (-4)^2} = 5$. So, $\\frac{AP}{PB} = \\frac{5}{5} = 1$. $AQ = \\sqrt{(6-2)^2 + (-3 - (-1))^2} = \\sqrt{4^2 + (-2)^2} = \\sqrt{20} = 2\\sqrt{5}$. $QC = \\sqrt{(2 - (-2))^2 + (-1-1)^2} = \\sqrt{4^2 + (-2)^2} = \\sqrt{20} = 2\\sqrt{5}$. So, $\\frac{AQ}{QC} = \\frac{2\\sqrt{5}}{2\\sqrt{5}} = 1$. Yes, $\\frac{AP}{PB} = \\frac{AQ}{QC}$.",
+   "figure": false
+  },
+  {
+   "question_number": "27",
+   "part": "C",
+   "chapter": "Areas Related to Circles",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "A chord of a circle of radius 10 cm subtends an angle of $60^\\circ$ at the centre $O$. Find the area of the shaded region.\n(Use $\\sqrt{3} = 1.73, \\sqrt{2} = 1.41$ and $\\pi = 3.14$)",
+    "options": [],
+    "figure": "figures/430_4_2/27_en.png",
+    "figure_box": [
+     [
+      11,
+      190,
+      621,
+      289,
+      759,
+      "manual"
+     ]
+    ]
+   },
+   "hi": {
+    "text": "$10$ cm त्रिज्या वाले वृत्त की एक जीवा वृत्त के केन्द्र $O$ पर $60^\\circ$ का कोण अंतरित करती है। छायांकित भाग का क्षेत्रफल ज्ञात कीजिये।\n($\\sqrt{3} = 1.73, \\sqrt{2} = 1.41$ तथा $\\pi = 3.14$ लीजिये)",
+    "options": [],
+    "figure": "figures/430_4_2/27_hi.png",
+    "figure_box": [
+     [
+      10,
+      198,
+      646,
+      297,
+      785,
+      "manual"
+     ]
+    ]
+   },
+   "answer": "Area of sector $OAB = \\frac{60}{360} \\times 3.14 \\times 10^2 = 52.33$ cm$^2$. Since $\\angle AOB = 60^\\circ$ and $OA=OB$, $\\triangle OAB$ is equilateral. Area of $\\triangle OAB = \\frac{\\sqrt{3}}{4} \\times 10^2 = 25 \\times 1.73 = 43.25$ cm$^2$. Area of shaded region = Area of sector - Area of triangle = $52.33 - 43.25 = 9.08$ cm$^2$.",
+   "figure": true
+  },
+  {
+   "question_number": "28",
+   "part": "C",
+   "chapter": "Circles",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Prove that the parallelogram circumscribing a circle is a rhombus.",
+    "options": []
+   },
+   "hi": {
+    "text": "सिद्ध कीजिये कि किसी वृत्त के परिगत समान्तर चतुर्भुज समचतुर्भुज होता है।",
+    "options": []
+   },
+   "answer": "Let parallelogram ABCD touch the circle at P, Q, R, S on AB, BC, CD, DA. Tangents from an external point are equal: $AP = AS$, $BP = BQ$, $CR = CQ$, $DR = DS$.\nAdding, $AB + CD = AD + BC$. In a parallelogram $AB = CD$ and $AD = BC$, so $2AB = 2BC$, i.e. $AB = BC$.\nHence all sides are equal and ABCD is a rhombus.",
+   "figure": false
+  },
+  {
+   "question_number": "29(a)",
+   "part": "C",
+   "chapter": "Arithmetic Progressions",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Find the sum of the A.P. $7, 10\\frac{1}{2}, 14, \\dots, 84$.",
+    "options": []
+   },
+   "hi": {
+    "text": "समान्तर श्रेणी $7, 10\\frac{1}{2}, 14, \\dots, 84$ का योग ज्ञात कीजिये।",
+    "options": []
+   },
+   "answer": "$a = 7, d = 3.5, a_n = 84$. $84 = 7 + (n-1)3.5 \\implies 77 = (n-1)3.5 \\implies n = 23$. $S_{23} = \\frac{23}{2}(7 + 84) = \\frac{23 \\times 91}{2} = 1046.5$.",
+   "figure": false
+  },
+  {
+   "question_number": "29(b)",
+   "part": "C",
+   "chapter": "Arithmetic Progressions",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "If the sum of first $n$ terms of an A.P. is given by $S_n = \\frac{n}{2}(2n + 8)$. Then, find its first term and common difference. Hence, find its $15^{th}$ term.",
+    "options": []
+   },
+   "hi": {
+    "text": "यदि किसी A.P. के प्रथम $n$ पदों का योग $S_n = \\frac{n}{2}(2n + 8)$ है तो इसका प्रथम पद तथा सार्वअन्तर ज्ञात कीजिये। इसके पश्चात् $15$वां पद ज्ञात कीजिये।",
+    "options": []
+   },
+   "answer": "$S_1 = a = \\frac{1}{2}(2+8) = 5$. $S_2 = \\frac{2}{2}(4+8) = 12 \\implies a_2 = 12 - 5 = 7$. $d = 7 - 5 = 2$. $a_{15} = a + 14d = 5 + 14(2) = 33$.",
+   "figure": false
+  },
+  {
+   "question_number": "30",
+   "part": "C",
+   "chapter": "Polynomials",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "easy",
+   "en": {
+    "text": "Find the zeroes of the polynomial $p(x) = 4x^2 - 4x - 3$ and verify the relationship between zeroes and its coefficients.",
+    "options": []
+   },
+   "hi": {
+    "text": "बहुपद $p(x) = 4x^2 - 4x - 3$ के शून्यांक ज्ञात कीजिये तथा इसके गुणांक एवं शून्यकों के बीच के संबंध की सत्यता की जाँच कीजिये।",
+    "options": []
+   },
+   "answer": "$4x^2 - 6x + 2x - 3 = 2x(2x - 3) + 1(2x - 3) = (2x + 1)(2x - 3)$. Zeroes: $\\frac{3}{2}$ and $-\\frac{1}{2}$.\nSum $= \\frac{3}{2} - \\frac{1}{2} = 1 = -\\frac{-4}{4}$; product $= -\\frac{3}{4} = \\frac{-3}{4}$.",
+   "figure": false
+  },
+  {
+   "question_number": "31",
+   "part": "C",
+   "chapter": "Real Numbers",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Prove that $\\sqrt{5}$ is an irrational number.",
+    "options": []
+   },
+   "hi": {
+    "text": "सिद्ध कीजिए कि $\\sqrt{5}$ एक अपरिमेय संख्या है।",
+    "options": []
+   },
+   "answer": "Assume $\\sqrt{5} = \\frac{p}{q}$ with $p, q$ coprime integers, $q \\neq 0$. Then $p^2 = 5q^2$, so 5 divides $p^2$ and hence $p$. Let $p = 5k$: $25k^2 = 5q^2 \\Rightarrow q^2 = 5k^2$, so 5 divides $q$ too. This contradicts that $p, q$ are coprime. Hence $\\sqrt{5}$ is irrational.",
+   "figure": false
+  },
+  {
+   "question_number": "32(a)",
+   "part": "D",
+   "chapter": "Triangles",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "If a line is drawn parallel to one side of a triangle to intersect the other two sides in distinct points, then prove that the other two sides are divided in the same ratio.",
+    "options": []
+   },
+   "hi": {
+    "text": "यदि किसी त्रिभुज की एक भुजा के समान्तर अन्य दो भुजाओं को भिन्न-भिन्न बिंदुओं पर प्रतिच्छेद करने के लिये एक रेखा खींची जाये तो सिद्ध कीजिये कि ये अन्य दो भुजायें एक ही अनुपात में विभाजित हो जाती हैं।",
+    "options": []
+   },
+   "answer": "Given: $\\triangle ABC$ where $DE \\parallel BC$. To prove: $\\frac{AD}{DB} = \\frac{AE}{EC}$. Construction: Join $BE$ and $CD$. Draw $DM \\perp AC$ and $EN \\perp AB$. Proof: $Area(\\triangle ADE) = \\frac{1}{2} \\times AD \\times EN$ and $Area(\\triangle BDE) = \\frac{1}{2} \\times DB \\times EN$. Thus, $\\frac{Area(\\triangle ADE)}{Area(\\triangle BDE)} = \\frac{AD}{DB}$. Similarly, $\\frac{Area(\\triangle ADE)}{Area(\\triangle CDE)} = \\frac{AE}{EC}$. Since $\\triangle BDE$ and $\\triangle CDE$ are on the same base $DE$ and between same parallels $DE$ and $BC$, $Area(\\triangle BDE) = Area(\\triangle CDE)$. Hence, $\\frac{AD}{DB} = \\frac{AE}{EC}$.",
+   "figure": false
+  },
+  {
+   "question_number": "32(b)",
+   "part": "D",
+   "chapter": "Triangles",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "hard",
+   "en": {
+    "text": "In a $\\triangle ABC$, $P$ and $Q$ are points on $AB$ and $AC$ respectively such that $PQ \\parallel BC$. Prove that the median $AD$, drawn from $A$ to $BC$, bisects $PQ$.",
+    "options": []
+   },
+   "hi": {
+    "text": "$\\triangle ABC$ की भुजाओं $AB$ तथा $AC$ पर क्रमशः बिन्दु $P$ तथा $Q$ इस प्रकार स्थित हैं कि $PQ \\parallel BC$ है। सिद्ध कीजिये कि माध्यिका $AD$ जो कि बिन्दु $A$ से भुजा $BC$ पर खींची गयी है, रेखाखंड $PQ$ को समद्विभाजित करती है।",
+    "options": []
+   },
+   "answer": "Let $AD$ intersect $PQ$ at $M$. In $\\triangle ABD$, $PM \\parallel BD$. By AA similarity, $\\triangle APM \\sim \\triangle ABD \\implies \\frac{PM}{BD} = \\frac{AM}{AD}$. In $\\triangle ADC$, $MQ \\parallel DC$. By AA similarity, $\\triangle AMQ \\sim \\triangle ADC \\implies \\frac{MQ}{DC} = \\frac{AM}{AD}$. Therefore, $\\frac{PM}{BD} = \\frac{MQ}{DC}$. Since $AD$ is a median, $BD = DC$. Thus, $PM = MQ$, which means $AD$ bisects $PQ$.",
+   "figure": false
+  },
+  {
+   "question_number": "33",
+   "part": "D",
+   "chapter": "Some Applications of Trigonometry",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "As observed from the top of a 70 m high lighthouse from the sea level, the angles of depression of two ships are $30^\\circ$ and $45^\\circ$. If one ship is exactly behind the other on the same sides of the lighthouse, find the distance between the two ships. (Use $\\sqrt{3} = 1.73$)",
+    "options": []
+   },
+   "hi": {
+    "text": "समुद्र तल से 70 m ऊँचे लाइटहाउस के शिखर से देखने पर दो समुद्री जहाजों के अवनमन कोण $30^\\circ$ और $45^\\circ$ हैं। यदि लाइटहाउस के एक ही ओर एक जहाज दूसरे जहाज के ठीक पीछे हो, तो दो जहाजों के बीच की दूरी ज्ञात कीजिये। ($\\sqrt{3} = 1.73$ लीजिये)",
+    "options": []
+   },
+   "answer": "Let AB = 70 m be the lighthouse, C the nearer ship ($45^\\circ$) and D the farther ship ($30^\\circ$).\n$\\tan 45^\\circ = \\frac{70}{BC} \\Rightarrow BC = 70$ m; $\\tan 30^\\circ = \\frac{70}{BD} \\Rightarrow BD = 70\\sqrt{3}$ m.\nDistance between the ships $= CD = 70\\sqrt{3} - 70 = 70 \\times 0.73 = 51.1$ m.",
+   "figure": false
+  },
+  {
+   "question_number": "34(a)",
+   "part": "D",
+   "chapter": "Quadratic Equations",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "It is given that $p^2x^2 + (p^2 - q^2)x - q^2 = 0; (p \\neq 0)$\n(i) Show that the discriminant (D) of above equation is a perfect square.\n(ii) Find the roots of the equation.",
+    "options": []
+   },
+   "hi": {
+    "text": "दिया गया है कि $p^2x^2 + (p^2 - q^2)x - q^2 = 0; (p \\neq 0)$\n(i) दर्शाइये कि उपरोक्त समीकरण का विविक्तकर (D) एक पूर्ण वर्ग है।\n(ii) समीकरण के मूल ज्ञात कीजिये।",
+    "options": []
+   },
+   "answer": "(i) $D = b^2 - 4ac = (p^2 - q^2)^2 - 4(p^2)(-q^2) = p^4 + q^4 - 2p^2q^2 + 4p^2q^2 = (p^2 + q^2)^2$, which is a perfect square.\n(ii) $x = \\frac{-(p^2 - q^2) \\pm \\sqrt{(p^2 + q^2)^2}}{2p^2} = \\frac{-p^2 + q^2 \\pm (p^2 + q^2)}{2p^2}$. Roots are $x = \\frac{q^2}{p^2}$ and $x = -1$.",
+   "figure": false
+  },
+  {
+   "question_number": "34(b)",
+   "part": "D",
+   "chapter": "Quadratic Equations",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "hard",
+   "en": {
+    "text": "Three consecutive positive integers are such that the sum of the square of smallest and product of other two is 67. Find the numbers, using quadratic equation.",
+    "options": []
+   },
+   "hi": {
+    "text": "तीन क्रमागत धनात्मक पूर्णांक इस प्रकार हैं कि सबसे छोटे पूर्णांक का वर्ग एवं बाकी दोनों के गुणनफल का योग 67 है। द्विघात समीकरण की सहायता से तीनों पूर्णांक ज्ञात कीजिये।",
+    "options": []
+   },
+   "answer": "Let the three consecutive positive integers be $x, x+1, x+2$.\n$x^2 + (x+1)(x+2) = 67 \\Rightarrow x^2 + x^2 + 3x + 2 = 67 \\Rightarrow 2x^2 + 3x - 65 = 0$.\n$(2x + 13)(x - 5) = 0 \\Rightarrow x = 5$ (since $x$ is a positive integer).\nThe numbers are 5, 6, and 7.",
+   "figure": false
+  },
+  {
+   "question_number": "35",
+   "part": "D",
+   "chapter": "Statistics",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "Find 'median' and 'mode' of the following data :\n| Class | 100-105 | 105-110 | 110-115 | 115-120 | 120-125 | 125-130 |\n|---|---|---|---|---|---|---|\n| Frequency | 6 | 8 | 10 | 4 | 9 | 3 |",
+    "options": []
+   },
+   "hi": {
+    "text": "निम्न आँकड़ों का 'माध्यक' तथा 'बहुलक' ज्ञात कीजिये :\n| वर्ग | 100-105 | 105-110 | 110-115 | 115-120 | 120-125 | 125-130 |\n|---|---|---|---|---|---|---|\n| बारंबारता | 6 | 8 | 10 | 4 | 9 | 3 |",
+    "options": []
+   },
+   "answer": "$N = 40$, $\\frac{N}{2} = 20$. Cumulative frequencies: 6, 14, 24, 28, 37, 40, so the median class is $110-115$.\nMedian $= 110 + \\frac{20 - 14}{10} \\times 5 = 113$.\nModal class $110-115$: $f_1 = 10$, $f_0 = 8$, $f_2 = 4$. Mode $= 110 + \\frac{10 - 8}{20 - 8 - 4} \\times 5 = 110 + 1.25 = 111.25$.",
+   "figure": false
+  },
+  {
+   "question_number": "36",
+   "part": "E",
+   "chapter": "Some Applications of Trigonometry",
+   "question_type": "case_study",
+   "marks": 4,
+   "difficulty": "hard",
+   "en": {
+    "text": "Rahim and Nadeem are two friends whose plots are adjacent to each other. Rahim's son made a drawing of the plots with necessary details.\nIt is decided that Rahim will fence the triangular plot ABC and Nadeem will fence along the sides AF, FE and BE.\nObserve the diagram carefully and answer the following questions :\n(Use $\\sqrt{2} = 1.41$ and $\\sqrt{3} = 1.73$)\n(i) Find length BC. (1 mark)\n(ii) Find length AG. (1 mark)\n(iii) (a) Calculate perimeter of $\\triangle ABC$. (2 marks)\nOR\n(b) Calculate length of $(AF + FE + EB)$. (2 marks)",
+    "options": [],
+    "figure": "figures/430_4_2/36_en.png",
+    "figure_box": [
+     [
+      13,
+      403,
+      478,
+      633,
+      855,
+      "manual"
+     ]
+    ]
+   },
+   "hi": {
+    "text": "रहीम तथा नदीम दो दोस्त हैं जिनके भूमिखंड एक दूसरे से लगे हुए हैं। रहीम के बेटे ने आवश्यक सूचना के साथ भूमिखंड को आरेखित किया।\nयह तय किया गया कि रहीम त्रिभुजीय क्षेत्र ABC के किनारे-किनारे तार लगायेगा तथा नदीम भुजा AF, FE तथा BE के किनारे-किनारे तार लगायेगा।\nआरेख को ध्यानपूर्वक देखिये और निम्नलिखित प्रश्नों के उत्तर दीजिये :\n($\\sqrt{2} = 1.41$ तथा $\\sqrt{3} = 1.73$ लीजिये)\n(i) भुजा BC की लम्बाई ज्ञात कीजिये। (1 अंक)\n(ii) भुजा AG की लम्बाई ज्ञात कीजिये। (1 अंक)\n(iii) (a) त्रिभुज ABC का परिमाप ज्ञात कीजिये। (2 अंक)\nअथवा\n(b) $(AF + FE + EB)$ की लम्बाई ज्ञात कीजिये। (2 अंक)",
+    "options": [],
+    "figure": "figures/430_4_2/36_hi.png",
+    "figure_box": [
+     [
+      12,
+      410,
+      483,
+      640,
+      861,
+      "manual"
+     ]
+    ]
+   },
+   "answer": "(i) $BD = BH + HD = 40 + 10 = 50$ m. In $\\triangle CDB$, $\\angle CBD = 45^\\circ$, so $CD = BD = 50$ m and $BC = 50\\sqrt{2} = 50 \\times 1.41 = 70.5$ m.\n(ii) In $\\triangle AGF$, $\\angle G = 90^\\circ$ and $\\angle FAG = 45^\\circ$, so $AG = GF = 38$ m (check: $AF = 38\\sqrt{2} = 53.58$ m).\n(iii) (a) $AB = AG + GD + DH + HB = 38 + 40 + 10 + 40 = 128$ m. In $\\triangle ADC$, $\\angle ACD = 60^\\circ$, so $AC = \\frac{CD}{\\cos 60^\\circ} = 100$ m. Perimeter $= 128 + 70.5 + 100 = 298.5$ m.\n(iii) (b) In $\\triangle EHB$, $\\angle EBH = 30^\\circ$, so $EB = \\frac{HB}{\\cos 30^\\circ} = \\frac{80}{\\sqrt{3}} = \\frac{80}{1.73} \\approx 46.24$ m. $AF + FE + EB = 53.58 + 53 + 46.24 = 152.82$ m.",
+   "figure": true
+  },
+  {
+   "question_number": "37",
+   "part": "E",
+   "chapter": "Surface Areas and Volumes",
+   "question_type": "case_study",
+   "marks": 4,
+   "difficulty": "medium",
+   "en": {
+    "text": "Playing in a ball pool is good entertainment for kids. Suhana bought 600 new balls of diameter 7 cm to fill in the pool for her kids. The cuboidal box containing 600 balls has dimensions 42 cm $\\times$ 91 cm $\\times$ 50 cm ($l \\times b \\times h$).\nBased on above information, answer the following questions :\n(i) Find the volume of one ball. (1 mark)\n(ii) 10 balls are painted with neon colours. Determine the area of painted surface. (1 mark)\n(iii) (a) Find the volume of empty space in the box. (2 marks)\nOR\n(b) The lowermost layer of the balls covers the base of the box edge to edge when balls are placed evenly adjacent to each other. (A) How much area is covered by one ball? (B) How many balls are there in lowermost layer? (2 marks)",
+    "options": [],
+    "figure": "figures/430_4_2/37_en.png",
+    "figure_box": [
+     [
+      15,
+      85,
+      601,
+      251,
+      828,
+      "manual"
+     ]
+    ]
+   },
+   "hi": {
+    "text": "गेंदों के पूल (Ball Pool) में खेलना बच्चों के लिये मनोरंजन का अच्छा साधन है। सुहाना ने अपने बच्चों के लिये पूल में भरने के लिये 7 cm व्यास वाली 600 गेंद खरीदीं। 600 गेंद रखने वाले घनाभ आकार के डिब्बे की विमायें 42 cm $\\times$ 91 cm $\\times$ 50 cm ($l \\times b \\times h$) हैं।\nउपरोक्त सूचना के आधार पर निम्नलिखित प्रश्नों के उत्तर दीजिए :\n(i) एक गेंद का आयतन ज्ञात कीजिए। (1 अंक)\n(ii) 10 गेंदों को चमकीले रंगों से रंग किया। रंगीन पृष्ठ का क्षेत्रफल ज्ञात कीजिए। (1 अंक)\n(iii) (a) डिब्बे में उपलब्ध रिक्त स्थान का आयतन ज्ञात कीजिये। (2 अंक)\nअथवा\n(b) गेंदों की सबसे निचली सतह पर गेंदें सटी हुई समान रूप से रखी गयी हैं जो डिब्बे के पूरे आधार क्षेत्र को ढक लेती हैं। (A) एक गेंद द्वारा आच्छादित (covered) क्षेत्र का क्षेत्रफल निकालिये। (B) सबसे निचली सतह पर कितनी गेंदें हैं? (2 अंक)",
+    "options": [],
+    "figure": "figures/430_4_2/37_hi.png",
+    "figure_box": [
+     [
+      14,
+      92,
+      606,
+      263,
+      836,
+      "manual"
+     ]
+    ]
+   },
+   "answer": "(i) $r = 3.5$ cm; Volume $= \\frac{4}{3} \\pi r^3 = \\frac{4}{3} \\times \\frac{22}{7} \\times (3.5)^3 = \\frac{539}{3} \\approx 179.67$ cm$^3$\n(ii) Surface area of 10 balls $= 10 \\times 4 \\pi r^2 = 10 \\times 4 \\times \\frac{22}{7} \\times (3.5)^2 = 1540$ cm$^2$\n(iii) (a) Volume of box $= 42 \\times 91 \\times 50 = 191100$ cm$^3$; Volume of 600 balls $= 600 \\times \\frac{539}{3} = 107800$ cm$^3$; Empty space $= 191100 - 107800 = 83300$ cm$^3$\n(iii) (b) (A) Area of circle $= \\pi r^2 = \\frac{22}{7} \\times (3.5)^2 = 38.5$ cm$^2$; (B) Number of balls along length $= 91/7 = 13$, along width $= 42/7 = 6$; Total balls $= 13 \\times 6 = 78$",
+   "figure": true
+  },
+  {
+   "question_number": "38",
+   "part": "E",
+   "chapter": "Pair of Linear Equations in Two Variables",
+   "question_type": "case_study",
+   "marks": 4,
+   "difficulty": "medium",
+   "en": {
+    "text": "A telecommunication company came up with two plans– plan A and plan B for its customers.\nThe plans are represented by linear equations where '$t$' represents the time (in minutes) bought and '$C$' represents the cost. The equations are :\nPlan A : $3C = 20t$\nPlan B : $3C = 10t + 300$\nBased on above information, answer the following questions :\n(i) If you purchase plan B, how much initial amount you have to pay ? (1 mark)\n(ii) Charu purchased plan A. How many minutes she bought for ₹ 250 ? (1 mark)\n(iii) (a) At how many minutes, do both the plans charge the same amount? What is that amount? (2 marks)\nOR\n(b) Which plan is better if you want to buy 60 minutes? Give reason for your answer. (2 marks)",
+    "options": [],
+    "figure": "figures/430_4_2/38_en.png",
+    "figure_box": [
+     [
+      15,
+      458,
+      615,
+      628,
+      832,
+      "manual"
+     ]
+    ]
+   },
+   "hi": {
+    "text": "एक टेलीकम्यूनिकेशन कम्पनी अपने ग्राहकों के लिये दो योजनाएँ – योजना A तथा योजना B लाती है।\nदोनों योजनाओं को रैखिक समीकरण द्वारा समझा जा सकता है। यहाँ '$t$' खरीदे गये समय (मिनट में) को तथा '$C$' उसकी कीमत दर्शाता है। समीकरण निम्न प्रकार से हैं :\nयोजना A : $3C = 20t$\nयोजना B : $3C = 10t + 300$\nउपरोक्त सूचना के आधार पर निम्नलिखित प्रश्नों के उत्तर दीजिए :\n(i) यदि आप योजना B लेते हैं तो आपको कितनी आरंभिक राशि देनी होगी? (1 अंक)\n(ii) चारु ने योजना A खरीदी। उसने ₹ 250 में कितने मिनट खरीदे? (1 अंक)\n(iii) (a) कितने मिनट खरीदने पर, दोनों योजनाओं के तहत, समान राशि देनी होगी? वह राशि कितनी होगी? (2 अंक)\nअथवा\n(b) कौन-सी योजना बेहतर है, यदि आप 60 मिनट खरीदना चाहते हैं? तर्कसंगत उत्तर दीजिये। (2 अंक)",
+    "options": [],
+    "figure": "figures/430_4_2/38_hi.png",
+    "figure_box": [
+     [
+      14,
+      446,
+      588,
+      615,
+      802,
+      "manual"
+     ]
+    ]
+   },
+   "answer": "(i) For initial amount, $t = 0$. In Plan B, $3C = 10(0) + 300 \\implies 3C = 300 \\implies C = 100$. Initial amount = ₹ 100.\n(ii) Plan A: $3C = 20t$. Given $C = 250$. $3(250) = 20t \\implies 750 = 20t \\implies t = 37.5$ minutes.\n(iii) (a) For same amount, $20t = 10t + 300 \\implies 10t = 300 \\implies t = 30$ minutes. Amount $3C = 20(30) = 600 \\implies C = 200$. Amount = ₹ 200.\n(iii) (b) For $t = 60$: Plan A: $3C = 20(60) = 1200 \\implies C = 400$. Plan B: $3C = 10(60) + 300 = 900 \\implies C = 300$. Plan B is better as it costs less (₹ 300 < ₹ 400).",
+   "figure": true
+  }
+ ]
+}

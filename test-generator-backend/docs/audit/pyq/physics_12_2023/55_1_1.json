@@ -1,0 +1,804 @@
+{
+ "exam": "CBSE",
+ "year": 2023,
+ "subject": "Physics",
+ "class_grade": "12",
+ "paper": "55/1/1",
+ "source_pdf": "55_1_1_Physics.pdf",
+ "questions": [
+  {
+   "question_number": "1",
+   "part": "A",
+   "chapter": "Electric Charges and Fields",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "A point charge situated at a distance 'r' from a short electric dipole on its axis, experiences a force F. If the distance of the charge is '2r', the force on the charge will be:",
+    "options": [
+     "F/16",
+     "F/8",
+     "F/4",
+     "F/2"
+    ]
+   },
+   "hi": {
+    "text": "किसी लघु विद्युत द्विध्रुव के अक्ष पर उससे 'r' दूरी पर स्थित कोई बिन्दु आवेश F बल का अनुभव करता है। यदि आवेश की दूरी '2r' है, तो आवेश द्वारा अनुभव किया जाने वाला बल होगा :",
+    "options": [
+     "F/16",
+     "F/8",
+     "F/4",
+     "F/2"
+    ]
+   },
+   "answer": "B: F/8"
+  },
+  {
+   "question_number": "2",
+   "part": "A",
+   "chapter": "Current Electricity",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "For a metallic conductor, the correct representation of variation of resistance R with temperature T is:",
+    "options": [
+     "Resistance vs Temp graph (linear with positive intercept)",
+     "Resistance vs Temp graph (linear passing through origin)",
+     "Resistance vs Temp graph (exponential decay)",
+     "Resistance vs Temp graph (exponential growth)"
+    ]
+   },
+   "hi": {
+    "text": "किसी धात्विक चालक के लिए, ताप T के साथ प्रतिरोध R के सही विचरण को निरूपित करने वाला ग्राफ है :",
+    "options": [
+     "प्रतिरोध vs ताप ग्राफ (धनात्मक अंतःखंड सहित सरल रेखा)",
+     "प्रतिरोध vs ताप ग्राफ (मूल बिंदु से गुजरती सरल रेखा)",
+     "प्रतिरोध vs ताप ग्राफ (चरघातांकी ह्रास)",
+     "प्रतिरोध vs ताप ग्राफ (चरघातांकी वृद्धि)"
+    ]
+   },
+   "answer": "D: (d)"
+  },
+  {
+   "question_number": "3",
+   "part": "A",
+   "chapter": "Current Electricity",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "The potential difference across a cell in an open circuit is 8 V. It falls to 4 V when a current of 4 A is drawn from it. The internal resistance of the cell is:",
+    "options": [
+     "4 Ω",
+     "3 Ω",
+     "2 Ω",
+     "1 Ω"
+    ]
+   },
+   "hi": {
+    "text": "किसी खुले परिपथ में किसी सेल के सिरों के बीच विभवान्तर 8 V है। जब इस सेल से 4 A धारा ली जाती है तो विभवान्तर घटकर 4 V हो जाता है। इस सेल का आन्तरिक प्रतिरोध है :",
+    "options": [
+     "4 Ω",
+     "3 Ω",
+     "2 Ω",
+     "1 Ω"
+    ]
+   },
+   "answer": "D: 1 Ω"
+  },
+  {
+   "question_number": "4",
+   "part": "A",
+   "chapter": "Current Electricity",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "hard",
+   "en": {
+    "text": "A steady current flows through a metallic wire whose area of cross-section (A) increases continuously from one end of the wire to the other. The magnitude of drift velocity (v_d) of the free electrons as a function of 'A' can be shown by:",
+    "options": [
+     "Graph showing v_d decreasing inversely with A",
+     "Graph showing v_d decreasing linearly with A",
+     "Graph showing v_d constant with A",
+     "Graph showing v_d increasing linearly with A"
+    ]
+   },
+   "hi": {
+    "text": "किसी धातु के तार, जिसकी अनुप्रस्थ-काट का क्षेत्रफल (A) एक सिरे से दूसरे सिरे तक निरन्तर बढ़ रहा है, से कोई स्थायी धारा प्रवाहित हो रही है। 'A' के फलन के रूप में मुक्त इलेक्ट्रॉनों के अपवाह वेग (v_d) के परिमाण को दर्शाया जा सकता है :",
+    "options": [
+     "v_d और A का ग्राफ (व्युत्क्रमानुपाती ह्रास)",
+     "v_d और A का ग्राफ (रैखिक ह्रास)",
+     "v_d और A का ग्राफ (नियत)",
+     "v_d और A का ग्राफ (रैखिक वृद्धि)"
+    ]
+   },
+   "answer": "A: (a)"
+  },
+  {
+   "question_number": "5",
+   "part": "A",
+   "chapter": "Magnetism and Matter",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "A diamagnetic substance is brought near the north or south pole of a bar magnet. It will be:",
+    "options": [
+     "repelled by both the poles.",
+     "attracted by both the poles.",
+     "repelled by the north pole and attracted by the south pole.",
+     "attracted by the north pole and repelled by the south pole."
+    ]
+   },
+   "hi": {
+    "text": "किसी प्रतिचुंबकीय पदार्थ को किसी छड़ चुंबक के उत्तर ध्रुव अथवा दक्षिण ध्रुव के निकट लाया गया है। यह पदार्थ :",
+    "options": [
+     "दोनों ध्रुवों द्वारा प्रतिकर्षित किया जाएगा।",
+     "दोनों ध्रुवों द्वारा आकर्षित किया जाएगा।",
+     "उत्तर ध्रुव द्वारा प्रतिकर्षित तथा दक्षिण ध्रुव द्वारा आकर्षित किया जाएगा।",
+     "उत्तर ध्रुव द्वारा आकर्षित तथा दक्षिण ध्रुव द्वारा प्रतिकर्षित किया जाएगा।"
+    ]
+   },
+   "answer": "A: Repelled by both the poles."
+  },
+  {
+   "question_number": "6",
+   "part": "A",
+   "chapter": "Alternating Current (AC)",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "A circular coil of radius 8.0 cm and 40 turns is rotated about its vertical diameter with an angular speed of (25/π) rad s^–1 in a uniform horizontal magnetic field of magnitude 3.0 × 10^–2 T. The maximum emf induced in the coil is:",
+    "options": [
+     "0.12 V",
+     "0.15 V",
+     "0.19 V",
+     "0.22 V"
+    ]
+   },
+   "hi": {
+    "text": "कोई वृत्ताकार कुंडली जिसकी त्रिज्या 8.0 cm तथा जिसमें 40 फेरे हैं, अपने ऊर्ध्वाधर व्यास के परितः (25/π) रेडियन प्रति सेकण्ड की कोणीय चाल से 3.0 × 10^–2 T परिमाण के किसी एकसमान क्षैतिज चुंबकीय क्षेत्र में घूर्णन कर रही है। इस कुंडली में प्रेरित अधिकतम वि.वा. बल (emf) है :",
+    "options": [
+     "0.12 V",
+     "0.15 V",
+     "0.19 V",
+     "0.22 V"
+    ]
+   },
+   "answer": "C: 0.19 V"
+  },
+  {
+   "question_number": "7",
+   "part": "A",
+   "chapter": "Electromagnetic Induction (EMI)",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Figure shows a rectangular conductor PSRQ in which movable arm PQ has a resistance 'r' and resistance of PSRQ is negligible. The magnitude of emf induced when PQ is moved with a velocity v does not depend on:",
+    "options": [
+     "magnetic field (B)",
+     "velocity (v)",
+     "resistance (r)",
+     "length of PQ"
+    ]
+   },
+   "hi": {
+    "text": "आरेख में किसी आयताकार चालक PSRQ को दर्शाया गया है जिसमें गतिमान भुजा PQ का प्रतिरोध 'r' तथा PSRQ का प्रतिरोध उपेक्षणीय है। जब PQ को वेग v से गति कराई जाती है तो प्रेरित वि.वा. बल (emf) का परिमाण निम्नलिखित में से किस पर निर्भर नहीं करता है ?",
+    "options": [
+     "चुंबकीय क्षेत्र (B)",
+     "वेग (v)",
+     "प्रतिरोध (r)",
+     "PQ की लम्बाई"
+    ]
+   },
+   "answer": "C: Resistance ( r )"
+  },
+  {
+   "question_number": "8",
+   "part": "A",
+   "chapter": "Electromagnetic Waves (EM Waves)",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "In the process of charging of a capacitor, the current produced between the plates of the capacitor is:",
+    "options": [
+     "μ_0 (dΦ_E/dt)",
+     "(1/μ_0) (dΦ_E/dt)",
+     "ε_0 (dΦ_E/dt)",
+     "(1/ε_0) (dΦ_E/dt)"
+    ]
+   },
+   "hi": {
+    "text": "किसी संधारित्र को आवेशित करने की प्रक्रिया में, संधारित्र की पट्टिकाओं के बीच उत्पन्न विद्युत धारा होती है :",
+    "options": [
+     "μ_0 (dΦ_E/dt)",
+     "(1/μ_0) (dΦ_E/dt)",
+     "ε_0 (dΦ_E/dt)",
+     "(1/ε_0) (dΦ_E/dt)"
+    ]
+   },
+   "answer": "C: ε_0 (dΦ_E/dt)"
+  },
+  {
+   "question_number": "9",
+   "part": "A",
+   "chapter": "Ray Optics and Optical Instruments",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "For a concave mirror of focal length 'f', the minimum distance between the object and its real image is:",
+    "options": [
+     "zero",
+     "f",
+     "2f",
+     "4f"
+    ]
+   },
+   "hi": {
+    "text": "फोकस दूरी 'f' के किसी अवतल दर्पण के लिए बिम्ब और उसके वास्तविक प्रतिबिम्ब के बीच की न्यूनतम दूरी होती है :",
+    "options": [
+     "शून्य",
+     "f",
+     "2f",
+     "4f"
+    ]
+   },
+   "answer": "A: Zero"
+  },
+  {
+   "question_number": "10",
+   "part": "A",
+   "chapter": "Atoms",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "The radius of the n^th orbit in Bohr model of hydrogen atom is proportional to:",
+    "options": [
+     "1/n^2",
+     "1/n",
+     "n^2",
+     "n"
+    ]
+   },
+   "hi": {
+    "text": "हाइड्रोजन परमाणु के बोर मॉडल में nवीं कक्षा की त्रिज्या निम्नलिखित में से किसके समानुपाती होती है ?",
+    "options": [
+     "1/n^2",
+     "1/n",
+     "n^2",
+     "n"
+    ]
+   },
+   "answer": "C: n^2"
+  },
+  {
+   "question_number": "11",
+   "part": "A",
+   "chapter": "Atoms",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Hydrogen atom initially in the ground state, absorbs a photon which excites it to n = 5 level. The wavelength of the photon is :",
+    "options": [
+     "975 nm",
+     "740 nm",
+     "523 nm",
+     "95 nm"
+    ]
+   },
+   "hi": {
+    "text": "हाइड्रोजन परमाणु अपनी आरम्भिक निम्नतम अवस्था में किसी फोटॉन को अवशोषित करता है जो उसे n = 5 स्तर तक उत्तेजित कर देता है । इस फोटॉन की तरंगदैर्ध्य है :",
+    "options": [
+     "975 nm",
+     "740 nm",
+     "523 nm",
+     "95 nm"
+    ]
+   },
+   "answer": "D: 95 nm"
+  },
+  {
+   "question_number": "12",
+   "part": "A",
+   "chapter": "Nuclei",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "The mass density of a nucleus of mass number A is :",
+    "options": [
+     "proportional to A^1/3",
+     "proportional to A^2/3",
+     "proportional to A^3",
+     "independent of A"
+    ]
+   },
+   "hi": {
+    "text": "द्रव्यमान संख्या A के नाभिक का द्रव्यमान घनत्व :",
+    "options": [
+     "A^1/3 के समानुपाती होता है",
+     "A^2/3 के समानुपाती होता है",
+     "A^3 के समानुपाती होता है",
+     "A पर निर्भर नहीं करता है"
+    ]
+   },
+   "answer": "D: Independent of A"
+  },
+  {
+   "question_number": "13",
+   "part": "A",
+   "chapter": "Semiconductor Electronics Materials, Devices and Simple Circuits",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "An ac source of voltage is connected in series with a p-n junction diode and a load resistor. The correct option for output voltage across load resistance will be :",
+    "options": [
+     "A graph showing a sine wave with both positive and negative half cycles",
+     "A graph showing only positive half cycles touching the baseline",
+     "A graph showing half-wave rectified output",
+     "A straight line parallel to the time axis"
+    ]
+   },
+   "hi": {
+    "text": "वोल्टेज का कोई ac स्रोत श्रेणी में किसी p-n संधि डायोड और लोड प्रतिरोध से संयोजित है । लोड प्रतिरोध के सिरों पर निर्गत वोल्टता के लिए सही विकल्प होगा :",
+    "options": [
+     "A graph showing a sine wave with both positive and negative half cycles",
+     "A graph showing only positive half cycles touching the baseline",
+     "A graph showing half-wave rectified output",
+     "A straight line parallel to the time axis"
+    ]
+   },
+   "answer": "C: A graph showing half-wave rectified output"
+  },
+  {
+   "question_number": "14",
+   "part": "A",
+   "chapter": "Semiconductor Electronics Materials, Devices and Simple Circuits",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "When an intrinsic semiconductor is doped with a small amount of trivalent impurity, then :",
+    "options": [
+     "its resistance increases.",
+     "it becomes a p-type semiconductor.",
+     "there will be more free electrons than holes in the semiconductor.",
+     "dopant atoms become donor atoms."
+    ]
+   },
+   "hi": {
+    "text": "जब किसी नैज अर्द्धचालक को किसी त्रिसंयोज्य अशुद्धि की अल्प मात्रा से मादित किया जाता है, तो :",
+    "options": [
+     "उसका प्रतिरोध बढ़ जाता है ।",
+     "यह p-प्रकार का अर्द्धचालक बन जाता है ।",
+     "उस अर्द्धचालक में मुक्त इलेक्ट्रॉन विवरण (होल) से अधिक होते हैं ।",
+     "मादक (अपमिश्रक) परमाणु दाता परमाणु बन जाते हैं ।"
+    ]
+   },
+   "answer": "B: it becomes a p-type semiconductor"
+  },
+  {
+   "question_number": "15",
+   "part": "A",
+   "chapter": "Semiconductor Electronics Materials, Devices and Simple Circuits",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "In the energy-band diagram of n-type Si, the gap between the bottom of the conduction band E_C and the donor energy level E_D is of the order of :",
+    "options": [
+     "10 eV",
+     "1 eV",
+     "0.1 eV",
+     "0.01 eV"
+    ]
+   },
+   "hi": {
+    "text": "n-प्रकार के Si के ऊर्जा-बैण्ड आरेख में, चालन बैण्ड की तली E_C और दाता ऊर्जा स्तर E_D के बीच अन्तराल की कोटि होती है :",
+    "options": [
+     "10 eV",
+     "1 eV",
+     "0.1 eV",
+     "0.01 eV"
+    ]
+   },
+   "answer": "D: 0.01 eV"
+  },
+  {
+   "question_number": "16",
+   "part": "A",
+   "chapter": "Magnetism and Matter",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Assertion (A) : When a bar of copper is placed in an external magnetic field, the field lines get concentrated inside the bar.\nReason (R) : Copper is a paramagnetic substance.",
+    "options": [
+     "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
+     "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A).",
+     "Assertion (A) is true, but Reason (R) is false.",
+     "Assertion (A) is false and Reason (R) is also false."
+    ]
+   },
+   "hi": {
+    "text": "अभिकथन (A) : जब किसी कॉपर की छड़ को किसी बाहरी चुम्बकीय क्षेत्र में रखा जाता है, तो क्षेत्र रेखाएँ उस छड़ के भीतर सांद्रित हो जाती हैं ।\nकारण (R) : कॉपर एक अनुचुम्बकीय पदार्थ है ।",
+    "options": [
+     "अभिकथन (A) और कारण (R) दोनों सही हैं और कारण (R), अभिकथन (A) की सही व्याख्या करता है ।",
+     "अभिकथन (A) और कारण (R) दोनों सही हैं, परन्तु कारण (R), अभिकथन (A) की सही व्याख्या नहीं करता है ।",
+     "अभिकथन (A) सही है, परन्तु कारण (R) ग़लत है ।",
+     "अभिकथन (A) ग़लत है तथा कारण (R) भी ग़लत है ।"
+    ]
+   },
+   "answer": "D: Assertion (A) is false and Reason (R) is also false."
+  },
+  {
+   "question_number": "17",
+   "part": "A",
+   "chapter": "Wave Optics",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Assertion (A) : The phase difference between any two points on a wavefront is zero.\nReason (R) : All points on a wavefront are at the same distance from the source and thus oscillate in the same phase.",
+    "options": [
+     "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
+     "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A).",
+     "Assertion (A) is true, but Reason (R) is false.",
+     "Assertion (A) is false and Reason (R) is also false."
+    ]
+   },
+   "hi": {
+    "text": "अभिकथन (A) : किसी तरंगग्र के किन्हीं दो बिन्दुओं के बीच कलान्तर शून्य होता है ।\nकारण (R) : किसी तरंगग्र के सभी बिन्दु स्रोत से समान दूरी पर होते हैं और इस प्रकार समान कला में दोलन करते हैं ।",
+    "options": [
+     "अभिकथन (A) और कारण (R) दोनों सही हैं और कारण (R), अभिकथन (A) की सही व्याख्या करता है ।",
+     "अभिकथन (A) और कारण (R) दोनों सही हैं, परन्तु कारण (R), अभिकथन (A) की सही व्याख्या नहीं करता है ।",
+     "अभिकथन (A) सही है, परन्तु कारण (R) ग़लत है ।",
+     "अभिकथन (A) ग़लत है तथा कारण (R) भी ग़लत है ।"
+    ]
+   },
+   "answer": "A: Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A)."
+  },
+  {
+   "question_number": "18",
+   "part": "A",
+   "chapter": "Dual Nature of Radiation and Matter",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Assertion (A) : Photoelectric effect demonstrates the particle nature of light.\nReason (R) : Photoelectric current is proportional to intensity of incident radiation for frequencies more than the threshold frequency.",
+    "options": [
+     "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
+     "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A).",
+     "Assertion (A) is true, but Reason (R) is false.",
+     "Assertion (A) is false and Reason (R) is also false."
+    ]
+   },
+   "hi": {
+    "text": "अभिकथन (A) : प्रकाश-विद्युत प्रभाव प्रकाश की कणात्मक प्रकृति को प्रदर्शित करता है ।\nकारण (R) : देहली आवृत्ति से अधिक आवृत्तियों के लिए प्रकाश-विद्युत धारा आपतित विकिरणों की तीव्रता के समानुपाती होती है ।",
+    "options": [
+     "अभिकथन (A) और कारण (R) दोनों सही हैं और कारण (R), अभिकथन (A) की सही व्याख्या करता है ।",
+     "अभिकथन (A) और कारण (R) दोनों सही हैं, परन्तु कारण (R), अभिकथन (A) की सही व्याख्या नहीं करता है ।",
+     "अभिकथन (A) सही है, परन्तु कारण (R) ग़लत है ।",
+     "अभिकथन (A) ग़लत है तथा कारण (R) भी ग़लत है ।"
+    ]
+   },
+   "answer": "B: Both Assertion (A) and Reason (R) are true but reason (R) is the not correct explanation of the Assertion (A)"
+  },
+  {
+   "question_number": "19",
+   "part": "B",
+   "chapter": "Moving Charges and Magnetism",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "An alpha particle is projected with velocity v = (3.0 * 10^5 m/s) i into a region in which magnetic field B = [(0.4 T) i + (0.3 T) j] exists. Calculate the acceleration of the particle in the region. i, j and k are unit vectors along x, y and z axis respectively and charge to mass ratio for alpha particle is 4.8 * 10^7 C/kg.",
+    "options": []
+   },
+   "hi": {
+    "text": "किसी ऐल्फा कण को वेग v = (3.0 * 10^5 m/s) i से उस क्षेत्र में प्रेषित किया गया है जिसमें कोई चुम्बकीय क्षेत्र B = [(0.4 T) i + (0.3 T) j] विद्यमान है । इस क्षेत्र में कण का त्वरण परिकलित कीजिए । i, j और k क्रमशः x, y और z अक्ष के अनुदिश एकांक सदिश हैं तथा ऐल्फा कण के लिए आवेश और द्रव्यमान अनुपात 4.8 * 10^7 C/kg है ।",
+    "options": []
+   },
+   "answer": "F = q(v x B)\nCalculation of acceleration = 4.32 * 10^12 k ms^-2"
+  },
+  {
+   "question_number": "20",
+   "part": "B",
+   "chapter": "Electromagnetic Induction (EMI)",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "Consider an induced magnetic field due to changing electric field and an induced electric field due to changing magnetic field. Which one is more easily observed ? Justify your answer.",
+    "options": []
+   },
+   "hi": {
+    "text": "किसी परिवर्ती विद्युत क्षेत्र के कारण प्रेरित चुम्बकीय क्षेत्र और परिवर्ती चुम्बकीय क्षेत्र के कारण प्रेरित विद्युत क्षेत्र पर विचार कीजिए । इनमें से किसका प्रेक्षण अधिक आसानी से किया जा सकता है ? अपने उत्तर की पुष्टि कीजिए ।",
+    "options": []
+   },
+   "answer": "Induced electric field due to changing magnetic field is easily observed.\nInduced electric field due to changing magnetic field can be easily produced by various ways like rotating/moving a coil in magnetic field, changing the shape of coil in magnetic field, bringing bar magnet near a coil etc."
+  },
+  {
+   "question_number": "21(a)",
+   "part": "B",
+   "chapter": "Wave Optics",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "(a) Using Huygens' principle, draw a ray diagram showing the propagation of a plane wave refracting at a plane surface separating two media. Also verify Snell's law of refraction.",
+    "options": []
+   },
+   "hi": {
+    "text": "(क) हाइगेंन्स सिद्धान्त का उपयोग करके किसी समतल तरंग का किसी दो माध्यमों को पृथक करने वाले समतल पृष्ठ पर अपवर्तन दर्शाने वाला किरण आरेख खींचिए । अपवर्तन के स्नेल के नियम का सत्यापन भी कीजिए ।",
+    "options": []
+   },
+   "answer": "Ray diagram: 1 mark\nProof of Snell's law of refraction: 1 mark"
+  },
+  {
+   "question_number": "21(b)",
+   "part": "B",
+   "chapter": "Ray Optics and Optical Instruments",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "(b) Why is a reflecting telescope preferred over a refracting telescope ? Justify your answer giving two reasons.",
+    "options": []
+   },
+   "hi": {
+    "text": "(ख) अपवर्ती दूरदर्शक की तुलना में परावर्ती दूरदर्शक को प्राथमिकता क्यों दी जाती है ? दो कारण देते हुए अपने उत्तर की पुष्टि कीजिए ।",
+    "options": []
+   },
+   "answer": "Reason for preferring reflecting type telescope over refracting telescope: 1 mark\nJustification: 1 mark"
+  },
+  {
+   "question_number": "22",
+   "part": "B",
+   "chapter": "Wave Optics",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "easy",
+   "en": {
+    "text": "Two coherent monochromatic light beams of intensities I and 4I superpose each other. Find the ratio of maximum and minimum intensities in the resulting beam.",
+    "options": []
+   },
+   "hi": {
+    "text": "I और 4I तीव्रताओं के दो एकवर्णी कलासंबद्ध प्रकाश पुंज एक-दूसरे पर अध्यारोपण करते हैं । परिणामी पुंज में अधिकतम और न्यूनतम तीव्रताओं का अनुपात ज्ञात कीजिए ।",
+    "options": []
+   },
+   "answer": "Finding the ratio of maximum and minimum intensities: 2 marks"
+  },
+  {
+   "question_number": "23",
+   "part": "B",
+   "chapter": "Atoms",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "easy",
+   "en": {
+    "text": "The ground state energy of hydrogen atom is -13.6 eV. What is the potential energy and kinetic energy of an electron in the third excited state ?",
+    "options": []
+   },
+   "hi": {
+    "text": "हाइड्रोजन परमाणु की निम्नतम ऊर्जा अवस्था -13.6 eV है । तृतीय उत्तेजित अवस्था में इलेक्ट्रॉन की स्थितिज ऊर्जा और गतिज ऊर्जा क्या हैं ?",
+    "options": []
+   },
+   "answer": "Calculation of potential energy of electron: 1 mark\nCalculation of kinetic energy of electron: 1 mark"
+  },
+  {
+   "question_number": "24(a)",
+   "part": "B",
+   "chapter": "Semiconductor Electronics Materials, Devices and Simple Circuits",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "easy",
+   "en": {
+    "text": "(a) Differentiate between intrinsic and extrinsic semiconductors.",
+    "options": []
+   },
+   "hi": {
+    "text": "(क) नैज और अपद्रव्यी अर्धचालकों के बीच विभेडन कीजिए ।",
+    "options": []
+   },
+   "answer": "Difference between intrinsic and extrinsic semiconductor: 2 marks"
+  },
+  {
+   "question_number": "24(b)",
+   "part": "B",
+   "chapter": "Semiconductor Electronics Materials, Devices and Simple Circuits",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "(b) Draw the circuit arrangement for studying the V - I characteristics of a p-n junction diode in forward bias and reverse bias. Show the plot of V - I characteristic of a silicon diode.",
+    "options": []
+   },
+   "hi": {
+    "text": "(ख) अग्रदिशिक बायस और पश्वदिशिक बायस में किसी p-n संधि डायोड के V - I अभिलाक्षणिकों का अध्ययन करने के लिए परिपथ व्यवस्था खींचिए । सिलिकॉन डायोड के V - I अभिलाक्षणिक का आरेख प्रदर्शित कीजिए ।",
+    "options": []
+   },
+   "answer": "Circuit diagram for forward and reverse biased p-n junction diode: 1 mark\nV-I characteristic (Forward and Reverse bias): 1 mark"
+  },
+  {
+   "question_number": "25",
+   "part": "B",
+   "chapter": "Semiconductor Electronics Materials, Devices and Simple Circuits",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "Briefly explain how the diffusion and drift currents contribute to the formation of potential barrier in a p-n junction diode.",
+    "options": []
+   },
+   "hi": {
+    "text": "संक्षेप में व्याख्या कीजिए कि किसी p-n संधि डायोड में विसरण और अपवाह धाराएँ किस प्रकार रोधिका विभव के निर्माण में योगदान करती हैं ।",
+    "options": []
+   },
+   "answer": "The diffusion current due to concentration gradient at the junction forms a space charge region consisting of immobile charge carriers. Due to this an electric field is generated at the junction giving rise to drift current in a direction opposite to diffusion current. The potential at which diffusion current becomes equal to drift current is called potential barrier."
+  },
+  {
+   "question_number": "27(a)",
+   "part": "C",
+   "chapter": "Alternating Current (AC)",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "hard",
+   "en": {
+    "text": "(a) How does the resistance differ from impedance ? With the help of a suitable phasor diagram, obtain an expression for impedance of a series LCR circuit, connected to a source v = v_m sin omega t.",
+    "options": []
+   },
+   "hi": {
+    "text": "(क) प्रतिरोध किस प्रकार प्रतिबाधा से भिन्न है ? उपयुक्त फेजर आरेख की सहायता से किसी श्रेणी LCR परिपथ, जो किसी स्रोत v = v_m sin omega t से संयोजित है, की प्रतिबाधा के लिए व्यंजक प्राप्त कीजिए ।",
+    "options": []
+   },
+   "answer": "Resistance is the opposition offered to both alternating current and direct current while impedance is the opposition offered to alternating current only.\nim = V_m / Z where Z = sqrt(R^2 + (X_c - X_L)^2) = impedance"
+  },
+  {
+   "question_number": "29",
+   "part": "C",
+   "chapter": "Dual Nature of Radiation and Matter",
+   "question_type": "long_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "How does Einstein's photoelectric equation explain the emission of electrons from a metal surface ? Explain briefly.\nPlot the variation of photocurrent with :\n(a) collector plate potential for different intensity of incident radiation,\nand\n(b) intensity of incident radiation.",
+    "options": []
+   },
+   "hi": {
+    "text": "आइंसटीन का प्रकाश-विद्युत समीकरण किसी धातु के पृष्ठ से इलेक्ट्रॉन उत्सर्जन की व्याख्या किस प्रकार करता है ? संक्षेप में व्याख्या कीजिए ।\n(क) आपतित विकिरणों की विभिन्न तीव्रताओं के लिए प्रकाश-विद्युत धारा का संग्राहक प्लेट विभव के साथ विचरण ग्राफ खींचकर दर्शाइए, तथा\n(ख) आपतित विकिरणों की तीव्रता के साथ प्रकाश-विद्युत धारा के विचरण को दर्शाने के लिए ग्राफ खींचिए ।",
+    "options": []
+   },
+   "answer": "An electron absorbs a quantum of energy 'hnu' of incident radiation. If the energy of absorbed quantum exceeds the minimum energy needed by the electron to escape from the metal surface (work function phi_o), the electron is emitted.\nK_max = hnu - phi_o\n(a) Variation of photocurrent with collector plate potential for different intensity\n(b) Variation of photocurrent with intensity of incident radiation"
+  },
+  {
+   "question_number": "30(a)",
+   "part": "C",
+   "chapter": "Atoms",
+   "question_type": "long_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "(a) Draw the energy level diagram for hydrogen atom. Mark the transitions corresponding to the series lying in the ultraviolet region, visible region and infrared region.",
+    "options": []
+   },
+   "hi": {
+    "text": "(क) हाइड्रोजन परमाणु के लिए ऊर्जा स्तर आरेख खींचिए । पराबैंगनी क्षेत्र, दृश्य क्षेत्र और अवरक्त क्षेत्र की श्रेणियों के तदनुरूप संक्रमणों को अंकित कीजिए ।",
+    "options": []
+   },
+   "answer": "(a) Energy level diagram for hydrogen atom showing transitions corresponding to ultraviolet region, visible region and infrared region."
+  },
+  {
+   "question_number": "30(b)",
+   "part": "C",
+   "chapter": "Atoms",
+   "question_type": "long_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "(b) Draw a diagram to show the variation of binding energy per nucleon with mass number for different nuclei and mention its two features. Why do lighter nuclei usually undergo nuclear fusion ?",
+    "options": []
+   },
+   "hi": {
+    "text": "(ख) विभिन्न नाभिकों के लिए द्रव्यमान संख्या के साथ बंधन ऊर्जा प्रति न्यूक्लियन के विचरण को दर्शाने के लिए आरेख खींचिए और इसकी दो विशेषताओं को उल्लेख कीजिए । हल्के नाभिकों में प्रायः नाभिकीय संलयन क्यों होता है ?",
+    "options": []
+   },
+   "answer": "(b) Diagram showing variation of binding energy per nucleon with mass number\nTwo features of the diagram\nReason for nuclear fusion: Two lighter nuclei fuse together to form heavier nuclei as the binding energy per nucleon of fused heavier nuclei is more than the binding energy per nucleon of the lighter nuclei."
+  },
+  {
+   "question_number": "32(a)",
+   "part": "D",
+   "chapter": "Moving Charges and Magnetism",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "hard",
+   "en": {
+    "text": "(i) State Biot-Savart's law for the magnetic field due to a current carrying element. Use this law to obtain an expression for the magnetic field at the centre of a circular loop of radius 'a' and carrying a current 'I'. Draw the magnetic field lines for a current loop indicating the direction of magnetic field.\n(ii) An electron is revolving around the nucleus in a circular orbit with a speed of 10^7 m s^–1. If the radius of the orbit is 10^–10 m, find the current constituted by the revolving electron in the orbit.",
+    "options": []
+   },
+   "hi": {
+    "text": "(i) किसी धारावाही अवयव के कारण चुंबकीय क्षेत्र के लिए बायो-सावर्ट नियम लिखिए । इस नियम का उपयोग करके त्रिज्या 'a' के किसी वृत्ताकार पाश, जिससे धारा 'I' प्रवाहित हो रही है, के केन्द्र पर चुंबकीय क्षेत्र के लिए कोई व्यंजक प्राप्त कीजिए । किसी धारा पाश के लिए चुंबकीय क्षेत्र की दिशा को इंगित करते हुए चुंबकीय क्षेत्र रेखाएँ खींचिए ।\n(ii) कोई इलेक्ट्रॉन किसी नाभिक की वृत्ताकार कक्षा में 10^7 m s^–1 की चाल से परिक्रमा कर रहा है । यदि कक्षा की त्रिज्या 10^–10 m है, तो कक्षा में परिक्रमा करने वाले इलेक्ट्रॉन द्वारा उत्पन्न धारा ज्ञात कीजिए ।",
+    "options": []
+   },
+   "answer": "(i) Statement of Biot-Savart's law\nExpression for magnetic field at the centre of circular loop: B = (mu_o * I) / (2a)\nDiagram of magnetic field lines for a circular current loop\n(ii) i = 2.55 mA"
+  },
+  {
+   "question_number": "32(b)",
+   "part": "D",
+   "chapter": "Moving Charges and Magnetism",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "hard",
+   "en": {
+    "text": "(i) Derive an expression for the force acting on a current carrying straight conductor kept in a magnetic field. State the rule which is used to find the direction of this force. Give the condition under which this force is (1) maximum, and (2) minimum.\n(ii) Two long parallel straight wires A and B are 2.5 cm apart in air. They carry 5.0 A and 2.5 A currents respectively in opposite directions. Calculate the magnitude of the force exerted by wire A on a 10 cm length of wire B.",
+    "options": []
+   },
+   "hi": {
+    "text": "(i) चुंबकीय क्षेत्र में स्थित किसी धारावाही सीधे चालक पर कार्यरत बल के लिए व्यंजक व्युत्पन्न कीजिए । उस नियम का उल्लेख कीजिए जो इस बल की दिशा को निर्धारित करने के लिए उपयोग किया जाता है । वह शर्त दीजिए जिसके अंतर्गत यह बल (1) अधिकतम, और (2) न्यूनतम होता है ।\n(ii) दो लम्बे सीधे समान्तर तार A और B वायु में एक-दूसरे से 2.5 cm दूरी पर हैं । इन तारों से विपरीत दिशाओं में क्रमशः 5.0 A और 2.5 A धाराएँ प्रवाहित हो रही हैं । तार B की 10 cm लम्बाई पर तार A द्वारा आरोपित बल का परिमाण परिकलित कीजिए ।",
+    "options": []
+   },
+   "answer": "(i) Derivation of force on a current-carrying conductor: F = I (l x B)\nStatement of Fleming's Left Hand Rule (or Right Hand Thumb Rule)\nCondition for maximum force: theta = 90°\nCondition for minimum force: theta = 0° or 180°\n(ii) F = 10^-5 N"
+  },
+  {
+   "question_number": "33(a)",
+   "part": "D",
+   "chapter": "Wave Optics",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "(i) (1) Write two points of difference between an interference pattern and a diffraction pattern.\n(2) Name any two factors on which the fringe width in a Young's double-slit experiment depends.\n(ii) In Young's double-slit experiment, the two slits are separated by a distance equal to 100 times the wavelength of light that passes through the slits. Calculate:\n(1) the angular separation in radians between the central maximum and the adjacent maximum.\n(2) the distance between these two maxima on a screen 50 cm from the slits.",
+    "options": []
+   },
+   "hi": {
+    "text": "(क) (i) (1) व्यतिकरण पैटर्न और विवर्तन पैटर्न के बीच दो अन्तर लिखिए ।\n(2) योंग के द्विझिरी प्रयोग में किन्हीं दो कारकों के नाम लिखिए जिन पर फ्रिंज चौड़ाई निर्भर करती है ।\n(ii) योंग के किसी द्विझिरी प्रयोग में दो झिरियों के बीच पृथकन झिरियों से गुज़रने वाले प्रकाश की तरंगदैर्ध्य का 100 गुना है ।\n(1) केन्द्रीय उच्चिष्ट और निकटवर्ती उच्चिष्ट के बीच कोणीय पृथकन का रेडियनों में परिकलन कीजिए ।\n(2) झिरियों से 50 cm दूरी पर स्थित पर्दे पर इन दोनों उच्चिष्ठों के मध्य दूरी परिकलित कीजिए ।",
+    "options": []
+   },
+   "answer": "(i) (1) Interference pattern has equally spaced bright and dark bands while diffraction pattern has a central bright maximum twice as wide. (2) Wavelength, distance of screen from slits, separation between slits (any two). (ii) (1) Angular separation = 1/100 radian. (2) Distance between two maxima = 5 mm."
+  }
+ ],
+ "marking_scheme": "MS_55_1_1-2-3_Physics.pdf",
+ "key_disagreements": [
+  [
+   11,
+   "D",
+   "A"
+  ]
+ ],
+ "total_marks": 70,
+ "omitted": [
+  {
+   "number": "26",
+   "marks": 3,
+   "why": "figure"
+  },
+  {
+   "number": "31",
+   "marks": 5,
+   "why": "figure"
+  },
+  {
+   "number": "28",
+   "marks": 3,
+   "why": "not in the model's reply"
+  },
+  {
+   "number": "34",
+   "marks": 4,
+   "why": "case study (not read)"
+  },
+  {
+   "number": "35",
+   "marks": 4,
+   "why": "case study (not read)"
+  }
+ ]
+}

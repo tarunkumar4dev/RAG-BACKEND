@@ -380,10 +380,9 @@ def test_job_usage_carries_an_estimated_cost(db, storage):
     _, job = make_attempt(db, storage, [(SHEET, "pdf", "application/pdf")])
     worker(db, storage).run()
     u = db.job(job)["usage"]
-    # Two calls are attempted on a copy: the grade, then the blind second examiner over the riskiest answers.
-    # The replay has no VERIFY recording, so the examiner gets no reply: attempted (gemini_calls) but not
-    # billed (billed_calls), and the grade is saved regardless. The next test is the case where it replies.
-    assert (u["gemini_calls"], u["billed_calls"]) == (2, 1) and "est_cost_inr" in u
+    # This fixture needs a rotation check. GRADE and ORIENT return billed replies.
+    # The blind second examiner has no VERIFY recording, so its attempt is unbilled.
+    assert (u["gemini_calls"], u["billed_calls"]) == (3, 2) and "est_cost_inr" in u
     assert "verify_ai" in u["stages"]
     ru = db.one("select usage from check_jobs where idempotency_key like 'rubric:%%'")
     assert ru["gemini_calls"] == 1 and "est_cost_inr" in ru            # the rubric call, on its own job
@@ -758,7 +757,8 @@ def test_the_second_examiners_reply_is_billed_to_the_copy_it_checked(db, storage
     worker(db, storage).run()
     u = db.job(job)["usage"]
 
-    assert (u["gemini_calls"], u["billed_calls"]) == (2, 2)
+    # This replay includes GRADE and VERIFY but no ORIENT reply. Only the two replies are billed.
+    assert (u["gemini_calls"], u["billed_calls"]) == (3, 2)
     grade = json.loads((tmp_path / "GRADE.json").read_text(encoding="utf-8")).get("_usage", {})
     assert u["input_tokens"] == grade.get("input", 0) + 1000           # both calls' tokens are on the job
     assert u["output_tokens"] == grade.get("output", 0) + 200

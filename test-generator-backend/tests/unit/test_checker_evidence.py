@@ -746,3 +746,16 @@ def test_first_attempt_follows_written_page_order_after_rearranging_scans():
         and first["needs_review"]
         and not first.get("review_required")
     )
+
+
+def test_missing_maximum_is_held_even_when_the_fallback_balances():
+    rubric = svc._validate_rubric({
+        "stated_max_marks": 1,
+        "questions": [{"q_no": "1", "marks": None, "points": [{"id": "1.1", "marks": 1}]}],
+    })
+    result = svc._score({"answers": [{
+        "q_no": "1", "student_answer": "x",
+        "points": [{"id": "1.1", "verdict": "full", "evidence": "x"}],
+    }]}, rubric)
+    assert result["graded_questions"][0]["review_required"]
+    assert "assessment_conflict" in portal_result.copy_integrity(result)[0]

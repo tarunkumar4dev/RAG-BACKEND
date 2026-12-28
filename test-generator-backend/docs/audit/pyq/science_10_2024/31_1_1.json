@@ -1,0 +1,933 @@
+{
+ "exam": "CBSE",
+ "year": 2024,
+ "subject": "Science",
+ "class_grade": "10",
+ "paper": "31/1/1",
+ "source_pdf": "31_1_1_Science.pdf",
+ "questions": [
+  {
+   "question_number": "1",
+   "part": "A",
+   "chapter": "Chemical Reactions and Equations",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "When 2 mL of sodium hydroxide solution is added to few pieces of granulated zinc in a test tube and then warmed, the reaction that occurs can be written in the form of a balanced chemical equation as :",
+    "options": [
+     "NaOH + Zn → Na2ZnO2 + H2O",
+     "2NaOH + Zn → Na2ZnO2 + H2",
+     "2NaOH + Zn → Na2ZnO2 + H2",
+     "2NaOH + Zn → Na2ZnO2 + H2O"
+    ]
+   },
+   "hi": {
+    "text": "जब किसी परखनली में दानेदार जिंक के कुछ टुकड़ों में 2 mL सोडियम हाइड्रोक्साइड विलयन मिलाकर उसे गर्म किया जाता है, तो होने वाली रासायनिक अभिक्रिया को संतुलित रासायनिक समीकरण के रूप में इस प्रकार लिखा जा सकता है :",
+    "options": [
+     "NaOH + Zn → Na2ZnO2 + H2O",
+     "2NaOH + Zn → Na2ZnO2 + H2",
+     "2NaOH + Zn → Na2ZnO2 + H2",
+     "2NaOH + Zn → Na2ZnO2 + H2O"
+    ]
+   },
+   "answer": "B: 2NaOH + Zn → Na2ZnO2 + H2"
+  },
+  {
+   "question_number": "2",
+   "part": "A",
+   "chapter": "Chemical Reactions and Equations",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Select from the following a decomposition reaction in which source of energy for decomposition is light :",
+    "options": [
+     "2FeSO4 → Fe2O3 + SO2 + SO3",
+     "2H2O → 2H2 + O2",
+     "2AgBr → 2Ag + Br2",
+     "CaCO3 → CaO + CO2"
+    ]
+   },
+   "hi": {
+    "text": "निम्नलिखित में से एक वियोजन (अपघटन) अभिक्रिया चुनिए जिसमें वियोजन के लिए ऊर्जा का स्रोत प्रकाश हो :",
+    "options": [
+     "2FeSO4 → Fe2O3 + SO2 + SO3",
+     "2H2O → 2H2 + O2",
+     "2AgBr → 2Ag + Br2",
+     "CaCO3 → CaO + CO2"
+    ]
+   },
+   "answer": "C: 2AgBr → 2Ag + Br2"
+  },
+  {
+   "question_number": "3",
+   "part": "A",
+   "chapter": "Metals and Non-metals",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "A metal and a non-metal that exists in liquid state at the room temperature are respectively :",
+    "options": [
+     "Bromine and Mercury",
+     "Mercury and Iodine",
+     "Mercury and Bromine",
+     "Iodine and Mercury"
+    ]
+   },
+   "hi": {
+    "text": "कक्ष ताप पर द्रव अवस्था में पाई जाने वाली एक धातु और एक अधातु क्रमशः हैं :",
+    "options": [
+     "ब्रोमीन और मरकरी",
+     "मरकरी और आयोडीन",
+     "मरकरी और ब्रोमीन",
+     "आयोडीन और मरकरी"
+    ]
+   },
+   "answer": "C: Mercury and Bromine"
+  },
+  {
+   "question_number": "4",
+   "part": "A",
+   "chapter": "Carbon and its Compounds",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Carbon compounds : (i) are good conductors of electricity. (ii) are bad conductors of electricity. (iii) have strong forces of attraction between their molecules. (iv) have weak forces of attraction between their molecules. The correct statements are :",
+    "options": [
+     "(i) and (ii)",
+     "(ii) and (iii)",
+     "(ii) and (iv)",
+     "(i) and (iii)"
+    ]
+   },
+   "hi": {
+    "text": "कार्बन के यौगिक/यौगिकों : (i) विद्युत के सुचालक होते हैं। (ii) विद्युत के कुचालक होते हैं। (iii) के अणुओं के बीच प्रबल आकर्षण बल होता है। (iv) के अणुओं के बीच दुर्बल आकर्षण बल होता है। इनमें सही कथन हैं :",
+    "options": [
+     "(i) और (ii)",
+     "(ii) और (iii)",
+     "(ii) और (iv)",
+     "(i) और (iii)"
+    ]
+   },
+   "answer": "C: (ii) and (iv)"
+  },
+  {
+   "question_number": "5",
+   "part": "A",
+   "chapter": "Acids, Bases and Salts",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Consider the following compounds : FeSO4 ; CuSO4 ; CaSO4 ; Na2CO3. The compound having maximum number of water of crystallisation in its crystalline form in one molecule is :",
+    "options": [
+     "FeSO4",
+     "CuSO4",
+     "CaSO4",
+     "Na2CO3"
+    ]
+   },
+   "hi": {
+    "text": "नीचे दिए गए यौगिकों पर विचार कीजिए : FeSO4 ; CuSO4 ; CaSO4 ; Na2CO3. इनमें से किस यौगिक के क्रिस्टलीय रूप में एक अणु में क्रिस्टलन जल के अणुओं की संख्या अधिकतम है ?",
+    "options": [
+     "FeSO4",
+     "CuSO4",
+     "CaSO4",
+     "Na2CO3"
+    ]
+   },
+   "answer": "D: Na2CO3"
+  },
+  {
+   "question_number": "6",
+   "part": "A",
+   "chapter": "Metals and Non-metals",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Oxides of aluminium and zinc are :",
+    "options": [
+     "acidic",
+     "basic",
+     "amphoteric",
+     "neutral"
+    ]
+   },
+   "hi": {
+    "text": "ऐल्युमिनियम और जिंक के ऑक्साइड होते हैं :",
+    "options": [
+     "अम्लीय",
+     "क्षारीय",
+     "उभयधर्मी",
+     "उदासीन"
+    ]
+   },
+   "answer": "C: amphoteric"
+  },
+  {
+   "question_number": "7",
+   "part": "A",
+   "chapter": "Chemical Reactions and Equations",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "MnO2 + 4HCl → MnCl2 + 2H2O + Cl2. The reaction given above is a redox reaction because in this case :",
+    "options": [
+     "MnO2 is oxidised and HCl is reduced.",
+     "HCl is oxidised.",
+     "MnO2 is reduced.",
+     "MnO2 is reduced and HCl is oxidised."
+    ]
+   },
+   "hi": {
+    "text": "MnO2 + 4HCl → MnCl2 + 2H2O + Cl2. उपरोक्त अभिक्रिया रेडॉक्स अभिक्रिया है क्योंकि इसमें :",
+    "options": [
+     "MnO2 उपचयित और HCl अपचयित हो रहा है।",
+     "HCl उपचयित हो रहा है।",
+     "MnO2 अपचयित हो रहा है।",
+     "MnO2 अपचयित हो रहा है और HCl उपचयित हो रहा है।"
+    ]
+   },
+   "answer": "D: MnO2 is reduced and HCl is oxidised."
+  },
+  {
+   "question_number": "8",
+   "part": "A",
+   "chapter": "Heredity",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Consider the following statements : (i) The sex of a child is determined by what it inherits from the mother. (ii) The sex of a child is determined by what it inherits from the father. (iii) The probability of having a male child is more than that of a female child. (iv) The sex of a child is determined at the time of fertilisation when male and female gametes fuse to form a zygote. The correct statements are :",
+    "options": [
+     "(i) and (iii)",
+     "(ii) and (iv)",
+     "(iii) and (iv)",
+     "(i), (iii) and (iv)"
+    ]
+   },
+   "hi": {
+    "text": "नीचे दिए गए कथनों पर विचार कीजिए : (i) किसी शिशु का लिंग इससे निर्धारित होता है कि उसे माता से क्या वंशीगत हुआ है। (ii) किसी शिशु का लिंग इससे निर्धारित होता है कि उसे पिता से क्या वंशीगत हुआ है। (iii) नर शिशु होने की प्रायिकता मादा शिशु होने की प्रायिकता से अधिक होती है। (iv) किसी शिशु का लिंग निर्धारण निषेचन के समय तब होता है जब नर युग्मक और मादा युग्मक के संलयन द्वारा युग्मनज बनता है। इनमें सही कथन हैं :",
+    "options": [
+     "(i) और (iii)",
+     "(ii) और (iv)",
+     "(iii) और (iv)",
+     "(i), (iii) और (iv)"
+    ]
+   },
+   "answer": "B: (ii) and (iv)"
+  },
+  {
+   "question_number": "9",
+   "part": "A",
+   "chapter": "Heredity",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Chromosomes : (i) carry hereditary information from parents to the next generation. (ii) are thread like structures located inside the nucleus of an animal cell. (iii) always exist in pairs in human reproductive cells. (iv) are involved in the process of cell division. The correct statements are :",
+    "options": [
+     "(i) and (ii)",
+     "(iii) and (iv)",
+     "(i), (ii) and (iv)",
+     "(i) and (iv)"
+    ]
+   },
+   "hi": {
+    "text": "गुणसूत्र : (i) आनुवंशिक सूचना को जनकों से अगली संतति तक ले जाते हैं। (ii) किसी जन्तु कोशिका के केन्द्रक के भीतर धागेनुमा संरचना होती है। (iii) मानव जनन तंत्र में सदैव युग्मों में विद्यमान होते हैं। (iv) कोशिका विभाजन में सम्मिलित होते हैं। इनमें सही कथन हैं :",
+    "options": [
+     "(i) और (ii)",
+     "(iii) और (iv)",
+     "(i), (ii) और (iv)",
+     "(i) और (iv)"
+    ]
+   },
+   "answer": "D: (i) and (iv)"
+  },
+  {
+   "question_number": "10",
+   "part": "A",
+   "chapter": "Control and Coordination",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "In a nerve cell, the site where the electrical impulse is converted into a chemical signal is known as :",
+    "options": [
+     "Axon",
+     "Dendrites",
+     "Neuromuscular junction",
+     "Cell body"
+    ]
+   },
+   "hi": {
+    "text": "किसी तंत्रिका का वह स्थल जहाँ विद्युत आवेश रासायनिक सिगनल में परिवर्तित होता है उसे कहते हैं :",
+    "options": [
+     "तंत्रिकाक्ष",
+     "द्रुमिका",
+     "तंत्रिकापेशीय संधि",
+     "कोशिका-काय"
+    ]
+   },
+   "answer": "C: Neuromuscular junction"
+  },
+  {
+   "question_number": "11",
+   "part": "A",
+   "chapter": "Life Processes",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "A stomata closes when :\n(i) it needs carbon dioxide for photosynthesis.\n(ii) it does not need carbon dioxide for photosynthesis.\n(iii) water flows out of the guard cells.\n(iv) water flows into the guard cells.\nThe correct reason(s) in this process is/are :",
+    "options": [
+     "(i) only",
+     "(i) and (iii)",
+     "(ii) and (iii)",
+     "(ii) and (iv)"
+    ]
+   },
+   "hi": {
+    "text": "रंध्र तब बंद होता है जब :\n(i) प्रकाश संश्लेषण के लिए कार्बनडाइऑक्साइड की आवश्यकता होती है।\n(ii) प्रकाश संश्लेषण के लिए कार्बनडाइऑक्साइड की आवश्यकता नहीं होती है।\n(iii) द्वार कोशिकाओं से पानी बाहर चला जाता है।\n(iv) द्वार कोशिकाओं में पानी भीतर चला जाता है।\nइस प्रक्रिया में सही कारण है/हैं :",
+    "options": [
+     "केवल (i)",
+     "(i) और (iii)",
+     "(ii) और (iii)",
+     "(ii) और (iv)"
+    ]
+   },
+   "answer": "C: (ii) and (iii)"
+  },
+  {
+   "question_number": "12",
+   "part": "A",
+   "chapter": "Light Reflection and Refraction",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "At what distance from a convex lens should an object be placed to get an image of the same size as that of the object on a screen ?",
+    "options": [
+     "Beyond twice the focal length of the lens.",
+     "At the principal focus of the lens.",
+     "At twice the focal length of the lens.",
+     "Between the optical centre of the lens and its principal focus."
+    ]
+   },
+   "hi": {
+    "text": "किसी बिम्ब को किसी उत्तल लेंस के सामने कितनी दूरी पर रखा जाना चाहिए ताकि पर्दे पर बिम्ब के समान साइज का प्रतिविम्ब प्राप्त हो ?",
+    "options": [
+     "लेंस की फोकस दूरी की दुगुनी दूरी से अधिक दूरी पर।",
+     "लेंस के मुख्य फोकस पर।",
+     "लेंस की फोकस दूरी की दुगुनी दूरी पर।",
+     "लेंस के प्रकाशीय केन्द्र और मुख्य फोकस के बीच।"
+    ]
+   },
+   "answer": "C: At twice the focal length of the lens."
+  },
+  {
+   "question_number": "13",
+   "part": "A",
+   "chapter": "The Human Eye and Colorful World",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "The lens system of human eye forms an image on a light sensitive screen, which is called as :",
+    "options": [
+     "Cornea",
+     "Ciliary muscles",
+     "Optic nerves",
+     "Retina"
+    ]
+   },
+   "hi": {
+    "text": "मानव नेत्र का लेंस-निकाय किसी प्रकाश सुग्राही पर्दे पर प्रतिबिम्ब बनाता है जिसे कहते हैं :",
+    "options": [
+     "कॉर्निया (स्वच्छ मंडल)",
+     "पक्षमाभी पेशियाँ",
+     "दृक् तंत्रिका",
+     "दृष्टि पटल (रेटिना)"
+    ]
+   },
+   "answer": "D: Retina"
+  },
+  {
+   "question_number": "15",
+   "part": "A",
+   "chapter": "Our Environment",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Identify the food chain in which the organisms of the second trophic level are missing :",
+    "options": [
+     "Grass, goat, lion",
+     "Zooplankton, Phytoplankton, small fish, large fish",
+     "Tiger, grass, snake, frog",
+     "Grasshopper, grass, snake, frog, eagle"
+    ]
+   },
+   "hi": {
+    "text": "निम्नलिखित में से वह आहार श्रृंखला पहचानिए जिसका द्वितीय पोषी स्तर का जीव विलुप्त है :",
+    "options": [
+     "घास, बकरी, शेर",
+     "प्राणिप्लवक, पादपप्लवक, छोटी मछली, बड़ी मछली",
+     "बाघ, घास, सांप, मेंढक",
+     "टिड्डा, घास, सांप, मेंढक, गरुड़ (उकाब)"
+    ]
+   },
+   "answer": "C: Tiger, grass, snake, frog"
+  },
+  {
+   "question_number": "16",
+   "part": "A",
+   "chapter": "How do Organisms Reproduce",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "In which of the following organisms, multiple fission is a means of asexual reproduction ?",
+    "options": [
+     "Yeast",
+     "Leishmania",
+     "Paramoecium",
+     "Plasmodium"
+    ]
+   },
+   "hi": {
+    "text": "नीचे दिए गए किस जीव की अलैंगिक जनन की विधि बहुखंडन है ?",
+    "options": [
+     "यीस्ट",
+     "लेश्मानिया",
+     "पैरामीशियम",
+     "प्लेज्मोडियम"
+    ]
+   },
+   "answer": "D: Plasmodium"
+  },
+  {
+   "question_number": "17",
+   "part": "A",
+   "chapter": "Metals and Non-metals",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "For Q. Nos. 17 to 20, two statements are given - One labelled as Assertion (A) and the other labelled as Reason (R). Select the correct answer to these questions from the codes (a), (b), (c) and (d) as given below :\nAssertion (A) : Hydrogen gas is not evolved when zinc reacts with nitric acid.\nReason (R) : Nitric acid oxidises the hydrogen gas produced to water and itself gets reduced.",
+    "options": [
+     "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
+     "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A).",
+     "Assertion (A) is true, but Reason (R) is false.",
+     "Assertion (A) is false, but Reason (R) is true."
+    ]
+   },
+   "hi": {
+    "text": "प्रश्न संख्या 17 से 20 में दो कथन- एक अभिकथन (A) और दूसरा कारण (R) दिया गया है। इन प्रश्नों के उत्तर नीचे दिए गए कोड (a), (b), (c) और (d) में से चुनकर दीजिए :\nअभिकथन (A) : जब जिंक नाइट्रिक अम्ल से अभिक्रिया करता है तो हाइड्रोजन गैस नहीं निकलती है।\nकारण (R) : नाइट्रिक अम्ल अभिक्रिया में उत्पन्न हाइड्रोजन गैस को उपचयित करके पानी बनाता है और स्वयं अपचयित हो जाता है।",
+    "options": [
+     "अभिकथन (A) और कारण (R) दोनों सही हैं और कारण (R), अभिकथन (A) की सही व्याख्या करता है।",
+     "अभिकथन (A) और कारण (R) दोनों सही हैं, किंतु कारण (R), अभिकथन (A) की सही व्याख्या नहीं करता है।",
+     "अभिकथन (A) सही है, परन्तु कारण (R) गलत है।",
+     "अभिकथन (A) गलत है, किंतु कारण (R) सही है।"
+    ]
+   },
+   "answer": "A: Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A)."
+  },
+  {
+   "question_number": "18",
+   "part": "A",
+   "chapter": "Our Environment",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Assertion (A) : Accumulation of harmful chemicals is maximum in the organisms at the highest trophic level of a food chain.\nReason (R) : Harmful chemicals are sprayed on the crops to protect them from diseases and pests.",
+    "options": [
+     "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
+     "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A).",
+     "Assertion (A) is true, but Reason (R) is false.",
+     "Assertion (A) is false, but Reason (R) is true."
+    ]
+   },
+   "hi": {
+    "text": "अभिकथन (A) : किसी आहार श्रृंखला के उच्चतम पोषी स्तर के जीवों में हानिकारक रासायनिकों का संग्रहण अधिकतम होता है।\nकारण (R) : फसलों को रोगों और पीड़कों से बचाने के लिए उन पर हानिकारक रासायनिकों का छिड़काव किया जाता है।",
+    "options": [
+     "अभिकथन (A) और कारण (R) दोनों सही हैं और कारण (R), अभिकथन (A) की सही व्याख्या करता है।",
+     "अभिकथन (A) और कारण (R) दोनों सही हैं, किंतु कारण (R), अभिकथन (A) की सही व्याख्या नहीं करता है।",
+     "अभिकथन (A) सही है, परन्तु कारण (R) गलत है।",
+     "अभिकथन (A) गलत है, किंतु कारण (R) सही है।"
+    ]
+   },
+   "answer": "B: Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A)."
+  },
+  {
+   "question_number": "19",
+   "part": "A",
+   "chapter": "Life Processes",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Assertion (A) : The rate of breathing in aquatic organisms is much faster than in terrestrial organisms.\nReason (R) : The amount of oxygen dissolved in water is very high as compared to the amount of oxygen in air.",
+    "options": [
+     "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
+     "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A).",
+     "Assertion (A) is true, but Reason (R) is false.",
+     "Assertion (A) is false, but Reason (R) is true."
+    ]
+   },
+   "hi": {
+    "text": "अभिकथन (A) : स्थलीय जीवों की तुलना में जलीय जीवों की श्वसन-दर अधिक तीव्र होती है।\nकारण (R) : वायु में ऑक्सीजन की मात्रा की तुलना में पानी में घुली ऑक्सीजन की मात्रा बहुत अधिक होती है।",
+    "options": [
+     "अभिकथन (A) और कारण (R) दोनों सही हैं और कारण (R), अभिकथन (A) की सही व्याख्या करता है।",
+     "अभिकथन (A) और कारण (R) दोनों सही हैं, किंतु कारण (R), अभिकथन (A) की सही व्याख्या नहीं करता है।",
+     "अभिकथन (A) सही है, परन्तु कारण (R) गलत है।",
+     "अभिकथन (A) गलत है, किंतु कारण (R) सही है।"
+    ]
+   },
+   "answer": "C: Assertion (A) is true, but Reason (R) is false."
+  },
+  {
+   "question_number": "20",
+   "part": "A",
+   "chapter": "The Human Eye and Colorful World",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Assertion (A) : The rainbow is a natural spectrum of sunlight in the sky.\nReason (R) : Rainbow is formed in the sky when the sun is overhead and water droplets are also present in air.",
+    "options": [
+     "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
+     "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A).",
+     "Assertion (A) is true, but Reason (R) is false.",
+     "Assertion (A) is false, but Reason (R) is true."
+    ]
+   },
+   "hi": {
+    "text": "अभिकथन (A) : इन्द्रधनुष आकाश में सूर्य के प्रकाश का प्राकृतिक स्पेक्ट्रम होता है।\nकारण (R) : इन्द्रधनुष तभी बनता है जब आकाश में सूर्य सिर के ऊपर होता है तथा वायु में जल की सूक्ष्म बूंदें उपस्थित होती हैं।",
+    "options": [
+     "अभिकथन (A) और कारण (R) दोनों सही हैं और कारण (R), अभिकथन (A) की सही व्याख्या करता है।",
+     "अभिकथन (A) और कारण (R) दोनों सही हैं, किंतु कारण (R), अभिकथन (A) की सही व्याख्या नहीं करता है।",
+     "अभिकथन (A) सही है, परन्तु कारण (R) गलत है।",
+     "अभिकथन (A) गलत है, किंतु कारण (R) सही है।"
+    ]
+   },
+   "answer": "C: Assertion (A) is true, but Reason (R) is false."
+  },
+  {
+   "question_number": "21",
+   "part": "B",
+   "chapter": "Chemical Reactions and Equations",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "easy",
+   "en": {
+    "text": "Name the type of chemical reaction in which calcium oxide reacts with water. Justify your answer by giving balanced chemical equation for the chemical reaction.",
+    "options": []
+   },
+   "hi": {
+    "text": "उस रासायनिक अभिक्रिया के प्रकार का नाम लिखिए जिसमें कैल्सियम ऑक्साइड पानी से अभिक्रिया करता है। अपने उत्तर की पुष्टि के लिए रासायनिक अभिक्रिया का संतुलित रासायनिक समीकरण दीजिए।",
+    "options": []
+   },
+   "answer": "Combination reaction – Single product is formed (or any other). CaO(s) + H2O(l) → Ca(OH)2(aq) + Heat"
+  },
+  {
+   "question_number": "22",
+   "part": "B",
+   "chapter": "Life Processes",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "State one role of each of the following in human digestive system : (i) Hydrochloric acid (ii) Villi (iii) Anal Sphincter (iv) Lipase",
+    "options": []
+   },
+   "hi": {
+    "text": "मानव पाचन तंत्र में निम्नलिखित में प्रत्येक की एक भूमिका का उल्लेख कीजिए : (i) हाइड्रोक्लोरिक अम्ल (ii) दीर्घरोम (iii) गुदा अवरोधिनী (iv) लाइपेस",
+    "options": []
+   },
+   "answer": "Hydrochloric acid: Creates an acidic medium for facilitating the action of enzyme / kills microorganisms. Villi: Increases the surface area for absorption of digested food. Anal Sphincter: Exit of waste material from anus is regulated. Lipase: Breakdown / digestion of emulsified fats or lipids"
+  },
+  {
+   "question_number": "23(a)",
+   "part": "B",
+   "chapter": "Control and Coordination",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "How is the movement of leaves of a sensitive plant different from the downward movement of the roots ?",
+    "options": []
+   },
+   "hi": {
+    "text": "किसी सुग्राही (छुई मुई) पादप की पत्त्तियों की गति जड़ों के नीचे की ओर की गति से किस प्रकार भिन्न होती है ?",
+    "options": []
+   },
+   "answer": "Movement of leaves of sensitive plant: Stimulus is touch, no growth is involved in the movement, non-directional. Downward movement of roots: Stimulus is gravity, growth is involved in the movement, directional."
+  },
+  {
+   "question_number": "23(b)",
+   "part": "B",
+   "chapter": "Control and Coordination",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "There is a hormone which regulates carbohydrate, protein and fat metabolism in our body. Name the hormone and the gland which secretes it. Why is it important for us to have iodised salt in our diet ?",
+    "options": []
+   },
+   "hi": {
+    "text": "हमारे शरीर में एक हॉरमोन होता है जो कार्बोहाइड्रेट, प्रोटीन और वसा के उपापचय को नियंत्रित करता है। इस हॉरमोन और इसे स्रावित करने वाली ग्रंथि के नाम लिखिए। हमारे भोजन में आयोडीन युक्त नमक का होना महत्त्वपूर्ण क्यों है ?",
+    "options": []
+   },
+   "answer": "Thyroxine. Thyroid gland. Iodine is necessary for thyroid gland to make thyroxine hormone. Deficiency of iodine in our diet causes goitre."
+  },
+  {
+   "question_number": "24",
+   "part": "B",
+   "chapter": "Light Reflection and Refraction",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "An object is placed at a distance of 10 cm from a convex mirror of focal length 15 cm. Find the position of the image formed by the mirror.",
+    "options": []
+   },
+   "hi": {
+    "text": "कोई बिम्ब किसी 15 cm फोकस दूरी के उत्तल दर्पण से 10 cm दूरी पर स्थित है। दर्पण द्वारा बने बिम्ब के प्रतिबिम्ब की स्थिति ज्ञात कीजिए।",
+    "options": []
+   },
+   "answer": "u = - 10 cm, f = + 15 cm. 1/f = 1/v + 1/u. 1/15 = 1/v + 1/(-10). v = + 6 cm. Image is formed behind the mirror."
+  },
+  {
+   "question_number": "25(a)",
+   "part": "B",
+   "chapter": "Electricity",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "hard",
+   "en": {
+    "text": "Show how you would connect three resistors each of resistance 6 Ω, so that the combination has a resistance of 9 Ω. Also justify your answer.",
+    "options": []
+   },
+   "hi": {
+    "text": "यह दर्शाइए कि आप तीन प्रतिरोधकों को जिनमें प्रत्येक का प्रतिरोध 6 Ω है, किस प्रकार संयोजित करेंगे ताकि संयोजन का प्रतिरोध 9 Ω हो। अपने उत्तर की पुष्टि भी कीजिए।",
+    "options": []
+   },
+   "answer": "When two 6 Ω resistances are connected in parallel and the third resistance of 6 Ω is connected in series combination to this, then equivalent resistance will be 9 Ω. 1/RP = 1/6 + 1/6. RP = 3 Ω. Rs = 6 + 3 = 9 Ω"
+  },
+  {
+   "question_number": "26",
+   "part": "B",
+   "chapter": "Magnetic Effects of Electric Current",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "easy",
+   "en": {
+    "text": "(i) Two magnetic field lines do not intersect each other. Why ? (ii) How is a uniform magnetic field in a given region represented ? Draw a diagram in support of your answer.",
+    "options": []
+   },
+   "hi": {
+    "text": "(i) दो चुम्बकीय क्षेत्र रेखाएं एक दूसरे का प्रतिच्छेदन क्यों नहीं करती हैं ? (ii) किसी दिए गए प्रदेश में एकसमान चुम्बकीय क्षेत्र का निरूपण किस प्रकार किया जाता है ? अपने उत्तर की पुष्टि के लिए आरेख खींचिए।",
+    "options": []
+   },
+   "answer": "(i) If they intersect then at the point of intersection, there would be two directions of magnetic field or compass needle would point towards two directions, which is not possible. (ii) Uniform magnetic field is represented by equidistant parallel straight lines."
+  },
+  {
+   "question_number": "27",
+   "part": "C",
+   "chapter": "Chemical Reactions and Equations",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Write one chemical equation each for the chemical reaction in which the following have taken place : (i) Change in colour (ii) Change in temperature (iii) Formation of precipitate Mention colour change/temperature change (rise/fall)/compound precipitated along with equation.",
+    "options": []
+   },
+   "hi": {
+    "text": "निम्नलिखित में प्रत्येक की रासायनिक अभिक्रिया के लिए एक-एक रासायनिक समीकरण दीजिए : (i) रंग में परिवर्तन (ii) ताप में परिवर्तन (iii) अवक्षेप का बनना समीकरण के साथ रंग में परिवर्तन/ताप में परिवर्तन (बढ़ना/घटना)/अवक्षेपित यौगिक का उल्लेख भी कीजिए।",
+    "options": []
+   },
+   "answer": "Change in colour: The solution will become green in colour. Fe(s) + CuSO4(aq) -> FeSO4 + Cu(s) Change in temperature: The temperature will increase. NaOH(aq) + HCl(aq) -> NaCl(aq) + H2O(l) + Heat Formation of precipitate: Yellow precipitate of PbI2 is formed. Pb(NO3)2 (aq) + 2 KI(aq) -> PbI2(s) + 2 KNO3(aq)"
+  },
+  {
+   "question_number": "28",
+   "part": "C",
+   "chapter": "Acids, Bases and Salts",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "(i) The pH of a sample of tomato juice is 4.6. How is this juice likely to be in taste ? Give reason to justify your answer. (ii) How do we differentiate between a strong acid and a weak base in terms of ion-formation in aqueous solutions ? (iii) The acid rain can make the survival of aquatic animals difficult. How ?",
+    "options": []
+   },
+   "hi": {
+    "text": "(i) टमाटर के जूस के किसी नमूने का pH 4.6 है। इस जूस का स्वाद कैसा होना चाहिए ? अपने उत्तर का कारण दीजिए। (ii) हम किसी प्रबल अम्ल और दुर्बल क्षारक के बीच विभेदन जलीय विलयनों में आयन बनने के पदों में किस प्रकार करते हैं ? (iii) अम्लीय वर्षा का जल जलीय जन्तुओं की उत्तर-जीविता को कठिन बना देता है। ऐसा किस प्रकार होता है ?",
+    "options": []
+   },
+   "answer": "The taste of tomato juice will be slightly sour; The pH 4.6 indicates that tomato juice is an acid and acids are sour in taste. Acids that give more H+ ions / H3O+ are Strong Acids Bases that give less OH- ions are Weak Bases. Living animals can survive within a pH range of 7.0 to 7.8. So, if the pH of river water becomes low due to acid rain (pH < 5.6), then survival of aquatic animals becomes difficult."
+  },
+  {
+   "question_number": "29",
+   "part": "C",
+   "chapter": "Life Processes",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "(i) Why is respiratory pigment needed in multicellular organisms with large body size ? (ii) Give reasons for the following : (a) Rings of cartilage are present in the throat. (b) Lungs always contain a residual volume of air. (c) The diaphragm flattens and ribs are lifted up when we breathe in. (d) Walls of alveoli contain an extensive network of blood vessels.",
+    "options": []
+   },
+   "hi": {
+    "text": "(i) बड़े साइज के शरीर वाले बहुकोशिक जीवों को श्वसन वर्णक की आवश्यकता क्यों होती है ? (ii) निम्नलिखित के लिए कारण दीजिए : (a) कंठ में उपास्थियों के वलय उपस्थित होते हैं। (b) फुफ्फुसों में सदैव वायु का अवशेष आयतन रहता है। (c) जब हम श्वास लेते हैं तो हमारी पसलियाँ ऊपर उठती हैं और डायफ्राम चपटा हो जाता है। (d) कूपिकाओं की भिति में रुधिर वाहिकाओं का विस्तीर्ण जाल होता है।",
+    "options": []
+   },
+   "answer": "Diffusion /Diffusion pressure alone cannot take care of oxygen delivery to all parts of the body. To ensure that the air-passage does not collapse. There is sufficient time for oxygen to be absorbed and for the carbon dioxide to be released. Chest cavity becomes larger. Because exchange of gases takes place in the alveoli."
+  },
+  {
+   "question_number": "30",
+   "part": "C",
+   "chapter": "Control and Coordination",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Define reflex action. With the help of a flow chart show the path of a reflex action such as sneezing.",
+    "options": []
+   },
+   "hi": {
+    "text": "प्रतिवर्ती क्रिया की परिभाषा लिखिए। प्रवाह आरेख की सहायता से छींकने जैसी प्रतिवर्ती क्रिया का पथ दर्शाइए।",
+    "options": []
+   },
+   "answer": "Reflex action is a sudden/spontaneous/immediate action in response to the environment/stimulus e.g. sneezing. Stimulus -> Receptors (Nose) -> Sensory neuron -> Spinal cord (Relay neuron) -> Motor neuron -> Effector (Muscles) -> Response"
+  },
+  {
+   "question_number": "32",
+   "part": "C",
+   "chapter": "Magnetic Effects of Electric Current",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Name and state the rule to determine the direction of a : (i) magnetic field produced around a current carrying straight conductor. (ii) force experienced by a current carrying straight conductor placed in a magnetic field which is perpendicular to it.",
+    "options": []
+   },
+   "hi": {
+    "text": "निम्नलिखित की दिशा को निर्धारित करने वाले नियम का नाम और नियम लिखिए : (i) किसी धारावाही सीधे चालक के चारों ओर उत्पन्न चुंबकीय क्षेत्र की दिशा। (ii) किसी चुंबकीय क्षेत्र में क्षेत्र के लम्बवत् स्थित धारावाही सीधे चालक पर आरोपित बल की दिशा।",
+    "options": []
+   },
+   "answer": "Right - Hand Thumb Rule. If the wire carrying current is held in our right hand such that the Thumb points towards the Direction of Current, then the fingers wrap around the conductor in the direction of field lines of the magnetic field. Fleming's Left - Hand Rule. Stretch the thumb, forefinger and middle finger of left hand mutually perpendicular to each other, such that first finger points in the direction of Magnetic Field, second finger in the direction of Current, then thumb in the direction of motion or force acting on the conductor."
+  },
+  {
+   "question_number": "33(a)",
+   "part": "C",
+   "chapter": "Our Environment",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Plants -> Deer -> Lion. In the given food chain, what will be the impact of removing all the organisms of second trophic level on the first and third trophic level? Will the impact be the same for the organisms of the third trophic level in the above food chain if they were present in a food web? Justify.",
+    "options": []
+   },
+   "hi": {
+    "text": "पादप -> हरिन (मृग) -> शेर. उपरोक्त आहार श्रृंखला में दूसरे पोषी स्तर के सभी जीवों को हटाने का प्रभाव पहले और तीसरे पोषी स्तर पर क्या होगा? यदि तीसरे पोषी स्तर के सभी जीव आहार-जाल में उपस्थित होते तो उन पर क्या यही प्रभाव होता जो उपरोक्त आहार श्रृंखला में हुआ है? पुष्टि करें।",
+    "options": []
+   },
+   "answer": "Number of plants/organisms of first trophic level will increase. Number of lions/ organisms of third trophic level will decrease. No. As the organisms of that level will find alternative foods and will not starve to death / food web is more stable where other animals as prey may be available."
+  },
+  {
+   "question_number": "33(b)",
+   "part": "C",
+   "chapter": "Our Environment",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "A gas 'X' which is a deadly poison is found at the higher levels of atmosphere and performs an essential function. Name the gas and write the function performed by this gas in the atmosphere. Which chemical is linked to the decrease in the level of this gas? What measures have been taken by an international organization to check the depletion of the layer containing this gas?",
+    "options": []
+   },
+   "hi": {
+    "text": "कोई गैस 'X' जो एक घातक विष है, वायुमण्डल के ऊपरी स्तर में पाई जाती है और एक आवश्यक प्रकार्य का संपादन करती है। इस गैस का नाम और वायुमण्डल में इस गैस के प्रकार्य का उल्लेख कीजिए। इस गैस के स्तर के घटने से किस रसायन का नाम जुड़ा है? इस गैस की परत की क्षति को रोकने के लिए किसी अन्तर्राष्ट्रीय संगठन द्वारा क्या कदम उठाए गए हैं?",
+    "options": []
+   },
+   "answer": "Gas 'X' is Ozone. Ozone shields the surface of the earth from ultra-violet (UV) radiations from the sun. CFCs (Chlorofluorocarbons). Succeeded in forging an agreement to freeze CFC production at 1986 levels / Manufacturing of CFC free refrigerators."
+  },
+  {
+   "question_number": "34(a)",
+   "part": "D",
+   "chapter": "Carbon and its Compounds",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "(i) Define a homologous series of carbon compounds.\n(ii) Why is the melting and boiling points of C4H8 higher than that of C3H6 or C2H4 ?\n(iii) Why do we NOT see any gradation in chemical properties of a homologous series compounds ?\n(iv) Write the name and structures of (i) aldehyde and (ii) ketone with molecular form C3H6O.",
+    "options": []
+   },
+   "hi": {
+    "text": "(i) कार्बन यौगिकों की समजातीय श्रेणी की परिभाषा लिखिए।\n(ii) C4H8 का गलनांक और क्वथनांक C3H6 अथवा C2H4 की तुलना में उच्चतर क्यों होता है ?\n(iii) किसी समजातीय श्रेणी के यौगिकों के रासायनिक गुणधर्मों में क्रमबद्धता क्यों दृष्टगोचर नहीं होती है ?\n(iv) आणविक सूत्र C3H6O के (i) ऐल्डिहाइड और (ii) कीटोन का नाम और संरचना लिखिए।",
+    "options": []
+   },
+   "answer": "(i) A series of carbon compounds in which the same functional group substitutes for hydrogen in a carbon chain / Series of compounds having same functional group and similar chemical properties.\n(ii) Because melting point and boiling point increase with molecular mass.\n(iii) Because chemical properties of organic compounds are solely determined by their functional group which remains same in a homologous series.\n(iv) (i) Aldehyde: Propanal, H3C - C - CH - H with double bond O on second carbon / CH3CH2CHO\n(ii) Ketone: Propanone, H3C - C - CH3 with double bond O / CH3COCH3"
+  },
+  {
+   "question_number": "34(b)",
+   "part": "D",
+   "chapter": "Carbon and its Compounds",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "hard",
+   "en": {
+    "text": "(i) Write the name and structure of an organic compound 'X' having two carbon atoms in its molecule and its name is suffixed with '-ol'.\n(ii) What happens when 'X' is heated with excess concentrated sulphuric acid at 443 K? Write chemical equation for the reaction stating the conditions for the reaction. Also state the role played by concentrated sulphuric acid in the reaction.\n(iii) Name and draw the electron dot structure of hydrocarbon produced in the above reaction.",
+    "options": []
+   },
+   "hi": {
+    "text": "(i) उस कार्बन के यौगिक 'X' का नाम और संरचना लिखिए जिसके अणु में दो कार्बन परमाणु हैं और जिसके साथ अनुलग्न '-ol' जुड़ा है।\n(ii) क्या होता है जब 'X' को अधिक्य सांद्र sulphuric अम्ल के साथ 443K पर गर्म किया जाता है ? सभी आवश्यक शर्तो को दर्शाते हुए अभिक्रिया का रासायनिक समीकरण लिखिए तथा इस अभिक्रिया में सांद्र sulphuric अम्ल की भूमिका का उल्लेख भी कीजिए।\n(iii) उपरोक्त अभिक्रिया में बनने वाले हाइड्रोकार्बन का नाम और उसकी इलेक्ट्रॉन-बिन्दु संरचना लिखिए।",
+    "options": []
+   },
+   "answer": "(i) Ethanol, Structure: H-C(H)(H)-C(H)(H)-OH / C2H5OH / CH3CH2OH\n(ii) Ethene is formed, C2H5OH -> (Conc. H2SO4, 443K Heat) -> H2C=CH2 + H2O, Concentrated Sulphuric acid acts as a dehydrating agent.\n(iii) Ethene electron dot structure showing double bond between carbons and single bonds with hydrogen."
+  },
+  {
+   "question_number": "35(a)",
+   "part": "D",
+   "chapter": "How do Organisms Reproduce",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "(i) Name three techniques/devices used by human females to avoid pregnancy. Mention the side effects caused by each.\n(ii) What will happen if in a human female (a) fertilisation takes place, (b) an egg is not fertilised?",
+    "options": []
+   },
+   "hi": {
+    "text": "(i) मानव मादाओं के गर्भधारण को रोकने के लिए उपयोग की जाने वाली तीन तकनीकों/युक्तियों के नाम लिखिए। प्रत्येक के विपरीत प्रभाव का उल्लेख कीजिए।\n(ii) क्या होगा यदि किसी मानव मादा में (a) निषेचन होता है, (b) अण्ड का निषेचन नहीं होता है ?",
+    "options": []
+   },
+   "answer": "(i) Chemical Method/Oral pills, Side effects: Change the hormonal balance of the body. Barrier method / Loop / Copper-T, Side effects: Irritation in uterus. Surgical method / Fallopian tube in female is blocked, Side effects - may cause infections.\n(ii) (a) Fertilized egg/zygote gets implanted in the lining of uterus and starts dividing.\n(b) If the egg is not fertilized, the thick and spongy lining of the uterus breaks and comes out through the vagina as blood and mucous."
+  },
+  {
+   "question_number": "35(b)",
+   "part": "D",
+   "chapter": "How do Organisms Reproduce",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "hard",
+   "en": {
+    "text": "(i) Draw a diagram showing spore formation in Rhizopus and label the (a) reproductive and (b) non-reproductive parts. Why does Rhizopus not multiply on a dry slice of bread ?\n(ii) Name and explain the process by which reproduction takes place in Hydra.",
+    "options": []
+   },
+   "hi": {
+    "text": "(i) राइजोपस में बीजाणु समासंघ को आरेख खींचकर दर्शाइए तथा उन भागों को नामांकित कीजिए (a) जो जनन के भाग हैं और (b) जो जनन के भाग नहीं हैं। राइजोपस शुष्क रोटी के टुकड़े पर विकसित क्यों नहीं होते हैं ?\n(ii) उस विधि का नाम और व्याख्या कीजिए जिसके द्वारा हाइड्रा जनन करता है।",
+    "options": []
+   },
+   "answer": "(i) Diagram of Rhizopus with spores, sporangia, and hyphae. (a) Reproductive part - Sporangia. (b) Non-reproductive part - Hypha/Hyphae. Dry slice of bread does not provide moisture and nutrients necessary for the germination and multiplication of Rhizopus.\n(ii) Budding: Hydra uses regenerative cells for reproduction. A bud develops as an outgrowth due to repeated cell division at one specific site and develop into tiny individuals. On maturation, these buds detach from the parent and become new individuals."
+  },
+  {
+   "question_number": "36(a)",
+   "part": "D",
+   "chapter": "Electricity",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "hard",
+   "en": {
+    "text": "(i) Define electric power. Express it in terms of potential difference (V) and resistance (R).\n(ii) An electric oven is designed to work on the mains voltage of 220 V. This oven consumes 11 units of electrical energy in 5 hours. Calculate :\n(a) power rating of the oven\n(b) current drawn by the oven\n(c) resistance of the oven when it is red hot",
+    "options": []
+   },
+   "hi": {
+    "text": "(i) विद्युत शक्ति की परिभाषा लिखिए। इसे विभवान्तर (V) और प्रतिरोध (R) के पदों में व्यक्त कीजिए।\n(ii) किसी विद्युत भट्टी की अभिकल्पना उसे 220 V के मेन्स पर कार्य करने के लिए की गयी है। यह भट्टी 5 घण्टे में 11 यूनिट विद्युत ऊर्जा उपभुक् त करती है। परिकलित कीजिए :\n(a) भट्टी का शक्ति-अनुमतांक\n(b) भट्टी द्वारा ली जाने वाली विद्युत धारा\n(c) भट्टी का प्रतिरोध जब वह लाल तप्त है",
+    "options": []
+   },
+   "answer": "(i) Electric power: Rate at which electrical energy is dissipated or consumed / Rate of supplying energy to maintain the flow of current through a circuit. P = V^2 / R\n(ii) (a) Power, P = 11 kWh / 5 h = 2.2 kW or 2200 W\n(b) I = P / V = 2200 / 220 = 10 A\n(c) R = V^2 / P = (220)^2 / 2200 = 22 ohm"
+  },
+  {
+   "question_number": "36(b)",
+   "part": "D",
+   "chapter": "Electricity",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "hard",
+   "en": {
+    "text": "(i) Write the relation between resistance R and electrical resistivity ρ of the material of a conductor in the shape of cylinder of length l and area of cross-section A. Hence derive the SI unit of electrical resistivity.\n(ii) The resistance of a metal wire of length 3 m is 60 Ω. If the area of cross-section of the wire is 4×10^-7 m^2, calculate the electrical resistivity of the wire.\n(iii) State how would electrical resistivity be affected if the wire (of part 'ii') is stretched so that its length is doubled. Justify your answer.",
+    "options": []
+   },
+   "hi": {
+    "text": "(i) किसी बेलनाकार धात्विक सिलिंडर जिसकी लम्बाई l तथा अनुप्रस्थ काट क्षेत्रफल A है, के प्रतिरोध R और उसके पदार्थ की वैद्युत प्रतिरोधकता ρ के बीच संबंध लिखिए। इस प्रकार वैद्युत प्रतिरोधकता का SI मात्रक व्युत्पन्न कीजिए।\n(ii) 3 m लम्बाई और 4×10^-7 m^2 अनुप्रस्थ काट क्षेत्रफल के किसी तार का प्रतिरोध 60 Ω है। इस तार की वैद्युत प्रतिरोधकता परिकलित कीजिए।\n(iii) यदि इस तार (भाग 'ii') को खींचकर इसकी लम्बाई दोगुनी कर दी जाए तो इसकी वैद्युत प्रतिरोधकता किस प्रकार प्रभावित होगी ? अपने उत्तर की पुष्टि कीजिए।",
+    "options": []
+   },
+   "answer": "(i) R = ρ (l / A), ρ = (R * A) / l, SI unit = (ohm * m^2) / m = ohm meter / Ωm\n(ii) ρ = (60 * 4 * 10^-7) / 3 = 80 * 10^-7 Ωm\n(iii) Resistivity will not change because Resistivity does not depend on the dimension of the conductor / It only depends on the nature of the material."
+  },
+  {
+   "question_number": "37",
+   "part": "E",
+   "chapter": "Metals and Non-metals",
+   "question_type": "case_study",
+   "marks": 4,
+   "difficulty": "medium",
+   "en": {
+    "text": "The metals produced by various reduction processes are not very pure. They contain impurities, which must be removed to obtain pure metals. The most widely used method for refining impure metals is electrolytic refining.\n(i) What is the cathode and anode made of in the refining of copper by this process ?\n(ii) Name the solution used in the above process and write its formula.\n(iii) (A) How copper gets refined when electric current is passed in the electrolytic cell ?\nOR\n(iii) (B) You have two beakers 'A' and 'B' containing copper sulphate solution. What would you observe after about 2 hours if you dip a strip of zinc in beaker 'A' and a strip of silver in beaker 'B'? Give reason for your observations in each case.",
+    "options": []
+   },
+   "hi": {
+    "text": "अपचयन की विभिन्न प्रक्रियाओं द्वारा उत्पन्न धातुएँ बहुत शुद्ध नहीं होती हैं। इनमें अशुद्धियाँ होती हैं। शुद्ध धातुएँ प्राप्त करने के लिए इन अशुद्धियों को दूर किया जाता है। धातुओं को शुद्ध करने की सबसे अधिक प्रचलित विधि विधुत अपघटनी परिष्करण है।\n(i) इस प्रक्रिया द्वारा कॉपर के परिष्करण के लिए कैथोड और ऐनोड किसके बने होते हैं?\n(ii) उपरोक्त प्रक्रिया में उपयोग किए जाने वाले विलयन का नाम और उसका सूत्र लिखिए।\n(iii) (A) जब इस विधुत अपघटनी सेल में विधुत धारा प्रवाहित की जाती है तो कॉपर का परिष्करण किस प्रकार हो जाता है?\nअथवा\n(iii) (B) आपके पास दो बीकरों 'A' और 'B' में कॉपर सल्फेट विलयन भरा है। यदि आप बीकर 'A' में जिंक की पत्री और बीकर 'B' में सिल्वर की पत्री डुबो दें तो लगभग दो घंटे के पश्चात आप क्या प्रेक्षण करेंगे? प्रत्येक प्रकरण के प्रेक्षण का कारण दीजिए।",
+    "options": []
+   },
+   "answer": "(i) Cathode – Pure copper, Anode – Impure copper\n(ii) Acidified Copper Sulphate; CuSO4\n(iii) (A) Pure copper from the anode dissolves into electrolyte and an equivalent amount of pure metal from the electrolyte is deposited on cathode, The soluble impurities go into the solution whereas insoluble impurities settle down at the bottom of the anode.\nOR\n(iii) (B) In Beaker A : The blue colour of the solution fades (or becomes colourless), Reason – Zn is more reactive than copper. In Beaker B: No change in colour., Reason – Silver is less reactive than Copper"
+  },
+  {
+   "question_number": "38",
+   "part": "E",
+   "chapter": "Heredity",
+   "question_type": "case_study",
+   "marks": 4,
+   "difficulty": "medium",
+   "en": {
+    "text": "Mendel worked out the rules of heredity by working on garden pea using a number of visible contrasting characters. He conducted several experiments by making a cross with one or two pairs of contrasting characters of pea plant. On the basis of his observations he gave some interpretations which helped to study the mechanism of inheritance.\n(i) When Mendel crossed pea plants with pure tall and pure short characteristics to produce F1 progeny, which two observations were made by him in F1 plants?\n(ii) Write one difference between dominant and recessive trait.\n(iii) (A) In a cross with two pairs of contrasting characters\nRRYY x rryy\n(Round Yellow) (Wrinkled Green)\nMendel observed 4 types of combinations in F2 generation. By which method did he obtain F2 generation ? Write the ratio of the parental combinations obtained and what conclusions were drawn from this experiment.\nOR\n(iii) (B) Justify the statement :\n\"It is possible that a trait is inherited but may not be expressed.\"",
+    "options": []
+   },
+   "hi": {
+    "text": "मंडेल ने मटर के दिखाई देने वाले कई विपर्यास लक्षणों का उपयोग करके आनुवंशिकता के नियमों पर कार्य किया। इन्होंने मटर के पौधों के एक अथवा दो विपर्यास लक्षणों के युग्मों के साथ संकरण कराकर कई प्रयोग किए। अपने प्रेक्षणों के आधार पर उन्होंने कुछ व्याख्याएँ कीं जिन्होंने आनुवंशिकता की क्रियाविधि के अध्ययन में सहायता की।\n(i) जब मेंडेल ने F1 संतति प्राप्त करने के लिए मटर के शुद्ध लम्बे और शुद्ध बौने लक्षणों वाले पौधों के बीच संकरण कराया तो F1 संतति के पौधों में उन्होंने कौनसे दो प्रेक्षण किए?\n(ii) प्रभावी और अप्रभावी लक्षणों के बीच एक अन्तर लिखिए।\n(iii) (A) विपर्यास लक्षणों के दो युग्मों के किसी संकरण में\nRRYY x rryy\n(गोल पीले) (झुरीदार हरे)\nमेंडेल ने F2 संतति में 4 प्रकार के संयोजनों का प्रेक्षण किया। किस विधि द्वारा उन्होंने F2 संतति के पौधे प्राप्त किए थे? प्राप्त जनकीय संयोजनों का अनुपात लिखिए तथा उल्लेख कीजिए कि इस प्रयोग से क्या निष्कर्ष निकलता है।\nअथवा\n(iii) (B) इस कथन की पुष्टि कीजिए :\n\"यह संभव है कि कोई लक्षण वंशागत हो तो जाए परन्तु व्यक्त न हो पाए।\"",
+    "options": []
+   },
+   "answer": "(i) In F1 generation, all plants were tall / No short plants were observed, No medium height plants / No halfway characteristics were observed / Only dominant parental traits were seen and not the mixture of the two.\n(ii) Single copy of dominant trait is enough to get it expressed/always expressed; Only expressed when present in pair.\n(iii) (A) Self-pollination / Self-fertilisation / Selfing of F1 plants, Ratio – Round Yellow : Wrinkled Green = 9 : 1, Traits are inherited independently.\nOR\n(iii) (B) If pea plants with yellow seeds are crossed with plants of green seeds, it is found that in F1 generation all the plants have yellow seeds. When F1 plants are self-pollinated, it is found that in F2 generation, plants with yellow seeds and plants with green seeds are obtained. This shows that both the traits are inherited but only one trait is visible in F1 progeny while the other remains unexpressed."
+  },
+  {
+   "question_number": "39",
+   "part": "E",
+   "chapter": "Light Reflection and Refraction",
+   "question_type": "case_study",
+   "marks": 4,
+   "difficulty": "medium",
+   "en": {
+    "text": "Study the data given below showing the focal length of three concave mirrors A, B and C and the respective distances of objects placed in front of the mirrors :\n| Case | Mirror | Focal Length (cm) | Object Distance (cm) |\n|---|---|---|---|\n| 1 | A | 20 | 45 |\n| 2 | B | 15 | 30 |\n| 3 | C | 30 | 20 |\n(i) In which one of the above cases the mirror will form a diminished image of the object ? Justify your answer.\n(ii) List two properties of the image formed in case 2.\n(iii) (A) What is the nature and size of the image formed by mirror C ? Draw ray diagram to justify your answer.\nOR\n(iii) (B) An object is placed at a distance of 18 cm from the pole of a concave mirror of focal length 12 cm. Find the position of the image formed in this case.",
+    "options": []
+   },
+   "hi": {
+    "text": "नीचे दिए गए आँकड़ों का अध्ययन कीजिए जिनमें तीन अवतल दर्पणों A, B और C की फोकस दूरी तथा उनके सामने स्थित बिम्ब की सापेक्षित दूरी दी गयी है :\n| प्रकरण | दर्पण | फोकस दूरी (cm) | बिम्ब-दूरी (cm) |\n|---|---|---|---|\n| 1 | A | 20 | 45 |\n| 2 | B | 15 | 30 |\n| 3 | C | 30 | 20 |\n(i) उपरोक्त प्रकरणों में से किसमें दर्पण द्वारा बने प्रतिबिम्ब का साइज बिम्ब के साइज से छोटा होगा? अपने उत्तर की पुष्टि कीजिए।\n(ii) प्रकरण 2 में बने प्रतिबिम्ब के दो गुणों की सूची बनाइए।\n(iii) (A) दर्पण C द्वारा बने प्रतिबिम्ब की प्रकृति और साइज क्या है? अपने उत्तर की पुष्टि के लिए किरण आरेख खींचिए।\nअथवा\n(iii) (B) कोई बिम्ब 12 cm फोकस दूरी के अवतल दर्पण के ध्रुव से 18 cm की दूरी पर स्थित है। इस प्रकरण में प्रतिबिम्ब की स्थिति ज्ञात कीजिए।",
+    "options": []
+   },
+   "answer": "(i) Mirror A., as the object is placed beyond the centre of curvature of the mirror.\n(ii) Same size / Real / Inverted\n(iii) (A) Nature - Virtual and erect, Size - magnified\nOR\n(iii) (B) Here f = -12 cm, u = -18 cm, v = ?; Mirror formula 1/f = 1/v + 1/u; 1/v = 1/f - 1/u = 1/(-12) - 1/(-18); v = -36 cm; In front of the mirror at a distance of 36 cm from the pole of the mirror."
+  }
+ ],
+ "marking_scheme": "science (English) set no. 1.pdf",
+ "scheme_key_changes": [],
+ "omitted": [
+  {
+   "number": "14",
+   "marks": 1,
+   "why": "figure options"
+  },
+  {
+   "number": "31",
+   "marks": 3,
+   "why": "figure (eye defect diagram)"
+  },
+  {
+   "number": "25(b)",
+   "marks": 0,
+   "why": "figure (circuit); 25(a) stays"
+  }
+ ]
+}

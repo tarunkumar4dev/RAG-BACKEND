@@ -1,0 +1,786 @@
+{
+ "exam": "CBSE",
+ "year": 2023,
+ "subject": "Mathematics",
+ "class_grade": "10",
+ "paper": "30/2/1",
+ "source_pdf": "30_2_1_Mathematics.pdf",
+ "questions": [
+  {
+   "question_number": "1",
+   "part": "A",
+   "chapter": "Quadratic Equations",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Which of the following quadratic equations has sum of its roots as $4$ ?",
+    "options": [
+     "$2x^2 - 4x + 8 = 0$",
+     "$-x^2 + 4x + 4 = 0$",
+     "$\\sqrt{2}x^2 - \\frac{4}{\\sqrt{2}}x + 1 = 0$",
+     "$4x^2 - 4x + 4 = 0$"
+    ]
+   },
+   "hi": {
+    "text": "निम्नलिखित में से किस द्विघात समीकरण के मूलों का योगफल $4$ है ?",
+    "options": [
+     "$2x^2 - 4x + 8 = 0$",
+     "$-x^2 + 4x + 4 = 0$",
+     "$\\sqrt{2}x^2 - \\frac{4}{\\sqrt{2}}x + 1 = 0$",
+     "$4x^2 - 4x + 4 = 0$"
+    ]
+   },
+   "answer": "B: -x^2 + 4x + 4 = 0"
+  },
+  {
+   "question_number": "2",
+   "part": "A",
+   "chapter": "Areas Related to Circles",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "What is the length of the arc of the sector of a circle with radius $14\\text{ cm}$ and of central angle $90^\\circ$ ?",
+    "options": [
+     "$22\\text{ cm}$",
+     "$44\\text{ cm}$",
+     "$88\\text{ cm}$",
+     "$11\\text{ cm}$"
+    ]
+   },
+   "hi": {
+    "text": "त्रिज्या $14\\text{ cm}$ वाले एक वृत्त के त्रिज्यखंड, जिसका केन्द्रीय कोण $90^\\circ$ है, की संगत चाप की लम्बाई क्या है ?",
+    "options": [
+     "$22\\text{ cm}$",
+     "$44\\text{ cm}$",
+     "$88\\text{ cm}$",
+     "$11\\text{ cm}$"
+    ]
+   },
+   "answer": "A: 22 cm"
+  },
+  {
+   "question_number": "3",
+   "part": "A",
+   "chapter": "Triangles",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "If $\\Delta\\text{ABC} \\sim \\Delta\\text{PQR}$ with $\\angle\\text{A} = 32^\\circ$ and $\\angle\\text{R} = 65^\\circ$, then the measure of $\\angle\\text{B}$ is :",
+    "options": [
+     "$32^\\circ$",
+     "$65^\\circ$",
+     "$83^\\circ$",
+     "$97^\\circ$"
+    ]
+   },
+   "hi": {
+    "text": "यदि $\\Delta\\text{ABC} \\sim \\Delta\\text{PQR}$ में, $\\angle\\text{A} = 32^\\circ$ और $\\angle\\text{R} = 65^\\circ$, तो $\\angle\\text{B}$ की माप है :",
+    "options": [
+     "$32^\\circ$",
+     "$65^\\circ$",
+     "$83^\\circ$",
+     "$97^\\circ$"
+    ]
+   },
+   "answer": "C: 83^°"
+  },
+  {
+   "question_number": "4",
+   "part": "A",
+   "chapter": "Real Numbers",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "If 'p' and 'q' are natural numbers and 'p' is the multiple of 'q', then what is the HCF of 'p' and 'q' ?",
+    "options": [
+     "pq",
+     "p",
+     "q",
+     "p + q"
+    ]
+   },
+   "hi": {
+    "text": "यदि 'p' और 'q' प्राकृत संख्याएँ हैं और 'p' संख्या 'q' का गुणज है, तो 'p' और 'q' का HCF क्या होगा ?",
+    "options": [
+     "pq",
+     "p",
+     "q",
+     "p + q"
+    ]
+   },
+   "answer": "C: q"
+  },
+  {
+   "question_number": "5",
+   "part": "A",
+   "chapter": "Coordinate Geometry",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "The coordinates of the vertex A of a rectangle ABCD whose three vertices are given as B$(0, 0)$, C$(3, 0)$ and D$(0, 4)$ are :",
+    "options": [
+     "$(4, 0)$",
+     "$(0, 3)$",
+     "$(3, 4)$",
+     "$(4, 3)$"
+    ]
+   },
+   "hi": {
+    "text": "एक आयत ABCD जिसके तीन शीर्ष B$(0, 0)$, C$(3, 0)$ और D$(0, 4)$ हैं, उसके शीर्ष A के निर्देशांक होंगे :",
+    "options": [
+     "$(4, 0)$",
+     "$(0, 3)$",
+     "$(3, 4)$",
+     "$(4, 3)$"
+    ]
+   },
+   "answer": "C: (3, 4)"
+  },
+  {
+   "question_number": "6",
+   "part": "A",
+   "chapter": "Pair of Linear Equations in Two Variables",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "If the pair of equations $3x - y + 8 = 0$ and $6x - ry + 16 = 0$ represent coincident lines, then the value of 'r' is :",
+    "options": [
+     "$-\\frac{1}{2}$",
+     "$\\frac{1}{2}$",
+     "$-2$",
+     "$2$"
+    ]
+   },
+   "hi": {
+    "text": "यदि समीकरण युग्म $3x - y + 8 = 0$ और $6x - ry + 16 = 0$ द्वारा निरूपित रेखाएँ संपाती हैं, तो 'r' का मान होगा :",
+    "options": [
+     "$-\\frac{1}{2}$",
+     "$\\frac{1}{2}$",
+     "$-2$",
+     "$2$"
+    ]
+   },
+   "answer": "D: 2"
+  },
+  {
+   "question_number": "7",
+   "part": "A",
+   "chapter": "Probability",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "A bag contains $100$ cards numbered $1$ to $100$. A card is drawn at random from the bag. What is the probability that the number on the card is a perfect cube ?",
+    "options": [
+     "$\\frac{1}{20}$",
+     "$\\frac{3}{50}$",
+     "$\\frac{1}{25}$",
+     "$\\frac{7}{100}$"
+    ]
+   },
+   "hi": {
+    "text": "एक थैले में $100$ पत्ते हैं जिन पर $1$ से $100$ तक की संख्याएँ अंकित हैं । इस थैले में से एक पत्ता यादृच्छया निकाला जाता है । इस पत्ते पर एक पूर्ण घन संख्या अंकित होने की प्रायिकता क्या होगी ?",
+    "options": [
+     "$\\frac{1}{20}$",
+     "$\\frac{3}{50}$",
+     "$\\frac{1}{25}$",
+     "$\\frac{7}{100}$"
+    ]
+   },
+   "answer": "C: 1/25"
+  },
+  {
+   "question_number": "8",
+   "part": "A",
+   "chapter": "Pair of Linear Equations in Two Variables",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "The pair of equations $x = a$ and $y = b$ graphically represents lines which are :",
+    "options": [
+     "parallel",
+     "intersecting at $(b, a)$",
+     "coincident",
+     "intersecting at $(a, b)$"
+    ]
+   },
+   "hi": {
+    "text": "समीकरण युग्म $x = a$ और $y = b$ द्वारा निरूपित रेखाएँ ग्राफीय रूप में :",
+    "options": [
+     "परस्पर समांतर होती हैं",
+     "बिन्दु $(b, a)$ पर प्रतिच्छेदी होती हैं",
+     "संपाती होती हैं",
+     "बिन्दु $(a, b)$ पर प्रतिच्छेदी होती हैं"
+    ]
+   },
+   "answer": "D: intersecting at (a, b)"
+  },
+  {
+   "question_number": "9",
+   "part": "A",
+   "chapter": "Polynomials",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "If one zero of the polynomial $6x^2 + 37x - (k - 2)$ is reciprocal of the other, then what is the value of k ?",
+    "options": [
+     "$-4$",
+     "$-6$",
+     "$6$",
+     "$4$"
+    ]
+   },
+   "hi": {
+    "text": "यदि बहुपद $6x^2 + 37x - (k - 2)$ का एक शून्यांक, दूसरे शून्यांक का व्युत्क्रम हो, तो k का मान क्या होगा ?",
+    "options": [
+     "$-4$",
+     "$-6$",
+     "$6$",
+     "$4$"
+    ]
+   },
+   "answer": "A: -4"
+  },
+  {
+   "question_number": "10",
+   "part": "A",
+   "chapter": "Surface Areas and Volumes",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "What is the total surface area of a solid hemisphere of diameter 'd' ?",
+    "options": [
+     "$3\\pi d^2$",
+     "$2\\pi d^2$",
+     "$\\frac{1}{2}\\pi d^2$",
+     "$\\frac{3}{4}\\pi d^2$"
+    ]
+   },
+   "hi": {
+    "text": "एक ठोस अर्ध-गोले, जिसका व्यास 'd' है, का संपूर्ण पृष्ठीय क्षेत्रफल क्या होगा ?",
+    "options": [
+     "$3\\pi d^2$",
+     "$2\\pi d^2$",
+     "$\\frac{1}{2}\\pi d^2$",
+     "$\\frac{3}{4}\\pi d^2$"
+    ]
+   },
+   "answer": "D: 3/4π d^2"
+  },
+  {
+   "question_number": "11",
+   "part": "A",
+   "chapter": "Probability",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "If three coins are tossed simultaneously, what is the probability of getting at most one tail ?",
+    "options": [
+     "3/8",
+     "4/8",
+     "5/8",
+     "7/8"
+    ]
+   },
+   "hi": {
+    "text": "यदि तीन सिक्के एक साथ उछाले जाते हैं, तो अधिक-से-अधिक एक पट प्राप्त होने की प्रायिकता क्या होगी ?",
+    "options": [
+     "3/8",
+     "4/8",
+     "5/8",
+     "7/8"
+    ]
+   },
+   "answer": "B: 4/8"
+  },
+  {
+   "question_number": "13",
+   "part": "A",
+   "chapter": "Areas Related to Circles",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "The hour-hand of a clock is $6 \\text{ cm}$ long. The angle swept by it between $7:20\\text{ a.m.}$ and $7:55\\text{ a.m.}$ is :",
+    "options": [
+     "(35/4)^{°}",
+     "(35/2)^{°}",
+     "35^{°}",
+     "70^{°}"
+    ]
+   },
+   "hi": {
+    "text": "एक घड़ी की घंटे की सुई $6 \\text{ cm}$ लंबी है । इस सुई द्वारा $7:20\\text{ a.m.}$ और $7:55\\text{ a.m.}$ के बीच जो कोण रचित होगा, वह है :",
+    "options": [
+     "(35/4)^{°}",
+     "(35/2)^{°}",
+     "35^{°}",
+     "70^{°}"
+    ]
+   },
+   "answer": "B: (35/2)^{°}"
+  },
+  {
+   "question_number": "14",
+   "part": "A",
+   "chapter": "Polynomials",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "The zeroes of the polynomial $p(x) = x^2 + 4x + 3$ are given by :",
+    "options": [
+     "1, 3",
+     "-1, 3",
+     "1, -3",
+     "-1, -3"
+    ]
+   },
+   "hi": {
+    "text": "बहुपद $p(x) = x^2 + 4x + 3$ के शून्यांक हैं :",
+    "options": [
+     "1, 3",
+     "-1, 3",
+     "1, -3",
+     "-1, -3"
+    ]
+   },
+   "answer": "D: -1, -3"
+  },
+  {
+   "question_number": "16",
+   "part": "A",
+   "chapter": "Polynomials",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "If $\\alpha$ and $\\beta$ are the zeroes of the quadratic polynomial $p(x) = x^2 - ax - b$, then the value of $\\alpha^2 + \\beta^2$ is :",
+    "options": [
+     "a^2 - 2b",
+     "a^2 + 2b",
+     "b^2 - 2a",
+     "b^2 + 2a"
+    ]
+   },
+   "hi": {
+    "text": "यदि $\\alpha$ और $\\beta$, द्विघात बहुपद $p(x) = x^2 - ax - b$ के शून्यांक हैं, तो $\\alpha^2 + \\beta^2$ का मान होगा :",
+    "options": [
+     "a^2 - 2b",
+     "a^2 + 2b",
+     "b^2 - 2a",
+     "b^2 + 2a"
+    ]
+   },
+   "answer": "B: a^2 + 2b"
+  },
+  {
+   "question_number": "17",
+   "part": "A",
+   "chapter": "Coordinate Geometry",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "The area of the triangle formed by the line $\\frac{x}{a} + \\frac{y}{b} = 1$ with the coordinate axes is :",
+    "options": [
+     "ab",
+     "1/2ab",
+     "1/4ab",
+     "2ab"
+    ]
+   },
+   "hi": {
+    "text": "रेखा $\\frac{x}{a} + \\frac{y}{b} = 1$ तथा निर्देशांक अक्षों से बने त्रिभुज का क्षेत्रफल है :",
+    "options": [
+     "ab",
+     "1/2ab",
+     "1/4ab",
+     "2ab"
+    ]
+   },
+   "answer": "B: 1/2ab"
+  },
+  {
+   "question_number": "19",
+   "part": "A",
+   "chapter": "Circles",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Assertion (A) : A tangent to a circle is perpendicular to the radius through the point of contact.\nReason (R) : The lengths of tangents drawn from an external point to a circle are equal.",
+    "options": [
+     "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
+     "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A).",
+     "Assertion (A) is true, but Reason (R) is false.",
+     "Assertion (A) is false, but Reason (R) is true."
+    ]
+   },
+   "hi": {
+    "text": "अभिकथन (A) : वृत्त के किसी बिंदु पर स्पर्श-रेखा स्पर्श बिंदु से जाने वाली त्रिज्या पर लम्ब होती है ।\nतर्क (R) : बाह्य बिंदु से वृत्त पर खींची गई स्पर्श-रेखाओं की लम्बाइयाँ बराबर होती हैं ।",
+    "options": [
+     "अभिकथन (A) और तर्क (R) दोनों सही हैं और तर्क (R), अभिकथन (A) की सही व्याख्या करता है ।",
+     "अभिकथन (A) और तर्क (R) दोनों सही हैं, परन्तु तर्क (R), अभिकथन (A) की सही व्याख्या नहीं करता है ।",
+     "अभिकथन (A) सही है, परन्तु तर्क (R) ग़लत है ।",
+     "अभिकथन (A) ग़लत है, परन्तु तर्क (R) सही है ।"
+    ]
+   },
+   "answer": "B: Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A)."
+  },
+  {
+   "question_number": "20",
+   "part": "A",
+   "chapter": "Polynomials",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Assertion (A) : The polynomial $p(x) = x^2 + 3x + 3$ has two real zeroes.\nReason (R) : A quadratic polynomial can have at most two real zeroes.",
+    "options": [
+     "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
+     "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A).",
+     "Assertion (A) is true, but Reason (R) is false.",
+     "Assertion (A) is false, but Reason (R) is true."
+    ]
+   },
+   "hi": {
+    "text": "अभिकथन (A) : बहुपद $p(x) = x^2 + 3x + 3$ के दो वास्तविक शून्यांक हैं ।\nतर्क (R) : एक द्विघात बहुपद के अधिक-से-अधिक दो वास्तविक शून्यांक हो सकते हैं ।",
+    "options": [
+     "अभिकथन (A) और तर्क (R) दोनों सही हैं और तर्क (R), अभिकथन (A) की सही व्याख्या करता है ।",
+     "अभिकथन (A) और तर्क (R) दोनों सही हैं, परन्तु तर्क (R), अभिकथन (A) की सही व्याख्या नहीं करता है ।",
+     "अभिकथन (A) सही है, परन्तु तर्क (R) ग़लत है ।",
+     "अभिकथन (A) ग़लत है, परन्तु तर्क (R) सही है ।"
+    ]
+   },
+   "answer": "D: Assertion (A) is false, but Reason (R) is true."
+  },
+  {
+   "question_number": "21",
+   "part": "B",
+   "chapter": "Real Numbers",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "Prove that $2 + \\sqrt{3}$ is an irrational number, given that $\\sqrt{3}$ is an irrational number.",
+    "options": []
+   },
+   "hi": {
+    "text": "सिद्ध कीजिए कि $2 + \\sqrt{3}$ एक अपरिमेय संख्या है, दिया गया है कि $\\sqrt{3}$ एक अपरिमेय संख्या है ।",
+    "options": []
+   },
+   "answer": "Let us assume that $2 + \\sqrt{3}$ is rational. Let $2 + \\sqrt{3} = \\frac{p}{q}$; $q \\neq 0$ and $p, q$ are integers. $\\Rightarrow \\sqrt{3} = \\frac{p - 2q}{q}$. $p$ and $q$ are integers, $\\therefore p - 2q$ is an integer. $\\Rightarrow \\frac{p - 2q}{q}$ is a rational number. $\\Rightarrow \\sqrt{3}$ is a rational number which contradicts our assumption that $\\sqrt{3}$ is an irrational number. $\\Rightarrow 2 + \\sqrt{3}$ is an irrational number."
+  },
+  {
+   "question_number": "22(a)",
+   "part": "B",
+   "chapter": "Introduction to Trigonometry",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "If $4 \\cot^2 45^\\circ - \\sec^2 60^\\circ + \\sin^2 60^\\circ + p = \\frac{3}{4}$, then find the value of $p$.",
+    "options": []
+   },
+   "hi": {
+    "text": "यदि $4 \\cot^2 45^\\circ - \\sec^2 60^\\circ + \\sin^2 60^\\circ + p = \\frac{3}{4}$ है, तो $p$ का मान ज्ञात कीजिए ।",
+    "options": []
+   },
+   "answer": "$4 \\cot^2 45^\\circ - \\sec^2 60^\\circ + \\sin^2 60^\\circ + p = \\frac{3}{4}$. $\\Rightarrow 4(1)^2 - (2)^2 + \\left(\\frac{\\sqrt{3}}{2}\\right)^2 + p = \\frac{3}{4}$. $\\Rightarrow 4 - 4 + \\frac{3}{4} + p = \\frac{3}{4}$. $\\Rightarrow p = 0$"
+  },
+  {
+   "question_number": "22(b)",
+   "part": "B",
+   "chapter": "Introduction to Trigonometry",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "If $\\cos A + \\cos^2 A = 1$, then find the value of $\\sin^2 A + \\sin^4 A$.",
+    "options": []
+   },
+   "hi": {
+    "text": "यदि $\\cos A + \\cos^2 A = 1$ है, तो $\\sin^2 A + \\sin^4 A$ का मान ज्ञात कीजिए ।",
+    "options": []
+   },
+   "answer": "$\\cos A + \\cos^2 A = 1 \\Rightarrow \\cos A = 1 - \\cos^2 A = \\sin^2 A$. $\\therefore \\sin^2 A + \\sin^4 A = \\cos A + \\cos^2 A$ ($\\because \\sin^2 A = \\cos A$). $= 1$"
+  },
+  {
+   "question_number": "23",
+   "part": "B",
+   "chapter": "Coordinate Geometry",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "Show that the points $(-2, 3)$, $(8, 3)$ and $(6, 7)$ are the vertices of a right-angled triangle.",
+    "options": []
+   },
+   "hi": {
+    "text": "दर्शाइए कि बिंदु $(-2, 3)$, $(8, 3)$ और $(6, 7)$ एक समकोण त्रिभुज के शीर्ष हैं ।",
+    "options": []
+   },
+   "answer": "Let the given points be $A(-2, 3)$, $B(8, 3)$ and $C(6, 7)$. Then, $AB = 10$, $BC = \\sqrt{4 + 16} = \\sqrt{20}$, $AC = \\sqrt{64 + 16} = \\sqrt{80}$. $\\therefore AB^2 = BC^2 + AC^2$. $\\therefore$ the given points are the vertices of a right angled triangle."
+  },
+  {
+   "question_number": "24(a)",
+   "part": "B",
+   "chapter": "Some Applications of Trigonometry",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "The length of the shadow of a tower on the plane ground is $\\sqrt{3}$ times the height of the tower. Find the angle of elevation of the sun.",
+    "options": []
+   },
+   "hi": {
+    "text": "एक समतल जमीन पर खड़ी मीनार की छाया, मीनार की ऊँचाई की $\\sqrt{3}$ गुनी लंबी है । सूर्य का उन्नतंश ज्ञात कीजिए ।",
+    "options": []
+   },
+   "answer": "Let $AB$ be the tower of height '$h$'. $\\therefore AC = \\sqrt{3}h$. In $\\triangle ABC$, $\\tan \\theta = \\frac{AB}{AC} = \\frac{h}{\\sqrt{3}h}$. $\\Rightarrow \\tan \\theta = \\frac{1}{\\sqrt{3}}$. $\\Rightarrow \\theta = 30^\\circ$"
+  },
+  {
+   "question_number": "24(b)",
+   "part": "B",
+   "chapter": "Some Applications of Trigonometry",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "The angle of elevation of the top of a tower from a point on the ground which is $30\\text{ m}$ away from the foot of the tower, is $30^\\circ$. Find the height of the tower.",
+    "options": []
+   },
+   "hi": {
+    "text": "भूमि के एक बिंदु से, जो मीनार के पाद-बिंदु से $30\\text{ m}$ की दूरी पर है, मीनार के शिखर का उन्नयन कोण $30^\\circ$ है । मीनार की ऊँचाई ज्ञात कीजिए ।",
+    "options": []
+   },
+   "answer": "Height of tower = $AB$. In $\\triangle ABC$, $\\tan 30^\\circ = \\frac{AB}{30}$. $\\Rightarrow AB = \\frac{30}{\\sqrt{3}} = 10\\sqrt{3}$. $\\therefore$ Height of Tower is $10\\sqrt{3}\\text{ m}$"
+  },
+  {
+   "question_number": "27",
+   "part": "C",
+   "chapter": "Introduction to Trigonometry",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "hard",
+   "en": {
+    "text": "Prove that :\n$\\left(\\frac{1}{\\cos \\theta} - \\cos \\theta\\right) \\left(\\frac{1}{\\sin \\theta} - \\sin \\theta\\right) = \\frac{1}{\\tan \\theta + \\cot \\theta}$",
+    "options": []
+   },
+   "hi": {
+    "text": "सिद्ध कीजिए :\n(1/(cos θ) - cos θ) (1/(sin θ) - sin θ) = 1/(tan θ + cot θ)",
+    "options": []
+   },
+   "answer": "LHS = (1/(cos θ) - cos θ) (1/(sin θ) - sin θ)\n= ((1 - cos^2 θ)/(cos θ)) ((1 - sin^2 θ)/(sin θ))\n= (sin^2 θ)/(cos θ) × (cos^2 θ)/(sin θ)\n= sin θ cos θ\nRHS = 1/(tan θ + cot θ) = 1/((sin θ)/(cos θ) + (cos θ)/(sin θ))\n= (cos θ sin θ)/(sin^2 θ + cos^2 θ)\n= sin θ cos θ\n∴ LHS = RHS"
+  },
+  {
+   "question_number": "29",
+   "part": "C",
+   "chapter": "Areas Related to Circles",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "A car has two wipers which do not overlap. Each wiper has a blade of length $21\\text{ cm}$ sweeping through an angle of $120^\\circ$. Find the total area cleaned at each sweep of the two blades.",
+    "options": []
+   },
+   "hi": {
+    "text": "एक कार के दो वाइपर (wipers) हैं, जो परस्पर कभी आच्छादित नहीं होते हैं । प्रत्येक वाइपर की पत्नी की लंबाई $21\\text{ cm}$ और $120^\\circ$ के कोण तक घूम कर सफाई कर सकता है । दोनों पत्तियों की प्रत्येक बुहार के साथ जितना क्षेत्रफल साफ हो जाता है, वह ज्ञात कीजिए ।",
+    "options": []
+   },
+   "answer": "Area cleaned by 1 blade = $\\frac{22}{7} \\times 21 \\times 21 \\times \\frac{120^\\circ}{360^\\circ} = 462$\n$\\Rightarrow$ Total area cleaned = $2 \\times 462 = 924$\n$\\therefore$ Total area cleaned is $924\\text{ cm}^2$"
+  },
+  {
+   "question_number": "30(a)",
+   "part": "C",
+   "chapter": "Pair of Linear Equations in Two Variables",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "If the system of linear equations\n$2x + 3y = 7$ and $2ax + (a + b)y = 28$\nhave infinite number of solutions, then find the values of 'a' and 'b'.",
+    "options": []
+   },
+   "hi": {
+    "text": "(क) यदि रैखिक समीकरण निकाय\n$2x + 3y = 7$ तथा $2ax + (a + b)y = 28$\nके अपरिमित रूप से अनेक हल हों, तो 'a' और 'b' के मान ज्ञात कीजिए ।",
+    "options": []
+   },
+   "answer": "system has infinite number of solutions\n$\\therefore \\frac{2}{2a} = \\frac{3}{a + b} = \\frac{7}{28}$\n$\\Rightarrow \\frac{1}{a} = \\frac{1}{4} \\Rightarrow a = 4$\nand $a + b = 12 \\Rightarrow b = 8$"
+  },
+  {
+   "question_number": "30(b)",
+   "part": "C",
+   "chapter": "Pair of Linear Equations in Two Variables",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "If $217x + 131y = 913$ and\n$131x + 217y = 827$,\nthen solve the equations for the values of $x$ and $y$.",
+    "options": []
+   },
+   "hi": {
+    "text": "(ख) यदि $217x + 131y = 913$ और $131x + 217y = 827$ हों, तो $x$ और $y$ के मान ज्ञात करने के लिए समीकरण हल कीजिए ।",
+    "options": []
+   },
+   "answer": "$217x + 131y = 913$\n$131x + 217y = 827$\nAdding $348(x + y) = 1740$\n$x + y = 5$\nSubtracting, $86(x - y) = 86$\n$x - y = 1$\n$\\Rightarrow x = 3, y = 2$"
+  },
+  {
+   "question_number": "32",
+   "part": "D",
+   "chapter": "Arithmetic Progressions",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "hard",
+   "en": {
+    "text": "How many terms of the arithmetic progression $45, 39, 33, \\dots \\dots \\dots$ must be taken so that their sum is $180$? Explain the double answer.",
+    "options": []
+   },
+   "hi": {
+    "text": "समांतर श्रेणी $45, 39, 33, \\dots \\dots \\dots$ के कितने पदों का योगफल $180$ होगा ? दोहरे उत्तर की व्याख्या कीजिए ।",
+    "options": []
+   },
+   "answer": "$45, 39, 33, \\dots$\n$a = 45, d = -6$\n$S_n = 180$\n$180 = \\frac{n}{2}[2 \\times 45 + (n - 1)(-6)]$\n$\\Rightarrow 180 = \\frac{n}{2}[90 - 6n + 6]$\n$\\Rightarrow 360 = 96n - 6n^2$\n$\\Rightarrow 6n^2 - 96n + 360 = 0$\n$\\Rightarrow n^2 - 16n + 60 = 0 \\Rightarrow (n - 10)(n - 6) = 0$\n$n - 10 = 0, n - 6 = 0 \\Rightarrow n = 10, 6$\nWe get two values of 'n' as sum of $7^{\\text{th}}$ term to $10^{\\text{th}}$ term is zero as some terms are negative and some are positive."
+  },
+  {
+   "question_number": "33(a)",
+   "part": "D",
+   "chapter": "Some Applications of Trigonometry",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "hard",
+   "en": {
+    "text": "(a) As observed from the top of a 75 m high lighthouse from the sea-level, the angles of depression of two ships are $30^\\circ$ and $60^\\circ$. If one ship is exactly behind the other on the same side of the lighthouse, find the distance between the two ships.\n(Use $\\sqrt{3} = 1\\cdot73$)",
+    "options": []
+   },
+   "hi": {
+    "text": "(क) समुद्र-तल से $75\\text{ m}$ ऊँची लाइट-हाउस के शिखर से देखने पर दो समुद्री जहाजों के अवनमन कोण $30^\\circ$ और $60^\\circ$ हैं । यदि लाइट-हाउस के एक ही ओर एक जहाज दूसरे जहाज के ठीक पीछे हो, तो दो जहाजों के बीच की दूरी ज्ञात कीजिए ।\n($\\sqrt{3} = 1\\cdot73$ का प्रयोग कीजिए)",
+    "options": []
+   },
+   "answer": "1 for correct figure\nIn $\\Delta PQR$, $\\frac{75}{PR} = \\tan 60^\\circ = \\sqrt{3} \\Rightarrow PR = \\frac{75}{\\sqrt{3}} = 25\\sqrt{3}$\nIn $\\Delta PQS$, $\\frac{75}{PS} = \\tan 30^\\circ \\Rightarrow PS = 75\\sqrt{3}$\nDistance between the ships, $RS = PS - PR = 75\\sqrt{3} - 25\\sqrt{3} = 50\\sqrt{3} = 50 \\times 1\\cdot73 = 86\\cdot5$\nDistance between the ships is $86\\cdot5\\text{ m}$"
+  },
+  {
+   "question_number": "33(b)",
+   "part": "D",
+   "chapter": "Some Applications of Trigonometry",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "hard",
+   "en": {
+    "text": "(b) From a point on the ground, the angle of elevation of the bottom and top of a transmission tower fixed at the top of $30\\text{ m}$ high building are $30^\\circ$ and $60^\\circ$, respectively. Find the height of the transmission tower. (Use $\\sqrt{3} = 1\\cdot73$)",
+    "options": []
+   },
+   "hi": {
+    "text": "(ख) भूमि के एक बिंदु से एक $30\\text{ m}$ ऊँचे भवन के शिखर पर लगी एक संचार मीनार के तल और शिखर के उन्नयन कोण क्रमशः $30^\\circ$ और $60^\\circ$ हैं । संचार मीनार की ऊँचाई ज्ञात कीजिए । (${\\sqrt{3} = 1\\cdot73}$ का प्रयोग कीजिए)",
+    "options": []
+   },
+   "answer": "1 for correct figure\nHeight of building $AB = 30\\text{ m}$\n$BP = \\text{transmission tower} = h$ (say)\n$\\angle ACB = 30^\\circ$, $\\angle ACP = 60^\\circ$\nIn $\\Delta ABC$, $\\tan 30^\\circ = \\frac{AB}{AC} \\Rightarrow \\frac{1}{\\sqrt{3}} = \\frac{30}{AC} \\Rightarrow AC = 30\\sqrt{3}$\nIn $\\Delta APC$, $\\tan 60^\\circ = \\frac{AP}{AC}$\n$\\sqrt{3} = \\frac{30 + h}{30\\sqrt{3}} \\Rightarrow 30\\sqrt{3} \\times \\sqrt{3} = 30 + h$\n$\\Rightarrow h = 30(3 - 1)$\n$\\Rightarrow h = 60$\nHeight of transmission tower = $60\\text{ m}$"
+  },
+  {
+   "question_number": "34",
+   "part": "D",
+   "chapter": "Statistics",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "A student noted the number of cars passing through a spot on a road for $100$ periods each of $3$ minutes and summarised it in the table given below. Find the mean and median of the following data.\n| Number of cars | $0 - 10$ | $10 - 20$ | $20 - 30$ | $30 - 40$ | $40 - 50$ | $50 - 60$ | $60 - 70$ | $70 - 80$ |\n|---|---|---|---|---|---|---|---|---|\n| Frequency (periods) | $7$ | $14$ | $13$ | $12$ | $20$ | $11$ | $15$ | $8$ |",
+    "options": []
+   },
+   "hi": {
+    "text": "एक छात्र ने नोट किया कि एक सड़क पर एक स्थान से गुजरने वाली कारों की संख्या प्रत्येक $3$ मिनट की $100$ अवधियों में कितनी हैं और इसे नीचे दी गई तालिका में सारांशित किया गया है । निम्नलिखित आँकड़ों का माध्य तथा माध्यक ज्ञात कीजिए ।\n| कारों की संख्या | $0 - 10$ | $10 - 20$ | $20 - 30$ | $30 - 40$ | $40 - 50$ | $50 - 60$ | $60 - 70$ | $70 - 80$ |\n|---|---|---|---|---|---|---|---|---|\n| बारंबारता (अवधियाँ) | $7$ | $14$ | $13$ | $12$ | $20$ | $11$ | $15$ | $8$ |",
+    "options": []
+   },
+   "answer": "Correct table\n$\\text{Mean} = \\frac{\\sum x_i f_i}{\\sum f_i} = \\frac{4070}{100} = 40\\cdot7$\n$\\text{Median class} : 40 - 50$\n$\\text{Median} = 40 + \\frac{\\frac{100}{2} - 46}{20} \\times 10 = 42$"
+  },
+  {
+   "question_number": "35",
+   "part": "D",
+   "chapter": "Triangles",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "hard",
+   "en": {
+    "text": "(a) Sides $AB$ and $BC$ and median $AD$ of a triangle $ABC$ are respectively proportional to sides $PQ$ and $QR$ and median $PM$ of $\\Delta PQR$. Show that $\\Delta ABC \\sim \\Delta PQR$.",
+    "options": []
+   },
+   "hi": {
+    "text": "(क) एक त्रिभुज $ABC$ की भुजाएँ $AB$ और $BC$ तथा माध्यिका $AD$ एक अन्य त्रिभुज $PQR$ की क्रमशः भुजाओं $PQ$ और $QR$ तथा माध्यिका $PM$ के समानुपाती हैं । दर्शाइए कि $\\Delta ABC \\sim \\Delta PQR$ ।",
+    "options": []
+   },
+   "answer": "1 for correct figure\n$\\frac{AB}{PQ} = \\frac{BC}{QR} = \\frac{AD}{PM}$\n$\\frac{AB}{PQ} = \\frac{2BD}{2QM} = \\frac{AD}{PM}$ ($\\because D$ is midpoint of $BC$ and $M$ is midpoint of $QR$)\n$\\frac{AB}{PQ} = \\frac{BD}{QM} = \\frac{AD}{PM} \\Rightarrow \\Delta ABD \\sim \\Delta PQM$\n$\\Rightarrow \\angle B = \\angle Q$ — (i)\nNow, In $\\Delta ABC$ and $\\Delta PQR$\n$\\frac{AB}{PQ} = \\frac{BC}{QR}$ (given)\n$\\angle B = \\angle Q$ from (i)\n$\\therefore \\Delta ABC \\sim \\Delta PQR$"
+  }
+ ],
+ "marking_scheme": "MS_30_2_1_Mathematics.pdf",
+ "key_disagreements": [
+  [
+   12,
+   "D",
+   "A"
+  ]
+ ],
+ "variant": "Standard",
+ "total_marks": 80,
+ "omitted": [
+  {
+   "number": "12",
+   "marks": 1,
+   "why": "figure"
+  },
+  {
+   "number": "15",
+   "marks": 1,
+   "why": "figure"
+  },
+  {
+   "number": "18",
+   "marks": 1,
+   "why": "figure"
+  },
+  {
+   "number": "25",
+   "marks": 2,
+   "why": "figure"
+  },
+  {
+   "number": "26",
+   "marks": 3,
+   "why": "both choices of an OR in one question, answer for one"
+  },
+  {
+   "number": "28",
+   "marks": 3,
+   "why": "LaTeX the clean-up does not know"
+  },
+  {
+   "number": "31",
+   "marks": 3,
+   "why": "figure"
+  },
+  {
+   "number": "36",
+   "marks": 4,
+   "why": "case study (not read: blocked as recitation)"
+  },
+  {
+   "number": "37",
+   "marks": 4,
+   "why": "case study (not read)"
+  },
+  {
+   "number": "38",
+   "marks": 4,
+   "why": "case study (not read)"
+  }
+ ]
+}

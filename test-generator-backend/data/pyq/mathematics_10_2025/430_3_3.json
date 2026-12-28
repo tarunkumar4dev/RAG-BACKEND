@@ -1,0 +1,1245 @@
+{
+ "exam": "CBSE",
+ "year": 2025,
+ "subject": "Mathematics",
+ "class_grade": "10",
+ "paper": "430/3/3",
+ "source_pdf": "430_3_3_Mathematics_Basic.pdf",
+ "variant": "Basic",
+ "questions": [
+  {
+   "question_number": "1",
+   "part": "A",
+   "chapter": "Areas Related to Circles",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "The perimeter of a quadrant of a circle of circumference 22 cm is :",
+    "options": [
+     "29 cm",
+     "22 cm",
+     "12.5 cm",
+     "5.5 cm"
+    ]
+   },
+   "hi": {
+    "text": "एक वृत्त, जिसकी परिधि 22 cm है, के एक चतुर्थांश का परिमाप है :",
+    "options": [
+     "29 cm",
+     "22 cm",
+     "12.5 cm",
+     "5.5 cm"
+    ]
+   },
+   "answer": "C: $2\\pi r = 22 \\implies r = 3.5$ cm. Perimeter of quadrant $= \\frac{1}{4}(2\\pi r) + 2r = 5.5 + 7 = 12.5$ cm.",
+   "figure": false
+  },
+  {
+   "question_number": "2",
+   "part": "A",
+   "chapter": "Surface Areas and Volumes",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "A cone and cylinder have same height and same radius. The volume of the cone and the volume of the cylinder are in the ratio :",
+    "options": [
+     "1 : 1",
+     "1 : 3",
+     "3 : 1",
+     "1 : 2"
+    ]
+   },
+   "hi": {
+    "text": "एक शंकु और एक बेलन एक ही ऊँचाई और एक ही त्रिज्या के हैं । शंकु के आयतन का अनुपात बेलन के आयतन से है :",
+    "options": [
+     "1 : 1",
+     "1 : 3",
+     "3 : 1",
+     "1 : 2"
+    ]
+   },
+   "answer": "B: $V_{cone} = \\frac{1}{3}\\pi r^2 h$, $V_{cylinder} = \\pi r^2 h$. Ratio $= \\frac{1}{3} : 1 = 1 : 3$.",
+   "figure": false
+  },
+  {
+   "question_number": "3",
+   "part": "A",
+   "chapter": "Statistics",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "The following table shows the marks scored by 23 students of a class.\n\n| Marks | 0 - 10 | 10 - 20 | 20 - 30 | 30 - 40 | 40 - 50 |\n|---|---|---|---|---|---|\n| Number of Students | 5 | 3 | 4 | 8 | 3 |\n\nThe lower limit of the modal class is :",
+    "options": [
+     "10",
+     "20",
+     "30",
+     "40"
+    ]
+   },
+   "hi": {
+    "text": "निम्नलिखित सारणी में एक कक्षा के 23 विद्यार्थियों द्वारा प्राप्त अंकों को दर्शाया गया है ।\n\n| प्राप्तांक | 0 - 10 | 10 - 20 | 20 - 30 | 30 - 40 | 40 - 50 |\n|---|---|---|---|---|---|\n| विद्यार्थियों की संख्या | 5 | 3 | 4 | 8 | 3 |\n\nबहुलक वर्ग की निचली सीमा है :",
+    "options": [
+     "10",
+     "20",
+     "30",
+     "40"
+    ]
+   },
+   "answer": "C: Modal class is $30 - 40$ as it has the highest frequency 8. Its lower limit is 30.",
+   "figure": false
+  },
+  {
+   "question_number": "4",
+   "part": "A",
+   "chapter": "Statistics",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "For a distribution, if mean = 15 and mode = 12, then its median is :",
+    "options": [
+     "12",
+     "13",
+     "14",
+     "15"
+    ]
+   },
+   "hi": {
+    "text": "किसी बंटन के लिए, यदि माध्य = 15 और बहुलक = 12 है, तो उसका माध्यक होगा :",
+    "options": [
+     "12",
+     "13",
+     "14",
+     "15"
+    ]
+   },
+   "answer": "C: Using the empirical relation $3 \\times$ Median $=$ Mode $+ 2 \\times$ Mean, we get $3 \\times$ Median $= 12 + 2(15) = 42$, so Median $= 14$.",
+   "figure": false
+  },
+  {
+   "question_number": "5",
+   "part": "A",
+   "chapter": "Probability",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "A pair of dice is thrown simultaneously. Let E denote the event that \"The sum of numbers obtained on both dice is at least 9.\" The number of outcomes in favour of event E is :",
+    "options": [
+     "4",
+     "6",
+     "10",
+     "26"
+    ]
+   },
+   "hi": {
+    "text": "पासों का एक युग्म एक साथ उछाला जाता है । माना E घटना \"दोनों पासों पर आई संख्याओं का योगफल कम-से-कम 9 है\" को निरूपित करती है । घटना E के संभव परिणामों की संख्या है :",
+    "options": [
+     "4",
+     "6",
+     "10",
+     "26"
+    ]
+   },
+   "answer": "C: Outcomes with sum $\\ge 9$ are $(3,6), (4,5), (4,6), (5,4), (5,5), (5,6), (6,3), (6,4), (6,5), (6,6)$. Total count is $10$.",
+   "figure": false
+  },
+  {
+   "question_number": "6",
+   "part": "A",
+   "chapter": "Real Numbers",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "If $p = 2^3 \\times 3^2 \\times 5$ and $q = 2^2 \\times 3^3$, then the LCM of $p$ and $q$ is :",
+    "options": [
+     "$2^3 \\times 3^3$",
+     "$2^2 \\times 3^2$",
+     "$2^2 \\times 3^2 \\times 5$",
+     "$2^3 \\times 3^3 \\times 5$"
+    ]
+   },
+   "hi": {
+    "text": "यदि $p = 2^3 \\times 3^2 \\times 5$ और $q = 2^2 \\times 3^3$ है, तो $p$ और $q$ का LCM है :",
+    "options": [
+     "$2^3 \\times 3^3$",
+     "$2^2 \\times 3^2$",
+     "$2^2 \\times 3^2 \\times 5$",
+     "$2^3 \\times 3^3 \\times 5$"
+    ]
+   },
+   "answer": "D: LCM is the product of the highest powers of all prime factors: $2^3 \\times 3^3 \\times 5$.",
+   "figure": false
+  },
+  {
+   "question_number": "7",
+   "part": "A",
+   "chapter": "Real Numbers",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "$3^n$, where $n$ is a natural number, cannot end with the digit :",
+    "options": [
+     "3",
+     "5",
+     "7",
+     "9"
+    ]
+   },
+   "hi": {
+    "text": "$3^n$, जहाँ $n$ एक प्राकृत संख्या है, जिस अंक पर कभी-भी समाप्त नहीं होता है, वह अंक है :",
+    "options": [
+     "3",
+     "5",
+     "7",
+     "9"
+    ]
+   },
+   "answer": "B: The units digit of $3^n$ follows the cycle 3, 9, 7, 1. It never ends in 5.",
+   "figure": false
+  },
+  {
+   "question_number": "8",
+   "part": "A",
+   "chapter": "Real Numbers",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "A prime number has :",
+    "options": [
+     "exactly two prime factors",
+     "exactly one prime factor",
+     "at least one prime factor",
+     "at least two prime factors"
+    ]
+   },
+   "hi": {
+    "text": "एक अभाज्य संख्या के :",
+    "options": [
+     "केवल दो ही अभाज्य गुणनखंड होते हैं",
+     "केवल एक ही अभाज्य गुणनखंड होता है",
+     "कम-से-कम एक अभाज्य गुणनखंड होता है",
+     "कम-से-कम दो अभाज्य गुणनखंड होते हैं"
+    ]
+   },
+   "answer": "B: A prime number $p$ has exactly two factors (1 and $p$), but only one prime factor, which is $p$ itself.",
+   "figure": false
+  },
+  {
+   "question_number": "9",
+   "part": "A",
+   "chapter": "Pair of Linear Equations in Two Variables",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "The system of linear equations given by $x = a$ and $y = b$ is :",
+    "options": [
+     "Consistent with a unique solution.",
+     "Consistent with infinitely many solutions.",
+     "Consistent with two solutions.",
+     "Inconsistent."
+    ]
+   },
+   "hi": {
+    "text": "दिया गया रैखिक समीकरण निकाय :\n$x = a$ और $y = b$",
+    "options": [
+     "एक अद्वितीय हल के साथ संगत है ।",
+     "अपरिमित रूप से अनेक हल के साथ संगत है ।",
+     "दो हलों के साथ संगत है ।",
+     "असंगत है ।"
+    ]
+   },
+   "answer": "A: The lines $x = a$ and $y = b$ are perpendicular and intersect at exactly one point $(a, b)$, providing a unique solution.",
+   "figure": false
+  },
+  {
+   "question_number": "10",
+   "part": "A",
+   "chapter": "Quadratic Equations",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "If $(x + 1)^3 = x^3 + 1$ is expressed as a quadratic equation in the form $px^2 + qx + r = 0$, then the value of $p - q + r$ is :",
+    "options": [
+     "0",
+     "1",
+     "3",
+     "6"
+    ]
+   },
+   "hi": {
+    "text": "यदि $(x + 1)^3 = x^3 + 1$ को एक द्विघात समीकरण $px^2 + qx + r = 0$ के रूप में व्यक्त किया जाए, तो $p - q + r$ का मान होगा :",
+    "options": [
+     "0",
+     "1",
+     "3",
+     "6"
+    ]
+   },
+   "answer": "A: $(x+1)^3 = x^3 + 3x^2 + 3x + 1 = x^3 + 1 \\implies 3x^2 + 3x = 0$. Comparing with $px^2 + qx + r = 0$, $p=3, q=3, r=0$. $p-q+r = 3-3+0 = 0$.",
+   "figure": false
+  },
+  {
+   "question_number": "11",
+   "part": "A",
+   "chapter": "Coordinate Geometry",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "If point $(a, 2b)$ is the mid-point of the line segment joining the points $(3, 5)$ and $(-1, -1)$, then $(a, b)$ is equal to :",
+    "options": [
+     "(1, 2)",
+     "(2, 2)",
+     "(2, 1)",
+     "(1, 1)"
+    ]
+   },
+   "hi": {
+    "text": "यदि बिन्दुओं $(3, 5)$ तथा $(-1, -1)$ को जोड़ने वाले रेखाखंड का मध्य-बिन्दु $(a, 2b)$ है, तो $(a, b)$ बराबर है :",
+    "options": [
+     "(1, 2)",
+     "(2, 2)",
+     "(2, 1)",
+     "(1, 1)"
+    ]
+   },
+   "answer": "D: Mid-point is $(\\frac{3-1}{2}, \\frac{5-1}{2}) = (1, 2)$. Comparing with $(a, 2b)$, $a=1, 2b=2 \\implies b=1$. So $(a, b) = (1, 1)$.",
+   "figure": false
+  },
+  {
+   "question_number": "12",
+   "part": "A",
+   "chapter": "Coordinate Geometry",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "The distance of point $(-3, 4)$ from y-axis is :",
+    "options": [
+     "-3",
+     "3",
+     "4",
+     "5"
+    ]
+   },
+   "hi": {
+    "text": "y-अक्ष से बिंदु $(-3, 4)$ की दूरी है :",
+    "options": [
+     "-3",
+     "3",
+     "4",
+     "5"
+    ]
+   },
+   "answer": "B: Distance from y-axis is $|x| = |-3| = 3$.",
+   "figure": false
+  },
+  {
+   "question_number": "13",
+   "part": "A",
+   "chapter": "Introduction to Trigonometry",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "The value of $\\theta$ for which $\\sin 2\\theta = \\tan 45^\\circ$ is :",
+    "options": [
+     "$22{\\cdot}5^\\circ$",
+     "$30^\\circ$",
+     "$45^\\circ$",
+     "$90^\\circ$"
+    ]
+   },
+   "hi": {
+    "text": "$\\theta$ का मान जिसके लिए $\\sin 2\\theta = \\tan 45^\\circ$ है :",
+    "options": [
+     "$22{\\cdot}5^\\circ$",
+     "$30^\\circ$",
+     "$45^\\circ$",
+     "$90^\\circ$"
+    ]
+   },
+   "answer": "C: $\\sin 2\\theta = \\tan 45^\\circ = 1 \\implies 2\\theta = 90^\\circ \\implies \\theta = 45^\\circ$.",
+   "figure": false
+  },
+  {
+   "question_number": "14",
+   "part": "A",
+   "chapter": "Triangles",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Which types of triangles are always similar ?",
+    "options": [
+     "Right-angled triangles",
+     "Acute-angled triangles",
+     "Isosceles triangles",
+     "Equilateral triangles"
+    ]
+   },
+   "hi": {
+    "text": "निम्नलिखित में से किस प्रकार के त्रिभुज सदैव समरूप होते हैं ?",
+    "options": [
+     "समकोण त्रिभुज",
+     "न्यूनकोण त्रिभुज",
+     "समद्विबाहु त्रिभुज",
+     "समबाहु त्रिभुज"
+    ]
+   },
+   "answer": "D: All equilateral triangles are similar because all their interior angles are $60^\\circ$ (AAA similarity).",
+   "figure": false
+  },
+  {
+   "question_number": "15",
+   "part": "A",
+   "chapter": "Triangles",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "What values of $x$ and $y$ will make $\\triangle ABC$ similar to $\\triangle QRP$ in the figures given below ?",
+    "options": [
+     "$x = 6, y = 5$",
+     "$x = 5, y = 6$",
+     "$x = 6, y = 6$",
+     "$x = 12, y = 3.2$"
+    ],
+    "figure": "figures/430_3_3/15_en.png",
+    "figure_box": [
+     [
+      9,
+      259,
+      104,
+      506,
+      905,
+      "manual"
+     ]
+    ]
+   },
+   "hi": {
+    "text": "नीचे दी गई आकृतियों में, $x$ और $y$ के किन मानों के लिए $\\triangle ABC$ और $\\triangle QRP$ समरूप होंगे ?",
+    "options": [
+     "$x = 6, y = 5$",
+     "$x = 5, y = 6$",
+     "$x = 6, y = 6$",
+     "$x = 12, y = 3.2$"
+    ],
+    "figure": "figures/430_3_3/15_hi.png",
+    "figure_box": [
+     [
+      8,
+      266,
+      104,
+      515,
+      905,
+      "manual"
+     ]
+    ]
+   },
+   "answer": "B: $\\triangle ABC \\sim \\triangle QRP \\Rightarrow \\frac{AB}{QR} = \\frac{BC}{RP} = \\frac{AC}{QP} \\Rightarrow \\frac{2}{4} = \\frac{2.5}{x} = \\frac{3}{y} \\Rightarrow x = 5, y = 6$.",
+   "figure": true
+  },
+  {
+   "question_number": "16",
+   "part": "A",
+   "chapter": "Circles",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "How many tangents can be drawn from the point P on the outer circle to the inner circle in the given figure ?",
+    "options": [
+     "0",
+     "1",
+     "2",
+     "Infinite"
+    ],
+    "figure": "figures/430_3_3/16_en.png",
+    "figure_box": [
+     [
+      9,
+      678,
+      178,
+      868,
+      466,
+      "manual"
+     ]
+    ]
+   },
+   "hi": {
+    "text": "दी गई आकृति में, बाह्य वृत्त पर स्थित बिंदु P से अन्तः वृत्त पर कितनी स्पर्श-रेखाएँ खींची जा सकती हैं ?",
+    "options": [
+     "0",
+     "1",
+     "2",
+     "अनंत"
+    ],
+    "figure": "figures/430_3_3/16_hi.png",
+    "figure_box": [
+     [
+      8,
+      679,
+      178,
+      867,
+      466,
+      "manual"
+     ]
+    ]
+   },
+   "answer": "C: Point P is outside the inner circle, so 2 tangents can be drawn.",
+   "figure": true
+  },
+  {
+   "question_number": "17",
+   "part": "A",
+   "chapter": "Some Applications of Trigonometry",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "In the given figure, the angle of elevation of point A from point C is :",
+    "options": [
+     "$30^\\circ$",
+     "$45^\\circ$",
+     "$60^\\circ$",
+     "Cannot be determined"
+    ],
+    "figure": "figures/430_3_3/17_en.png",
+    "figure_box": [
+     [
+      11,
+      99,
+      175,
+      230,
+      464,
+      "manual"
+     ]
+    ]
+   },
+   "hi": {
+    "text": "दी गई आकृति में, बिंदु C से बिंदु A का उन्नयन कोण क्या है ?",
+    "options": [
+     "$30^\\circ$",
+     "$45^\\circ$",
+     "$60^\\circ$",
+     "ज्ञात नहीं किया जा सकता है"
+    ],
+    "figure": "figures/430_3_3/17_hi.png",
+    "figure_box": [
+     [
+      10,
+      103,
+      175,
+      234,
+      464,
+      "manual"
+     ]
+    ]
+   },
+   "answer": "A: $\\tan C = \\frac{AB}{BC} = \\frac{2}{2\\sqrt{3}} = \\frac{1}{\\sqrt{3}} \\implies \\angle C = 30^\\circ$.",
+   "figure": true
+  },
+  {
+   "question_number": "18",
+   "part": "A",
+   "chapter": "Areas Related to Circles",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "The angle of the sector of a circle whose area is one-eighth of the area of the circle is :",
+    "options": [
+     "$22\\frac{1}{2}^\\circ$",
+     "$45^\\circ$",
+     "$60^\\circ$",
+     "$90^\\circ$"
+    ]
+   },
+   "hi": {
+    "text": "किसी वृत्त के एक त्रिज्यखंड का कोण जिसका क्षेत्रफल, वृत्त के क्षेत्रफल का एक-आठवाँ भाग है, है :",
+    "options": [
+     "$22\\frac{1}{2}^\\circ$",
+     "$45^\\circ$",
+     "$60^\\circ$",
+     "$90^\\circ$"
+    ]
+   },
+   "answer": "B: $\\frac{\\theta}{360^\\circ} \\times \\pi r^2 = \\frac{1}{8} \\pi r^2 \\implies \\theta = \\frac{360^\\circ}{8} = 45^\\circ$.",
+   "figure": false
+  },
+  {
+   "question_number": "19",
+   "part": "A",
+   "chapter": "Introduction to Trigonometry",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Assertion (A) : For an angle $\\theta$, $\\sec \\theta = 1 \\Rightarrow \\tan \\theta = 0$.\nReason (R) : $\\sec^2 \\theta + \\tan^2 \\theta = 1$.",
+    "options": [
+     "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+     "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+     "Assertion (A) is true, but Reason (R) is false.",
+     "Assertion (A) is false, but Reason (R) is true."
+    ]
+   },
+   "hi": {
+    "text": "अभिकथन (A) : एक कोण $\\theta$ के लिए, $\\sec \\theta = 1 \\Rightarrow \\tan \\theta = 0$.\nतर्क (R) : $\\sec^2 \\theta + \\tan^2 \\theta = 1$.",
+    "options": [
+     "अभिकथन (A) और तर्क (R) दोनों सही हैं और तर्क (R), अभिकथन (A) की सही व्याख्या करता है ।",
+     "अभिकथन (A) और तर्क (R) दोनों सही हैं, परन्तु तर्क (R), अभिकथन (A) की सही व्याख्या नहीं करता है ।",
+     "अभिकथन (A) सही है, परन्तु तर्क (R) ग़लत है ।",
+     "अभिकथन (A) ग़लत है, परन्तु तर्क (R) सही है ।"
+    ]
+   },
+   "answer": "C: When $\\sec \\theta = 1$, $\\theta = 0^\\circ$ so $\\tan 0^\\circ = 0$, thus (A) is true; but $\\sec^2 \\theta - \\tan^2 \\theta = 1$, so (R) is false.",
+   "figure": false
+  },
+  {
+   "question_number": "20",
+   "part": "A",
+   "chapter": "Quadratic Equations",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Assertion (A) : Every quadratic equation has two real roots.\nReason (R) : A quadratic polynomial can have at most two zeroes.",
+    "options": [
+     "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+     "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+     "Assertion (A) is true, but Reason (R) is false.",
+     "Assertion (A) is false, but Reason (R) is true."
+    ]
+   },
+   "hi": {
+    "text": "अभिकथन (A) : प्रत्येक द्विघात समीकरण के दो वास्तविक मूल होते हैं ।\nतर्क (R) : एक द्विघात बहुपद के अधिक-से-अधिक दो शून्यक हो सकते हैं ।",
+    "options": [
+     "अभिकथन (A) और तर्क (R) दोनों सही हैं और तर्क (R), अभिकथन (A) की सही व्याख्या करता है ।",
+     "अभिकथन (A) और तर्क (R) दोनों सही हैं, परन्तु तर्क (R), अभिकथन (A) की सही व्याख्या नहीं करता है ।",
+     "अभिकथन (A) सही है, परन्तु तर्क (R) ग़लत है ।",
+     "अभिकथन (A) ग़लत है, परन्तु तर्क (R) सही है ।"
+    ]
+   },
+   "answer": "D: Assertion is false because roots can be non-real if $D < 0$. Reason is true as a polynomial of degree $n$ has at most $n$ zeroes.",
+   "figure": false
+  },
+  {
+   "question_number": "21",
+   "part": "B",
+   "chapter": "Areas Related to Circles",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "From a circular sheet of radius 10 cm, a quadrant is cut. Find the perimeter of the remaining sheet.",
+    "options": []
+   },
+   "hi": {
+    "text": "10 cm त्रिज्या की एक वृत्ताकार चादर से एक चतुर्थांश काटा जाता है । बची हुई चादर का परिमाप ज्ञात कीजिए ।",
+    "options": []
+   },
+   "answer": "Remaining sheet = three-quarters of the circle. Perimeter $= \\frac{3}{4}(2\\pi r) + 2r = \\frac{3}{2} \\times \\frac{22}{7} \\times 10 + 20 = \\frac{330}{7} + 20 = \\frac{470}{7} \\approx 67.14$ cm.",
+   "figure": false
+  },
+  {
+   "question_number": "22",
+   "part": "B",
+   "chapter": "Pair of Linear Equations in Two Variables",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "Solve the following system of linear equations graphically :\n$x + y = 5$ and $x - y = 3$",
+    "options": []
+   },
+   "hi": {
+    "text": "निम्नलिखित रैखिक समीकरण निकाय का हल ग्राफ़ द्वारा ज्ञात कीजिए :\n$x + y = 5$ और $x - y = 3$",
+    "options": []
+   },
+   "answer": "Points for $x + y = 5$: $(0, 5), (5, 0)$. Points for $x - y = 3$: $(3, 0), (0, -3)$. The lines intersect at $(4, 1)$. Solution: $x = 4, y = 1$.",
+   "figure": false
+  },
+  {
+   "question_number": "23(a)",
+   "part": "B",
+   "chapter": "Triangles",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "easy",
+   "en": {
+    "text": "A vertical pole of height 10 m casts a shadow of 15 m on the ground and at the same time, a tower casts a shadow of 45 m on the ground. Find the height of the tower.",
+    "options": []
+   },
+   "hi": {
+    "text": "$10$ m ऊँचे एक ऊर्ध्वाधर खम्भे की धरती पर पड़ने वाली छाया की लम्बाई $15$ m है और उसी समय पर, एक मीनार धरती पर $45$ m की छाया बनाता है । मीनार की ऊँचाई ज्ञात कीजिए ।",
+    "options": []
+   },
+   "answer": "Let height of tower be $h$. By similarity of triangles: $\\frac{10}{15} = \\frac{h}{45} \\Rightarrow h = \\frac{10 \\times 45}{15} = 30$ m.",
+   "figure": false
+  },
+  {
+   "question_number": "23(b)",
+   "part": "B",
+   "chapter": "Triangles",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "In the given figure, $\\frac{QR}{QS} = \\frac{QT}{PR}$ and $\\angle 1 = \\angle 2$. Prove that $\\triangle PQS \\sim \\triangle TQR$.",
+    "options": [],
+    "figure": "figures/430_3_3/23b_en.png",
+    "figure_box": [
+     [
+      13,
+      697,
+      241,
+      884,
+      543,
+      "manual"
+     ]
+    ]
+   },
+   "hi": {
+    "text": "दी गई आकृति में, $\\frac{QR}{QS} = \\frac{QT}{PR}$ और $\\angle 1 = \\angle 2$ है । सिद्ध कीजिए कि $\\triangle PQS \\sim \\triangle TQR$ ।",
+    "options": [],
+    "figure": "figures/430_3_3/23b_hi.png",
+    "figure_box": [
+     [
+      12,
+      701,
+      172,
+      888,
+      474,
+      "manual"
+     ]
+    ]
+   },
+   "answer": "In $\\triangle PQR$, $\\angle 1 = \\angle 2 \\Rightarrow PQ = PR$. Given $\\frac{QR}{QS} = \\frac{QT}{PR} \\Rightarrow \\frac{QR}{QS} = \\frac{QT}{PQ}$. In $\\triangle PQS$ and $\\triangle TQR$, $\\frac{QS}{QR} = \\frac{PQ}{QT}$ and $\\angle Q = \\angle Q$ (common). By SAS similarity, $\\triangle PQS \\sim \\triangle TQR$.",
+   "figure": true
+  },
+  {
+   "question_number": "24",
+   "part": "B",
+   "chapter": "Circles",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "In the given figure, TP and TQ are two tangents. If $\\angle PTQ = 50^\\circ$, then find the measure of $\\angle OPQ$.",
+    "options": [],
+    "figure": "figures/430_3_3/24_en.png",
+    "figure_box": [
+     [
+      15,
+      171,
+      210,
+      369,
+      594,
+      "manual"
+     ]
+    ]
+   },
+   "hi": {
+    "text": "दी गई आकृति में, TP और TQ दो स्पर्श-रेखाएँ हैं । यदि $\\angle PTQ = 50^\\circ$ है, तो $\\angle OPQ$ की माप ज्ञात कीजिए ।",
+    "options": [],
+    "figure": "figures/430_3_3/24_hi.png",
+    "figure_box": [
+     [
+      14,
+      158,
+      210,
+      355,
+      594,
+      "manual"
+     ]
+    ]
+   },
+   "answer": "$\\angle POQ = 180^\\circ - \\angle PTQ = 180^\\circ - 50^\\circ = 130^\\circ$. In $\\triangle OPQ$, $OP = OQ$ (radii) $\\Rightarrow \\angle OPQ = \\angle OQP$. $2\\angle OPQ + 130^\\circ = 180^\\circ \\Rightarrow 2\\angle OPQ = 50^\\circ \\Rightarrow \\angle OPQ = 25^\\circ$.",
+   "figure": true
+  },
+  {
+   "question_number": "25(a)",
+   "part": "B",
+   "chapter": "Introduction to Trigonometry",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "easy",
+   "en": {
+    "text": "If $\\sin 3A = 1$, then find the value of $\\cos 2A - \\tan^2 45^\\circ$.",
+    "options": []
+   },
+   "hi": {
+    "text": "यदि $\\sin 3A = 1$ है, तो $\\cos 2A - \\tan^2 45^\\circ$ का मान ज्ञात कीजिए ।",
+    "options": []
+   },
+   "answer": "$\\sin 3A = 1 \\Rightarrow 3A = 90^\\circ \\Rightarrow A = 30^\\circ$. Value $= \\cos(2 \\times 30^\\circ) - \\tan^2 45^\\circ = \\cos 60^\\circ - 1^2 = \\frac{1}{2} - 1 = -\\frac{1}{2}$.",
+   "figure": false
+  },
+  {
+   "question_number": "25(b)",
+   "part": "B",
+   "chapter": "Introduction to Trigonometry",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "If $(\\sec A + \\tan A) (1 - \\sin A) = k \\cos A$, then find the value of $k$.",
+    "options": []
+   },
+   "hi": {
+    "text": "यदि $(\\sec A + \\tan A) (1 - \\sin A) = k \\cos A$ है, तो $k$ का मान ज्ञात कीजिए ।",
+    "options": []
+   },
+   "answer": "$(\\frac{1}{\\cos A} + \\frac{\\sin A}{\\cos A})(1 - \\sin A) = \\frac{(1 + \\sin A)(1 - \\sin A)}{\\cos A} = \\frac{1 - \\sin^2 A}{\\cos A} = \\frac{\\cos^2 A}{\\cos A} = \\cos A$. Thus $k \\cos A = \\cos A \\Rightarrow k = 1$.",
+   "figure": false
+  },
+  {
+   "question_number": "26",
+   "part": "C",
+   "chapter": "Probability",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "easy",
+   "en": {
+    "text": "A box contains 6 blue, 4 white and 8 red marbles. A marble is drawn at random from this box. Find the probability that the marble so drawn is :\n(i) white\n(ii) white or red\n(iii) not red",
+    "options": []
+   },
+   "hi": {
+    "text": "एक डिब्बे में 6 नीले, 4 सफेद और 8 लाल कंचे हैं। एक कंचा इस डिब्बे से यादृच्छया निकाला जाता है। प्रायिकता ज्ञात कीजिए कि निकाला गया कंचा :\n(i) सफेद है\n(ii) सफेद या लाल है\n(iii) लाल नहीं है",
+    "options": []
+   },
+   "answer": "Total marbles $= 6 + 4 + 8 = 18$. (i) $P(\\text{white}) = \\frac{4}{18} = \\frac{2}{9}$. (ii) $P(\\text{white or red}) = \\frac{4+8}{18} = \\frac{12}{18} = \\frac{2}{3}$. (iii) $P(\\text{not red}) = 1 - P(\\text{red}) = 1 - \\frac{8}{18} = \\frac{10}{18} = \\frac{5}{9}$.",
+   "figure": false
+  },
+  {
+   "question_number": "27",
+   "part": "C",
+   "chapter": "Circles",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "In the given figure, a circle is inscribed in a quadrilateral ABCD which touches the sides AB, BC, CD and DA at P, Q, R and S respectively. Prove that $\\angle \\text{AOB} + \\angle \\text{COD} = 180^\\circ$.",
+    "options": [],
+    "figure": "figures/430_3_3/27_en.png",
+    "figure_box": [
+     [
+      17,
+      141,
+      314,
+      401,
+      685,
+      "manual"
+     ]
+    ]
+   },
+   "hi": {
+    "text": "दी गई आकृति में, एक चतुर्भुज ABCD में एक वृत्त बना है जो चतुर्भुज की भुजाओं AB, BC, CD और DA को क्रमशः बिन्दुओं P, Q, R तथा S पर स्पर्श करता है। सिद्ध कीजिए कि $\\angle \\text{AOB} + \\angle \\text{COD} = 180^\\circ$।",
+    "options": [],
+    "figure": "figures/430_3_3/27_hi.png",
+    "figure_box": [
+     [
+      16,
+      165,
+      314,
+      426,
+      685,
+      "manual"
+     ]
+    ]
+   },
+   "answer": "Join OP, OQ, OR, OS. Tangents from an external point subtend equal angles at the centre, so $\\angle 1 = \\angle 2$, $\\angle 3 = \\angle 4$, $\\angle 5 = \\angle 6$, $\\angle 7 = \\angle 8$. Since $\\sum_{i=1}^8 \\angle i = 360^\\circ$, $2(\\angle 2 + \\angle 3 + \\angle 6 + \\angle 7) = 360^\\circ \\implies \\angle \\text{AOB} + \\angle \\text{COD} = 180^\\circ$.",
+   "figure": true
+  },
+  {
+   "question_number": "28(a)",
+   "part": "C",
+   "chapter": "Real Numbers",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "easy",
+   "en": {
+    "text": "Prove that $\\sqrt{2}$ is an irrational number.",
+    "options": []
+   },
+   "hi": {
+    "text": "सिद्ध कीजिए कि $\\sqrt{2}$ एक अपरिमेय संख्या है।",
+    "options": []
+   },
+   "answer": "Assume $\\sqrt{2} = \\frac{p}{q}$ where $p, q$ are co-prime integers and $q \\neq 0$. Squaring gives $2 = \\frac{p^2}{q^2} \\implies p^2 = 2q^2$. Thus $p^2$ is even, so $p$ is even. Let $p = 2k$. Then $4k^2 = 2q^2 \\implies q^2 = 2k^2$. Thus $q^2$ is even, so $q$ is even. This contradicts that $p, q$ are co-prime. Hence $\\sqrt{2}$ is irrational.",
+   "figure": false
+  },
+  {
+   "question_number": "28(b)",
+   "part": "C",
+   "chapter": "Real Numbers",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "easy",
+   "en": {
+    "text": "Find which among the following numbers a, b and c is/are composite numbers.\n$a = 7 \\times 11 \\times 13 + 13$\n$b = 6 \\times 5 \\times 4 + 4$\n$c = 7 \\times 13 + 6$",
+    "options": []
+   },
+   "hi": {
+    "text": "ज्ञात कीजिए कि निम्नलिखित संख्याओं $a, b$ और $c$ में से कौन-सी भाज्य संख्या/संख्याएँ हैं।\n$a = 7 \\times 11 \\times 13 + 13$\n$b = 6 \\times 5 \\times 4 + 4$\n$c = 7 \\times 13 + 6$",
+    "options": []
+   },
+   "answer": "$a = 13(7 \\times 11 + 1) = 13 \\times 78$, composite. $b = 4(6 \\times 5 + 1) = 4 \\times 31$, composite. $c = 91 + 6 = 97$, prime. So $a$ and $b$ are composite.",
+   "figure": false
+  },
+  {
+   "question_number": "29",
+   "part": "C",
+   "chapter": "Polynomials",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Find the zeroes of the polynomial $25a^2 - 10a + 1$ and verify the relationship between the zeroes and coefficients of the given polynomial.",
+    "options": []
+   },
+   "hi": {
+    "text": "बहुपद $25a^2 - 10a + 1$ के शून्यक ज्ञात कीजिए और दिए गए बहुपद के शून्यकों और गुणांकों के बीच संबंध की सत्यता की जाँच कीजिए ।",
+    "options": []
+   },
+   "answer": "$25a^2 - 10a + 1 = (5a - 1)^2 = 0 \\Rightarrow a = \\frac{1}{5}, \\frac{1}{5}$. Sum of zeroes $= \\frac{1}{5} + \\frac{1}{5} = \\frac{2}{5}$. From coefficients, $-\\frac{b}{a} = -\\frac{-10}{25} = \\frac{2}{5}$. Product of zeroes $= \\frac{1}{5} \\times \\frac{1}{5} = \\frac{1}{25}$. From coefficients, $\\frac{c}{a} = \\frac{1}{25}$. Relationships verified.",
+   "figure": false
+  },
+  {
+   "question_number": "30(a)",
+   "part": "C",
+   "chapter": "Pair of Linear Equations in Two Variables",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "A fraction becomes $\\frac{1}{3}$, when 1 is subtracted from the numerator and it becomes $\\frac{1}{4}$, when 8 is added to its denominator. Find the fraction.",
+    "options": []
+   },
+   "hi": {
+    "text": "एक भिन्न $\\frac{1}{3}$ हो जाता है, जब उसके अंश से 1 घटाया जाता है और वह $\\frac{1}{4}$ हो जाता है, जब उसके हर में 8 जोड़ दिया जाता है। वह भिन्न ज्ञात कीजिए।",
+    "options": []
+   },
+   "answer": "Let fraction be $\\frac{x}{y}$. $\\frac{x-1}{y} = \\frac{1}{3} \\implies 3x - y = 3$. $\\frac{x}{y+8} = \\frac{1}{4} \\implies 4x - y = 8$. Subtracting gives $x = 5$. Then $y = 12$. Fraction is $\\frac{5}{12}$.",
+   "figure": false
+  },
+  {
+   "question_number": "30(b)",
+   "part": "C",
+   "chapter": "Pair of Linear Equations in Two Variables",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Find the value of k for which the following pair of linear equations will have infinitely many solutions :\n$kx + 3y - (k - 3) = 0$ and $12x + ky - k = 0$\nHence, find any two solutions of the given pair of equations.",
+    "options": []
+   },
+   "hi": {
+    "text": "$k$ का वह मान ज्ञात कीजिए जिससे निम्नलिखित रैखिक समीकरणों के युग्म के अपरिमित रूप से अनेक हल हों :\n$kx + 3y - (k - 3) = 0$ और $12x + ky - k = 0$\nइस प्रकार प्राप्त समीकरण युग्म के कोई दो हल ज्ञात कीजिए।",
+    "options": []
+   },
+   "answer": "For infinite solutions, $\\frac{k}{12} = \\frac{3}{k} = \\frac{k-3}{k} \\implies k = 6$. Equations become $6x + 3y - 3 = 0 \\implies 2x + y = 1$. Two solutions: $(0, 1)$ and $(1, -1)$.",
+   "figure": false
+  },
+  {
+   "question_number": "31",
+   "part": "C",
+   "chapter": "Introduction to Trigonometry",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Prove the following trigonometric identity :\n$\\frac{\\tan \\theta}{1 + \\cot \\theta} + \\frac{\\cot \\theta}{1 + \\tan \\theta} = \\tan \\theta + \\cot \\theta - 1$",
+    "options": []
+   },
+   "hi": {
+    "text": "निम्नलिखित त्रिकोणमितीय सर्वसमिका को सिद्ध कीजिए :\n$\\frac{\\tan \\theta}{1 + \\cot \\theta} + \\frac{\\cot \\theta}{1 + \\tan \\theta} = \\tan \\theta + \\cot \\theta - 1$",
+    "options": []
+   },
+   "answer": "LHS $= \\frac{\\tan \\theta}{1 + \\frac{1}{\\tan \\theta}} + \\frac{\\frac{1}{\\tan \\theta}}{1 + \\tan \\theta} = \\frac{\\tan^2 \\theta}{\\tan \\theta + 1} + \\frac{1}{\\tan \\theta (1 + \\tan \\theta)} = \\frac{\\tan^3 \\theta + 1}{\\tan \\theta (1 + \\tan \\theta)}$\n$= \\frac{(\\tan \\theta + 1)(\\tan^2 \\theta - \\tan \\theta + 1)}{\\tan \\theta (1 + \\tan \\theta)} = \\frac{\\tan^2 \\theta - \\tan \\theta + 1}{\\tan \\theta} = \\tan \\theta - 1 + \\cot \\theta$ = RHS. Hence proved.",
+   "figure": false
+  },
+  {
+   "question_number": "32",
+   "part": "D",
+   "chapter": "Statistics",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "The following table shows the daily expenditure of 25 households of a locality.\n\n| Daily Expenditure (in ₹) | Number of Households |\n|---|---|\n| 500 - 750 | 4 |\n| 750 - 1000 | 2x + 1 |\n| 1000 - 1250 | 12 |\n| 1250 - 1500 | x |\n| 1500 - 1750 | 2 |\n\nFind the value of x. Hence find the mean daily expenditure.",
+    "options": []
+   },
+   "hi": {
+    "text": "निम्नलिखित तालिका में एक मोहल्ले के 25 परिवारों के दैनिक खर्चे का विवरण दिया गया है ।\n\n| दैनिक खर्च (₹ में) | परिवारों की संख्या |\n|---|---|\n| 500 - 750 | 4 |\n| 750 - 1000 | 2x + 1 |\n| 1000 - 1250 | 12 |\n| 1250 - 1500 | x |\n| 1500 - 1750 | 2 |\n\nx का मान ज्ञात कीजिए और इसके पश्चात माध्य दैनिक खर्च भी ज्ञात कीजिए ।",
+    "options": []
+   },
+   "answer": "$\\Sigma f = 4 + (2x + 1) + 12 + x + 2 = 19 + 3x = 25 \\Rightarrow x = 2$.\nFrequencies: $4, 5, 12, 2, 2$; class marks: $625, 875, 1125, 1375, 1625$.\n$\\Sigma fx = 2500 + 4375 + 13500 + 2750 + 3250 = 26375$.\nMean $= \\frac{26375}{25} = 1055$. Mean daily expenditure = ₹ 1055.",
+   "figure": false
+  },
+  {
+   "question_number": "33(a)",
+   "part": "D",
+   "chapter": "Quadratic Equations",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "Find two consecutive odd integers, sum of whose squares is 290.",
+    "options": []
+   },
+   "hi": {
+    "text": "दो क्रमागत विषम पूर्णांक ज्ञात कीजिए जिनके वर्गों का योगफल 290 है।",
+    "options": []
+   },
+   "answer": "Let the consecutive odd integers be $x$ and $x + 2$. Then $x^2 + (x + 2)^2 = 290 \\implies 2x^2 + 4x - 286 = 0 \\implies x^2 + 2x - 143 = 0 \\implies (x + 13)(x - 11) = 0$. Hence, the integers are $11, 13$ or $-13, -11$.",
+   "figure": false
+  },
+  {
+   "question_number": "33(b)",
+   "part": "D",
+   "chapter": "Quadratic Equations",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "A charity trust decides to build a rectangular hall having an area of $300\\text{ m}^2$. The length of the hall is one metre more than twice its width. Find the length and breadth of the hall.",
+    "options": []
+   },
+   "hi": {
+    "text": "एक दानी (चैरिटी) ट्रस्ट फैसला करता है कि उन्हें एक आयताकार हॉल, जिसका क्षेत्रफल $300\\text{ m}^2$ हो, बनाना है। हॉल की लम्बाई, इसकी चौड़ाई के दुगुने से एक मीटर अधिक होनी है। हॉल की लम्बाई और चौड़ाई ज्ञात कीजिए।",
+    "options": []
+   },
+   "answer": "Let breadth $= x$ m. Length $= (2x + 1)$ m. Area $= x(2x + 1) = 300 \\implies 2x^2 + x - 300 = 0 \\implies (2x + 25)(x - 12) = 0$. Since length and breadth cannot be negative, $x = 12$ m. Thus, breadth $= 12$ m and length $= 2(12) + 1 = 25$ m.",
+   "figure": false
+  },
+  {
+   "question_number": "34(a)",
+   "part": "D",
+   "chapter": "Triangles",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "State and Prove \"Basic Proportionality Theorem\".",
+    "options": []
+   },
+   "hi": {
+    "text": "\"आधारभूत समानुपातिकता प्रमेय\" लिखिए और उसे सिद्ध भी कीजिए।",
+    "options": []
+   },
+   "answer": "Statement: If a line is drawn parallel to one side of a triangle to intersect the other two sides in distinct points, the other two sides are divided in the same ratio.\nProof: In $\\triangle ABC$, line $DE \\parallel BC$. Draw $DM \\perp AC$ and $EN \\perp AB$, join $BE$ and $CD$. $\\frac{\\text{area}(\\triangle ADE)}{\\text{area}(\\triangle BDE)} = \\frac{AD}{DB}$ and $\\frac{\\text{area}(\\triangle ADE)}{\\text{area}(\\triangle CDE)} = \\frac{AE}{EC}$. Since $\\triangle BDE$ and $\\triangle CDE$ are on the same base $DE$ and between the same parallels $DE$ and $BC$, $\\text{area}(\\triangle BDE) = \\text{area}(\\triangle CDE)$. Hence, $\\frac{AD}{DB} = \\frac{AE}{EC}$.",
+   "figure": false
+  },
+  {
+   "question_number": "34(b)",
+   "part": "D",
+   "chapter": "Triangles",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "hard",
+   "en": {
+    "text": "In the given figure, $CM$ and $RN$ are respectively, the medians of $\\triangle ABC$ and $\\triangle PQR$. If $\\triangle ABC \\sim \\triangle PQR$, prove that :\n(i) $\\triangle AMC \\sim \\triangle PNR$\n(ii) $\\angle BCM = \\angle QRN$\n(iii) $\\triangle BMC \\sim \\triangle QNR$",
+    "options": [],
+    "figure": "figures/430_3_3/34b_en.png",
+    "figure_box": [
+     [
+      21,
+      211,
+      172,
+      475,
+      868,
+      "manual"
+     ]
+    ]
+   },
+   "hi": {
+    "text": "दी गई आकृति में, $CM$ और $RN$ क्रमशः त्रिभुजों $ABC$ और $PQR$ की माध्यिकाएँ हैं । यदि $\\triangle ABC \\sim \\triangle PQR$ है, तो सिद्ध कीजिए कि :\n(i) $\\triangle AMC \\sim \\triangle PNR$\n(ii) $\\angle BCM = \\angle QRN$\n(iii) $\\triangle BMC \\sim \\triangle QNR$",
+    "options": [],
+    "figure": "figures/430_3_3/34b_hi.png",
+    "figure_box": [
+     [
+      20,
+      216,
+      172,
+      487,
+      868,
+      "manual"
+     ]
+    ]
+   },
+   "answer": "(i) $\\triangle ABC \\sim \\triangle PQR \\Rightarrow \\frac{AB}{PQ} = \\frac{AC}{PR}$ and $\\angle A = \\angle P$. Since $M, N$ are midpoints, $\\frac{2AM}{2PN} = \\frac{AC}{PR} \\Rightarrow \\frac{AM}{PN} = \\frac{AC}{PR}$. By SAS, $\\triangle AMC \\sim \\triangle PNR$. (ii) From (i), $\\angle ACM = \\angle PRN$. Also $\\angle ACB = \\angle PRQ$. Thus $\\angle BCM = \\angle ACB - \\angle ACM = \\angle PRQ - \\angle PRN = \\angle QRN$. (iii) $\\frac{BC}{QR} = \\frac{AB}{PQ} = \\frac{2BM}{2QN} = \\frac{BM}{QN}$ and $\\angle B = \\angle Q$. By SAS, $\\triangle BMC \\sim \\triangle QNR$.",
+   "figure": true
+  },
+  {
+   "question_number": "35",
+   "part": "D",
+   "chapter": "Surface Areas and Volumes",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "A necklace is made up of wooden beads. Each bead is in the form of a sphere of diameter 4·2 mm. A cylinder is hollowed out from each bead. If the radius of the cylinder is 1 mm, find the volume of wood left in each bead.",
+    "options": [],
+    "figure": "figures/430_3_3/35_en.png",
+    "figure_box": [
+     [
+      21,
+      750,
+      268,
+      907,
+      585,
+      "manual"
+     ]
+    ]
+   },
+   "hi": {
+    "text": "एक हार लकड़ी के बीड्स से बना है । प्रत्येक बीड 4·2 mm व्यास के गोले के रूप में है । प्रत्येक बीड से एक बेलन खोद कर निकाला गया है । यदि बेलन की त्रिज्या 1 mm है, तो प्रत्येक बीड में बची लकड़ी का आयतन ज्ञात कीजिए ।",
+    "options": [],
+    "figure": "figures/430_3_3/35_hi.png",
+    "figure_box": [
+     [
+      20,
+      737,
+      268,
+      893,
+      585,
+      "manual"
+     ]
+    ]
+   },
+   "answer": "Radius of sphere $R = 2.1$ mm; cylinder radius $r = 1$ mm, height $h = 4.2$ mm (the diameter of the bead).\nVolume of sphere $= \\frac{4}{3} \\pi R^3 = \\frac{4}{3} \\times \\frac{22}{7} \\times 9.261 = 38.808$ mm³.\nVolume of cylinder $= \\pi r^2 h = \\frac{22}{7} \\times 1 \\times 4.2 = 13.2$ mm³.\nVolume of wood left $= 38.808 - 13.2 = 25.608$ mm³ (approx. $25.61$ mm³).",
+   "figure": true
+  },
+  {
+   "question_number": "36",
+   "part": "E",
+   "chapter": "Coordinate Geometry",
+   "question_type": "case_study",
+   "marks": 4,
+   "difficulty": "medium",
+   "en": {
+    "text": "There is a semicircular park in Aman's society. He wishes to plant saplings along the boundary of the park. There is a borewell at the centre O of the park along the diameter AB as shown in the figure below.\n\nBased on the above information, answer the following questions :\n(i) Find the coordinates of point O. (1 mark)\n(ii) Find the radius of the semicircular park. (1 mark)\n(iii) (a) One sapling is kept at point C(12, y). Find the coordinates of C. (2 marks)\nOR\n(b) One sapling is kept at point P along AB so that $PA = \\frac{1}{3} PB$. Find the coordinates of P. (2 marks)",
+    "options": [],
+    "figure": "figures/430_3_3/36_en.png",
+    "figure_box": [
+     [
+      23,
+      288,
+      103,
+      697,
+      932,
+      "manual"
+     ]
+    ]
+   },
+   "hi": {
+    "text": "अमन की सोसाइटी में एक अर्धवृत्ताकार पार्क है । वह इस पार्क की परिधि (परिसीमा) पर पौधे लगाना चाहता है । जैसा कि नीचे चित्र में दिखाया गया है, पार्क के केन्द्र O पर व्यास AB के अनुदिश एक बोरवेल है ।\n\nउपर्युक्त जानकारी के आधार पर, निम्नलिखित प्रश्नों के उत्तर दीजिए :\n(i) बिन्दु O के निर्देशांक ज्ञात कीजिए । (1 अंक)\n(ii) अर्धवृत्ताकार पार्क की त्रिज्या ज्ञात कीजिए । (1 अंक)\n(iii) (क) एक पौधा बिन्दु C(12, y) पर लगाया गया है । C के निर्देशांक ज्ञात कीजिए । (2 अंक)\nअथवा\n(ख) व्यास AB के अनुदिश, एक पौधा बिन्दु P पर इस प्रकार लगाया गया है कि $PA = \\frac{1}{3} PB$. बिंदु P के निर्देशांक ज्ञात कीजिए । (2 अंक)",
+    "options": [],
+    "figure": "figures/430_3_3/36_hi.png",
+    "figure_box": [
+     [
+      22,
+      275,
+      103,
+      684,
+      932,
+      "manual"
+     ]
+    ]
+   },
+   "answer": "(i) $O = (\\frac{2+22}{2}, \\frac{3+3}{2}) = (12, 3)$\n(ii) $r = \\sqrt{(12-2)^2 + (3-3)^2} = 10$ units\n(iii)(a) $OC = 10 \\Rightarrow (12-12)^2 + (y-3)^2 = 100 \\Rightarrow y-3 = -10$ (as $y < 3$ from figure) $\\Rightarrow y = -7$; $C(12, -7)$\n(iii)(b) $PA:PB = 1:3$; $P = (\\frac{1(22)+3(2)}{4}, \\frac{1(3)+3(3)}{4}) = (7, 3)$",
+   "figure": true
+  },
+  {
+   "question_number": "37",
+   "part": "E",
+   "chapter": "Arithmetic Progressions",
+   "question_type": "case_study",
+   "marks": 4,
+   "difficulty": "medium",
+   "en": {
+    "text": "In a society, a yoga instructor was hired to train the people of the society to live a healthy lifestyle. Yoga sessions were held daily from 5 p.m. to 7 p.m. in the society park. On day one, 5 people joined the yoga session, on day two, 3 more people joined, on day three, another 3 people joined and in this manner every next day, 3 more people kept on joining.\n\nBased on the given information, answer the following questions :\n(i) On which day did 59 people join the yoga session ? (1 mark)\n(ii) How many people joined the yoga session on the 31st day ? (1 mark)\n(iii) (a) The yoga instructor was paid ₹ 100 for each person attending the yoga session. On which day would he earn ₹ 5,000 ? (2 marks)\nOR\n(b) What was the total amount earned by the yoga instructor in 16 days ? (2 marks)",
+    "options": [],
+    "figure": "figures/430_3_3/37_en.png",
+    "figure_box": [
+     [
+      25,
+      307,
+      114,
+      591,
+      908,
+      "manual"
+     ]
+    ]
+   },
+   "hi": {
+    "text": "एक सोसाइटी में लोगों को स्वस्थ जीवन शैली जीने के लिए प्रशिक्षित करने के लिए एक योग प्रशिक्षक को नियुक्त किया गया था । सोसाइटी पार्क में प्रतिदिन योग सत्र शाम 5 बजे से 7 बजे तक आयोजित किए जाते थे । पहले दिन, 5 व्यक्ति योग सत्र में शामिल हुए, दूसरे दिन 3 और व्यक्ति योग सत्र में शामिल हुए, तीसरे दिन 3 और व्यक्ति योग सत्र में शामिल हुए और इसी तरह हर दिन 3 और व्यक्ति शामिल होते चले गए ।\n\nउपर्युक्त जानकारी के आधार पर, निम्नलिखित प्रश्नों के उत्तर दीजिए :\n(i) किस दिन, 59 व्यक्तियों ने योग सत्र में हिस्सा लिया ? (1 अंक)\n(ii) 31वें दिन कितने व्यक्तियों ने योग सत्र में हिस्सा लिया ? (1 अंक)\n(iii) (क) योग प्रशिक्षक को प्रति सत्र, प्रति व्यक्ति ₹ 100 दिए गए । किस दिन प्रशिक्षक को ₹ 5,000 प्राप्त होंगे ? (2 अंक)\nअथवा\n(ख) योग प्रशिक्षक ने पहले 16 दिनों में कुल कितने रुपए प्राप्त किए ? (2 अंक)",
+    "options": [],
+    "figure": "figures/430_3_3/37_hi.png",
+    "figure_box": [
+     [
+      24,
+      347,
+      114,
+      631,
+      908,
+      "manual"
+     ]
+    ]
+   },
+   "answer": "(i) $a_n = 5 + (n-1)3 = 59 \\Rightarrow 3(n-1) = 54 \\Rightarrow n = 19$; Day 19\n(ii) $a_{31} = 5 + (31-1)3 = 5 + 90 = 95$ people\n(iii)(a) $100 \\times a_n = 5000 \\Rightarrow a_n = 50 \\Rightarrow 5 + (n-1)3 = 50 \\Rightarrow 3(n-1) = 45 \\Rightarrow n = 16$; Day 16\n(iii)(b) $S_{16} = \\frac{16}{2}[2(5) + (16-1)3] = 8[10 + 45] = 440$; Total amount $= 440 \\times 100 = ₹ 44,000$",
+   "figure": true
+  },
+  {
+   "question_number": "38",
+   "part": "E",
+   "chapter": "Some Applications of Trigonometry",
+   "question_type": "case_study",
+   "marks": 4,
+   "difficulty": "medium",
+   "en": {
+    "text": "Two motorboats A and B are waiting at the opposite banks of a river in order to reach the opposite side. From a point P on the bridge, 20 m above the river, the angles of depression of the boats are $30^\\circ$ and $45^\\circ$ respectively, as shown in the figure given below. Both the boats leave at the same time at the speed of 10 m/s and 5 m/s, respectively\n\nBased on the above information, answer the following questions :\n(i) Find the distance travelled by boat A to reach point D in the river, vertically below the point P. (Use $\\sqrt{3} = 1.73$) (1 mark)\n(ii) What is the width of the river ? (1 mark)\n(iii) (a) Which boat will reach point D first, and how much earlier, than the other boat ? (2 marks)\nOR\n(b) What is the distance between the two boats after 3 seconds ? (2 marks)",
+    "options": [],
+    "figure": "figures/430_3_3/38_en.png",
+    "figure_box": [
+     [
+      27,
+      256,
+      292,
+      405,
+      794,
+      "manual"
+     ]
+    ]
+   },
+   "hi": {
+    "text": "दो मोटर नावें A और B नदी के विपरीत किनारों पर दूसरी ओर पहुँचने के लिए प्रतीक्षा कर रही हैं । नदी से 20 m ऊपर पुल पर एक बिन्दु P से, नावों के अवनमन कोण क्रमशः $30^\\circ$ और $45^\\circ$ हैं, जैसा कि चित्र में नीचे दिखाया गया है । दोनों नावें समान समय पर क्रमशः 10 m/s और 5 m/s की गति से रवाना होती हैं ।\n\nउपर्युक्त जानकारी के आधार पर, निम्नलिखित प्रश्नों के उत्तर दीजिए :\n(i) बिन्दु P के ठीक नीचे नदी में बिन्दु D तक पहुँचने के लिए नाव A द्वारा तय की गई दूरी ज्ञात कीजिए । ($\\sqrt{3} = 1.73$ प्रयोग कीजिए) (1 अंक)\n(ii) नदी की चौड़ाई कितनी है ? (1 अंक)\n(iii) (क) कौन-सी नाव बिन्दु D पर पहले पहुँचेगी और वह दूसरी नाव से कितने समय पहले पहुँचेगी ? (2 अंक)\nअथवा\n(ख) 3 सेकण्ड पश्चात दोनों नावों के बीच की दूरी कितनी है ? (2 अंक)",
+    "options": [],
+    "figure": "figures/430_3_3/38_hi.png",
+    "figure_box": [
+     [
+      26,
+      292,
+      292,
+      441,
+      794,
+      "manual"
+     ]
+    ]
+   },
+   "answer": "(i) In $\\triangle ADP$, $\\tan 30^\\circ = \\frac{PD}{AD} \\Rightarrow \\frac{1}{\\sqrt{3}} = \\frac{20}{AD} \\Rightarrow AD = 20\\sqrt{3} = 20 \\times 1.73 = 34.6$ m.\n(ii) In $\\triangle BDP$, $\\tan 45^\\circ = \\frac{PD}{BD} \\Rightarrow 1 = \\frac{20}{BD} \\Rightarrow BD = 20$ m. Width $AB = AD + BD = 34.6 + 20 = 54.6$ m.\n(iii) (a) Time for A to reach D: $t_A = \\frac{34.6}{10} = 3.46$ s. Time for B to reach D: $t_B = \\frac{20}{5} = 4$ s. Boat A reaches first by $4 - 3.46 = 0.54$ s.\n(iii) (b) Distance of A from D after 3 s: $d_A = 34.6 - (10 \\times 3) = 4.6$ m. Distance of B from D after 3 s: $d_B = 20 - (5 \\times 3) = 5$ m. Distance between boats $= 4.6 + 5 = 9.6$ m.",
+   "figure": true
+  }
+ ]
+}

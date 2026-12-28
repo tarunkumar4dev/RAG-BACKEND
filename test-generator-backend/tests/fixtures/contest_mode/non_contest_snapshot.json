@@ -1,0 +1,852 @@
+{
+ "create": {
+  "contest_id": "00000000-0000-4000-8000-000000000001",
+  "share_link": "https://a4ai.in/contest/cm2026ab",
+  "short_code": "cm2026ab",
+  "teacher_attached": true,
+  "total_marks": 6,
+  "total_questions": 6
+ },
+ "info": {
+  "allow_back_navigation": true,
+  "board": "CBSE",
+  "class_grade": "10",
+  "contest_id": "00000000-0000-4000-8000-000000000001",
+  "duration_minutes": 60,
+  "enable_camera": true,
+  "enable_tab_detection": true,
+  "institute_name": null,
+  "logo_base64": null,
+  "max_warnings": 5,
+  "status": "active",
+  "subject": "Science",
+  "teacher_name": null,
+  "title": "Mock Test",
+  "total_marks": 6,
+  "total_questions": 6
+ },
+ "leaderboard": {
+  "attempts": [
+   {
+    "attempt_id": "00000000-0000-4000-8000-000000000008",
+    "correct": 4,
+    "is_me": true,
+    "late": null,
+    "left": 2,
+    "percentage": 66.67,
+    "rank": 1,
+    "retry": false,
+    "retry_of": null,
+    "score": 4,
+    "status": "submitted",
+    "student_email": null,
+    "student_name": "Asha",
+    "submitted_at": "2026-12-01T10:15:00Z",
+    "submitted_via": null,
+    "time_taken_seconds": 900,
+    "total_marks": 6,
+    "warning_count": null,
+    "wrong": 0
+   }
+  ],
+  "contest_id": "00000000-0000-4000-8000-000000000001",
+  "my_rank": 1,
+  "results_pending": false,
+  "title": "Mock Test",
+  "total_attempts": 1,
+  "total_participants": 1
+ },
+ "my": {
+  "contests": [
+   {
+    "answer_mode": "after_test",
+    "attempts_count": 1,
+    "class_grade": "10",
+    "contest_id": "00000000-0000-4000-8000-000000000001",
+    "created_at": "2026-12-01T10:00:00+00:00",
+    "duration_minutes": 60,
+    "expires_at": null,
+    "results_published_at": null,
+    "scheduled_at": null,
+    "share_link": "https://a4ai.in/contest/cm2026ab",
+    "short_code": "cm2026ab",
+    "status": "active",
+    "subject": "Science",
+    "title": "Mock Test",
+    "total_attempts": 1,
+    "total_marks": 6,
+    "total_questions": 6
+   }
+  ]
+ },
+ "progress": {
+  "deadline_at": "2026-12-01T11:00:00Z",
+  "finalized": false,
+  "max_warnings": 5,
+  "saved": true,
+  "server_now": "2026-12-01T10:10:00Z",
+  "warning_count": 1
+ },
+ "resume": {
+  "allow_back_navigation": true,
+  "answer_mode": "after_test",
+  "attempt_id": "00000000-0000-4000-8000-000000000008",
+  "class_grade": "10",
+  "contest_id": "00000000-0000-4000-8000-000000000001",
+  "deadline_at": "2026-12-01T11:00:00Z",
+  "duration_minutes": 60,
+  "enable_camera": true,
+  "enable_tab_detection": true,
+  "max_warnings": 5,
+  "progress": {
+   "answers": [],
+   "current_index": 0,
+   "warning_count": 0,
+   "warning_log": []
+  },
+  "questions": [
+   {
+    "chapter": null,
+    "difficulty": "Easy",
+    "id": "00000000-0000-4000-8000-000000000002",
+    "marks": 1,
+    "options": [
+     {
+      "label": "A",
+      "text": "alpha 0"
+     },
+     {
+      "label": "B",
+      "text": "bravo 0"
+     },
+     {
+      "label": "C",
+      "text": "charlie 0"
+     },
+     {
+      "label": "D",
+      "text": "delta 0"
+     }
+    ],
+    "question_number": 1,
+    "question_text": "Calculate the electrostatic potential energy of two point charges",
+    "question_type": "MCQ"
+   },
+   {
+    "chapter": null,
+    "difficulty": "Easy",
+    "id": "00000000-0000-4000-8000-000000000003",
+    "marks": 1,
+    "options": [
+     {
+      "label": "A",
+      "text": "alpha 1"
+     },
+     {
+      "label": "B",
+      "text": "bravo 1"
+     },
+     {
+      "label": "C",
+      "text": "charlie 1"
+     },
+     {
+      "label": "D",
+      "text": "delta 1"
+     }
+    ],
+    "question_number": 2,
+    "question_text": "Which organelle synthesises adenosine triphosphate in eukaryotic cells",
+    "question_type": "MCQ"
+   },
+   {
+    "chapter": null,
+    "difficulty": "Easy",
+    "id": "00000000-0000-4000-8000-000000000004",
+    "marks": 1,
+    "options": [
+     {
+      "label": "A",
+      "text": "alpha 2"
+     },
+     {
+      "label": "B",
+      "text": "bravo 2"
+     },
+     {
+      "label": "C",
+      "text": "charlie 2"
+     },
+     {
+      "label": "D",
+      "text": "delta 2"
+     }
+    ],
+    "question_number": 3,
+    "question_text": "Determine the discriminant of the quadratic equation provided below",
+    "question_type": "MCQ"
+   },
+   {
+    "chapter": null,
+    "difficulty": "Easy",
+    "id": "00000000-0000-4000-8000-000000000005",
+    "marks": 1,
+    "options": [
+     {
+      "label": "A",
+      "text": "alpha 3"
+     },
+     {
+      "label": "B",
+      "text": "bravo 3"
+     },
+     {
+      "label": "C",
+      "text": "charlie 3"
+     },
+     {
+      "label": "D",
+      "text": "delta 3"
+     }
+    ],
+    "question_number": 4,
+    "question_text": "Identify the author of the epic poem about the Trojan war",
+    "question_type": "MCQ"
+   },
+   {
+    "chapter": null,
+    "difficulty": "Easy",
+    "id": "00000000-0000-4000-8000-000000000006",
+    "marks": 1,
+    "options": [
+     {
+      "label": "A",
+      "text": "alpha 4"
+     },
+     {
+      "label": "B",
+      "text": "bravo 4"
+     },
+     {
+      "label": "C",
+      "text": "charlie 4"
+     },
+     {
+      "label": "D",
+      "text": "delta 4"
+     }
+    ],
+    "question_number": 5,
+    "question_text": "Compute the molar mass of anhydrous sodium carbonate crystals",
+    "question_type": "MCQ"
+   },
+   {
+    "chapter": null,
+    "difficulty": "Easy",
+    "id": "00000000-0000-4000-8000-000000000007",
+    "marks": 1,
+    "options": [
+     {
+      "label": "A",
+      "text": "alpha 5"
+     },
+     {
+      "label": "B",
+      "text": "bravo 5"
+     },
+     {
+      "label": "C",
+      "text": "charlie 5"
+     },
+     {
+      "label": "D",
+      "text": "delta 5"
+     }
+    ],
+    "question_number": 6,
+    "question_text": "Evaluate the definite integral of sine between zero and pi",
+    "question_type": "MCQ"
+   }
+  ],
+  "resumed": true,
+  "retry_of": null,
+  "server_now": "2026-12-01T10:00:00Z",
+  "show_explanation": true,
+  "started_at": "2026-12-01T10:00:00Z",
+  "subject": "Science",
+  "title": "Mock Test"
+ },
+ "start": {
+  "allow_back_navigation": true,
+  "answer_mode": "after_test",
+  "attempt_id": "00000000-0000-4000-8000-000000000008",
+  "class_grade": "10",
+  "contest_id": "00000000-0000-4000-8000-000000000001",
+  "deadline_at": "2026-12-01T11:00:00Z",
+  "duration_minutes": 60,
+  "enable_camera": true,
+  "enable_tab_detection": true,
+  "max_warnings": 5,
+  "progress": null,
+  "questions": [
+   {
+    "chapter": null,
+    "difficulty": "Easy",
+    "id": "00000000-0000-4000-8000-000000000002",
+    "marks": 1,
+    "options": [
+     {
+      "label": "A",
+      "text": "alpha 0"
+     },
+     {
+      "label": "B",
+      "text": "bravo 0"
+     },
+     {
+      "label": "C",
+      "text": "charlie 0"
+     },
+     {
+      "label": "D",
+      "text": "delta 0"
+     }
+    ],
+    "question_number": 1,
+    "question_text": "Calculate the electrostatic potential energy of two point charges",
+    "question_type": "MCQ"
+   },
+   {
+    "chapter": null,
+    "difficulty": "Easy",
+    "id": "00000000-0000-4000-8000-000000000003",
+    "marks": 1,
+    "options": [
+     {
+      "label": "A",
+      "text": "alpha 1"
+     },
+     {
+      "label": "B",
+      "text": "bravo 1"
+     },
+     {
+      "label": "C",
+      "text": "charlie 1"
+     },
+     {
+      "label": "D",
+      "text": "delta 1"
+     }
+    ],
+    "question_number": 2,
+    "question_text": "Which organelle synthesises adenosine triphosphate in eukaryotic cells",
+    "question_type": "MCQ"
+   },
+   {
+    "chapter": null,
+    "difficulty": "Easy",
+    "id": "00000000-0000-4000-8000-000000000004",
+    "marks": 1,
+    "options": [
+     {
+      "label": "A",
+      "text": "alpha 2"
+     },
+     {
+      "label": "B",
+      "text": "bravo 2"
+     },
+     {
+      "label": "C",
+      "text": "charlie 2"
+     },
+     {
+      "label": "D",
+      "text": "delta 2"
+     }
+    ],
+    "question_number": 3,
+    "question_text": "Determine the discriminant of the quadratic equation provided below",
+    "question_type": "MCQ"
+   },
+   {
+    "chapter": null,
+    "difficulty": "Easy",
+    "id": "00000000-0000-4000-8000-000000000005",
+    "marks": 1,
+    "options": [
+     {
+      "label": "A",
+      "text": "alpha 3"
+     },
+     {
+      "label": "B",
+      "text": "bravo 3"
+     },
+     {
+      "label": "C",
+      "text": "charlie 3"
+     },
+     {
+      "label": "D",
+      "text": "delta 3"
+     }
+    ],
+    "question_number": 4,
+    "question_text": "Identify the author of the epic poem about the Trojan war",
+    "question_type": "MCQ"
+   },
+   {
+    "chapter": null,
+    "difficulty": "Easy",
+    "id": "00000000-0000-4000-8000-000000000006",
+    "marks": 1,
+    "options": [
+     {
+      "label": "A",
+      "text": "alpha 4"
+     },
+     {
+      "label": "B",
+      "text": "bravo 4"
+     },
+     {
+      "label": "C",
+      "text": "charlie 4"
+     },
+     {
+      "label": "D",
+      "text": "delta 4"
+     }
+    ],
+    "question_number": 5,
+    "question_text": "Compute the molar mass of anhydrous sodium carbonate crystals",
+    "question_type": "MCQ"
+   },
+   {
+    "chapter": null,
+    "difficulty": "Easy",
+    "id": "00000000-0000-4000-8000-000000000007",
+    "marks": 1,
+    "options": [
+     {
+      "label": "A",
+      "text": "alpha 5"
+     },
+     {
+      "label": "B",
+      "text": "bravo 5"
+     },
+     {
+      "label": "C",
+      "text": "charlie 5"
+     },
+     {
+      "label": "D",
+      "text": "delta 5"
+     }
+    ],
+    "question_number": 6,
+    "question_text": "Evaluate the definite integral of sine between zero and pi",
+    "question_type": "MCQ"
+   }
+  ],
+  "resumed": false,
+  "retry_of": null,
+  "server_now": "2026-12-01T10:00:00Z",
+  "show_explanation": true,
+  "started_at": "2026-12-01T10:00:00Z",
+  "subject": "Science",
+  "title": "Mock Test"
+ },
+ "start_after_done": {
+  "attempt_id": "00000000-0000-4000-8000-000000000008",
+  "code": "ALREADY_SUBMITTED",
+  "detail": "Maximum attempts (1) reached"
+ },
+ "submit": {
+  "answered_count": 4,
+  "attempt_id": "00000000-0000-4000-8000-000000000008",
+  "late": false,
+  "percentage": 66.67,
+  "questions_with_answers": [
+   {
+    "chapter": null,
+    "correct_answer": "A",
+    "difficulty": "Easy",
+    "explanation": "Because reason number 0 applies",
+    "id": "00000000-0000-4000-8000-000000000002",
+    "marks": 1,
+    "options": [
+     {
+      "label": "A",
+      "text": "alpha 0"
+     },
+     {
+      "label": "B",
+      "text": "bravo 0"
+     },
+     {
+      "label": "C",
+      "text": "charlie 0"
+     },
+     {
+      "label": "D",
+      "text": "delta 0"
+     }
+    ],
+    "question_number": 1,
+    "question_text": "Calculate the electrostatic potential energy of two point charges",
+    "question_type": "MCQ"
+   },
+   {
+    "chapter": null,
+    "correct_answer": "B",
+    "difficulty": "Easy",
+    "explanation": "Because reason number 1 applies",
+    "id": "00000000-0000-4000-8000-000000000003",
+    "marks": 1,
+    "options": [
+     {
+      "label": "A",
+      "text": "alpha 1"
+     },
+     {
+      "label": "B",
+      "text": "bravo 1"
+     },
+     {
+      "label": "C",
+      "text": "charlie 1"
+     },
+     {
+      "label": "D",
+      "text": "delta 1"
+     }
+    ],
+    "question_number": 2,
+    "question_text": "Which organelle synthesises adenosine triphosphate in eukaryotic cells",
+    "question_type": "MCQ"
+   },
+   {
+    "chapter": null,
+    "correct_answer": "C",
+    "difficulty": "Easy",
+    "explanation": "Because reason number 2 applies",
+    "id": "00000000-0000-4000-8000-000000000004",
+    "marks": 1,
+    "options": [
+     {
+      "label": "A",
+      "text": "alpha 2"
+     },
+     {
+      "label": "B",
+      "text": "bravo 2"
+     },
+     {
+      "label": "C",
+      "text": "charlie 2"
+     },
+     {
+      "label": "D",
+      "text": "delta 2"
+     }
+    ],
+    "question_number": 3,
+    "question_text": "Determine the discriminant of the quadratic equation provided below",
+    "question_type": "MCQ"
+   },
+   {
+    "chapter": null,
+    "correct_answer": "D",
+    "difficulty": "Easy",
+    "explanation": "Because reason number 3 applies",
+    "id": "00000000-0000-4000-8000-000000000005",
+    "marks": 1,
+    "options": [
+     {
+      "label": "A",
+      "text": "alpha 3"
+     },
+     {
+      "label": "B",
+      "text": "bravo 3"
+     },
+     {
+      "label": "C",
+      "text": "charlie 3"
+     },
+     {
+      "label": "D",
+      "text": "delta 3"
+     }
+    ],
+    "question_number": 4,
+    "question_text": "Identify the author of the epic poem about the Trojan war",
+    "question_type": "MCQ"
+   },
+   {
+    "chapter": null,
+    "correct_answer": "A",
+    "difficulty": "Easy",
+    "explanation": "Because reason number 4 applies",
+    "id": "00000000-0000-4000-8000-000000000006",
+    "marks": 1,
+    "options": [
+     {
+      "label": "A",
+      "text": "alpha 4"
+     },
+     {
+      "label": "B",
+      "text": "bravo 4"
+     },
+     {
+      "label": "C",
+      "text": "charlie 4"
+     },
+     {
+      "label": "D",
+      "text": "delta 4"
+     }
+    ],
+    "question_number": 5,
+    "question_text": "Compute the molar mass of anhydrous sodium carbonate crystals",
+    "question_type": "MCQ"
+   },
+   {
+    "chapter": null,
+    "correct_answer": "B",
+    "difficulty": "Easy",
+    "explanation": "Because reason number 5 applies",
+    "id": "00000000-0000-4000-8000-000000000007",
+    "marks": 1,
+    "options": [
+     {
+      "label": "A",
+      "text": "alpha 5"
+     },
+     {
+      "label": "B",
+      "text": "bravo 5"
+     },
+     {
+      "label": "C",
+      "text": "charlie 5"
+     },
+     {
+      "label": "D",
+      "text": "delta 5"
+     }
+    ],
+    "question_number": 6,
+    "question_text": "Evaluate the definite integral of sine between zero and pi",
+    "question_type": "MCQ"
+   }
+  ],
+  "results_pending": false,
+  "retry": false,
+  "retry_of": null,
+  "score": 4,
+  "status": "submitted",
+  "submitted_at": "2026-12-01T10:15:00Z",
+  "submitted_via": "manual",
+  "time_taken_seconds": 900,
+  "total_marks": 6,
+  "total_questions": 6
+ },
+ "submit_again": {
+  "answered_count": 4,
+  "attempt_id": "00000000-0000-4000-8000-000000000008",
+  "late": false,
+  "percentage": 66.67,
+  "questions_with_answers": [
+   {
+    "chapter": null,
+    "correct_answer": "A",
+    "difficulty": "Easy",
+    "explanation": "Because reason number 0 applies",
+    "id": "00000000-0000-4000-8000-000000000002",
+    "marks": 1,
+    "options": [
+     {
+      "label": "A",
+      "text": "alpha 0"
+     },
+     {
+      "label": "B",
+      "text": "bravo 0"
+     },
+     {
+      "label": "C",
+      "text": "charlie 0"
+     },
+     {
+      "label": "D",
+      "text": "delta 0"
+     }
+    ],
+    "question_number": 1,
+    "question_text": "Calculate the electrostatic potential energy of two point charges",
+    "question_type": "MCQ"
+   },
+   {
+    "chapter": null,
+    "correct_answer": "B",
+    "difficulty": "Easy",
+    "explanation": "Because reason number 1 applies",
+    "id": "00000000-0000-4000-8000-000000000003",
+    "marks": 1,
+    "options": [
+     {
+      "label": "A",
+      "text": "alpha 1"
+     },
+     {
+      "label": "B",
+      "text": "bravo 1"
+     },
+     {
+      "label": "C",
+      "text": "charlie 1"
+     },
+     {
+      "label": "D",
+      "text": "delta 1"
+     }
+    ],
+    "question_number": 2,
+    "question_text": "Which organelle synthesises adenosine triphosphate in eukaryotic cells",
+    "question_type": "MCQ"
+   },
+   {
+    "chapter": null,
+    "correct_answer": "C",
+    "difficulty": "Easy",
+    "explanation": "Because reason number 2 applies",
+    "id": "00000000-0000-4000-8000-000000000004",
+    "marks": 1,
+    "options": [
+     {
+      "label": "A",
+      "text": "alpha 2"
+     },
+     {
+      "label": "B",
+      "text": "bravo 2"
+     },
+     {
+      "label": "C",
+      "text": "charlie 2"
+     },
+     {
+      "label": "D",
+      "text": "delta 2"
+     }
+    ],
+    "question_number": 3,
+    "question_text": "Determine the discriminant of the quadratic equation provided below",
+    "question_type": "MCQ"
+   },
+   {
+    "chapter": null,
+    "correct_answer": "D",
+    "difficulty": "Easy",
+    "explanation": "Because reason number 3 applies",
+    "id": "00000000-0000-4000-8000-000000000005",
+    "marks": 1,
+    "options": [
+     {
+      "label": "A",
+      "text": "alpha 3"
+     },
+     {
+      "label": "B",
+      "text": "bravo 3"
+     },
+     {
+      "label": "C",
+      "text": "charlie 3"
+     },
+     {
+      "label": "D",
+      "text": "delta 3"
+     }
+    ],
+    "question_number": 4,
+    "question_text": "Identify the author of the epic poem about the Trojan war",
+    "question_type": "MCQ"
+   },
+   {
+    "chapter": null,
+    "correct_answer": "A",
+    "difficulty": "Easy",
+    "explanation": "Because reason number 4 applies",
+    "id": "00000000-0000-4000-8000-000000000006",
+    "marks": 1,
+    "options": [
+     {
+      "label": "A",
+      "text": "alpha 4"
+     },
+     {
+      "label": "B",
+      "text": "bravo 4"
+     },
+     {
+      "label": "C",
+      "text": "charlie 4"
+     },
+     {
+      "label": "D",
+      "text": "delta 4"
+     }
+    ],
+    "question_number": 5,
+    "question_text": "Compute the molar mass of anhydrous sodium carbonate crystals",
+    "question_type": "MCQ"
+   },
+   {
+    "chapter": null,
+    "correct_answer": "B",
+    "difficulty": "Easy",
+    "explanation": "Because reason number 5 applies",
+    "id": "00000000-0000-4000-8000-000000000007",
+    "marks": 1,
+    "options": [
+     {
+      "label": "A",
+      "text": "alpha 5"
+     },
+     {
+      "label": "B",
+      "text": "bravo 5"
+     },
+     {
+      "label": "C",
+      "text": "charlie 5"
+     },
+     {
+      "label": "D",
+      "text": "delta 5"
+     }
+    ],
+    "question_number": 6,
+    "question_text": "Evaluate the definite integral of sine between zero and pi",
+    "question_type": "MCQ"
+   }
+  ],
+  "results_pending": false,
+  "retry": false,
+  "retry_of": null,
+  "score": 4,
+  "status": "submitted",
+  "submitted_at": "2026-12-01T10:15:00Z",
+  "submitted_via": "manual",
+  "time_taken_seconds": 900,
+  "total_marks": 6,
+  "total_questions": 6
+ }
+}
