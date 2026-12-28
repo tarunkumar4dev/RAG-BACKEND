@@ -101,7 +101,9 @@ def can_give_again(result: Optional[dict], review_blocked) -> bool:
     model and not held for review. Anything else is exactly what a teacher re-checks to get a fresh reading."""
     r = result if isinstance(result, dict) else {}
     fallback = any((f or {}).get("code") == "FALLBACK_MODEL" for f in r.get("sheet_flags") or [])
-    return bool(r.get("graded_questions")) and not review_blocked and not fallback
+    # key_recheck: the teacher asked for a re-mark because the answer key changed
+    return (bool(r.get("graded_questions")) and not review_blocked and not fallback
+            and not r.get("key_recheck"))
 
 
 def same_inputs(fp: dict, others: list, student_name) -> list:

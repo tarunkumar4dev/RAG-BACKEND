@@ -216,7 +216,7 @@ def test_recheck_after_done_grades_again(db, storage, monkeypatch):
     enqueue(db, [a])
     worker(db, storage).run()
     assert sheet(db, a)["status"] == "approved"
-    db.q("update check_sessions set strictness = 'strict' where id = %s", (sid,))   # something changed
+    db.q("update check_sessions set strictness = 'hard' where id = %s", (sid,))   # something changed
     assert enqueue(db, [a]) == {"queued": 1}                      # "Check again" on a final copy
     assert sheet(db, a)["status"] == "checking"
     j = job_of(db, f"copy:{a}")
