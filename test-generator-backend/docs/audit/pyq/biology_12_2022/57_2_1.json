@@ -1,0 +1,263 @@
+{
+ "exam": "CBSE",
+ "year": 2022,
+ "subject": "Biology",
+ "class_grade": "12",
+ "paper": "57/2/1",
+ "source_pdf": "57_2_1_Biology.pdf",
+ "questions": [
+  {
+   "question_number": "1",
+   "part": "A",
+   "chapter": "Human Health and Disease",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "easy",
+   "en": {
+    "text": "Though filariasis is not fatal, but the disease in humans is responsible for considerable suffering, gross deformities and disability. Write the scientific name of any two helminth worms causing the disease and state two chronic manifestations of filariasis.",
+    "options": []
+   },
+   "hi": {
+    "text": "यद्यपि फाइलरेसिस मार्क (घातक) रोग नहीं है, परन्तु मानव में वह रोग काफी पीड़ा, घोर विरूपताओं और विकलांगता का कारक है । ऐसे किन्हीं दो हेलिंथ कृमि के वैज्ञानिक नाम लिखिए जो इस रोग के कारक हैं तथा फाइलरेसिस के कारण दो दीर्घकालिक प्रभावों (अभिव्यक्तियों) का उल्लेख भी कीजिए ।",
+    "options": []
+   },
+   "answer": "Wuchereria bancrofti and Wuchereria malayi. Inflammation of the organs in which they live for many years, inflammation of lymphatic vessels of the lower limbs, deformities in genital organs (any two)"
+  },
+  {
+   "question_number": "2",
+   "part": "A",
+   "chapter": "Microbes in Human Welfare",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "easy",
+   "en": {
+    "text": "\"Curd is easier to digest by humans than milk.\" Justify, giving two suitable reasons.",
+    "options": []
+   },
+   "hi": {
+    "text": "\"मानवों में दूध के पाचन की अपेक्षा दही का पाचन अधिक सरल है ।\" दो समुचित कारणों की सहायता से कथन का औचित्य सिद्ध कीजिए ।",
+    "options": []
+   },
+   "answer": "LAB produce acids that coagulate milk. Partially digests milk proteins."
+  },
+  {
+   "question_number": "3(a)",
+   "part": "A",
+   "chapter": "Human Health and Disease",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "A person suffering from AIDS dies of opportunistic infections (ARC) i.e., infections that could have been otherwise overcome. (i) State one reason as to why an 'HIV' patient dies of 'opportunistic infections'. (ii) Give the scientific name of one bacterium and one parasite which mainly attack a person suffering from AIDS. (iii) Write the full form of the name of the widely used diagnostic test for AIDS.",
+    "options": []
+   },
+   "hi": {
+    "text": "(क) एड्स से पीड़ित एक व्यक्ति की समयानुवर्ती संक्रमण (आर.सी.) के कारण मृत्यु हो जाती है, अर्थात् वह संक्रमण जिन्हें समय रहते इलाज द्वारा डाला जा सकता था । (i) 'एच.आई.वी.' के रोगी की 'समयानुवर्ती संक्रमण' के कारण मृत्यु क्यों होती है ? किसी एक कारण का उल्लेख कीजिए । (ii) एक जीवाणु तथा एक परजीवी का वैज्ञानिक नाम लिखिए जो मुख्यतः एड्स संक्रमित व्यक्ति पर हमला करता है । (iii) एड्स के लिए व्यापक रूप से उपयोग किए जाने वाले नैदानिक परीक्षण का पूरा नाम लिखिए ।",
+    "options": []
+   },
+   "answer": "Decrease in the number of helper T-lymphocytes / weakened immunity. Bacterium- Mycobacterium; Parasite- Toxoplasma. Enzyme Linked Immuno-sorbent Assay / Polymerase Chain Reaction."
+  },
+  {
+   "question_number": "3(b)",
+   "part": "A",
+   "chapter": "Human Health and Disease",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "easy",
+   "en": {
+    "text": "In spite of the statutory warning on cigarette packets against 'smoking' and its injurious effects on health, smoking is still prevalent in the society. Enumerate four important health hazards to a smoker.",
+    "options": []
+   },
+   "hi": {
+    "text": "(ख) 'धूम्रपान' के कारण स्वास्थ्य पर पड़ने वाले दुष्प्रभाव से संबंधित सिगरेट के पैकेटों पर छपी चेतावनी के बावजूद समाज में धूम्रपान की आदत बनी हुई है । धूम्रपान करने वाले के स्वास्थ्य के लिए चार प्रमुख खतरों का उल्लेख कीजिए ।",
+    "options": []
+   },
+   "answer": "Increased CO content in blood, reduced concentration of haem bound oxygen / oxygen deficiency in the body, increased incidence of cancers (of lung / urinary bladder / throat), bronchitis, emphysema, coronary heart disease, gastric ulcer, raised blood pressure, increased heart rate. (any four points)"
+  },
+  {
+   "question_number": "5",
+   "part": "A",
+   "chapter": "Organisms and Populations",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "Explain the two physiological attributes which enable a kangaroo rat to survive in desert conditions.",
+    "options": []
+   },
+   "hi": {
+    "text": "कंगारू चूहे के ऐसे दो कार्यिकीय अभिलक्षणों की व्याख्या कीजिए जो उसे मरुस्थल परिस्थितियों में रहने के जीवक्षम (योग्य) बनाते हैं।",
+    "options": []
+   },
+   "answer": "Internal fat oxidation (water is by product), concentrated urine /minimal volume of water is used to remove excretory products"
+  },
+  {
+   "question_number": "6(a)",
+   "part": "A",
+   "chapter": "Biodiversity and Conservation",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "(i) Identify the graph that depicts (I) tropical region, and (II) temperate region, respectively.\n(ii) Which of the two regions, (X) or (Y), will show high biological diversity and why ? Give two reasons.",
+    "options": []
+   },
+   "hi": {
+    "text": "(i) ग्राफ को पहचानिए जो क्रमशः (I) उष्णकटिबंधीय क्षेत्र, तथा (II) शीतोष्ण क्षेत्र दर्शाता है।\n(ii) क्षेत्र (X) अथवा क्षेत्र (Y) में से कौन-सा क्षेत्र अधिक जैव विविधता दर्शाएगा तथा क्यों ? दो कारण दीजिए।",
+    "options": []
+   },
+   "answer": "(i) (I) Y, (II) X\n(ii) Y will show high biological diversity, Reason : less seasonal / constant and predictable environment, more solar energy available for species diversification"
+  },
+  {
+   "question_number": "6(b)",
+   "part": "A",
+   "chapter": "Organisms and Populations",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "(i) When prickly pear cactus was introduced into Australia in early 1920s, it caused havoc and ecosystem instability by achieving very high population densities. Explain the reason for its rapid spread into millions of hectares of rangeland.\n(ii) State the importance of 'Prey-predator' relationship in a habitat.",
+    "options": []
+   },
+   "hi": {
+    "text": "(i) सन् 1920 के आरम्भ में जब ऑस्ट्रेलिया में नागफनी को लाया गया तो उसने वहाँ बहुत तेजी से फैल कर तबाही मचा दी तथा बहुत अधिक समष्टि घनत्व वाली प्रजाति बन कर पारिंतंत्र को अस्थिर कर दिया । इसके वहाँ लाखों हेक्टैक्टर क्षेत्रमें तेज़ी से फैलने के कारण की व्याख्या कीजिए।\n(ii) एक आवास में 'शिकार तथा परभक्षी' के पारस्परिक संबंध के महत्त्व का उल्लेख कीजिए।",
+    "options": []
+   },
+   "answer": "(i) Does not have its natural predators.\n(ii) predators act as conduits for energy transfer across trophic levels, they keep prey population under control, predators help in maintaining species diversity in a community by reducing competition among prey species, if a predator is too efficient and over exploits its prey then the prey become extinct followed by predator / predators are prudent in nature."
+  },
+  {
+   "question_number": "7",
+   "part": "B",
+   "chapter": "Human Health and Disease",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "hard",
+   "en": {
+    "text": "When Plasmodium sp. (malarial parasite) enters the human body, it reproduces asexually and increases its number. During this course, the affected person suffers from malaria. After a number of asexual cycles, the parasite, in order to complete its life cycle, enters the sexual phase of its life. Trace the sexual stages in the life cycle of Plasmodium in a female Anopheles mosquito, when it bites an infected person, up to the formation of mature infective stages of the parasite.",
+    "options": []
+   },
+   "hi": {
+    "text": "जब प्लैज़्मोडियम स्प. (मलेरिया परजीवी) मानव शरीर में प्रविष्ट होते हैं तब यह अलैंगिक प्रजनन द्वारा अपनी संख्या बढ़ाते रहते हैं । इस अवधि में प्रभावित व्यक्ति मलेरिया से पीड़ित (संक्रमित) रहता है । अलैंगिक प्रजनन के अनेक चक्रों के बाद परजीवी अपना जीवन चक्र पूरा करने हेतु लैंगिक प्रावस्था में प्रवेश करता है । जब एक मादा ऐनोफेलीज मच्छर संक्रमित रोगी को काटती है, तो प्लैज़्मोडियम के जीवन चक्र में विकसित परिपक्व संक्रामक अवस्था के बनने तक के विभिन्न लैंगिक चरणों को दर्शाइए।",
+    "options": []
+   },
+   "answer": "Sexual Stage (gametocytes) develop in RBC, gametocytes are taken by female Anopheles mosquito with blood meal, fertilisation and development take place in the mosquito’s gut, mature infective stages (sporozoites) escape from gut, migrate to mosquito’s salivary glands, when the mosquito bites another human sporozoites are injected with bite"
+  },
+  {
+   "question_number": "8",
+   "part": "B",
+   "chapter": "Human Health and Disease",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "(a) Name and state the type of immunity that acts as a 'biological shield' to the developing foetus against many infections in the mother’s womb.\n(b) A large proportion of infants remain free from potent infections at least three months after birth, or even longer if breast fed. Explain, giving suitable reasons.",
+    "options": []
+   },
+   "hi": {
+    "text": "(a) उस प्रकार की प्रतिरक्षा का नाम लिखकर उसका उल्लेख कीजिए जो कई संक्रमणों के विरुद्ध गर्भस्थ भ्रूण के लिए 'जैविक (सुरक्षा) डाल' के रूप में कार्य करता है ।\n(b) माँ के दुग्ध का स्तनपान करने वाले अधिकतर नवजात शिशु जन्म से कम-से-कम तीन महीने अथवा इससे भी अधिक समय तक रोगों के संभावित संक्रमण से मुक्त रहते हैं । समुचित कारणों की सहायता से व्याख्या कीजिए।",
+    "options": []
+   },
+   "answer": "(a) Passive immunity, when readymade antibodies are directly given to protect the body against foreign agents\n(b) The yellowish fluid colostrum secreted by mothers during initial days of lactation, abundant antibodies (IgA) to protect the infant."
+  },
+  {
+   "question_number": "9",
+   "part": "B",
+   "chapter": "Biotechnology Principles and Processes",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "With the advent of sophisticated techniques of genetic engineering, we can now readily purify and isolate DNA. Name and explain the different steps involved in the separation and isolation of DNA fragments once cut by restriction endonucleases.",
+    "options": []
+   },
+   "hi": {
+    "text": "आधुनिक प्रौद्योगिकी की आनुवंशिक इंजीनियरिंग तकनीकों के विकास से अब हम डी.एन.ए. को सरलता से पृथक कर परिशुद्ध कर सकते हैं । प्रतिबंध एंडोन्यूक्लिएज़ों द्वारा काटे गए डी.एन.ए. खंडों के पृथक्करण तथा विलगन के विभिन्न चरणों का नाम लिख कर उनकी व्याख्या कीजिए ।",
+    "options": []
+   },
+   "answer": "Gel electrophoresis\nNegatively charged DNA fragments (produced by restriction endonuclease) move towards anode through agarose gel, smaller fragments move further, separated fragments are stained with ethidium bromide, followed by exposure to UV radiation, extraction of DNA bands by elution."
+  },
+  {
+   "question_number": "10(a)",
+   "part": "B",
+   "chapter": "Biodiversity and Conservation",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "\"Some species in an ecosystem exert greater influence in driving major ecosystem services than others.\" How did Paul Ehrlich explain this concept in his 'rivet popper hypothesis' ?",
+    "options": []
+   },
+   "hi": {
+    "text": "\"किसी पारितंत्र में कुछ प्रजातियाँ (स्पीशीज) पारितंत्र के मुख्य कार्यों को अन्य स्पीशीज की अपेक्षा अधिक प्रभावित करती हैं ।\" पॉल एहरलिक ने अपनी 'रिवेट पोपर परिकल्पना' द्वारा इसकी व्याख्या किस प्रकार की ?",
+    "options": []
+   },
+   "answer": "Paul – Ehrlich compared Airplane with ecosystem, in an airplane (ecosystem) all parts are joined together using thousands of rivets (species), if every passenger travelling in it starts popping a rivet to take home (causing a species to become extinct), it may not affect flight safety (proper functioning of ecosystem) initially, if more and more rivets are removed then the plane becomes dangerously weak over a period of time, loss of rivets on the wings (Key species that drives major ecosystem functions) is a more serious threat to flight"
+  },
+  {
+   "question_number": "10(b)",
+   "part": "B",
+   "chapter": "Biodiversity and Conservation",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "(i) How has the introduction of Nile Perch into Lake Victoria in East Africa had a devastating effect on the indigenous species in the lake ?\n(ii) Name two invasive weed species which have posed a threat to the existence of our native species.",
+    "options": []
+   },
+   "hi": {
+    "text": "(i) जब नाइल पर्च को पूर्व अफ्रीका की विक्टोरिया झील में डाला गया तो झील की स्थानिक प्रजातियों पर किस प्रकार विनाशकारी प्रभाव पड़ा ?\n(ii) ऐसी दो विदेश खरपतवार प्रजातियों (स्पीशीज) के नाम लिखिए जो हमारे देश की देशज प्रजातियों के अस्तित्व के लिए विनाशकारी सिद्ध हुई हैं ।",
+    "options": []
+   },
+   "answer": "Extinction of an ecologically unique assemblage of more than 200 species of cichlid fish in the lake\ncarrot grass / (Parthenium), Lantana , water hyacinth / (Eichhornia)"
+  },
+  {
+   "question_number": "11",
+   "part": "B",
+   "chapter": "Biodiversity and Conservation",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Given below is a picture of a natural large habitat that is being continuously broken into smaller patches. This process is continuing, increasing and expanding over time due to human impact, thereby posing a great risk to the existence of species in the habitat.\nHabitat loss due to creation of 'patches' in a habitat\n(a) Do you agree with the above statement ? Give two suitable reasons in support of your answer.\n(b) Write the ecological term used for such patches formed in an original habitat.",
+    "options": []
+   },
+   "hi": {
+    "text": "नीचे दिए गए चित्र में एक प्राकृतिक बृहत् आवास को दर्शाया गया है, जो मानव गतिविधियों के कारण क्रमिक रूप से लगातार छोटे-छोटे खण्डों में विभाजित होता जा रहा है । यह गतिविधियाँ प्रजातियों के लिए उनके ही आवास में उनके अस्तित्व के लिए बड़ा खतरा बन गई हैं ।\nआवास में बने छोटे 'खण्ड' के कारण आवास हानि\n(a) क्या आप उपयुक्त कथन से सहमत हैं ? अपने उत्तर की पुष्टि में दो समुचित कारण दीजिए ।\n(b) मौलिक आवास का इस प्रकार खण्डों में विभाजन के लिए पारिस्थितिक शब्दावली का नाम लिखिए ।",
+    "options": []
+   },
+   "answer": "Yes\nDegradation of habitats by fragmentation threatens the survival of many species / mammals / birds / migratory birds which require large territories (are badly affected), leading to decline of population.\nFragments / Fragmentation"
+  },
+  {
+   "question_number": "12",
+   "part": "B",
+   "chapter": "Biotechnology and its Applications",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "easy",
+   "en": {
+    "text": "An application of biotechnology in agriculture involves production of pest resistant plants using 'cry' genes from a bacterium. Name the bacterium. Explain why the 'cry' gene kills the pest but not the bacterium itself.",
+    "options": []
+   },
+   "hi": {
+    "text": "कृषि में जैव प्रौद्योगिकी द्वारा एक जीवाणु से 'क्राई' जीन के उपयोग द्वारा पीड़करोधी पौधों को विकसित किया गया है । उस जीवाणु का नाम लिखिए । समझाइए कि क्यों यह 'क्राई' जीन कीट को तो मार देता है, परन्तु जीवाणु के लिए यह घातक नहीं है ।",
+    "options": []
+   },
+   "answer": "Bacillus thuringiensis\nBacillus thuringiensis forms protein crystals which exist as inactive toxin / protoxin, therefore do not kill it.\nThe ingested inactive toxin in insect gets solubilise / become active, due to alkaline pH of insect’s gut thereby killing the insect."
+  }
+ ],
+ "marking_scheme": "MS_57_2_1_Biology.pdf",
+ "key_disagreements": [],
+ "total_marks": 35,
+ "omitted": [
+  {
+   "number": "4",
+   "marks": 2,
+   "why": "figure"
+  },
+  {
+   "number": "13",
+   "marks": 5,
+   "why": "figure"
+  }
+ ]
+}

@@ -1,0 +1,823 @@
+{
+ "exam": "CBSE",
+ "year": 2023,
+ "subject": "Chemistry",
+ "class_grade": "12",
+ "paper": "56/1/1",
+ "source_pdf": "56_1_1_Chemistry.pdf",
+ "questions": [
+  {
+   "question_number": "1",
+   "part": "A",
+   "chapter": "Solutions",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "The colligative property used for the determination of molar mass of polymers and proteins is :",
+    "options": [
+     "Osmotic pressure",
+     "Depression in freezing point",
+     "Relative lowering in vapour pressure",
+     "Elevation in boiling point"
+    ]
+   },
+   "hi": {
+    "text": "बहुल्कों और प्रोटीनों के मोलर द्रव्यमान निर्धारण के लिए निम्नलिखित में से कौन-सा अणुसंख्य गुणधर्म प्रयुक्त होता है ?",
+    "options": [
+     "परासरण दाब",
+     "हिमांक में अवनमन",
+     "वाष्प दाब का आपेक्षित अवनमन",
+     "क्वथनांक का उन्नयन"
+    ]
+   },
+   "answer": "A: Osmotic pressure"
+  },
+  {
+   "question_number": "2",
+   "part": "A",
+   "chapter": "Solutions",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Low concentration of oxygen in the blood and tissues of people living at high altitude is due to :",
+    "options": [
+     "high atmospheric pressure",
+     "low temperature",
+     "low atmospheric pressure",
+     "both low temperature and high atmospheric pressure"
+    ]
+   },
+   "hi": {
+    "text": "अधिक ऊँचाई वाली जगहों पर रहने वाले लोगों के रुधिर और ऊतकों में ऑक्सीजन सांद्रता निम्न होने का कारण है :",
+    "options": [
+     "उच्च वायुमंडलीय दाब",
+     "निम्न ताप",
+     "निम्न वायुमंडलीय दाब",
+     "निम्न ताप और उच्च वायुमंडलीय दाब दोनों"
+    ]
+   },
+   "answer": "C: low atmospheric pressure"
+  },
+  {
+   "question_number": "3",
+   "part": "A",
+   "chapter": "Electrochemistry",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "The correct cell to represent the following reaction is :\nZn + 2Ag+ → Zn2+ + 2Ag",
+    "options": [
+     "2Ag | Ag+ || Zn | Zn2+",
+     "Ag+ | Ag || Zn2+ | Zn",
+     "Ag | Ag+ || Zn | Zn2+",
+     "Zn | Zn2+ || Ag+ | Ag"
+    ]
+   },
+   "hi": {
+    "text": "निम्नलिखित अभिक्रिया के लिए सही सेल निरूपण है :\nZn + 2Ag+ → Zn2+ + 2Ag",
+    "options": [
+     "2Ag | Ag+ || Zn | Zn2+",
+     "Ag+ | Ag || Zn2+ | Zn",
+     "Ag | Ag+ || Zn | Zn2+",
+     "Zn | Zn2+ || Ag+ | Ag"
+    ]
+   },
+   "answer": "D: Zn | Zn2+ || Ag+ | Ag"
+  },
+  {
+   "question_number": "4",
+   "part": "A",
+   "chapter": "Electrochemistry",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "ΔG and E°cell for a spontaneous reaction will be :",
+    "options": [
+     "positive, negative",
+     "negative, negative",
+     "negative, positive",
+     "positive, positive"
+    ]
+   },
+   "hi": {
+    "text": "एक स्वतः प्रवर्तित अभिक्रिया के लिए ΔG और E°सेल होंगे :",
+    "options": [
+     "धनात्मक, ऋनात्मक",
+     "ऋनात्मक, ऋनात्मक",
+     "ऋनात्मक, धनात्मक",
+     "धनात्मक, धनात्मक"
+    ]
+   },
+   "answer": "C: negative, positive"
+  },
+  {
+   "question_number": "5",
+   "part": "A",
+   "chapter": "Chemical Kinetics",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Which of the following is affected by catalyst ?",
+    "options": [
+     "ΔH",
+     "ΔG",
+     "Ea",
+     "ΔS"
+    ]
+   },
+   "hi": {
+    "text": "निम्नलिखित में से कौन-सा उत्प्रेरक से प्रभावित होता है ?",
+    "options": [
+     "ΔH",
+     "ΔG",
+     "Ea",
+     "ΔS"
+    ]
+   },
+   "answer": "C: Ea"
+  },
+  {
+   "question_number": "6",
+   "part": "A",
+   "chapter": "Chemical Kinetics",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "The order of the reaction\nH2 (g) + Cl2 (g) ->(hv) 2HCl (g) is :",
+    "options": [
+     "2",
+     "1",
+     "0",
+     "3"
+    ]
+   },
+   "hi": {
+    "text": "H2 (g) + Cl2 (g) ->(hv) 2HCl (g) के लिए अभिक्रिया कोटि है :",
+    "options": [
+     "2",
+     "1",
+     "0",
+     "3"
+    ]
+   },
+   "answer": "C: Full mark to be awarded for any option"
+  },
+  {
+   "question_number": "7",
+   "part": "A",
+   "chapter": "The d- and f-Block Elements",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "The most common and stable oxidation state of a Lanthanoid is :",
+    "options": [
+     "+2",
+     "+3",
+     "+4",
+     "+6"
+    ]
+   },
+   "hi": {
+    "text": "लैंथेनाइड की सर्वाधिक सामान्य और स्थायी ऑक्सीकरण अवस्था है :",
+    "options": [
+     "+2",
+     "+3",
+     "+4",
+     "+6"
+    ]
+   },
+   "answer": "B: +3"
+  },
+  {
+   "question_number": "8",
+   "part": "A",
+   "chapter": "Coordination Compounds",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "The compounds [Co(SO4) (NH3)5] Br and [Co(Br) (NH3)5] SO4 represent :",
+    "options": [
+     "optical isomerism",
+     "linkage isomerism",
+     "ionisation isomerism",
+     "coordination isomerism"
+    ]
+   },
+   "hi": {
+    "text": "यौगिक [Co(SO4) (NH3)5] Br और [Co(Br) (NH3)5] SO4 निरूपित करते हैं :",
+    "options": [
+     "ध्रुवण समावयवता",
+     "बंधनी समावयवता",
+     "आयनन समावयवता",
+     "उपसहसंयोजन समावयवता"
+    ]
+   },
+   "answer": "C: ionisation isomerism"
+  },
+  {
+   "question_number": "9",
+   "part": "A",
+   "chapter": "Haloalkanes and Haloarenes",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "The synthesis of alkyl fluoride is best obtained from :",
+    "options": [
+     "Free radicals",
+     "Swartz reaction",
+     "Sandmeyer reaction",
+     "Finkelstein reaction"
+    ]
+   },
+   "hi": {
+    "text": "ऐल्किल फ्लूराइड का संश्लेषण सबसे अच्छी तरह से प्राप्त किया जाता है :",
+    "options": [
+     "मुक्त मूलकों से",
+     "स्वार्ट्ज़ अभिक्रिया से",
+     "सैंडमायर अभिक्रिया से",
+     "फिंकेलस्टीन अभिक्रिया से"
+    ]
+   },
+   "answer": "B: Swartz reaction"
+  },
+  {
+   "question_number": "10",
+   "part": "A",
+   "chapter": "Alcohols, Phenols and Ethers",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "In the reaction R – OH + HCl ->(ZnCl2) RCl + H2O, what is the correct order of reactivity of alcohol ?",
+    "options": [
+     "1° < 2° < 3°",
+     "1° > 3° > 2°",
+     "1° > 2° > 3°",
+     "3° > 1° > 2°"
+    ]
+   },
+   "hi": {
+    "text": "अभिक्रिया R – OH + HCl ->(ZnCl2) RCl + H2O में ऐल्कोहॉल की अभिक्रियाशीलता का सही क्रम क्या है ?",
+    "options": [
+     "1° < 2° < 3°",
+     "1° > 3° > 2°",
+     "1° > 2° > 3°",
+     "3° > 1° > 2°"
+    ]
+   },
+   "answer": "A: 1° < 2° < 3°"
+  },
+  {
+   "question_number": "11",
+   "part": "A",
+   "chapter": "Amines",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "CH3CONH2 on reaction with NaOH and Br2 in alcoholic medium gives :",
+    "options": [
+     "CH3COONa",
+     "CH3NH2",
+     "CH3CH2Br",
+     "CH3CH2NH2"
+    ]
+   },
+   "hi": {
+    "text": "एल्कोहॉली माध्यम में NaOH और Br2 के साथ CH3CONH2 अभिक्रिया करके देता है :",
+    "options": [
+     "CH3COONa",
+     "CH3NH2",
+     "CH3CH2Br",
+     "CH3CH2NH2"
+    ]
+   },
+   "answer": "B: CH3NH2"
+  },
+  {
+   "question_number": "12",
+   "part": "A",
+   "chapter": "Amines",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Which of the following is least basic ?",
+    "options": [
+     "(CH3)2NH",
+     "NH3",
+     "C6H5NH2",
+     "(CH3)3N"
+    ]
+   },
+   "hi": {
+    "text": "निम्नलिखित में से कौन-सा सबसे कम क्षारीय है ?",
+    "options": [
+     "(CH3)2NH",
+     "NH3",
+     "C6H5NH2",
+     "(CH3)3N"
+    ]
+   },
+   "answer": "C: C6H5NH2"
+  },
+  {
+   "question_number": "13",
+   "part": "A",
+   "chapter": "Biomolecules",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "The glycosidic linkage involved in linking the glucose units in amylase part of starch is :",
+    "options": [
+     "C1 - C6 alpha linkage",
+     "C1 - C6 beta linkage",
+     "C1 - C4 alpha linkage",
+     "C1 - C4 beta linkage"
+    ]
+   },
+   "hi": {
+    "text": "स्टार्च के ऐमिलेस घटक में ग्लूकोज इकाइयों को जोड़ने के लिए सम्मलित ग्लाइकोसाइडी बंध है :",
+    "options": [
+     "C1 - C6 alpha linkage",
+     "C1 - C6 beta linkage",
+     "C1 - C4 alpha linkage",
+     "C1 - C4 beta linkage"
+    ]
+   },
+   "answer": "C: C1 - C4 alpha linkage"
+  },
+  {
+   "question_number": "14",
+   "part": "A",
+   "chapter": "Biomolecules",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "An alpha-helix is a structural feature of :",
+    "options": [
+     "Sucrose",
+     "Starch",
+     "Polypeptides",
+     "Nucleotides"
+    ]
+   },
+   "hi": {
+    "text": "alpha-हेलिक्स संरचनात्मक लक्षण है :",
+    "options": [
+     "Sucrose",
+     "Starch",
+     "Polypeptides",
+     "Nucleotides"
+    ]
+   },
+   "answer": "C: Polypeptides"
+  },
+  {
+   "question_number": "15",
+   "part": "A",
+   "chapter": "Amines",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Assertion (A) : -NH2 group is o- and p-directing in electrophilic substitution reactions.\nReason (R) : Aniline cannot undergo Friedel-Crafts reaction.",
+    "options": [
+     "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
+     "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A).",
+     "Assertion (A) is true, but Reason (R) is false.",
+     "Assertion (A) is false, but Reason (R) is true."
+    ]
+   },
+   "hi": {
+    "text": "अभिकथन (A) : électronaragi प्रतिस्थापन अभिक्रियाओं में -NH2 समूह o- और p-निर्देशक होता है ।\nकारण (R) : ऐनिलिन फ्रीडेल-क्राफ्ट्स अभिक्रिया नहीं दे सकती है ।",
+    "options": [
+     "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
+     "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A).",
+     "Assertion (A) is true, but Reason (R) is false.",
+     "Assertion (A) is false, but Reason (R) is true."
+    ]
+   },
+   "answer": "B: Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A)."
+  },
+  {
+   "question_number": "16",
+   "part": "A",
+   "chapter": "Amines",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Assertion (A) : Acetylation of aniline gives a monosubstituted product.\nReason (R) : Activating effect of -NHCOCH3 group is more than that of amino group.",
+    "options": [
+     "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
+     "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A).",
+     "Assertion (A) is true, but Reason (R) is false.",
+     "Assertion (A) is false, but Reason (R) is true."
+    ]
+   },
+   "hi": {
+    "text": "अभिकथन (A) : ऐनिलिन के ऐसिटिलन से एकल प्रतिस्थापित उत्पाद बनता है ।\nकारण (R) : -NHCOCH3 समूह का सक्रियण प्रभाव ऐमीनो समूह से अधिक होता है ।",
+    "options": [
+     "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
+     "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A).",
+     "Assertion (A) is true, but Reason (R) is false.",
+     "Assertion (A) is false, but Reason (R) is true."
+    ]
+   },
+   "answer": "C: Assertion (A) is true, but Reason (R) is false."
+  },
+  {
+   "question_number": "17",
+   "part": "A",
+   "chapter": "Chemical Kinetics",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Assertion (A) : The molecularity of the reaction H2 + Br2 → 2HBr appears to be 2.\nReason (R) : Two molecules of the reactants are involved in the given elementary reaction.",
+    "options": [
+     "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
+     "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A).",
+     "Assertion (A) is true, but Reason (R) is false.",
+     "Assertion (A) is false, but Reason (R) is true."
+    ]
+   },
+   "hi": {
+    "text": "अभिकथन (A) : अभिक्रिया H2 + Br2 → 2HBr में आण्विकता 2 प्रतीत होती है ।\nकारण (R) : दी हुई प्राथमिक अभिक्रिया में अभिकारकों के दो अणु भाग लेते हैं ।",
+    "options": [
+     "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
+     "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A).",
+     "Assertion (A) is true, but Reason (R) is false.",
+     "Assertion (A) is false, but Reason (R) is true."
+    ]
+   },
+   "answer": "A: Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A)."
+  },
+  {
+   "question_number": "18",
+   "part": "A",
+   "chapter": "Coordination Compounds",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "hard",
+   "en": {
+    "text": "Assertion (A) : Low spin tetrahedral complexes are rarely observed.\nReason (R) : Crystal field splitting energy is less than pairing energy for tetrahedral complexes.",
+    "options": [
+     "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
+     "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A).",
+     "Assertion (A) is true, but Reason (R) is false.",
+     "Assertion (A) is false, but Reason (R) is true."
+    ]
+   },
+   "hi": {
+    "text": "अभिकथन (A) : निम्न प्रच्रमण चतुष्फलकीय संकुल विरले ही देखे जाते हैं ।\nकारण (R) : चतुष्फलकीय संकुलों के लिए युग्मन ऊर्जा की तुलना में क्रिस्टल क्षेत्र विपटन ऊर्जा कम होती है ।",
+    "options": [
+     "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
+     "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A).",
+     "Assertion (A) is true, but Reason (R) is false.",
+     "Assertion (A) is false, but Reason (R) is true."
+    ]
+   },
+   "answer": "A: Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A)."
+  },
+  {
+   "question_number": "19",
+   "part": "B",
+   "chapter": "Solutions",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "easy",
+   "en": {
+    "text": "What is Henry's law ? Give one application of it.",
+    "options": []
+   },
+   "hi": {
+    "text": "हेनरी नियम क्या है ? इसका एक अनुप्रयोग दीजिए ।",
+    "options": []
+   },
+   "answer": "Henry's law states that the partial vapour pressure of a gas is directly proportional to the mole fraction of the gas in the solution / p = KH x where p = partial pressure of gas, x = mole fraction in solution, and kH is Henry's constant.\nTo increase the solubility of CO2 in soft drinks and soda water, the bottle is sealed under high pressure / to minimize the painful effects accompanying the decompression of deep-sea divers (bends). Oxygen diluted with less soluble helium gas is used for breathing / At higher altitudes, low blood oxygen causes climbers to become weak and unable to think clearly (anoxia)."
+  },
+  {
+   "question_number": "20(a)",
+   "part": "B",
+   "chapter": "Electrochemistry",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "On diluting two electrolytes 'A' and 'B', the Λm of 'A' increases 25 times while that of 'B' increases by 1.5 times. Which of the two electrolytes is strong ? Justify your answer graphically.",
+    "options": []
+   },
+   "hi": {
+    "text": "दो विद्युत्-अपघट्यों 'A' और 'B' का तनुकरण करने पर, 'A' की Λm 25 गुना बढ़ती है जबकि B की 1.5 गुना बढ़ती है । इनमें से कौन-सा विद्युत्-अपघट्य प्रबल है ? अपने उत्तर की पुष्टि के लिए ग्राफ खींचिए ।",
+    "options": []
+   },
+   "answer": "'B' is a strong electrolyte.\nGraph showing Λm vs c^1/2 where strong electrolyte has a nearly constant line and weak electrolyte increases sharply at low concentration."
+  },
+  {
+   "question_number": "21",
+   "part": "B",
+   "chapter": "The d- and f-Block Elements",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "Complete the following equations : (a) 2MnO4^– + 5NO2^– + 6H+ → (b) Cr2O7^2– + 14H+ + 6e– →",
+    "options": []
+   },
+   "hi": {
+    "text": "निम्नलिखित समीकरणों को पूर्ण कीजिए : (क) 2MnO4^– + 5NO2^– + 6H+ → (ख) Cr2O7^2– + 14H+ + 6e– →",
+    "options": []
+   },
+   "answer": "(a) 2 MnO4^– + 5 NO2^– + 6 H+ → 2 Mn2+ + 5 NO3^– + 3 H2O (b) Cr2O7^2– + 14 H+ + 6 e– → 2 Cr3+ + 7 H2O"
+  },
+  {
+   "question_number": "22",
+   "part": "B",
+   "chapter": "Haloalkanes and Haloarenes",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "(a) CH3–CH(OH)–CH3 →(PCl5) A →(AgCN) B (b) CH3CH2CH2Cl →(KOH, ethanol) A →(HBr) B Identify 'A' and 'B' in the above reactions.",
+    "options": []
+   },
+   "hi": {
+    "text": "(क) CH3–CH(OH)–CH3 →(PCl5) A →(AgCN) B (ख) CH3CH2CH2Cl →(KOH, एथेनॉल) A →(HBr) B उपर्युक्त अभिक्रियाओं में 'A' और 'B' को पहचानिए ।",
+    "options": []
+   },
+   "answer": "(a) A = CH3–CH(Cl)–CH3 (2-Chloropropane), B = CH3–CH(NC)–CH3 (Isopropyl isocyanide / Propan-2-isonitrile) (b) A = CH3–CH=CH2 (Propene), B = CH3–CH(Br)–CH3 (2-Bromopropane)"
+  },
+  {
+   "question_number": "23(a)",
+   "part": "B",
+   "chapter": "Alcohols, Phenols and Ethers",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "Account for the following : (i) Phenol is a stronger acid than an alcohol. (ii) The boiling point of alcohols decreases with increase in branching of alkyl chain.",
+    "options": []
+   },
+   "hi": {
+    "text": "निम्नलिखित के लिए कारण दीजिए : (i) ऐल्कोहॉल की तुलना में फ़ीनॉल अधिक प्रबल अम्ल होता है । (ii) ऐल्कोहॉलों के क्वथनांक ऐल्किल श्रृंखला में श्रृंखला बढ़ने के साथ घटते हैं ।",
+    "options": []
+   },
+   "answer": "(i) Because phenoxide ion is more stable due to resonance than alkoxide ion. (ii) Because branching decreases the surface area / the van der Waals force decreases with a decrease in surface area."
+  },
+  {
+   "question_number": "23(b)",
+   "part": "B",
+   "chapter": "Alcohols, Phenols and Ethers",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "(i) Write the mechanism of the following reaction : CH3CH2OH →(H+, 443 K) CH2=CH2 + H2O (ii) Write the equation involved in Reimer-Tiemann reaction.",
+    "options": []
+   },
+   "hi": {
+    "text": "(i) निम्नलिखित अभिक्रिया की क्रियाविधि लिखिए : CH3CH2OH →(H+, 443 K) CH2=CH2 + H2O (ii) राइमर-टीमन अभिक्रिया में सम्मिलित समीकरण लिखिए ।",
+    "options": []
+   },
+   "answer": "(i) Mechanism: H-C-C-O-H + H+ → H-C-C-O+(H)-H (Fast) → H-C-C-O+(H)-H → H-C-C+ + H2O (Slow) → H-C-C+ → C=C + H+ (ii) Phenol + CHCl3 + aq NaOH → Salicylaldehyde"
+  },
+  {
+   "question_number": "24",
+   "part": "B",
+   "chapter": "Amines",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "Explain briefly : (a) Carbylamine reaction (b) Gabriel phthalimide synthesis",
+    "options": []
+   },
+   "hi": {
+    "text": "संक्षेप में व्याख्या कीजिए : (क) कार्बिलऐमीन अभिक्रिया (ख) गैब्रिएल थैलिमाइड संश्लेषण",
+    "options": []
+   },
+   "answer": "(a) Aliphatic and aromatic primary amines on heating with chloroform and ethanolic potassium hydroxide form isocyanides or carbylamines which are foul-smelling substances. (b) Phthalimide on treatment with ethanolic potassium hydroxide forms potassium salt of phthalimide which on heating with alkyl halide followed by alkaline hydrolysis produces the corresponding primary amine."
+  },
+  {
+   "question_number": "25",
+   "part": "B",
+   "chapter": "Biomolecules",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "(a) Write chemical reaction to show that open structure of D-glucose contains the straight chain.\n(b) What type of linkage is responsible for the formation of protein?",
+    "options": []
+   },
+   "hi": {
+    "text": "(क) एक रासायनिक समीकरण लिखिए, यह दर्शाने के लिए कि D-ग्लूकोस की विवृत संरचना में ऋजु श्रृंखला होती है ।\n(ख) प्रोटीन के निर्माण के लिए किस प्रकार का बंध उत्तरदायी होता है ?",
+    "options": []
+   },
+   "answer": "(a) CHO(CHOH)4CH2OH + HI, Δ → CH3-CH2-CH2-CH2-CH2-CH3 (n-Hexane)\n(b) Peptide linkage"
+  },
+  {
+   "question_number": "26",
+   "part": "C",
+   "chapter": "Solutions",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "(a) Differentiate between Ideal solution and Non-ideal solution.\n(b) 30 g of urea is dissolved in 846 g of water. Calculate the vapour pressure of water for this solution if vapour pressure of pure water at 298 K is 23.8 mm Hg.",
+    "options": []
+   },
+   "hi": {
+    "text": "(क) आदर्श विलयन और अनादर्श विलयन के मध्य अंतर लिखिए ।\n(ख) 846 g जल में 30 g यूरिया घोला गया है । यदि 298 K पर शुद्ध जल का वाष्प दाब 23.8 mm Hg है, तो इस विलयन के लिए जल का वाष्प दाब परिकलित कीजिए ।",
+    "options": []
+   },
+   "answer": "(a) Ideal Solution: The solution obeys Raoult’s law at all concentrations. ΔVmixing = 0 and ΔHmixing = 0. Non-ideal solution: The solution does not obey Raoult’s law. ΔVmixing ≠ 0 and ΔHmixing ≠ 0.\n(b) PA = 23.5 mm Hg"
+  },
+  {
+   "question_number": "27",
+   "part": "C",
+   "chapter": "Haloalkanes and Haloarenes",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Write main product formed when :\n(a) Methyl chloride is treated with NaI/Acetone.\n(b) 2,4,6-trinitrochlorobenzene is subjected to hydrolysis.\n(c) n-Butyl chloride is treated with alcoholic KOH.",
+    "options": []
+   },
+   "hi": {
+    "text": "निर्मित मुख्य उत्पाद लिखिए जब :\n(क) मेथिल क्लोराइड को NaI/ऐसीटोन के साथ अभिक्रियित किया जाता है ।\n(ख) 2,4,6-ट्राइनाइट्रोक्लोरोबेंज़ीन का जल-अपघटन किया जाता है ।\n(ग) n-ब्यूटिल क्लोराइड को ऐल्कोहॉली KOH के साथ अभिक्रियित किया जाता है ।",
+    "options": []
+   },
+   "answer": "(a) CH3I / Iodomethane / Methyl iodide\n(b) Picric acid / 2,4,6-Trinitrophenol / 2,4,6-Trinitrobenzenol\n(c) CH3CH2CH=CH2 / But-1-ene"
+  },
+  {
+   "question_number": "28",
+   "part": "C",
+   "chapter": "Alcohols, Phenols and Ethers",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "How do you convert the following : (Any three)\n(a) Phenol to picric acid\n(b) Propanone to 2-Methylpropan-2-ol\n(c) Phenol to anisole\n(d) Propene to Propan-1-ol",
+    "options": []
+   },
+   "hi": {
+    "text": "आप निम्नलिखित रूपांतरण कैसे सम्पन्न करेंगे : (कोई तीन)\n(क) फ़ीनॉल से पिक्रिक अम्ल\n(ख) प्रोपेनोन से 2-मेथिलप्रोपेन-2-ऑल\n(ग) फ़ीनॉल से ऐनिसोल\n(घ) प्रोपीन से प्रोपेन-1-ऑल",
+    "options": []
+   },
+   "answer": "(a) Phenol + Conc. HNO3 → 2,4,6-Trinitrophenol (Picric acid)\n(b) Propanone + (i) CH3MgBr (ii) H2O/H+ → 2-Methylpropan-2-ol\n(c) Phenol + NaOH then CH3I → Anisole\n(d) Propene + (i) B2H6 (ii) H2O2/OH– → Propan-1-ol"
+  },
+  {
+   "question_number": "30",
+   "part": "C",
+   "chapter": "Biomolecules",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "(a) What are the hydrolysis products of (i) Lactose, (ii) Maltose ?\n(b) Give the basic structural difference between starch and cellulose.",
+    "options": []
+   },
+   "hi": {
+    "text": "(क) (i) लैक्टोज, (ii) माल्टोज के जल-अपघटन के उत्पाद क्या हैं ?\n(ख) स्टार्च और सेलुलोज के मध्य मूलभूत संरचनात्मक अंतर दीजिए ।",
+    "options": []
+   },
+   "answer": "(a) (i) Glucose and Galactose (ii) Glucose and Glucose\n(b) Starch is a polymer of a-glucose while cellulose is a polymer of b-glucose"
+  },
+  {
+   "question_number": "31",
+   "part": "D",
+   "chapter": "Chemical Kinetics",
+   "question_type": "case_study",
+   "marks": 4,
+   "difficulty": "medium",
+   "en": {
+    "text": "The rate of reaction is concerned with decrease in concentration of reactants or increase in the concentration of products per unit time. It can be expressed as instantaneous rate at a particular instant of time and average rate over a large interval of time. Mathematical representation of rate of reaction is given by rate law. Rate constant and order of a reaction can be determined from rate law or its integrated rate equation.\n(i) What is average rate of reaction ?\n(ii) Write two factors that affect the rate of reaction.\n(iii) (1) What happens to rate of reaction for zero order reaction ?\n(2) What is the unit of k for zero order reaction ?\nOR\n(iii) (1) For a reaction P + 2Q → Products\nRate = k[P]^1/2 [Q]^1. What is the order of the reaction ?\n(2) Define pseudo first order reaction with an example.",
+    "options": []
+   },
+   "hi": {
+    "text": "अभिक्रिया वेग, इकाई समय में अभिकारकों की सांद्रता घटने अथवा उत्पादों की सांद्रता वृद्धि से संबंधित होता है । इसे किसी क्षण विशेष पर तात्क्षणिक वेग के रूप में और किसी दीर्घ समय अंतराल में औसत वेग से प्रदर्शित किया जा सकता है । अभिक्रिया वेग के गणितीय निरूपण को वेग नियम कहते हैं । वेग स्थिरांक एवं अभिक्रिया की कोटि का निर्धारण वेग नियम अथवा समाकलित वेग समीकरण द्वारा कर सकते हैं ।\n(i) औसत अभिक्रिया वेग क्या होता है ?\n(ii) दो कारक लिखिए जो अभिक्रिया की दर को प्रभावित करते हैं ।\n(iii) (1) शून्य कोटि की अभिक्रिया के लिए अभिक्रिया वेग को क्या होता है ?\n(2) शून्य कोटि की अभिक्रिया के लिए k की इकाई क्या है ?\nअथवा\n(iii) (1) एक अभिक्रिया P + 2Q → उत्पाद के लिए वेग = k[P]^1/2 [Q]^1 है । अभिक्रिया की कोटि क्या है ?\n(2) एक उदाहरण सहित छद्म प्रथम कोटि अभिक्रिया को परिभाषित कीजिए ।",
+    "options": []
+   },
+   "answer": "(i) Change in the concentration of a reactant or product per unit time.\n(ii) Concentration of reactants, Surface area, catalyst and temperature (any two).\n(iii) (1) rate is independent of the concentration of reactant(s) /rate remains constant / rate = k\n(2) mol L–1 s–1"
+  },
+  {
+   "question_number": "33(a)",
+   "part": "E",
+   "chapter": "Electrochemistry",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "(i) State Kohlrausch's law of independent migration of ions. Write an expression for the limiting molar conductivity of acetic acid according to Kohlrausch's law.\n(ii) Calculate the maximum work and log K_c for the given reaction at 298 K :\nNi(s) + 2Ag^+(aq) ⇌ Ni^2+(aq) + 2Ag(s)\nGiven : E^°_(Ni^2+/Ni) = -0.25 V, E^°_(Ag^+/Ag) = +0.80 V\n1 F = 96500 C mol^-1",
+    "options": []
+   },
+   "hi": {
+    "text": "(i) आयनों के स्वतंत्र अभिकमन का कोलराउश नियम लिखिए। कोलराउश नियम के अनुसार ऐसिटिक अम्ल की सीमांत मोलर चालकता के लिए व्यंजक लिखिए।\n(ii) 298 K पर दी गई अभिक्रिया के लिए अधिकतम कार्य और log K_c परिकलित कीजिए :\nNi(s) + 2Ag^+(aq) ⇌ Ni^2+(aq) + 2Ag(s)\nदिया गया है : E^°_(Ni^2+/Ni) = -0.25 V, E^°_(Ag^+/Ag) = +0.80 V\n1 F = 96500 C mol^-1",
+    "options": []
+   },
+   "answer": "(i) Limiting molar conductivity of an electrolyte can be represented as the sum of the individual contributions of the anion and cation of the electrolyte.\n∧^°_m (CH3COOH) = λ^°_(CH3COO^-) + λ^°_(H^+)\n(ii) E^°_cell = 0.80 - (-0.25) = 1.05 V\nΔ_rG^° = -nFE^°_cell\nMaximum work = -Δ_rG^° = nFE^°_cell\n= 2 × 96500 C mol^-1 × 1.05 V\n= 202,650 J mol^-1 or 202.65 kJ mol^-1\nlog K_c = (nE^°_cell) / 0.059\n= (2 × 1.05) / 0.059 = 35.6"
+  },
+  {
+   "question_number": "33(b)",
+   "part": "E",
+   "chapter": "Electrochemistry",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "(i) State Faraday's first law of electrolysis. How much charge, in terms of Faraday, is required for the reduction of 1 mol Cu^2+ to Cu?\n(ii) Calculate emf of the following cell at 298 K for\nMg(s) | Mg^2+(0.1 M) || Cu^2+(0.01 M) | Cu(s)\n[E^°_cell = +2.71 V, 1 F = 96500 C mol^-1, log 10 = 1]",
+    "options": []
+   },
+   "hi": {
+    "text": "(i) फैराडे के विद्युत्-अपघटन का प्रथम नियम लिखिए। 1 मोल Cu^2+ को Cu में अपचायित करने के लिए फैराडे के पदों में कितना आवेश आवश्यक होगा ?\n(ii) 298 K पर निम्नलिखित सेल का विद्युत्-वाहक बल (emf) परिकलित कीजिए :\nMg(s) | Mg^2+(0.1 M) || Cu^2+(0.01 M) | Cu(s)\n[E^°_सेल = +2.71 V, 1 F = 96500 C mol^-1, log 10 = 1]",
+    "options": []
+   },
+   "answer": "(i) It states that the mass of a substance deposited/liberated at the electrodes is directly proportional to the charge/quantity of electricity passed through the electrolyte.\n2F charge is required.\n(ii) E_cell = E^°_cell - (0.0591 / 2) log ([Mg^2+]/[Cu^2+])\n= 2.71 V - (0.0591 / 2) log (0.1 / 0.01)\n= 2.71 V - (0.0591 / 2) log 10\n= 2.71 V - 0.0295\n= 2.68 V."
+  },
+  {
+   "question_number": "34",
+   "part": "E",
+   "chapter": "The d- and f-Block Elements",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "Assign reason for each of the following :\n(i) Manganese exhibits the highest oxidation state of +7 among the 3d series of transition elements.\n(ii) Transition metals and their compounds are generally found to be good catalysts in chemical reactions.\n(iii) Cr^2+ is reducing in nature while with the same d-orbital configuration (d^4) Mn^3+ is an oxidising agent.\n(iv) Zn has lowest enthalpy of atomization.\n(v) Cu^+ ion (aq.) undergoes disproportionation to Cu^2+ (aq.) and Cu.",
+    "options": []
+   },
+   "hi": {
+    "text": "निम्नलिखित प्रत्येक के लिए कारण दीजिए :\n(i) संक्रमण तत्त्वों की 3d श्रेणी से मैग्नीज़ +7 की उच्चतम ऑक्सीकरण अवस्था प्रदर्शित करता है।\n(ii) संक्रमण धातुएँ और उनके यौगिक रासायनिक अभिक्रियाओं में सामान्यतः अच्छे उत्प्रेरक होते हैं।\n(iii) Cr^2+ अपचायक प्रकृति का है जबकि उसी d-कक्षक विन्यास (d^4) का Mn^3+ एक ऑक्सीकारक है।\n(iv) Zn की कणन एन्थैल्पी न्यूनतम होती है।\n(v) जलीय विलयन में Cu^+ अस्थायी होता है।",
+    "options": []
+   },
+   "answer": "(i) Due to the participation of all 3d and 4s electrons in bond formation / due to the presence of maximum number of unpaired electrons.\n(ii) Due to variable oxidation state / due to the ability to adopt multiple oxidation states / due to the large surface area / due to complex formation.\n(iii) Cr^2+ changes from d^4 to stable half-filled t_2g^3 configuration while Mn^3+ changes to stable half-filled d^5 configuration.\n(iv) Due to the absence of unpaired electrons and weak interatomic interactions.\n(v) Cu^+ ion (aq.) undergoes disproportionation to Cu^2+ (aq.) and Cu / 2 Cu^+ (aq.) → Cu^2+ (aq.) + Cu(s)"
+  },
+  {
+   "question_number": "35(a)",
+   "part": "E",
+   "chapter": "Aldehydes, Ketones and Carboxylic Acids",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "hard",
+   "en": {
+    "text": "(i) Carry out the following conversions :\n(1) Ethanal to But-2-en-1-al\n(2) Propanoic acid to 2-chloropropanoic acid\n(ii) Analkene with molecular formula C5H10 on ozonolysis gives a mixture of two compounds 'B' and 'C'. Compound 'B' gives positive Fehling test and also reacts with iodine and NaOH solution. Compound 'C' does not give Fehling solution test but forms iodoform. Identify the compounds 'A', 'B' and 'C'.",
+    "options": []
+   },
+   "hi": {
+    "text": "(i) निम्नलिखित रूपान्तरणों को सम्पन्न कीजिए :\n(1) एथैनेल से ब्यूट-2-ईन-1-अल\n(2) प्रोपेनोइक अम्ल से 2-क्लोरोप्रोपेनोइक अम्ल\n(ii) C5H10 अणुसूत्र वाला एक ऐल्कीन ओज़ोनी-अपघटन से दो यौगिकों 'B' और 'C' का मिश्रण देता है। यौगिक 'B' धनात्मक फेलिंग परीक्षण देता है और I_2 तथा NaOH विलयन के साथ भी अभिक्रिया करता है। यौगिक 'C' फेलिंग विलयन परीक्षण नहीं देता लेकिन आयोडोफॉर्म निर्मित करता है। यौगिक 'A', 'B' और 'C' को पहचानिए।",
+    "options": []
+   },
+   "answer": "(i) (1) CH3CHO →(dil. NaOH) CH3CH(OH)CH2CHO →(Δ, -H2O) CH3CH=CHCHO\n(2) CH3CH2COOH →(i) Cl2/Red P, (ii) H2O CH3CH(Cl)COOH\n(ii) A = CH3-CH=C-CH3(CH3) / 2-Methylbut-2-ene\nB = H3C-CHO / Ethanal / Acetaldehyde\nC = O=C-CH3(CH3) / Propanone / Acetone"
+  },
+  {
+   "question_number": "35(b)",
+   "part": "E",
+   "chapter": "Aldehydes, Ketones and Carboxylic Acids",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "hard",
+   "en": {
+    "text": "(i) Distinguish with a suitable chemical test :\n(1) CH3COCH2CH3 and CH3CH2CH2CHO\n(2) Ethanal and Ethanoic acid\n(ii) Write the structure of oxime of acetone.\n(iii) Identify A to D.\nCH3COOH →(PCl5) A →(H2/Pd-BaSO4) B →((i) CH3MgBr, (ii) H3O^+) C\nB →(LiAlH4) D",
+    "options": []
+   },
+   "hi": {
+    "text": "(i) उपयुक्त रासायनिक परीक्षण से विभेद कीजिए :\n(1) CH3COCH2CH3 और CH3CH2CH2CHO\n(2) एथैनेल और एथैनाइक अम्ल\n(ii) ऐसीटोन के ऑक्सिम की संरचना लिखिए।\n(iii) A से D को पहचानिए।\nCH3COOH →(PCl5) A →(H2/Pd-BaSO4) B →((i) CH3MgBr, (ii) H3O^+) C\nB →(LiAlH4) D",
+    "options": []
+   },
+   "answer": "(i) (1) Add Iodine (I2), NaOH, and heat both the test tubes containing the given organic compounds. Butanone gives yellow precipitate (CHI3) while butanal will not give the positive iodoform test.\n(2) Add NaHCO3 in both the test tube containing the given organic compounds. Ethanoic acid will give brisk effervescence of CO2 and ethanal will not.\n(ii) (CH3)2C=N-OH\n(iii) A = CH3COCl, B = CH3CHO, C = (CH3)2CH(OH), D = CH3CH2OH"
+  }
+ ],
+ "marking_scheme": "MS_56_1_1_Chemistry.pdf",
+ "key_disagreements": [
+  [
+   11,
+   "B",
+   "A"
+  ]
+ ],
+ "total_marks": 70,
+ "omitted": [
+  {
+   "number": "29",
+   "marks": 3,
+   "why": "both choices of an OR in one question, answer for one"
+  },
+  {
+   "number": "32",
+   "marks": 4,
+   "why": "not in the model's reply (a figure question)"
+  }
+ ]
+}

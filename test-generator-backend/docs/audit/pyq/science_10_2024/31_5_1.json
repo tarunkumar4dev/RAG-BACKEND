@@ -1,0 +1,984 @@
+{
+ "exam": "CBSE",
+ "year": 2024,
+ "subject": "Science",
+ "class_grade": "10",
+ "paper": "31/5/1",
+ "source_pdf": "31_5_1_Science.pdf",
+ "questions": [
+  {
+   "question_number": "1",
+   "part": "A",
+   "chapter": "Chemical Reactions and Equations",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "To balance the following chemical equation, the values of the coefficients x, y and z must be respectively : x Zn(NO3)2 -> y ZnO + z NO2 + O2",
+    "options": [
+     "4, 2, 2",
+     "4, 4, 2",
+     "2, 2, 4",
+     "2, 4, 2"
+    ]
+   },
+   "hi": {
+    "text": "निम्नलिखित रासायनिक समीकरण को संतुलित करने के लिए गुणांकों x, y और z के मान क्रमशः होने चाहिए : x Zn(NO3)2 -> y ZnO + z NO2 + O2",
+    "options": [
+     "4, 2, 2",
+     "4, 4, 2",
+     "2, 2, 4",
+     "2, 4, 2"
+    ]
+   },
+   "answer": "C: 2, 2, 4"
+  },
+  {
+   "question_number": "2",
+   "part": "A",
+   "chapter": "Chemical Reactions and Equations",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Which of the following is a redox reaction, but not a combination reaction ?",
+    "options": [
+     "C + O2 -> CO2",
+     "2 H2 + O2 -> 2 H2O",
+     "2 Mg + O2 -> 2 MgO",
+     "Fe2O3 + 3 CO -> 2 Fe + 3 CO2"
+    ]
+   },
+   "hi": {
+    "text": "निम्नलिखित में से कौन-सी अभिक्रिया रेडॉक्स अभिक्रिया तो है, परन्तु संयोजन अभिक्रिया नहीं है ?",
+    "options": [
+     "C + O2 -> CO2",
+     "2 H2 + O2 -> 2 H2O",
+     "2 Mg + O2 -> 2 MgO",
+     "Fe2O3 + 3 CO -> 2 Fe + 3 CO2"
+    ]
+   },
+   "answer": "D: Fe2O3 + 3 CO -> 2 Fe + 3 CO2"
+  },
+  {
+   "question_number": "3",
+   "part": "A",
+   "chapter": "Acids, Bases and Salts",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "The salt present in tooth enamel is :",
+    "options": [
+     "Calcium phosphate",
+     "Magnesium phosphate",
+     "Sodium phosphate",
+     "Aluminium phosphate"
+    ]
+   },
+   "hi": {
+    "text": "दाँतों के इनैमल (दन्तवल्क) में उपस्थित लवण है :",
+    "options": [
+     "कैल्शियम फॉस्फेट",
+     "मैग्नीशियम फॉस्फेट",
+     "सोडियम फॉस्फेट",
+     "एलूमीनियम फॉस्फेट"
+    ]
+   },
+   "answer": "A: Calcium phosphate"
+  },
+  {
+   "question_number": "4",
+   "part": "A",
+   "chapter": "Acids, Bases and Salts",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "An aqueous solution of sodium chloride is prepared in distilled water. The pH of this solution is :",
+    "options": [
+     "6",
+     "8",
+     "7",
+     "3"
+    ]
+   },
+   "hi": {
+    "text": "सोडियम क्लोराइड का जलीय विलयन आसुत जल में बनाया गया है । इस विलयन का pH है :",
+    "options": [
+     "6",
+     "8",
+     "7",
+     "3"
+    ]
+   },
+   "answer": "C: 7"
+  },
+  {
+   "question_number": "5",
+   "part": "A",
+   "chapter": "Metals and Non-metals",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "A metal 'X' is used in thermit process. When 'X' is heated with oxygen, it gives an oxide 'Y', which is amphoteric in nature. 'X' and 'Y' respectively are :",
+    "options": [
+     "Mn, MnO2",
+     "Al, Al2O3",
+     "Fe, Fe2O3",
+     "Mg, MgO"
+    ]
+   },
+   "hi": {
+    "text": "किसी धातु 'X' का उपयोग थर्माइट प्रक्रम में किया जाता है । जब 'X' को ऑक्सीजन के साथ गर्म किया जाता है, तो यह कोई ऑक्साइड 'Y' देता है, जिसकी प्रकृति उभयधर्मी है । 'X' और 'Y' क्रमशः हैं :",
+    "options": [
+     "Mn, MnO2",
+     "Al, Al2O3",
+     "Fe, Fe2O3",
+     "Mg, MgO"
+    ]
+   },
+   "answer": "B: Al, Al2O3"
+  },
+  {
+   "question_number": "6",
+   "part": "A",
+   "chapter": "Life Processes",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "The process in which transport of soluble products of photosynthesis takes place in plants is known as :",
+    "options": [
+     "Transpiration",
+     "Evaporation",
+     "Conduction",
+     "Translocation"
+    ]
+   },
+   "hi": {
+    "text": "वह प्रक्रिया जिसमें पादपों में प्रकाश-संश्लेषण के घुलनशील (विलेय) उत्पादों का वहन (परिवहन) होता है, कहलाती है :",
+    "options": [
+     "वाष्पोत्सर्जन",
+     "वाष्पन",
+     "चालन",
+     "स्थानान्तरण"
+    ]
+   },
+   "answer": "D: Translocation"
+  },
+  {
+   "question_number": "7",
+   "part": "A",
+   "chapter": "Control and Coordination",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "The correct sequence of events when someone's hand touches a hot object unconsciously :",
+    "options": [
+     "Receptors in skin -> Motor neuron -> Relay neuron -> Sensory neuron -> Effector muscle in arm",
+     "Receptors in skin -> Relay neuron -> Sensory neuron -> Motor neuron -> Effector muscle in arm",
+     "Receptors in skin -> Sensory neuron -> Relay neuron -> Motor neuron -> Effector muscle in arm",
+     "Receptors in skin -> Sensory neuron -> Effector muscle in arm -> Motor neuron -> Relay neuron"
+    ]
+   },
+   "hi": {
+    "text": "अनजाने में किसी गर्म वस्तु को हाथ से छूने पर होने वाली घटनाओं का सही क्रम है :",
+    "options": [
+     "त्वचा में ग्राही -> प्रेरक तंत्रिका कोशिका -> प्रतिसारण तंत्रिका कोशिका -> संवेदी तंत्रिका कोशिका -> हाथ में प्रभावक (कार्यकर) पेशी",
+     "त्वचा में ग्राही -> प्रतिसारण तंत्रिका कोशिका -> संवेदी तंत्रिका कोशिका -> प्रेरक तंत्रिका कोशिका -> हाथ में प्रभावक (कार्यकर) पेशी",
+     "त्वचा में ग्राही -> संवेदी तंत्रिका कोशिका -> प्रतिसारण तंत्रिका कोशिका -> प्रेरक तंत्रिका कोशिका -> हाथ में प्रभावक (कार्यकर) पेशी",
+     "त्वचा में ग्राही -> संवेदी तंत्रिका कोशिका -> हाथ में प्रभावक (कार्यकर) पेशी -> प्रेरक तंत्रिका कोशिका -> प्रतिसारण तंत्रिका कोशिका"
+    ]
+   },
+   "answer": "C: Receptors in skin -> Sensory neuron -> Relay neuron -> Motor neuron -> Effector muscle in arm"
+  },
+  {
+   "question_number": "8",
+   "part": "A",
+   "chapter": "Control and Coordination",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Sense organ in which olfactory receptors are present is :",
+    "options": [
+     "Nose",
+     "Skin",
+     "Tongue",
+     "Inner ear"
+    ]
+   },
+   "hi": {
+    "text": "वह ज्ञानेन्द्रिय (संवेदी अंग) जिसमें घ्राणग्राही उपस्थित होते हैं, कौन-सी है ?",
+    "options": [
+     "नाक",
+     "त्वचा",
+     "जिह्वा (जीभ)",
+     "आन्तरिक कर्ण (कान)"
+    ]
+   },
+   "answer": "A: Nose"
+  },
+  {
+   "question_number": "9",
+   "part": "A",
+   "chapter": "How do Organisms Reproduce",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "The incorrect statement about placenta is :",
+    "options": [
+     "It is a disc embedded in the uterine wall.",
+     "It contains villi on the embryo's side of the tissue.",
+     "It has a very small surface area for glucose and oxygen to pass from mother to the embryo.",
+     "The embryo gets nutrition from the mother's blood through it."
+    ]
+   },
+   "hi": {
+    "text": "प्लेसेंटा के बारे में असत्य कथन है :",
+    "options": [
+     "यह एक तस्तरी (डिस्क) है जो गर्भाशय की भित्ति में धँसै होती है ।",
+     "इसमें भ्रूण की ओर के ऊतक में प्रवर्ध होते हैं ।",
+     "यह माता से भ्रूण को ग्लूकोज और ऑक्सीजन के स्थानान्तरण के लिए एक बहुत छोटा पृष्ठीय क्षेत्र प्रदान करता है ।",
+     "इससे होकर भ्रूण माता के रुधिर से पोषण प्राप्त करता है ।"
+    ]
+   },
+   "answer": "C: It has a very small surface area for glucose and oxygen to pass from mother to the embryo."
+  },
+  {
+   "question_number": "10",
+   "part": "A",
+   "chapter": "How do Organisms Reproduce",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Select from the following the conditions responsible for the rapid spread of bread mould on a slice of bread : (i) Formation of large number of spores (ii) Presence of moisture and nutrients in bread (iii) Low temperature (iv) Presence of hyphae",
+    "options": [
+     "(i) and (ii)",
+     "(ii) and (iv)",
+     "(ii) and (iii)",
+     "(iii) and (iv)"
+    ]
+   },
+   "hi": {
+    "text": "निम्नलिखित में से डबल रोटी (ब्रेड) के टुकड़े पर ब्रेड-फफूंदी की तीव्रता से फैलने के लिए उत्तरदायी परिस्थितियाँ चुनिए : (i) अधिक संख्या में बीजाणुओं का बनना (ii) ब्रेड में नमी और पोषकों की उपस्थिति (iii) निम्न ताप (iv) कवक तंतु की उपस्थिति",
+    "options": [
+     "(i) और (ii)",
+     "(ii) और (iv)",
+     "(ii) और (iii)",
+     "(iii) और (iv)"
+    ]
+   },
+   "answer": "A: (i) and (ii)"
+  },
+  {
+   "question_number": "11",
+   "part": "A",
+   "chapter": "Light Reflection and Refraction",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "How will the image formed by a convex lens be affected, if the upper half of the lens is wrapped with a black paper ?",
+    "options": [
+     "The size of the image formed will be one-half of the size of the image due to complete lens.",
+     "The image of upper half of the object will not be formed.",
+     "The brightness of the image will reduce",
+     "The lower half of the inverted image will not be formed."
+    ]
+   },
+   "hi": {
+    "text": "यदि किसी उत्तल लेंस के ऊपरी आधे भाग को काले कागज़ से ढक दिया जाए, तो उस लेंस द्वारा बने प्रतिबिम्ब पर क्या प्रभाव पड़ेगा ?",
+    "options": [
+     "पूरे लेंस द्वारा बने प्रतिबिम्ब के साइज़ की तुलना में प्रतिबिम्ब का साइज़ आधा होगा ।",
+     "बिम्ब के ऊपरी आधे भाग का प्रतिबिम्ब नहीं बनेगा ।",
+     "प्रतिबिम्ब की चमक कम हो जाएगी ।",
+     "उल्टे प्रतिबिम्ब का निचला आधा भाग नहीं बनेगा ।"
+    ]
+   },
+   "answer": "C: The brightness of the image will reduce"
+  },
+  {
+   "question_number": "12",
+   "part": "A",
+   "chapter": "The Human Eye and Colorful World",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "The phenomena of light involved in the formation of rainbow are :",
+    "options": [
+     "Refraction, reflection and dispersion",
+     "Refraction, dispersion and internal reflection",
+     "Reflection, dispersion and internal reflection",
+     "Refraction, dispersion, scattering and total internal reflection"
+    ]
+   },
+   "hi": {
+    "text": "इन्द्रधनुष के बनने में सम्मिलित प्रकाश की परिघटनाएँ हैं :",
+    "options": [
+     "अपवर्तन, परावर्तन और परिक्षेपण (विक्षेपण)",
+     "अपवर्तन, परिक्षेपण (विक्षेपण) और आन्तरिक परावर्तन",
+     "परावर्तन, परिक्षेपण (विक्षेपण) और आन्तरिक परावर्तन",
+     "अपवर्तन, परिक्षेपण (विक्षेपण), प्रकीर्णन और पूर्ण आन्तरिक परावर्तन"
+    ]
+   },
+   "answer": "B: Refraction, dispersion and internal reflection"
+  },
+  {
+   "question_number": "13",
+   "part": "A",
+   "chapter": "Light Reflection and Refraction",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "The colour of light for which the refractive index of glass is minimum, is :",
+    "options": [
+     "Red",
+     "Yellow",
+     "Green",
+     "Violet"
+    ]
+   },
+   "hi": {
+    "text": "प्रकाश के किस वर्ण (रंग) के लिए काँच का अपवर्तनांक सबसे कम है ?",
+    "options": [
+     "लाल",
+     "पीला",
+     "हरा",
+     "बैंगनी"
+    ]
+   },
+   "answer": "A: Red"
+  },
+  {
+   "question_number": "14",
+   "part": "A",
+   "chapter": "Magnetic Effects of Electric Current",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "The current carrying device which produces a magnetic field similar to that of a bar magnet is :",
+    "options": [
+     "A straight conductor",
+     "A circular loop",
+     "A solenoid",
+     "A circular coil"
+    ]
+   },
+   "hi": {
+    "text": "दंड चुम्बक के समान चुम्बकीय क्षेत्र उत्पन्न करने वाली धारावाही युक्ति है :",
+    "options": [
+     "सीधा चालक",
+     "वृत्ताकार पाश",
+     "परिनालिका",
+     "वृत्ताकार कुण्डली"
+    ]
+   },
+   "answer": "C: A solenoid"
+  },
+  {
+   "question_number": "16",
+   "part": "A",
+   "chapter": "Our Environment",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Which one of the following is not a natural ecosystem ?",
+    "options": [
+     "Pond ecosystem",
+     "Grassland ecosystem",
+     "Forest ecosystem",
+     "Cropland ecosystem"
+    ]
+   },
+   "hi": {
+    "text": "निम्नलिखित में से कौन-सा प्राकृतिक पारितंत्र नहीं है ?",
+    "options": [
+     "तालाब पारितंत्र",
+     "घास का मैदान पारितंत्र",
+     "वन (जंगल) पारितंत्र",
+     "फ़सल भूमि पारितंत्र"
+    ]
+   },
+   "answer": "D: Cropland ecosystem"
+  },
+  {
+   "question_number": "17",
+   "part": "A",
+   "chapter": "Carbon and its Compounds",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Assertion (A) : Some vegetable oils are healthy.\nReason (R) : Vegetable oils generally have long unsaturated carbon chains.",
+    "options": [
+     "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
+     "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A).",
+     "Assertion (A) is true, but Reason (R) is false.",
+     "Assertion (A) is false, but Reason (R) is true."
+    ]
+   },
+   "hi": {
+    "text": "अभिकथन (A) : कुछ वनस्पति तेल स्वास्थ्यवर्धक होते हैं ।\nकारण (R) : सामान्यतः वनस्पति तेलों में लम्बी असंतृप्त कार्बन श्रृंखलाएँ होती हैं ।",
+    "options": [
+     "अभिकथन (A) और कारण (R) दोनों सही हैं और कारण (R), अभिकथन (A) की सही व्याख्या करता है ।",
+     "अभिकथन (A) और कारण (R) दोनों सही हैं, परन्तु कारण (R), अभिकथन (A) की सही व्याख्या नहीं करता है ।",
+     "अभिकथन (A) सही है, परन्तु कारण (R) ग़लत है ।",
+     "अभिकथन (A) ग़लत है, परन्तु कारण (R) सही है ।"
+    ]
+   },
+   "answer": "A: Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A)."
+  },
+  {
+   "question_number": "18",
+   "part": "A",
+   "chapter": "Heredity",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Assertion (A) : Sex of the children will be determined by what they inherit from their mother.\nReason (R) : Women have XX sex chromosomes.",
+    "options": [
+     "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
+     "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A).",
+     "Assertion (A) is true, but Reason (R) is false.",
+     "Assertion (A) is false, but Reason (R) is true."
+    ]
+   },
+   "hi": {
+    "text": "अभिकथन (A) : बच्चों का लिंग इस बात से निर्धारित होता है कि वह अपनी माता से क्या वशांनुगत करते हैं ।\nकारण (R) : महिलाओं में XX लिंग गुणसूत्र होते हैं ।",
+    "options": [
+     "अभिकथन (A) और कारण (R) दोनों सही हैं और कारण (R), अभिकथन (A) की सही व्याख्या करता है ।",
+     "अभिकथन (A) और कारण (R) दोनों सही हैं, परन्तु कारण (R), अभिकथन (A) की सही व्याख्या नहीं करता है ।",
+     "अभिकथन (A) सही है, परन्तु कारण (R) ग़लत है ।",
+     "अभिकथन (A) ग़लत है, परन्तु कारण (R) सही है ।"
+    ]
+   },
+   "answer": "D: Assertion (A) is false, but Reason (R) is true."
+  },
+  {
+   "question_number": "19",
+   "part": "A",
+   "chapter": "Electricity",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Assertion (A) : Electrons move from lower potential to higher potential in a conductor.\nReason (R) : A dry cell maintains electric potential difference across the ends of a conductor.",
+    "options": [
+     "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
+     "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A).",
+     "Assertion (A) is true, but Reason (R) is false.",
+     "Assertion (A) is false, but Reason (R) is true."
+    ]
+   },
+   "hi": {
+    "text": "अभिकथन (A) : किसी चालक में इलेक्ट्रॉन कम विभव से अधिक विभव की ओर गति करते हैं ।\nकारण (R) : कोई शुष्क सेल किसी चालक के सिरों पर विद्युत विभवान्तर बनाए रखता है ।",
+    "options": [
+     "अभिकथन (A) और कारण (R) दोनों सही हैं और कारण (R), अभिकथन (A) की सही व्याख्या करता है ।",
+     "अभिकथन (A) और कारण (R) दोनों सही हैं, परन्तु कारण (R), अभिकथन (A) की सही व्याख्या नहीं करता है ।",
+     "अभिकथन (A) सही है, परन्तु कारण (R) ग़लत है ।",
+     "अभिकथन (A) ग़लत है, परन्तु कारण (R) सही है ।"
+    ]
+   },
+   "answer": "B: Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A)."
+  },
+  {
+   "question_number": "20",
+   "part": "A",
+   "chapter": "Our Environment",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Assertion (A) : Ozone layer protects the surface of the Earth from harmful UV radiations.\nReason (R) : Chlorofluorocarbons (CFCs) are responsible for depletion of ozone layer.",
+    "options": [
+     "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
+     "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A).",
+     "Assertion (A) is true, but Reason (R) is false.",
+     "Assertion (A) is false, but Reason (R) is true."
+    ]
+   },
+   "hi": {
+    "text": "अभिकथन (A) : ओज़ोन परत पृथ्वी के पृष्ठ को हानिकारक पराबैंगनी विकिरणों से सुरक्षा प्रदान करती है ।\nकारण (R) : क्लोरोफ्लोरोकार्बन (CFCs) ओज़ोन परत के क्षय के लिए उत्तरदायी होते हैं ।",
+    "options": [
+     "अभिकथन (A) और कारण (R) दोनों सही हैं और कारण (R), अभिकथन (A) की सही व्याख्या करता है ।",
+     "अभिकथन (A) और कारण (R) दोनों सही हैं, परन्तु कारण (R), अभिकथन (A) की सही व्याख्या नहीं करता है ।",
+     "अभिकथन (A) सही है, परन्तु कारण (R) ग़लत है ।",
+     "अभिकथन (A) ग़लत है, परन्तु कारण (R) सही है ।"
+    ]
+   },
+   "answer": "B: Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A)."
+  },
+  {
+   "question_number": "21(a)",
+   "part": "B",
+   "chapter": "Chemical Reactions and Equations",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "easy",
+   "en": {
+    "text": "Copper powder is taken in a china dish and heated over a burner. Name the product formed and state its colour. Write the chemical equation for the reaction involved.",
+    "options": []
+   },
+   "hi": {
+    "text": "किसी चाइना डिश में कॉपर चूर्ण लेकर उसे बर्नर से गर्म किया गया है । बनने वाले उत्पाद के नाम और उसके रंग का उल्लेख कीजिए । होने वाली अभिक्रिया का रासायनिक समीकरण लिखिए ।",
+    "options": []
+   },
+   "answer": "Copper Oxide, Black, 2Cu + O2 -> 2CuO"
+  },
+  {
+   "question_number": "21(b)",
+   "part": "B",
+   "chapter": "Chemical Reactions and Equations",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "Write chemical equation for the chemical reaction which occurs when the aqueous solutions of barium chloride and sodium sulphate react together. Write the symbols of the ions present in the compound precipitated in the reaction.",
+    "options": []
+   },
+   "hi": {
+    "text": "बेरियम क्लोराइड और सोडियम सल्फेट के जलीय विलयनों के बीच होने वाली रासायनिक अभिक्रिया का रासायनिक समीकरण लिखिए । इस अभिक्रिया में अवक्षेपित होने वाले यौगिक में उपस्थित आयनों के प्रतीक लिखिए ।",
+    "options": []
+   },
+   "answer": "BaCl2 (aq) + Na2SO4 (aq) -> BaSO4 (s) + 2NaCl (aq), Ba2+, SO4 2-"
+  },
+  {
+   "question_number": "22",
+   "part": "B",
+   "chapter": "Carbon and its Compounds",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "The melting and boiling points of carbon compounds are generally low and they are largely non-conductors of electricity. State two conclusions based on these two properties.",
+    "options": []
+   },
+   "hi": {
+    "text": "कार्बन के यौगिकों के गलनांक और क्वथनांक सामान्यतः निम्न होते हैं और उनमें अधिकांश विद्युत के कुचालक होते हैं । इन दो गुणों के आधार पर दो निष्कर्षों का उल्लेख कीजिए ।",
+    "options": []
+   },
+   "answer": "Low melting points and boiling points - Weak intermolecular forces of attraction., Non-conductors of electricity - Bonding in these compounds does not give rise to any ions. / Covalent bonds or sharing of electrons do not form any charged particles."
+  },
+  {
+   "question_number": "23(a)",
+   "part": "B",
+   "chapter": "Life Processes",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "Sometimes while running, the athletes suffer from muscle cramps. Why ? How is the respiration in this case different from aerobic respiration ?",
+    "options": []
+   },
+   "hi": {
+    "text": "कभी-कभी दौड़ते समय, खिलाड़ियों की पेशियों में ऐंठन (क्रैम्प) हो जाती है । ऐसा क्यों होता है ? इस प्रकरण में होने वाला श्वसन वायवीय श्वसन से किस प्रकार भिन्न होता है ?",
+    "options": []
+   },
+   "answer": "Formation of lactic acid in muscles causes cramps., Aerobic respiration takes place in the presence of oxygen whereas the respiration taking place above is due to lack of oxygen. / End products of aerobic respiration are CO2 + H2O + Energy whereas in the above case, Lactic acid + Energy is formed."
+  },
+  {
+   "question_number": "23(b)",
+   "part": "B",
+   "chapter": "Life Processes",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "Write the other name given to lymph. State its two functions.",
+    "options": []
+   },
+   "hi": {
+    "text": "लसीका का अन्य नाम लिखिए । इसके दो कार्यों का उल्लेख कीजिए ।",
+    "options": []
+   },
+   "answer": "Tissue fluid / Extracellular fluid, Carries digested and absorbed fats from the intestine., Drains excess fluid from extracellular space back into the blood."
+  },
+  {
+   "question_number": "24",
+   "part": "B",
+   "chapter": "How do Organisms Reproduce",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "Some unicellular organisms such as Plasmodium and Leishmania differ in the manner in which they reproduce. Name and explain the reproductive process taking place in them.",
+    "options": []
+   },
+   "hi": {
+    "text": "कुछ एककोशिकीय जीव जैसे प्लैज्मोडियम और लेश्मानिया की जनन की विधियों में अन्तर होता है । इनमें होने वाली जनन प्रक्रियाओं के नाम लिखिए और उनकी व्याख्या कीजिए ।",
+    "options": []
+   },
+   "answer": "Plasmodium: Multiple fission- A single cell divides into many daughter cells simultaneously., Leishmania: Binary fission- Splitting of one cell into two daughter cells in definite orientation."
+  },
+  {
+   "question_number": "25(a)",
+   "part": "B",
+   "chapter": "Light Reflection and Refraction",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "easy",
+   "en": {
+    "text": "Explain why it happens that sunlight concentrated by a convex lens burns a paper.",
+    "options": []
+   },
+   "hi": {
+    "text": "व्याख्या कीजिए कि ऐसा क्यों होता है ।",
+    "options": []
+   },
+   "answer": "The sun light is converged at a point by convex lens which generates heat causing the paper to burn."
+  },
+  {
+   "question_number": "25(b)",
+   "part": "B",
+   "chapter": "Light Reflection and Refraction",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "Name the term (in the context of the lens used) given to the point at which the paper starts burning. What does the bright spot formed on the paper represent ?",
+    "options": []
+   },
+   "hi": {
+    "text": "जिस बिन्दु पर कागज़ जलना शुरू होता है (उपयोग किए गए लेंस के संदर्भ में) उस बिन्दु (पद) का नाम लिखिए । कागज़ पर बना यह चमकदार बिन्दु (स्पॉट) किसका निरूपण करता है ?",
+    "options": []
+   },
+   "answer": "Principal Focus, Real image of the Sun."
+  },
+  {
+   "question_number": "26",
+   "part": "B",
+   "chapter": "Electricity",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "An electric source can supply a charge of 500 coulomb. If the current drawn by a device is 25 mA, find the time in which the electric source will be discharged completely.",
+    "options": []
+   },
+   "hi": {
+    "text": "कोई विद्युत स्रोत 500 कूलॉम आवेश की आपूर्ति कर सकता है । यदि कोई युक्ति 25 mA धारा लेती है, तो ज्ञात कीजिए कि यह विद्युत स्रोत कितने समय में पूर्ण रूप से अनावेषित (डिस्चार्ज) हो जाएगा ।",
+    "options": []
+   },
+   "answer": "20000 s"
+  },
+  {
+   "question_number": "28",
+   "part": "C",
+   "chapter": "Metals and Non-metals",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Name the ore of mercury and state the form in which it is found in nature. Write the chemical equations along with the condition required for the reactions involved in the extraction of mercury from its ore.",
+    "options": []
+   },
+   "hi": {
+    "text": "मर्करी के अयस्क का नाम लिखिए । यह प्रकृति में जिस रूप में पाया जाता है उसका उल्लेख कीजिए । मर्करी को अपने अयस्क से निष्कर्षित करने में होने वाली अभिक्रियाओं के रासायनिक समीकरण परिस्थिति को दर्शाते हुए लिखिए ।",
+    "options": []
+   },
+   "answer": "Cinnabar; Sulphide ore; 2HgS + 3O2 →(Heat) 2HgO + 2SO2; 2HgO →(Heat) 2Hg + O2"
+  },
+  {
+   "question_number": "29",
+   "part": "C",
+   "chapter": "Control and Coordination",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Taking the example of any two animal hormones along with their gland of secretion, explain how these hormones help (i) in growth and development and (ii) regulate metabolism, in the body.",
+    "options": []
+   },
+   "hi": {
+    "text": "किन्हीं दो जंतु हॉर्मोनों और उनको स्रावित करने वाली ग्रंथियों का उदाहरण लेते हुए व्याख्या कीजिए कि यह हॉर्मोन शरीर में (i) वृद्धि और विकास तथा (ii) उपापचय का नियमन करने में किस प्रकार सहायता करते हैं ।",
+    "options": []
+   },
+   "answer": "Growth hormone - Secreted by pituitary gland - It stimulates growth in all organs; Thyroxin - Secreted by thyroid gland - It regulates carbohydrate, protein and fat metabolism for body growth"
+  },
+  {
+   "question_number": "30",
+   "part": "C",
+   "chapter": "Heredity",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Mendel crossed pure tall pea plants (TT) with pure short pea plants (tt) and obtained F1 progeny. When the plants of F1 progeny were self-pollinated, plants of F2 progeny were obtained.\n(a) What did the plants of F1 progeny look like ? Give their gene combination.\n(b) Why could the gene for shortness not be expressed in plants of F1 progeny ?\n(c) Write the ratio of the plants obtained in F2 progeny and state the conclusion that can be drawn from this experiment.",
+    "options": []
+   },
+   "hi": {
+    "text": "मंडेल ने शुद्ध मटर के लम्बे पौधों (TT) और शुद्ध मटर के बौने पौधों (tt) का संकरण कराकर F1 संतति के पौधे प्राप्त किए । जब F1 संतति के पौधों का स्व-परागण कराया गया, तो F2 संतति के पौधे प्राप्त हुए ।\n(a) F1 संतति के पौधे किस प्रकार के दिखते थे ? उनका जीन संयोजन लिखिए ।\n(b) F1 संतति के पौधों में बौनेपन के जीन क्यों व्यक्त नहीं हुए ?\n(c) F2 संतति में प्राप्त पौधों का अनुपात लिखिए और इस प्रयोग के निष्कर्ष का उल्लेख कीजिए ।",
+    "options": []
+   },
+   "answer": "All Plants Tall; Gene combination: Tt; It is a recessive trait / it cannot be expressed in presence of dominant trait; Tall : Short = 3:1; Conclusion: Tall trait is dominant and short trait is recessive."
+  },
+  {
+   "question_number": "32(a)",
+   "part": "C",
+   "chapter": "Magnetic Effects of Electric Current",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "What happens when a bundle of wires of soft iron is placed inside the coil of a solenoid carrying a steady current ? Name the device obtained. Why is it called so ?",
+    "options": []
+   },
+   "hi": {
+    "text": "क्या होता है जब किसी परिनालिका की कुंडली, जिससे कोई स्थायी धारा प्रवाहित हो रही है, के भीतर नर्म लोहे के तारों के बंडल को रख दिया जाता है ? प्राप्त होने वाली युक्ति का नाम लिखिए । इसे यह नाम क्यों दिया गया है ?",
+    "options": []
+   },
+   "answer": "It gets magnetised\nElectromagnet\nIt behaves as a magnet only when current passes through the solenoid."
+  },
+  {
+   "question_number": "32(b)",
+   "part": "C",
+   "chapter": "Magnetic Effects of Electric Current",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Draw the magnetic field lines inside a current carrying solenoid. What does this pattern of magnetic field lines indicate ?",
+    "options": []
+   },
+   "hi": {
+    "text": "किसी धारावाही परिनालिका के भीतर उत्पन्न चुंबकीय क्षेत्र रेखाओं को आरेखित कीजिए । चुंबकीय क्षेत्र रेखाओं का यह पैटर्न क्या इंगित करता है ?",
+    "options": []
+   },
+   "answer": "Parallel straight field lines inside indicating uniform magnetic field."
+  },
+  {
+   "question_number": "33",
+   "part": "C",
+   "chapter": "Our Environment",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Differentiate between food chain and food web. In a food chain consisting of deer, grass and tiger, if the population of deer decreases, what will happen to the population of organisms belonging to the first and third trophic levels ?",
+    "options": []
+   },
+   "hi": {
+    "text": "आहार श्रृंखला और आहार जाल के बीच विभेदन कीजिए । यदि हिरण, घास और शेर की किसी आहार श्रृंखला में हिरणों की संख्या घट जाए, तो प्रथम पोषी स्तर और तृतीय पोषी स्तर के जीवों की जीव-संख्या का क्या होगा ?",
+    "options": []
+   },
+   "answer": "Food chain is a series of organisms feeding on one another at various levels; Food web is a network of interconnected food chains.\nPopulation of grass/ first trophic level will increase.\nPopulation of tiger/ third trophic level will decrease."
+  },
+  {
+   "question_number": "34(a)",
+   "part": "D",
+   "chapter": "Acids, Bases and Salts",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "(a) A few crystals of ferrous sulphate were taken in a dry boiling tube and heated. Tiny water droplets were observed in the tube after some time.\n(i) From where did these water droplets appear ? Explain.\n(ii) What colour change will be observed during heating ?\n(iii) How many molecules of water are attached per molecule of FeSO4 crystal ? Write the molecular formula of crystalline forms of (I) Copper sulphate, and (II) Sodium carbonate.\n(iv) State how is Plaster of Paris obtained from gypsum. Write two uses of Plaster of Paris.",
+    "options": []
+   },
+   "hi": {
+    "text": "(a) नेलस सॅलीस के कुछ कृश्टलों को लेकर गर्म किया गया । कुछ समय पश्चात् नली में जल की छोटी-छोटी बूँदें दिखाई दीं ।\n(i) जल की यह बूँदीं कहाँ से दृष्टिगोचर हुईं ? व्याख्या कीजिए ।\n(ii) गर्म करते समय रंग में क्या पंरिवर्तन दिखाई देगा ?\n(iii) प्रत्येक फेरस सॅल्फेट (FeSO4) क्रिस्टल के अणु के साथ जल के कितने अणु जुड़े होते हैं ? (I) कॉपर सल्फेट, और (II) सोडियम कार्बनेट के कृश्टलीय रूपों के आण्विक सूत्र लिखिए ।\n(iv) उल्लेख कीजिए वि जिप्सम से प्लास्टर ऑफ पेरिस किस प्रकार प्ःत किया आतऴ है ? प्लास्टर ऑफ पेरिस के दो उपयोग लिखिए ।",
+    "options": []
+   },
+   "answer": "(i) The molecules of water of crystallisation in ferrous sulphate crystals get evaporated on heating.\n(ii) Green → White\n(iii) Seven / (FeSO4 . 7H2O), (I) CuSO4 . 5H2O, (II) Na2CO3 . 10H2O\n(iv) On heating gypsum (CaSO4 . 2H2O) at 373 K it loses water molecules/ CaSO4 . 2H2O → (Δ / 373 K) → CaSO4 . 1/2 H2O + 1 1/2 H2O. Making toys / material for decoration, Supporting fractured bones"
+  },
+  {
+   "question_number": "34(b)",
+   "part": "D",
+   "chapter": "Acids, Bases and Salts",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "(b) An acid 'X' present in tamarind when mixed with 'Y', produces a mixture 'Z'. 'Z' on addition to a dough when heated makes cakes soft and spongy. 'Y' is prepared from common salt and helps in faster cooking.\n(i) Write the common names of 'X', 'Y' and 'Z', and the chemical formula of 'Y'.\n(ii) How is 'Y' prepared and how does it help in making cakes soft and spongy ? Illustrate the reaction with suitable chemical equation.\n(iii) Write the name and chemical formula of a mild base other than 'Y' used as an antacid.",
+    "options": []
+   },
+   "hi": {
+    "text": "(b) जब इमली में उपस्थित अम्ल 'X' को 'Y' में मिलाया जया है, तो 'Z' मिश्रण उत्पन्न होता है । 'Z' को गुँथे हुए आटे में मिलाकर गर्म करने पर बने केक मुलायम और स्पंजी हो जाते हैं । 'Y' को साधारण नमक से बनाया जाता है और इसका उपयोग खाने को शीघ्रता से पकाने के लिए भी किया जाता है ।\n(i) X, Y और Z के सामान्य नाम तवा Y का रासरनीय सूत्र लिखिए ।\n(ii) Y को किस प्रकार बनाया जाता है तवा यह केक को मुलायम और स्पंजी बनानॎ में किस प्अकार सहायता करता है ? उपयुक्त रासरनीय सेमिरण मेखर इस अबिहर्या का स्निष्कृतरन कीजिए ।\n(iii) Y के अतिरियो किसी अन्य मृदु क्यार का नाम आराम राशरनरीय सूत्र लिखिए बिसका उपयोग प्रति-अम्ल (ऐण्टेइसिड) के रूप में किया जाता है ।",
+    "options": []
+   },
+   "answer": "(i) X-Tartaric acid, Y-Baking soda, Z- Baking powder, Y- NaHCO3\n(ii) NaCl + H2O + CO2 + NH3 → NH4Cl + NaHCO3. NaHCO3 + H+ → CO2 + H2O + Sodium salt of acid, CO2 released during heating makes the cake soft and spongy\n(iii) Magnesium hydroxide; Mg(OH)2"
+  },
+  {
+   "question_number": "35(a)",
+   "part": "D",
+   "chapter": "Life Processes",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "hard",
+   "en": {
+    "text": "(a) Design an experiment to demonstrate that carbon dioxide is essential for photosynthesis. Write the observation and conclusion of the experiment.",
+    "options": []
+   },
+   "hi": {
+    "text": "(a) यह निदर्शित करने के लिए किसी प्रयोग की अफ्रिकल्पना कीजिए वि प्राक्मे-संश्लेषण के लिए कार्बन डाइऑक्साइड आवश्यक है । इस प्रयोग का प्रेक्षण और निष्कर्ष लिखिए ।",
+    "options": []
+   },
+   "answer": "Take two healthy potted plants, A and B of nearly the same size.\nKeep them in darkness for three days. (Destarch the plant)\nPlace a watch glass containing potassium hydroxide by the side of potted plant A but not in potted plant B.\nCover both the plants with separate bell jars and seal the bottom of the jars with Vaseline.\nKeep both the plants in sunlight for two hours.\nPluck one leaf each from both the plants and test for the presence of starch with iodine solution.\nObservation: The leaf of the potted plant A with KOH did not turn blue - black. The leaf of the potted plant B turns blue.\nConclusion: KOH absorbs CO2 so photosynthesis did not occur in potted plant A."
+  },
+  {
+   "question_number": "36(a)",
+   "part": "D",
+   "chapter": "Electricity",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "hard",
+   "en": {
+    "text": "(a) (i) The potential difference across the two ends of a circuit component is decreased to one-third of its initial value, while its resistance remains constant. What change will be observed in the current flowing through it ? Name and state the law which helps us to answer this question.\n(ii) Draw a schematic diagram of a circuit consisting of a battery of four 1.5 V cells, a 5 Ω resistor, a 10 Ω resistor and a 15 Ω resistor and a plug key, all connected in series. Now find (I) the electric current passing through the circuit, and (II) potential difference across the 10 Ω resistor when the plug key is closed.",
+    "options": []
+   },
+   "hi": {
+    "text": "(a) (i) किसी परिपथ अवयब के दो सिरों पर विभवान्तर घटकर अपने प्रारम्भिक मान का एक-तिहाई रह जाता है, जबकि इसका प्रतिवयॉर नियत रहता है । बससे प्रवाहित धारा में क्या परिवर्तन दिखाई देगा ? उस नियम का नाम और वह नियम लिखिए जो इस प्रश्न का उत्तर देने में आपकी सहायता करता है ।\n(ii) किसि परिपथ का व्यवस्था आरेख खिंचिए जिसमें 1.5 V के चार सेलों की बैटरी, एक 5 Ω का प्रतिवरोधक, एक 10 Ω का प्रतिवरोधक और एक 15 Ω का प्रतिवरोधक तथा एक प्लग कुंजी, सभी श्रेणी में संयोजित हैं । अब (I) परिपथ से होकर गुज़रणे वाली विद्युत इरा, तथा (II) 10 Ω प्रतिवरोधक के सिरों पर विमवान्तर क्या कहरीए जबकि प्लग कुंजी बन्ध है ।",
+    "options": []
+   },
+   "answer": "(i) Current becomes one-third of its initial value. Ohm's Law: The potential difference across the ends of a conductor is directly proportional to the current flowing through it, provided its temperature remains the same.\n(ii) Circuit diagram showing series connection of 4 cells (6V), 5 Ω, 10 Ω, 15 Ω resistors and key. Total Voltage = 6 V, Total Resistance = 30 Ω, (I) Current = 0.2 A, (II) Potential difference = 2 V"
+  },
+  {
+   "question_number": "36(b)",
+   "part": "D",
+   "chapter": "Electricity",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "hard",
+   "en": {
+    "text": "(b) (i) When is the potential difference between two points said to be 1 volt ?\n(ii) A copper wire has a diameter of 0.2 mm and resistivity of 1.6 × 10^-8 Ω m. What will be the length of this wire to make its resistance 14 Ω ? How much does the resistance change, if the diameter of the wire is doubled ?",
+    "options": []
+   },
+   "hi": {
+    "text": "(b) (i) दो बिन्दुअं के बीच विमवान्तर 1 वोल्ट है । यह कब कहा जाता है ?\n(ii) किसी कॉपर के तार का व्यास 0.2 mm और प्रतिवरोधकता 1.6 × 10^-8 Ω m है । इस तार का प्रतिवरोध 14 Ω बनाने के लिए कितने लम्बे तार की आवश्यकता होगी ? यदि तार का व्यास दुगुना कर दिया जाए, तो तार के प्रतिवारोध में कितना परिवर्यन होगा ?",
+    "options": []
+   },
+   "answer": "(i) When 1 joule of work is done to move a charge of 1 coulomb from one point to the other.\n(ii) Length = 27.5 m. New resistance = 3.5 Ω, Change in resistance = 10.5 Ω"
+  },
+  {
+   "question_number": "37",
+   "part": "E",
+   "chapter": "Carbon and its Compounds",
+   "question_type": "case_study",
+   "marks": 4,
+   "difficulty": "medium",
+   "en": {
+    "text": "Carbon is a versatile element that forms the basis of all living organisms and many of the things we use. A large variety of compounds is formed because of its tetravalency. Compounds of carbon are formed with oxygen, hydrogen, nitrogen, sulphur, chlorine and many other elements.\nAnswer the following questions :\n(a) What are hydrocarbons ?\n(b) List two properties by virtue of which carbon can form a large number of compounds.\n(c) (i) Write the formula of the functional group present in (1) aldehydes, and (2) ketones. Write chemical equation for the reaction that occurs between ethanoic acid and ethanol in the presence of a catalyst.\nOR\n(c) (ii) What are structural isomers ? Write the structures of two isomers of butane (C4H10).",
+    "options": []
+   },
+   "hi": {
+    "text": "कार्बन एक सर्वतोमुखी तत्त्व है जो सभी सजीव जीवों तथा हमारे उपयोग की बहुत सी वस्तुओं का आधार बनाता है । कार्बन की संयोजकता चार होने के कारण इसके अत्यधिक प्रकार के यौगिक बनते हैं । कार्बन के ऑक्सीजन, हाइड्रोजन, नाइट्रोजन, सल्फर, क्लोरीन तथा अन्य बहुत से तत्त्वों के साथ यौगिक बनते हैं ।\nनिम्नलिखित प्रश्नों के उत्तर दीजिए :\n(a) हाइड्रोकार्बन किसे कहते हैं ?\n(b) उन दो गुणों की सूची बनाइए जिनके कारण कार्बन बड़ी संख्या में यौगिक बना सकता है ।\n(c) (i) (1) ऐल्डिहाइड, और (2) कीटोन में उपस्थित प्रकार्यात्मक समूह का सूत्र लिखिए । किसी उत्प्रेरक की उपस्थिति में एथेनॉइक अम्ल और एथेनॉल के बीच होने वाली अभिक्रिया का रासायनिक समीकरण लिखिए ।\nअथवा\n(c) (ii) संरचनात्मक समावयव क्या होते हैं ? ब्यूटेन (C4H10) के दो समावयवों की संरचनाएँ लिखिए ।",
+    "options": []
+   },
+   "answer": "(a) Compounds formed by carbon and hydrogen only.\n(b) Tetravalency and Catenation\n(c) (i) (1) -CHO (2) >C=O\nCH3COOH + C2H5OH → (Acid) CH3COOC2H5 + H2O\nOR\n(c) (ii) Compounds with identical molecular formula but different structures\nTwo isomers of butane C4H10: n-butane (CH3-CH2-CH2-CH3) and isobutane (CH3-CH(CH3)-CH3)"
+  },
+  {
+   "question_number": "38",
+   "part": "E",
+   "chapter": "How do Organisms Reproduce",
+   "question_type": "case_study",
+   "marks": 4,
+   "difficulty": "medium",
+   "en": {
+    "text": "Pollination is an important process in sexual reproduction of plants. It is an essential process that facilitates fertilisation in plants. Pollinating agents can be wind, water, insects and birds. Several changes take place in the flower after the fertilization has taken place.\n(a) Write the main difference between self-pollination and cross-pollination.\n(b) Name the part of the flower which attracts insects for pollination. What happens to this part after fertilisation ?\n(c) (i) Define fertilisation. What is the fate of ovules and the ovary in a flower after fertilisation ?\nOR\n(c) (ii) In a germinating seed, which parts are known as future shoot and future root ? Mention the function of cotyledon.",
+    "options": []
+   },
+   "hi": {
+    "text": "परागण पादपों के लैंगिक जनन की महत्त्वपूर्ण प्रक्रिया है । यह एक ऐसी आवश्यक प्रक्रिया है जो पादपों में निषेचन की प्रक्रिया को सुसाध्य बनाती है । पवन, जल, कीट और पक्षी परागण के एजेन्ट होते हैं । निषेचन के पश्चात् पुष्प में बहुत से परिवर्तन होते हैं ।\n(a) स्व-परागण और पर-परागण में मुख्य अन्तर लिखिए ।\n(b) पुष्प के उस भाग का नाम लिखिए जो कीटों को परागण के लिए आकर्षित करता है । निषेचन के पश्चात् इस भाग का क्या होता है ?\n(c) (i) निषेचन की परिभाषा लिखिए । निषेचन के पश्चात् किसी पुष्प में बीजाण्ड और अंडाशय का क्या होता है ?\nअथवा\n(c) (ii) अंकुरित होते बीज के कौन-से भाग भावी प्ररोह और भावी जड़ कहलाते हैं ? बीजपत्र के कार्य का उल्लेख कीजिए ।",
+    "options": []
+   },
+   "answer": "(a) Self-pollination: Transfer of pollen grains from anther to the stigma of the same flower. Cross-pollination: Transfer of pollen grains from the anther of one flower to the stigma of another flower.\n(b) Petals, they dry and fall off.\n(c) (i) Fusion of male and female gametes to form a zygote. Ovule - Seed, Ovary - fruit\nOR\n(c) (ii) Future shoot - Plumule, Future root - Radicle. Cotyledon - Stores food."
+  },
+  {
+   "question_number": "39",
+   "part": "E",
+   "chapter": "Light Reflection and Refraction",
+   "question_type": "case_study",
+   "marks": 4,
+   "difficulty": "medium",
+   "en": {
+    "text": "A highly polished surface such as a mirror reflects most of the light falling on it. In our daily life we use two types of mirrors — plane and spherical. The reflecting surface of a spherical mirrors may be curved inwards or outwards. In concave mirrors, reflection takes place from the inner surface, while in convex mirrors reflection takes place from the outer surface.\n(a) Define the principal axis of a concave mirror.\n(b) A ray of light is incident on a concave mirror, parallel to its principal axis. If this ray after reflection from the mirror passes through the principal axis from a point at a distance of 10 cm from the pole of the mirror, find the radius of curvature of the mirror.\n(c) (i) An object is placed at a distance of 10 cm from the pole of a convex mirror of focal length 15 cm. Find the position of the image.\nOR\n(c) (ii) A mirror forms a virtual, erect and diminished image of an object. Identify the type of this mirror. Draw a ray diagram to show the image formation in this case.",
+    "options": []
+   },
+   "hi": {
+    "text": "उच्च कोटि की पॉलिश किया हुआ पृष्ठ जैसे कि दर्पण अपने पर पड़ने वाले अधिकांश प्रकाश को परावर्तित कर देता है । हम दैनिक जीवन में दो प्रकार के दर्पणों — समतल और गोलीय का उपयोग करते हैं । किसी गोलीय दर्पण का परावर्तक पृष्ठ भीतर की ओर अथवा बाहर की ओर वक्रित हो सकता है । अवतल दर्पणों में परावर्तन भीतरी पृष्ठ से होता है, जबकि उत्तल दर्पणों में परावर्तन बाहरी पृष्ठ से होता है ।\n(a) अवतल दर्पण के मुख्य अक्ष की परिभाषा लिखिए ।\n(b) कोई प्रकाश किरण किसी अवतल दर्पण पर, दर्पण के मुख्य अक्ष के समान्तर आपतन करती है । यदि परावर्तन के पश्चात् यह किरण दर्पण के मुख्य अक्ष पर स्थित दर्पण के ध्रुव से 10 cm की दूरी के बिन्दु से होकर गुजरती है, तो दर्पण की वक्रता त्रिज्या ज्ञात कीजिए ।\n(c) (i) कोई बिम्ब 15 cm फोकस दूरी के उत्तल दर्पण के ध्रुव से 10 cm दूरी पर स्थित है । प्रतिबिम्ब की स्थिति ज्ञात कीजिए ।\nअथवा\n(c) (ii) कोई दर्पण किसी बिम्ब का आभासी, सीधा और साइज़ में बिम्ब से छोटा प्रतिबिम्ब बनाता है । इस दर्पण के प्रकार की पहचान कीजिए । इस प्रकरण में प्रतिबिम्ब बनना दर्शाने के लिए किरण आरेख खींचिए ।",
+    "options": []
+   },
+   "answer": "(a) It is a straight line passing through the pole and centre of curvature of a concave mirror.\n(b) Radius of curvature, R = 20 cm\n(c) (i) u = -10 cm, f = +15 cm\n1/f = 1/v + 1/u => 1/v = 1/15 - 1/(-10) = 1/15 + 1/10 = 5/30 = 1/6 => v = +6 cm\nOR\n(c) (ii) Convex mirror / Diverging mirror. Ray diagram showing virtual, erect and diminished image formation behind the convex mirror."
+  }
+ ],
+ "marking_scheme": "science(eng.)set 5.pdf",
+ "scheme_key_changes": [
+  [
+   11,
+   "",
+   "C"
+  ],
+  [
+   12,
+   "",
+   "B"
+  ],
+  [
+   13,
+   "",
+   "A"
+  ],
+  [
+   14,
+   "",
+   "C"
+  ],
+  [
+   16,
+   "",
+   "D"
+  ],
+  [
+   17,
+   "",
+   "A"
+  ],
+  [
+   18,
+   "",
+   "D"
+  ],
+  [
+   19,
+   "",
+   "B"
+  ],
+  [
+   20,
+   "",
+   "B"
+  ]
+ ],
+ "omitted": [
+  {
+   "number": "15",
+   "marks": 1,
+   "why": "figure (field direction diagram)"
+  },
+  {
+   "number": "27",
+   "marks": 3,
+   "why": "figure (experimental set-up diagram)"
+  },
+  {
+   "number": "31",
+   "marks": 3,
+   "why": "figure (eye defect diagram)"
+  },
+  {
+   "number": "35(b)",
+   "marks": 0,
+   "why": "figure (set-ups I and II); 35(a) stays"
+  }
+ ]
+}

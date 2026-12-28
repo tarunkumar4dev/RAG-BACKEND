@@ -1,0 +1,291 @@
+{
+ "exam": "CBSE",
+ "year": 2022,
+ "subject": "Science",
+ "class_grade": "10",
+ "paper": "31/1/1",
+ "source_pdf": "31_1_1_Science.pdf",
+ "questions": [
+  {
+   "question_number": "1",
+   "part": "A",
+   "chapter": "Carbon and its Compounds",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "easy",
+   "en": {
+    "text": "(a) Write the molecular formula of the following carbon compounds : (i) Methane (ii) Propane (b) Carbon compounds have low melting and boiling points. Why ?",
+    "options": []
+   },
+   "hi": {
+    "text": "(क) नीचे दिए गए कार्बन के यौगिकों के आणविक सूत्र लिखिए : (i) मेथेन (ii) प्रोपेन (ख) कार्बन के यौगिकों के गलनांक और क्वथनांक निम्न होते हैं । क्यों ?",
+    "options": []
+   },
+   "answer": "(a) (i) CH4 (ii) C3H8 (b) Intermolecular forces are weak / not strong"
+  },
+  {
+   "question_number": "2",
+   "part": "A",
+   "chapter": "Metals and Non-metals",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "The electrons in the atoms of two elements X and Y are distributed in three shells having 1 and 7 electrons respectively in their outermost shells. (a) Write the group numbers of these elements in the Modern Periodic Table. (b) Write the molecular formula of the compound formed when X and Y combine with each other. (c) Which of the two is electropositive ?",
+    "options": []
+   },
+   "hi": {
+    "text": "दो तत्त्वों X और Y के परमाणुओं में इलेक्ट्रॉन तीन कोशों में विभाजित हैं तथा इनके बाह्यतम कोश में क्रमशः 1 और 7 इलेक्ट्रॉन हैं । (क) इन तत्त्वों की आधुनिक आवर्त सारणी में समूह संख्या लिखिए । (ख) X और Y के संयोग से बनने वाले यौगिक का आणविक सूत्र लिखिए । (ग) इन दोनों तत्त्वों में से कौन-सा विद्युत-धनात्मक है ?",
+    "options": []
+   },
+   "answer": "(a) Group Number of X = 1, Y = 17 (b) XY (c) X"
+  },
+  {
+   "question_number": "3",
+   "part": "A",
+   "chapter": "How do Organisms Reproduce",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "easy",
+   "en": {
+    "text": "(a) Which of the following flowers will have higher possibility of self-pollination ? Mustard, Papaya, Watermelon, Hibiscus (b) List the two reproductive parts of a bisexual flower.",
+    "options": []
+   },
+   "hi": {
+    "text": "(क) नीचे दिए गए पुष्पों में से किसमें स्वपरागण की संभावना उच्चतर है ? सरसों, पपीता, तरबूज, गुड़हल (ख) उभयलिंगी पुष्प के दो जननांगों की सूची बनाइए ।",
+    "options": []
+   },
+   "answer": "(a) Mustard and Hibiscus (b) Stamens and Pistil / Carpel"
+  },
+  {
+   "question_number": "4",
+   "part": "A",
+   "chapter": "How do Organisms Reproduce",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "Which one of the two multicellular organisms — Spirogyra and Planaria reproduces by regeneration and why ? Give an example of any other organism which can also reproduce by the same process.",
+    "options": []
+   },
+   "hi": {
+    "text": "दो बहुकोशिक जीवों — स्पाइरोगाइरा और प्लेनेरिया में से कौन पुनर्जनन (पुनरुद्भवन) द्वारा जनन करता है और क्यों ? किसी एक अन्य ऐसे जीव का उदाहरण दीजिए जो इसी प्रक्रिया द्वारा जनन कर सकता है ।",
+    "options": []
+   },
+   "answer": "- Planaria; - Regeneration is carried out by specialised cells which are not present in spirogyra.; - Hydra"
+  },
+  {
+   "question_number": "5(a)",
+   "part": "A",
+   "chapter": "Heredity",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "What is variation ? List two main reasons that may lead to variation in a population.",
+    "options": []
+   },
+   "hi": {
+    "text": "विभिन्नता किसे कहते हैं ? उन दो प्रमुख कारणों की सूची बनाइए जिनके कारण किसी समष्टि में विभिन्नता उत्पन्न होती है ।",
+    "options": []
+   },
+   "answer": "- The differences in the traits shown by the individuals of a species.\n- Two reasons :\ni) Inaccurate / Error in DNA copying\nii) Sexual reproduction"
+  },
+  {
+   "question_number": "5(b)",
+   "part": "A",
+   "chapter": "Heredity",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "(i) In a cross between violet flowered plants and white flowered plants, state the characteristics of the plants obtained in the F1 progeny.\n(ii) If the plants of F1 progeny are self-pollinated, then what would be observed in the plants of F2 progeny ?\n(iii) If 100 plants are produced in F2 progeny, then how many plants will show the recessive trait ?",
+    "options": []
+   },
+   "hi": {
+    "text": "(i) बैंगनी पुष्पों वाले पौधों और श्वेत पुष्पों वाले पौधों के मध्य संकरण द्वारा उत्पन्न F1 संतति के पौधों के लक्षणों का उल्लेख कीजिए ।\n(ii) यदि F1 संतति के पौधों का स्वपरागण कराया जाए, तो F2 संतति के पौधों में क्या प्रेक्षण होंगे ?\n(iii) यदि F2 संतति में 100 पौधे प्राप्त होते हैं, तो उनमें से कितने पौधे अप्रभावी लक्षण दर्शाएंगे ?",
+    "options": []
+   },
+   "answer": "(i) F1 Progeny : Violet flowered plants\n(ii) F2 Progeny : Violet as well as white flowered plants\n(iii) 25 plants"
+  },
+  {
+   "question_number": "7(a)",
+   "part": "A",
+   "chapter": "Our Environment",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "What is ozone ? How is it formed in the upper layers of the Earth's atmosphere ? How does ozone affect our ecosystem ?",
+    "options": []
+   },
+   "hi": {
+    "text": "ओजोन क्या है ? पृथ्वी के वायुमंडल के उच्चतर स्तरों पर यह किस प्रकार निर्मित होती है ? ओजोन हमारे पारिस्थितंत्र को किस प्रकार प्रभावित करती है ?",
+    "options": []
+   },
+   "answer": "• Ozone is a molecule formed by three atoms of oxygen.\n• UV radiations split some molecular oxygen (O2) into free oxygen atoms (O + O). These atoms then combine with molecular oxygen to form ozone.\n• Ozone layer shields the surface of the earth from damaging UV radiation of the sun. / Depletion of ozone layer causes harmful effects on the organism."
+  },
+  {
+   "question_number": "7(b)",
+   "part": "A",
+   "chapter": "Our Environment",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "easy",
+   "en": {
+    "text": "(i) List two human-made ecosystems.\n(ii) \"We do not clean a pond in the same manner as we do in an aquarium.\" Give reason to justify this statement.",
+    "options": []
+   },
+   "hi": {
+    "text": "(i) दो मानव-निर्मित पारिस्थितंत्रों की सूची बनाइए ।\n(ii) \"हम किसी तालाब की सफाई उस ढंग से नहीं करते हैं जिस ढंग से हम अपनी जलजीवशाला की सफाई करते हैं ।\" इस कथन की कारण सहित पुष्टि कीजिए ।",
+    "options": []
+   },
+   "answer": "i) Aquarium, crop field, gardens, etc. (any two)\nii) A pond is a natural ecosystem. It has decomposers whereas an aquarium is an artificial ecosystem and does not contain decomposers. Therefore it needs regular cleaning for proper functioning."
+  },
+  {
+   "question_number": "8",
+   "part": "B",
+   "chapter": "Metals and Non-metals",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "(a) List two advantages of adopting the atomic number of an element as the basis of classification of elements in the Modern Periodic Table.\n(b) Write the electronic configurations of the elements X (atomic number 13) and Y (atomic number 20).",
+    "options": []
+   },
+   "hi": {
+    "text": "(a) आधुनिक आवर्त सारणी में किसी तत्व की परमाणु संख्या को तत्वों के वर्गीकरण के आधार के रूप में अपनाने के दो लाभों की सूची बनाइए ।\n(b) तत्वों X (परमाणु संख्या 13) और Y (परमाणु संख्या 20) के इलेक्ट्रॉनिक विन्यास लिखिए ।",
+    "options": []
+   },
+   "answer": "(a) • Atomic number is more fundamental property and it decides the properties of an element.\n• Atomic number increases by one in going from one element to the next, so arrangement of elements becomes more systematic.\n(b) Electronic configuration of X - 2, 8, 3\nElectronic configuration of Y - 2, 8, 8, 2"
+  },
+  {
+   "question_number": "9(a)",
+   "part": "B",
+   "chapter": "Carbon and its Compounds",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Draw two different possible structures of a saturated hydrocarbon having four carbon atoms in its molecule. What are these two structures of the hydrocarbon having same molecular formula called ? Write the molecular formula and the common name of this compound. Also write the molecular formula of its alkyne.",
+    "options": []
+   },
+   "hi": {
+    "text": "उस संतृप्त हाइड्रोकार्बन, जिसके अणु में चार कार्बन परमाणु हैं, की संभावित दो विभिन्न संरचनाएँ खींचिए । समान आण्विक सूत्र के इस हाइड्रोकार्बन की दो संरचनाओं को क्या कहते हैं ? इस यौगिक का सामान्य नाम और आण्विक सूत्र लिखिए । इस यौगिक के ऐल्काइन का आण्विक सूत्र लिखिए ।",
+    "options": []
+   },
+   "answer": "• Isomers\n• C4H10\n• Butane\n• C4H6"
+  },
+  {
+   "question_number": "9(b)",
+   "part": "B",
+   "chapter": "Carbon and its Compounds",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "(i) Write the molecular formula of benzene and draw its structure.\n(ii) Write the number of single and double covalent bonds present in a molecule of benzene.\n(iii) Which compounds are called alkynes ?",
+    "options": []
+   },
+   "hi": {
+    "text": "(i) बेन्ज़ीन का आण्विक सूत्र लिखिए और इसकी संरचना खींचिए ।\n(ii) बेन्ज़ीन के अणु में उपस्थित एकल सहसंयोजी आबन्धों और द्वि सहसंयोजी आबन्धों की संख्या लिखिए ।\n(iii) किन यौगिकों को ऐल्काइन कहते हैं ?",
+    "options": []
+   },
+   "answer": "(i) C6H6\n(ii) Single bond 9, Double bond 3\n(iii) Hydrocarbons containing triple bond"
+  },
+  {
+   "question_number": "10",
+   "part": "B",
+   "chapter": "How do Organisms Reproduce",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "(a) Mention one function each of the following organs in human male reproductive system :\n(i) Testis\n(ii) Scrotum\n(iii) Vas deferens\n(iv) Prostate gland\n(b) Name the type of germ cell which (i) is motile, and (ii) stores food.",
+    "options": []
+   },
+   "hi": {
+    "text": "(क) मानव नर जनन तंत्र के नीचे दिए गए प्रत्येक अंग का एक-एक कार्य लिखिए :\n(i) वृषण\n(ii) वृषण कोश\n(iii) शुक्रवाहिनी\n(iv) प्रोस्टेट ग्रंथि\n(ख) उस जनन-कोशिका के प्रकार का नाम लिखिए (i) जो गतिशील होती है तथा (ii) जिसमें भोजन का भंडार संचित होता है ।",
+    "options": []
+   },
+   "answer": "(a) (i) Testis: To produce male gametes or sperms / To produce testosterone or male sex hormone\n(ii) Scrotum: To provide lower temperature for sperm formation\n(iii) Vas deferens: Transport of sperms\n(iv) Prostate gland: Secretion of fluid for easier transport and nutrition of sperms\n(b) (i) Sperm\n(ii) Egg / Ovum"
+  },
+  {
+   "question_number": "12(a)",
+   "part": "B",
+   "chapter": "Electricity",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "(i) Define Electric Power and write its SI unit.\n(ii) Two bulbs rated 100 W; 220 V and 60 W; 220 V are connected in parallel to an electric mains of 220 V. Find the current drawn by the bulbs from the mains.",
+    "options": []
+   },
+   "hi": {
+    "text": "(i) विद्युत शक्ति की परिभाषा दीजिए और इसका SI मात्रक लिखिए ।\n(ii) 100 W; 220 V और 60 W; 220 V अनुमतांक के दो बल्ब 220 V के किसी विद्युत मेन्स से पार्श्व में संयोजित हैं । बल्बों द्वारा मेन्स से ली गई विद्युत धारा ज्ञात कीजिए ।",
+    "options": []
+   },
+   "answer": "(i) The rate at which electric energy is dissipated or consumed in an electric circuit.\nS.I. unit: watt / V.A / joule per second\n(ii) Current drawn by first bulb I1 = 100/220 A\nCurrent drawn by second bulb I2 = 60/220 A\nTotal current I = I1 + I2 = 160/220 A = 0.73 A"
+  },
+  {
+   "question_number": "12(b)",
+   "part": "B",
+   "chapter": "Electricity",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "(i) State Joule's law of heating. Express it mathematically when an appliance of resistance R is connected to a source of voltage V and the current I flows through the appliance for a time t.\n(ii) A 5 Ω resistor is connected across a battery of 6 volts. Calculate the energy that dissipates as heat in 10 s.",
+    "options": []
+   },
+   "hi": {
+    "text": "(i) जूल का तापन नियम लिखिए । इसे गणितीय रूप में उस परिस्थिति में व्यक्त कीजिए जिसमें प्रतिरोध R की कोई युक्ति किसी V वोल्टता के स्रोत से संयोजित है तथा उससे समय t के लिए धारा I प्रवाहित होती है ।\n(ii) कोई प्रतिरोधक जिसका प्रतिरोध 5 Ω है, 6 वोल्ट की किसी बैटरी के सिरों से संयोजित है । 10 सेकंड में ऊष्मा के रूप में क्षयित ऊर्जा परिकलित कीजिए ।",
+    "options": []
+   },
+   "answer": "(i) Heat produced in a resistor is directly proportional to the square of current for a given resistance, directly proportional to resistance for a given current, and directly proportional to the time for which current flows.\nH = V I t\n(ii) V = 6 V, R = 5 Ω, t = 10 s\nH = (V^2 / R) * t = ((6)^2 / 5) * 10 = 72 J"
+  },
+  {
+   "question_number": "13",
+   "part": "B",
+   "chapter": "Our Environment",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "(a) Name the group of organisms which form in the first trophic level of all food chains. Why are they called so ?\n(b) Why are the human beings most adversely affected by bio-magnification ?\n(c) State one ill-effect of the absence of decomposers from natural ecosystem.",
+    "options": []
+   },
+   "hi": {
+    "text": "(_\n(क) जीवों के उस समूह का नाम लिखिए जिनसे सभी आहार श्रृंखलाओं का पहला पोषी स्तर बनता है । इन्हें यह नाम क्यों दिया गया है ?\n(ख) मानव जैव-आवर्धन से सबसे अधिक दुष्प्रभावीत क्यों होते हैं ?\n(ग) किसी प्राकृतिक पारितंत्र से अपमार्जन (अपघटक) की अनुपस्थिति का एक दुष्परिणाम लिखिए ।",
+    "options": []
+   },
+   "answer": "(a) Producers, as they can manufacture food by the process of photosynthesis.\n(b) When non-degradable harmful chemicals (pesticides / DDT, etc.) enter a food chain, they get progressively accumulated at each trophic level. Human beings occupy the top level in any food chain, therefore the maximum concentration of these chemicals get accumulated in their bodies.\n(c) Earth would be covered with dead bodies & foul smell"
+  }
+ ],
+ "marking_scheme": "MS_31_1_1-2-3_Science.pdf",
+ "key_disagreements": [],
+ "total_marks": 40,
+ "omitted": [
+  {
+   "number": "6",
+   "marks": 2,
+   "why": "figure"
+  },
+  {
+   "number": "11",
+   "marks": 3,
+   "why": "not in the model's reply"
+  },
+  {
+   "number": "14",
+   "marks": 4,
+   "why": "case study read as separate parts, dropped"
+  },
+  {
+   "number": "15",
+   "marks": 4,
+   "why": "case study (not read)"
+  }
+ ],
+ "marks_reviewed": "Term 2: A Q1-7 2 marks, B Q8-13 3 marks, C two 4-mark case studies (printed headers)"
+}

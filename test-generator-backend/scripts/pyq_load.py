@@ -76,7 +76,7 @@ def load_papers(folder: Path) -> list:
     for f in sorted(folder.glob("*.json")):
         if f.name.endswith(".partial.json"):  # an extraction that has not finished
             continue
-        data = json.loads(f.read_text())
+        data = json.loads(f.read_text(encoding="utf-8"))   # Devanagari: the Windows default codec cannot read it
         data["_file"] = f.name
         papers.append(data)
     if not papers:
@@ -107,7 +107,8 @@ def check_question(q: dict, where: str, chapters: set) -> list:
     if "hi" in q and q["hi"].get("text") and not re.search(r"[ऀ-ॿ]", q["hi"]["text"]):
         errors.append(f"{where}: hi text has no Devanagari")
     texts = [q.get("answer") or ""] + [(q.get(lang) or {}).get("text") or "" for lang in ("en", "hi")]
-    if any("\\n" in t for t in texts):  # the model escaped its line breaks: tables would not render
+    # the model escaped its line breaks: tables would not render (LaTeX \neq, \nabla, \notin ... are not line breaks)
+    if any(re.search(r"\\n(?!eq|e\b|u\b|abla|otin|ot\b|i\b|leq|geq|mid|eg\b|parallel)", t) for t in texts):
         errors.append(f"{where}: literal \\n in the text — replace it with a real line break")
     return errors
 
@@ -115,6 +116,7 @@ def check_question(q: dict, where: str, chapters: set) -> list:
 def build_rows(papers: list) -> tuple:
     """(rows, errors). One English + one Hindi row per distinct question."""
     first = papers[0]
+    variant = first.get("variant")                      # "Basic" / "Standard" (Class 10 Maths): never merges with the other
     exam, year = first["exam"], int(first["year"])
     subject, class_grade = first["subject"], str(first["class_grade"])
     chapters = set(CHAPTERS[(subject.lower(), class_grade)])
@@ -126,7 +128,8 @@ def build_rows(papers: list) -> tuple:
     for p in papers:
         numbers = Counter((str(q.get("question_number")).replace(" ", ""), q.get("part")) for q in p["questions"])
         errors.extend(f"{p['_file']}: Q{n} ({part}) appears {c} times" for (n, part), c in numbers.items() if c > 1)
-        if (p["exam"], int(p["year"]), p["subject"], str(p["class_grade"])) != (exam, year, subject, class_grade):
+        if (p["exam"], int(p["year"]), p["subject"], str(p["class_grade"]), p.get("variant")) != (
+                exam, year, subject, class_grade, variant):
             errors.append(f"{p['_file']}: exam/year/subject/class differ from {papers[0]['_file']}")
             continue
         for q in p["questions"]:
@@ -151,7 +154,8 @@ def build_rows(papers: list) -> tuple:
     rows = []
     for key, item in merged.items():
         q = item["q"]
-        pair_id = "pyq-" + hashlib.sha1(f"{exam}|{year}|{subject.lower()}|{class_grade}|{key}".encode()).hexdigest()[:20]
+        pair_id = "pyq-" + hashlib.sha1((f"{exam}|{year}|{subject.lower()}|{class_grade}|{key}"
+                                                + (f"|{variant}" if variant else "")).encode()).hexdigest()[:20]
         for lang in ("en", "hi"):
             v = q.get(lang) or {}
             options = clean_options(v.get("options"))
@@ -159,7 +163,8 @@ def build_rows(papers: list) -> tuple:
                 "class_grade": class_grade,
                 "subject": stored_subject.get(q["chapter"], subject),
                 "chapter": q["chapter"],
-                "section": f"{exam} {year}" + (" · Part B Option II" if q.get("part") == "B-II" else ""),
+                "section": f"{exam} {year}" + (f" · {variant}" if variant else "")
+                           + (" · Part B Option II" if q.get("part") == "B-II" else ""),
                 "question_number": str(q["question_number"]).replace(" ", ""),
                 "question_text": (v.get("text") or "").strip(),
                 "question_type": q["question_type"],
