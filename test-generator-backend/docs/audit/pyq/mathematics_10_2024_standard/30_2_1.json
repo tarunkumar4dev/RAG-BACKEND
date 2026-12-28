@@ -1,0 +1,816 @@
+{
+ "exam": "CBSE",
+ "year": 2024,
+ "subject": "Mathematics",
+ "class_grade": "10",
+ "paper": "30/2/1",
+ "source_pdf": "30_2_1_Mathematics.pdf",
+ "questions": [
+  {
+   "question_number": "1",
+   "part": "A",
+   "chapter": "Pair of Linear Equations in Two Variables",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "The value of $k$ for which the system of equations $3x - y + 8 = 0$ and $6x - ky + 16 = 0$ has infinitely many solutions, is",
+    "options": [
+     "-2",
+     "2",
+     "1/2",
+     "-1/2"
+    ]
+   },
+   "hi": {
+    "text": "$k$ का वह मान जिसके लिए समीकरण निकाय $3x - y + 8 = 0$ तथा $6x - ky + 16 = 0$ के अपरिमित रूप से अनन्त हल हैं, है",
+    "options": [
+     "-2",
+     "2",
+     "1/2",
+     "-1/2"
+    ]
+   },
+   "answer": "B: 2"
+  },
+  {
+   "question_number": "2",
+   "part": "A",
+   "chapter": "Coordinate Geometry",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Point $P$ divides the line segment joining the points $A(4, -5)$ and $B(1, 2)$ in the ratio $5:2$. Co-ordinates of point $P$ are",
+    "options": [
+     "(5/2, -3/2)",
+     "(11/7, 0)",
+     "(13/7, 0)",
+     "(0, 13/7)"
+    ]
+   },
+   "hi": {
+    "text": "बिंदु $P$, बिंदुओं $A(4, -5)$ तथा $B(1, 2)$ को मिलाने वाले रेखाखण्ड को $5:2$ के अनुपात में बाँटता है। बिंदु $P$ के निर्देशांक हैं :",
+    "options": [
+     "(5/2, -3/2)",
+     "(11/7, 0)",
+     "(13/7, 0)",
+     "(0, 13/7)"
+    ]
+   },
+   "answer": "C: (13/7, 0)"
+  },
+  {
+   "question_number": "3",
+   "part": "A",
+   "chapter": "Arithmetic Progressions",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "The common difference of an A.P. in which $a_{15} - a_{11} = 48$, is",
+    "options": [
+     "12",
+     "16",
+     "-12",
+     "-16"
+    ]
+   },
+   "hi": {
+    "text": "एक समांतर श्रेढ़ी (A.P.) जिसमें $a_{15} - a_{11} = 48$ है, का सार्व अंतर है",
+    "options": [
+     "12",
+     "16",
+     "-12",
+     "-16"
+    ]
+   },
+   "answer": "A: 12"
+  },
+  {
+   "question_number": "4",
+   "part": "A",
+   "chapter": "Quadratic Equations",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "The quadratic equation $x^2 + x + 1 = 0$ has _____ roots.",
+    "options": [
+     "real and equal",
+     "irrational",
+     "real and distinct",
+     "not-real"
+    ]
+   },
+   "hi": {
+    "text": "द्विघात समीकरण $x^2 + x + 1 = 0$ के मूल :",
+    "options": [
+     "वास्तविक तथा समान हैं।",
+     "अपरिमेय हैं।",
+     "वास्तविक तथा भिन्न हैं।",
+     "वास्तविक नहीं हैं।"
+    ]
+   },
+   "answer": "D: not-real"
+  },
+  {
+   "question_number": "5",
+   "part": "A",
+   "chapter": "Real Numbers",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "If the $\\text{HCF}(2520, 6600) = 40$ and $\\text{LCM}(2520, 6600) = 252 \\times k$, then the value of $k$ is",
+    "options": [
+     "1650",
+     "1600",
+     "165",
+     "1625"
+    ]
+   },
+   "hi": {
+    "text": "यदि $\\text{HCF}(2520, 6600) = 40$ और $\\text{LCM}(2520, 6600) = 252 \\times k$ है, तो $k$ का मान है :",
+    "options": [
+     "1650",
+     "1600",
+     "165",
+     "1625"
+    ]
+   },
+   "answer": "A: 1650"
+  },
+  {
+   "question_number": "7",
+   "part": "A",
+   "chapter": "Introduction to Trigonometry",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "If $\\sin \\theta = \\cos \\theta$, ($0^\\circ < \\theta < 90^\\circ$), then value of $(\\sec \\theta \\cdot \\sin \\theta)$ is :",
+    "options": [
+     "1/(√2)",
+     "√2",
+     "1",
+     "0"
+    ]
+   },
+   "hi": {
+    "text": "यदि $\\sin \\theta = \\cos \\theta$, ($0^\\circ < \\theta < 90^\\circ$) है, तो $(\\sec \\theta \\cdot \\sin \\theta)$ का मान है :",
+    "options": [
+     "1/(√2)",
+     "√2",
+     "1",
+     "0"
+    ]
+   },
+   "answer": "C: 1"
+  },
+  {
+   "question_number": "8",
+   "part": "A",
+   "chapter": "Probability",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Two dice are rolled together. The probability of getting the sum of the two numbers to be more than 10, is",
+    "options": [
+     "1/9",
+     "1/6",
+     "7/12",
+     "1/12"
+    ]
+   },
+   "hi": {
+    "text": "दो पासे एक साथ उछाले गए। दोनों पासों पर आई संख्याओं का योग 10 से अधिक आने की प्रायिकता है :",
+    "options": [
+     "1/9",
+     "1/6",
+     "7/12",
+     "1/12"
+    ]
+   },
+   "answer": "D: 1/12"
+  },
+  {
+   "question_number": "9",
+   "part": "A",
+   "chapter": "Polynomials",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "If $\\alpha$ and $\\beta$ are zeroes of the polynomial $5x^2 + 3x - 7$, the value of $\\frac{1}{\\alpha} + \\frac{1}{\\beta}$ is",
+    "options": [
+     "-3/7",
+     "3/5",
+     "3/7",
+     "-5/7"
+    ]
+   },
+   "hi": {
+    "text": "यदि $\\alpha$ तथा $\\beta$ बहुपद $5x^2 + 3x - 7$ के शून्यक हैं, तो $\\frac{1}{\\alpha} + \\frac{1}{\\beta}$ का मान है :",
+    "options": [
+     "-3/7",
+     "3/5",
+     "3/7",
+     "-5/7"
+    ]
+   },
+   "answer": "C: 3/7"
+  },
+  {
+   "question_number": "10",
+   "part": "A",
+   "chapter": "Triangles",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "The perimeters of two similar triangles $ABC$ and $PQR$ are $56\\text{ cm}$ and $48\\text{ cm}$ respectively. $PQ/AB$ is equal to",
+    "options": [
+     "7/8",
+     "6/7",
+     "7/6",
+     "8/7"
+    ]
+   },
+   "hi": {
+    "text": "दो समरूप त्रिभुजों $ABC$ तथा $PQR$ के परिमाप क्रमश: $56\\text{ cm}$ तथा $48\\text{ cm}$ हैं। $PQ/AB$ बराबर है :",
+    "options": [
+     "7/8",
+     "6/7",
+     "7/6",
+     "8/7"
+    ]
+   },
+   "answer": "B: 6/7"
+  },
+  {
+   "question_number": "11",
+   "part": "A",
+   "chapter": "Circles",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "AB and CD are two chords of a circle intersecting at P. Choose the correct statement from the following :",
+    "options": [
+     "Δ ADP ~ Δ CBA",
+     "Δ ADP ~ Δ ABPC",
+     "Δ ADP ~ Δ ABCP",
+     "Δ ADP ~ Δ CBP"
+    ]
+   },
+   "hi": {
+    "text": "AB तथा CD एक वृत्त की दो जीवाएँ हैं जो P पर प्रतिच्छेद करती हैं । निम्न में से सही कथन चुनिए :",
+    "options": [
+     "Δ ADP ~ Δ CBA",
+     "Δ ADP ~ Δ ABPC",
+     "Δ ADP ~ Δ ABCP",
+     "Δ ADP ~ Δ CBP"
+    ]
+   },
+   "answer": "D: Δ ADP ~ Δ CBP"
+  },
+  {
+   "question_number": "12",
+   "part": "A",
+   "chapter": "Statistics",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "If value of each observation in a data is increased by 2, then median of the new data",
+    "options": [
+     "increases by 2",
+     "increases by 2n",
+     "remains same",
+     "decreases by 2"
+    ]
+   },
+   "hi": {
+    "text": "यदि किन्ही आँकड़ों के प्रत्येक प्रेक्षण का मान 2 से बढ़ा दिया जाए, तो नए आँकड़ों का माध्यक",
+    "options": [
+     "2 से बढ़ जाएगा ।",
+     "2n से बढ़ जाएगा ।",
+     "वही रहेगा ।",
+     "2 से कम हो जाएगा ।"
+    ]
+   },
+   "answer": "A: increases by 2"
+  },
+  {
+   "question_number": "13",
+   "part": "A",
+   "chapter": "Probability",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "A box contains cards numbered 6 to 55. A card is drawn at random from the box. The probability that the drawn card has a number which is a perfect square, is",
+    "options": [
+     "7/50",
+     "7/55",
+     "1/10",
+     "5/49"
+    ]
+   },
+   "hi": {
+    "text": "एक बक्से में कार्ड हैं जिन पर 6 से 55 तक की संख्याएँ अंकित हैं । बक्से में से यादृच्छया एक कार्ड निकालने पर इस पर अंकित संख्या के एक पूर्ण वर्ग संख्या होने की प्रायिकता है :",
+    "options": [
+     "7/50",
+     "7/55",
+     "1/10",
+     "5/49"
+    ]
+   },
+   "answer": "C: 1/10"
+  },
+  {
+   "question_number": "15",
+   "part": "A",
+   "chapter": "Coordinate Geometry",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "XOYZ is a rectangle with vertices X(-3, 0), O(0, 0), Y(0, 4) and Z(x, y). The length of its each diagonal is",
+    "options": [
+     "5  units",
+     "√5  units",
+     "x^2 + y^2  units",
+     "4  units"
+    ]
+   },
+   "hi": {
+    "text": "XOYZ एक आयत है जिसके शीर्ष X(-3, 0), O(0, 0), Y(0, 4) तथा Z(x, y) हैं । इसके प्रत्येक विकर्ण की लंबाई है :",
+    "options": [
+     "5  इकाई",
+     "√5  इकाई",
+     "x^2 + y^2  इकाई",
+     "4  इकाई"
+    ]
+   },
+   "answer": "A: 5  units"
+  },
+  {
+   "question_number": "16",
+   "part": "A",
+   "chapter": "Arithmetic Progressions",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Which term of the A.P. -29, -26, -23, …, 61 is 16 ?",
+    "options": [
+     "11^{th}",
+     "16^{th}",
+     "10^{th}",
+     "31^{st}"
+    ]
+   },
+   "hi": {
+    "text": "समांतर श्रेढ़ी (A.P.) -29, -26, -23, …, 61 का कौन सा पद 16 है ?",
+    "options": [
+     "11 वाँ",
+     "16 वाँ",
+     "10 वाँ",
+     "31 वाँ"
+    ]
+   },
+   "answer": "B: 16^{th}"
+  },
+  {
+   "question_number": "18",
+   "part": "A",
+   "chapter": "Statistics",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "After an examination, a teacher wants to know the marks obtained by maximum number of the students in her class. She requires to calculate ______ of marks.",
+    "options": [
+     "median",
+     "mode",
+     "mean",
+     "range"
+    ]
+   },
+   "hi": {
+    "text": "एक परीक्षा के बाद, अध्यापिका अपनी कक्षा के अधिकतम बच्चों द्वारा प्राप्तांक जानना चाहती है । उसे ज्ञात करना है प्राप्तांकों का",
+    "options": [
+     "माध्यक",
+     "बहुलक",
+     "माध्य",
+     "परिसर"
+    ]
+   },
+   "answer": "B: mode"
+  },
+  {
+   "question_number": "19",
+   "part": "A",
+   "chapter": "Introduction to Trigonometry",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Assertion (A) : If sin A = 1/3 (0^{°} < A < 90^{°}), then the value of cos A is (2√2)/3 \\\\\nReason (R) : For every angle θ, sin^2 θ + cos^2 θ = 1.",
+    "options": [
+     "Both Assertion (A) and Reason (R) are true. Reason (R) is the correct explanation of Assertion (A).",
+     "Both Assertion (A) and Reason (R) are true. Reason (R) does not give correct explanation of (A).",
+     "Assertion (A) is true but Reason (R) is not true.",
+     "Assertion (A) is not true but Reason (R) is true."
+    ]
+   },
+   "hi": {
+    "text": "अभिकथन (A) : यदि sin A = 1/3 (0^{°} < A < 90^{°}) है, तो cos A का मान (2√2)/3 है । \\\\\nतर्क कथन (R) : सभी कोण θ के लिए sin^2 θ + cos^2 θ = 1.",
+    "options": [
+     "दोनों अभिकथन (A) तथा तर्क कथन (R) सत्य हैं । तर्क कथन (R), अभिकथन (A) की व्याख्या करता है ।",
+     "दोनों अभिकथन (A) तथा तर्क कथन (R) सत्य हैं । तर्क कथन (R), अभिकथन (A) की व्याख्या नहीं करता है ।",
+     "अभिकथन (A) सत्य है परन्तु तर्क कथन (R) असत्य है ।",
+     "अभिकथन (A) असत्य है जबकि तर्क कथन (R) सत्य है ।"
+    ]
+   },
+   "answer": "A: Both Assertion (A) and Reason (R) are true. Reason (R) is the correct explanation of Assertion (A)."
+  },
+  {
+   "question_number": "20",
+   "part": "A",
+   "chapter": "Surface Areas and Volumes",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Assertion (A) : Two cubes each of edge length 10 cm are joined together. The total surface area of newly formed cuboid is 1200 cm^2. \\\\\nReason (R) : Area of each surface of a cube of side 10  cm is 100  cm^2.",
+    "options": [
+     "Both Assertion (A) and Reason (R) are true. Reason (R) is the correct explanation of Assertion (A).",
+     "Both Assertion (A) and Reason (R) are true. Reason (R) does not give correct explanation of (A).",
+     "Assertion (A) is true but Reason (R) is not true.",
+     "Assertion (A) is not true but Reason (R) is true."
+    ]
+   },
+   "hi": {
+    "text": "अभिकथन (A) : 10  cm भुजा वाले दो घनों को किनारे मिलाकर रखने से बने नए घनाभ का संपूर्ण पृष्ठीय क्षेत्रफल 1200 cm^2 है । \\\\\nतर्क कथन (R) : घन, जिसकी भुजा 10  cm है, के प्रत्येक फलक का क्षेत्रफल 100  cm^2 है ।",
+    "options": [
+     "दोनों अभिकथन (A) तथा तर्क कथन (R) सत्य हैं । तर्क कथन (R), अभिकथन (A) की व्याख्या करता है ।",
+     "दोनों अभिकथन (A) तथा तर्क कथन (R) सत्य हैं । तर्क कथन (R), अभिकथन (A) की व्याख्या नहीं करता है ।",
+     "अभिकथन (A) सत्य है परन्तु तर्क कथन (R) असत्य है ।",
+     "अभिकथन (A) असत्य है जबकि तर्क कथन (R) सत्य है ।"
+    ]
+   },
+   "answer": "D: Assertion (A) is not true but Reason (R) is true."
+  },
+  {
+   "question_number": "21",
+   "part": "B",
+   "chapter": "Real Numbers",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "Can the number $(15)^n$, n being a natural number, end with the digit 0 ? Give reasons.",
+    "options": []
+   },
+   "hi": {
+    "text": "क्या संख्या $(15)^n$, एक प्राकृत संख्या n के लिए, अंक 0 पर समाप्त हो सकती है ? कारण दीजिए ।",
+    "options": []
+   },
+   "answer": "15^n = 5^n × 3^n\nA number ends with zero if it has two prime factors 2 and 5 both. Since 15^n does not have 2 as a prime factor, so it can’t end with zero"
+  },
+  {
+   "question_number": "22",
+   "part": "B",
+   "chapter": "Coordinate Geometry",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "Find the type of triangle ABC formed whose vertices are $A(1, 0)$, $B(-5, 0)$ and $C(-2, 5)$.",
+    "options": []
+   },
+   "hi": {
+    "text": "ज्ञात कीजिए कि शीर्षों $A(1, 0)$, $B(-5, 0)$ तथा $C(-2, 5)$ से बनी त्रिभुज ABC कैसी त्रिभुज है ।",
+    "options": []
+   },
+   "answer": "A (1, 0) B (– 5, 0) C (– 2, 5)\nAB = √((-5 - 1)^2 + (0 - 0)^2) = 6\nBC = √((-5 + 2)^2 + (0 - 5)^2) = √34\nCA = √((1 + 2)^2 + (0 - 5)^2) = √34\n∴ BC = CA\nSo, Δ ABC is isosceles."
+  },
+  {
+   "question_number": "23(a)",
+   "part": "B",
+   "chapter": "Introduction to Trigonometry",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "easy",
+   "en": {
+    "text": "Evaluate : $2 \text{ sin}^2 30^\text{o} \text{ sec } 60^\text{o} + \text{tan}^2 60^\text{o}$.",
+    "options": []
+   },
+   "hi": {
+    "text": "(a) $2 \text{ sin}^2 30^\text{o} \text{ sec } 60^\text{o} + \text{tan}^2 60^\text{o}$ का मान ज्ञात कीजिए ।",
+    "options": []
+   },
+   "answer": "2 sin^2 30^° sec 60^° + tan^2 60^°\n= 2 × (1/2)^2 × 2 + (√3)^2\n= 4"
+  },
+  {
+   "question_number": "23(b)",
+   "part": "B",
+   "chapter": "Introduction to Trigonometry",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "If $2 \text{ sin}(A + B) = \text{ }∓−−\text{ }−$ and $\text{cos}(A - B) = 1$, then find the measures of angles A and B. $0 ≤ A, B, (A + B) ≤ 90^\text{o}$.",
+    "options": []
+   },
+   "hi": {
+    "text": "(b) यदि $2 \text{ sin } (A + B) = \text{ }∓−−$ तथा $\text{cos } (A - B) = 1$ है, तो कोण A तथा B की माप ज्ञात कीजिए, $0 ≤ A, B, (A + B) ≤ 90^\text{o}$ ।",
+    "options": []
+   },
+   "answer": "sin(A + B) = (√3)/2 ⇒ A + B = 60^° … (1)\ncos(A - B) = 1 ⇒ A - B = 0^° … (2)\nSolving (1) and (2), we get A = B = 30^°"
+  },
+  {
+   "question_number": "25(a)",
+   "part": "B",
+   "chapter": "Coordinate Geometry",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "In what ratio is the line segment joining the points $(3, -5)$ and $(-1, 6)$ divided by the line $y = x$?",
+    "options": []
+   },
+   "hi": {
+    "text": "बिंदुओं $(3, -5)$ तथा $(-1, 6)$ को मिलाने वाला रेखाखण्ड रेखा $y = x$ द्वारा किस अनुपात में विभाजित होता है ?",
+    "options": []
+   },
+   "answer": "Let the required ratio be K:1\nCoordinates of point P are $(\frac{-K + 3}{K + 1}, \frac{6K - 5}{K + 1})$\nPoint P lies on line $y = x \to \frac{-K + 3}{K + 1} = \frac{6K - 5}{K + 1}$\nSolving, we get $K = \frac{8}{7}$\n∴ Required ratio is 8: 7"
+  },
+  {
+   "question_number": "25(b)",
+   "part": "B",
+   "chapter": "Coordinate Geometry",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "$A(3, 0)$, $B(6, 4)$ and $C(-1, 3)$ are vertices of a triangle ABC. Find length of its median BE.",
+    "options": []
+   },
+   "hi": {
+    "text": "$A(3, 0)$, $B(6, 4)$ तथा $C(-1, 3)$ एक Δ ABC के शीर्ष हैं । माध्यिका BE की लंबाई ज्ञात कीजिए ।",
+    "options": []
+   },
+   "answer": "Mid-point of AC is $E(1, \frac{3}{2})$\nLength of median BE\n$= \\sqrt{(6 - 1)^2 + (4 - \frac{3}{2})^2} = \\sqrt{\frac{125}{4}}$ or $\frac{5\tilde{5}}{2}$"
+  },
+  {
+   "question_number": "26(a)",
+   "part": "C",
+   "chapter": "Arithmetic Progressions",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "hard",
+   "en": {
+    "text": "If the sum of first m terms of an A.P. is same as sum of its first n terms ($m \\neq n$), then show that the sum of its first $(m + n)$ terms is zero.",
+    "options": []
+   },
+   "hi": {
+    "text": "यदि एक समांतर श्रेढ़ी (A.P.) के प्रथम $m$ पदों का योगफल इसके प्रथम $n$ पदों ($m \\neq n$) के योगफल के समान है, तो दर्शाइए कि इसके प्रथम $(m + n)$ पदों का योगफल शून्य है ।",
+    "options": []
+   },
+   "answer": "$S_m = S_n$\n$\\Rightarrow \frac{m}{2}[2a + (m - 1)d = \frac{n}{2}[2a + (n - 1)d]$\n$\\Rightarrow 2a(m - n) = d(n^2 - m^2) - d(n - m)$\n$\\Rightarrow 2a = -d(m + n - 1)$\nor $2a + (m + n - 1)d = 0$\ni. e., $S_{m+n} = \frac{m+n}{2}[2a + (m + n - 1)d] = 0$"
+  },
+  {
+   "question_number": "26(b)",
+   "part": "C",
+   "chapter": "Arithmetic Progressions",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "In an A.P., the sum of three consecutive terms is 24 and the sum of their squares is 194. Find the numbers.",
+    "options": []
+   },
+   "hi": {
+    "text": "एक समांतर श्रेढ़ी के तीन क्रमागत पदों का योगफल 24 है तथा इनके वर्गों का योगफल 194 है । संख्याएँ ज्ञात कीजिए ।",
+    "options": []
+   },
+   "answer": "Let the numbers be $a - d, a, a + d$\n∴ a - d + a + a + d = 24$\n\\implies a = 8$\nAlso, $(a - d)^2 + a^2 + (a + d)^2 = 194$\n⇒ (8 - d)^2 + 8^2 + (8 + d)^2 = 194$\n\\implies d^2 = 1 \\implies d = \\pm 1$\n∴ Numbers are 7, 8, 9 or 9,8,7"
+  },
+  {
+   "question_number": "27",
+   "part": "C",
+   "chapter": "Real Numbers",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Prove that $\\sqrt{5}$ is an irrational number.",
+    "options": []
+   },
+   "hi": {
+    "text": "सिद्ध कीजिए कि $\\sqrt{5}$ एक अपरिमेय संख्या है ।",
+    "options": []
+   },
+   "answer": "Let $\\sqrt{5}$ be a rational number.\n∴ √5 = p/q$, where q\\neq 0 and let p & q be co-prime.\n$5q^2 = p^2 ⇒ p^2$ is divisible by $5 ⇒ p$ is divisible by 5 ----- (i)\n\\implies p = 5a$, where 'a' is some integer\n$25a^2 = 5q^2 \\implies q^2 = 5a^2 \\implies q^2$ is divisible by $5 \\implies q$ is divisible by 5 ----- (ii)\n(i) and (ii) leads to contradiction as 'p' and 'q' are co-prime.\n∴ √5$ is an irrational number."
+  },
+  {
+   "question_number": "29",
+   "part": "C",
+   "chapter": "Introduction to Trigonometry",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Prove that $\\frac{1 + \\sec \\theta - \\tan \\theta}{1 + \\sec \\theta + \\tan \\theta} = \\frac{1 - \\sin \\theta}{\\cos \\theta}$.",
+    "options": []
+   },
+   "hi": {
+    "text": "सिद्ध कीजिए : $\\frac{1 + \\sec \\theta - \\tan \\theta}{1 + \\sec \\theta + \\tan \\theta} = \\frac{1 - \\sin \\theta}{\\cos \\theta}$ ।",
+    "options": []
+   },
+   "answer": "LHS = $\\frac{(\\sec^2 \\theta - \\tan^2 \\theta) + (\\sec \\theta - \\tan \\theta)}{1 + \\sec \\theta + \\tan \\theta}$\n= $\\frac{(\\sec \\theta - \\tan \\theta)(\\sec \\theta + \\tan \\theta + 1)}{1 + \\sec \\theta + \\tan \\theta}$\n= $\\sec \\theta - \\tan \\theta$\n= $\\frac{1}{\\cos \\theta} - \\frac{\\sin \\theta}{\\cos \\theta}$\n= $\\frac{1 - \\sin \\theta}{\\cos \\theta}$ = RHS"
+  },
+  {
+   "question_number": "30",
+   "part": "C",
+   "chapter": "Statistics",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "In a test, the marks obtained by 100 students (out of 50) are given below :\n| Marks obtained : | $0 - 10$ | $10 - 20$ | $20 - 30$ | $30 - 40$ | $40 - 50$ |\n|---|---|---|---|---|---|\n| Number of students : | $12$ | $23$ | $34$ | $25$ | $6$ |\nFind the mean marks of the students.",
+    "options": []
+   },
+   "hi": {
+    "text": "एक परीक्षा में $100$ विद्यार्थियों के $50$ में से प्राप्तांक नीचे दिए गए हैं :\n| प्राप्तांक : | $0 - 10$ | $10 - 20$ | $20 - 30$ | $30 - 40$ | $40 - 50$ |\n|---|---|---|---|---|---|\n| विद्यार्थियों की संख्या : | $12$ | $23$ | $34$ | $25$ | $6$ |\nविद्यार्थियों द्वारा प्राप्तांकों का माध्य ज्ञात कीजिए ।",
+    "options": []
+   },
+   "answer": "Correct table with $x_i$ and $f_i x_i$ values.\nMean = $\\frac{2400}{100} = 24$"
+  },
+  {
+   "question_number": "31",
+   "part": "C",
+   "chapter": "Quadratic Equations",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "In a $2$-digit number, the digit at the unit's place is $5$ less than the digit at the ten's place. The product of the digits is $36$. Find the number.",
+    "options": []
+   },
+   "hi": {
+    "text": "$2$-अंकों की एक संख्या में इकाई का अंक इसके दहाई के अंक से $5$ कम है । दोनों अंकों का गुणनफल $36$ है । संख्या ज्ञात कीजिए ।",
+    "options": []
+   },
+   "answer": "Let digit at ten's place be $x$\nthen digit at unit's place = $x - 5$\n$x(x - 5) = 36$\n$\\Rightarrow x^2 - 5x - 36 = 0$\n$(x - 9)(x + 4) = 0$\n$x \\neq -4$ so, $x = 9$\n$\\therefore$ Required number is $94$"
+  },
+  {
+   "question_number": "32(a)",
+   "part": "D",
+   "chapter": "Pair of Linear Equations in Two Variables",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "hard",
+   "en": {
+    "text": "Using graphical method, solve the following system of equations :\n$3x + y + 4 = 0$ and $3x - y + 2 = 0$",
+    "options": []
+   },
+   "hi": {
+    "text": "आलेखीय विधि द्वारा निम्न समीकरण निकाय का हल ज्ञात कीजिए :\n$3x + y + 4 = 0$ तथा $3x - y + 2 = 0$",
+    "options": []
+   },
+   "answer": "2 marks for each correct line.\nCorrect solution $x = -1, y = -1$"
+  },
+  {
+   "question_number": "33(a)",
+   "part": "D",
+   "chapter": "Triangles",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "If a line is drawn parallel to one side of a triangle to intersect the other two sides in distinct points, then prove that the other two sides are divided in the same ratio.",
+    "options": []
+   },
+   "hi": {
+    "text": "यदि किसी त्रिभुज की एक भुजा के समांतर अन्य दो भुजाओं को भिन्न-भिन्न बिंदुओं पर प्रतिच्छेद करने के लिए एक रेखा खींची जाए, तो सिद्ध कीजिए कि ये अन्य दो भुजाएँ एक ही अनुपात में विभाजित हो जाती हैं ।",
+    "options": []
+   },
+   "answer": "Correct Given, to prove, figure, construction: 2 marks. Correct proof: 3 marks."
+  },
+  {
+   "question_number": "33(b)",
+   "part": "D",
+   "chapter": "Triangles",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "hard",
+   "en": {
+    "text": "Sides AB and AC and median AD to $\\Delta ABC$ are respectively proportional to sides PQ and PR and median PM of another triangle PQR. Show that $\\Delta ABC \\sim \\Delta PQR$.",
+    "options": []
+   },
+   "hi": {
+    "text": "एक त्रिभुज ABC की भुजाएँ AB और AC तथा माध्यिका AD एक अन्य त्रिभुज PQR की भुजाओं PQ और PR तथा माध्यिका PM के क्रमशः समानुपाती हैं । दर्शाइए कि $\\Delta ABC \\sim \\Delta PQR$ ।",
+    "options": []
+   },
+   "answer": "Correct figure: 1 mark. Produce AD to E such that AD = DE and join EC. Produce PM to N such that PM = MN and join NR. $\\Delta ADB \\cong \\Delta EDC \\implies AB = EC$. Similarly, PQ=NR. Since, $\\frac{AB}{PQ} = \\frac{AC}{PR} = \\frac{AD}{PM} \\implies \\frac{EC}{NR} = \\frac{AC}{PR} = \\frac{\\frac{AE}{2}}{\\frac{PN}{2}}$. $\\therefore \\Delta AEC \\sim \\Delta PNR \\implies \\angle 1 = \\angle 2$. Similarly, $\\angle 3 = \\angle 4$. Hence $\\angle 1 + \\angle 3 = \\angle 2 + \\angle 4$ or $\\angle A = \\angle P$. Also, $\\frac{AB}{PQ} = \\frac{AC}{PR}$, $\\therefore \\Delta ABC \\sim \\Delta PQR$."
+  },
+  {
+   "question_number": "34",
+   "part": "D",
+   "chapter": "Some Applications of Trigonometry",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "From the top of a 45 m high light house, the angles of depression of two ships, on the opposite side of it, are observed to be $30^\\circ$ and $60^\\circ$. If the line joining the ships passes through the foot of the light house, find the distance between the ships. (Use $\\sqrt{3} = 1.73$)",
+    "options": []
+   },
+   "hi": {
+    "text": "ऊँचाई 45 m वाले एक लाइट हाउस के शिखर से, इसकी विपरीत दिशाओं से आने वाले दो जहाजों के अवनमन कोण $30^\\circ$ तथा $60^\\circ$ पाए गए हैं । यदि जहाजों को मिलाने वाली रेखा लाइट हाउस के आधार से गुजरती है, तो जहाजों के बीच की दूरी ज्ञात कीजिए । ($\\sqrt{3} = 1.73$ लीजिए)",
+    "options": []
+   },
+   "answer": "$\\tan 60^\\circ = \\sqrt{3} = \\frac{45}{y} \\implies y = 15\\sqrt{3}$. $\\tan 30^\\circ = \\frac{1}{\\sqrt{3}} = \\frac{45}{x} \\implies x = 45\\sqrt{3}$. Distance between two ships $= x+y = 60\\sqrt{3} = 60 \\times 1.73 = 103.8\\text{ m}$."
+  },
+  {
+   "question_number": "35",
+   "part": "D",
+   "chapter": "Areas Related to Circles",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "The perimeter of a certain sector of a circle of radius 5.6 m is 20.0 m. Find the area of the sector.",
+    "options": []
+   },
+   "hi": {
+    "text": "$5.6\\text{ m}$ त्रिज्या के एक वृत्त के एक त्रिज्यखण्ड का परिमाप $20.0\\text{ m}$ है । त्रिज्यखण्ड का क्षेत्रफल ज्ञात कीजिए ।",
+    "options": []
+   },
+   "answer": "$2r + \\frac{2\\pi r \\theta}{360} = 20 \\implies 11.2 + 2 \\times \\frac{22}{7} \\times 5.6 \\times \\frac{\\theta}{360} = 20$. Solving, we get $\\theta = 90^\\circ$. $\\therefore \\text{Area of sector} = \\frac{22}{7} \\times 5.6 \\times 5.6 \\times \\frac{90}{360} = 24.64\\text{ m}^2$."
+  },
+  {
+   "question_number": "36",
+   "part": "E",
+   "chapter": "Polynomials",
+   "question_type": "case_study",
+   "marks": 4,
+   "difficulty": "medium",
+   "en": {
+    "text": "A ball is thrown in the air so that t seconds after it is thrown, its height h metre above its starting point is given by the polynomial $h = 25t - 5t^2$.\nObserve the graph of the polynomial and answer the following questions :\n(i) Write zeroes of the given polynomial.\n(ii) Find the maximum height achieved by ball.\n(iii) (a) After throwing upward, how much time did the ball take to reach to the height of 30 m ?\nOR\n(iii) (b) Find the two different values of t when the height of the ball was 20 m.",
+    "options": []
+   },
+   "hi": {
+    "text": "एक गेंद हवा में इस प्रकार फेंकी गई कि t सेकण्ड के बाद इसकी ऊँचाई, अपने आरम्भिक बिंदु से h मीटर है तथा बहुपद $h = 25t - 5t^2$ द्वारा व्यक्त की गई है ।\nबहुपद के ग्राफ का अवलोकन करके निम्न प्रश्नों के उत्तर दीजिए :\n(i) दिए गए बहुपद के शून्यांक लिखिए ।\n(ii) गेंद द्वारा प्राप्त की गई अधिकतम दूरी ज्ञात कीजिए ।\n(iii) (a) ऊपर फेंकने के कितने समय के पश्चात् गेंद 30 m की ऊँचाई पर होगी ?\nअथवा\n(iii) (b) जब गेंद की ऊँचाई 20 m है तो t के दो विभिन्न मान ज्ञात कीजिए ।",
+    "options": []
+   },
+   "answer": "(i) Zeroes of the polynomial are 0 and 5. (ii) Maximum height achieved by ball $= 25 \\times \\frac{5}{2} - 5 \\times \\left(\\frac{5}{2}\\right)^2 = \\frac{125}{4}\\text{ or }31.25\\text{ m}$. (iii) (a) $-5t^2 + 25t = 30 \\implies t^2 - 5t + 6 = 0 \\implies (t - 2)(t - 3) = 0 \\implies t \\neq 3, t = 2$. OR (iii) (b) $-5t^2 + 25t = 20 \\implies t^2 - 5t + 4 = 0 \\implies (t - 4)(t - 1) = 0 \\implies t = 4, 1$."
+  }
+ ],
+ "marking_scheme": "MS_30_2_1_Mathematics.pdf",
+ "key_disagreements": [],
+ "variant": "Standard",
+ "total_marks": 80,
+ "omitted": [
+  {
+   "number": "6",
+   "marks": 1,
+   "why": "figure"
+  },
+  {
+   "number": "14",
+   "marks": 1,
+   "why": "figure"
+  },
+  {
+   "number": "17",
+   "marks": 1,
+   "why": "figure"
+  },
+  {
+   "number": "24",
+   "marks": 2,
+   "why": "figure"
+  },
+  {
+   "number": "28",
+   "marks": 3,
+   "why": "not in the model's reply"
+  },
+  {
+   "number": "37",
+   "marks": 4,
+   "why": "case study (not read)"
+  },
+  {
+   "number": "38",
+   "marks": 4,
+   "why": "case study (not read)"
+  }
+ ]
+}

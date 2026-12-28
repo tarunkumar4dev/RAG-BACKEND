@@ -1,0 +1,865 @@
+{
+ "exam": "CBSE",
+ "year": 2023,
+ "subject": "Mathematics",
+ "class_grade": "12",
+ "paper": "65/1/1",
+ "source_pdf": "65_1_1_Mathematics.pdf",
+ "questions": [
+  {
+   "question_number": "1",
+   "part": "A",
+   "chapter": "MATRICES",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "If for a square matrix A, $A^2 - 3A + I = O$ and $A^{-1} = xA + yI$, then the value of $x + y$ is :",
+    "options": [
+     "-2",
+     "2",
+     "3",
+     "-3"
+    ]
+   },
+   "hi": {
+    "text": "यदि किसी वर्ग आव्यूह A के लिए $A^2 - 3A + I = O$ है तथा $A^{-1} = xA + yI$ है, तो $x + y$ का मान है :",
+    "options": [
+     "-2",
+     "2",
+     "3",
+     "-3"
+    ]
+   },
+   "answer": "B: 2"
+  },
+  {
+   "question_number": "2",
+   "part": "A",
+   "chapter": "DETERMINANTS",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "If $|A| = 2$, where A is a $2 \\times 2$ matrix, then $|4A^{-1}|$ equals :",
+    "options": [
+     "4",
+     "2",
+     "8",
+     "1/32"
+    ]
+   },
+   "hi": {
+    "text": "यदि एक $2 \\times 2$ आव्यूह A के लिए $|A| = 2$ है, तो $|4A^{-1}|$ बराबर है :",
+    "options": [
+     "4",
+     "2",
+     "8",
+     "1/32"
+    ]
+   },
+   "answer": "C: 8"
+  },
+  {
+   "question_number": "3",
+   "part": "A",
+   "chapter": "DETERMINANTS",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Let A be a $3 \\times 3$ matrix such that $| \\text{adj } A | = 64$. Then $|A|$ is equal to :",
+    "options": [
+     "8 only",
+     "-8 only",
+     "64",
+     "8 or -8"
+    ]
+   },
+   "hi": {
+    "text": "माना A ऐसा $3 \\times 3$ आव्यूह है कि $| \\text{adj } A | = 64$ है । तो $|A|$ बराबर है :",
+    "options": [
+     "केवल 8",
+     "केवल -8",
+     "64",
+     "8 अथवा -8"
+    ]
+   },
+   "answer": "D: 8 or -8"
+  },
+  {
+   "question_number": "4",
+   "part": "A",
+   "chapter": "MATRICES",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "If $A = \\begin{pmatrix} 3 & 4 \\\\ 5 & 2 \\end{pmatrix}$ and $2A + B$ is a null matrix, then B is equal to :",
+    "options": [
+     "$\\begin{pmatrix} 6 & 8 \\\\ 10 & 4 \\end{pmatrix}$",
+     "$\\begin{pmatrix} -6 & -8 \\\\ -10 & -4 \\end{pmatrix}$",
+     "$\\begin{pmatrix} 5 & 8 \\\\ 10 & 3 \\end{pmatrix}$",
+     "$\\begin{pmatrix} -5 & -8 \\\\ -10 & -3 \\end{pmatrix}$"
+    ]
+   },
+   "hi": {
+    "text": "यदि $A = \\begin{pmatrix} 3 & 4 \\\\ 5 & 2 \\end{pmatrix}$ तथा $2A + B$ एक शून्य आव्यूह है, तो B बराबर है :",
+    "options": [
+     "$\\begin{pmatrix} 6 & 8 \\\\ 10 & 4 \\end{pmatrix}$",
+     "$\\begin{pmatrix} -6 & -8 \\\\ -10 & -4 \\end{pmatrix}$",
+     "$\\begin{pmatrix} 5 & 8 \\\\ 10 & 3 \\end{pmatrix}$",
+     "$\\begin{pmatrix} -5 & -8 \\\\ -10 & -3 \\end{pmatrix}$"
+    ]
+   },
+   "answer": "B: $\\begin{pmatrix} -6 & -8 \\\\ -10 & -4 \\end{pmatrix}$"
+  },
+  {
+   "question_number": "5",
+   "part": "A",
+   "chapter": "CONTINUITY AND DIFFERENTIBILITY",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "If $\\frac{d}{dx}(f(x)) = \\log x$, then f(x) equals :",
+    "options": [
+     "-1/x + C",
+     "x(log x - 1) + C",
+     "x(log x + x) + C",
+     "1/x + C"
+    ]
+   },
+   "hi": {
+    "text": "यदि $\\frac{d}{dx}(f(x)) = \\log x$ है, तो f(x) बराबर है :",
+    "options": [
+     "-1/x + C",
+     "x(log x - 1) + C",
+     "x(log x + x) + C",
+     "1/x + C"
+    ]
+   },
+   "answer": "B: x(log x - 1) + C"
+  },
+  {
+   "question_number": "6",
+   "part": "A",
+   "chapter": "INTEGRALS",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Evaluate $\\int_{0}^{\\frac{\\pi}{6}} \\sec^2\\left(x - \\frac{\\pi}{6}\\right) dx$ :",
+    "options": [
+     "1/(√3)",
+     "-1/(√3)",
+     "√3",
+     "-√3"
+    ]
+   },
+   "hi": {
+    "text": "$\\int_{0}^{\\frac{\\pi}{6}} \\sec^2\\left(x - \\frac{\\pi}{6}\\right) dx$ बराबर है :",
+    "options": [
+     "1/(√3)",
+     "-1/(√3)",
+     "√3",
+     "-√3"
+    ]
+   },
+   "answer": "A: 1/(√3)"
+  },
+  {
+   "question_number": "7",
+   "part": "A",
+   "chapter": "DIFFERENTIAL EQUATIONS",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "The sum of the order and the degree of the differential equation $\\frac{d^2y}{dx^2} + \\left(\\frac{dy}{dx}\\right)^3 = \\sin y$ is :",
+    "options": [
+     "5",
+     "2",
+     "3",
+     "4"
+    ]
+   },
+   "hi": {
+    "text": "अवकल समीकरण $\\frac{d^2y}{dx^2} + \\left(\\frac{dy}{dx}\\right)^3 = \\sin y$ की कोटि तथा घात का योगफल है :",
+    "options": [
+     "5",
+     "2",
+     "3",
+     "4"
+    ]
+   },
+   "answer": "C: 3"
+  },
+  {
+   "question_number": "8",
+   "part": "A",
+   "chapter": "VECTOR ALGEBRA",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "The value of p for which the vectors $2\\hat{i} + p\\hat{j} + \\hat{k}$ and $-4\\hat{i} - 6\\hat{j} + 26\\hat{k}$ are perpendicular to each other, is :",
+    "options": [
+     "3",
+     "-3",
+     "-17/3",
+     "17/3"
+    ]
+   },
+   "hi": {
+    "text": "p का वह मान जिसके लिए सदिश $2\\hat{i} + p\\hat{j} + \\hat{k}$ तथा $-4\\hat{i} - 6\\hat{j} + 26\\hat{k}$ परस्पर लंबवत हैं, है :",
+    "options": [
+     "3",
+     "-3",
+     "-17/3",
+     "17/3"
+    ]
+   },
+   "answer": "A: 3"
+  },
+  {
+   "question_number": "9",
+   "part": "A",
+   "chapter": "VECTOR ALGEBRA",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "The value of $(\\hat{i} \\times \\hat{j}) \\cdot \\hat{j} + (\\hat{j} \\times \\hat{i}) \\cdot \\hat{k}$ is :",
+    "options": [
+     "2",
+     "0",
+     "1",
+     "-1"
+    ]
+   },
+   "hi": {
+    "text": "$(\\hat{i} \\times \\hat{j}) \\cdot \\hat{j} + (\\hat{j} \\times \\hat{i}) \\cdot \\hat{k}$ का मान है :",
+    "options": [
+     "2",
+     "0",
+     "1",
+     "-1"
+    ]
+   },
+   "answer": "D: -1"
+  },
+  {
+   "question_number": "10",
+   "part": "A",
+   "chapter": "VECTOR ALGEBRA",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "If $\\vec{a} + \\vec{b} = \\hat{i}$ and $\\vec{a} = 2\\hat{i} - 2\\hat{j} + 2\\hat{k}$, then $|\\vec{b}|$ equals :",
+    "options": [
+     "√14",
+     "3",
+     "√12",
+     "√17"
+    ]
+   },
+   "hi": {
+    "text": "यदि $\\vec{a} + \\vec{b} = \\hat{i}$ तथा $\\vec{a} = 2\\hat{i} - 2\\hat{j} + 2\\hat{k}$ है, तो $|\\vec{b}|$ बराबर है :",
+    "options": [
+     "√14",
+     "3",
+     "√12",
+     "√17"
+    ]
+   },
+   "answer": "B: 3"
+  },
+  {
+   "question_number": "11",
+   "part": "A",
+   "chapter": "THREE DIMENSIONAL GEOMETRY",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Direction cosines of the line $\\frac{x - 1}{2} = \\frac{1 - y}{3} = \\frac{2z - 1}{12}$ are :",
+    "options": [
+     "2/7, 3/7, 6/7",
+     "2/(√157), -3/(√157), 12/(√157)",
+     "2/7, -3/7, -6/7",
+     "2/7, -3/7, 6/7"
+    ]
+   },
+   "hi": {
+    "text": "रेखा $\\frac{x - 1}{2} = \\frac{1 - y}{3} = \\frac{2z - 1}{12}$ के दिक्-कोसाइन हैं :",
+    "options": [
+     "2/7, 3/7, 6/7",
+     "2/(√157), -3/(√157), 12/(√157)",
+     "2/7, -3/7, -6/7",
+     "2/7, -3/7, 6/7"
+    ]
+   },
+   "answer": "D: 2/7, -3/7, 6/7"
+  },
+  {
+   "question_number": "12",
+   "part": "A",
+   "chapter": "PROBABILITY",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "If $P\\left(\\frac{A}{B}\\right) = 0.3$, $P(A) = 0.4$ and $P(B) = 0.8$, then $P\\left(\\frac{B}{A}\\right)$ is equal to :",
+    "options": [
+     "0.6",
+     "0.3",
+     "0.06",
+     "0.4"
+    ]
+   },
+   "hi": {
+    "text": "यदि $P\\left(\\frac{A}{B}\\right) = 0.3, P(A) = 0.4$ तथा $P(B) = 0.8$ है, तो $P\\left(\\frac{B}{A}\\right)$ बराबर है :",
+    "options": [
+     "0.6",
+     "0.3",
+     "0.06",
+     "0.4"
+    ]
+   },
+   "answer": "A: 0.6"
+  },
+  {
+   "question_number": "13",
+   "part": "A",
+   "chapter": "CONTINUITY AND DIFFERENTIBILITY",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "The value of $k$ for which $f(x) = \\begin{cases} 3x + 5, & x \\ge 2 \\\\ kx^2, & x < 2 \\end{cases}$ is a continuous function, is :",
+    "options": [
+     "-11/4",
+     "4/11",
+     "11",
+     "11/4"
+    ]
+   },
+   "hi": {
+    "text": "$k$ का वह मान जिसके लिए $f(x) = \\begin{cases} 3x + 5, & x \\ge 2 \\\\ kx^2, & x < 2 \\end{cases}$ एक सतत फलन है, है :",
+    "options": [
+     "-11/4",
+     "4/11",
+     "11",
+     "11/4"
+    ]
+   },
+   "answer": "D: 11/4"
+  },
+  {
+   "question_number": "14",
+   "part": "A",
+   "chapter": "MATRICES",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "If $A = \\begin{bmatrix} 0 & 1 \\\\ -1 & 0 \\end{bmatrix}$ and $(3I + 4A)(3I - 4A) = x^2I$, then the value(s) $x$ is/are :",
+    "options": [
+     "± √7",
+     "0",
+     "± 5",
+     "25"
+    ]
+   },
+   "hi": {
+    "text": "यदि $A = \\begin{bmatrix} 0 & 1 \\\\ -1 & 0 \\end{bmatrix}$ तथा $(3I + 4A)(3I - 4A) = x^2I$, तो $x$ का/के मान है/हैं :",
+    "options": [
+     "± √7",
+     "0",
+     "± 5",
+     "25"
+    ]
+   },
+   "answer": "C: ± 5"
+  },
+  {
+   "question_number": "15",
+   "part": "A",
+   "chapter": "DIFFERENTIAL EQUATIONS",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "The general solution of the differential equation $x \\, dy - (1 + x^2) \\, dx = dx$ is :",
+    "options": [
+     "y = 2x + (x^3)/3 + C",
+     "y = 2 log x + (x^3)/3 + C",
+     "y = (x^2)/2 + C",
+     "y = 2 log x + (x^2)/2 + C"
+    ]
+   },
+   "hi": {
+    "text": "अवकल समीकरण $x \\, dy - (1 + x^2) \\, dx = dx$ का व्यापक हल है :",
+    "options": [
+     "y = 2x + (x^3)/3 + C",
+     "y = 2 log x + (x^3)/3 + C",
+     "y = (x^2)/2 + C",
+     "y = 2 log x + (x^2)/2 + C"
+    ]
+   },
+   "answer": "D: y = 2 log x + (x^2)/2 + C"
+  },
+  {
+   "question_number": "16",
+   "part": "A",
+   "chapter": "APPLICATION OF DERIVATIVES",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "If $f(x) = a(x - \\cos x)$ is strictly decreasing in $\\mathbb{R}$, then 'a' belongs to",
+    "options": [
+     "\\{0\\}",
+     "(0, ∞)",
+     "(-∞, 0)",
+     "(-∞, ∞)"
+    ]
+   },
+   "hi": {
+    "text": "यदि $f(x) = a(x - \\cos x)$, $\\mathbb{R}$ में निरंतर ह्रासमान है, तो 'a' निम्न में से किस में स्थित है ?",
+    "options": [
+     "\\{0\\}",
+     "(0, ∞)",
+     "(-∞, 0)",
+     "(-∞, ∞)"
+    ]
+   },
+   "answer": "C: $(-\\infty, 0)$"
+  },
+  {
+   "question_number": "18",
+   "part": "A",
+   "chapter": "LINEAR PROGRAMMING",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "The number of corner points of the feasible region determined by the constraints $x - y \\ge 0$, $2y \\le x + 2$, $x \\ge 0$, $y \\ge 0$ is :",
+    "options": [
+     "2",
+     "3",
+     "4",
+     "5"
+    ]
+   },
+   "hi": {
+    "text": "व्यवродों $x - y \\ge 0$, $2y \\le x + 2$, $x \\ge 0$, $y \\ge 0$ द्वारा बने सुसंगत क्षेत्र के शीर्ष बिन्दुओं की संख्या है :",
+    "options": [
+     "2",
+     "3",
+     "4",
+     "5"
+    ]
+   },
+   "answer": "A: 2"
+  },
+  {
+   "question_number": "19",
+   "part": "A",
+   "chapter": "INVERSE TRIGONOMETRIC FUNCTIONS",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "hard",
+   "en": {
+    "text": "Assertion (A): The range of the function $f(x) = 2 \\sin^{-1} x + \\frac{3\\pi}{2}$, where $x \\in [-1, 1]$, is $\\left[\\frac{\\pi}{2}, \\frac{5\\pi}{2}\\right]$.\nReason (R): The range of the principal value branch of $\\sin^{-1}(x)$ is $[0, \\pi]$.",
+    "options": [
+     "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
+     "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A).",
+     "Assertion (A) is true and Reason (R) is false.",
+     "Assertion (A) is false and Reason (R) is true."
+    ]
+   },
+   "hi": {
+    "text": "अभिकथन (A) : फलन $f(x) = 2 \\sin^{-1} x + \\frac{3\\pi}{2}$, जहाँ $x \\in [-1, 1]$ का परिसर $\\left[\\frac{\\pi}{2}, \\frac{5\\pi}{2}\\right]$ है।\nतर्क (R) : $\\sin^{-1} (x)$ की मुख्य मान शाखा का परिसर $[0, \\pi]$ है।",
+    "options": [
+     "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
+     "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A).",
+     "Assertion (A) is true and Reason (R) is false.",
+     "Assertion (A) is false and Reason (R) is true."
+    ]
+   },
+   "answer": "C: Assertion is True, Reason is False"
+  },
+  {
+   "question_number": "20",
+   "part": "A",
+   "chapter": "THREE DIMENSIONAL GEOMETRY",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Assertion (A): Equation of a line passing through the points $(1, 2, 3)$ and $(3, -1, 3)$ is $\\frac{x - 3}{2} = \\frac{y + 1}{3} = \\frac{z - 3}{0}$.\nReason (R): Equation of a line passing through points $(x_1, y_1, z_1)$, $(x_2, y_2, z_2)$ is given by $\\frac{x - x_1}{x_2 - x_1} = \\frac{y - y_1}{y_2 - y_1} = \\frac{z - z_1}{z_2 - z_1}$.",
+    "options": [
+     "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
+     "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A).",
+     "Assertion (A) is true and Reason (R) is false.",
+     "Assertion (A) is false and Reason (R) is true."
+    ]
+   },
+   "hi": {
+    "text": "अभिकथन (A) : बिन्दुओं $(1, 2, 3)$ तथा $(3, -1, 3)$ से होकर जाने वाली रेखा का समीकरण $\\frac{x - 3}{2} = \\frac{y + 1}{3} = \\frac{z - 3}{0}$ है।\nतर्क (R) : बिन्दुओं $(x_1, y_1, z_1)$ तथा $(x_2, y_2, z_2)$ से होकर जाने वाली रेखा का समीकरण $\\frac{x - x_1}{x_2 - x_1} = \\frac{y - y_1}{y_2 - y_1} = \\frac{z - z_1}{z_2 - z_1}$ है।",
+    "options": [
+     "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
+     "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A).",
+     "Assertion (A) is true and Reason (R) is false.",
+     "Assertion (A) is false and Reason (R) is true."
+    ]
+   },
+   "answer": "D: Assertion is False, Reason is True"
+  },
+  {
+   "question_number": "21(a)",
+   "part": "B",
+   "chapter": "RELATIONS AND FUNCTIONS",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "easy",
+   "en": {
+    "text": "A function $f: A \to B$ defined as $f(x) = 2x$ is both one-one and onto. If $A = \\{1, 2, 3, 4\\}$, then find the set $B$.",
+    "options": []
+   },
+   "hi": {
+    "text": "$f(x) = 2x$ द्वारा परिभाषित फलन $f: A \\to B$, ऐकैकी और आच्छादक दोनों हैं। यदि $A = \\{1, 2, 3, 4\\}$ है, तो समुच्चय $B$ ज्ञात कीजिए ।",
+    "options": []
+   },
+   "answer": "f(1) = 2, f(2) = 4, f(3) = 6, f(4) = 8\n∴ B = \\{2, 4, 6, 8\\}"
+  },
+  {
+   "question_number": "21(b)",
+   "part": "B",
+   "chapter": "INVERSE TRIGONOMETRIC FUNCTIONS",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "Evaluate :\n$\\sin^{-1}\\left(\\sin \\frac{3\\pi}{4}\\right) + \\cos^{-1}\\left(\\cos \\frac{3\\pi}{4}\\right) + \\tan^{-1}(1)$",
+    "options": []
+   },
+   "hi": {
+    "text": "मान ज्ञात कीजिए :\n$\\sin^{-1}\\left(\\sin \\frac{3\\pi}{4}\\right) + \\cos^{-1}\\left(\\cos \\frac{3\\pi}{4}\\right) + \\tan^{-1}(1)$",
+    "options": []
+   },
+   "answer": "Required value = $\\frac{\\pi}{4} + \\frac{3\\pi}{4} + \\frac{\\pi}{4}$\n= $\\frac{5\\pi}{4}$"
+  },
+  {
+   "question_number": "22",
+   "part": "B",
+   "chapter": "VECTOR ALGEBRA",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "Find all the vectors of magnitude $3\\sqrt{3}$ which are collinear to vector $\\hat{i} + \\hat{j} + \\hat{k}$.",
+    "options": []
+   },
+   "hi": {
+    "text": "परिमाण $3\\sqrt{3}$ के वह सभी सदिश ज्ञात कीजिए जो सदिश $\\hat{i} + \\hat{j} + \\hat{k}$ के संरेख हों ।",
+    "options": []
+   },
+   "answer": "Unit vector along $\\hat{i} + \\hat{j} + \\hat{k}$ is $\\frac{\\hat{i}}{\\sqrt{3}} + \\frac{\\hat{j}}{\\sqrt{3}} + \\frac{\\hat{k}}{\\sqrt{3}}$\nRequired vectors are $3\\hat{i} + 3\\hat{j} + 3\\hat{k}$ and $-3\\hat{i} - 3\\hat{j} - 3\\hat{k}$"
+  },
+  {
+   "question_number": "24",
+   "part": "B",
+   "chapter": "CONTINUITY AND DIFFERENTIBILITY",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "If $y = (x + \\sqrt{x^2 - 1})^2$, then show that $(x^2 - 1)\\left(\\frac{dy}{dx}\\right)^2 = 4y^2$.",
+    "options": []
+   },
+   "hi": {
+    "text": "यदि $y = (x + \\sqrt{x^2 - 1})^2$ है, तो दर्शाइए कि $(x^2 - 1)\\left(\\frac{dy}{dx}\\right)^2 = 4y^2$.",
+    "options": []
+   },
+   "answer": "$\\frac{dy}{dx} = 2\\left(x + \\sqrt{x^2 - 1}\\right)\\left(1 + \\frac{x}{\\sqrt{x^2 - 1}}\\right) = \\frac{2\\left(x + \\sqrt{x^2 - 1}\\right)^2}{\\sqrt{x^2 - 1}}$\n$\\sqrt{x^2 - 1} \\frac{dy}{dx} = 2y$\n$(x^2 - 1)\\left(\\frac{dy}{dx}\\right)^2 = 4y^2$"
+  },
+  {
+   "question_number": "25",
+   "part": "C",
+   "chapter": "APPLICATION OF DERIVATIVES",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "Show that the function $f(x) = \\frac{16\\sin x}{4+\\cos x} - x$, is strictly decreasing in $(\\frac{\\pi}{2}, \\pi)$.",
+    "options": []
+   },
+   "hi": {
+    "text": "दर्शाइए कि फलन $f(x) = \\frac{16\\sin x}{4+\\cos x} - x$, $(\\frac{\\pi}{2}, \\pi)$ में निरंतर हासमान है ।",
+    "options": []
+   },
+   "answer": "f'(x) = (16[4+cos x]cos x + 16sin^2x)/((4+cos x)^2) - 1 = (cos x (56 - cos x))/((4+cos x)^2), in ((π)/2, π), cos x < 0 ⇒ f'(x) < 0, ∴ f(x) in strictly decreasing in ((π)/2, π)"
+  },
+  {
+   "question_number": "26",
+   "part": "C",
+   "chapter": "INTEGRALS",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Evaluate :\n$$\\int_{0}^{\\frac{\\pi}{2}} [\\log (\\sin x) - \\log (2 \\cos x)] \\, dx$$",
+    "options": []
+   },
+   "hi": {
+    "text": "मान ज्ञात कीजिए :\n$$\\int_{0}^{\\frac{\\pi}{2}} [\\log (\\sin x) - \\log (2 \\cos x)] \\, dx$$",
+    "options": []
+   },
+   "answer": "Let I = ∫_0^(π/2) [log sin x - log (2cos x)]dx = ∫_0^(π/2) log ((tan x)/2)dx, Using property ∫_0^a f(x)dx = ∫_0^a f(a-x)dx, We get, I = ∫_0^(π/2) log ((cot x)/2)dx, ∴ 2I = ∫_0^(π/2) log ((tan x)/2 × (cot x)/2)dx = ∫_0^(π/2) log (1/4)dx, 2I = log (1/4)x |_0^(π/2) = (π)/2 log 1/4, I = (π)/4 log 1/4  OR  -(π)/2 log 2"
+  },
+  {
+   "question_number": "27",
+   "part": "C",
+   "chapter": "INTEGRALS",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Find :\n$$\\int \\frac{1}{\\sqrt{x}(\\sqrt{x}+1)(\\sqrt{x}+2)} \\, dx$$",
+    "options": []
+   },
+   "hi": {
+    "text": "ज्ञात कीजिए :\n$$\\int \\frac{1}{\\sqrt{x}(\\sqrt{x}+1)(\\sqrt{x}+2)} \\, dx$$",
+    "options": []
+   },
+   "answer": "Let √x = t, 1/(2√x) dx = dt, ∴ I = 2 ∫ dt/((t+1)(t+2)) = 2 ∫ (1/(t+1) - 1/(t+2)) dt = 2[log |t+1| - log |t+2|] + C = 2[log (√x+1) - log (√x+2)] + C  or  2 log ((√x+1)/(√x+2)) + C"
+  },
+  {
+   "question_number": "28(a)",
+   "part": "C",
+   "chapter": "DIFFERENTIAL EQUATIONS",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Find the particular solution of the differential equation $\\frac{dy}{dx} + \\sec^{2} x \\cdot y = \\tan x \\cdot \\sec^{2} x$, given that $y(0) = 0$.",
+    "options": []
+   },
+   "hi": {
+    "text": "अवकल समीकरण $\\frac{dy}{dx} + \\sec^{2} x \\cdot y = \\tan x \\cdot \\sec^{2} x$ का विशिष्ट हल ज्ञात कीजिए, दिया गया है कि $y(0) = 0$ ।",
+    "options": []
+   },
+   "answer": "Integrating factor = e^(∫ sec^2 x dx) = e^(tan x), Solution is y e^(tan x) = ∫ tan x sec^2 x e^(tan x) dx + C, Let tan x = t ⇒ sec^2 x dx = dt, ∴ ∫ e^(tan x) tan x sec^2 x dx = ∫ e^t t dt = e^t(t-1), ∴ y e^(tan x) = e^(tan x)(tan x - 1) + C, y(0)=0  gives  C=1, Particular solution is  y e^(tan x) = e^(tan x)(tan x - 1) + 1  or  y = tan x - 1 + e^(-tan x)"
+  },
+  {
+   "question_number": "29",
+   "part": "C",
+   "chapter": "LINEAR PROGRAMMING",
+   "question_type": "long_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Solve graphically the following linear programming problem :\nMaximise $z = 6x + 3y$,\nsubject to the constraints\n$4x + y \\ge 80$,\n$3x + 2y \\le 150$,\n$x + 5y \\ge 115$,\n$x \\ge 0, y \\ge 0$.",
+    "options": []
+   },
+   "hi": {
+    "text": "निम्न रैखिक प्रोग्रामन समस्या को आलेख द्वारा हल कीजिए :\n$z = 6x + 3y$ का निम्नलिखित व्यורोधों के अंतर्गत,\nअधिकतम मान ज्ञात कीजिए :\n$4x + y \\ge 80$,\n$3x + 2y \\le 150$,\n$x + 5y \\ge 115$,\n$x \\ge 0, y \\ge 0$.",
+    "options": []
+   },
+   "answer": "Correct Graph\nCorner points Value of Z\n(2, 72) (12 + 216 = 228)\n(15, 20) (90 + 60 = 150)\n(40, 15) (240 + 45 = 285) Maximum"
+  },
+  {
+   "question_number": "30(a)",
+   "part": "C",
+   "chapter": "PROBABILITY",
+   "question_type": "long_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "The probability distribution of a random variable X is given below :\n\n| X | 1 | 2 | 3 |\n|---|---|---|---|\n| P(X) | $\\frac{k}{2}$ | $\\frac{k}{3}$ | $\\frac{k}{6}$ |\n\n(i) Find the value of k.\n(ii) Find $P(1 \\le X < 3)$.\n(iii) Find $E(X)$, the mean of X.",
+    "options": []
+   },
+   "hi": {
+    "text": "किसी यादृच्छिक चर X का प्रायिकता बंटेन नीचे दिया गया है :\n\n| X | 1 | 2 | 3 |\n|---|---|---|---|\n| P(X) | $\\frac{k}{2}$ | $\\frac{k}{3}$ | $\\frac{k}{6}$ |\n\n(i) k का मान ज्ञात कीजिए ।\n(ii) ज्ञात कीजिए : $P(1 \\le X < 3)$\n(iii) X का माध्य $E(X)$ ज्ञात कीजिए ।",
+    "options": []
+   },
+   "answer": "(i) $\\frac{k}{2} + \\frac{k}{3} + \\frac{k}{6} = 1$\nGives k = 1\n(ii) $P(1 \\le X < 3) = \\frac{5k}{6} = \\frac{5}{6}$\n(iii) $E(X) = \\sum p_i x_i = \\frac{k}{2} + \\frac{2k}{3} + \\frac{k}{2} = \\frac{5k}{3}$\n$E(X) = \\frac{5}{3}$"
+  },
+  {
+   "question_number": "30(b)",
+   "part": "C",
+   "chapter": "PROBABILITY",
+   "question_type": "long_answer",
+   "marks": 3,
+   "difficulty": "hard",
+   "en": {
+    "text": "A and B are independent events such that $P(A \\cap \\bar{B}) = \\frac{1}{4}$ and $P(\\bar{A} \\cap B) = \\frac{1}{6}$. Find $P(A)$ and $P(B)$.",
+    "options": []
+   },
+   "hi": {
+    "text": "A तथा B ऐसी स्वतंत्र घटनाएँ हैं कि $P(A \\cap \\bar{B}) = \\frac{1}{4}$ तथा $P(\\bar{A} \\cap B) = \\frac{1}{6}$ है । $P(A)$ तथा $P(B)$ ज्ञात कीजिए ।",
+    "options": []
+   },
+   "answer": "$P(A) P(\\bar{B}) = \\frac{1}{4}$, $P(\\bar{A}) P(B) = \\frac{1}{6}$\nLet $P(A) = x$, $P(B) = y$\n$x(1 - y) = \\frac{1}{4}$, $(1 - x)y = \\frac{1}{6} \\Rightarrow x - y = \\frac{1}{12}$\neliminating y, we get $12x^2 - 13x + 3 = 0$\ngives $x = \\frac{1}{3}, \\frac{3}{4}$\n$P(A) = \\frac{1}{3} \\Rightarrow P(B) = \\frac{1}{4}$\n$P(A) = \\frac{3}{4} \\Rightarrow P(B) = \\frac{2}{3}$"
+  },
+  {
+   "question_number": "31(a)",
+   "part": "C",
+   "chapter": "INTEGRALS",
+   "question_type": "long_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Evaluate :\n$\\int_{0}^{\\frac{\\pi}{2}} e^x \\sin x \\, dx$",
+    "options": []
+   },
+   "hi": {
+    "text": "मान ज्ञात कीजिए :\n$\\int_{0}^{\\frac{\\pi}{2}} e^x \\sin x \\, dx$",
+    "options": []
+   },
+   "answer": "Let $I = \\int e^x \\sin x \\, dx$\n$= e^x \\sin x - \\int \\cos x \\, e^x \\, dx$\n$= e^x \\sin x - \\cos x \\, e^x - I$\n$\\therefore I = \\frac{1}{2} e^x (\\sin x - \\cos x)$\n$\\therefore \\int_{0}^{\\frac{\\pi}{2}} e^x \\sin x \\, dx = \\frac{1}{2} e^{\\pi/2} + \\frac{1}{2}$ or $\\frac{1}{2} (e^{\\pi/2} + 1)$"
+  },
+  {
+   "question_number": "31(b)",
+   "part": "C",
+   "chapter": "INTEGRALS",
+   "question_type": "long_answer",
+   "marks": 3,
+   "difficulty": "hard",
+   "en": {
+    "text": "Find :\n$\\int \\frac{1}{\\cos(x - a) \\cos(x - b)} \\, dx$",
+    "options": []
+   },
+   "hi": {
+    "text": "ज्ञात कीजिए :\n$\\int \\frac{1}{\\cos(x - a) \\cos(x - b)} \\, dx$",
+    "options": []
+   },
+   "answer": "Let $I = \\int \\frac{1}{\\cos(x - a) \\cos(x - b)} \\, dx$\n$= \\frac{1}{\\sin(a - b)} \\int \\frac{\\sin[(x - b) - (x - a)]}{\\cos(x - a) \\cos(x - b)} \\, dx$\n$= \\frac{1}{\\sin(a - b)} \\left[ \\int \\frac{\\cos(x - b) \\sin(x - a)}{\\cos(x - a) \\cos(x - b)} \\, dx - \\int \\frac{\\sin(x - b) \\cos(x - a)}{\\cos(x - a) \\cos(x - b)} \\, dx \\right]$\n$= \\frac{1}{\\sin(a - b)} \\left[ \\int [\\tan(x - b) - \\tan(x - a)] \\, dx \\right]$\n$= \\frac{1}{\\sin(a - b)} [\\log |\\sec(x - b)| - \\log |\\sec(x - a)|] + C$"
+  },
+  {
+   "question_number": "33(a)",
+   "part": "D",
+   "chapter": "DETERMINANTS",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "If $A = \\begin{bmatrix} 1 & 2 & -2 \\\\ -1 & 3 & 0 \\\\ 0 & -2 & 1 \\end{bmatrix}$ and $B^{-1} = \\begin{bmatrix} 3 & -1 & 1 \\\\ -15 & 6 & -5 \\\\ 5 & -2 & 2 \\end{bmatrix}$, find $(AB)^{-1}$.",
+    "options": []
+   },
+   "hi": {
+    "text": "यदि $A = \\begin{bmatrix} 1 & 2 & -2 \\\\ -1 & 3 & 0 \\\\ 0 & -2 & 1 \\end{bmatrix}$ तथा $B^{-1} = \\begin{bmatrix} 3 & -1 & 1 \\\\ -15 & 6 & -5 \\\\ 5 & -2 & 2 \\end{bmatrix}$ है, तो $(AB)^{-1}$ ज्ञात कीजिए ।",
+    "options": []
+   },
+   "answer": "$(AB)^{-1} = B^{-1}A^{-1}\n|A| = 1(3) - 2(-1) - 2(2) = 3 + 2 - 4 = 1 \\neq 0\n\\text{adj}(A) = \\begin{bmatrix} 3 & 2 & 6 \\\\ 1 & 1 & 2 \\\\ 2 & 2 & 5 \\end{bmatrix}\nA^{-1} = \\frac{1}{1}\\begin{bmatrix} 3 & 2 & 6 \\\\ 1 & 1 & 2 \\\\ 2 & 2 & 5 \\end{bmatrix}\nB^{-1}A^{-1} = \\begin{bmatrix} 3 & -1 & 1 \\\\ -15 & 6 & -5 \\\\ 5 & -2 & 2 \\end{bmatrix} \\begin{bmatrix} 3 & 2 & 6 \\\\ 1 & 1 & 2 \\\\ 2 & 2 & 5 \\end{bmatrix} = \\begin{bmatrix} 10 & 7 & 21 \\\\ -49 & -34 & -103 \\\\ 17 & 12 & 36 \\end{bmatrix}$"
+  },
+  {
+   "question_number": "33(b)",
+   "part": "D",
+   "chapter": "DETERMINANTS",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "Solve the following system of equations by matrix method :\n$x + 2y + 3z = 6$\n$2x - y + z = 2$\n$3x + 2y - 2z = 3$",
+    "options": []
+   },
+   "hi": {
+    "text": "आव्यूह विधि द्वारा निम्न समीकरण निकाय को हल कीजिए :\n$x + 2y + 3z = 6$\n$2x - y + z = 2$\n$3x + 2y - 2z = 3$",
+    "options": []
+   },
+   "answer": "Given system is $\\begin{bmatrix} 1 & 2 & 3 \\\\ 2 & -1 & 1 \\\\ 3 & 2 & -2 \\end{bmatrix}$ $\\begin{bmatrix} x \\\\ y \\\\ z \\end{bmatrix}$ = $\\begin{bmatrix} 6 \\\\ 2 \\\\ 3 \\end{bmatrix}$\nA · X = B ⇒ X = A^(-1)B\n|A| = 35 ≠ 0\nA_11 = 0, A_12 = 7, A_13 = 7\nA_21 = 10, A_22 = -11, A_23 = 4\nA_31 = 5, A_32 = 5, A_33 = -5\nA^(-1) = 1/35 $\\begin{bmatrix} 0 & 10 & 5 \\\\ 7 & -11 & 5 \\\\ 7 & 4 & -5 \\end{bmatrix}$\nX = 1/35 $\\begin{bmatrix} 0 & 10 & 5 \\\\ 7 & -11 & 5 \\\\ 7 & 4 & -5 \\end{bmatrix}$ $\\begin{bmatrix} 6 \\\\ 2 \\\\ 3 \\end{bmatrix}$ = 1/35 $\\begin{bmatrix} 35 \\\\ 35 \\\\ 35 \\end{bmatrix}$ = $\\begin{bmatrix} 1 \\\\ 1 \\\\ 1 \\end{bmatrix}$\nx = 1, y = 1, z = 1"
+  },
+  {
+   "question_number": "34(a)",
+   "part": "D",
+   "chapter": "THREE DIMENSIONAL GEOMETRY",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "Find the vector and the Cartesian equations of a line passing through the point $(1, 2, -4)$ and parallel to the line joining the points $A(3, 3, -5)$ and $B(1, 0, -11)$. Hence, find the distance between the two lines.",
+    "options": []
+   },
+   "hi": {
+    "text": "उस रेखा के सदिश तथा कार्तीय समीकरण ज्ञात कीजिए, जो बिन्दु $(1, 2, -4)$ से होकर जाती है तथा बिन्दुओं $A(3, 3, -5)$ तथा $B(1, 0, -11)$ को मिलाने वाली रेखा के समांतर है । अतः इन दो रेखाओं के बीच की दूरी ज्ञात कीजिए ।",
+    "options": []
+   },
+   "answer": "Vector equation of required line through $(1, 2, -4)$ is $\\vec{r} = \\hat{i} + 2\\hat{j} - 4\\hat{k} + \\lambda(2\\hat{i} + 3\\hat{j} + 6\\hat{k})$\nand cartesian equation: $\\frac{x - 1}{2} = \\frac{y - 2}{3} = \\frac{z + 4}{6}$\nEquation of line through $A(3, 3, -5)$ and $B(1, 0, -11)$ is $\\vec{r} = 3\\hat{i} + 3\\hat{j} - 5\\hat{k} + \\mu(2\\hat{i} + 3\\hat{j} + 6\\hat{k})$\nDistance between parallel lines is given by $d = \\frac{|(\\vec{a}_2 - \\vec{a}_1) \\times \\vec{b}|}{|\\vec{b}|}$\nHere $\\vec{b} = 2\\hat{i} + 3\\hat{j} + 6\\hat{k}$, $\\vec{a}_1 = \\hat{i} + 2\\hat{j} - 4\\hat{k}$, $\\vec{a}_2 = 3\\hat{i} + 3\\hat{j} - 5\\hat{k}$\n$(\\vec{a}_2 - \\vec{a}_1) = 2\\hat{i} + \\hat{j} - \\hat{k}$\n$(\\vec{a}_2 - \\vec{a}_1) \\times \\vec{b} = 9\\hat{i} - 14\\hat{j} + 4\\hat{k}$\n$d = \\frac{\\sqrt{293}}{7}$"
+  },
+  {
+   "question_number": "34(b)",
+   "part": "D",
+   "chapter": "THREE DIMENSIONAL GEOMETRY",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "Find the equations of the line passing through the points $A(1, 2, 3)$ and $B(3, 5, 9)$. Hence, find the coordinates of the points on this line which are at a distance of 14 units from point B.",
+    "options": []
+   },
+   "hi": {
+    "text": "बिन्दुओं $A(1, 2, 3)$ तथा $B(3, 5, 9)$ से होकर जाने वाली रेखा के समीकरण ज्ञात कीजिए । अतः इस रेखा पर उन बिन्दुओं के निर्देशांक ज्ञात कीजिए, जो बिन्दु B से 14 इकाई की दूरी पर हैं ।",
+    "options": []
+   },
+   "answer": "Equation of line AB is $\\frac{x - 1}{2} = \\frac{y - 2}{3} = \\frac{z - 3}{6}$\nLet coordinates of required point on AB be $(2\\lambda + 1, 3\\lambda + 2, 6\\lambda + 3)$ for some $\\lambda$\nAccording to Question $(2\\lambda - 2)^2 + (3\\lambda - 3)^2 + (6\\lambda - 6)^2 = 14^2$ gives $\\lambda^2 - 2\\lambda - 3 = 0$\nSolving we get $\\lambda = 3$ and $-1$\n$\\therefore$ required points are $(7, 11, 21)$ and $(-1, -1, -3)$"
+  },
+  {
+   "question_number": "35",
+   "part": "D",
+   "chapter": "APPLICATION OF INTEGRALS",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "Find the area of the region bounded by the curves $x^2 = y$, $y = x + 2$ and x-axis, using integration.",
+    "options": []
+   },
+   "hi": {
+    "text": "समाकलन के प्रयोग से वक्र $x^2 = y$, $y = x + 2$ तथा x-अक्ष द्वारा घिरे क्षेत्र का क्षेत्रफल ज्ञात कीजिए ।",
+    "options": []
+   },
+   "answer": "x coordinates of point of intersection are $-1, 2$\nRequired area = $\\int_{-2}^{-1} (x + 2) dx + \\int_{-1}^{0} x^2 dx$\n= $\\left[ \\frac{(x + 2)^2}{2} \\right]_{-2}^{-1} + \\left[ \\frac{x^3}{3} \\right]_{-1}^{0}$\n= $\\frac{1}{2} + \\frac{1}{3} = \\frac{5}{6}$"
+  }
+ ],
+ "marking_scheme": "MS_65_1_1_Mathematics.pdf",
+ "key_disagreements": [],
+ "total_marks": 80,
+ "omitted": [
+  {
+   "number": "17",
+   "marks": 1,
+   "why": "figure"
+  },
+  {
+   "number": "23",
+   "marks": 2,
+   "why": "figure"
+  },
+  {
+   "number": "36",
+   "marks": 4,
+   "why": "case study (not read)"
+  },
+  {
+   "number": "37",
+   "marks": 4,
+   "why": "case study (not read)"
+  },
+  {
+   "number": "38",
+   "marks": 4,
+   "why": "case study (not read)"
+  },
+  {
+   "number": "32",
+   "marks": 5,
+   "why": "text-layer garbage in the text or answer (<i>, {AD}: symbols the PDF text lost)"
+  }
+ ],
+ "marks_reviewed": "section marks corrected from the printed headers: Q25 2, Q29-31 3 (the model had 3 and 5)"
+}

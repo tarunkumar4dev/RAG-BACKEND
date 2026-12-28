@@ -1,0 +1,871 @@
+{
+ "exam": "CBSE",
+ "year": 2023,
+ "subject": "Mathematics",
+ "class_grade": "10",
+ "paper": "430/2/1",
+ "source_pdf": "430_2_1_Mathematics_Basic.pdf",
+ "questions": [
+  {
+   "question_number": "1",
+   "part": "A",
+   "chapter": "Arithmetic Progressions",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "How many terms are there in the A.P. given below ?\n14, 19, 24, 29, ....., 119",
+    "options": [
+     "18",
+     "14",
+     "22",
+     "21"
+    ]
+   },
+   "hi": {
+    "text": "नीचे दी गई A.P. में कितने पद हैं ?\n14, 19, 24, 29, ....., 119",
+    "options": [
+     "18",
+     "14",
+     "22",
+     "21"
+    ]
+   },
+   "answer": "C: 22"
+  },
+  {
+   "question_number": "2",
+   "part": "A",
+   "chapter": "Coordinate Geometry",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "In what ratio does x-axis divide the line segment joining the points A(2, - 3) and B(5, 6) ?",
+    "options": [
+     "2 : 3",
+     "2 : 1",
+     "3 : 4",
+     "1 : 2"
+    ]
+   },
+   "hi": {
+    "text": "बिन्दुओं A(2, - 3) और B(5, 6) को जोड़ने वाला रेखाखण्ड, x-अक्ष से किस अनुपात में विभाजित होता है ?",
+    "options": [
+     "2 : 3",
+     "2 : 1",
+     "3 : 4",
+     "1 : 2"
+    ]
+   },
+   "answer": "D: 1 : 2"
+  },
+  {
+   "question_number": "3",
+   "part": "A",
+   "chapter": "Introduction to Trigonometry",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "$9 \\sec^2 \\text{A} - 9 \\tan^2 \\text{A}$ is equal to :",
+    "options": [
+     "9",
+     "0",
+     "8",
+     "$\\frac{1}{9}$"
+    ]
+   },
+   "hi": {
+    "text": "$9 \\sec^2 \\text{A} - 9 \\tan^2 \\text{A}$ बराबर है :",
+    "options": [
+     "9",
+     "0",
+     "8",
+     "$\\frac{1}{9}$"
+    ]
+   },
+   "answer": "A: 9"
+  },
+  {
+   "question_number": "4",
+   "part": "A",
+   "chapter": "Some Applications of Trigonometry",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "The string of a kite in air is 50 m long and it makes an angle of $60^\\circ$ with the horizontal. Assuming the string to be straight, the height of the kite from the ground is :",
+    "options": [
+     "$50\\sqrt{3}\\text{ m}$",
+     "$\\frac{100}{\\sqrt{3}}\\text{ m}$",
+     "$\\frac{50}{\\sqrt{3}}\\text{ m}$",
+     "$25\\sqrt{3}\\text{ m}$"
+    ]
+   },
+   "hi": {
+    "text": "वायु में उड़ती एक पतंग की डोरी 50 m लंबी है और यह क्षैतिज से $60^\\circ$ का कोण बनाती है । डोरी को सीधा मानकर, पतंग की जमीन से ऊँचाई है :",
+    "options": [
+     "$50\\sqrt{3}\\text{ m}$",
+     "$\\frac{100}{\\sqrt{3}}\\text{ m}$",
+     "$\\frac{50}{\\sqrt{3}}\\text{ m}$",
+     "$25\\sqrt{3}\\text{ m}$"
+    ]
+   },
+   "answer": "D: $25\\sqrt{3}\\text{ m}$"
+  },
+  {
+   "question_number": "5",
+   "part": "A",
+   "chapter": "Circles",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "From a point P, two tangents PQ and PR are drawn to a circle with centre at O. T is a point on the major arc QR of the circle. If $\\angle \\text{QPR} = 50^\\circ$, then $\\angle \\text{QTR}$ equals :",
+    "options": [
+     "$50^\\circ$",
+     "$130^\\circ$",
+     "$65^\\circ$",
+     "$90^\\circ$"
+    ]
+   },
+   "hi": {
+    "text": "केंद्र O वाले एक वृत्त पर बिंदु P से दो स्पर्श-रेखाएँ PQ और PR खींचें गई हैं । वृत्त के दीर्घ चाप QR पर एक बिंदु T है । यदि $\\angle \\text{QPR} = 50^\\circ$, तो $\\angle \\text{QTR}$ बराबर है :",
+    "options": [
+     "$50^\\circ$",
+     "$130^\\circ$",
+     "$65^\\circ$",
+     "$90^\\circ$"
+    ]
+   },
+   "answer": "C: $65^\\circ$"
+  },
+  {
+   "question_number": "6",
+   "part": "A",
+   "chapter": "Areas Related to Circles",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "The area of a sector of angle $\\alpha$ (in degrees) of a circle with radius R is :",
+    "options": [
+     "$\\frac{\\alpha}{180} \\times 2\\pi \\text{R}$",
+     "$\\frac{\\alpha}{360} \\times 2\\pi \\text{R}$",
+     "$\\frac{\\alpha}{180} \\times \\pi \\text{R}^2$",
+     "$\\frac{\\alpha}{360} \\times \\pi \\text{R}^2$"
+    ]
+   },
+   "hi": {
+    "text": "त्रिज्या R वाले वृत्त के उस त्रिज्यखण्ड का क्षेत्रफल जिसका कोण $\\alpha$ (डिग्री में) है, है :",
+    "options": [
+     "$\\frac{\\alpha}{180} \\times 2\\pi \\text{R}$",
+     "$\\frac{\\alpha}{360} \\times 2\\pi \\text{R}$",
+     "$\\frac{\\alpha}{180} \\times \\pi \\text{R}^2$",
+     "$\\frac{\\alpha}{360} \\times \\pi \\text{R}^2$"
+    ]
+   },
+   "answer": "D: $\\frac{\\alpha}{360} \\times \\pi \\text{R}^2$"
+  },
+  {
+   "question_number": "7",
+   "part": "A",
+   "chapter": "Real Numbers",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "If the HCF of 360 and 64 is 8, then their LCM is :",
+    "options": [
+     "2480",
+     "2780",
+     "512",
+     "2880"
+    ]
+   },
+   "hi": {
+    "text": "यदि 360 और 64 का HCF 8 है, तो इन संख्याओं का LCM होगा :",
+    "options": [
+     "2480",
+     "2780",
+     "512",
+     "2880"
+    ]
+   },
+   "answer": "D: 2880"
+  },
+  {
+   "question_number": "8",
+   "part": "A",
+   "chapter": "Surface Areas and Volumes",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "The curved surface area of a right circular cylinder of height 14 cm is $88 \\text{ cm}^2$. The diameter of its circular base is :",
+    "options": [
+     "2 cm",
+     "1 cm",
+     "4 cm",
+     "7 cm"
+    ]
+   },
+   "hi": {
+    "text": "14 cm ऊँचाई के एक लंब-वृत्तीय बेलन का वक्र पृष्ठीय क्षेत्रफल $88 \\text{ cm}^2$ है । इस बेलन के वृत्तीय आधार का व्यास है :",
+    "options": [
+     "2 cm",
+     "1 cm",
+     "4 cm",
+     "7 cm"
+    ]
+   },
+   "answer": "A: 2 cm"
+  },
+  {
+   "question_number": "9",
+   "part": "A",
+   "chapter": "Probability",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "A die is rolled once. The probability that a composite number comes up, is :",
+    "options": [
+     "$\\frac{1}{2}$",
+     "$\\frac{2}{3}$",
+     "$\\frac{1}{3}$",
+     "0"
+    ]
+   },
+   "hi": {
+    "text": "एक पासा फेंका गया । एक भाज्य संख्या के प्राप्त होने की प्रायिकता है :",
+    "options": [
+     "$\\frac{1}{2}$",
+     "$\\frac{2}{3}$",
+     "$\\frac{1}{3}$",
+     "0"
+    ]
+   },
+   "answer": "C: $\\frac{1}{3}$"
+  },
+  {
+   "question_number": "10",
+   "part": "A",
+   "chapter": "Quadratic Equations",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "If the quadratic equation $9x^2 + bx + \\frac{1}{4} = 0$ has equal roots, then the value of b is :",
+    "options": [
+     "0",
+     "-3 only",
+     "3 only",
+     "± 3"
+    ]
+   },
+   "hi": {
+    "text": "यदि द्विघात समीकरण $9x^2 + bx + \\frac{1}{4} = 0$ के मूल बराबर हैं, तो b का मान होगा :",
+    "options": [
+     "0",
+     "केवल - 3",
+     "केवल 3",
+     "± 3"
+    ]
+   },
+   "answer": "D: ± 3"
+  },
+  {
+   "question_number": "11",
+   "part": "A",
+   "chapter": "Surface Areas and Volumes",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "A solid is of the form of a cone of radius 'r' surmounted on a hemisphere of the same radius. If the height of the cone is the same as the diameter of its base, then the volume of the solid is :",
+    "options": [
+     "π r^3",
+     "4/3π r^3",
+     "3π r^3",
+     "2/3π r^3"
+    ]
+   },
+   "hi": {
+    "text": "एक ठोस में 'r' त्रिज्या वाला एक शंकु उसी त्रिज्या वाले एक अर्द्धगोले पर अध्यारोपित है । यदि शंकु की ऊँचाई उसके आधार के व्यास के समान हो, तो ठोस का आयतन होगा :",
+    "options": [
+     "π r^3",
+     "4/3π r^3",
+     "3π r^3",
+     "2/3π r^3"
+    ]
+   },
+   "answer": "B: 4/3π r^3"
+  },
+  {
+   "question_number": "13",
+   "part": "A",
+   "chapter": "Pair of Linear Equations in Two Variables",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "The pair of linear equations $x + 2y - 5 = 0$ and $2x - 4y + 6 = 0$ :",
+    "options": [
+     "is inconsistent",
+     "is consistent with many solutions",
+     "is consistent with a unique solution",
+     "is consistent with two solutions"
+    ]
+   },
+   "hi": {
+    "text": "रैखिक समीकरणों $x + 2y - 5 = 0$ और $2x - 4y + 6 = 0$ का युग्म :",
+    "options": [
+     "असंगत है",
+     "अनेक हलों सहित संगत है",
+     "अद्वितीय हल सहित संगत है",
+     "दो हल सहित संगत है"
+    ]
+   },
+   "answer": "C: is consistent with a unique solution"
+  },
+  {
+   "question_number": "14",
+   "part": "A",
+   "chapter": "Probability",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Which of the following numbers cannot be the probability of an event ?",
+    "options": [
+     "0.5",
+     "5%",
+     "1/0.5",
+     "0.5/14"
+    ]
+   },
+   "hi": {
+    "text": "निम्नलिखित में से कौन-सी संख्या किसी घटना की प्रायिकता नहीं हो सकती ?",
+    "options": [
+     "0.5",
+     "5%",
+     "1/0.5",
+     "0.5/14"
+    ]
+   },
+   "answer": "C: 1/0.5"
+  },
+  {
+   "question_number": "15",
+   "part": "A",
+   "chapter": "Introduction to Trigonometry",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "The value of $2 \\sin^2 30^\\circ + 3 \\tan^2 60^\\circ - \\cos^2 45^\\circ$ is :",
+    "options": [
+     "3√3",
+     "19/2",
+     "9/4",
+     "9"
+    ]
+   },
+   "hi": {
+    "text": "मान ज्ञात कीजिए : $2 \\sin^2 30^\\circ + 3 \\tan^2 60^\\circ - \\cos^2 45^\\circ$",
+    "options": [
+     "3√3",
+     "19/2",
+     "9/4",
+     "9"
+    ]
+   },
+   "answer": "D: 9"
+  },
+  {
+   "question_number": "16",
+   "part": "A",
+   "chapter": "Coordinate Geometry",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "The lines represented by the linear equations $y = x$ and $x = 4$ intersect at P. The coordinates of the point P are :",
+    "options": [
+     "(4, 0)",
+     "(4, 4)",
+     "(0, 4)",
+     "(-4, 4)"
+    ]
+   },
+   "hi": {
+    "text": "रैखिक समीकरणों $y = x$ और $x = 4$ द्वारा निरूपित रेखाएँ P पर प्रतिच्छेदी हैं । बिंदु P के निर्देशांक हैं :",
+    "options": [
+     "(4, 0)",
+     "(4, 4)",
+     "(0, 4)",
+     "(-4, 4)"
+    ]
+   },
+   "answer": "B: (4, 4)"
+  },
+  {
+   "question_number": "17",
+   "part": "A",
+   "chapter": "Statistics",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Median and Mode of a distribution are 25 and 21 respectively. Mean of the data using empirical relationship is :",
+    "options": [
+     "27",
+     "29",
+     "18",
+     "29/3"
+    ]
+   },
+   "hi": {
+    "text": "एक बंठन के माध्यक और बहुलक क्रमशः 25 और 21 हैं । आनुभविक संबंध से इन आँकड़ों का माध्य है :",
+    "options": [
+     "27",
+     "29",
+     "18",
+     "29/3"
+    ]
+   },
+   "answer": "A: 27"
+  },
+  {
+   "question_number": "18",
+   "part": "A",
+   "chapter": "Introduction to Trigonometry",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "If $\\tan A = \\frac{2}{5}$, then the value of $\\frac{1 - \\cos^2 A}{1 - \\sin^2 A}$ is :",
+    "options": [
+     "25/4",
+     "4/25",
+     "4/5",
+     "5/4"
+    ]
+   },
+   "hi": {
+    "text": "यदि $\\tan A = \\frac{2}{5}$ है, तो $\\frac{1 - \\cos^2 A}{1 - \\sin^2 A}$ का मान है :",
+    "options": [
+     "25/4",
+     "4/25",
+     "4/5",
+     "5/4"
+    ]
+   },
+   "answer": "B: 4/25"
+  },
+  {
+   "question_number": "19",
+   "part": "A",
+   "chapter": "Polynomials",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Assertion (A) : Polynomial $x^2 + 4x$ has two real zeroes.\nReason (R) : Zeroes of the polynomial $x^2 + ax (a \\neq 0)$ are 0 and a.",
+    "options": [
+     "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
+     "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A).",
+     "Assertion (A) is true, but Reason (R) is false.",
+     "Assertion (A) is false, but Reason (R) is true."
+    ]
+   },
+   "hi": {
+    "text": "अभिकथन (A) : बहुपद $x^2 + 4x$ के दो वास्तविक शून्यांक हैं ।\nतर्क (R) : बहुपद $x^2 + ax (a \\neq 0)$ के शून्यांक 0 और a हैं ।",
+    "options": [
+     "अभिकथन (A) और तर्क (R) दोनों सही हैं और तर्क (R), अभिकथन (A) की सही व्याख्या करता है ।",
+     "अभिकथन (A) और तर्क (R) दोनों सही हैं, परन्तु तर्क (R), अभिकथन (A) की सही व्याख्या नहीं करता है ।",
+     "अभिकथन (A) सही है, परन्तु तर्क (R) ग़लत है ।",
+     "अभिकथन (A) ग़लत है, परन्तु तर्क (R) सही है ।"
+    ]
+   },
+   "answer": "C: Assertion (A) is true, but Reason (R) is false."
+  },
+  {
+   "question_number": "20",
+   "part": "A",
+   "chapter": "Probability",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Assertion (A) : The probability of getting a prime number, when a die is thrown once, is $\\frac{2}{3}$.\nReason (R) : On the faces of a die, prime numbers are 2, 3, 5.",
+    "options": [
+     "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
+     "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A).",
+     "Assertion (A) is true, but Reason (R) is false.",
+     "Assertion (A) is false, but Reason (R) is true."
+    ]
+   },
+   "hi": {
+    "text": "अभिकथन (A) : एक पासे को एक बार फेंकने पर, अभाज्य संख्या प्राप्त होने की प्रायिकता $\\frac{2}{3}$ होती है ।\nतर्क (R) : एक पासे के फलकों पर अभाज्य संख्याएँ 2, 3, 5 होती हैं ।",
+    "options": [
+     "अभिकथन (A) और तर्क (R) दोनों सही हैं और तर्क (R), अभिकथन (A) की सही व्याख्या करता है ।",
+     "अभिकथन (A) और तर्क (R) दोनों सही हैं, परन्तु तर्क (R), अभिकथन (A) की सही व्याख्या नहीं करता है ।",
+     "अभिकथन (A) सही है, परन्तु तर्क (R) ग़लत है ।",
+     "अभिकथन (A) ग़लत है, परन्तु तर्क (R) सही है ।"
+    ]
+   },
+   "answer": "D: Assertion (A) is false, but Reason (R) is true"
+  },
+  {
+   "question_number": "22(a)",
+   "part": "B",
+   "chapter": "Real Numbers",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "easy",
+   "en": {
+    "text": "Find the HCF of the numbers $540$ and $630$, using prime factorization method.",
+    "options": []
+   },
+   "hi": {
+    "text": "अभाज्य गुणनखंडन विधि का प्रयोग करके, संख्याओं $540$ और $630$ का HCF ज्ञात कीजिए ।",
+    "options": []
+   },
+   "answer": "540 = 2^2 × 3^3 × 5\n630 = 2 × 3^2 × 5 × 7\nHCF = 2 × 3^2 × 5 = 90"
+  },
+  {
+   "question_number": "22(b)",
+   "part": "B",
+   "chapter": "Real Numbers",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "Show that $(15)^n$ cannot end with the digit $0$ for any natural number 'n'.",
+    "options": []
+   },
+   "hi": {
+    "text": "दर्शाइए कि किसी भी प्राकृत संख्या 'n' के लिए, $(15)^n$ अंक 0 पर समाप्त नहीं हो सकता है ।",
+    "options": []
+   },
+   "answer": "15^n = (3 × 5)^n = 3^n × 5^n\nFor a number to end with zero it should have both 2 and 5 in its prime factorization but 15^n has only prime numbers 3 and 5 as its factors so it can not end with zero."
+  },
+  {
+   "question_number": "23(a)",
+   "part": "B",
+   "chapter": "Coordinate Geometry",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "Find the value(s) of 'x' so that $\\text{PQ} = \\text{QR}$, where the coordinates of P, Q and R are $(6, -1)$, $(1, 3)$ and $(x, 8)$ respectively.",
+    "options": []
+   },
+   "hi": {
+    "text": "'x' का/के मान ज्ञात कीजिए जबकि $\\text{PQ} = \\text{QR}$, जहाँ बिंदुओं P, Q और R के निर्देशांक क्रमशः $(6, -1)$, $(1, 3)$ और $(x, 8)$ हैं ।",
+    "options": []
+   },
+   "answer": "PQ = QR ⇒ √((6-1)^2 + (-1-3)^2) = √((x-1)^2 + (8-3)^2)\n⇒ (x - 1)^2 = 16 , x - 1 = ± 4\n⇒ x = -3  or  5"
+  },
+  {
+   "question_number": "23(b)",
+   "part": "B",
+   "chapter": "Coordinate Geometry",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "The vertices of a triangle are $(-2, 0)$, $(2, 3)$ and $(1, -3)$. Is the triangle equilateral, isosceles or scalene?",
+    "options": []
+   },
+   "hi": {
+    "text": "एक त्रिभुज के शीर्ष $(-2, 0)$, $(2, 3)$ और $(1, -3)$ हैं । क्या यह त्रिभुज समबाहु, समद्विबाहु या विषमबाहु है ?",
+    "options": []
+   },
+   "answer": "Let vertices of  Δ  be A(-2, 0), B(2, 3)  and C(1, -3)\nAB = √(4^2 + 3^2) = 5\nBC = √((-1)^2 + (-6)^2) = √37\nCA = √((1+2)^2 + (-3)^2) = 3√2\n∴ Δ ABC is a scalene triangle"
+  },
+  {
+   "question_number": "24",
+   "part": "B",
+   "chapter": "Polynomials",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "Find the value of 'k' such that the polynomial $p(x) = 3x^2 + 2kx + x - k - 5$ has the sum of zeroes equal to half of their product.",
+    "options": []
+   },
+   "hi": {
+    "text": "'k' का मान ज्ञात कीजिए जिसके लिए बहुपद $p(x) = 3x^2 + 2kx + x - k - 5$ के शून्योंकों का योगफल, उनके गुणनफल का आधा है ।",
+    "options": []
+   },
+   "answer": "3x^2 + (2k + 1)x - k - 5 = 0\nSum of zeroes = -(2k + 1)/3\nProduct of zeroes = (-k - 5)/3\n∴ -(2k + 1)/3 = -1/2 ((k + 5))/3\n⇒ 4k + 2 = k + 5 ⇒ k = 1"
+  },
+  {
+   "question_number": "25",
+   "part": "B",
+   "chapter": "Probability",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "From a well-shuffled deck of 52 playing cards, all diamond cards are removed. Now, a card is drawn from the remaining pack at random. Find the probability that the selected card is a king.",
+    "options": []
+   },
+   "hi": {
+    "text": "अच्छी प्रकार से फेंटी गई 52 ताश के पत्तों की एक गड्डी से, सभी ईंट के पत्तों को हटा दिया जाता है । बाद में शेष से एक पत्ता यादृच्छया निकाला जाता है । निकाला गया पत्ता एक बादशाह होने की प्रायिकता ज्ञात कीजिए ।",
+    "options": []
+   },
+   "answer": "Total number of cards = 52 – 13 = 39\nNumber of kings = 3\nP(drawn card is a king) = 3/39 or 1/13"
+  },
+  {
+   "question_number": "27",
+   "part": "C",
+   "chapter": "Real Numbers",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Prove that $4 + 2\bar{3}$ is an irrational number, given that $\bar{3}$ is an irrational number.",
+    "options": []
+   },
+   "hi": {
+    "text": "सिद्ध कीजिए कि $4 + 2\bar{3}$ एक अपरिमेय संख्या है, दिया गया है कि $\bar{3}$ एक अपरिमेय संख्या है ।",
+    "options": []
+   },
+   "answer": "Let us assume that $4 + 2\bar{3}$ is a rational number\n$4 + 2\bar{3} = \frac{p}{q}$; $q \neq 0$ and $p, q$ are integers\n$\rightarrow \bar{3} = \frac{p-4q}{2q}$\nRHS is rational but LHS is irrational\n$\therefore$ Our assumption is wrong. Hence $4 + 2\bar{3}$ is an irrational number"
+  },
+  {
+   "question_number": "29(a)",
+   "part": "C",
+   "chapter": "Introduction to Trigonometry",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Prove that : (1 - cosθ)/(1 + cosθ) = (cosecθ - cotθ)^2",
+    "options": []
+   },
+   "hi": {
+    "text": "सिद्ध कीजिए :\n(1 - cosθ)/(1 + cosθ) = (cosec θ - cotθ)^2",
+    "options": []
+   },
+   "answer": "LHS = (1 - cosθ)/(1 + cosθ) = ((1 - cosθ)^2)/((1 - cosθ)(1 + cosθ)) = ((1 - cosθ)^2)/(sin^2θ) = (1/(sinθ) - (cosθ)/(sinθ))^2 = (cosecθ - cotθ)^2 = RHS"
+  },
+  {
+   "question_number": "29(b)",
+   "part": "C",
+   "chapter": "Introduction to Trigonometry",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "hard",
+   "en": {
+    "text": "Prove that : (1 + 1/(tan^2 A))(1 + 1/(cot^2 A)) = 1/(sin^2 A - sin^4 A)",
+    "options": []
+   },
+   "hi": {
+    "text": "सिद्ध कीजिए :\n(1 + 1/(tan^2 A))(1 + 1/(cot^2 A)) = 1/(sin^2 A - sin^4 A)",
+    "options": []
+   },
+   "answer": "LHS = (1 + (cos^2 A)/(sin^2 A))(1 + (sin^2 A)/(cos^2 A)) = ((sin^2 A + cos^2 A)/(sin^2 A))((cos^2 A + sin^2 A)/(cos^2 A)) = 1/(sin^2 A) × 1/(cos^2 A) = 1/(sin^2 A (1 - sin^2 A)) = 1/(sin^2 A - sin^4 A) = RHS"
+  },
+  {
+   "question_number": "30",
+   "part": "C",
+   "chapter": "Polynomials",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Find the zeroes of the polynomial p(x) = 2x^2 - 7x - 15 and verify the relationship between its coefficients and zeroes.",
+    "options": []
+   },
+   "hi": {
+    "text": "बहुपद p(x) = 2x^2 - 7x - 15 के शून्यक ज्ञात कीजिए और इसके गुणांकों तथा शून्यों के संबंध की सत्यता की जाँच कीजिए ।",
+    "options": []
+   },
+   "answer": "p(x) = 2x^2 - 7x - 15 = 0, (2x + 3)(x - 5) = 0, α = -3/2, β = 5, α + β = -3/2 + 5 = 7/2 = -(-7)/2, αβ = -15/2"
+  },
+  {
+   "question_number": "31",
+   "part": "C",
+   "chapter": "Coordinate Geometry",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Prove that the points A(-1, 0), B(3, 1), C(2, 2) and D(-2, 1) are the vertices of a parallelogram ABCD. Is it also a rectangle ?",
+    "options": []
+   },
+   "hi": {
+    "text": "सिद्ध कीजिए कि बिन्दु A(-1, 0), B(3, 1), C(2, 2) और D(-2, 1) एक समांतर चतुर्भुज ABCD के शीर्ष हैं । क्या यह चतुर्भुज एक आयत भी है ?",
+    "options": []
+   },
+   "answer": "Mid-point of AC = (1/2, 1), Mid-point of BD = (1/2, 1), Since Mid-point of AC = BD therefore ABCD is a parallelogram, AC = √13, BD = 5, AC ≠ BD  therefore ABCD is not a rectangle."
+  },
+  {
+   "question_number": "32(a)",
+   "part": "D",
+   "chapter": "Some Applications of Trigonometry",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "hard",
+   "en": {
+    "text": "From the top of a building 60 m high, the angles of depression of the top and bottom of a tower are observed to be 30° and 60° respectively. Find the height of the tower. Also, find the distance between the building and the tower. (Use √3 = 1.732)",
+    "options": []
+   },
+   "hi": {
+    "text": "60 m ऊँचे भवन के शिखर से देखने पर एक टावर के शिखर और तल के अवनमन कोण क्रमशः 30° तथा 60° हैं । टावर की ऊँचाई ज्ञात कीजिए । टावर और भवन के बीच की दूरी भी ज्ञात कीजिए । (√3 = 1.732 का प्रयोग कीजिए)",
+    "options": []
+   },
+   "answer": "Let AB be the building and CD be the tower, In Δ BAC, tan 60^° = 60/x ⇒ x = 60/(√3) = 20√3, In Δ BED, tan 30^° = (60 - h)/x ⇒ 60 - h = (20√3)/(√3), distance = 20√3 = 34.64 m, height = 40 m"
+  },
+  {
+   "question_number": "32(b)",
+   "part": "D",
+   "chapter": "Some Applications of Trigonometry",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "hard",
+   "en": {
+    "text": "The angle of elevation of the top of a building from a point A on the ground is 30°. On moving a distance of 30 m towards its base to the point B, the angle of elevation changes to 45°. Find the height of the building and the distance of its base from point A. (Use √3 = 1.732)",
+    "options": []
+   },
+   "hi": {
+    "text": "भूमि के एक बिंदु A से, एक भवन के शिखर का उन्नयन कोण 30° है । भवन के आधार की ओर 30 m चलकर बिन्दु B तक पहुँचने पर उन्नयन कोण 45° हो जाता है । भवन की ऊँचाई ज्ञात कीजिए और बिंदु A से भवन के आधार की दूरी भी ज्ञात कीजिए । (√3 = 1.732 का प्रयोग कीजिए)",
+    "options": []
+   },
+   "answer": "Let CD be the building, In Δ DCA, tan 30^° = h/(x + 30), In Δ DCB, tan 45^° = h/x ⇒ h = x, h = 15(√3 + 1) = 40.98 m, Distance = x + 30 = 70.98 m"
+  },
+  {
+   "question_number": "33",
+   "part": "D",
+   "chapter": "Statistics",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "Find the mean and the median of the following data :\n\n| Marks | Number of Students |\n|---|---|\n| 0 - 10 | 3 |\n| 10 - 20 | 5 |\n| 20 - 30 | 16 |\n| 30 - 40 | 12 |\n| 40 - 50 | 13 |\n| 50 - 60 | 20 |\n| 60 - 70 | 6 |\n| 70 - 80 | 5 |",
+    "options": []
+   },
+   "hi": {
+    "text": "निम्नलिखित आँकड़ों का माध्य और माध्यक ज्ञात कीजिए :\n\n| प्राप्तांक | विद्यार्थियों की संख्या |\n|---|---|\n| 0 - 10 | 3 |\n| 10 - 20 | 5 |\n| 20 - 30 | 16 |\n| 30 - 40 | 12 |\n| 40 - 50 | 13 |\n| 50 - 60 | 20 |\n| 60 - 70 | 6 |\n| 70 - 80 | 5 |",
+    "options": []
+   },
+   "answer": "Correct table 2 marks\nMean = 35 + (10 × 56/80) = 42\nMedian class : 40-50\nMedian = 40 + (10/13)(40 - 36) = 43.1 (approx..)"
+  },
+  {
+   "question_number": "34",
+   "part": "D",
+   "chapter": "Triangles",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "hard",
+   "en": {
+    "text": "If a line is drawn parallel to one side of a triangle to intersect the other two sides in distinct points, then prove that the other two sides are divided in the same ratio.",
+    "options": []
+   },
+   "hi": {
+    "text": "यदि किसी त्रिभुज की एक भुजा के समांतर अन्य दो भुजाओं को भिन्न-भिन्न बिन्दुओं पर प्रतिच्छेद करने के लिए एक रेखा खींची जाए, तो सिद्ध कीजिए कि अन्य दो भुजाएँ एक ही अनुपात में विभाजित हो जाती हैं ।",
+    "options": []
+   },
+   "answer": "Given In $\\Delta ABC$, $DE \\parallel BC$\nTo prove : $\\frac{AD}{DB} = \\frac{AE}{EC}$\nConst. : Join $BE$, $CD$. Draw $DM \\perp AC$ and $EN \\perp AB$\nProof : $\\frac{ar(\\Delta ADE)}{ar(\\Delta BDE)} = \\frac{\\frac{1}{2} \\times AD \\times EN}{\\frac{1}{2} \\times DB \\times EN} = \\frac{AD}{DB}$\nSimilarly $\\frac{ar(\\Delta ADE)}{ar(\\Delta CDE)} = \\frac{AE}{EC}$\n$\\Delta BDE$ and $\\Delta CDE$ are on the same base $DE$ and between the same parallel lines $BC$ and $DE$.\n$ar(\\Delta BDE) = ar(\\Delta CDE)$\nFrom (i), (ii) and (iii)\n$\\frac{AD}{DB} = \\frac{AE}{EC}$"
+  },
+  {
+   "question_number": "35(a)",
+   "part": "D",
+   "chapter": "Arithmetic Progressions",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "If the sum of the first 7 terms of an A.P. is -14 and that of 11 terms is -55, then find the sum of its first 'n' terms.",
+    "options": []
+   },
+   "hi": {
+    "text": "(क) यदि किसी A.P. के पहले 7 पदों का योगफल -14 और पहले 11 पदों का योगफल -55 हो, तो इस A.P. के पहले 'n' पदों का योगफल ज्ञात कीजिए ।",
+    "options": []
+   },
+   "answer": "$\\frac{7}{2}(2a + 6d) = -14$\n$\\frac{11}{2}(2a + 10d) = -55$\nSolving (i) and (ii) $d = -\\frac{3}{2}, a = \\frac{5}{2}$\n$S_n = \\frac{n}{2}[5 + (n - 1)(-\\frac{3}{2})] = \\frac{n}{4}[13 - 3n]$"
+  },
+  {
+   "question_number": "35(b)",
+   "part": "D",
+   "chapter": "Arithmetic Progressions",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "In an A.P., the sum of the first 'n' terms is $3n^2 + n$. Find the first term and the common difference of the A.P. Hence, find its $15^{\text{th}}$ term.",
+    "options": []
+   },
+   "hi": {
+    "text": "(ख) किसी A.P. में, प्रथम 'n' पदों का योगफल $3n^2 + n$ है । इस A.P. का प्रथम पद तथा सार्व अंतर ज्ञात कीजिए । अतः, इसका 15वाँ पद ज्ञात कीजिए ।",
+    "options": []
+   },
+   "answer": "Here $S_n = 3n^2 + n$\nSo, $a_1 = S_1 = 3(1)^2 + 1 = 4$\n$S_2 = a_1 + a_2 = 3(2)^2 + 2 = 14$\n$\\Rightarrow a_2 = 10$\nNow $a_2 = a_1 + d = 10 \\Rightarrow d = 6$\n$\\Rightarrow a_{15} = a + 14d$\n$= 4 + 14(6) = 88$"
+  },
+  {
+   "question_number": "36",
+   "part": "E",
+   "chapter": "Areas Related to Circles",
+   "question_type": "case_study",
+   "marks": 4,
+   "difficulty": "hard",
+   "en": {
+    "text": "Flower beds look beautiful growing in gardens. One such circular park of radius 'r' m, has two segments with flowers. One segment which subtends an angle of $90^\nu$ at the centre is full of red roses, while the other segment with central angle $60^\nu$ is full of yellow coloured flowers. [See figure]\nIt is given that the combined area of the two segments (of flowers) is $256 \\frac{2}{3}$ sq m.\nBased on the above, answer the following questions :\n(i) Write an equation representing the total area of the two segments in terms of 'r'.\n(ii) Find the value of 'r'.\n(iii) (a) Find the area of the segment with red roses.\nOR\n(iii) (b) Find the area of the segment with yellow flowers.",
+    "options": []
+   },
+   "hi": {
+    "text": "प्रकरण अध्ययन - 1\nबगीचे में लगे हुए फूलों की क्यारियाँ बहुत सुंदर लगती हैं । ऐसे ही एक वृत्ताकार पार्क में जिसकी त्रिज्या 'r' m है, दो वृत्त-खण्डों में फूल लगे हुए हैं । एक वृत्त-खण्ड जो केंद्र पर $90^\nu$ का कोण अंतरित करता है, में लाल गुलाब के फूल लगे हुए हैं, जबकि दूसरे वृत्त-खण्ड, जो केंद्र पर $60^\nu$ का कोण अंतरित करता है, में पीले रंग के फूल लगे हैं । [चित्र देखिए]\nयह दिया गया है कि फूलों वाले भाग (दोनों वृत्त-खण्डों) का कुल क्षेत्रफल $256 \\frac{2}{3}$ वर्ग मी. है ।\nउपर्युक्त के आधार पर, निम्नलिखित प्रश्नों के उत्तर दीजिए :\n(i) दोनों वृत्त-खण्डों के क्षेत्रफलों के योगफल को दर्शाता हुआ 'r' के पदों में समीकरण लिखिए ।\n(ii) 'r' का मान ज्ञात कीजिए ।\n(iii) (क) लाल गुलाबों वाले वृत्त-खण्ड का क्षेत्रफल ज्ञात कीजिए ।\nअथवा\n(iii) (ख) पीले फूलों वाले वृत्त-खण्ड का क्षेत्रफल ज्ञात कीजिए ।",
+    "options": []
+   },
+   "answer": "(i) Total area of two segments = $\\frac{1}{4}\\pi r^2 - \\frac{1}{2}r^2 + \\frac{1}{6}\\pi r^2 - \\frac{\\sqrt{3}}{4}r^2 = 256 \\frac{2}{3}$\n(ii) $(\\frac{1}{4}\\pi - \\frac{1}{2} + \\frac{1}{6}\\pi - \\frac{\\sqrt{3}}{4})r^2 = \\frac{770}{3} \\Rightarrow r = 26.1$ cm (approx.)\n(iii) (a) Area of segment with red roses = $\\frac{1}{4}\\pi r^2 - \\frac{1}{2}r^2$ sq m = $194.63$ sq m (approx.)\nOR\n(iii) (b) Area of segment with yellow flowers = $\\frac{1}{6}\\pi r^2 - \\frac{\\sqrt{3}}{4}r^2$ sq m = $62.03$ sq m (approx.)"
+  }
+ ],
+ "marking_scheme": "MS_430_2_1_Mathematics_Basic.pdf",
+ "key_disagreements": [
+  [
+   11,
+   "B",
+   "A"
+  ]
+ ],
+ "variant": "Basic",
+ "total_marks": 80,
+ "omitted": [
+  {
+   "number": "12",
+   "marks": 1,
+   "why": "figure"
+  },
+  {
+   "number": "21",
+   "marks": 2,
+   "why": "not in the model's reply"
+  },
+  {
+   "number": "26",
+   "marks": 3,
+   "why": "not in the model's reply"
+  },
+  {
+   "number": "28",
+   "marks": 3,
+   "why": "not in the model's reply"
+  },
+  {
+   "number": "37",
+   "marks": 4,
+   "why": "case study (not read)"
+  },
+  {
+   "number": "38",
+   "marks": 4,
+   "why": "case study (not read)"
+  }
+ ]
+}

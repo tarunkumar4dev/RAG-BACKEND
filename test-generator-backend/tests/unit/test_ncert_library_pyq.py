@@ -425,3 +425,47 @@ def test_extractor_copies_a_sibling_question_only_with_its_options_in_printed_or
     assert not pyq_extract._printed_in(q, shuffled)  # the copied answer letter would be wrong
     assert pyq_extract.number_batches([3, 7, 8, 9, 12, 20, 21], 5) == [[3, 7, 8, 9, 12], [20, 21]]
     assert pyq_extract.prompt(3, 21, {}, only=[3, 7, 21]).count("Return only the questions numbered 3, 7, 21") == 1
+
+
+# ── Class 10 Science layout ──────────────────────────────────────────
+
+def test_science_10_is_configured_with_the_whole_paper_once():
+    import pyq_extract
+    paper = pyq_extract.PAPERS[("science", "10")]
+    numbers = [n for first, last in paper["ranges"] for n in range(first, last + 1)]
+    assert numbers == list(range(1, 40))                                   # 39 questions, none twice, none missing
+    assert paper["parts"] == ["A", "B", "C", "D", "E"]
+    for section in ("A (questions 1-20", "B (21-26", "C (27-33", "D (34-36", "E (37-39"):
+        assert section in paper["rules"]
+
+
+def test_science_10_chapters_are_the_exact_database_names():
+    import pyq_extract
+    chapters = pyq_extract.CHAPTERS[("science", "10")]
+    assert len(chapters) == 13 and all(chapters.values())
+    for name in ("Acids, Bases and Salts", "Heredity", "Light Reflection and Refraction",
+                 "The Human Eye and Colorful World", "How do Organisms Reproduce"):
+        assert name in chapters                                           # spelled as stored (no dash / ? / "the")
+    assert "Carbon and its Compounds" in chapters                         # PYQ-only: no textbook rows in the table
+
+
+def test_science_10_prompt_names_every_chapter_the_marks_and_the_notation():
+    import pyq_extract
+    paper = pyq_extract.PAPERS[("science", "10")]
+    text = pyq_extract.prompt(1, 10, pyq_extract.CHAPTERS[("science", "10")], paper["rules"], "Class 10")
+    assert "Return every question numbered 1 to 10" in text and "Class 10" in text
+    assert text.count("\n- ") >= 13 + 5                                   # the chapter list and the rules
+    assert "Never use LaTeX" in text and "Visually" in text
+    schema = pyq_extract.schema(list(pyq_extract.CHAPTERS[("science", "10")]), paper["parts"])
+    item = schema["properties"]["questions"]["items"]["properties"]
+    assert item["part"]["enum"] == ["A", "B", "C", "D", "E"] and len(item["chapter"]["enum"]) == 13
+
+
+def test_loader_accepts_a_science_10_paper_and_rejects_a_foreign_chapter():
+    paper = {**_paper("31/5/1", [_q("1", "Which gas is released when zinc reacts with dilute HCl?",
+                                    chapter="Acids, Bases and Salts")]),
+             "subject": "Science", "class_grade": "10", "year": 2024}
+    rows, errors = pyq_load.build_rows([paper])
+    assert errors == [] and {r["subject"] for r in rows} == {"Science"} and len(rows) == 2     # English + Hindi
+    paper["questions"][0]["chapter"] = "Accounting Ratios"
+    assert pyq_load.build_rows([paper])[1]                                                      # not a Science chapter

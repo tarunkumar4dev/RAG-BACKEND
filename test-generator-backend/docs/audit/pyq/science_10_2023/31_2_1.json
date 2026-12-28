@@ -1,0 +1,896 @@
+{
+ "exam": "CBSE",
+ "year": 2023,
+ "subject": "Science",
+ "class_grade": "10",
+ "paper": "31/2/1",
+ "source_pdf": "31_2_1_Science.pdf",
+ "questions": [
+  {
+   "question_number": "1",
+   "part": "A",
+   "chapter": "Chemical Reactions and Equations",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Which of the following is an example of endothermic process ?",
+    "options": [
+     "Formation of slaked lime",
+     "Decomposition of vegetable matter into compost",
+     "Dissolution of ammonium chloride in water",
+     "Digestion of food in our body"
+    ]
+   },
+   "hi": {
+    "text": "निम्नलिखित में से कौन-सा एक ऊष्माशोषी प्रक्रिया का उदाहरण है ?",
+    "options": [
+     "बुझे चूने का निर्माण",
+     "वनस्पति पदार्थ का कम्पोस्ट में अपघटन",
+     "अमोनियम क्लोराइड का जल में घुलना",
+     "हमारे शरीर में भोजन का पाचन"
+    ]
+   },
+   "answer": "C: Dissolution of ammonium chloride in water"
+  },
+  {
+   "question_number": "2",
+   "part": "A",
+   "chapter": "Acids, Bases and Salts",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "In the given experimental set-up, if the experiment is carried out separately with each of the following solutions the cases in which the bulb will glow is/are : (i) Dilute hydrochloric acid (ii) Dilute sulphuric acid (iii) Glucose solution (iv) Alcohol",
+    "options": [
+     "(i) only",
+     "(ii) only",
+     "(i) and (ii)",
+     "(ii), (iii) and (iv)"
+    ]
+   },
+   "hi": {
+    "text": "दी गयी प्रायोगिक व्यवस्था में, यदि प्रयोग को नीचे दिए गए प्रत्येक विलयन के साथ पृथक्-पृथक् रूप में किया जाए, तो जिस/जिन प्रकरण/प्रकरणों में बल्ब चमकेगा वह है/हैं : (i) तनु हाइड्रोक्लोरिक अम्ल (ii) तनु सल्फ्यूरिक अम्ल (iii) ग्लूकोज़ विलयन (iv) ऐल्कोहॉल",
+    "options": [
+     "केवल (i)",
+     "केवल (ii)",
+     "(i) और (ii)",
+     "(ii), (iii) और (iv)"
+    ]
+   },
+   "answer": "C: (i) and (ii)"
+  },
+  {
+   "question_number": "3",
+   "part": "A",
+   "chapter": "Chemical Reactions and Equations",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "In order to balance the following chemical equation, the values of the coefficients x and y respectively are : x Pb(NO3)2 --Heat--> 2 PbO + y NO2 + O2",
+    "options": [
+     "2, 4",
+     "2, 2",
+     "2, 3",
+     "4, 2"
+    ]
+   },
+   "hi": {
+    "text": "निम्नलिखित रासायनिक समीकरण को संतुलित करने के लिए गुणांकों x और y के मान क्रमश: होने चाहिए : x Pb(NO3)2 --ऊष्मा--> 2 PbO + y NO2 + O2",
+    "options": [
+     "2, 4",
+     "2, 2",
+     "2, 3",
+     "4, 2"
+    ]
+   },
+   "answer": "A: 2, 4"
+  },
+  {
+   "question_number": "4",
+   "part": "A",
+   "chapter": "Chemical Reactions and Equations",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "When zinc reacts with sodium hydroxide, the product formed is :",
+    "options": [
+     "Sodium oxide",
+     "Sodium zincate",
+     "Zinc hydroxide",
+     "Zinc oxide"
+    ]
+   },
+   "hi": {
+    "text": "जब ज़िंक सोडियम हाइड्रॉक्साइड से अभिक्रिया करता है, तो बनने वाला उत्पाद है :",
+    "options": [
+     "सोडियम ऑक्साइड",
+     "सोडियम ज़िंकेट",
+     "ज़िंक हाइड्रॉक्साइड",
+     "ज़िंक ऑक्साइड"
+    ]
+   },
+   "answer": "B: Sodium zincate"
+  },
+  {
+   "question_number": "5",
+   "part": "A",
+   "chapter": "Metals and Non-metals",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Among the following, the metal with lowest density is :",
+    "options": [
+     "Lithium",
+     "Lead",
+     "Magnesium",
+     "Aluminium"
+    ]
+   },
+   "hi": {
+    "text": "निम्नलिखित में से निम्नतम घनत्व का धातु है :",
+    "options": [
+     "लिथियम",
+     "लैड",
+     "मैग्नीशियम",
+     "ऐलुमिनियम"
+    ]
+   },
+   "answer": "A: Lithium"
+  },
+  {
+   "question_number": "6",
+   "part": "A",
+   "chapter": "Metals and Non-metals",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "The number of electrons in the outermost shell of the atom of a non-metal can be :",
+    "options": [
+     "1, 2 or 3",
+     "3, 4 or 5",
+     "5, 6 or 7",
+     "5, 6 or 8"
+    ]
+   },
+   "hi": {
+    "text": "किसी अधातु के परमाणु के बाह्यतम कोष में हो सकने वाले इलेक्ट्रॉनों की संख्या है :",
+    "options": [
+     "1, 2 या 3",
+     "3, 4 या 5",
+     "5, 6 या 7",
+     "5, 6 या 8"
+    ]
+   },
+   "answer": "C: 5, 6 or 7"
+  },
+  {
+   "question_number": "7",
+   "part": "A",
+   "chapter": "Carbon and its Compounds",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "The total number of electrons shared in the formation of an ethyne molecule is :",
+    "options": [
+     "6",
+     "3",
+     "10",
+     "4"
+    ]
+   },
+   "hi": {
+    "text": "एथाइन अणु के बनने में साझा करने वाले इलेक्ट्रॉनों की कुल संख्या है :",
+    "options": [
+     "6",
+     "3",
+     "10",
+     "4"
+    ]
+   },
+   "answer": "C: 10"
+  },
+  {
+   "question_number": "8",
+   "part": "A",
+   "chapter": "Life Processes",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Sphincter muscles are present at the exit of :",
+    "options": [
+     "Stomach and small intestine",
+     "Stomach and anus",
+     "Small intestine and large intestine",
+     "Oesophagus and stomach"
+    ]
+   },
+   "hi": {
+    "text": "अवरोधिनी पेशियाँ निम्नलिखित में से किसके निकासी पर उपस्थित होती हैं ?",
+    "options": [
+     "आमाशय और क्षुद्रांत्र",
+     "आमाशय और गुदा द्वार",
+     "क्षुद्रांत्र और वृहद्नांत्र",
+     "ग्रसिका और आमाशय"
+    ]
+   },
+   "answer": "B: Stomach and anus"
+  },
+  {
+   "question_number": "10",
+   "part": "A",
+   "chapter": "Life Processes",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "During vigorous exercise, the occurrence of cramps in the outer muscles of an athlete is due to the conversion of pyruvate to :",
+    "options": [
+     "Glucose",
+     "Ethanol",
+     "Lactic acid",
+     "Lactose"
+    ]
+   },
+   "hi": {
+    "text": "प्रबल व्यायाम करते समय, व्यायामियों की बाहरी पेशियों में क्रैम्प आने का कारण है पायरुवेट का निम्नलिखित में परिवर्तित होना :",
+    "options": [
+     "ग्लूकोज़",
+     "एथनॉल",
+     "लैक्तिक अम्ल",
+     "लैक्टोस"
+    ]
+   },
+   "answer": "C: Lactic acid"
+  },
+  {
+   "question_number": "11",
+   "part": "A",
+   "chapter": "How do Organisms Reproduce",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Plants which bear unisexual flowers are :",
+    "options": [
+     "Mustard and Papaya",
+     "Hibiscus and Watermelon",
+     "Mustard and Hibiscus",
+     "Watermelon and Papaya"
+    ]
+   },
+   "hi": {
+    "text": "एकलिंगी पुष्प धारण करने वाले पौधे कौन-से हैं ?",
+    "options": [
+     "सरसों और पपीता",
+     "गुड़हल और तरबूज",
+     "सरसों और गुड़हल",
+     "तरबूज और पपीता"
+    ]
+   },
+   "answer": "D: Watermelon and Papaya"
+  },
+  {
+   "question_number": "12",
+   "part": "A",
+   "chapter": "Heredity",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "When an 'X' bearing sperm fertilises the egg, the resulting zygote has the following combination of chromosomes :",
+    "options": [
+     "44 + XX",
+     "44 + XY",
+     "22 + XX",
+     "22 + XY"
+    ]
+   },
+   "hi": {
+    "text": "जब 'X' गुणसूत्र को वहन करने वाला कोई शुक्राणु किसी अण्ड को निषेचित करता है, तो परिणामी युग्मनज में गुणसूत्रों का निम्नलिखित में से कौन-सा संयोजन होता है ?",
+    "options": [
+     "44 + XX",
+     "44 + XY",
+     "22 + XX",
+     "22 + XY"
+    ]
+   },
+   "answer": "A: 44 + XX"
+  },
+  {
+   "question_number": "13",
+   "part": "A",
+   "chapter": "Light Reflection and Refraction",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "An object is placed in front of a convex mirror at infinity. According to the New Cartesian Sign Convention, the sign of the focal length and the sign of the image distance in this case are respectively :",
+    "options": [
+     "+, -",
+     "-, +",
+     "-, -",
+     "+, +"
+    ]
+   },
+   "hi": {
+    "text": "कोई बिम्ब किसी उत्तल दर्पण के सामने अनन्त दूरी पर स्थित है । नयी कार्तीय चिह्न परिपाटी के अनुसार, फोकस दूरी और प्रतिबिम्ब दूरी के इस प्रकरण में चिह्न क्रमश: होंगे :",
+    "options": [
+     "+, -",
+     "-, +",
+     "-, -",
+     "+, +"
+    ]
+   },
+   "answer": "D: +, +"
+  },
+  {
+   "question_number": "15",
+   "part": "A",
+   "chapter": "Electricity",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "In a resistive circuit if the current is increased to two times, the percentage change in the amount of heat dissipated in the circuit would be :",
+    "options": [
+     "400%",
+     "300%",
+     "200%",
+     "100%"
+    ]
+   },
+   "hi": {
+    "text": "यदि किसी प्रतिरोधी परिपथ में प्रवाहित धारा को दो गुना कर दिया जाए, तो परिपथ में होने वाले ऊष्मा-क्षय की मात्रा में कितने प्रतिशत परिवर्तन होगा ?",
+    "options": [
+     "400%",
+     "300%",
+     "200%",
+     "100%"
+    ]
+   },
+   "answer": "B: 300%"
+  },
+  {
+   "question_number": "17",
+   "part": "A",
+   "chapter": "Metals and Non-metals",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Assertion (A) : Sodium oxide is an amphoteric oxide.\nReason (R) : Metal oxides which react with both acids as well as bases are known as amphoteric oxides.",
+    "options": [
+     "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
+     "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A).",
+     "Assertion (A) is true, but Reason (R) is false.",
+     "Assertion (A) is false, but Reason (R) is true."
+    ]
+   },
+   "hi": {
+    "text": "अभिकथन (A) : सोडियम ऑक्साइड एक उभयधर्मी ऑक्साइड है ।\nकारण (R) : धातु के वह ऑक्साइड जो अम्लों और क्षारकों दोनों के साथ अभिक्रिया करते हैं, उन्हें उभयधर्मी ऑक्साइड कहते हैं ।",
+    "options": [
+     "अभिकथन (A) और कारण (R) दोनों सही हैं और कारण (R), अभिकथन (A) की सही व्याख्या करता है ।",
+     "अभिकथन (A) और कारण (R) दोनों सही हैं, परन्तु कारण (R), अभिकथन (A) की सही व्याख्या नहीं करता है ।",
+     "अभिकथन (A) सही है, परन्तु कारण (R) गलत है ।",
+     "अभिकथन (A) गलत है, परन्तु कारण (R) सही है ।"
+    ]
+   },
+   "answer": "D: Assertion (A) is false, but Reason (R) is true."
+  },
+  {
+   "question_number": "18",
+   "part": "A",
+   "chapter": "Heredity",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Assertion (A) : When a bacterium divides into two, and the resultant two bacteria divide again, the four bacteria produced would be almost similar.\nReason (R) : DNA copying involves small inaccuracies in the reproduction process.",
+    "options": [
+     "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
+     "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A).",
+     "Assertion (A) is true, but Reason (R) is false.",
+     "Assertion (A) is false, but Reason (R) is true."
+    ]
+   },
+   "hi": {
+    "text": "अभिकथन (A) : जब कोई जीवाणु दो जीवाणुओं में विभाजित होता है और ये दोनों जीवाणु पुनः विभाजित होकर चार जीवाणु उत्पन्न करते हैं, तो वे लगभग समान होते हैं ।\nकारण (R) : जनन प्रक्रिया में DNA प्रतिकृति बनते समय अल्प त्रुटियाँ उत्पन्न होती हैं ।",
+    "options": [
+     "अभिकथन (A) और कारण (R) दोनों सही हैं और कारण (R), अभिकथन (A) की सही व्याख्या करता है ।",
+     "अभिकथन (A) और कारण (R) दोनों सही हैं, परन्तु कारण (R), अभिकथन (A) की सही व्याख्या नहीं करता है ।",
+     "अभिकथन (A) सही है, परन्तु कारण (R) गलत है ।",
+     "अभिकथन (A) गलत है, परन्तु कारण (R) सही है ।"
+    ]
+   },
+   "answer": "A: Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A)."
+  },
+  {
+   "question_number": "19",
+   "part": "A",
+   "chapter": "The Human Eye and Colorful World",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Assertion (A) : A person suffering from myopia cannot see the distant objects clearly.\nReason (R) : A converging lens is used for the correction of myopic eye as it can form real as well as virtual images of the objects placed in front of it.",
+    "options": [
+     "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
+     "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A).",
+     "Assertion (A) is true, but Reason (R) is false.",
+     "Assertion (A) is false, but Reason (R) is true."
+    ]
+   },
+   "hi": {
+    "text": "अभिकथन (A) : निकट दृष्टि दोष से पीड़ित व्यक्ति दूरस्थ बिम्बों को स्पष्ट नहीं देख सकता है ।\nकारण (R) : निकट दृष्टि दोष युक्त नेत्र के संशोधन के लिए किसी अभिसारी लेंस का उपयोग किया जाता है क्योंकि यह लेंस अपने सामने स्थित बिम्बों के वास्तविक के साथ-साथ आभासी, दोनों प्रकार के प्रतिबिम्ब बना सकता है ।",
+    "options": [
+     "अभिकथन (A) और कारण (R) दोनों सही हैं और कारण (R), अभिकथन (A) की सही व्याख्या करता है ।",
+     "अभिकथन (A) और कारण (R) दोनों सही हैं, परन्तु कारण (R), अभिकथन (A) की सही व्याख्या नहीं करता है ।",
+     "अभिकथन (A) सही है, परन्तु कारण (R) गलत है ।",
+     "अभिकथन (A) गलत है, परन्तु कारण (R) सही है ।"
+    ]
+   },
+   "answer": "C: Assertion (A) is true, but Reason (R) is false."
+  },
+  {
+   "question_number": "20",
+   "part": "A",
+   "chapter": "Magnetic Effects of Electric Current",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Assertion (A) : Magnetic field lines do not intersect each other.\nReason (R) : Magnetic field lines are imaginary lines, the tangent to which at any point gives the direction of the field at that point.",
+    "options": [
+     "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
+     "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A).",
+     "Assertion (A) is true, but Reason (R) is false.",
+     "Assertion (A) is false, but Reason (R) is true."
+    ]
+   },
+   "hi": {
+    "text": "अभिकथन (A) : चुम्बकीय क्षेत्र रेखाएँ एक-दूसरे का प्रतिच्छेदन नहीं करती हैं ।\nकारण (R) : चुम्बकीय क्षेत्र रेखाएँ काल्पनिक रेखाएँ होती हैं जिनके किसी बिन्दु पर खींचा गया स्पर्शी उस बिन्दु पर परिणामी चुम्बकीय क्षेत्र की दिशा देता है ।",
+    "options": [
+     "अभिकथन (A) और कारण (R) दोनों सही हैं और कारण (R), अभिकथन (A) की सही व्याख्या करता है ।",
+     "अभिकथन (A) और कारण (R) दोनों सही हैं, परन्तु कारण (R), अभिकथन (A) की सही व्याख्या नहीं करता है ।",
+     "अभिकथन (A) सही है, परन्तु कारण (R) गलत है ।",
+     "अभिकथन (A) गलत है, परन्तु कारण (R) सही है ।"
+    ]
+   },
+   "answer": "B: Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A)."
+  },
+  {
+   "question_number": "21(a)",
+   "part": "B",
+   "chapter": "Chemical Reactions and Equations",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "What is observed when aqueous solutions of potassium iodide and lead nitrate are mixed together ? Name the type of reaction and write the chemical equation for the reaction that occurs.",
+    "options": []
+   },
+   "hi": {
+    "text": "जब पोटैशियम आयोडाइड और लैड नाइट्रेट के जलीय विलयनों को मिलाया जाता है तो क्या प्रेक्षण किया जाता है ? होने वाली अभिक्रिया के प्रकार का नाम तथा अभिक्रिया का रासायनिक समीकरण लिखिए ।",
+    "options": []
+   },
+   "answer": "• Yellow precipitate of lead iodide is formed.\n• Double displacement reaction / Precipitation reaction\nPb(NO3)2 + 2KI -> PbI2 + 2KNO3"
+  },
+  {
+   "question_number": "21(b)",
+   "part": "B",
+   "chapter": "Chemical Reactions and Equations",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "When copper powder is heated in a watch glass, a black substance is formed.\n(i) Why is this black substance formed ? Name it.\n(ii) How can this black substance be reversed to its original form ?",
+    "options": []
+   },
+   "hi": {
+    "text": "जब कॉपर के चूर्ण को किसी वाच गिलास में गर्म किया जाता है, तो कोई काला पदार्थ बनता है ।\n(i) यह काला पदार्थ क्यों बनता है ? इस पदार्थ का नाम लिखिए ।\n(ii) इस काले पदार्थ को अपने मूल रूप में किस प्रकार लाया जा सकता है ?",
+    "options": []
+   },
+   "answer": "(i) • Oxygen is added to copper / Copper is oxidised\n• Copper oxide / CuO\n(ii) By passing hydrogen gas over it\nAlternative answer:\n(i) 2Cu + O2 --Heat--> 2CuO\n(ii) CuO + H2 ----> Cu + H2O"
+  },
+  {
+   "question_number": "22",
+   "part": "B",
+   "chapter": "Life Processes",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "(a) Why is it important to prevent oxygenated and deoxygenated blood from mixing in birds and mammals ?\n(b) Which animals can tolerate some mixing of the oxygenated and deoxygenated blood streams ? On what factor does the body temperature of these animals depend ?",
+    "options": []
+   },
+   "hi": {
+    "text": "(क) पक्षियों और स्तनपायी जीवों में ऑक्सीजनित और विऑक्सीजनित रुधिर को मिलने से रोका जाना क्यों महत्त्वपूर्ण है ?\n(ख) उन जन्तुओं का उल्लेख कीजिए जो कुछ सीमा तक ऑक्सीजनित और विऑक्सीजनित रुधिर की धाराओं के मिलने को सहन कर सकते हैं । इन जन्तुओं के शरीर का ताप किस कारक पर निर्भर करता है ?",
+    "options": []
+   },
+   "answer": "(a) Birds and mammals have high energy needs to maintain their body temperature. The separation of oxygenated and deoxygenated blood allows a highly efficient supply of oxygen to maintain their body temperature.\n(b) • Amphibians / reptiles\n• Temperature of the environment."
+  },
+  {
+   "question_number": "23",
+   "part": "B",
+   "chapter": "Heredity",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "easy",
+   "en": {
+    "text": "Mendel crossed a pure tall pea plant (TT) with a pure short pea plant (tt) and obtained all tall plants in F1 generation.\n(a) What is the gene combination present in the plants of F1 generation ?\n(b) Give reason why only tall plants are observed in F1 progeny.\n(c) What will be the ratio of the plants obtained in the F2 generation when F1 plants are self-pollinated ?",
+    "options": []
+   },
+   "hi": {
+    "text": "मेंडल ने शुद्ध लम्बे मटर के पौधों (TT) और शुद्ध बौने मटर के पौधों (tt) के बीच संकरण कराया और F1 संतति में सभी लम्बे पौधे प्राप्त किए ।\n(क) F1 पीढ़ी के पौधों में उपस्थित जीन संयोजनों को लिखिए ।\n(ख) F1 संतति में सभी लम्बे पौधे दिखाई देने का कारण लिखिए ।\n(ग) यदि F1 पीढ़ी के पौधों का स्वपरागण कराया जाए, तो F2 पीढ़ी में प्राप्त पौधों में क्या अनुपात होगा ?",
+    "options": []
+   },
+   "answer": "(a) Tt\n(b) Because only Dominant trait (Tall) is expressed in F1 generation / Tallness is dominant over recessive short trait.\n(c) F2 generation – Tall : short = 3 : 1"
+  },
+  {
+   "question_number": "24(a)",
+   "part": "B",
+   "chapter": "The Human Eye and Colorful World",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "easy",
+   "en": {
+    "text": "When and where does a rainbow appear in the sky ? Draw a labelled ray diagram to show its formation.",
+    "options": []
+   },
+   "hi": {
+    "text": "आकाश में कब और कहाँ इन्द्रधनुष दृष्टिगोचर होता है ? इसके बनने को दर्शाने के लिए एक नामांकित किरण आरेख खींचिए ।",
+    "options": []
+   },
+   "answer": "• It is formed after a rain shower.\n• It is always formed in a direction opposite to that of the Sun."
+  },
+  {
+   "question_number": "24(b)",
+   "part": "B",
+   "chapter": "The Human Eye and Colorful World",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "easy",
+   "en": {
+    "text": "What is scattering of light ? Why does the clear sky appear blue ?",
+    "options": []
+   },
+   "hi": {
+    "text": "प्रकाश का प्रकीर्णन किसे कहते हैं ? स्वच्छ आकाश नीला क्यों प्रतीत होता है ?",
+    "options": []
+   },
+   "answer": "(i) The phenomenon of the change in direction of propagation of light caused by large sized molecules/ caused by colloidal particles.\n(ii) When sunlight passes through the atmosphere, fine particles in the air scatter blue light (shorter wavelengths) more than the red colour (longer wavelengths)."
+  },
+  {
+   "question_number": "26",
+   "part": "B",
+   "chapter": "Our Environment",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "easy",
+   "en": {
+    "text": "We do not clean ponds or lakes but an aquarium needs to be cleaned regularly. Why ?",
+    "options": []
+   },
+   "hi": {
+    "text": "हम तालाबों अथवा झीलों की सफाई नहीं करते हैं, परन्तु किसी जलजीवशाला को नियमित सफाई की आवश्यकता होती है । क्यों ?",
+    "options": []
+   },
+   "answer": "• An aquarium is a man-made ecosystem in which natural cleansing agents like decomposers are not present, so needs periodic cleaning;\n• Ponds and lakes are natural ecosystems which have natural cleansing agents (Decomposers)."
+  },
+  {
+   "question_number": "27",
+   "part": "C",
+   "chapter": "Chemical Reactions and Equations",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "easy",
+   "en": {
+    "text": "Silver chloride kept in a china dish turns grey in sunlight.\n(a) Write the colour of silver chloride when it was kept in the china dish.\n(b) Name the type of chemical reaction taking place and write the chemical equation for the reaction.\n(c) State one use of the reaction. Name one more chemical which can be used for the same purpose.",
+    "options": []
+   },
+   "hi": {
+    "text": "चायना डिश में रखा सिल्वर क्लोराइड सूर्य के प्रकाश में धूसर हो जाता है ।\n(क) चायना डिश में रखे जाते समय सिल्वर क्लोराइड का रंग लिखिए ।\n(ख) होने वाली रासायनिक अभिक्रिया के प्रकार का नाम तथा इस अभिक्रिया का रासायनिक समीकरण लिखिए ।\n(ग) इस अभिक्रिया का एक उपयोग लिखिए । इसी उद्देश्य के लिए उपयोग किए जाने वाले किसी अन्य रसायन का नाम लिखिए ।",
+    "options": []
+   },
+   "answer": "White\nDecomposition reaction / Photolytic decomposition, 2AgCl -> 2Ag + Cl2\nused in black and white photography, AgBr / Silver Bromide"
+  },
+  {
+   "question_number": "28",
+   "part": "C",
+   "chapter": "Metals and Non-metals",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "With the help of suitable chemical equations, list the two main differences between roasting and calcination. How is metal reduced from the product obtained after roasting/calcination of the ore ? Write the chemical equation for the reaction involved.",
+    "options": []
+   },
+   "hi": {
+    "text": "उपयुक्त रासायनिक समीकरणों की सहायता से भर्जन और निस्तापन के बीच दो मुख्य अन्तरों की सूची बनाइए । अयस्क के भर्जन/निस्तापन के पश्चात् प्राप्त उत्पाद से धातु का अपचयन किस प्रकार किया जाता है ? होने वाली अभिक्रिया का रासायनिक समीकरण लिखिए ।",
+    "options": []
+   },
+   "answer": "Roasting is carried out for sulphide ores while calcination is carried out for carbonate ores.\nOre is heated in excess of air in roasting while ore is heated in absence or limited supply of air in calcination.\nReduction with the help of carbon, ZnO + C -> Zn + CO"
+  },
+  {
+   "question_number": "29(a)",
+   "part": "C",
+   "chapter": "Life Processes",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "(i) What is the first step in the breakdown of glucose during aerobic and anaerobic respiration ? Where does it take place ?\n(ii) ATP is called the energy currency of the cell. Why ?\n(iii) What is meant by \"residual volume of air\" in a breathing cycle ?",
+    "options": []
+   },
+   "hi": {
+    "text": "(क) (i) वायवीय श्वसन और अवायवीय श्वसन के समय ग्लूकोज़ के विखण्डन का पहला चरण क्या है ? यह कहाँ होता है ?\n(ii) ATP को कोशिका की ऊर्जा मुद्रा कहा जाता है । क्यों ?\n(iii) श्वास चक्र के समय \"वायु का अवशेष्र्ष आयतन\" किसे कहते हैं ?",
+    "options": []
+   },
+   "answer": "Glucose breaks down into Pyruvic acid / Pyruvate in the cytoplasm\nIt is used as fuel for all activities in a cell / ATP is broken down giving rise to a fixed amount of energy which drive endothermic reactions in the cell\nWhen air is taken in and let out, the lungs always contain a residual volume of air so that there is sufficient time for the oxygen to be absorbed and for the carbon dioxide to be released"
+  },
+  {
+   "question_number": "29(b)",
+   "part": "C",
+   "chapter": "Life Processes",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "hard",
+   "en": {
+    "text": "Write in sequence the steps for experimental verification of the fact that \"sunlight is essential for photosynthesis\".",
+    "options": []
+   },
+   "hi": {
+    "text": "ख \"प्रकाश-संश्लेषण के लिए सूर्य का प्रकाश आवश्यक है\" इस तथ्य के प्रायोगिक सत्यापन के चरणों को क्रमवार लिखिए ।",
+    "options": []
+   },
+   "answer": "A potted plant is taken and kept in dark for 24 hrs to destarch it\nCover a part of a leaf of the plant with black paper to prevent that area from getting sunlight\nKeep the plant in sunlight for 24 hours\nPluck the leaf, remove the black paper, boil it in alcohol and dip the leaf in iodine solution for starch test\nThe covered part showed no change in colour indicating that starch has not been produced due to the absence of sunlight\nThe rest of the leaf turned blue black proving that starch is produced during photosynthesis and sunlight is essential for that"
+  },
+  {
+   "question_number": "30",
+   "part": "C",
+   "chapter": "Control and Coordination",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Name the hormone released and the gland which secretes it in human beings during scary situations. How does the body respond to enable it to deal with the situation ?",
+    "options": []
+   },
+   "hi": {
+    "text": "डरावनी परिस्थितियों में मानवों में मुक्त होने वाले हॉर्मोन का नाम और उस हॉर्मोन को स्रावित करने वाली ग्रंथि का नाम लिखिए । परिस्थिति का सामना कर सकने के लिए शरीर किस प्रकार अनुक्रिया करता है ?",
+    "options": []
+   },
+   "answer": "Adrenaline hormone, Adrenal gland\nHeart beats faster resulting in supply of more oxygen to muscles\nBreathing rate increases"
+  },
+  {
+   "question_number": "31(a)",
+   "part": "C",
+   "chapter": "Light Reflection and Refraction",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "A student has focussed the image of an object of height 3 cm on a white screen using a concave mirror of focal length 12 cm. If the distance of the object from the mirror is 18 cm, find the values of the following :\n(i) Distance of the image from the mirror\n(ii) Height of the image",
+    "options": []
+   },
+   "hi": {
+    "text": "किसी छात्र ने 12 cm फोकस दूरी के किसी अवतल दर्पण का उपयोग करके 3 cm ऊँचाई के किसी बिम्ब के प्रतिबिम्ब को श्वेत पर्दे पर फोकसित किया है । यदि बिम्ब की दर्पण से दूरी 18 cm है, तो निम्नलिखित के मान ज्ञात कीजिए :\n(i) दर्पण से प्रतिबिम्ब की दूरी\n(ii) प्रतिबिम्ब की ऊँचाई",
+    "options": []
+   },
+   "answer": "Here h = 3 cm; f = – 12 cm, u = - 18 cm\nv = – 36 cm\nh′ = – 6 cm\nImage is 6 cm in size."
+  },
+  {
+   "question_number": "31(b)",
+   "part": "C",
+   "chapter": "Light Reflection and Refraction",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Define power of a lens. The focal length of a lens is - 10 cm. Write the nature of the lens and find its power. If an object is placed at a distance of 20 cm from the optical centre of this lens, according to the New Cartesian Sign Convention, what will be the sign of magnification in this case ?",
+    "options": []
+   },
+   "hi": {
+    "text": "लेंस की क्षमता की परिभाषा लिखिए । किसी लेंस की फोकस दूरी – 10 cm है । इस लेंस की प्रकृति लिखिए और इसकी क्षमता ज्ञात कीजिए । यदि किसी बिम्ब को इस लेंस के प्रकाशिक केन्द्र से 20 cm की दूरी पर रखा जाए, तो नयी कार्तीय चिह्न परिपाटी के अनुसार इस प्रकरण में आवर्धन का चिह्न क्या होगा ?",
+    "options": []
+   },
+   "answer": "Power of lens : Ability of a lens to converge or diverge light rays falling on it / Degree of convergence or divergence of light achieved by a lens / Reciprocal of focal length of lens in metre.\nIt is diverging/concave lens\nP = – 10 D\nSign of magnification = + or positive"
+  },
+  {
+   "question_number": "32",
+   "part": "C",
+   "chapter": "Magnetic Effects of Electric Current",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "easy",
+   "en": {
+    "text": "Explain the meaning of overloading of an electrical circuit. List two possible causes due to which overloading may occur in household circuits. Write one preventive measure that should be taken to avoid overloading of domestic circuits.",
+    "options": []
+   },
+   "hi": {
+    "text": "किसी विधुतीय परिपथ के अतिभार से क्या तात्पर्य है, व्याख्या कीजिए । घरेलू विधुत परिपथों में होने वाले अतिभार के दो संभावित कारणों की सूची बनाइए । घरेलू परिपथों को अतिभार से बचाने के लिए किया जाने वाला एक निरोधक उपाय लिखिए ।",
+    "options": []
+   },
+   "answer": "Overloading : Overloading of an electrical circuit happens when an excessive amount of electric current flows through the wires.\nTwo causes :\n(i) Contact between live and neutral wire/ short circuiting\n(ii) Connecting too many appliances to a single socket.\nPreventive measure :\nTo use wires of proper insulation/proper rating"
+  },
+  {
+   "question_number": "33",
+   "part": "C",
+   "chapter": "Our Environment",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Explain how harmful chemicals enter our bodies through the food chain. Why is the concentration of these harmful chemicals found to be maximum in human beings ?",
+    "options": []
+   },
+   "hi": {
+    "text": "व्याख्या कीजिए कि किस प्रकार आहार श्रृंखला द्वारा हानिकारक रसायन हमारे शरीर में प्रवेश करते हैं । मानव शरीर में इन हानिकारक रसायनॊं की सांद्रता अधिकतम क्यों होती है ?",
+    "options": []
+   },
+   "answer": "Some harmful substances like pesticides are used to protect crops. When these chemicals are washed down in the soil or water bodies, they are absorbed by plants along with water and minerals and by animals from water. When we consume these food items, the pesticides enter our body.\nAs human beings occupy the top level in any food chain, maximum concentration of these chemicals get accumulated in them."
+  },
+  {
+   "question_number": "34(a)",
+   "part": "D",
+   "chapter": "Carbon and its Compounds",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "An acid 'X' and an alcohol 'Y' react with each other in the presence of an acid catalyst to form a sweet smelling substance 'Z'. Identify 'X', 'Y' and 'Z'. Write the chemical equation for the reaction involved and name it. The substance 'Z' on treatment with sodium hydroxide produces back the alcohol 'Y' and sodium ethanoate. Write the chemical equation for the reaction involved and name it, giving justification for the name.",
+    "options": []
+   },
+   "hi": {
+    "text": "कोई अम्ल 'X' किसी ऐल्कोहॉल 'Y' के साथ किसी उत्प्रेरक अम्ल की उपस्थिति में परस्पर अभिक्रिया करके कोई मृदु गंध का पदार्थ 'Z' बनाता है । 'X', 'Y' और 'Z' को पहचानिए । होने वाली अभिक्रिया का रासायनिक समीकरण और अभिक्रिया का नाम लिखिए । पदार्थ 'Z' सोडियम हाइड्रॉक्साइड से अभिक्रिया करके पुनः ऐल्कोहॉल 'Y' और सोडियम एथेनोएट बनाता है । होने वाली अभिक्रिया का रासायनिक समीकरण और उसका नाम लिखिए और पुष्टि कीजिए कि इसे यह नाम क्यों दिया गया है ।",
+    "options": []
+   },
+   "answer": "'X' – CH3COOH / Ethanoic Acid / Acetic Acid\n'Y' – C2H5OH / Ethanol\n'Z' – CH3COOC2H5 / Ethyl Ethanoate\nCH3COOH + C2H5OH --(Acid catalyst)--> CH3COOC2H5 + H2O\nEsterification Reaction\nCH3COOC2H5 --(NaOH)--> C2H5OH + CH3COONa\nSaponification Reaction\nIt is used in the preparation of soap."
+  },
+  {
+   "question_number": "34(b)",
+   "part": "D",
+   "chapter": "Carbon and its Compounds",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "(i) Name the simplest saturated hydrocarbon. Draw its electron dot structure. Which type of bonds exist in this compound ?\n(ii) Name any two mixtures of the carbon compound used as a fuel in daily life, of which the above mentioned compound is an important component.\n(iii) In which homologous series of carbon compounds can this compound be placed ? Write the general formula of the series.\n(iv) Which type of flame is produced on burning it ?",
+    "options": []
+   },
+   "hi": {
+    "text": "(i) सबसे सरलतम संतृप्त हाइड्रोकार्बन का नाम लिखिए । इसकी इलेक्ट्रॉन-बिन्दु संरचना खींचिए । इस यौगिक में उपस्थित आबन्धों का प्रकार क्या है ?\n(ii) दैनिक जीवन में ईंधन के रूप में उपयोग होने वाले कार्बन के यौगिकों के ऐसे किन्हीं दो मिश्रणों का नाम लिखिए जिनका एक महत्त्वपूर्ण अवयव (घटक) उपर्युक्त यौगिक है ।\n(iii) कार्बन यौगिकों की किस समजातीय श्रेणी में इस यौगिक को रखा जा सकता है ? इस श्रेणी का सामान्य सूत्र लिखिए ।\n(iv) इसके दहन से किस प्रकार की ज्वाला उत्पन्न होती है ?",
+    "options": []
+   },
+   "answer": "(i) Methane / CH4\nCovalent bond / Single Covalent bond / Single bond\n(ii) Biogas; Compressed Natural gas / CNG\n(iii) Alkanes ; CnH2n+2\n(iv) Clean flame / blue flame"
+  },
+  {
+   "question_number": "35(a)",
+   "part": "D",
+   "chapter": "Control and Coordination",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "(i) List three points of difference between nervous and hormonal mechanisms for control and coordination in animals.\n(ii) How are auxins related with the bending of plant shoot towards unidirectional light ? Explain.",
+    "options": []
+   },
+   "hi": {
+    "text": "(i) जंतुओं के नियंत्रण और समन्वय में तंत्रिका तंत्र और हॉरमोनों की क्रियाविधि के बीच तीन अंतरों की सूची बनाइए ।\n(ii) व्याख्या कीजिए कि ऑक्सिन पादपों के प्ररोह के एकदिशिक प्रकाश की ओर मुड़ने से किस प्रकार संबंधित हैं ।",
+    "options": []
+   },
+   "answer": "(i) Nervous Control: Messages sent as electrical impulse; carried through Neurons; produce rapid responses; produce short lived responses.\nHormonal Control: Messages carried in form of chemicals (hormone); carried through blood; produce slow responses; produce long lasting responses.\n(ii) When growing shoot is exposed to unidirectional light, it results in auxin shifting towards the shaded side. More auxin causes more growth of shoot in the shaded side resulting in the bending of stem towards source of light."
+  },
+  {
+   "question_number": "35(b)",
+   "part": "D",
+   "chapter": "Control and Coordination",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "(i) Name the disorder which a person is likely to suffer from due to the following :\n(I) Over-secretion of growth hormone\n(II) Deficiency of oestrogen in females\n(III) Less secretion of thyroxine\nAlso name the gland that secretes each of the hormones mentioned above.\n(ii) How is the timing and amount of hormone released regulated ? Explain with the help of an example.",
+    "options": []
+   },
+   "hi": {
+    "text": "(i) मानवों में निम्नलिखित के कारण उत्पन्न होने वाले संभावित विकारों के नाम लिखिए :\n(I) वृद्धि हॉरमोन का अति स्रवण\n(II) स्त्रियों में एस्ट्रोजन की हीनता\n(III) थायरॉक्सिन का कम स्रवण\nउपर्युक्त प्रत्येक हॉरमोन को स्रावित करने वाली ग्रंथि का नाम भी लिखिए ।\n(ii) स्रावित होने वाले हॉरमोन का समय और मात्रा का नियंत्रण किस प्रकार होता है ? किसी उदाहरण की सहायता से स्पष्ट कीजिए ।",
+    "options": []
+   },
+   "answer": "(i) (I) Gigantism - Pituitary gland\n(II) Delay in Puberty - Ovary\n(III) Goitre - Thyroid gland\n(ii) The timing and amount of hormone released are regulated by feedback mechanisms.\nExample - If the sugar level in the blood rises more insulin is produced. As blood sugar level falls, insulin secretion is reduced."
+  },
+  {
+   "question_number": "36",
+   "part": "D",
+   "chapter": "Light Reflection and Refraction",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "hard",
+   "en": {
+    "text": "(a) An object is placed in front of a convex lens of focal length f. If the distance of the object from the lens is 2f, draw a ray diagram to show the formation of the image. Write the value of magnification in this case.\n(b) A student has focussed the image of a candle flame on a white screen using a convex lens. The situation is as given below :\nLength of the flame = 2 cm\nFocal length of the lens = 12 cm\nDistance of the flame from the lens = 16 cm\nIf the flame is perpendicular to the principal axis of the lens, calculate the values of the following :\n(i) Distance of the image from the lens\n(ii) Length of the image formed",
+    "options": []
+   },
+   "hi": {
+    "text": "(क) कोई बिम्ब फोकस दूरी f के किसी उत्तल लेंस के सामने स्थित है । यदि बिम्ब की लेंस से दूरी 2f है, तो प्रतिबिम्ब बनने को दर्शाने के लिए किरण आरेख खींचिए । इस प्रकरण में आवर्धन का मान लिखिए ।\n(ख) किसी छात्रा ने उत्तल लेंस का उपयोग करके किसी मोमबत्ती की ज्वाला को श्वेत पर्दे पर फोकसित कर लिया है । स्थिति नीचे दिए अनुसार है :\nज्वाला की लम्बाई = 2 cm\nलेंस की फोकस दूरी = 12 cm\nज्वाला की लेंस से दूरी = 16 cm\nयदि ज्वाला लेंस के मुख्य अक्ष के लम्बवत् है, तो निम्नलिखित के मान परिकलित कीजिए :\n(i) प्रतिबिम्ब की लेंस से दूरी\n(ii) बनने वाले प्रतिबिम्ब की लम्बाई",
+    "options": []
+   },
+   "answer": "(a) Ray diagram showing image formation at 2F2 for object at 2F1.\nMagnification = -1\n(b) (i) v = +48 cm\n(ii) Length of image formed, hi = -6 cm (Image size = 6 cm)"
+  },
+  {
+   "question_number": "37",
+   "part": "E",
+   "chapter": "Acids, Bases and Salts",
+   "question_type": "case_study",
+   "marks": 4,
+   "difficulty": "medium",
+   "en": {
+    "text": "The teacher while conducting practicals in the laboratory divided the students into three groups and gave them various solutions to find out their pH and classify them into acidic, basic and neutral solutions.\nGroup A - Lemon juice, vinegar, colourless aerated drink\nGroup B - Tomato juice, coffee, ginger juice\nGroup C - Sodium hydroxide, sodium chloride, lime water\n(a) For the solutions provided, which group is/are likely to have pH value (i) less than 7, and (ii) greater than 7 ?\n(b) List two ways of determining pH of a solution\n(c) Explain, why the sour substances such as lemon juice are effective in cleaning the tarnished copper vessels.\nOR\n(c) \"pH has great importance in our daily life.\" Justify this statement by giving two examples.",
+    "options": []
+   },
+   "hi": {
+    "text": "प्रयोगशाला में प्रायोगिक कार्य कराते समय शिक्षक महोदय ने छात्रों को तीन समूहों में बाँट कर उन्हें भिन्न-भिन्न विलयन दिए और उन्हें दिए गए विलयनों के pH ज्ञात करने और उन्हें अम्लीय, क्षारकीय और उदासीन विलयनों में वर्गीकृत करने के लिए कहा।\nसमूह A : नींबू का रस, सिरका, रंगहीन वातित पेय\nसमूह B : टमाटर का रस, कॉफी, अदरक का रस\nसमूह C : सोडियम हाइड्रॉक्साइड, सोडियम क्लोराइड, चूने का पानी\n(क) दिए गए विलयनों के लिए किस समूह में pH के मान (i) 7 से कम, तथा (ii) 7 से अधिक होने की संभावना है ?\n(ख) विलयनों के pH निर्धारित करने के दो ढँगों की सूची बनाइए।\n(ग) व्याख्या कीजिए कि बदरंगी कॉपर के बर्तनों को स्वच्छ बनाने के लिए खट्टे पदार्थ, जैसे नींबू का रस प्रभावी क्यों होते हैं।\nअथवा\n(ग) \"pH का हमारे दैनिक जीवन में अत्यधिक महत्त्व है।\" दो उदाहरण देकर इस कथन की पुष्टि कीजिए।",
+    "options": []
+   },
+   "answer": "(a) (i) Groups A and B – less than 7\n(ii) Group C – greater than 7\n(b) pH paper and universal indicator.\n(c) Copper vessel is tarnished due to formation of basic copper oxide.\nLemon juice being acidic react with copper oxide and the salt formed is washed away.\nOR\n(c) An optimal pH is required for digestion.\nChange in pH can cause tooth decay"
+  },
+  {
+   "question_number": "38",
+   "part": "E",
+   "chapter": "How do Organisms Reproduce",
+   "question_type": "case_study",
+   "marks": 4,
+   "difficulty": "medium",
+   "en": {
+    "text": "All the reproductive methods of living organisms are broadly categorized into two types : 1. Asexual reproduction, and 2. Sexual reproduction.\nAsexual reproduction involves the participation of a single parent without the formation of gametes, fertilisation and transfer of genetic material. This method is a common means of rapidly increasing offsprings under favourable conditions.\n(a) Name the type of fission that occurs in Leishmania and Plasmodium.\n(b) Write one advantage of sexual mode of reproduction over asexual reproduction.\n(c) Give reasons why :\n(i) Colonies of yeast fail to multiply in water but multiply in sugar solution.\n(ii) Rhizopus individuals do not grow on a dry slice of bread.\nOR\n(c) Name the filamentous structures a student could identify when he collected water from a pond that appeared dark green. How do these organisms multiply ? Explain.",
+    "options": []
+   },
+   "hi": {
+    "text": "सजीवों की सभी जनन विधियों को मोटे तौर पर दो प्रकारों में वर्गीकृत किया जाता है : 1. अलैंगिक जनन, और 2. लैंगिक जनन।\nअलैंगिक जनन में एकल जनक भागीदार होता है और युग्मक नहीं बनते, निषेचन नहीं होता और आनुवंशिक पदार्थ का स्थानान्तरण भी नहीं होता है। यह विधि अनुकूल परिस्थितियों में संतति की तीव्र वृद्धि का सामान्य उपाय है।\n(क) लेस्मानिया और प्लैज़मोडियम में होने वाली विखण्डन की विधियों के प्रकार का नाम लिखिए।\n(ख) अलैंगिक जनन की तुलना में लैंगिक जनन विधि का एक लाभ लिखिए।\n(ग) कारण दीजिए ऐसा क्यों है कि :\n(i) यीस्ट की कॉलोनियाँ पानी में गुणन करने में असफल रहती हैं, परन्तु शर्करा के विलयन में गुणन करती हैं।\n(ii) शुष्क डबलरोटी के टुकड़ों पर राइजोपस व्यष्टियाँ (नए जीव) वृद्धि नहीं करती हैं।\nअथवा\n(ग) किसी तालाब जिसका संग्रहित पानी गहरा हरा दिखाई दे रहा है उसमें कोई छात्र तन्तु के समान संरचनाओं को पहचानता है। इन संरचनाओं का नाम लिखिए। ये जीव किस प्रकार गुणन करते हैं ? व्याख्या कीजिए।",
+    "options": []
+   },
+   "answer": "(a) Leishmania – Binary fission ; Plasmodium – Multiple fission\n(b) Sexual reproduction leads to more variations which are useful for ensuring the survival of a species.\n(c) (i) sugar solution provides nutrients for growth and multiplication whereas water does not do.\n(ii) Moisture is required for the growth of Rhizopus.\nOR\n(c) Spirogyra\nFragmentation – Spirogyra simply breaks up into smaller pieces upon maturation. Each piece grows into a new individual."
+  }
+ ],
+ "marking_scheme": "MS_31_2_1-2-3_Science.pdf",
+ "key_disagreements": [
+  [
+   11,
+   "D",
+   "A"
+  ]
+ ],
+ "total_marks": 80,
+ "omitted": [
+  {
+   "number": "9",
+   "marks": 1,
+   "why": "figure"
+  },
+  {
+   "number": "14",
+   "marks": 1,
+   "why": "figure"
+  },
+  {
+   "number": "39",
+   "marks": 4,
+   "why": "figure"
+  },
+  {
+   "number": "16",
+   "marks": 1,
+   "why": "not in the model's reply"
+  },
+  {
+   "number": "25",
+   "marks": 2,
+   "why": "not in the model's reply"
+  }
+ ]
+}

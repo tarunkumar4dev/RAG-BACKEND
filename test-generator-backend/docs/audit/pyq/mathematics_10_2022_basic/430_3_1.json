@@ -1,0 +1,228 @@
+{
+ "exam": "CBSE",
+ "year": 2022,
+ "subject": "Mathematics",
+ "class_grade": "10",
+ "paper": "430/3/1",
+ "source_pdf": "430_3_1_Mathematics_Basic.pdf",
+ "questions": [
+  {
+   "question_number": "1(a)",
+   "part": "A",
+   "chapter": "Quadratic Equations",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "For what value of p, does the quadratic equation px^2 + 2x + p = 0 have real and equal roots?",
+    "options": []
+   },
+   "hi": {
+    "text": "p के किस मान के लिए द्विघात समीकरण px^2 + 2x + p = 0 के मूल वास्तविक तथा बराबर होंगे ?",
+    "options": []
+   },
+   "answer": "For equal roots 4 - 4p^2 = 0 => p = ±1"
+  },
+  {
+   "question_number": "1(b)",
+   "part": "A",
+   "chapter": "Quadratic Equations",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "Solve the quadratic equation for x : 6 - x - x^2 = 0",
+    "options": []
+   },
+   "hi": {
+    "text": "द्विघात समीकरण 6 - x - x^2 = 0 को x के लिए हल कीजिए ।",
+    "options": []
+   },
+   "answer": "Equation is x^2 + x - 6 = 0 => (x + 3)(x - 2) = 0 => x = -3, 2"
+  },
+  {
+   "question_number": "2",
+   "part": "A",
+   "chapter": "Arithmetic Progressions",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "For an AP with common difference 6, the sum of first ten terms is same as four times the sum of first five terms. Determine the first term of the AP.",
+    "options": []
+   },
+   "hi": {
+    "text": "एक समांतर श्रेणी का सार्व अंतर 6 है। इसके प्रथम दस पदों का योगफल, प्रथम पाँच पदों के योगफल का चार गुणा है। इस समांतर श्रेणी का प्रथम पद ज्ञात कीजिए ।",
+    "options": []
+   },
+   "answer": "Here d = 6, S_{10} = 4 x S_5 => (10/2)[2a + 9 x 6] = 4 x (5/2)[2a + 4 x 6] => 2a + 54 = 4a + 48 => a = 3"
+  },
+  {
+   "question_number": "3",
+   "part": "A",
+   "chapter": "Statistics",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "Find mode of the following frequency distribution :\n| Class | 100 - 110 | 110 - 120 | 120 - 130 | 130 - 140 | 140 - 150 |\n|---|---|---|---|---|---|\n| Frequency | 5 | 9 | 8 | 11 | 7 |",
+    "options": []
+   },
+   "hi": {
+    "text": "निम्नलिखित बारंबारता बंटन के लिए बहुलक ज्ञात कीजिए :\n| वर्ग | 100 - 110 | 110 - 120 | 120 - 130 | 130 - 140 | 140 - 150 |\n|---|---|---|---|---|---|\n| बारंबारता | 5 | 9 | 8 | 11 | 7 |",
+    "options": []
+   },
+   "answer": "Modal class is 130 - 140. Mode = 130 + 10 x ((11 - 8) / (22 - 8 - 7)) = 134.3"
+  },
+  {
+   "question_number": "5",
+   "part": "A",
+   "chapter": "Arithmetic Progressions",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "Which term of AP : $\\frac{11}{4}, \\frac{7}{2}, \\frac{17}{4}, \\dots$ is $\\frac{53}{4}$ ?",
+    "options": []
+   },
+   "hi": {
+    "text": "समांतर श्रेढ़ी $\\frac{11}{4}, \\frac{7}{2}, \\frac{17}{4}, \\dots$ का कौन-सा पद $\\frac{53}{4}$ है ?",
+    "options": []
+   },
+   "answer": "Here $a = \\frac{11}{4}, d = \\frac{3}{4}, a_n = \\frac{53}{4}$\n$\\frac{53}{4} = \\frac{11}{4} + (n-1)\\frac{3}{4}$\n$\\Rightarrow n = 15$"
+  },
+  {
+   "question_number": "6",
+   "part": "A",
+   "chapter": "Circles",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "In Figure 2, $\\text{PA}$ and $\\text{PB}$ are tangents to the circle with centre at $\\text{O}$. If $\\angle \\text{APB} = 70^\\circ$, then find $m \\angle \\text{AQB}$.",
+    "options": []
+   },
+   "hi": {
+    "text": "आकृति 2 में, $\\text{PA}$ तथा $\\text{PB}$ केन्द्र $\\text{O}$ वाले वृत्त पर खींची गई स्पर्श-रेखाएँ हैं । यदि $\\angle \\text{APB} = 70^\\circ$ है, तो $\\angle \\text{AQB}$ की माप ज्ञात कीजिए ।",
+    "options": []
+   },
+   "answer": "$\\angle \\text{AOB} = 180^\\circ - 70^\\circ = 110^\\circ$\n$\\Rightarrow \\angle \\text{AQB} = \\frac{110^\\circ}{2} = 55^\\circ$"
+  },
+  {
+   "question_number": "7(a)",
+   "part": "B",
+   "chapter": "Circles",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Draw a circle of radius $2.5\\text{ cm}$. From a point $\\text{P}$ lying outside the circle at a distance of $6\\text{ cm}$ from the centre of the circle, construct tangents $\\text{PA}$ and $\\text{PB}$ to the circle.",
+    "options": []
+   },
+   "hi": {
+    "text": "$2\\cdot 5$ सेमी त्रिज्या का एक वृत्त खींचिए । वृत्त के बाहर स्थित बिन्दु $\\text{P}$, जो वृत्त के केन्द्र से $6$ सेमी दूरी पर है, से वृत्त पर स्पर्श-रेखाएँ $\\text{PA}$ तथा $\\text{PB}$ की रचना कीजिए ।",
+    "options": []
+   },
+   "answer": "Constructing a circle of radius $2.5\\text{ cm}$ and marking a point $\\text{P}$ at a distance of $6\\text{ cm}$ from the centre of the circle\nConstructing a pair of tangents correctly"
+  },
+  {
+   "question_number": "7(b)",
+   "part": "B",
+   "chapter": "Triangles",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Draw a line segment of length $9.5\\text{ cm}$ and divide it in the ratio $2 : 3$.",
+    "options": []
+   },
+   "hi": {
+    "text": "$9\\cdot 5$ सेमी लम्बाई का एक रेखाखंड खींचिए तथा इसे $2 : 3$ के अनुपात मे विभाजित कीजिए ।",
+    "options": []
+   },
+   "answer": "Drawing a line segment $9.5\\text{ cm}$ and making acute angle(s)\nDividing $\\text{PQ}$ in the ratio $2 : 3$ correctly"
+  },
+  {
+   "question_number": "9",
+   "part": "B",
+   "chapter": "Statistics",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "The mileage ($km/l$) of 50 cars was recorded by a dealer and tabulated as given below :\n\n| Mileage (in $km/l$) | Number of Cars |\n|---|---|\n| $10-12$ | $13$ |\n| $12-14$ | $18$ |\n| $14-16$ | $10$ |\n| $16-18$ | $7$ |\n| $18-20$ | $2$ |\n\nFind mean of the above distribution.",
+    "options": []
+   },
+   "hi": {
+    "text": "एक डीलर ने $50$ कारों की माइलेज ($km/l$ में) रिकॉर्ड की तथा नीचे दी गई सारणी बनाई :\n\n| माइलेज ($km/l$ में) | कारों की संख्या |\n|---|---|\n| $10-12$ | $13$ |\n| $12-14$ | $18$ |\n| $14-16$ | $10$ |\n| $16-18$ | $7$ |\n| $18-20$ | $2$ |\n\nउपर्युक्त बontan का माध्य ज्ञात कीजिए ।",
+    "options": []
+   },
+   "answer": "Class: $10-12$, $12-14$, $14-16$, $16-18$, $18-20$\n$x$: $11$, $13$, $15$, $17$, $19$\n$f$: $13$, $18$, $10$, $7$, $2$ (Total = $50$)\n$d = x - 15$: $-4$, $-2$, $0$, $2$, $4$\n$fd$: $-52$, $-36$, $0$, $14$, $8$ (Total = $-66$)\nMean $\\bar{x} = 15 - \\frac{66}{50} = 13.68$"
+  },
+  {
+   "question_number": "10",
+   "part": "B",
+   "chapter": "Statistics",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Determine median of the following frequency distribution :\n\n| Class | Frequency |\n|---|---|\n| $15-20$ | $8$ |\n| $20-25$ | $13$ |\n| $25-30$ | $21$ |\n| $30-35$ | $12$ |\n| $35-40$ | $5$ |\n| $40-45$ | $4$ |",
+    "options": []
+   },
+   "hi": {
+    "text": "निम्न बारंबारता बंटन का माध्यक ज्ञात कीजिए :\n\n| वर्ग | बारंबारता |\n|---|---|\n| $15-20$ | $8$ |\n| $20-25$ | $13$ |\n| $25-30$ | $21$ |\n| $30-35$ | $12$ |\n| $35-40$ | $5$ |\n| $40-45$ | $4$ |",
+    "options": []
+   },
+   "answer": "Median class is $25-30$\n$\\text{Median} = 25 + \\frac{5}{21} \\left(\\frac{63}{2} - 21\\right) = 25 + \\frac{5}{21} \\times \\frac{21}{2}$\n$= 27.5$"
+  },
+  {
+   "question_number": "12",
+   "part": "C",
+   "chapter": "Some Applications of Trigonometry",
+   "question_type": "long_answer",
+   "marks": 4,
+   "difficulty": "hard",
+   "en": {
+    "text": "The angles of depression of the top and bottom of a $6\\text{ m}$ tall building from the top of a multi-storeyed building are $30^\\circ$ and $45^\\circ$ respectively. Find the height of the multi-storeyed building and the distance between the two buildings. (Use $\\sqrt{3} = 1.73$)",
+    "options": []
+   },
+   "hi": {
+    "text": "एक बहुमंज़िले भवन के शिखर से देखने पर एक $6\\text{ मी.}$ ऊँचे भवन के शिखर और तल के अवनमन कोण क्रमशः $30^\\circ$ और $45^\\circ$ हैं । बहुमंज़िले भवन की ऊँचाई और दो भवनों के बीच की दूरी ज्ञात कीजिए । ($\\sqrt{3} = 1.73$ लीजिए)",
+    "options": []
+   },
+   "answer": "Here, $\\frac{XY}{BY} = \\tan 45^\\circ = 1 \\implies XY = BY \\implies 6 + XZ = BY$\nAlso, $\\frac{XZ}{AZ} = \\tan 30^\\circ = \\frac{1}{\\sqrt{3}} \\implies BY = \\sqrt{3}XZ$\nFrom $(1)$ and $(2)$, $6 = (\\sqrt{3} - 1)Z$\n$\\implies XZ = \\frac{6(\\sqrt{3} + 1)}{2} = 3(\\sqrt{3} + 1) = 8.19\\text{ m}$\nHence, $XY = BY = 6 + 8.19 = 14.19\\text{ m}$"
+  }
+ ],
+ "marking_scheme": "MS_430_3_1_Mathematics_Basic.pdf",
+ "key_disagreements": [],
+ "variant": "Basic",
+ "total_marks": 40,
+ "omitted": [
+  {
+   "number": "4",
+   "marks": 2,
+   "why": "figure"
+  },
+  {
+   "number": "8",
+   "marks": 3,
+   "why": "figure"
+  },
+  {
+   "number": "11",
+   "marks": 4,
+   "why": "both choices of an OR in one question, answer for one"
+  },
+  {
+   "number": "13",
+   "marks": 4,
+   "why": "figure case study (not read: blocked as recitation)"
+  },
+  {
+   "number": "14",
+   "marks": 4,
+   "why": "figure case study (not read)"
+  }
+ ]
+}
