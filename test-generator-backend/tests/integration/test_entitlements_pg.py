@@ -229,9 +229,10 @@ def test_copies_are_counted_without_a_limit(pg, storage):
     worker(pg, storage).run()
     assert sheet(pg, a)["status"] == sheet(pg, b)["status"] == "approved"
     assert used(pg, T1, "sheet_checked") == 2
-    enqueue(pg, [a])                                             # "Check again" is a new AI check
+    pg.q("update check_sheets set review_blocked = false where id = %s", (a,))
+    enqueue(pg, [a])                                             # "Check again", nothing changed: no AI call
     worker(pg, storage).run()
-    assert used(pg, T1, "sheet_checked") == 3
+    assert sheet(pg, a)["status"] == "approved" and used(pg, T1, "sheet_checked") == 2
 
 
 def test_copy_over_the_plan_limit_waits_and_continues_after_an_upgrade(pg, storage):

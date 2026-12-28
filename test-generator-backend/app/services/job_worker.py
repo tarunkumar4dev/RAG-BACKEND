@@ -911,13 +911,20 @@ class JobWorker:
             t0 = time.time()
             strictness = session.get("strictness") or "medium"
             rubric = self._with_leniency(rubric, job["teacher_id"], strictness)   # before the fingerprint reads it
-            fp = None
+            # The same pages against the same scheme get the same marks: a second model call would only move them.
+            fp = result_fingerprint.compute(temps, rubric, strictness)
+            if (result_fingerprint.reusable(sheet.get("ai_result"), fp)
+                    and result_fingerprint.can_give_again(sheet.get("ai_result"), sheet.get("review_blocked"))):
+                self.store.restore_checked(sheet["id"])
+                self._finish_unchanged(job, "same pages and scheme as before")
+                return
+            others = self.store.fingerprinted_sheets(job["teacher_id"], sheet["id"])
+            if self._copy_earlier_result(job, sheet, fp, others):
+                self._finish_unchanged(job, "same result as this student's earlier check")
+                return
             if answer_mapping.enabled():
                 # Same pages already checked under another student of this teacher → stop, don't grade silently.
-                # (No "reuse the stored result" here: a job for an already-checked copy is always the teacher's
-                # explicit "Check again", which must grade fresh; the comparison is recorded as ai_result.recheck.)
-                fp = result_fingerprint.compute(temps, rubric, strictness)
-                dup = result_fingerprint.find_duplicate(fp, self.store.fingerprinted_sheets(job["teacher_id"], sheet["id"]))
+                dup = result_fingerprint.find_duplicate(fp, others)
                 if dup and not result_fingerprint.override(sheet):
                     raise JobError("BAD_FILE", result_fingerprint.duplicate_message(
                         dup, str(dup.get("session_id")) == str(session["id"])), final=True)
@@ -933,6 +940,44 @@ class JobWorker:
                 self._save_direct(job, sheet, session, rubric, result, meta, strictness)
         finally:
             _cleanup(temps)
+
+    def _finish_unchanged(self, job: dict, why: str) -> None:
+        """The copy has its marks without a model call: no audit row, so nothing counts as a check."""
+        self.store.finish(job["id"], True, usage=job.get("usage"))
+        self._meter_end(job, checked=False)
+        logger.info(f"[jobs] {self._job_tag} no AI call: {why}")
+
+    def _copy_earlier_result(self, job: dict, sheet: dict, fp: dict, others: list) -> bool:
+        """The same student's copy was already marked from these exact inputs in another check of this teacher:
+        give this copy that result (with its own copy of the page images). False → grade it as usual."""
+        for other_id in result_fingerprint.same_inputs(fp, others, sheet.get("student_name")):
+            src = self.store.row("check_sheets", other_id)
+            if (not src or str(src.get("teacher_id")) != str(job["teacher_id"])
+                    or not result_fingerprint.can_give_again(src.get("ai_result"), src.get("review_blocked"))):
+                continue
+            result = dict(src["ai_result"])
+            own = f"{job['teacher_id']}/{src['session_id']}/{src['id']}/"
+            pages = result.get("norm_pages") or []
+            images = [self.storage.download(SHEETS_BUCKET, p["path"])
+                      if str(p.get("path") or "").startswith(own) else None for p in pages]
+            if not pages or any(i is None for i in images):
+                continue                      # its page images are gone: the red pen would have nothing to draw on
+            folder = f"{job['teacher_id']}/{job['session_id']}/{job['sheet_id']}/norm"
+            result["norm_pages"] = []
+            for i, (page, data) in enumerate(zip(pages, images)):
+                path = f"{folder}/p{i}.jpg"
+                self.storage.upload(SHEETS_BUCKET, path, data, "image/jpeg")
+                result["norm_pages"].append({**page, "path": path})
+            fields = {"ai_result": result, "ai_marks": src["ai_marks"], "max_marks": src["max_marks"],
+                      "needs_review_reasons": src.get("needs_review_reasons") or [],
+                      "confidence": src.get("confidence"), "model_version": src.get("model_version"),
+                      "review_blocked": False}
+            if "key_version" in src and src.get("key_version") is not None:
+                fields["key_version"], fields["scheme_hash"] = src["key_version"], src.get("scheme_hash")
+            self.store.save_result(job["id"], sheet["id"], fields, None,
+                                   {**(job.get("checkpoint") or {}), "graded": True})
+            return True
+        return False
 
     def _sheet_file(self, path: str, folder: str, prefix: str, missing_msg: str, temps: list) -> str:
         """One file of a Check Copies session from the private answer-sheets bucket, only from the teacher's own
@@ -990,7 +1035,10 @@ class JobWorker:
         if keyed:          # a re-check because the answer key changed: only the changed questions move
             key_recheck_merge(sheet.get("ai_result"), result, rubric)
         self._second_check(result, rubric, strictness)
-        consistency_extras(result, result.pop("_fp", None), sheet.get("ai_result"), sheet.get("student_name"))
+        fp = result.pop("_fp", None)
+        consistency_extras(result, fp, sheet.get("ai_result"), sheet.get("student_name"))
+        if fp:                 # stored with every result, so the same inputs get these marks again (mapping v1 too)
+            result["fingerprints"] = fp
         grade_usage = result.get("usage") or {}
         graded_by = sorted(set(grade_usage.get("models") or []) |
                            ({grade_usage["model"]} if grade_usage.get("model") else set()))
