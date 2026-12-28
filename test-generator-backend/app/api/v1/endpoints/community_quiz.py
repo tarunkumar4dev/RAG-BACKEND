@@ -232,6 +232,7 @@ async def create_quiz(payload: CreateQuizRequest, request: Request):
                 count=payload.question_count,
                 difficulty=payload.difficulty,
                 focus=payload.focus,
+                user_id=teacher_id,
             )
         except Exception as e:
             release(rsv)

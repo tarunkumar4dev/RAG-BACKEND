@@ -32,6 +32,7 @@ from typing import Callable, Optional
 
 import pymupdf
 
+from app.core import usage_sink
 from app.core.config import settings
 from app.services import contest_import_gemini as gemini
 from app.services import smart_assignment_service as svc
@@ -666,10 +667,11 @@ def check_key(result: dict, deadline: float) -> None:
 # ENTRY
 # ═══════════════════════════════════════════════════════════════════════
 
-def import_paper(pdf_path: str, pages: int, deadline: float, progress: Callable[[int], None] = lambda p: None) -> dict:
+def import_paper(pdf_path: str, pages: int, deadline: float, progress: Callable[[int], None] = lambda p: None,
+                 user_id: Optional[str] = None) -> dict:
     """The whole import for one checked PDF. Raises ImportRejected / GeminiBusy / ValueError (unreadable reply)."""
     start = time.monotonic()
-    with svc.usage_meter(cap=CALL_CAP) as meter:
+    with svc.usage_meter(cap=CALL_CAP) as meter, usage_sink.emit_meter("contest_import", meter, user_id=user_id):
         progress(20)
         raw = _parse(pdf_path, pages, deadline, progress)
         progress(70)

@@ -1,0 +1,268 @@
+{
+ "exam": "CBSE",
+ "year": 2022,
+ "subject": "Chemistry",
+ "class_grade": "12",
+ "paper": "56/2/1",
+ "source_pdf": "56_2_1_Chemistry.pdf",
+ "questions": [
+  {
+   "question_number": "1",
+   "part": "A",
+   "chapter": "Aldehydes, Ketones and Carboxylic Acids",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "How will you carry out the following conversions : (Any two)\n(i) Propanal to Propane\n(ii) Ethanal to But-2-enal\n(iii) Ethanoic acid to ethanamide",
+    "options": []
+   },
+   "hi": {
+    "text": "आप निम्नलिखित परिवर्तन कैसे करेंगे : (कोई दो)\n(i) प्रोपेनैल से प्रोपेन\n(ii) एथेनैल से ब्यूट-2-ईनल\n(iii) एथेनॉइक अम्ल से एथेनेमाइड",
+    "options": []
+   },
+   "answer": "(i) CH3CH2CHO ->(Zn(Hg), conc. HCl) CH3CH2CH3\n(ii) CH3CHO ->(dil. NaOH) CH3CH(OH)CH2CHO ->(-H2O, Δ) CH3CH=CH-CHO\n(iii) CH3COOH ->(NH3, Δ) CH3CONH2"
+  },
+  {
+   "question_number": "2",
+   "part": "A",
+   "chapter": "Chemical Kinetics",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "In the given reaction\nN2 (g) + 3H2 (g) → 2NH3 (g)\nthe rate of formation of NH3 is 3.6 × 10–4 mol L–1 s–1.\nCalculate the\n(i) rate of reaction, and\n(ii) rate of disappearance of H2 (g).",
+    "options": []
+   },
+   "hi": {
+    "text": "दी गई अभिक्रिया\nN2 (g) + 3H2 (g) → 2NH3 (g)\nमें, NH3 के बनने का वेग 3.6 × 10–4 mol L–1 s–1 है ।\nपरिकलित कीजिए :\n(i) अभिक्रिया का वेग, और\n(ii) H2 (g) के लुप्त होने का वेग ।",
+    "options": []
+   },
+   "answer": "(i) Rate = 1.8 × 10–4 mol L–1 s–1\n(ii) –Δ[H2]/Δt = 5.4 × 10–4 mol L–1 s–1"
+  },
+  {
+   "question_number": "3",
+   "part": "A",
+   "chapter": "Electrochemistry",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "(i) State Kohlrausch's law of independent migration of ions.\n(ii) Calculate the degree of dissociation (α) of CH3COOH if Λm and Λ°m of CH3COOH are 48 S cm2 mol–1 and 400 S cm2 mol–1 respectively.",
+    "options": []
+   },
+   "hi": {
+    "text": "(i) आयनों के स्वतंत्र अभिक्रमण का कोलराउस नियम लिखिए ।\n(ii) यदि CH3COOH के लिए Λm और Λ°m क्रमशः 48 S cm2 mol–1 एवं 400 S cm2 mol–1 दिए गए हैं, तो CH3COOH की वियोजन मात्रा (α) को परिकलित कीजिए ।",
+    "options": []
+   },
+   "answer": "(i) Limiting molar conductivity is equal to the sum of individual contributions of the anion and cation of the electrolyte.\n(ii) α = 0.12"
+  },
+  {
+   "question_number": "4(a)",
+   "part": "B",
+   "chapter": "Coordination Compounds",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Write the hybridisation and magnetic character of the following complexes :\n(i) [NiCl4]^2–\n(ii) [Co(NH3)6]^3+\n(iii) [FeF6]^3–\n[Atomic number : Ni = 28, Co = 27, Fe = 26]",
+    "options": []
+   },
+   "hi": {
+    "text": "निम्नलिखित संकुलों के संकरण एवं चुंबकीय लक्षण लिखिए :\n(i) [NiCl4]^2–\n(ii) [Co(NH3)6]^3+\n(iii) [FeF6]^3–\n[परमाणु क्रमांक : Ni = 28, Co = 27, Fe = 26]",
+    "options": []
+   },
+   "answer": "(i) sp3, paramagnetic\n(ii) d^2sp^3, diamagnetic\n(iii) sp^3d^2, paramagnetic"
+  },
+  {
+   "question_number": "4(b)",
+   "part": "B",
+   "chapter": "Coordination Compounds",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Write the IUPAC name of the following complex :\n[Co(NH3)4(H2O)Cl]Cl2\nWhat is the difference between an Ambidentate ligand and a Bidentate ligand ?\nOut of [Fe(NH3)6]^3+ and [Fe(C2O4)3]^3–, which complex is more stable and why ?",
+    "options": []
+   },
+   "hi": {
+    "text": "निम्नलिखित संकुल का IUPAC नाम लिखिए :\n[Co(NH3)4(H2O)Cl]Cl2\nउमदंती लिगंड एवं द्विदंतुर लिगंड के बीच में क्या अंतर है ?\n[Fe(NH3)6]^3+ और [Fe(C2O4)3]^3– में कौन-सा संकुल अधिक स्थायी है और क्यों ?",
+    "options": []
+   },
+   "answer": "(i) Tetraammineaquachloridocobalt (III) chloride\n(ii) Ambidentate ligand is a ligand which has two different donor atoms and either of the two ligates with metal atom or ion in the complex whereas when a ligand ligates through two donor atoms is called a bidentate ligand.\n(iii) [Fe(C2O4)3]^3–, due to chelate effect / due to cyclic structure."
+  },
+  {
+   "question_number": "5",
+   "part": "B",
+   "chapter": "Electrochemistry",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Calculate the emf of the following cell : Zn (s)|Zn2+(0.01 M) || (0.001 M) Ag+|Ag (s) Given : E°(Zn2+/Zn) = – 0.76 V and E°(Ag+/Ag) = + 0.80 V [log 2 = 0.3010, log 3 = 0.4771, log 10 = 1]",
+    "options": []
+   },
+   "hi": {
+    "text": "निम्नलिखित सेल के लिए वि.वा. बल (emf) परिकलित कीजिए : Zn (s)|Zn2+(0.01 M) || (0.001 M) Ag+|Ag (s) दिया गया है : E°(Zn2+/Zn) = – 0.76 V और E°(Ag+/Ag) = + 0.80 V [log 2 = 0.3010, log 3 = 0.4771, log 10 = 1]",
+    "options": []
+   },
+   "answer": "E(cell) = 1.442 V"
+  },
+  {
+   "question_number": "6(a)",
+   "part": "B",
+   "chapter": "Aldehydes, Ketones and Carboxylic Acids",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Write the major products in the following : (i) C6H5CHO ->(HNO3 + H2SO4, 273–283 K) ? (ii) C6H11COONa ->(NaOH + CaO, Δ) ? (iii) CH3–CH=O ->(NH2OH) ?",
+    "options": []
+   },
+   "hi": {
+    "text": "निम्नलिखित में मुख्य उत्पादों को लिखिए : (i) C6H5CHO ->(HNO3 + H2SO4, 273–283 K) ? (ii) C6H11COONa ->(NaOH + CaO, Δ) ? (iii) CH3–CH=O ->(NH2OH) ?",
+    "options": []
+   },
+   "answer": "(i) m-Nitrobenzaldehyde (ii) Cyclohexane (iii) Ethanal oxime"
+  },
+  {
+   "question_number": "6(b)",
+   "part": "B",
+   "chapter": "Aldehydes, Ketones and Carboxylic Acids",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "(i) Oxidation of propanal is easier than propanone. Why ? (ii) How can you distinguish between Acetophenone and Benzophenone ? (iii) Draw the structure of the following derivative : 2,4-Dinitrophenylhydrazone of Propanone",
+    "options": []
+   },
+   "hi": {
+    "text": "(i) प्रोपेनोन की अपेक्षा प्रोपेनैल का ऑक्सीकरण आसान होता है । क्यों ? (ii) आप ऐसाइटोफीनोन और बेन्जोफीनोन के मध्य विभेद कैसे करेंगे ? (iii) निम्नलिखित व्युत्पन्न की संरचना बनाइए : प्रोपेनोन का 2,4-डाइनाइट्रोफेनिलहाइड्रेज़ोन",
+    "options": []
+   },
+   "answer": "(i) Because oxidation of propanal involves cleavage of C–H bond which is weaker than C–C bond of propanone. (ii) On heating with NaOH and I2, acetophenone gives yellow precipitate of iodoform whereas benzophenone does not. (iii) CH3–C(CH3)=NNH–C6H3(NO2)2"
+  },
+  {
+   "question_number": "7",
+   "part": "B",
+   "chapter": "Chemical Kinetics",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "A first order reduction takes 30 minutes for 75% decomposition. Calculate t1/2. Given : [log 2 = 0.3, log 3 = 0.48, log 4 = 0.6, log 5 = 0.7]",
+    "options": []
+   },
+   "hi": {
+    "text": "एक प्रथम कोटि की अभिक्रिया को 75% वियोजन होने में 30 मिनट लगते हैं । t1/2 की गणना कीजिए । दिया गया है : [log 2 = 0.3, log 3 = 0.48, log 4 = 0.6, log 5 = 0.7]",
+    "options": []
+   },
+   "answer": "k = 0.046 min–1, t1/2 = 15 min"
+  },
+  {
+   "question_number": "9",
+   "part": "B",
+   "chapter": "The d- and f-Block Elements",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "From the given E° values of the first row transition elements, answer the following questions:\n| E° M2+/M | Cr | Mn | Fe | Co | Ni | Cu | Zn |\n|---|---|---|---|---|---|---|---|\n| | -0.91 | -1.18 | -0.44 | -0.28 | -0.25 | +0.34 | -0.76 |\n(i) Why is E° Mn2+/Mn value highly negative as compared to other elements?\n(ii) What is the reason for the irregularity in the above E° values?\n(iii) Why is E° Cu2+/Cu value exceptionally positive?",
+    "options": []
+   },
+   "hi": {
+    "text": "संक्रमण तत्वों की प्रथम पंक्ति के E° मानों के दिए गए आँकड़ों से निम्नलिखित प्रश्नों के उत्तर दीजिए :\n| E° M2+/M | Cr | Mn | Fe | Co | Ni | Cu | Zn |\n|---|---|---|---|---|---|---|---|\n| | -0.91 | -1.18 | -0.44 | -0.28 | -0.25 | +0.34 | -0.76 |\n(i) E° Mn2+/Mn मान अन्य तत्वों की तुलना में अधिक ऋणात्मक क्यों है?\n(ii) ऊपर दिए गए E° मानों में अनियमितता का क्या कारण है?\n(iii) E° Cu2+/Cu मान अपवाद-स्वरूप धनात्मक क्यों है?",
+    "options": []
+   },
+   "answer": "(i) Because of the stable half-filled 3d5 configuration in Mn2+.\n(ii) Because of the irregular sum of (ΔiH1 + ΔiH2) values and much less sublimation enthalpies for Mn and V.\n(iii) Because of high ΔaH° and low ΔhydH°."
+  },
+  {
+   "question_number": "10(a)",
+   "part": "B",
+   "chapter": "Aldehydes, Ketones and Carboxylic Acids",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Write the equation involved in the following reactions:\n(i) Rosenmund reduction\n(ii) Etard reaction\n(iii) Stephen reaction",
+    "options": []
+   },
+   "hi": {
+    "text": "निम्नलिखित अभिक्रियाओं में होने वाले समीकरण लिखिए :\n(i) रोजेनमुंड अपचयन\n(ii) ईटार्ड अभिक्रिया\n(iii) स्टीफन अभिक्रिया",
+    "options": []
+   },
+   "answer": "(i) RCOCl + H2 →(Pd·BaSO4) RCHO + HCl\n(ii) C6H5CH3 + CrO2Cl2 →(CS2) C6H5CH(OCrOHCl2)2 →(H3O+) C6H5CHO\n(iii) R-CN + SnCl2 + HCl → RCH=NH →(H3O+) RCHO + NH3"
+  },
+  {
+   "question_number": "10(b)",
+   "part": "B",
+   "chapter": "Aldehydes, Ketones and Carboxylic Acids",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "(i) Which acid of each pair would you expect to be stronger? Give reason.\n(I) CH3COOH or F-CH2-COOH\n(II) C6H5OH or CH3-COOH\n(ii) Distinguish between Pentan-2-one and Pentan-3-one.",
+    "options": []
+   },
+   "hi": {
+    "text": "(i) नीचे प्रदर्शित अम्लों के प्रत्येक युग्म में कौन-सा अम्ल अधिक प्रबल है? कारण दीजिए।\n(I) CH3COOH अथवा F-CH2-COOH\n(II) C6H5OH अथवा CH3-COOH\n(ii) पेन्टेन-2-ओन एवं पेन्टेन-3-ओन में विभेद कीजिए।",
+    "options": []
+   },
+   "answer": "(i) (I) F-CH2COOH, due to -I effect of F. (II) CH3COOH, acetate ion is more resonance stabilised than phenoxide ion.\n(ii) Heat both the compounds with NaOH and I2, pentan-2-one gives yellow ppt. of iodoform while pentan-3-one does not."
+  },
+  {
+   "question_number": "11",
+   "part": "B",
+   "chapter": "The d- and f-Block Elements",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Account for the following:\n(i) Transition metals and their compounds show catalytic activities.\n(ii) Zn, Cd and Hg are non-transition elements.\n(iii) Zr and Hf are of almost identical atomic radii.",
+    "options": []
+   },
+   "hi": {
+    "text": "निम्नलिखित के उत्तर दीजिए :\n(i) संक्रमण धातुएँ तथा इनके यौगिक उत्प्रेरकीय सक्रियता दर्शाते हैं।\n(ii) Zn, Cd और Hg संक्रमण तत्व नहीं हैं।\n(iii) Zr एवं Hf की परमाणु त्रिज्याएँ लगभग बराबर होती हैं।",
+    "options": []
+   },
+   "answer": "(i) Variable or multiple oxidation state / ability to form complexes / they provide large surface area for adsorption (utilises (n-1) d and ns electrons for bonding).\n(ii) Zn, Cd and Hg have completely filled d-orbitals in its ground state as well as in its oxidised state.\n(iii) Because of lanthanoid contraction / poor shielding effect of 4f orbitals."
+  },
+  {
+   "question_number": "12",
+   "part": "C",
+   "chapter": "Amines",
+   "question_type": "case_study",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "Read the following passage and answer the questions that follow:\nAmines constitute an important class of organic compounds derived by replacing one or more hydrogen atoms of ammonia molecule by alkyl/aryl groups. Amines are usually formed from nitro compounds, halides, amides, etc. They exhibit hydrogen bonding which influences their physical properties. Alkyl amines are found to be stronger bases than ammonia. In aromatic amines, electron releasing and withdrawing groups, respectively increase and decrease their basic character. Reactions of amines are governed by availability of the unsorted pair of electrons on nitrogen. Influence of the number of hydrogen atoms at nitrogen atom on the type of reactions and nature of products is responsible for identification and distinction between primary, secondary and tertiary amines. Reactivity of aromatic amines can be controlled by acylation process.\n(i) Why does aniline not give Friedel-Crafts reaction?\n(ii) Arrange the following in the increasing order of their pKb values: C6H5NH2, NH3, C2H5NH2, (CH3)3N\n(iii) How can you distinguish between CH3CH2NH2 and (CH3CH2)2NH by Hinsberg test?\n(iv) (a) Write the structures of A and B in the following reactions:\n(I) C6H5NO2 →(Sn+HCl) A →(Br2 water) B\n(II) CH3CH2CONH2 →(Br2/alc. KOH) A →(CH3COCl/Pyridine) B\nOR\n(b) How will you convert the following:\n(I) Benzoic acid to aniline\n(II) Aniline to p-bromoaniline",
+    "options": []
+   },
+   "hi": {
+    "text": "निम्नलिखित अनुच्छेद को पढ़िए तथा दिए गए प्रश्नों के उत्तर दीजिए :\nऐमीन, अमोनिया अणु से एक अथवा अधिक हाइड्रोजन परमाणुओं के ऐल्किल/ऐरिल समूहों द्वारा विस्थापन से प्राप्त कार्बनिक यौगिकों का एक महत्वपूर्ण वर्ग बनाती हैं। ऐमीन प्राय: नाइट्रो यौगिकों, हैलाइड, ऐमाइड, इत्यादि से बनती हैं। ये हाइड्रोजन आबंधन प्रदर्शित करती हैं जिससे इनके भौतिक गुण प्रभावित होते हैं। ऐल्किल ऐमीन अमोनिया से प्रबल क्षारक होती हैं। ऐरोमैटिक ऐमीनों में इलेक्ट्रॉन विमोचक व अपनयक समूह क्रमश: क्षारकता में वृद्धि एवं कमी करते हैं। ऐमीनों की अभिक्रियाएँ नाइट्रोजन पर उपस्थित असहभाजित इलेक्ट्रॉन युगल की उपलब्धता द्वारा निर्धारित होती हैं। नाइट्रोजन परमाणु पर उपस्थित हाइड्रोजन परमाणुओं की संख्या के प्रकार तथा प्राप्त उत्पादों की प्रकृति पर प्रभाव प्राथमिक, द्वितीयक एवं तृतीयक ऐमीनों की पहचान तथा विभेद के लिए उत्तरदायी है। ऐरोमैटिक ऐमीनों की अभिक्रियाशीलता को ऐसिलन प्रक्रिया द्वारा नियंत्रित किया जा सकता है।\n(i) ऐनिलीन फ्रीडेल-क्राफ्ट्स अभिक्रिया क्यों प्रदर्शित नहीं करती?\n(ii) निम्नलिखित को उनके pKb मानों के बढ़ते हुए क्रम में व्यवस्थित कीजिए :\nC6H5NH2, NH3, C2H5NH2, (CH3)3N\n(iii) हिन्सबर्ग परीक्षण द्वारा CH3CH2NH2 एवं (CH3CH2)2NH के मध्य आप कैसे विभेद कर सकते हैं?\n(iv) (क) निम्नलिखित अभिक्रियाओं में A तथा B की संरचनाएँ लिखिए :\n(I) C6H5NO2 →(Sn+HCl) A →(Br2 जल) B\n(II) CH3CH2CONH2 →(Br2/alc. KOH) A →(CH3COCl/पिरिडीन) B\nअथवा\n(ख) निम्नलिखित को आप कैसे परिवर्तित करेंगे :\n(I) बेन्जोइक अम्ल से ऐनिलीन\n(II) ऐनिलीन से p-ब्रोमोऐनिलीन",
+    "options": []
+   },
+   "answer": "(i) Aniline is a Lewis base and it reacts with AlCl3 to form a salt / N of aniline acquires positive charge with AlCl3 and hence is a deactivating group.\n(ii) C2H5NH2 < (CH3)3N < NH3 < C6H5NH2\n(iii) Add Hinsberg reagent (benzene sulphonyl chloride) to both the compounds. CH3CH2NH2 gives ppt. that is soluble in alkali while the ppt. formed by (CH3CH2)2NH is insoluble in alkali.\n(iv)(a) (I) A: C6H5NH2, B: 2,4,6-tribromoaniline (II) A: CH3CH2NH2, B: CH3CH2NHCOCH3\n(iv)(b) (I) C6H5COOH →(NH3/Δ) C6H5CONH2 →(NaOBr) C6H5NH2 (II) C6H5NH2 →(CH3COCl/Py) C6H5NHCOCH3 →(Br2/FeBr3) p-Br-C6H4-NHCOCH3 →(H2O) p-Br-C6H4-NH2"
+  }
+ ],
+ "marking_scheme": "MS_56_2_1_Chemistry.pdf",
+ "key_disagreements": [],
+ "total_marks": 35,
+ "omitted": [
+  {
+   "number": "8(a)",
+   "marks": 0,
+   "why": "Surface Chemistry (colloids): no chapter for it in the bank"
+  },
+  {
+   "number": "8(b)",
+   "marks": 0,
+   "why": "Surface Chemistry (colloids): no chapter for it in the bank"
+  },
+  {
+   "number": "8",
+   "marks": 3,
+   "why": "Surface Chemistry (colloids): no chapter for it in the bank"
+  }
+ ]
+}

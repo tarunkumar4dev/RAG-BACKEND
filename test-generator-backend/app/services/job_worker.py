@@ -50,7 +50,7 @@ from app.services import smart_assignment_service as svc
 from app.services.answer_checker import (
     advanced, answer_mapping, cbse_policy, copy_check, key_confirm, leniency, map_detect, name_check,
     number_guard, or_groups, paper_max, portal_result, preprocess, reliability, result_fingerprint,
-    scheme_cache, upload_validation, verify,
+    scheme_cache, scheme_verify, upload_validation, verify,
 )
 from app.services.answer_checker.usage_cost import (
     _COUNTERS, _CHECKER_PRICES_USD, INR_PER_USD, _price_inr, add_usage, emit_usage_event, est_cost_inr,
@@ -581,6 +581,31 @@ class JobWorker:
                     f"gemini={gemini:.1f}s pages={gusage.get('pages')} calls={gusage.get('gemini_calls')}")
         return result, ordered, gusage
 
+    def _reread_if_near_zero(self, temps: list, rubric: dict, strictness: str, result, ordered, gusage):
+        """CHECKER_VERIFY: a copy that came back looking unread (nothing located, or near-zero) is read once
+        more before it is saved for review — but only when the per-copy billed-call budget and the run
+        deadline still allow a Gemini call. Keeps whichever read scored higher; never lowers marks and never
+        fails the copy on its own (a failed re-read keeps the first result). Returns (result, ordered, gusage)."""
+        if not scheme_verify.looks_unread(result):
+            return result, ordered, gusage
+        prior = int((self._run_usage or {}).get("billed_calls") or 0) \
+            + int(((getattr(self, "_job", None) or {}).get("usage") or {}).get("billed_calls") or 0)
+        left = (self._deadline - time.monotonic()) if self._deadline else None
+        if prior >= svc.MAX_BILLED_PER_COPY - 1 or (left is not None and left < GRADE_CALL_TIMEOUT_S + 20):
+            logger.info(f"[jobs] {self._job_tag} copy looks unread, but no budget/time for a re-read")
+            return result, ordered, gusage
+        t = time.time()
+        logger.info(f"[jobs] {self._job_tag} copy looks unread — reading once more")
+        try:
+            r2, o2, g2 = self._grade(temps, rubric, strictness)
+        except Exception as e:      # noqa: BLE001 — a failed re-read must never lose the first result
+            logger.warning(f"[jobs] {self._job_tag} re-read failed ({type(e).__name__}); keeping the first read")
+            return result, ordered, gusage
+        first = float(result.get("total_marks_awarded") or 0)
+        second = float(r2.get("total_marks_awarded") or 0)
+        logger.info(f"[jobs] {self._job_tag} re-read {second:g} vs first {first:g} in {time.time() - t:.1f}s")
+        return (r2, o2, g2) if second > first else (result, ordered, gusage)
+
     # ── rubric: ONE job per assignment + answer-key version, cached in check_sessions.rubric ──
     def _rubric_for_copy(self, job: dict, sheet: dict, session: dict, asg: dict, key: dict) -> Optional[dict]:
         """The cached rubric of the copy's key version, or None after parking the copy (rubric job queued /
@@ -711,6 +736,9 @@ class JobWorker:
                 reused = None if prior else self._reusable_rubric(job["teacher_id"], fps, session["id"])
                 if reused is None and not prior:     # the teacher's sessions with this paper may have been deleted
                     reused = scheme_cache.load(getattr(self, "storage", None), job["teacher_id"], fps)
+                if reused and not scheme_verify.reusable(reused):   # CHECKER_VERIFY: a cached scheme must still add up
+                    logger.info(f"[jobs] {self._job_tag} reused scheme does not add up — building a fresh one")
+                    reused = None
                 if reused:
                     rubric = {**reused, "reused_from_scheme": True}
                     logger.info(f"[jobs] {self._job_tag} same paper as an earlier check: scheme reused, no AI call")
@@ -729,7 +757,8 @@ class JobWorker:
                             try:
                                 rubric = svc.build_rubric(qp, key or None,
                                                           **({"teacher_total": total} if total else {}),
-                                                          **({"strengthen": True} if keyed else {}))
+                                                          **({"strengthen": True} if keyed else {}),
+                                                          **({"accept": True} if prior.get("verify_accepted") else {}))
                             finally:
                                 self._run_usage = add_usage(self._run_usage, meter.as_dict())
                 rubric["source_fingerprint"] = fingerprint
@@ -738,6 +767,16 @@ class JobWorker:
         except JobError:
             raise
         except Exception as e:
+            if isinstance(e, scheme_verify.SchemeMismatch):   # CHECKER_VERIFY: still does not add up after re-reads
+                logger.warning(f"[jobs] {self._job_tag} session scheme blocked: {e}")
+                if e.rubric is not None:              # keep it so the teacher can "check anyway" without a rebuild
+                    blocked = {k: v for k, v in e.rubric.items() if not k.startswith("_") and k != "build"}
+                    blocked["verify_blocked"] = {"problems": e.problems, "message": e.message}
+                    try:
+                        self.store.save_rubric_failed(session["id"], blocked, e.message)
+                    except Exception as se:  # noqa: BLE001 — the block still stands even if we could not store it
+                        logger.warning(f"[jobs] {self._job_tag} could not store blocked scheme: {type(se).__name__}")
+                raise JobError("KEY_MISSING", str(e), final=True)
             if isinstance(e, svc.ReplyTooLong):      # the photos are fine; the scheme is bigger than one reply
                 logger.warning(f"[jobs] {self._job_tag} session scheme too long even compact: split the paper")
                 raise JobError("KEY_MISSING", MSG["PAPER_TOO_LARGE"], final=True)
@@ -872,17 +911,26 @@ class JobWorker:
             t0 = time.time()
             strictness = session.get("strictness") or "medium"
             rubric = self._with_leniency(rubric, job["teacher_id"], strictness)   # before the fingerprint reads it
-            fp = None
+            # The same pages against the same scheme get the same marks: a second model call would only move them.
+            fp = result_fingerprint.compute(temps, rubric, strictness)
+            if (result_fingerprint.reusable(sheet.get("ai_result"), fp)
+                    and result_fingerprint.can_give_again(sheet.get("ai_result"), sheet.get("review_blocked"))):
+                self.store.restore_checked(sheet["id"])
+                self._finish_unchanged(job, "same pages and scheme as before")
+                return
+            others = self.store.fingerprinted_sheets(job["teacher_id"], sheet["id"])
+            if self._copy_earlier_result(job, sheet, fp, others):
+                self._finish_unchanged(job, "same result as this student's earlier check")
+                return
             if answer_mapping.enabled():
                 # Same pages already checked under another student of this teacher → stop, don't grade silently.
-                # (No "reuse the stored result" here: a job for an already-checked copy is always the teacher's
-                # explicit "Check again", which must grade fresh; the comparison is recorded as ai_result.recheck.)
-                fp = result_fingerprint.compute(temps, rubric, strictness)
-                dup = result_fingerprint.find_duplicate(fp, self.store.fingerprinted_sheets(job["teacher_id"], sheet["id"]))
+                dup = result_fingerprint.find_duplicate(fp, others)
                 if dup and not result_fingerprint.override(sheet):
                     raise JobError("BAD_FILE", result_fingerprint.duplicate_message(
                         dup, str(dup.get("session_id")) == str(session["id"])), final=True)
             result, ordered, gusage = self._grade(temps, rubric, strictness)
+            if scheme_verify.enabled():                # CHECKER_VERIFY: an unread-looking copy gets one more read
+                result, ordered, gusage = self._reread_if_near_zero(temps, rubric, strictness, result, ordered, gusage)
             result["_fp"] = fp
             with self._stage("save_pages"):
                 result["norm_pages"] = self._save_pages(job, ordered, "p", 0)
@@ -892,6 +940,44 @@ class JobWorker:
                 self._save_direct(job, sheet, session, rubric, result, meta, strictness)
         finally:
             _cleanup(temps)
+
+    def _finish_unchanged(self, job: dict, why: str) -> None:
+        """The copy has its marks without a model call: no audit row, so nothing counts as a check."""
+        self.store.finish(job["id"], True, usage=job.get("usage"))
+        self._meter_end(job, checked=False)
+        logger.info(f"[jobs] {self._job_tag} no AI call: {why}")
+
+    def _copy_earlier_result(self, job: dict, sheet: dict, fp: dict, others: list) -> bool:
+        """The same student's copy was already marked from these exact inputs in another check of this teacher:
+        give this copy that result (with its own copy of the page images). False → grade it as usual."""
+        for other_id in result_fingerprint.same_inputs(fp, others, sheet.get("student_name")):
+            src = self.store.row("check_sheets", other_id)
+            if (not src or str(src.get("teacher_id")) != str(job["teacher_id"])
+                    or not result_fingerprint.can_give_again(src.get("ai_result"), src.get("review_blocked"))):
+                continue
+            result = dict(src["ai_result"])
+            own = f"{job['teacher_id']}/{src['session_id']}/{src['id']}/"
+            pages = result.get("norm_pages") or []
+            images = [self.storage.download(SHEETS_BUCKET, p["path"])
+                      if str(p.get("path") or "").startswith(own) else None for p in pages]
+            if not pages or any(i is None for i in images):
+                continue                      # its page images are gone: the red pen would have nothing to draw on
+            folder = f"{job['teacher_id']}/{job['session_id']}/{job['sheet_id']}/norm"
+            result["norm_pages"] = []
+            for i, (page, data) in enumerate(zip(pages, images)):
+                path = f"{folder}/p{i}.jpg"
+                self.storage.upload(SHEETS_BUCKET, path, data, "image/jpeg")
+                result["norm_pages"].append({**page, "path": path})
+            fields = {"ai_result": result, "ai_marks": src["ai_marks"], "max_marks": src["max_marks"],
+                      "needs_review_reasons": src.get("needs_review_reasons") or [],
+                      "confidence": src.get("confidence"), "model_version": src.get("model_version"),
+                      "review_blocked": False}
+            if "key_version" in src and src.get("key_version") is not None:
+                fields["key_version"], fields["scheme_hash"] = src["key_version"], src.get("scheme_hash")
+            self.store.save_result(job["id"], sheet["id"], fields, None,
+                                   {**(job.get("checkpoint") or {}), "graded": True})
+            return True
+        return False
 
     def _sheet_file(self, path: str, folder: str, prefix: str, missing_msg: str, temps: list) -> str:
         """One file of a Check Copies session from the private answer-sheets bucket, only from the teacher's own
@@ -949,7 +1035,10 @@ class JobWorker:
         if keyed:          # a re-check because the answer key changed: only the changed questions move
             key_recheck_merge(sheet.get("ai_result"), result, rubric)
         self._second_check(result, rubric, strictness)
-        consistency_extras(result, result.pop("_fp", None), sheet.get("ai_result"), sheet.get("student_name"))
+        fp = result.pop("_fp", None)
+        consistency_extras(result, fp, sheet.get("ai_result"), sheet.get("student_name"))
+        if fp:                 # stored with every result, so the same inputs get these marks again (mapping v1 too)
+            result["fingerprints"] = fp
         grade_usage = result.get("usage") or {}
         graded_by = sorted(set(grade_usage.get("models") or []) |
                            ({grade_usage["model"]} if grade_usage.get("model") else set()))
@@ -970,6 +1059,11 @@ class JobWorker:
         portal_result.fill_deduction_reasons(result)
         number_guard.scrub(result, rubric)             # CHECKER_NUMBER_GUARD: drop a remark that quotes a wrong amount
         map_detect.annotate(result, rubric)            # CHECKER_HINDI_SST: a drawn answer is the teacher's to mark
+        scheme_verify.guard_result(result, rubric)     # CHECKER_VERIFY: no question above its max; total re-summed
+        if (rubric or {}).get("verify_accepted"):      # accepted mismatch → hold every copy for the teacher
+            _vp = scheme_verify.verify_scheme(rubric)  # (top-level or per-question) until it is approved
+            if _vp:
+                result["scheme_mismatch_unconfirmed"] = scheme_verify.describe(_vp)
         reasons, confidence, by_q = portal_result.review(result, rubric)
         blocking, integrity = portal_result.copy_integrity(result, sheet.get("pages"))
         model = (next((m for m in graded_by if m != svc.CHECKER_MODEL), None) or self._run_usage.get("model")
@@ -1023,6 +1117,11 @@ class JobWorker:
         portal_result.fill_deduction_reasons(result)
         number_guard.scrub(result, rubric)             # CHECKER_NUMBER_GUARD: drop a remark that quotes a wrong amount
         map_detect.annotate(result, rubric)            # CHECKER_HINDI_SST: a drawn answer is the teacher's to mark
+        scheme_verify.guard_result(result, rubric)     # CHECKER_VERIFY: no question above its max; total re-summed
+        if (rubric or {}).get("verify_accepted"):      # accepted mismatch → hold every copy for the teacher
+            _vp = scheme_verify.verify_scheme(rubric)  # (top-level or per-question) until it is approved
+            if _vp:
+                result["scheme_mismatch_unconfirmed"] = scheme_verify.describe(_vp)
         reasons, confidence, by_q = portal_result.review(result, rubric)
         blocking, integrity = portal_result.copy_integrity(result, sheet.get("pages"))
         model = (next((m for m in graded_by if m != svc.CHECKER_MODEL), None) or self._run_usage.get("model")

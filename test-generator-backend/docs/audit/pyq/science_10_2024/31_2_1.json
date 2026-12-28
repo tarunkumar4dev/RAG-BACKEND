@@ -1,0 +1,926 @@
+{
+ "exam": "CBSE",
+ "year": 2024,
+ "subject": "Science",
+ "class_grade": "10",
+ "paper": "31/2/1",
+ "source_pdf": "31_2_1_Science.pdf",
+ "questions": [
+  {
+   "question_number": "1",
+   "part": "A",
+   "chapter": "Chemical Reactions and Equations",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Solid Calcium oxide reacts vigorously with water to form Calcium hydroxide accompanied by the liberation of heat. From the information given above it may be concluded that this reaction",
+    "options": [
+     "is endothermic and pH of the solution formed is more than 7.",
+     "is exothermic and pH of the solution formed is 7.",
+     "is endothermic and pH of the solution formed is 7.",
+     "is exothermic and pH of the solution formed is more than 7."
+    ]
+   },
+   "hi": {
+    "text": "ठोस कैल्सियम ऑक्साइड जल से तीक्ष्ण अभिक्रिया करके कैल्सियम हाइड्रोक्साइड बनाता है तथा ऊष्मा का मोचन होता है। उपरोक्त सूचना से यह निष्कर्ष निकाला जा सकता है कि यह अभिक्रिया",
+    "options": [
+     "ऊष्माशोषी है तथा बनने वाले विलयन का pH 7 से अधिक है।",
+     "ऊष्माक्षेपी है तथा बनने वाले विलयन का pH 7 है।",
+     "ऊष्माशोषी है तथा बनने वाले विलयन का pH 7 है।",
+     "ऊष्माक्षेपी है तथा बनने वाले विलयन का pH 7 से अधिक है।"
+    ]
+   },
+   "answer": "D: is exothermic and pH of the solution formed is more than 7."
+  },
+  {
+   "question_number": "2",
+   "part": "A",
+   "chapter": "Acids, Bases and Salts",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Juice of tamarind turns blue litmus to red. It is because of the presence of an acid called :",
+    "options": [
+     "methanoic acid",
+     "acetic acid",
+     "tartaric acid",
+     "oxalic acid"
+    ]
+   },
+   "hi": {
+    "text": "इमली का रस नीले लिटमस को लाल कर देता है। इसका कारण इस रस में एक अम्ल की उपस्थिति होना है जिसका नाम है :",
+    "options": [
+     "मेथेनोइक अम्ल",
+     "एसिटिक अम्ल",
+     "टार्टरिक अम्ल",
+     "ऑक्सेलिक अम्ल"
+    ]
+   },
+   "answer": "C: tartaric acid"
+  },
+  {
+   "question_number": "3",
+   "part": "A",
+   "chapter": "Chemical Reactions and Equations",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Select from the following a process in which a combination reaction is involved :",
+    "options": [
+     "Black and White photography",
+     "Burning of coal",
+     "Burning of methane",
+     "Digestion of food"
+    ]
+   },
+   "hi": {
+    "text": "निम्नलिखित में से उस प्रक्रिया को चुनिए जिसमें संयोजन अभिक्रिया होती है :",
+    "options": [
+     "श्वेत-श्याम फोटोग्राफी",
+     "कोयले का जलना (दहन)",
+     "मेथेन का दहन",
+     "भोजन का पाचन"
+    ]
+   },
+   "answer": "B: Burning of coal"
+  },
+  {
+   "question_number": "4",
+   "part": "A",
+   "chapter": "Metals and Non-metals",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "The oxide which can react with HCl as well as KOH to give corresponding salt and water is",
+    "options": [
+     "CuO",
+     "Al2O3",
+     "Na2O",
+     "K2O"
+    ]
+   },
+   "hi": {
+    "text": "वह कौन सा ऑक्साइड है जो HCl से अभिक्रिया करने के साथ-साथ KOH से भी अभिक्रिया करके तदनुरूप लवण और जल बनाता है ?",
+    "options": [
+     "CuO",
+     "Al2O3",
+     "Na2O",
+     "K2O"
+    ]
+   },
+   "answer": "B: Al2O3"
+  },
+  {
+   "question_number": "5",
+   "part": "A",
+   "chapter": "Chemical Reactions and Equations",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Consider the following cases :\n(a) CaSO4 + Al ------>\n(b) CuSO4 + Ca ------>\n(c) FeSO4 + Cu ------>\n(d) ZnSO4 + Mg ------>\nThe cases in which new products will form are -",
+    "options": [
+     "(a) and (b)",
+     "(b) and (c)",
+     "(c) and (d)",
+     "(b) and (d)"
+    ]
+   },
+   "hi": {
+    "text": "निम्नलिखित प्रकरणों पर विचार कीजिए :\n(a) CaSO4 + Al ------>\n(b) CuSO4 + Ca ------>\n(c) FeSO4 + Cu ------>\n(d) ZnSO4 + Mg ------>\nइनमें से वह प्रकरण कौन से हैं जिनमें नए पदार्थ बनेंगे ?",
+    "options": [
+     "(a) और (b)",
+     "(b) और (c)",
+     "(c) और (d)",
+     "(b) और (d)"
+    ]
+   },
+   "answer": "D: (b) and (d)"
+  },
+  {
+   "question_number": "6",
+   "part": "A",
+   "chapter": "Chemical Reactions and Equations",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Identify the correct statement about the following reaction :\n2H2S + SO2 -----> 2H2O + S",
+    "options": [
+     "H2S is oxidising agent and SO2 is reducing agent.",
+     "H2S is reduced to sulphur.",
+     "SO2 is oxidising agent and H2S is reducing agent.",
+     "SO2 is oxidised to sulphur."
+    ]
+   },
+   "hi": {
+    "text": "निम्नलिखित अभिक्रिया के बारे में सही कथन चुनिए :\n2H2S + SO2 -----> 2H2O + S",
+    "options": [
+     "H2S उपचायक है तथा SO2 अपचायक है।",
+     "H2S सल्फर में अपचयित होता है।",
+     "SO2 उपचायक है तथा H2S अपचायक है।",
+     "SO2 सल्फर में उपचयित होता है।"
+    ]
+   },
+   "answer": "C: SO2 is oxidising agent and H2S is reducing agent."
+  },
+  {
+   "question_number": "7",
+   "part": "A",
+   "chapter": "Carbon and its Compounds",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Consider the following statements about homologous series of carbon compounds :\n(a) All succeeding members differ by - CH2 unit.\n(b) Melting point and boiling point increases with increasing molecular mass.\n(c) The difference in molecular masses between two successive members is 16 u.\n(d) C2H2 and C3H4 are NOT the successive members of alkyne series.\nThe correct statements are -",
+    "options": [
+     "(a) and (b)",
+     "(b) and (c)",
+     "(a) and (c)",
+     "(c) and (d)"
+    ]
+   },
+   "hi": {
+    "text": "कार्बन यौगिकों की सजातीय श्रेणी के बारे में नीचे दिए गए कथनों पर विचार कीजिए :\n(a) सभी उत्तरोत्तर (क्रमागत) सदस्यों के बीच - CH2 इकाई का अन्तर होता है।\n(b) आणविक द्रव्यमान में वृद्धि होने पर गलनांक और क्वथनांक में वृद्धि होती है।\n(c) दो क्रमागत सदस्यों के आणविक द्रव्यमानों के बीच 16 u का अन्तर होता है।\n(d) C2H2 और C3H4 एल्काइन श्रेणी के क्रमागत सदस्य नहीं हैं।\nइनमें सही कथन हैं -",
+    "options": [
+     "(a) और (b)",
+     "(b) और (c)",
+     "(a) और (c)",
+     "(c) और (d)"
+    ]
+   },
+   "answer": "A: (a) and (b)"
+  },
+  {
+   "question_number": "8",
+   "part": "A",
+   "chapter": "Life Processes",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "hard",
+   "en": {
+    "text": "Which of the following statement(s) is (are) true about human heart ?\n(a) Right atrium receives oxygenated blood from lungs through pulmonary artery.\n(b) Left atrium transfers oxygenated blood to left ventricle which sends it to various parts of the body.\n(c) Right atrium receives deoxygenated blood through vena cava from upper and lower body.\n(d) Left atrium transfers oxygenated blood to aorta which sends it to different parts of the body.",
+    "options": [
+     "(a)",
+     "(a) and (d)",
+     "(b) and (c)",
+     "(b) and (d)"
+    ]
+   },
+   "hi": {
+    "text": "मानव हृदय के विषय में निम्न में से कौन सा/से कथन सही है/हैं ?\n(a) दायाँ अलिन्द फुफ्फुस से फुफ्फुसीय धमनियों द्वारा ऑक्सीजनित रुधिर प्राप्त करता है।\n(b) बायाँ अलिन्द बाएँ निलय को ऑक्सीजनित रुधिर स्थानान्तरित करता है जो इसे शरीर के विभिन्न भागों को भेज देता है।\n(c) दायाँ अलिन्द ऊपरी और निचले शरीर से महाशिरा द्वारा अनॉक्सीजनित रुधिर प्राप्त करता है।\n(d) बायाँ अलिन्द महाधमनी को ऑक्सीजनित रुधिर स्थानान्तरित करता है जो इसे शरीर के विभिन्न भागों को भेज देता है।",
+    "options": [
+     "(a)",
+     "(a) और (d)",
+     "(b) और (c)",
+     "(b) और (d)"
+    ]
+   },
+   "answer": "C: (b) and (c)"
+  },
+  {
+   "question_number": "9",
+   "part": "A",
+   "chapter": "Control and Coordination",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Select out of the following a gland which does NOT occur as a pair in the human body :",
+    "options": [
+     "Pituitary",
+     "Ovary",
+     "Testis",
+     "Adrenal"
+    ]
+   },
+   "hi": {
+    "text": "निम्नलिखित में से उस ग्रंथि को चुनिए जो मानव शरीर में जोड़ों में नहीं पाई जाती है :",
+    "options": [
+     "पीयूष",
+     "अण्डाशय",
+     "वृषण",
+     "अधिबृक्क"
+    ]
+   },
+   "answer": "A: Pituitary"
+  },
+  {
+   "question_number": "10",
+   "part": "A",
+   "chapter": "Life Processes",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "In human respiratory system, when a person breathes in, the position of ribs and diaphragm will be :",
+    "options": [
+     "lifted ribs and curve/dome shaped diaphragm.",
+     "lifted ribs and flattened diaphragm.",
+     "relaxed ribs and flattened diaphragm.",
+     "relaxed ribs and curve/dome shaped diaphragm."
+    ]
+   },
+   "hi": {
+    "text": "मानव श्वसन तंत्र में जब कोई व्यक्ति श्वास अन्दर लेता है तो पसलियों की स्थिति और डायाफ्राम की स्थितियाँ क्या होती हैं ?",
+    "options": [
+     "पसलियाँ ऊपर उठी हुई तथा डायाफ्राम वक्रीय/उभार लिए होता है।",
+     "पसलियाँ ऊपर उठी हुई तथा डायाफ्राम चपटा होता है।",
+     "पसलियाँ शिथिल तथा डायाफ्राम चपटा होता है।",
+     "पसलियाँ शिथिल तथा डायाफ्राम वक्रीय/उभार लिए होता है।"
+    ]
+   },
+   "answer": "B: lifted ribs and flattened diaphragm."
+  },
+  {
+   "question_number": "12",
+   "part": "A",
+   "chapter": "Heredity",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "A cross made between two pea plants produces 50% tall and 50% short pea plants. The gene combination of the parental pea plants must be",
+    "options": [
+     "Tt and Tt",
+     "TT and Tt",
+     "Tt and tt",
+     "TT and tt"
+    ]
+   },
+   "hi": {
+    "text": "दो मटर के पौधों के बीच संकरण कराने पर 50% लम्बे पौधे तथा 50% बौने पौधे प्राप्त हुए । जनक पौधों का जीन संयोजन क्या था ?",
+    "options": [
+     "Tt और Tt",
+     "TT और Tt",
+     "Tt और tt",
+     "TT और tt"
+    ]
+   },
+   "answer": "C: Tt and tt"
+  },
+  {
+   "question_number": "13",
+   "part": "A",
+   "chapter": "The Human Eye and Colorful World",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "hard",
+   "en": {
+    "text": "Consider the following statements in the context of human eye :\n(a) The diameter of the eye ball is about 2.3 cm.\n(b) Iris is a dark muscular diaphragm that controls the size of the pupil.\n(c) Most of the refraction for the light rays entering the eye occurs at the crystalline lens.\n(d) While focusing on the objects at different distances the distance between the crystalline lens and the retina is adjusted by ciliary muscles.\nThe correct statements are –",
+    "options": [
+     "(a) and (b)",
+     "(a), (b) and (c)",
+     "(b), (c) and (d)",
+     "(a), (c) and (d)"
+    ]
+   },
+   "hi": {
+    "text": "मानव नेत्र के संदर्भ में नीचे दिए गए कथनों पर विचार कीजिए :\n(a) नेत्र गोलक का व्यास लगभग 2.3 cm होता है।\n(b) परितारिका गहरा पेशीय डायफ्राम होता है जो पुतली के साइज को नियंत्रित करता है।\n(c) नेत्र में प्रवेश करने वाली प्रकाश किरणों का अधिकांश अपवर्तन क्रिस्टलीय लेंस पर होता है।\n(d) विभिन्न दूरियों के बिम्बों को फोकसित करते समय retina और क्रिस्टलीय लेंस के बीच की दूरी पक्ष्माभी पेशियों द्वारा समायोजन की जाती है।\nइनमें सही कथन हैं –",
+    "options": [
+     "(a) और (b)",
+     "(a), (b) और (c)",
+     "(b), (c) और (d)",
+     "(a), (c) और (d)"
+    ]
+   },
+   "answer": "A: (a) and (b)"
+  },
+  {
+   "question_number": "14",
+   "part": "A",
+   "chapter": "Electricity",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "The maximum resistance of a network of five identical resistors of 1/5 Ω each can be –",
+    "options": [
+     "1 Ω",
+     "0.5 Ω",
+     "0.25 Ω",
+     "0.1 Ω"
+    ]
+   },
+   "hi": {
+    "text": "पाँच समसम प्रतिरोधकों के नेटवर्क का, जिसमें प्रत्येक प्रतिरोधक का प्रतिरोध 1/5 Ω है, अधिकतम प्रतिरोध कितना हो सकता है ?",
+    "options": [
+     "1 Ω",
+     "0.5 Ω",
+     "0.25 Ω",
+     "0.1 Ω"
+    ]
+   },
+   "answer": "A: 1 Ω"
+  },
+  {
+   "question_number": "16",
+   "part": "A",
+   "chapter": "Magnetic Effects of Electric Current",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Strength of magnetic field produced by a current carrying solenoid DOES NOT depend upon :",
+    "options": [
+     "number of turns in the solenoid",
+     "direction of the current flowing through it",
+     "radius of solenoid",
+     "material of core of the solenoid"
+    ]
+   },
+   "hi": {
+    "text": "किसी धारावाही परिनालिका द्वारा उत्पन्न चुंबकीय क्षेत्र की तीव्रता निम्नलिखित में से किस पर निर्भर नहीं करती है ?",
+    "options": [
+     "परिनालिका में फेरों की संख्या",
+     "परिनालिका से प्रवाहित धारा की दिशा",
+     "परिनालिका की त्रिज्या",
+     "परिनालिका के क्रोड का पदार्थ"
+    ]
+   },
+   "answer": "B: direction of the current flowing through it"
+  },
+  {
+   "question_number": "17",
+   "part": "A",
+   "chapter": "Metals and Non-metals",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Assertion (A) : Different metals have different reactivities with water and dilute acids.\nReason (R) : Extraction of a metal from its ore depends on its position in the reactivity series.",
+    "options": [
+     "Both (A) and (R) are true and (R) is the correct explanation of (A).",
+     "Both (A) and (R) are true, but (R) is not the correct explanation of (A).",
+     "(A) is true, but (R) is false.",
+     "(A) is false, but (R) is true."
+    ]
+   },
+   "hi": {
+    "text": "अभिकथन (A) : विभिन्न धातुओं की जल तथा तनु अम्लों के साथ सक्रियता भिन्न-भिन्न होती है।\nकारण (R) : किसी धातु का उसके अयस्क से निष्कर्षण उसकी सक्रियता श्रेणी में स्थिति पर निर्भर करता है।",
+    "options": [
+     "(A) और (R) दोनों सही हैं तथा (R) द्वारा (A) की सही व्याख्या हो रही है।",
+     "(A) और (R) दोनों सही हैं, परन्तु (R) द्वारा (A) की सही व्याख्या नहीं हो रही है।",
+     "(A) सही है, परन्तु (R) गलत है।",
+     "(A) गलत है, परन्तु (R) सही है।"
+    ]
+   },
+   "answer": "B: Both (A) and (R) are true, but (R) is not the correct explanation of (A)."
+  },
+  {
+   "question_number": "18",
+   "part": "A",
+   "chapter": "Heredity",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Assertion (A) : Human female has a perfect pair of sex chromosome.\nReason (R) : Sex chromosome contributed by the human male in the zygote decides the sex of a child.",
+    "options": [
+     "Both (A) and (R) are true and (R) is the correct explanation of (A).",
+     "Both (A) and (R) are true, but (R) is not the correct explanation of (A).",
+     "(A) is true, but (R) is false.",
+     "(A) is false, but (R) is true."
+    ]
+   },
+   "hi": {
+    "text": "अभिकथन (A) : मानव मादा में लिंग गुणसूत्रों का परिपूर्ण जोड़ा होता है।\nकारण (R) : युग्मज में मानव नर के लिंग-गुणसूत्र का योगदान शिशु के लिंग का निर्धारण करता है।",
+    "options": [
+     "(A) और (R) दोनों सही हैं तथा (R) द्वारा (A) की सही व्याख्या हो रही है।",
+     "(A) और (R) दोनों सही हैं, परन्तु (R) द्वारा (A) की सही व्याख्या नहीं हो रही है।",
+     "(A) सही है, परन्तु (R) गलत है।",
+     "(A) गलत है, परन्तु (R) सही है।"
+    ]
+   },
+   "answer": "B: Both (A) and (R) are true, but (R) is not the correct explanation of (A)."
+  },
+  {
+   "question_number": "19",
+   "part": "A",
+   "chapter": "The Human Eye and Colorful World",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Assertion (A) : Myopic eye cannot see distant objects distinctly.\nReason (R) : For the correction of myopia converging lenses of appropriate power are prescribed by eye-surgeons.",
+    "options": [
+     "Both (A) and (R) are true and (R) is the correct explanation of (A).",
+     "Both (A) and (R) are true, but (R) is not the correct explanation of (A).",
+     "(A) is true, but (R) is false.",
+     "(A) is false, but (R) is true."
+    ]
+   },
+   "hi": {
+    "text": "अभिकथन (A) : निकट-दृष्टि दोष युक्त नेत्र दूरस्थ बिम्बों को स्पष्ट नहीं देख सकता है।\nकारण (R) : नेत्र चिकित्सक निकट-दृष्टि दोष के संशोधन के लिए उपयुक्त क्षमता के अभिसारी लेंस का निर्धारण करते हैं।",
+    "options": [
+     "(A) और (R) दोनों सही हैं तथा (R) द्वारा (A) की सही व्याख्या हो रही है।",
+     "(A) और (R) दोनों सही हैं, परन्तु (R) द्वारा (A) की सही व्याख्या नहीं हो रही है।",
+     "(A) सही है, परन्तु (R) गलत है।",
+     "(A) गलत है, परन्तु (R) सही है।"
+    ]
+   },
+   "answer": "C: (A) is true, but (R) is false."
+  },
+  {
+   "question_number": "20",
+   "part": "A",
+   "chapter": "Magnetic Effects of Electric Current",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Assertion (A) : The deflection of a compass needle placed near a current carrying wire decreases when the magnitude of an electric current in the wire is increased.\nReason (R) : Strength of the magnetic field at a point due to a current carrying conductor increases on increasing the current in the conductor.",
+    "options": [
+     "Both (A) and (R) are true and (R) is the correct explanation of (A).",
+     "Both (A) and (R) are true, but (R) is not the correct explanation of (A).",
+     "(A) is true, but (R) is false.",
+     "(A) is false, but (R) is true."
+    ]
+   },
+   "hi": {
+    "text": "अभिकथन (A) : जब किसी धारावाही तार से प्रवाहित धारा के परिमाण में वृद्धि होती है तो उसके निकट रखी चुम्बकीय सुई के विक्षेपण में कमी हो जाती है।\nकारण (R) : किसी धारावाही चालक के निकट स्थित किसी बिन्दु पर चुम्बकीय क्षेत्र की तीव्रता धारा में वृद्धि के साथ बढ़ती है।",
+    "options": [
+     "(A) और (R) दोनों सही हैं तथा (R) द्वारा (A) की सही व्याख्या हो रही है।",
+     "(A) और (R) दोनों सही हैं, परन्तु (R) द्वारा (A) की सही व्याख्या नहीं हो रही है।",
+     "(A) सही है, परन्तु (R) गलत है।",
+     "(A) गलत है, परन्तु (R) सही है।"
+    ]
+   },
+   "answer": "D: (A) is false, but (R) is true."
+  },
+  {
+   "question_number": "21(a)",
+   "part": "B",
+   "chapter": "Chemical Reactions and Equations",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "\"No precipitation reaction can occur without exchange of ions between the two reactants.\" Justify this statement giving a balanced chemical equation for the reaction.",
+    "options": []
+   },
+   "hi": {
+    "text": "“दो अभिकर्मकों के बीच यदि आयनों का आदान-प्रदान न हो तो कोई भी अवक्षेपण अभिक्रिया नहीं हो सकती है ।” अभिक्रिया का संतुलित रासायनिक समीकरण देकर इस कथन की पुष्टि कीजिए ।",
+    "options": []
+   },
+   "answer": "Exchange of ions can take place only in a double displacement (precipitation) reaction where one of the products gets precipitated.\nNa2SO4 (aq) + BaCl2 (aq) → BaSO4 (s) + 2NaCl (aq)"
+  },
+  {
+   "question_number": "21(b)",
+   "part": "B",
+   "chapter": "Chemical Reactions and Equations",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "Giving one example of each, differentiate between a displacement reaction and a double displacement reaction.",
+    "options": []
+   },
+   "hi": {
+    "text": "प्रत्येक का एक-एक उदाहरण देते हुए विस्थापन अभिक्रिया और द्वि-विस्थापन अभिक्रिया के बीच विभेड कीजिए ।",
+    "options": []
+   },
+   "answer": "Displacement reaction: More reactive metal displaces a less reactive metal. / No exchange of ions takes place. CuSO4 + Fe → FeSO4 + Cu\nDouble displacement reaction: An exchange of ions between the reactants takes place. Na2SO4 + BaCl2 → BaSO4 + 2NaCl"
+  },
+  {
+   "question_number": "22",
+   "part": "B",
+   "chapter": "Life Processes",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "easy",
+   "en": {
+    "text": "Photosynthesis takes place in the leaves and the food prepared by it reaches other parts of the plants. Name the process involved and explain it.",
+    "options": []
+   },
+   "hi": {
+    "text": "प्रकाश-संश्लेषण पत्तियो में होता है और इनके द्वारा बना भोजन पौधे के अन्य भागों में पहुँच जाता है । इसमें सम्मिलित प्रक्रिया का नाम लिखिए और उसकी व्याख्या कीजिए ।",
+    "options": []
+   },
+   "answer": "Translocation\nTransport of soluble products or food prepared by photosynthesis, through phloem in the sieve tubes with the help of companion cells, both in upward and downward directions by utilising energy."
+  },
+  {
+   "question_number": "23",
+   "part": "B",
+   "chapter": "Heredity",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "\"Stability of DNA in a species is ensured during sexual reproduction.\" Justify the statement.",
+    "options": []
+   },
+   "hi": {
+    "text": "“लैंगिक जनन के समय किसी स्पीशीज़ में DNA का स्थायित्व सुनिश्चित होता है ।” इस कथन की पुष्टि कीजिए ।",
+    "options": []
+   },
+   "answer": "Every germ cell takes one chromosome from each pair, either maternal or paternal origin.\nWhen two germ cells from parents combine, it will restore the original number of chromosomes in the progeny ensuring the stability of DNA of the species."
+  },
+  {
+   "question_number": "24(a)",
+   "part": "B",
+   "chapter": "Light Reflection and Refraction",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "easy",
+   "en": {
+    "text": "State two laws of refraction of light.",
+    "options": []
+   },
+   "hi": {
+    "text": "प्रकाश के अपवर्तन के दो नियम लिखिए ।",
+    "options": []
+   },
+   "answer": "The incident ray, the refracted ray and the normal to the interface of two transparent media at the point of incidence, all lie in the same plane.\nThe ratio of the sine of angle of incidence to the sine of angle of refraction is a constant, for the light of a given colour and for the given pair of media."
+  },
+  {
+   "question_number": "24(b)",
+   "part": "B",
+   "chapter": "Light Reflection and Refraction",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "Define the term absolute refractive index of a medium. A ray of light enters from vacuum to glass of absolute refractive index 1.5. Find the speed of light in glass. The speed of light in vacuum is 3 × 10^8 m/s.",
+    "options": []
+   },
+   "hi": {
+    "text": "किसी माध्यम के निरपेक्ष अपवर्तनांक की परिभाषा लिखिए । कोई प्रकाश किरण निर्वात से अपवर्तनांक 1.5 के काँच में प्रवेश करती है । काँच में प्रकाश की चाल ज्ञात कीजिए । निर्वात में प्रकाश की चाल 3 × 10^8 m/s है ।",
+    "options": []
+   },
+   "answer": "Absolute refractive index of a medium is the ratio of speed of light in air/vacuum to the speed of light in the given medium.\nvm = c / nm\n2 × 10^8 m/s"
+  },
+  {
+   "question_number": "26",
+   "part": "B",
+   "chapter": "Our Environment",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "easy",
+   "en": {
+    "text": "Name the term used for the materials which cannot be broken down by biological processes. Give two ways by which they harm various components of an ecosystem.",
+    "options": []
+   },
+   "hi": {
+    "text": "उन पदार्थों के लिए उपयोग होने वाले पद का नाम लिखिए जिनका विखण्डन जैविक प्रक्रियाओं द्वारा नहीं किया जा सकता है । उन दो तरीकों का उल्लेख कीजिए जिनसे वे किसी पारितंत्र के विभिन्न घटकों को हानि पहुँचाते हैं ।",
+    "options": []
+   },
+   "answer": "Non-biodegradable substances\nThey are inert and persist in the environment for long time and cause pollution.\nCause Biological magnification"
+  },
+  {
+   "question_number": "27",
+   "part": "C",
+   "chapter": "Chemical Reactions and Equations",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "It is observed that Calcium on reaction with water floats on its surface. Explain why it happens. Also write a balanced chemical equation for the reaction that occurs. What happens when the aqueous solution of the product of this reaction reacts with Carbon dioxide gas ? Write a balanced chemical equation for the reaction.",
+    "options": []
+   },
+   "hi": {
+    "text": "यह प्रेक्षण किया गया है कि कैल्सियम जल से अभिक्रिया करके उसके पृष्ठ पर तैरने लगता है। व्याख्या कीजिए ऐसा क्यों होता है। होने वाली अभिक्रिया का संतुलित रासायनिक समीकरण भी लिखिए। क्या होता है जब इस अभिक्रिया के उत्पाद के जलीय विलयन की कार्बन डाईऑक्साइड गैस से अभिक्रिया होती है ? अभिक्रिया का संतुलित रासायनिक समीकरण लिखिए।",
+    "options": []
+   },
+   "answer": "Bubbles of hydrogen gas formed stick to the surface of calcium and make it lighter than water.\nCa(s) + 2H2O(l) → Ca(OH)2(aq) + H2(g)\nThe solution formed turns milky.\nCa(OH)2(aq) + CO2(g) → CaCO3(s) + H2O(l)"
+  },
+  {
+   "question_number": "28",
+   "part": "C",
+   "chapter": "Metals and Non-metals",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Draw a labelled diagram to show electrolytic refining of copper. State what happens when electric current is passed through the electrolyte taken in this case.",
+    "options": []
+   },
+   "hi": {
+    "text": "कॉपर के विद्युत-अपघटनी परिष्करण को दर्शाने के लिए नामांकित आरेख खींचिए । उल्लेख कीजिए कि क्या होता है जब इस प्रकरण में विद्युत-अपघट्य से विद्युत धारा प्रवाहित की जाती है ।",
+    "options": []
+   },
+   "answer": "Diagram- Refer Figure 3.12 page 52 NCERT with 2 Labellings : Electrodes and Electrolyte.\nWhen a current is passed through an aquous solution of CuSO4, the pure metal from the anode dissolves in the electrolyte (CuSO4 solution) and equivalent amount of pure copper from CuSO4 solution is deposited on the cathode."
+  },
+  {
+   "question_number": "29(a)",
+   "part": "C",
+   "chapter": "Life Processes",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Give reasons for the following : (i) Alveoli in lungs are richly supplied with blood capillaries. (ii) Respiratory pigment in the blood takes up oxygen and not carbon dioxide. (iii) During anaerobic respiration, a 3-carbon molecule is formed as an end product instead of CO2 in human beings.",
+    "options": []
+   },
+   "hi": {
+    "text": "निम्नलिखित के लिए कारण दीजिए : (i) फुफ्फुस में कृपिकाओं में रुधिर वाहिकाओं का विस्तीर्ण जाल होता है । (ii) रुधिर में श्वसन वर्णक ऑक्सीजन लेता है, कार्बन डाइऑक्साइड नहीं । (iii) मानव शरीर में अवायवीय श्वसन के समय अन्तिम उत्पाद के रूप में CO2 के स्थान पर 3-कार्बन अणु बनता है ।",
+    "options": []
+   },
+   "answer": "To facilitate efficient exchange of gases. It has high affinity for oxygen. Lack of oxygen does not oxidise glucose completely and forms a 3-Carbon molecule or lactic acid."
+  },
+  {
+   "question_number": "29(b)",
+   "part": "C",
+   "chapter": "Life Processes",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "(i) Name the movements that occur all along the gut in human digestive system. How do they help in digestion ? (ii) Where is bile juice stored in human body ? List two roles of bile juice.",
+    "options": []
+   },
+   "hi": {
+    "text": "(i) मानव पाचन तंत्र में आहार नली के हर भाग में होने वाली गति का नाम लिखिए । ये गतियाँ पाचन में किस प्रकार सहायता करती हैं ? (ii) मानव शरीर में पित्त रस कहाँ संचित होता है ? पित्त रस की दो भूमिकाओं की सूची बनाइए ।",
+    "options": []
+   },
+   "answer": "Peristaltic movements. Muscles contract rhythmically in order to push the food forward in a regulated manner to be digested properly. Gall bladder. Two roles: Emulsification of fats, Makes the acidic medium alkaline."
+  },
+  {
+   "question_number": "30",
+   "part": "C",
+   "chapter": "How do Organisms Reproduce",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "hard",
+   "en": {
+    "text": "Explain the events that take place once a sperm reaches the oviduct till it becomes a foetus. Write the role of placenta in pregnancy.",
+    "options": []
+   },
+   "hi": {
+    "text": "अण्डवाहिका में शुक्राणु के प्रवेश करने से गर्भ (भ्रूण) बनने तक होने वाली घटनाओं की व्याख्या कीजिए । गर्भावस्था के पश्चात् प्लेसेंटा की भूमिका का उल्लेख कीजिए ।",
+    "options": []
+   },
+   "answer": "In the oviduct, sperm encounters the egg and fertilisation takes place.\nThe fertilized egg (zygote) starts dividing and forms a ball of cells or embryo.\nEmbryo is implanted in the lining of the uterus, where it continues to grow and develops organs to become a foetus.\nProvides a large surface area for glucose and oxygen to pass from the mother to the embryo.\nWaste generated by the embryo will be removed by transferring them into the mother's blood."
+  },
+  {
+   "question_number": "31(a)",
+   "part": "C",
+   "chapter": "The Human Eye and Colorful World",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "(a) Define the term power of accommodation of human eye. Write the name of the part of eye which plays a major role in the process of accommodation and explain what happens when human eye focuses (i) nearby objects and (ii) distant objects.",
+    "options": []
+   },
+   "hi": {
+    "text": "(a) मानव नेत्र की समंजन क्षमता की परिभाषा लिखिए। समंजन की प्रक्रिया में प्रमुख भूमिका निभाने वाले नेत्र के भाग का नाम लिखिए और व्याख्या कीजिए कि क्या होता है जब मानव नेत्र किसी (i) निकट स्थित बिम्ब, तथा (ii) दूरस्थ बिम्ब को फोकसित करता है।",
+    "options": []
+   },
+   "answer": "Ability of the eye lens to adjust its focal length.\nCiliary muscles\n(i) While focusing on nearby objects ciliary muscles contract, eye lens becomes thick and its focal length decreases.\n(ii) While focusing on distant objects ciliary muscles relax, eye lens becomes thin and its focal length increases."
+  },
+  {
+   "question_number": "32",
+   "part": "C",
+   "chapter": "Magnetic Effects of Electric Current",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Draw a diagram to show the pattern of magnetic field lines on a horizontal sheet of paper due to a straight conductor passing through its centre and carrying current vertically upwards. Mark on it (i) the direction of current in the conductor and (ii) the corresponding magnetic field lines. State right hand thumb rule and check whether the directions marked by you are in accordance with this rule or not.",
+    "options": []
+   },
+   "hi": {
+    "text": "किसी सीधे धारावाही चालक, जिससे ऊर्ध्वाधर अधोमुखी धारा प्रवाहित हो रही है तथा किसी क्षैतिज कागज की शीट के केन्द्र से गुजर रहा है, के कारण उत्पन्न चुंबकीय क्षेत्र रेखाओं का पैटर्न दर्शाने के लिए आरेख खींचिए । इस आरेख में (i) चालक में विद्युत धारा की दिशा तथा (ii) तदनुरूपी चुंबकीय क्षेत्र रेखाओं की दिशा दर्शाइए । दक्षिण हस्त अंगुष्ठ नियम लिखिए और जाँच कीजिए कि क्या आपके द्वारा अंकित दिशाएँ उस नियम के अनुसार ही अंकित की गई हैं या नहीं।",
+    "options": []
+   },
+   "answer": "Direction of Current\nDirection of magnetic field lines\nWhen a current-carrying straight conductor is being held in right-hand such that the thumb points towards the direction of current, then fingers will wrap around the conductor in the direction of the magnetic field lines."
+  },
+  {
+   "question_number": "33",
+   "part": "C",
+   "chapter": "Our Environment",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Use of pesticides to protect our crops affect organisms at various trophic levels especially human beings. Name the phenomenon involved and explain how does it happen.",
+    "options": []
+   },
+   "hi": {
+    "text": "अपनी फसलों की सुरक्षा के लिए पीड़नाशियों का उपयोग विभिन्न पोषी स्तरों के जीवों, विशेषकर मानव जाति को प्रभावित करता है। इसमें होने वाली परिघटना का नाम लिखिए और व्याख्या कीजिए कि यह किस प्रकार होता है।",
+    "options": []
+   },
+   "answer": "Phenomenon – Biological Magnification /Biomagnification\nPesticides are washed down into the soil and water bodies.\nFrom the soil pesticides are absorbed by crop plants along with water and minerals and enter the food chain.\nThese chemicals are non-biodegradable and get accumulated progressively at each trophic level.\nAs human beings occupy the top level in any food chain, the maximum concentration of these chemicals gets accumulated in our bodies."
+  },
+  {
+   "question_number": "34(a)",
+   "part": "D",
+   "chapter": "Carbon and its Compounds",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "(i) Give reason why carbon can neither form C4+ cations nor C4- anions but form covalent compounds.\n(ii) What is homologous series of carbon compound ? Write the molecular formula of any two consecutive members of homologous series of aldehydes.\n(iii) Draw the structure of the molecule of cyclohexane (C6H12).",
+    "options": []
+   },
+   "hi": {
+    "text": "(i) कारण दीजिए कि कार्बन क्यों न तो C4+ धनायन बना सकता है और न ही C4- ऋणायन बना सकता है, परन्तु यह सहसंयोजी आबन्ध बनाता है।\n(ii) कार्बन-यौगिकों की समजातीय श्रेणी किसे कहते हैं ? एल्डिहाइडों की समजातीय श्रेणी के किन्हीं दो क्रमागत सदस्यों के आण्विक सूत्र लिखिए।\n(iii) साइक्लोहेक्सेन (C6H12) के अणु की संरचना खींचिए।",
+    "options": []
+   },
+   "answer": "(i) Carbon cannot form C4+ cations because removal of 4 electrons from a carbon atom would require a large amount of energy and it cannot form C4- anion because it would be difficult for the nucleus with 6 protons to hold 10 electrons. Thus it shares electrons to form covalent compounds.\n(ii) A series of compounds in which the same functional group substitutes for hydrogen in a carbon chain / series of compounds having same functional group and similar chemical properties. CH3CHO, C2H5CHO\n(iii) Structure of cyclohexane (C6H12)"
+  },
+  {
+   "question_number": "34(b)",
+   "part": "D",
+   "chapter": "Carbon and its Compounds",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "(i) Name a commercially important carbon compound having functional group -OH and write its molecular formula.\n(ii) Write chemical equation to show its reaction with\n(1) Sodium metal\n(2) Excess conc. sulphuric acid\n(3) Ethanoic acid in the presence of an acid catalyst\n(4) Acidified potassium dichromate\nAlso write the name of the product formed in each case.",
+    "options": []
+   },
+   "hi": {
+    "text": "(i) प्रकार्यात्मक समूह -OH के औद्योगिक दृष्टि से महत्वपूर्ण कार्बन यौगिक का नाम और उसका आण्विक सूत्र लिखिए।\n(ii) इस यौगिक की निम्नलिखित अभिक्रिया के रासायनिक समीकरण लिखिए :\n(1) सोडियम धातु\n(2) आधिक्य सांद्र सल्फ्यूरिक अम्ल\n(3) किसी अम्ल उत्प्रेरक की उपस्थिति में एथेनोइक अम्ल\n(4) अम्लीयकृत पोटैशियम डाइक्रोमेट\nप्रत्येक प्रकरण में बनने वाले उत्पाद का नाम भी लिखिए।",
+    "options": []
+   },
+   "answer": "(i) Ethanol - C2H5OH\n(ii) (1) 2 C2H5OH + 2Na -> 2 C2H5ONa + H2 (Sodium Ethoxide)\n(2) C2H5OH -> (Excess conc. H2SO4, 443 K) -> CH2 = CH2 + H2O (Ethene)\n(3) C2H5OH + CH3COOH -> (Acid Catalyst) -> CH3COOC2H5 + H2O (Ester)\n(4) C2H5OH -> (Acidified K2Cr2O7) -> CH3COOH (Ethanoic acid)"
+  },
+  {
+   "question_number": "35(a)",
+   "part": "D",
+   "chapter": "Control and Coordination",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "(i) Distinguish between hormonal co-ordination in plants and animals.\n(ii) Which part of the brain is responsible for -\n(1) intelligence\n(2) riding a bicycle\n(3) vomiting\n(4) controlling hunger\n(iii) How is brain and spinal-cord protected against mechanical injuries ?",
+    "options": []
+   },
+   "hi": {
+    "text": "(i) पादपों एवं जन्तुओं में होने वाले हॉर्मीनी समन्वय के बीच विभेद कीजिए।\n(ii) मानव मस्तिष्क का कौन सा भाग निम्नलिखित के लिए उत्तरदायी है ?\n(1) बोधगम्यता\n(2) साईकिल चलाना\n(3) उल्टी आना\n(4) भूख पर नियंत्रण\n(iii) यांत्रिक आघातों (चोटों) से मस्तिष्क और मेरुरज्जु की सुरक्षा किस प्रकार होती है ?",
+    "options": []
+   },
+   "answer": "(i) Plants: Hormonal coordination by simple diffusion, no specialised glands involved. Animals: Transported through blood to target organ, hormone released by endocrine glands.\n(ii) (1) Cerebrum/forebrain (2) cerebellum/hindbrain (3) medulla/hindbrain (4) hypothalamus/forebrain\n(iii) Brain - Bony box/skull/cranium/fluid filled balloon in skull. Spinal cord - Backbone/Vertebral column."
+  },
+  {
+   "question_number": "35(b)",
+   "part": "D",
+   "chapter": "Control and Coordination",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "(i) What are tropic movements ? Give an example of a plant hormone which (1) inhibits growth and (2) promotes cell division.\n(ii) Explain directional movement of a tendril in pea plant in response to touch. Name the hormone responsible for this movement.",
+    "options": []
+   },
+   "hi": {
+    "text": "(i) अनुवर्ती गति किसे कहते हैं ? उस पादप हॉर्मीॅन का एक उदाहरण दीजिए (1) जो वृद्धि का संदमन करता है, तथा (2) जो कोशिका विभाजन को प्रेरित करता है।\n(ii) स्पर्श की अनुक्रिया में मटर के पौधे के प्रतान की दैशिक गति की व्याख्या कीजिए। इस गति के लिए उत्तरदायी हॉर्मीॅन का नाम लिखिए।",
+    "options": []
+   },
+   "answer": "(i) Plant growth movements in response to stimuli in a particular direction / directional movements due to light, gravity etc. (1) Plant growth inhibitor: Abscisic Acid (2) Promotes cell division: Cytokinins\n(ii) When the tendrils come in contact with any support, auxins move away from the point of contact of the support. More growth occurs on the side away from the support. As a result, unequal growth occurs on its two sides and thus tendrils coil/ circle around the support. Hormone: Auxins"
+  },
+  {
+   "question_number": "36",
+   "part": "D",
+   "chapter": "Light Reflection and Refraction",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "hard",
+   "en": {
+    "text": "(a) Upper half of a convex lens is covered with a black paper. Draw a ray diagram to show the formation of image of an object placed at a distance of 2F from such a lens. Mention the position and nature of the image formed. State the observable difference in the image obtained if the lens is uncovered. Give reason to justify your answer.\n(b) An object is placed at a distance of 30 cm from the optical centre of a concave lens of focal length 15 cm. Use lens formula to determine the distance of the image from the optical centre of the lens.",
+    "options": []
+   },
+   "hi": {
+    "text": "(a) किसी उत्तल लेंस का ऊपरी आधा भाग काले कागज़ से ढका है। इस लेंस से 2F की दूरी पर स्थित किसी बिम्ब का प्रतिबिम्ब बनना दर्शाने के लिए किरण आरेख खींचिए। बनने वाले प्रतिबिम्ब की स्थिति और प्रकृति का उल्लेख कीजिए। यदि लेंस से काले कागज़ को हटा दिया जाए तो प्रतिबिम्ब में अब दिखाई देने योग्य अन्तर का उल्लेख कीजिए। अपने उत्तर की पुष्टि के लिए कारण दीजिए।\n(b) कोई बिम्ब 15 cm फोकस दूरी के किसी अवतल लेंस के प्रकाशिक केन्द्र से 30 cm दूरी पर स्थित है। लेंस-सूत्र का उपयोग करके प्रतिबिम्ब की लेंस के प्रकाशिक केन्द्र से दूरी ज्ञात कीजिए।",
+    "options": []
+   },
+   "answer": "(a) Position of image: at 2F on the other side of the lens. Nature of image: Real and inverted. Observable difference if uncovered: The brightness of the image will increase. Reason: More number of rays will pass through the lens to form the image.\n(b) u = -30 cm, f = -15 cm, v = -10 cm"
+  },
+  {
+   "question_number": "37",
+   "part": "E",
+   "chapter": "Acids, Bases and Salts",
+   "question_type": "case_study",
+   "marks": 4,
+   "difficulty": "medium",
+   "en": {
+    "text": "Salts play a very important role in our daily life. Sodium chloride which is known as common salt is used almost in every kitchen. Baking soda is also a salt used in faster cooking as well as in baking industry. The family of salts is classified on the basis of cations and anions present in them. (a) Identify the acid and base from which Sodium chloride is formed. (b) Find the cation and the anion present in Calcium sulphate. (c) \"Sodium chloride and washing soda both belong to the same family of salts.\" Justify this statement. OR (c) Define the term pH scale. Name the salt obtained by the reaction of Potassium hydroxide and Sulphuric acid and give the pH value of its aqueous solution.",
+    "options": []
+   },
+   "hi": {
+    "text": "लवणों की हमारे दैनिक जीवन में अत्यंत महत्वपूर्ण भूमिका होती है। सोडियम क्लोराइड जिसे साधारण नमक कहते हैं, का उपयोग लगभग सभी रसोघरों में होता है। बेकिंग सोडा भी एक लवण ही है जिसका उपयोग भोजन को शीघ्र पकाने के साथ-साथ बेकिंग उद्योगों में भी किया जाता है। लवणों का वर्गीकरण उनमें उपस्थित ऋणायनों और धनायनों के आधार पर किया जाता है। (a) उस अम्ल और उस क्षारक की पहचान कीजिए जिससे मिलकर सोडियम क्लोराइड बनता है। (b) कैल्शियम सल्फेट में उपस्थित ऋणायन और धनायन ज्ञात कीजिए। (c) \"सोडियम क्लोराइड और धोने का सोडा एक ही परिवार के लवण हैं।\" इस कथन की पुष्टि कीजिए। अथवा (c) pH स्केल की परिभाषा दीजिए। पोटेशियम हाइड्रोक्साइड और सल्फ्यूरिक अम्ल की अभिक्रिया से बनने वाले लवण का नाम तथा इस लवण के जलীয় विलयन का pH मान लिखिए।",
+    "options": []
+   },
+   "answer": "(a) Acid – HCl, Base – NaOH. (b) Cation Ca2+ Anion SO4 2–. (c) Salts having same cations but different anions belong to the same family of salts. e.g. sodium chloride (NaCl) and Washing Soda/sodium carbonate (Na2CO3) both have Na+ as cation. OR (c) A scale for measuring hydrogen ion (H+) concentration in a solution is called pH scale. Potassium Sulphate / K2SO4, pH = 7"
+  },
+  {
+   "question_number": "38",
+   "part": "E",
+   "chapter": "How do Organisms Reproduce",
+   "question_type": "case_study",
+   "marks": 4,
+   "difficulty": "medium",
+   "en": {
+    "text": "Asexual reproduction involves a single parent to produce offsprings without the formation of gametes. It occurs by the following ways : Fission, Budding, Fragmentation, Spore formation and Regeneration. In one of the methods like regeneration, Planaria A is cut horizontally into three pieces – L, M and N and Planaria B is cut vertically into two equal halves – O and P. (a) Which of the cut pieces of the two Planaria could regenerate to form a complete organism ? (b) Give an example of another organism which follows the same mode of reproduction as Planaria. (c) What is the meaning of 'development' in regeneration ? OR (c) Differentiate between regeneration and fragmentation.",
+    "options": []
+   },
+   "hi": {
+    "text": "अलैंगिक जनन द्वारा संतति उत्पन्न करने में एकल जनक भाग लेता है और इसमें युग्मज नहीं बनते हैं। यह निम्नलिखित विधाओं द्वारा होता है – विखण्डन, मुकुलन, खण्डन, बीजाणु समासध तथा पुनरुद्भवत (पुनर्जनन)। इनमें से पुनर्जनन जैसी विधा में प्लैनेरिया 'A' क्षैतिजः तीन भागों में – L, M और N कट गया है तथा प्लैनेरिया 'B' ऊर्ध्वाधरः दो भागों – O और P में कट गया है। (a) इन दोनों प्लैनेरियाओं के कौन से भाग पुनरुद्भव द्वारा विकसित होकर पूर्ण जीव का निर्माण कर लेंगे ? (b) प्लैनेरिया की ही भाँति जनन की समान विधा को अपनाने वाले किसी अन्य जीव का उदाहरण दीजिए। (c) पुनरुद्भव में “विकास” का क्या अर्थ है ? अथवा (c) पुनरुद्भव और खण्डन के बीच विभेद कीजिए।",
+    "options": []
+   },
+   "answer": "(a) All cut pieces of the two planaria will form a complete organism. (b) Hydra. (c) Specialised cells proliferate to make a large number of cells. This mass of cells change to make different cell types and tissues. These changes take place in an organised sequence and is called development. OR (c) Regeneration: Specialised cells proliferate to form new cells which multiply and form a new individual. Fragmentation: Each piece/fragment grows by cell-to-cell division to form a new organism."
+  },
+  {
+   "question_number": "39",
+   "part": "E",
+   "chapter": "Electricity",
+   "question_type": "case_study",
+   "marks": 4,
+   "difficulty": "medium",
+   "en": {
+    "text": "When electric current flows in a purely resistive circuit electrical energy gets fully converted into heat energy. The amount of heat produced (H) in the circuit is found to be directly proportional to (i) the square of current (I^2) (ii) the resistance (R) of the conductor and (iii) the time (t) for which current flows. In other words H = I^2Rt. Electrical devices such as an electric fuse, electric heater, electric iron etc. are all based on this effect called heating effect of electric current. (a) List two properties of heating elements. (b) List two properties of electric fuse. (c) Name the principle on which an electric fuse works. Explain how a fuse wire is capable of saving electrical appliances from getting damaged due to accidently produced high currents. OR (c) The power of an electric heater is 1100 W. If the potential difference between the two terminals of the heater is 220 V, find the current flowing in the circuit. What will happen to an electric fuse of rating 5 A connected in this circuit ?",
+    "options": []
+   },
+   "hi": {
+    "text": "जब किसी विशुद्ध रूप से प्रतिरोधक परिपथ में विधुत धारा प्रवाहित होती है, तो विधुत ऊर्जा पूर्ण रूप से ऊष्मीय ऊर्जा में परिवर्तित हो जाती है। यह पाया गया है कि परिपथ में उत्पन्न उष्णमा की मात्रा (H) (i) धारा के वर्ग (I^2) के, (ii) चालक के प्रतिरोध (R) के तथा (iii) चालक में जितने समय तक धारा प्रवाहित होती है उस समय (t) के अनुक्रमानुपाती होती है। दूसरे शब्दों में, H = I^2Rt. वैद्युत युक्तियाँ जैसे विधुत फ्यूज, विधुत हीटर, विधुत इस्तरी आदि, ये सभी विधुत धारा के तापन प्रभाव पर आधारित हैं। (a) तापन अवयवों की दो विशेषताओं की सूची बनाइए। (b) विधुत फ्यूज की दो विशेषताओं की सूची बनाइए। (c) उस नियम का नाम लिखिए जिस पर कोई विधुत फ्यूज कार्य करता है। व्याख्या कीजिए कि विधुत फ्यूज का तार किस प्रकार आकस्मिक उत्पन्न होने वाली उच्च विधुत धारा से विधुत साधिथ्रों को क्षतिग्रस्त होने से बचाने में सक्षम होता है। अथवा (c) किसी विधुत हीटर की शक्ति 1100 W है। यदि इस हीटर के दोनों सिरों के बीच विभवान्तर 220 V है, तो परिपथ से प्रवाहित धारा ज्ञात कीजिए। इस परिपथ में संयोजित 5 A अनुमतांक के विधुत फ्यूज का क्या होगा ?",
+    "options": []
+   },
+   "answer": "(a) Higher resistivity than pure metals, Do not oxidise (burn) at high temperature. (b) Higher resistivity than pure metals, Low melting point. (c) Heating effect of electric current. When high current flows in the circuit accidently, the fuse wire melts and breaks the circuit. OR (c) P = 1100 W; V = 220 V, I = 5A. No effect on the fuse of 5A rating."
+  }
+ ],
+ "marking_scheme": "science(x)english set 2.pdf",
+ "scheme_key_changes": [],
+ "text_fixes": [
+  {
+   "number": "14",
+   "what": "unit Gamma misread from the scan, replaced by Omega",
+   "count": 11
+  },
+  {
+   "number": "27,29",
+   "what": "model repeated Q29(a) text under Q27 and did not split Q29: both re-read alone"
+  },
+  {
+   "number": "31",
+   "what": "both choices were in one question: 31(a) kept, 31(b) left out (no answer)"
+  }
+ ],
+ "omitted": [
+  {
+   "number": "25",
+   "marks": 2,
+   "why": "figure (resistor network)"
+  },
+  {
+   "number": "11",
+   "marks": 1,
+   "why": "figure (picture of an organism)"
+  },
+  {
+   "number": "15",
+   "marks": 1,
+   "why": "figure (I-V graph)"
+  },
+  {
+   "number": "31(b)",
+   "marks": 0,
+   "why": "OR choice: the answer was read for (a) only; (a) is in the bank as 31(a)"
+  }
+ ]
+}

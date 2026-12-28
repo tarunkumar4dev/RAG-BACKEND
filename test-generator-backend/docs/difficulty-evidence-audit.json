@@ -1,0 +1,526 @@
+{
+ "config": {
+  "easy_min": 0.7,
+  "hard_max": 0.4,
+  "prior_easy": 0.8,
+  "prior_medium": 0.55,
+  "prior_hard": 0.35,
+  "prior_strength": 5.0,
+  "min_n": 30,
+  "min_sessions": 2,
+  "min_teachers": 2,
+  "min_minor_responses": 5,
+  "interval": 0.9,
+  "exclude_low_confidence": true,
+  "seed": 20261225,
+  "text_match": true
+ },
+ "sheets": {
+  "with_per_question": 293,
+  "checked_or_approved": 289,
+  "by_session_kind": {
+   "upload": 266,
+   "assignment": 23
+  },
+  "sessions": 90,
+  "teachers": 14
+ },
+ "questions_column_bank_question_id_exists": false,
+ "evidence": {
+  "checker, upload copies": {
+   "rows": 3691,
+   "linked_rows": 21,
+   "linked_questions": 13,
+   "via_direct": 0,
+   "via_text": 21,
+   "responses": 3125,
+   "skipped": 506,
+   "skip_rate": 0.1394,
+   "sessions": 89,
+   "teachers": 13
+  },
+  "checker, test copies": {
+   "rows": 0,
+   "linked_rows": 0,
+   "linked_questions": 0,
+   "via_direct": 0,
+   "via_text": 0,
+   "responses": 0,
+   "skipped": 0,
+   "skip_rate": null,
+   "sessions": 0,
+   "teachers": 0
+  },
+  "checker, assignment copies": {
+   "rows": 253,
+   "linked_rows": 0,
+   "linked_questions": 0,
+   "via_direct": 0,
+   "via_text": 0,
+   "responses": 200,
+   "skipped": 53,
+   "skip_rate": 0.2095,
+   "sessions": 1,
+   "teachers": 1
+  },
+  "contests": {
+   "rows": 1399,
+   "linked_rows": 0,
+   "linked_questions": 0,
+   "via_direct": 0,
+   "via_text": 0,
+   "responses": 1149,
+   "skipped": 250,
+   "skip_rate": 0.1787,
+   "sessions": 25,
+   "teachers": 2
+  },
+  "practice (verified, graded)": {
+   "rows": 0,
+   "linked_rows": 0,
+   "linked_questions": 0,
+   "via_direct": 0,
+   "via_text": 0,
+   "responses": 0,
+   "skipped": 0,
+   "skip_rate": null,
+   "sessions": 0,
+   "teachers": 0
+  }
+ },
+ "tallies": {
+  "checker": {
+   "entries": 3944,
+   "usable": 20,
+   "skipped": 1,
+   "not_counted": 60,
+   "low_confidence_excluded": 0,
+   "unlinked": 3863,
+   "bad_marks": 0,
+   "sheet_not_checked": 0,
+   "malformed": 0
+  },
+  "contest": {
+   "attempts": 60,
+   "answers": 1399,
+   "usable": 1149,
+   "skipped": 250,
+   "unknown_question": 0,
+   "no_key": 0,
+   "malformed": 0
+  },
+  "practice": {
+   "attempts": 18,
+   "usable": 0,
+   "unverified_or_ungraded": 18
+  }
+ },
+ "responses": 1420,
+ "questions_with_results": 249,
+ "measured": 0,
+ "label_challenged": [],
+ "confusion": {
+  "easy": {
+   "easy": 0,
+   "medium": 0,
+   "hard": 0
+  },
+  "medium": {
+   "easy": 0,
+   "medium": 0,
+   "hard": 0
+  },
+  "hard": {
+   "easy": 0,
+   "medium": 0,
+   "hard": 0
+  }
+ },
+ "confusion_all": {
+  "easy": {
+   "easy": 27,
+   "medium": 4,
+   "hard": 0
+  },
+  "medium": {
+   "easy": 12,
+   "medium": 127,
+   "hard": 7
+  },
+  "hard": {
+   "easy": 2,
+   "medium": 14,
+   "hard": 56
+  }
+ },
+ "groups": [
+  {
+   "class_grade": null,
+   "subject": null,
+   "chapter": null,
+   "labelled": "easy",
+   "questions": 25,
+   "measured": 0,
+   "n": 207,
+   "successes": 176.0,
+   "challenged": 0,
+   "p_raw": 0.8502
+  },
+  {
+   "class_grade": null,
+   "subject": null,
+   "chapter": null,
+   "labelled": "hard",
+   "questions": 70,
+   "measured": 0,
+   "n": 238,
+   "successes": 125.0,
+   "challenged": 0,
+   "p_raw": 0.5252
+  },
+  {
+   "class_grade": null,
+   "subject": null,
+   "chapter": null,
+   "labelled": "medium",
+   "questions": 141,
+   "measured": 0,
+   "n": 704,
+   "successes": 422.0,
+   "challenged": 0,
+   "p_raw": 0.5994
+  },
+  {
+   "class_grade": "10",
+   "subject": "Mathematics",
+   "chapter": "Circles",
+   "labelled": "medium",
+   "questions": 1,
+   "measured": 0,
+   "n": 1,
+   "successes": 1.0,
+   "challenged": 0,
+   "p_raw": 1.0
+  },
+  {
+   "class_grade": "10",
+   "subject": "Mathematics",
+   "chapter": "Probability",
+   "labelled": "easy",
+   "questions": 2,
+   "measured": 0,
+   "n": 6,
+   "successes": 4.0,
+   "challenged": 0,
+   "p_raw": 0.6667
+  },
+  {
+   "class_grade": "10",
+   "subject": "Mathematics",
+   "chapter": "Real Numbers",
+   "labelled": "easy",
+   "questions": 1,
+   "measured": 0,
+   "n": 1,
+   "successes": 1.0,
+   "challenged": 0,
+   "p_raw": 1.0
+  },
+  {
+   "class_grade": "10",
+   "subject": "Mathematics",
+   "chapter": "Some Applications of Trigonometry",
+   "labelled": "hard",
+   "questions": 1,
+   "measured": 0,
+   "n": 1,
+   "successes": 1.0,
+   "challenged": 0,
+   "p_raw": 1.0
+  },
+  {
+   "class_grade": "10",
+   "subject": "Science",
+   "chapter": "Chemical Reactions and Equations",
+   "labelled": "easy",
+   "questions": 1,
+   "measured": 0,
+   "n": 1,
+   "successes": 0.8333333333333334,
+   "challenged": 0,
+   "p_raw": 0.8333
+  },
+  {
+   "class_grade": "12",
+   "subject": "Biology",
+   "chapter": "Sexual Reproduction in Flowering Plants",
+   "labelled": "easy",
+   "questions": 2,
+   "measured": 0,
+   "n": 2,
+   "successes": 1.0,
+   "challenged": 0,
+   "p_raw": 0.5
+  },
+  {
+   "class_grade": "12",
+   "subject": "Chemistry",
+   "chapter": "Solutions",
+   "labelled": "hard",
+   "questions": 1,
+   "measured": 0,
+   "n": 1,
+   "successes": 0.4,
+   "challenged": 0,
+   "p_raw": 0.4
+  },
+  {
+   "class_grade": "12",
+   "subject": "Mathematics",
+   "chapter": "RELATIONS AND FUNCTIONS",
+   "labelled": "medium",
+   "questions": 1,
+   "measured": 0,
+   "n": 4,
+   "successes": 3.333333333333333,
+   "challenged": 0,
+   "p_raw": 0.8333
+  },
+  {
+   "class_grade": "12",
+   "subject": "Political Science",
+   "chapter": "The End of Bipolarity",
+   "labelled": "medium",
+   "questions": 1,
+   "measured": 0,
+   "n": 1,
+   "successes": 0.8333333333333334,
+   "challenged": 0,
+   "p_raw": 0.8333
+  },
+  {
+   "class_grade": "9",
+   "subject": "Science",
+   "chapter": "Work, Energy, and Simple Machines",
+   "labelled": "medium",
+   "questions": 2,
+   "measured": 0,
+   "n": 2,
+   "successes": 1.6666666666666667,
+   "challenged": 0,
+   "p_raw": 0.8333
+  }
+ ],
+ "text_matches": 14,
+ "sample": [
+  {
+   "session_id": "6552026d-b3ff-42c6-952b-c415c4812588",
+   "q_no": "8",
+   "bank_id": 36144,
+   "ratio": 0.974,
+   "text": "What were the factors that forced Gorbachev to initiate reforms in the USSR?",
+   "bank_text": "What were the factors that forced Gorbachev to initiate the reforms in the USSR?",
+   "bank_label": "medium"
+  },
+  {
+   "session_id": "ae1346b8-4e8c-455d-8234-fc239ba6e65a",
+   "q_no": "2",
+   "bank_id": 96159,
+   "ratio": 1.0,
+   "text": "Perisperm present in seed of black pepper is remnant of",
+   "bank_text": "Perisperm present in seed of black pepper is remnant of",
+   "bank_label": "easy"
+  },
+  {
+   "session_id": "40e01e8c-2088-47b0-8426-bb659440d832",
+   "q_no": "29",
+   "bank_id": 123156,
+   "ratio": 1.0,
+   "text": "Prove that the tangents drawn from an external point to a circle are equal in length.",
+   "bank_text": "Prove that the tangents drawn from an external point to a circle are equal in length.",
+   "bank_label": "medium"
+  },
+  {
+   "session_id": "46c842b7-a200-428d-982d-6609d557fe55",
+   "q_no": "6",
+   "bank_id": 24974,
+   "ratio": 1.0,
+   "text": "Which of the following cannot be the probability of an event?",
+   "bank_text": "Which of the following cannot be the probability of an event?",
+   "bank_label": "easy"
+  },
+  {
+   "session_id": "40e01e8c-2088-47b0-8426-bb659440d832",
+   "q_no": "34",
+   "bank_id": 2961,
+   "ratio": 1.0,
+   "text": "A straight highway leads to the foot of a tower. A man standing at the top of the tower observes a car at an angle of depression of 30°, which is approaching the foot of the tower with a uniform speed. Six seconds later, the angle of depression of the car is found to be 60°. Find the time taken by the car to reach the foot of the tower from this point.",
+   "bank_text": "A straight highway leads to the foot of a tower. A man standing at the top of the tower observes a car at an angle of depression of 30°, which is approaching the foot of the tower with a uniform speed. Six seconds later, the angle of depression of the car is found to be 60°. Find the time taken by the car to reach the foot of the tower from this point.",
+   "bank_label": "hard"
+  },
+  {
+   "session_id": "ae1346b8-4e8c-455d-8234-fc239ba6e65a",
+   "q_no": "1",
+   "bank_id": 96539,
+   "ratio": 0.9888,
+   "text": "Filiform apparatus in the embryo sac of an angiosperm is present at the micropyler tip of",
+   "bank_text": "Filiform apparatus in the embryo sac of an angiosperm is present at the micropylar tip of :",
+   "bank_label": "easy"
+  },
+  {
+   "session_id": "78fb1d2d-a0cd-432d-88e6-82fc5c15dd64",
+   "q_no": "13",
+   "bank_id": 44645,
+   "ratio": 1.0,
+   "text": "Which of the slides will result in the largest magnitude of velocity for the child at its bottom?",
+   "bank_text": "Which of the slides will result in the largest magnitude of velocity for the child at its bottom?",
+   "bank_label": "medium"
+  },
+  {
+   "session_id": "4ea12d21-86f4-4987-b84e-bd153f4963af",
+   "q_no": "17",
+   "bank_id": 8321,
+   "ratio": 1.0,
+   "text": "Why does the colour of copper sulphate solution change when an iron nail is dipped in it?",
+   "bank_text": "Why does the colour of copper sulphate solution change when an iron nail is dipped in it?",
+   "bank_label": "easy"
+  },
+  {
+   "session_id": "1207a7ac-9bcc-4472-8f42-e9bb9c48ad7f",
+   "q_no": "34",
+   "bank_id": 2961,
+   "ratio": 1.0,
+   "text": "A straight highway leads to the foot of a tower. A man standing at the top of the tower observes a car at an angle of depression of 30°, which is approaching the foot of the tower with a uniform speed. Six seconds later, the angle of depression of the car is found to be 60°. Find the time taken by the car to reach the foot of the tower from this point.",
+   "bank_text": "A straight highway leads to the foot of a tower. A man standing at the top of the tower observes a car at an angle of depression of 30°, which is approaching the foot of the tower with a uniform speed. Six seconds later, the angle of depression of the car is found to be 60°. Find the time taken by the car to reach the foot of the tower from this point.",
+   "bank_label": "hard"
+  },
+  {
+   "session_id": "66ca7938-88c6-4363-9432-91a438663322",
+   "q_no": "11",
+   "bank_id": 35394,
+   "ratio": 1.0,
+   "text": "Show that the relation R defined in the set A of all polygons as R = {(P1, P2) : P1 and P2 have same number of sides}, is an equivalence relation. What is the set of all elements in A related to the right angle triangle T with sides 3, 4, and 5?",
+   "bank_text": "Show that the relation R defined in the set A of all polygons as R = {(P1, P2) : P1 and P2 have same number of sides}, is an equivalence relation. What is the set of all elements in A related to the right angle triangle T with sides 3, 4 and 5?",
+   "bank_label": "medium"
+  },
+  {
+   "session_id": "78fb1d2d-a0cd-432d-88e6-82fc5c15dd64",
+   "q_no": "11",
+   "bank_id": 44643,
+   "ratio": 1.0,
+   "text": "What will be the magnitude of velocity of the child at the bottom of the blue slide?",
+   "bank_text": "What will be the magnitude of velocity of the child at the bottom of the blue slide?",
+   "bank_label": "medium"
+  },
+  {
+   "session_id": "46c842b7-a200-428d-982d-6609d557fe55",
+   "q_no": "3",
+   "bank_id": 119155,
+   "ratio": 0.994,
+   "text": "Two coins are tossed simultaneously. The probability of getting at least one head is:",
+   "bank_text": "Two coins are tossed simultaneously. The probability of getting atleast one head is",
+   "bank_label": "easy"
+  },
+  {
+   "session_id": "d140fd38-7105-4f81-852b-47d3add80f19",
+   "q_no": "3",
+   "bank_id": 94231,
+   "ratio": 1.0,
+   "text": "If HCF (850, 325) is 25, then LCM (850, 325) is :",
+   "bank_text": "If HCF (850, 325) is 25, then LCM (850, 325) is :",
+   "bank_label": "easy"
+  },
+  {
+   "session_id": "b5b577e1-89b6-4f86-9289-9f83616e2199",
+   "q_no": "12",
+   "bank_id": 32692,
+   "ratio": 0.9962,
+   "text": "How many mL of 0.1 M HCl are required to react completely with 1g mixture of Na2CO3 and NaHCO3 containing equimolar amounts of both?",
+   "bank_text": "How many mL of 0.1 M HCl are required to react completely with 1 g mixture of Na2CO3 and NaHCO3 containing equimolar amounts of both?",
+   "bank_label": "hard"
+  }
+ ],
+ "near_measured": [
+  {
+   "question_ref": "contest:009802c9-d031-4331-af07-eceff3ab21df",
+   "n": 20,
+   "sessions": 1,
+   "teachers": 1,
+   "p_raw": 0.85,
+   "labelled": "easy"
+  },
+  {
+   "question_ref": "contest:04680006-7645-4a80-90fc-3922f8623cbc",
+   "n": 20,
+   "sessions": 1,
+   "teachers": 1,
+   "p_raw": 0.5,
+   "labelled": "medium"
+  },
+  {
+   "question_ref": "contest:21fd171d-46ca-4933-8454-c1a055a831a1",
+   "n": 20,
+   "sessions": 1,
+   "teachers": 1,
+   "p_raw": 0.5,
+   "labelled": "medium"
+  },
+  {
+   "question_ref": "contest:297d7b34-013e-4486-8f2b-5d0ced38ac63",
+   "n": 20,
+   "sessions": 1,
+   "teachers": 1,
+   "p_raw": 0.45,
+   "labelled": "medium"
+  },
+  {
+   "question_ref": "contest:3313f857-7d19-4fe6-99b7-75ac0f616398",
+   "n": 20,
+   "sessions": 1,
+   "teachers": 1,
+   "p_raw": 0.5,
+   "labelled": "medium"
+  },
+  {
+   "question_ref": "contest:353725b5-410a-4daf-a33c-d26316fd6094",
+   "n": 20,
+   "sessions": 1,
+   "teachers": 1,
+   "p_raw": 0.9,
+   "labelled": "medium"
+  },
+  {
+   "question_ref": "contest:37402742-23fc-45a6-a658-1381868e5bbb",
+   "n": 20,
+   "sessions": 1,
+   "teachers": 1,
+   "p_raw": 0.9,
+   "labelled": "easy"
+  },
+  {
+   "question_ref": "contest:41a21718-3a06-4033-8b2d-e142681d1a24",
+   "n": 20,
+   "sessions": 1,
+   "teachers": 1,
+   "p_raw": 0.75,
+   "labelled": "hard"
+  },
+  {
+   "question_ref": "contest:4231aa7b-c380-4129-b650-14b5c6f04012",
+   "n": 20,
+   "sessions": 1,
+   "teachers": 1,
+   "p_raw": 0.45,
+   "labelled": "hard"
+  },
+  {
+   "question_ref": "contest:4bdccbe7-2da1-47db-97e4-d9d147138838",
+   "n": 20,
+   "sessions": 1,
+   "teachers": 1,
+   "p_raw": 0.45,
+   "labelled": "medium"
+  }
+ ],
+ "run_id": "diffcal-20261227-153748"
+}

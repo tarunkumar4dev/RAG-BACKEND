@@ -1,0 +1,852 @@
+{
+ "exam": "CBSE",
+ "year": 2023,
+ "subject": "Physics",
+ "class_grade": "12",
+ "paper": "55/3/1",
+ "source_pdf": "55_3_1_Physics.pdf",
+ "questions": [
+  {
+   "question_number": "1",
+   "part": "A",
+   "chapter": "Electric Charges and Fields",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "An electron experiences a force (1.6 × 10^{-16} N) {i} in an electric field {E}. The electric field {E} is :",
+    "options": [
+     "(1.0 × 10^3N/C){i}",
+     "-(1.0 × 10^3N/C){i}",
+     "(1.0 × 10^{-3}N/C){i}",
+     "-(1.0 × 10^{-3}N/C){i}"
+    ]
+   },
+   "hi": {
+    "text": "कोई इलेक्ट्रॉन किसी विधुत क्षेत्र {E} में (1.6 × 10^{-16} N) {i} बल का अनुभव करता है। विधुत क्षेत्र {E} है :",
+    "options": [
+     "(1.0 × 10^3N/C){i}",
+     "-(1.0 × 10^3N/C){i}",
+     "(1.0 × 10^{-3}N/C){i}",
+     "-(1.0 × 10^{-3}N/C){i}"
+    ]
+   },
+   "answer": "B: (1.0 × 10^3 N/C){i}"
+  },
+  {
+   "question_number": "2",
+   "part": "A",
+   "chapter": "Electric Charges and Fields",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Which of the following is not a scalar quantity ?",
+    "options": [
+     "Electric field",
+     "Voltage",
+     "Resistivity",
+     "Power"
+    ]
+   },
+   "hi": {
+    "text": "निम्नलिखित में से कौन-सा एक अदिश राशि नहीं है ?",
+    "options": [
+     "विधुत क्षेत्र",
+     "वोल्टता",
+     "प्रतिरोधकता",
+     "शक्ति"
+    ]
+   },
+   "answer": "A: Electric Field"
+  },
+  {
+   "question_number": "3",
+   "part": "A",
+   "chapter": "Current Electricity",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "The current density due to drift of electrons in a conductor is given by : (symbols have their usual meanings)",
+    "options": [
+     "n e A v_d",
+     "(n A v_d)/e",
+     "(n v_d)/(e A)",
+     "n e v_d"
+    ]
+   },
+   "hi": {
+    "text": "किसी चालक में इलेक्ट्रॉनों के अपवाह के कारण धारा घनत्व होता है : (यहाँ प्रतीकों के सामान्य अर्थ हैं)",
+    "options": [
+     "n e A v_d",
+     "(n A v_d)/e",
+     "(n v_d)/(e A)",
+     "n e v_d"
+    ]
+   },
+   "answer": "D: n e v_d"
+  },
+  {
+   "question_number": "5",
+   "part": "A",
+   "chapter": "Moving Charges and Magnetism",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "hard",
+   "en": {
+    "text": "A particle of mass m and charge q moving with a uniform velocity {v} = v_{0x}{i} + v_{0y}{j} enters a region with a magnetic field {B} = B_0{j}. After some time, an electric field {E} = E_0{j} is also switched on in the region. The resulting path described by the particle will be :",
+    "options": [
+     "a circle in x-z plane",
+     "a parabola in x-y plane",
+     "a helix with constant pitch",
+     "a helix with increasing pitch"
+    ]
+   },
+   "hi": {
+    "text": "एकसमान वेग {v} = v_{0x}{i} + v_{0y}{j} से गतिमान द्रव्यमान m और आवेश q का कोई कण किसी चुम्बकीय क्षेत्र {B} = B_0{j} के प्रदेश में प्रवेश करता है। कुछ समय पश्चात् इसी प्रदेश में किसी विधुत क्षेत्र {E} = E_0{j} का भी स्विच ऑन कर दिया जाता है। कण का परिणामी पथ होगा :",
+    "options": [
+     "x-z तल में कोई वृत्त",
+     "x-y तल में कोई परवलय",
+     "नियत चूड़ी-अन्तराल की कोई कुण्डली (हेलिक्स)",
+     "वर्धमान चूड़ी-अन्तराल की कोई कुण्डली (हेलिक्स)"
+    ]
+   },
+   "answer": "D: a helix with increasing pitch."
+  },
+  {
+   "question_number": "6",
+   "part": "A",
+   "chapter": "Alternating Current (AC)",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "An inductor, a capacitor and a resistor are connected in series across an ac source of voltage. If the frequency of the source is decreased gradually, the reactance of :",
+    "options": [
+     "both the inductor and the capacitor decreases.",
+     "inductor decreases and the capacitor increases.",
+     "both the inductor and the capacitor increases.",
+     "inductor increases and the capacitor decreases."
+    ]
+   },
+   "hi": {
+    "text": "कोई प्रेरक, कोई संधारित्र और कोई प्रतिरोधक श्रेणी में किसी ac वोल्टता स्रोत के सिरों से संयोजित हैं। यदि स्रोत की आवृत्ति को धीरे-धीरे घटाया जाए, तो :",
+    "options": [
+     "प्रेरक और संधारित्र दोनों के प्रतिघात घटते हैं।",
+     "प्रेरक का प्रतिघात घटता है और संधारित्र का प्रतिघात बढ़ता है।",
+     "प्रेरक और संधारित्र दोनों के प्रतिघात बढ़ते हैं।",
+     "प्रेरक का प्रतिघात बढ़ता है और संधारित्र का प्रतिघात घटता है।"
+    ]
+   },
+   "answer": "B: inductor decreases and the capacitor increases"
+  },
+  {
+   "question_number": "7",
+   "part": "A",
+   "chapter": "Electromagnetic Waves (EM Waves)",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "The electromagnetic radiations used to kill germs in water purifiers are called :",
+    "options": [
+     "Infrared waves",
+     "X-rays",
+     "Gamma rays",
+     "Ultraviolet rays"
+    ]
+   },
+   "hi": {
+    "text": "जल शोधकों में कीटाणुओं को मारने में उपयोग किए जाने वाले विधुत-चुम्बकीय विकिरणों को कहते हैं :",
+    "options": [
+     "अवरक्त तरंगें",
+     "X-किरणें",
+     "गामा किरणें",
+     "पराबैंगनी किरणें"
+    ]
+   },
+   "answer": "D: ultraviolet"
+  },
+  {
+   "question_number": "8",
+   "part": "A",
+   "chapter": "Wave Optics",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "In the wave picture of light, the intensity I of light is related to the amplitude A of the wave as :",
+    "options": [
+     "I ∝ √A",
+     "I ∝ A",
+     "I ∝ A^2",
+     "I ∝ 1/(A^2)"
+    ]
+   },
+   "hi": {
+    "text": "प्रकाश के तरंग चित्रण में, प्रकाश की तीव्रता I और तरंग के आयाम A के बीच के संबंध को इस प्रकार दर्शाया जाता है :",
+    "options": [
+     "I ∝ √A",
+     "I ∝ A",
+     "I ∝ A^2",
+     "I ∝ 1/(A^2)"
+    ]
+   },
+   "answer": "C: I α A^2"
+  },
+  {
+   "question_number": "9",
+   "part": "A",
+   "chapter": "Wave Optics",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "In a single-slit diffraction experiment, the width of the slit is halved. The width of the central maximum, in the diffraction pattern, will become :",
+    "options": [
+     "half",
+     "twice",
+     "four times",
+     "one-fourth"
+    ]
+   },
+   "hi": {
+    "text": "किसी एकल-झिरी विवर्तन प्रयोग में, झिरी की चौड़ाई आधी कर दी जाती है। विवर्तन पैटर्न में केंद्रीय उच्चिष्ठ की चौड़ाई हो जाएगी :",
+    "options": [
+     "आधी",
+     "दुगुनी",
+     "चार गुनी",
+     "एक-चौथाई"
+    ]
+   },
+   "answer": "B: twice"
+  },
+  {
+   "question_number": "10",
+   "part": "A",
+   "chapter": "Dual Nature of Radiation and Matter",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "A graph is plotted between the stopping potential (on y-axis) and the frequency of incident radiation (on x-axis) for a metal. The product of the slope of the straight line obtained and the magnitude of charge on an electron is equal to :",
+    "options": [
+     "h",
+     "h/c",
+     "2h/c",
+     "h/2c"
+    ]
+   },
+   "hi": {
+    "text": "किसी धातु के लिए निरोधी विभव (y-अक्ष पर) तथा आपतित विकिरण की आवृत्ति (x-अक्ष पर) के बीच ग्राफ आरेखित किया गया है। ग्राफ पर सरल रेखा की प्रवणता और इलेक्ट्रॉन पर आवेश के परिमाण का गुणनफल होगा :",
+    "options": [
+     "h",
+     "h/c",
+     "2h/c",
+     "h/2c"
+    ]
+   },
+   "answer": "A: h"
+  },
+  {
+   "question_number": "11",
+   "part": "A",
+   "chapter": "Dual Nature of Radiation and Matter",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Light of frequency 6.4 x 10^14 Hz is incident on a metal of work function 2.14 eV. The maximum kinetic energy of the emitted electrons is about :",
+    "options": [
+     "0.25 eV",
+     "0.51 eV",
+     "1.02 eV",
+     "0.10 eV"
+    ]
+   },
+   "hi": {
+    "text": "कार्य फलन 2.14 eV की किसी धातु पर आवृत्ति 6.4 x 10^14 Hz का प्रकाश आपतन कर रहा है । उत्सर्जित इलेक्ट्रॉनों की अधिकतम गतिज ऊर्जा होगी लगभग :",
+    "options": [
+     "0.25 eV",
+     "0.51 eV",
+     "1.02 eV",
+     "0.10 eV"
+    ]
+   },
+   "answer": "B: 0.51eV"
+  },
+  {
+   "question_number": "12",
+   "part": "A",
+   "chapter": "Atoms",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "The ratio of maximum frequency and minimum frequency of light emitted in Balmer series of hydrogen spectrum, in Bohr's model is :",
+    "options": [
+     "11/9",
+     "9/5",
+     "11/7",
+     "16/7"
+    ]
+   },
+   "hi": {
+    "text": "बोर के मॉडल में हाइड्रोजन के स्पेक्ट्रम की बामर श्रेणी में उत्सर्जित प्रकाश की अधिकतम आवृत्ति और न्यूनतम आवृत्ति का अनुपात होता है :",
+    "options": [
+     "11/9",
+     "9/5",
+     "11/7",
+     "16/7"
+    ]
+   },
+   "answer": "B: 9/5"
+  },
+  {
+   "question_number": "13",
+   "part": "A",
+   "chapter": "Semiconductor Electronics Materials, Devices and Simple Circuits",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "At a certain temperature in an intrinsic semiconductor, the electrons and holes concentration is 1.5 x 10^16 m^-3. When it is doped with a trivalent dopant, hole concentration increases to 4.5 x 10^22 m^-3. In the doped semiconductor, the concentration of electrons (n_e) will be :",
+    "options": [
+     "3 x 10^6 m^-3",
+     "5 x 10^7 m^-3",
+     "5 x 10^9 m^-3",
+     "6.75 x 10^38 m^-3"
+    ]
+   },
+   "hi": {
+    "text": "किसी नैज अर्धचालक में किसी निश्चित ताप पर इलेक्ट्रॉनों और विवरों की सांद्रता 1.5 x 10^16 m^-3 है । जब इसे त्रिसंयोजक अपमित्रक से मादित किया जाता है, तो विवर सांद्रता बढ़कर 4.5 x 10^22 m^-3 हो जाती है । मादित अर्धचालक में इलेक्ट्रॉनों की सांद्रता (n_e) होगी :",
+    "options": [
+     "3 x 10^6 m^-3",
+     "5 x 10^7 m^-3",
+     "5 x 10^9 m^-3",
+     "6.75 x 10^38 m^-3"
+    ]
+   },
+   "answer": "C: 5 x 10^9 m^-3"
+  },
+  {
+   "question_number": "14",
+   "part": "A",
+   "chapter": "Semiconductor Electronics Materials, Devices and Simple Circuits",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "If a p-n junction diode is reverse biased,",
+    "options": [
+     "the potential barrier is lowered.",
+     "the potential barrier remains unaffected.",
+     "the potential barrier is raised.",
+     "the current is mainly due to majority carriers."
+    ]
+   },
+   "hi": {
+    "text": "यदि कोई p-n संधि डायोड पश्चदिशिक बायसित है, तो :",
+    "options": [
+     "रोधिका विभव घट जाता है ।",
+     "रोधिका विभव प्रभावित नहीं होता है ।",
+     "रोधिका विभव बढ़ जाता है ।",
+     "धारा मुख्यतः बहुसंख्यक वाहकों के कारण होती है ।"
+    ]
+   },
+   "answer": "C: the potential barrier is raised"
+  },
+  {
+   "question_number": "15",
+   "part": "A",
+   "chapter": "Alternating Current (AC)",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "A voltage signal is described by :\nv = V_0 for 0 <= t <= T/2\n= 0 for T/2 <= t <= T\nfor a cycle. Its rms value is :",
+    "options": [
+     "V_0 / sqrt(2)",
+     "V_0",
+     "V_0 / 2",
+     "sqrt(2) V_0"
+    ]
+   },
+   "hi": {
+    "text": "किसी वोल्टता सिग्नल का किसी चक्र के लिए वर्णन इस प्रकार किया गया है :\nv = V_0 0 <= t <= T/2 के लिए\n= 0 T/2 <= t <= T के लिए\nइसका rms मान है :",
+    "options": [
+     "V_0 / sqrt(2)",
+     "V_0",
+     "V_0 / 2",
+     "sqrt(2) V_0"
+    ]
+   },
+   "answer": "A: V_0 / sqrt(2)"
+  },
+  {
+   "question_number": "16",
+   "part": "A",
+   "chapter": "Current Electricity",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Assertion (A) : The internal resistance of a cell is constant.\nReason (R) : Ionic concentration of the electrolyte remains same during use of a cell.",
+    "options": [
+     "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
+     "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A).",
+     "Assertion (A) is true, but Reason (R) is false.",
+     "Assertion (A) is false and Reason (R) is also false."
+    ]
+   },
+   "hi": {
+    "text": "अभिकथन (A) : किसी सेल का आन्तरिक प्रतिरोध नियत रहता है ।\nकारण (R) : उपयोग करते समय सेल के विद्युत-अपघट्य की आयनी सांद्रता समान रहती है ।",
+    "options": [
+     "अभिकथन (A) और कारण (R) दोनों सही हैं और कारण (R), अभिकथन (A) की सही व्याख्या करता है ।",
+     "अभिकथन (A) और कारण (R) दोनों सही हैं, परन्तु कारण (R), अभिकथन (A) की सही व्याख्या नहीं करता है ।",
+     "अभिकथन (A) सही है, परन्तु कारण (R) ग़लत है ।",
+     "अभिकथन (A) ग़लत है और कारण (R) भी ग़लत है ।"
+    ]
+   },
+   "answer": "D: Assertion (A) is false and Reason (R) is also false."
+  },
+  {
+   "question_number": "17",
+   "part": "A",
+   "chapter": "Moving Charges and Magnetism",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Assertion (A) : When radius of a circular loop carrying a steady current is doubled, its magnetic moment becomes four times.\nReason (R) : The magnetic moment of a circular loop carrying a steady current is proportional to the area of the loop.",
+    "options": [
+     "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
+     "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A).",
+     "Assertion (A) is true, but Reason (R) is false.",
+     "Assertion (A) is false and Reason (R) is also false."
+    ]
+   },
+   "hi": {
+    "text": "अभिकथन (A) : जब किसी वृत्ताकार पाश, जिससे कोई स्थायी धारा प्रवाहित हो रही है, की त्रिज्या दुगुनी की जाती है, तो उसका चुम्बकीय आघूर्ण चार गुना हो जाता है ।\nकारण (R) : किसी वृत्ताकार पाश, जिससे कोई स्थायी धारा प्रवाहित हो रही है, का चुम्बकीय आघूर्ण उस पाश के क्षेत्रफल के समानुपाती होता है ।",
+    "options": [
+     "अभिकथन (A) और कारण (R) दोनों सही हैं और कारण (R), अभिकथन (A) की सही व्याख्या करता है ।",
+     "अभिकथन (A) और कारण (R) दोनों सही हैं, परन्तु कारण (R), अभिकथन (A) की सही व्याख्या नहीं करता है ।",
+     "अभिकथन (A) सही है, परन्तु कारण (R) ग़लत है ।",
+     "अभिकथन (A) ग़लत है और कारण (R) भी ग़लत है ।"
+    ]
+   },
+   "answer": "A: Both Assertion(A) and Reason (R) are true and Reason(R) is the correct explanation of the Assertion (A)"
+  },
+  {
+   "question_number": "18",
+   "part": "A",
+   "chapter": "Nuclei",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Assertion (A) : The nucleus ^7_3 X is more stable than the nucleus ^4_3 Y.\nReason (R) : ^7_3 X contains more number of protons.",
+    "options": [
+     "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of the Assertion (A).",
+     "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of the Assertion (A).",
+     "Assertion (A) is true, but Reason (R) is false.",
+     "Assertion (A) is false and Reason (R) is also false."
+    ]
+   },
+   "hi": {
+    "text": "अभिकथन (A) : नाभिक ^7_3 X की अपेक्षा नाभिक ^4_3 Y अधिक स्थायी है ।\nकारण (R) : ^7_3 X में प्रोटॉनों की संख्या अधिक है ।",
+    "options": [
+     "अभिकथन (A) और कारण (R) दोनों सही हैं और कारण (R), अभिकथन (A) की सही व्याख्या करता है ।",
+     "अभिकथन (A) और कारण (R) दोनों सही हैं, परन्तु कारण (R), अभिकथन (A) की सही व्याख्या नहीं करता है ।",
+     "अभिकथन (A) सही है, परन्तु कारण (R) ग़लत है ।",
+     "अभिकथन (A) ग़लत है और कारण (R) भी ग़लत है ।"
+    ]
+   },
+   "answer": "C: Assertion (A) is true, but Reason (R) is false"
+  },
+  {
+   "question_number": "19",
+   "part": "B",
+   "chapter": "Moving Charges and Magnetism",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "A wire of length l is in the form of a circular loop A of one turn. This loop is reshaped into loop B of three turns. Find the ratio of the magnetic fields at the centres of loop A and loop B for the same current through them.",
+    "options": []
+   },
+   "hi": {
+    "text": "लम्बाई l का कोई तार एक फेरे के वृत्ताकार पाश A के रूप में है । इस पाश को तीन फेरे वाले पाश B की आकृति में परिवर्तित कर दिया गया है । समान धारा प्रवाहित करने पर पाश A और पाश B के केन्द्रों पर चुम्बकीय क्षेत्रों का अनुपात ज्ञात कीजिए ।",
+    "options": []
+   },
+   "answer": "B = mu_0 N I / (2 r)\nl = 2 pi r_A ; 2 pi r_A = 3 (2 pi r_B)\nr_B = r_A / 3\nB_A / B_B = 1 / 9"
+  },
+  {
+   "question_number": "20",
+   "part": "B",
+   "chapter": "Electromagnetic Waves (EM Waves)",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "What is meant by the term 'displacement current' ? Briefly explain how this current is different from conduction current.",
+    "options": []
+   },
+   "hi": {
+    "text": "'विस्थापन धारा' से क्या तात्पर्य है ? संक्षेप में व्याख्या कीजिए कि यह धारा चालन धारा से किस प्रकार भिन्न है ।",
+    "options": []
+   },
+   "answer": "Displacement current: It is the current that arises due to the rate of change of electric field/flux.\nDisplacement current is due to change in electric flux.\nConduction current is due to flow of electrons."
+  },
+  {
+   "question_number": "21(a)",
+   "part": "B",
+   "chapter": "Wave Optics",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "(a) State Huygens' principle. How did Huygens explain the absence of the backwave ?",
+    "options": []
+   },
+   "hi": {
+    "text": "(क) हाइगेन्स सिद्धान्त लिखिए । हाइगेन्स ने पश्च तरंग की अनुपस्थिति की व्याख्या किस प्रकार की ?",
+    "options": []
+   },
+   "answer": "Statement: Each point of the wavefront is the source of secondary disturbance in all directions.\nExplanation: Light energy cannot travel in backward direction."
+  },
+  {
+   "question_number": "21(b)",
+   "part": "B",
+   "chapter": "Wave Optics",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "(b) Use Huygens' principle to show reflection/refraction of a plane wave by (i) concave mirror, and (ii) a convex lens.",
+    "options": []
+   },
+   "hi": {
+    "text": "(ख) हाइगेन्स सिद्धान्त का उपयोग करके (i) अवतल दर्पण, तथा (ii) उत्तल लेंस द्वारा किसी समतल तरंग का परावर्त्तन/अपवर्त्तन दर्शाइए ।",
+    "options": []
+   },
+   "answer": "Diagram for concave mirror\nDiagram for convex lens"
+  },
+  {
+   "question_number": "22",
+   "part": "B",
+   "chapter": "Ray Optics and Optical Instruments",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "The refractive indices of two media A and B are 2 and sqrt(2) respectively. What is the critical angle for their interface ?",
+    "options": []
+   },
+   "hi": {
+    "text": "दो माध्यमों A और B के अपवर्तनांक क्रमशः 2 और sqrt(2) हैं । इन दोनों के अन्तरापृष्ठ के लिए क्रांतिक कोण क्या है ?",
+    "options": []
+   },
+   "answer": "mu_A * sin(i_c) = mu_B * sin(90°)\nsin(i_c) = sqrt(2)/2 = 1/sqrt(2)\ni_c = 45°"
+  },
+  {
+   "question_number": "23(a)",
+   "part": "B",
+   "chapter": "Nuclei",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "(a) Draw a graph showing the variation of binding energy per nucleon as a function of mass number A. The binding energy per nucleon for heavy nuclei (A > 170) decreases with the increase in mass number. Explain.",
+    "options": []
+   },
+   "hi": {
+    "text": "(क) द्रव्यमान संख्या A को फलन मानकर बंधन ऊर्जा प्रति न्यूक्लियन के विचरण को दर्शाने वाला ग्राफ खींचिए । भारी नाभिकों (A > 170) के लिए द्रव्यमान संख्या में वृद्धि होने पर बंधन ऊर्जा प्रति न्यूक्लियन घटती है । व्याख्या कीजिए ।",
+    "options": []
+   },
+   "answer": "Graph of binding energy per nucleon as a function of mass number A\nNuclear forces are short range & show saturation, while the electrostatic force are neither short range nor show any saturation. Hence for heavier nuclei (A > 170) the electrostatic force of repulsion becomes predominant, decreasing the binding energy per nucleon."
+  },
+  {
+   "question_number": "23(b)",
+   "part": "B",
+   "chapter": "Atoms",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "(b) Using Bohr's postulates, obtain the expression for radius of n^th stable orbit in a hydrogen atom.",
+    "options": []
+   },
+   "hi": {
+    "text": "(ख) बोर अभिगृहीतों का उपयोग करते हुए, हाइड्रोजन परमाणु में nवीं स्थायी कक्षा की त्रिज्या का व्यंजक प्राप्त कीजिए ।",
+    "options": []
+   },
+   "answer": "(mv^2)/r_n = (kq^2)/(r_n^2) = e^2/(4 * pi * epsilon_0 * r_n^2)\nm * v * r_n = (n * h)/(2 * pi)\nr_n = (n^2 * h^2 * epsilon_0)/(m * pi * e^2) = 0.53 * 10^-10 * n^2 m"
+  },
+  {
+   "question_number": "24",
+   "part": "B",
+   "chapter": "Semiconductor Electronics Materials, Devices and Simple Circuits",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "Explain the roles of diffusion current and drift current in the formation of the depletion layer in a p-n junction diode.",
+    "options": []
+   },
+   "hi": {
+    "text": "किसी p-n संधि डायोड में हासी स्तर के बनने में विसरण धारा और अपवाह धारा की भूमिकाओं की व्याख्या कीजिए ।",
+    "options": []
+   },
+   "answer": "Holes diffuse from p to n and electrons from n to p due to concentration gradient, leaving behind immobile ionized donors and acceptors.\nElectric field is developed across the junction causing drift of carriers; diffusion and drift currents eventually become equal."
+  },
+  {
+   "question_number": "25",
+   "part": "B",
+   "chapter": "Semiconductor Electronics Materials, Devices and Simple Circuits",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "Explain the property of a p-n junction which makes it suitable for rectifying alternating voltages. Differentiate between a half-wave and a full-wave rectifier.",
+    "options": []
+   },
+   "hi": {
+    "text": "किसी p-n संधि के उस गुण की व्याख्या कीजिए जो इसे प्रत्यावर्ती वोल्टतानों के दिष्टकरण के लिए उपयुक्त बनाता है । पूर्ण-तरंग दिष्टकारी और अर्ध-तरंग दिष्टकारी के बीच विभेदन कीजिए ।",
+    "options": []
+   },
+   "answer": "pn-junction conducts in forward bias. Alternatively:-pn-junction is a uni-directional device. The half-wave rectifier gives output only for half of the input cycle. The full-wave rectifier gives output for both the halves of the input cycles."
+  },
+  {
+   "question_number": "26",
+   "part": "C",
+   "chapter": "Current Electricity",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "A potential difference V is applied across a conductor of length l and uniform cross-section area A. How will the (i) electric field E, (ii) drift velocity v_d, and (iii) current density j be affected when (a) V is doubled and (b) l is halved (keeping other factors constant)?",
+    "options": []
+   },
+   "hi": {
+    "text": "लम्बाई l और एकसमान अनुप्रस्थ-काट क्षेत्रफल A के किसी चालक के सिरों पर कोई विभवान्तर V अनुप्रयोग किया गया है । (अन्य कारकों को नियत रखते हुए) यदि (a) V को दुगुना और l को आधा कर दिया जाए, तो (i) विद्युत क्षेत्र E, (ii) अपवाह वेग v_d, और (iii) धारा घनत्व j किस प्रकार प्रभावित होंगे ?",
+    "options": []
+   },
+   "answer": "(a) When V is doubled: (i) Electric field is doubled. (ii) Drift velocity is doubled. (iii) Current density is doubled. (b) When l is halved: (i) Electric field is doubled. (ii) Drift velocity is doubled. (iii) Current density is doubled."
+  },
+  {
+   "question_number": "27",
+   "part": "C",
+   "chapter": "Electromagnetic Induction (EMI)",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "hard",
+   "en": {
+    "text": "What is meant by the term ‘mutual inductance’ of a pair of coils ? Obtain an expression for the mutual inductance of two long coaxial solenoids, each of length l but having different number of turns N_1 and N_2 and radii r_1 and r_2 (r_2 > r_1).",
+    "options": []
+   },
+   "hi": {
+    "text": "कुण्डलियों के युगल के ‘अन्योन्य प्रे्रत्व’ से क्या तात्पर्य है ? दो लम्बी समाक्ष परिनालिकाओं, जिनमें प्रत्येक की लम्बाई l परन्तु उनमे फेरों की संख्या N_1 और N_2 तथा त्रिज्या r_1 और r_2 (r_2 > r_1) भिन्न हैं, के अन्योन्य प्रे्रत्व के लिए व्यंजक प्राप्त कीजिए ।",
+    "options": []
+   },
+   "answer": "Mutual Inductance-It is the magnetic flux in the secondary coil due to the flow of unit current in the primary coil. M_12 = (mu_0 N_1 N_2 pi r_1^2) / l"
+  },
+  {
+   "question_number": "28(a)",
+   "part": "C",
+   "chapter": "Alternating Current (AC)",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "An ac source v = v_m sin omega t is connected across an ideal capacitor. Derive the expression for the (i) current flowing in the circuit, and (ii) reactance of the capacitor. Plot a graph of current i versus omega t.",
+    "options": []
+   },
+   "hi": {
+    "text": "किसी आदर्श संधारित्र के सिरों से कोई ac स्रोत v = v_m sin omega t संयोजित है । (i) परिपथ में प्रवाहित धारा, और (ii) संधारित्र के प्रतिघात के लिए व्यंजक व्युत्पन्न कीजिए । धारा i और omega t के बीच ग्राफ आलेखित कीजिए ।",
+    "options": []
+   },
+   "answer": "I = omega C v_m cos(omega t) = I_m sin(omega t + pi/2). Reactance of the capacitor X_c = 1 / (omega C)."
+  },
+  {
+   "question_number": "28(b)",
+   "part": "C",
+   "chapter": "Alternating Current (AC)",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "A series combination of an inductor L, a capacitor C and a resistor R is connected across an ac source of voltage in a circuit. Obtain an expression for the average power consumed by the circuit. Find power factor for (i) purely inductive circuit, and (ii) purely resistive circuit.",
+    "options": []
+   },
+   "hi": {
+    "text": "यदि किसी परिपथ में किसी ac वोल्टता स्रोत के सिरों से श्रेणी में कोई प्रेरक L, संधारित्र C और प्रतिरोधक R संयोजित हैं, तो परिपथ में औसत उपभुक्त शक्ति के लिए व्यंजक प्राप्त कीजिए । (i) परिशुद्ध प्रेरणिक परिपथ, और (ii) परिशुद्ध प्रतिरोधक परिपथ के लिए शक्ति गुणांक ज्ञात कीजिए ।",
+    "options": []
+   },
+   "answer": "P_avg = V_rms I_rms cos phi. (i) Power factor for purely inductive circuit: cos(pi/2) = 0. (ii) Power factor for purely resistive circuit: cos(0) = 1."
+  },
+  {
+   "question_number": "29",
+   "part": "C",
+   "chapter": "Dual Nature of Radiation and Matter",
+   "question_type": "long_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Calculate the wavelength of de Broglie waves associated with a proton having (500/1.673) eV energy. How will the wavelength be affected for an alpha particle having the same energy ?",
+    "options": []
+   },
+   "hi": {
+    "text": "किसी प्रोटॉन जिसकी ऊर्जा (500/1.673) eV है, से संबद्ब दे ब्रॉग्ली तरंगों का तरंगदैर्ध्य परिकलित कीजिए । समान ऊर्जा वाले किसी ऐल्फा कण के लिए यह तरंगदैर्ध्य किस प्रकार प्रभावित होती है ?",
+    "options": []
+   },
+   "answer": "Calculation of wavelength: λ = 1.65 × 10^-12 m; Effect on wavelength: λ_α = (λ_p)/2"
+  },
+  {
+   "question_number": "30(a)",
+   "part": "C",
+   "chapter": "Nuclei",
+   "question_type": "long_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "(i) Prove that the nuclear density is constant.\n(ii) Draw a plot of potential energy of a pair of nucleons as a function of their separation. Draw two inferences from this plot.",
+    "options": []
+   },
+   "hi": {
+    "text": "(i) सिद्ध कीजिए कि सभी नाभिकों के लिए नाभिकीय घनत्व समान होता है ।\n(ii) किसी न्यूक्लिऑनों के युगल के पृथकन को फलन मानकर उस युगल की स्थितिज ऊर्जा का ग्राफ खींचिए । इस ग्राफ से दो निष्कर्ष निकालिए ।",
+    "options": []
+   },
+   "answer": "Prove that nuclear density is constant; Graph between potential energy & separation; The force is attractive for distances larger than r_0; The force is repulsive for distance less than r_0"
+  },
+  {
+   "question_number": "30(b)",
+   "part": "C",
+   "chapter": "Atoms",
+   "question_type": "long_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "(i) Draw a graph to show the variation of the number of scattered particles detected (N) in Geiger-Marsden experiment as a function of scattering angle (θ).\n(ii) Discuss briefly two conclusions that can be drawn from this graph and how they lead to the discovery of nucleus in an atom.",
+    "options": []
+   },
+   "hi": {
+    "text": "(i) गाइगर-मार्सडेन प्रयोग में प्रकीर्णन कोण (θ) को फलन मानकर संसूचित प्रकीर्णनीत कणों की संख्या (N) के विचरण को दर्शाने के लिए आलेख (ग्राफ) खींचिए ।\n(ii) इस आलेख से निकाले जाने वाले दो निष्कर्षों की संक्षेप में चर्चा कीजिए और लिखिए कि ये किस प्रकार परमाणु में नाभिक की खोज की ओर ले जाते हैं ।",
+    "options": []
+   },
+   "answer": "Graph to show the variation of the number of scattered particles as a function of scattering angle; The entire positive charge and most of the mass of the atom are concentrated in a small space; Many of the α-particles pass through the foil. It means that they do not suffer any collisions; To deflect the α-particle backwards, a large repulsive force is required, which is provided only if the greater part of the mass of the atom & its positive charge were concentrated tightly at its centre. This lead to the discovery of the nucleus in the atom"
+  },
+  {
+   "question_number": "32(a)",
+   "part": "D",
+   "chapter": "Moving Charges and Magnetism",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "hard",
+   "en": {
+    "text": "(i) Write the principle and explain the working of a moving coil galvanometer. A galvanometer as such cannot be used to measure the current in a circuit. Why ?\n(ii) Why is the magnetic field made radial in a moving coil galvanometer ? How is it achieved ?",
+    "options": []
+   },
+   "hi": {
+    "text": "(i) किसी चल कुण्डली गैल्वेनोमीटर का सिद्धान्त लिखिए और इसकी क्रियाविधि की व्याख्या कीजिए । किसी गैल्वेनोमीटर का, उसके इसी रूप में, किसी परिपथ में धारा मापने के लिए उपयोग नहीं किया जा सकता है । क्यों ?\n(ii) किसी चल कुण्डली गैल्वेनोमीटर में चुम्बकीय क्षेत्र अनीय क्यों बनाते हैं ? इसे किस प्रकार बनाया जाता है ?",
+    "options": []
+   },
+   "answer": "Principle of moving coil galvanometer; Working of moving coil galvanometer; Reason it cannot be used as such; Reason for radial field; How radial field is achieved"
+  },
+  {
+   "question_number": "32(b)",
+   "part": "D",
+   "chapter": "Moving Charges and Magnetism",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "hard",
+   "en": {
+    "text": "(i) Derive an expression for magnetic field on the axis of a current carrying circular loop.\n(ii) Write any two points of difference between a diamagnetic and a paramagnetic substance.",
+    "options": []
+   },
+   "hi": {
+    "text": "(i) किसी धारावाही वृत्ताकार पाश के अक्ष पर चुम्बकीय क्षेत्र के लिए व्यंजक व्युत्पन्न कीजिए ।\n(ii) प्रतिचुम्बकीय पदार्थ और अनुचुम्बकीय पदार्थ के बीच विभेद करने वाले कोई दो बिन्दु लिखिए ।",
+    "options": []
+   },
+   "answer": "Derivation of expression for magnetic field on the axis of a current carrying loop; Two differences between diamagnetic and paramagnetic substance"
+  },
+  {
+   "question_number": "33(a)",
+   "part": "D",
+   "chapter": "Ray Optics and Optical Instruments",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "(i) Draw a ray diagram showing the formation of a real image of an object placed at a distance 'u' in front of a concave mirror of radius of curvature 'R'. Hence, obtain the relation for the image distance 'v' in terms of u and R.\n(ii) A 1.8 m tall person stands in front of a convex lens of focal length 1 m, at a distance of 5 m. Find the position and height of the image formed.",
+    "options": []
+   },
+   "hi": {
+    "text": "(अ) वक्रता त्रिज्या 'R' के किसी अवतल दर्पण के सामने दूरी 'u' पर स्थित किसी बिम्ब के वास्तविक प्रतिबिम्ब के बनने को दर्शाने के लिए किरण आरेख खींचिए । इस प्रकार, u और R के पदों में प्रतिबिम्ब दूरी 'v' के लिए संबंध प्राप्त कीजिए ।\n(ब) किसी 1 m फोकस दूरी के उत्तल लेंस के सामने 1.8 m लंबाई का कोई व्यक्ति लेंस से 5 m की दूरी पर खड़ा है । बनने वाले प्रतिबिंब की स्थिति और ऊँचाई ज्ञात कीजिए ।",
+    "options": []
+   },
+   "answer": "(i) Ray diagram showing formation of real image in a concave mirror: 1 mark\nObtaining the relation between u, v and R: 2 marks\n(ii) Position of image formed: v = 1.25 m\nHeight of image formed: I = - 0.45 m"
+  },
+  {
+   "question_number": "33(b)",
+   "part": "D",
+   "chapter": "Ray Optics and Optical Instruments",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "(i) Draw a ray diagram showing refraction of a ray of light through a triangular glass prism. Hence, obtain the relation for the refractive index (mu) in terms of angle of prism (A) and angle of minimum deviation (delta_m).\n(ii) The radii of curvature of the two surfaces of a concave lens are 20 cm each. Find the refractive index of the material of the lens if its power is - 5.0 D.",
+    "options": []
+   },
+   "hi": {
+    "text": "(अ) किसी त्रिभुजाकार काँच के प्रिज्म से गुजरने वाली किसी प्रकाश किरण के अपवर्तन को दर्शाने के लिए किरण आरेख खींचिए । इस प्रकार, अपवर्तनांक (mu) के लिए प्रिज्म कोण (A) और न्यूनतम विचलन कोण (delta_m) के पदों में संबंध प्राप्त कीजिए ।\n(ब) किसी अवतल लेंस के दोनों पृष्ठों की वक्रता त्रिज्याएँ 20 cm हैं । यदि लेंस की क्षमता - 5.0 D है, तो लेंस के पदार्थ का अपवर्तनांक ज्ञात कीजिए ।",
+    "options": []
+   },
+   "answer": "(i) Ray diagram showing refraction of a ray of light through a rectangular glass prism: 1 mark\nObtaining the relation between mu, A and delta_m: 2 marks\n(ii) Finding Refractive Index of material of the lens: mu = 1.5"
+  },
+  {
+   "question_number": "35",
+   "part": "E",
+   "chapter": "Wave Optics",
+   "question_type": "case_study",
+   "marks": 4,
+   "difficulty": "medium",
+   "en": {
+    "text": "Diffraction of light is bending of light around the corners of an object whose size is comparable with the wavelength of light. Diffraction actually defines the limits of ray optics. This limit for optical instruments is set by the wavelength of light. An experimental arrangement is set up to observe the diffraction pattern due to a single slit.\nAnswer the following questions based on the above :\n(a) How will the width of central maximum be affected if the wavelength of light is increased ?\n(b) Under what condition is the first minimum obtained ?\n(c) Write two points of difference between interference and diffraction patterns.\nOR\n(c) Two students are separated by a 7 m partition wall in a room 10 m high. If both light and sound waves can bend around obstacles, how is it that the students are unable to see each other even though they can converse easily ?",
+    "options": []
+   },
+   "hi": {
+    "text": "किसी वस्तु के कोणों, जिनका आकार प्रकाश की तरंगदैर्ध्य के तुल्य हो, पर प्रकाश तरंग का मुड़ना प्रकाश का विवर्तन कहलाता है । विवर्तन वास्तव में किरण प्रकाशिकी की सीमाएँ परिभाषित करता है । प्रकाशिक यंत्रों के लिए सीमाएँ प्रकाश की तरंगदैर्ध्य द्वारा निर्धारित की जाती हैं । किसी एकल-झिरी के विवर्तन पैटर्न के प्रेक्षण के लिए कोई प्रायोगिक व्यवस्था बनाई जाती है ।\nउपर्युक्त के आधार पर निम्नलिखित प्रश्नों के उत्तर दीजिए :\n(क) यदि प्रकाश के तरंगदैर्ध्य में वृद्धि कर दी जाए, तो केन्द्रीय उच्छिष्ट की चौड़ाई किस प्रकार प्रभावित होगी ?\n(ख) प्रथम निम्निष्ठ प्राप्त करने की क्या शर्त है ?\n(ग) व्यतिकरण और विवर्तन पैटर्नो के बीच दो अन्तर लिखिए ।\nअथवा\n(ग) दो विद्यार्थी एक 10 m ऊँची कक्ष विभाजक दीवार द्वारा 7 m के अंतर पर हैं । यदि ध्वनि और प्रकाश दोनों प्रकार की तरंगें वस्तु के किनारों पर मुड़ सकती हैं, तो फिर भी वे विद्यार्थी एक-दूसरे को देख नहीं पाते यद्यपि वे आपस में आसानी से वार्तालाप किस प्रकार कर पाते हैं ?",
+    "options": []
+   },
+   "answer": "(a) Effect on width of central maximum: beta_o will increase with increase in wavelength\n(b) Condition for first minimum: path difference a*theta = lambda or theta approx lambda/a\n(c) Differences between interference and diffraction patterns: Any two points of difference\nOR\n(c) Reason: The opening (slit) is 3 m; which is of the order of the wavelength of sound waves whereas it is very large compare to the wavelength of light. Hence, sound can bend around the obstacle while light cannot."
+  }
+ ],
+ "marking_scheme": "MS_55_3_1-2-3_Physics.pdf",
+ "key_disagreements": [
+  [
+   11,
+   "B",
+   "A"
+  ]
+ ],
+ "total_marks": 70,
+ "omitted": [
+  {
+   "number": "4",
+   "marks": 1,
+   "why": "figure"
+  },
+  {
+   "number": "31",
+   "marks": 5,
+   "why": "figure"
+  },
+  {
+   "number": "34",
+   "marks": 4,
+   "why": "figure"
+  }
+ ]
+}

@@ -1,0 +1,206 @@
+{
+ "exam": "CBSE",
+ "year": 2022,
+ "subject": "Mathematics",
+ "class_grade": "10",
+ "paper": "30/3/1",
+ "source_pdf": "30_3_1_Mathematics.pdf",
+ "questions": [
+  {
+   "question_number": "1",
+   "part": "A",
+   "chapter": "Quadratic Equations",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "(a) Solve the quadratic equation for x :\nx² - 2ax - (4b² - a²) = 0",
+    "options": []
+   },
+   "hi": {
+    "text": "(क) x के लिए द्विघात समीकरण\nx² - 2ax - (4b² - a²) = 0\nको हल कीजिए।",
+    "options": []
+   },
+   "answer": "x = a - 2b and a + 2b"
+  },
+  {
+   "question_number": "2",
+   "part": "A",
+   "chapter": "Arithmetic Progressions",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "Find the sum of first 20 terms of an AP in which d = 5 and a₂₀ = 135.",
+    "options": []
+   },
+   "hi": {
+    "text": "एक समांतर श्रेढ़ी में d = 5 तथा a₂₀ = 135 है। इस श्रेढ़ी के प्रथम 20 पदों का योगफल ज्ञात कीजिए।",
+    "options": []
+   },
+   "answer": "a = 40\nS₂₀ = 1750"
+  },
+  {
+   "question_number": "3",
+   "part": "A",
+   "chapter": "Statistics",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "Find the mode of the given frequency distribution :\n\n| Class | Frequency |\n|---|---|\n| 15 - 25 | 6 |\n| 25 - 35 | 11 |\n| 35 - 45 | 22 |\n| 45 - 55 | 23 |\n| 55 - 65 | 14 |\n| 65 - 75 | 5 |",
+    "options": []
+   },
+   "hi": {
+    "text": "दिए गए बारंबारता बंठन का बहुलक ज्ञात कीजिए :\n\n| वर्ग | बारंबारता |\n|---|---|\n| 15 - 25 | 6 |\n| 25 - 35 | 11 |\n| 35 - 45 | 22 |\n| 45 - 55 | 23 |\n| 55 - 65 | 14 |\n| 65 - 75 | 5 |",
+    "options": []
+   },
+   "answer": "Modal class is 45 - 55\nMode = 45 + 10 x ((23 - 22) / (46 - 22 - 14))\n= 46"
+  },
+  {
+   "question_number": "4",
+   "part": "A",
+   "chapter": "Surface Areas and Volumes",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "(a) 150 spherical marbles, each of diameter 1.4 cm, are dropped in a cylindrical vessel of diameter 7 cm containing some water, and are completely immersed in water. Find the rise in the level of water in the cylindrical vessel.",
+    "options": []
+   },
+   "hi": {
+    "text": "(क) 7 सेमी व्यास के बेलनाकार बर्तन, जिसमें कुछ पानी भरा है, में 1.4 सेमी व्यास के 150 गोलाकार संगमरमर के टुकड़े इस प्रकार डाले जाते हैं कि पूर्ण रूप से पानी में डूब जाएँ। बेलनाकार बर्तन में जल स्तर की वृद्धि ज्ञात कीजिए।",
+    "options": []
+   },
+   "answer": "pi x (3.5)² x h = (4/3) pi x (0.7)³ (150)\nh = 5.6 cm"
+  },
+  {
+   "question_number": "5",
+   "part": "A",
+   "chapter": "Arithmetic Progressions",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "For what value of 'n', are the nth terms of the APs : 9, 7, 5, ..... and 15, 12, 9, ..... the same ?",
+    "options": []
+   },
+   "hi": {
+    "text": "'n' के किस मान के लिए, समांतर श्रेणियों 9, 7, 5, ..... और 15, 12, 9, ..... के n वें पद समान होंगे ?",
+    "options": []
+   },
+   "answer": "nth terms are 9 + (n-1)(-2) and 15 + (n-1)(-3)\nThus, 9 - 2(n-1) = 15 - 3(n-1)\ngives n = 7"
+  },
+  {
+   "question_number": "6",
+   "part": "A",
+   "chapter": "Circles",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "In Figure 2, PQ and PR are tangents to the circle centred at O. If ∠ OPR = 45°, then prove that ORPQ is a square.",
+    "options": []
+   },
+   "hi": {
+    "text": "आकृति 2 में, केंद्र O वाले वृत्त पर PQ तथा PR स्पर्श-रेखाएँ खींची गई हैं । यदि ∠ OPR = 45° है, तो सिद्ध कीजिए कि ORPQ एक वर्ग है ।",
+    "options": []
+   },
+   "answer": "ΔOQP ≅ ΔORP ⇒ ∠QPO = ∠RPO = 45°\n⇒ ∠QPR = 90°. Also ∠OQP = ∠ORP = ∠QOR = 90°\nAlso OR = OQ. This implies ORPQ is a square."
+  },
+  {
+   "question_number": "8",
+   "part": "B",
+   "chapter": "Some Applications of Trigonometry",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "The tops of two poles of heights 20 m and 28 m are connected with a wire. The wire is inclined to the horizontal at an angle of 30°. Find the length of the wire and the distance between the two poles.",
+    "options": []
+   },
+   "hi": {
+    "text": "20 मी. तथा 28 मी. ऊँचे दो खंभों के शिखर एक तार द्वारा जोड़े गए हैं । समतल (क्षैतिज) से तार का झुकाव 30° के कोण पर है । तार की लम्बाई ज्ञात कीजिए तथा दोनों खंभों के बीच की दूरी ज्ञात कीजिए ।",
+    "options": []
+   },
+   "answer": "Correct Figure\nAE = 8 m\nsin 30° = 1/2 = AE / AC\n⇒ AC = 16 m (length of wire)\ncos 30° = √3 / 2 = x / 16\n⇒ x = 8√3 m\n⸫ The distance between two poles = 8√3 m"
+  },
+  {
+   "question_number": "9",
+   "part": "B",
+   "chapter": "Statistics",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "The weights (in kg) of 50 wild animals of a National Park were recorded and the following data was obtained :\n\n| Weight (in kg) | Number of animals |\n|---|---|\n| 100 - 110 | 4 |\n| 110 - 120 | 12 |\n| 120 - 130 | 23 |\n| 130 - 140 | 8 |\n| 140 - 150 | 3 |\n\nFind the mean weight (in kg) of animals, using assumed mean method.",
+    "options": []
+   },
+   "hi": {
+    "text": "एक राष्ट्रीय उद्यान में 50 जंगली जानवरों के भार (kg में) रिकॉर्ड किए गए तथा निम्न आँकड़े प्राप्त हुए :\n\n| भार (kg में) | जानवरों की संख्या |\n|---|---|\n| 100 - 110 | 4 |\n| 110 - 120 | 12 |\n| 120 - 130 | 23 |\n| 130 - 140 | 8 |\n| 140 - 150 | 3 |\n\nकल्पित माध्य विधि द्वारा जानवरों का माध्य भार (kg में) ज्ञात कीजिए ।",
+    "options": []
+   },
+   "answer": "Correct Table\nx̄ = 125 - 60/50 = 123.8\n⸫ Mean Weight of animals is 123.8kg"
+  },
+  {
+   "question_number": "10",
+   "part": "B",
+   "chapter": "Statistics",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "For the following frequency distribution, find the median :\n\n| Class | Frequency |\n|---|---|\n| 1400 - 1550 | 6 |\n| 1550 - 1700 | 13 |\n| 1700 - 1850 | 25 |\n| 1850 - 2000 | 10 |",
+    "options": []
+   },
+   "hi": {
+    "text": "निम्नलिखित बारंबारता बंटन का माध्यक ज्ञात कीजिए :\n\n| वर्ग | बारंबारता |\n|---|---|\n| 1400 - 1550 | 6 |\n| 1550 - 1700 | 13 |\n| 1700 - 1850 | 25 |\n| 1850 - 2000 | 10 |",
+    "options": []
+   },
+   "answer": "Correct Table\nMedian class is 1700 - 1850\nMedian = 1700 + (150/25) * (27 - 19)\n= 1748"
+  },
+  {
+   "question_number": "12",
+   "part": "C",
+   "chapter": "Some Applications of Trigonometry",
+   "question_type": "long_answer",
+   "marks": 4,
+   "difficulty": "hard",
+   "en": {
+    "text": "A straight highway leads to the foot of a tower. A man standing at the top of the tower observes a car at an angle of depression of 30°, which is approaching the foot of the tower with a uniform speed. Ten seconds later, the angle of depression of the car is found to be 60°. Find the time taken by the car to reach the foot of the tower from this point.",
+    "options": []
+   },
+   "hi": {
+    "text": "एक सीधा राजमार्ग एक मीनार के पाद तक जाता है । मीनार के शिखर पर खड़ा एक आदमी एक कार को 30° के अवनमन कोण पर देखता है, जो कि मीनार के पाद की ओर एकसमान चाल से जा रही है । 10 सेकण्ड बाद कार का अवनमन कोण 60° हो गया । इस बिंदु से मीनार के पाद पहुँचने में कार द्वारा लिया गया समय ज्ञात कीजिए ।",
+    "options": []
+   },
+   "answer": "Correct Figure\ntan 30° = 1/√3 = h / (x + y)\n⇒ h = (x + y) / √3\ntan 60° = √3 = h / y\n⇒ h = y√3\nUsing (i) and (ii), (x + y) / √3 = y√3\n⇒ y = x/2\nDistance x is covered in 10 sec.\n⸫ Distance y is covered in 5 sec.\n⸫ Time taken by car to reach the foot of the tower is 5sec"
+  }
+ ],
+ "marking_scheme": "MS_30_3_1_Mathematics.pdf",
+ "key_disagreements": [],
+ "variant": "Standard",
+ "total_marks": 40,
+ "omitted": [
+  {
+   "number": "13",
+   "marks": 4,
+   "why": "figure case study (not extracted: blocked as recitation)"
+  },
+  {
+   "number": "14",
+   "marks": 4,
+   "why": "figure case study (not extracted)"
+  },
+  {
+   "number": "7",
+   "marks": 3,
+   "why": "OR choice, answer for one choice only"
+  },
+  {
+   "number": "11",
+   "marks": 4,
+   "why": "OR choice, answer for one choice only"
+  }
+ ]
+}

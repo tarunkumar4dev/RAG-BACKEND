@@ -240,3 +240,34 @@ Ranked for paying teachers: classes 9-12, Science / Maths / Social Science, then
 - **CBSE PYQs:** 3,178 rows loaded (Accountancy 12 for 2025-2026, Chemistry 12 for 2026). Science 10 papers are prepared (`add/pyq-science-10`) but need ingestion keys; every other subject / year is missing. Target: last 5 years for classes 9-12.
 - **JEE / NEET PYQs:** none in the bank (`source` is only `ncert` / `pyq`, exam `CBSE`). Needs a new exam tag, class 11-12 Physics / Chemistry / Maths / Biology chapter mapping, and a licensed source.
 - **Classes 1-5 and 8:** no rows. Out of the paying-teacher focus; schedule after 9-12.
+
+## 6. Filled on 25 Dec (gap-fill, textbook chapters only)
+
+Tool: `scripts/qbank_ingest_chapter.py` with `--bank-dump` (strict repeat check: text ratio >= 95 and the numbers in order, operators, sub-part labels, item the stem ends with, options and answer all agree, against every visible textbook row of the same class and subject, any chapter). Model `gemini-3.5-flash-lite`, 24 Gemini requests in total (1 quota probe, 23 extraction calls, 1 of them a 503 retry). No daily-quota stop was hit. The ids of every inserted row are in `backend_new/qbank_backups/qbank_ingest_<batch>.json`; every row carries `quality_flags.ingest_batch = <batch>`. PYQ rows and all existing rows were not touched. After the insert, only the new rows were classified (`--plan-batch` + `qbank_cleanup.py apply`), never a whole-bank plan, which would undo the semantic pass.
+
+| class | subject | chapter | rows added | clean / needs_review | batch tag |
+|---|---|---|---:|---|---|
+| 11 | Biology | Body Fluids and Circulation | 14 | 14 / 0 | `gapfill-w2b-11-bio-body-fluids` |
+| 11 | Biology | Locomotion and Movement | 10 | 9 / 1 | `gapfill-w2b-11-bio-locomotion` |
+| 12 | Biology | Human Reproduction (textbook; bank had only PYQ) | 21 | 16 / 5 | `gapfill-w2b-12-bio-human-reproduction` |
+| 12 | Biology | Ecosystem (textbook; bank had only PYQ) | 11 | 7 / 4 | `gapfill-w2b-12-bio-ecosystem` |
+
+56 rows, ids 122258-122313, all printed end-of-chapter exercises (these chapters have no in-text boxes in the PDF text). `qbank_cleanup.py verify`: 56 planned rows match, 0 duplicates point at a hidden row, table-wide. The `needs_review` rows are `diagram_text_no_image` (draw / label questions) and `mcq_no_answer` (the Ecosystem MCQs: the textbook prints no answers); they stay visible.
+
+Checked: every row's words were compared with the source PDF (one model slip, "porque" for "because", was repaired by hand); 10+ random rows per chapter read.
+
+### Rollback (one command per batch; hides, deletes nothing)
+
+```
+python scripts/qbank_ingest_chapter.py --rollback C:\Users\dubey\OneDrive\Desktop\backend_new\qbank_backups\qbank_ingest_<batch tag>.json
+```
+
+It sets `quality_status = 'junk'` (hidden by the read path) for the ids in that file, only while they still carry the batch tag. Then run `python scripts/qbank_cleanup.py verify --plan <any plan>` for the 0-orphan check. The status backups of the classification step are the `qbank_backup_20261226-164846.json` and `qbank_backup_20261228-004808.json, -004814, -004821` files in the same folder.
+
+### Skipped, and why
+
+- Class 11 Biology Structural Organisation in Animals, Anatomy of Flowering Plants, Chemical Coordination, Morphology of Flowering Plants, Biological Classification and Class 10 Geography Forest and Wildlife Resources: extracted, then **every item already in the bank** under the same chapter (the audit counted only visible rows; the chapters hold many hidden copies). One Geography "Match the following." row was a stub and was not inserted.
+- Class 11 / 12 Economics "missing" chapters: the bank holds them (Introductory Microeconomics is the Class 12 book, Indian Economic Development chapters are stored under Class 11); the audit's chapter-to-class map is off. Not re-ingested.
+- Class 9 Social Science (History, Geography, Political Science, Economics new books): ncert.nic.in returns a 380,594-byte placeholder PDF for every chapter code tried (iess1xx-3xx), so there is no usable source. Business Studies and Geography 11-12, JEE / NEET: no PDF fetched; not on this download path.
+
+Script fixes made along the way (tests in `tests/unit/test_qbank_gap_fill.py`): backoff with the server's retryDelay, call counter, daily-quota stop (exit code 3, no DeepSeek fallback), match / fill-in / true-false sub-items filed as `options` are folded back into the question text, a figure named by the model but absent from the item is not recorded.

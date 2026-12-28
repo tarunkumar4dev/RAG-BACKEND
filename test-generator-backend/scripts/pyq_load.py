@@ -38,14 +38,14 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from pyq_extract import CHAPTERS, PAPERS, SUBJECT_OF_CHAPTER  # noqa: E402
+from pyq_extract import CHAPTERS, COMBINED_MATHS_DIR, PAPERS, SUBJECT_OF_CHAPTER  # noqa: E402
 
 TYPES = {"mcq", "short_answer", "long_answer", "case_study"}
 DIFFICULTIES = {"easy", "medium", "hard"}
 _NOT_WORD = re.compile(r"[^0-9a-z]+")
 _OPTION_LABEL = re.compile(r"^\s*\(?[A-Da-d][\).:]\s+")
 # a line break the model escaped as backslash + n — but not a LaTeX command such as \neq, \ne, \notin, \nu
-_ESCAPED_NEWLINE = re.compile(r"\\n(?!(?:eq|e|ot|otin|u|abla|leq|geq|mid|less|gtr|parallel|ewline)(?![A-Za-z]))")
+_ESCAPED_NEWLINE = re.compile(r"\\n(?!(?:eq|e|eg|i|ot|otin|u|abla|leq|geq|mid|less|gtr|parallel|ewline)(?![A-Za-z]))")
 FIGURE_BUCKET = "ncert-diagrams"
 
 
@@ -85,7 +85,7 @@ def load_papers(folder: Path) -> list:
     for f in sorted(folder.glob("*.json")):
         if f.name.endswith(".partial.json"):  # an extraction that has not finished
             continue
-        data = json.loads(f.read_text())
+        data = json.loads(f.read_text(encoding="utf-8"))   # Devanagari: the Windows default codec cannot read it
         data["_file"] = f.name
         data["_dir"] = str(folder)
         papers.append(data)
@@ -131,6 +131,9 @@ def check_figure(q: dict, where: str, folder: Path) -> list:
             errors.append(f"{where}: has a figure but no {lang} figure file — run scripts/pyq_figures.py")
         elif fig and not q.get("figure"):
             errors.append(f"{where}: {lang} figure file but the question is not marked figure: true")
+        elif fig and (not isinstance(fig, str) or Path(fig).suffix.lower() != ".png"
+                      or not (folder / fig).resolve().is_relative_to(folder.resolve())):
+            errors.append(f"{where}: {lang} figure must be a PNG inside the paper folder")
         elif fig and not (folder / fig).is_file():
             errors.append(f"{where}: {lang} figure {fig} not found")
     return errors
@@ -139,6 +142,10 @@ def check_figure(q: dict, where: str, folder: Path) -> list:
 def build_rows(papers: list) -> tuple:
     """(rows, errors). One English + one Hindi row per distinct question."""
     first = papers[0]
+    # Preserve the published pair IDs of the original 2025 collection. All newer batches
+    # include the variant in their identity and accept just one variant per load.
+    combined = all(p.get("_dir") and Path(p["_dir"]).resolve() == COMBINED_MATHS_DIR for p in papers)
+    variant = None if combined else first.get("variant")
     exam, year = first["exam"], int(first["year"])
     subject, class_grade = first["subject"], str(first["class_grade"])
     chapters = set(CHAPTERS[(subject.lower(), class_grade)])
@@ -151,7 +158,10 @@ def build_rows(papers: list) -> tuple:
         numbers = Counter((str(q.get("question_number")).replace(" ", ""), q.get("part")) for q in p["questions"])
         errors.extend(f"{p['_file']}: Q{n} ({part}) appears {c} times" for (n, part), c in numbers.items() if c > 1)
         if (p["exam"], int(p["year"]), p["subject"], str(p["class_grade"])) != (exam, year, subject, class_grade):
-            errors.append(f"{p['_file']}: exam/year/subject/class differ from {papers[0]['_file']}")
+            errors.append(f"{p.get('_file', p['paper'])}: exam/year/subject/class differ from {first['paper']}")
+            continue
+        if not combined and p.get("variant") != variant:
+            errors.append(f"{p['paper']}: variant differs from {first['paper']}. Load each variant separately.")
             continue
         for q in p["questions"]:
             where = f"{p['paper']} Q{q.get('question_number')} ({q.get('part')})"
@@ -177,7 +187,8 @@ def build_rows(papers: list) -> tuple:
     rows = []
     for key, item in merged.items():
         q = item["q"]
-        pair_id = "pyq-" + hashlib.sha1(f"{exam}|{year}|{subject.lower()}|{class_grade}|{key}".encode()).hexdigest()[:20]
+        pair_id = "pyq-" + hashlib.sha1((f"{exam}|{year}|{subject.lower()}|{class_grade}|{key}"
+                                                + (f"|{variant}" if variant else "")).encode()).hexdigest()[:20]
         for lang in ("en", "hi"):
             v = q.get(lang) or {}
             options = clean_options(v.get("options"))
@@ -204,7 +215,7 @@ def build_rows(papers: list) -> tuple:
                 "figure_ref": "Figure" if q.get("figure") else None,
                 "image_url": None,
                 # the PNG to upload on --apply (removed before the row is written)
-                "_figure": str(item["dir"] / v["figure"]) if q.get("figure") and v.get("figure") else None,
+                "_figure": str(item["dir"] / v["figure"]) if q.get("figure") and isinstance(v.get("figure"), str) else None,
             })
     return rows, errors
 

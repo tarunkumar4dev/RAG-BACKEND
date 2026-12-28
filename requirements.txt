@@ -10,3 +10,4 @@ supabase
 pydantic
 PyMuPDF
 python-docx
+cryptography==50.0.2

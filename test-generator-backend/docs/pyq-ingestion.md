@@ -182,7 +182,11 @@ Mathematics 10 (2025): 44 entries per paper (38 numbers + 6 OR choices; a case s
 
 More flags:
 
-- `--variant Standard` → section label `CBSE 2025 · Standard` (Maths Standard vs Basic are different papers).
+- `--variant Standard` sets the section label to `CBSE 2025 · Standard`. New batches keep Basic and
+  Standard in separate folders and use different pair IDs. Keep the published 2025 Maths papers together
+  in `data/pyq/mathematics_10_2025/` so that reloading them preserves their original IDs.
+- For new batches use the additive workflow in `scripts/pyq_ingest.py`. Cut and review both language
+  images before planning a batch that includes figures. The apply step uploads them and stores their URLs.
 - `--reuse` copies questions already read from a **sibling set** (same series, e.g. 30/2/1 → 30/2/2), matched on
   the PDF's English text layer, and sends only the rest to Gemini — about half the calls. A copy is taken only when
   the sibling's question opens that number's segment in this PDF; check the result anyway (section 5,

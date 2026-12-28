@@ -442,6 +442,57 @@ def test_loader_labels_the_paper_variant():
     assert {r["section"] for r in rows} == {"CBSE 2025"}
 
 
+def test_published_2025_maths_keeps_combined_ids_and_bilingual_figures():
+    papers = pyq_load.load_papers(pyq_load.COMBINED_MATHS_DIR)
+    rows, errors = pyq_load.build_rows(papers)
+    assert not errors and len(papers) == 36
+    assert len(rows) == 1620 and len({r["pair_id"] for r in rows}) == 810
+    assert sum(bool(r["_figure"]) for r in rows) == 298
+    assert {r["section"] for r in rows} == {"CBSE 2025 · Standard", "CBSE 2025 · Basic"}
+    # The same question in an unlabelled paper has the original, pre-variant ID.
+    plain, _ = pyq_load.build_rows([{**papers[0], "variant": None}])
+    assert rows[0]["pair_id"] == plain[0]["pair_id"]
+
+
+def test_new_batches_keep_basic_and_standard_separate():
+    q = _mq("1", "Which is a tangent?")
+    a = _maths_paper("30/1/1", [q], variant="Standard")
+    b = _maths_paper("430/1/1", [q], variant="Basic")
+    assert pyq_load.build_rows([a])[0][0]["pair_id"] != pyq_load.build_rows([b])[0][0]["pair_id"]
+    assert "variant" in pyq_load.build_rows([a, b])[1][0]
+
+
+def test_extractor_combines_maths_figures_with_scheme_and_resume(tmp_path, monkeypatch):
+    import pyq_extract as ext
+    pdf = tmp_path / "30_1_1.pdf"
+    pdf.write_bytes(b"fake")
+    folder = tmp_path / "mathematics_10_2025_standard"
+    folder.mkdir()
+    partial = folder / "30_1_1.partial.json"
+    partial.write_text(json.dumps({"1-1": [_mq("1", "Already read.")]}))
+    for name in ("CALL_LOG", "CALL_LABEL", "AI_EVENTS_FEATURE"):
+        monkeypatch.setattr(ext, name, None)
+    monkeypatch.setattr(ext, "pyq_keys", lambda: ["dummy"])
+    monkeypatch.setattr(ext, "pdf_text", lambda path: "")
+    monkeypatch.setattr(ext, "english_segments", lambda path: {})
+
+    def read(pdf_b64, text, schema, models, keys, limit, scheme_b64):
+        assert scheme_b64 and limit == 9000 and "official CBSE marking scheme" in text
+        assert "figure" in schema["properties"]["questions"]["items"]["required"]
+        assert "numbered 2 " in text
+        return {"questions": [_mq("2", "New question.", figure=True)]}
+
+    monkeypatch.setattr(ext, "call_gemini", read)
+    monkeypatch.setattr(sys, "argv", ["pyq_extract", "--year", "2025", "--class", "10", "--subject", "Maths",
+        "--variant", "Standard", "--scheme", f"30/1/1={pdf}", "--max-tokens", "9000", "--reuse", "--ranges", "1-2",
+        "--reuse-from", str(tmp_path), "--total-marks", "2", "--out-root", str(tmp_path), str(pdf)])
+    ext.main()
+    saved = json.loads((folder / "30_1_1.json").read_text(encoding="utf-8"))
+    assert saved["marking_scheme"] == pdf.name and saved["variant"] == "Standard" and saved["total_marks"] == 2
+    assert [q["question_number"] for q in saved["questions"]] == ["1", "2"]
+    assert saved["questions"][1]["figure"] and not partial.exists()
+
+
 def test_loader_accepts_latex_commands_that_start_with_n():
     _, errors = pyq_load.build_rows([_maths_paper("30/1/1", [_mq("1", "If $x \\neq y$ and $a \\notin B$, then")])])
     assert errors == []
@@ -525,3 +576,47 @@ def test_figure_crop_snaps_to_the_figure_and_its_labels(tmp_path):
     cut = pyq_figures.crop(tmp_path / "p.png", box, near_labels=True)
     assert (cut.width - 28, cut.height - 28) == (266, 241)
     assert pyq_figures.region_box([100, 200, 300, 600], [0, 0, 500, 1000]) == [100, 200, 200, 600]
+
+
+# ── Class 10 Science layout ──────────────────────────────────────────
+
+def test_science_10_is_configured_with_the_whole_paper_once():
+    import pyq_extract
+    paper = pyq_extract.PAPERS[("science", "10")]
+    numbers = [n for first, last in paper["ranges"] for n in range(first, last + 1)]
+    assert numbers == list(range(1, 40))                                   # 39 questions, none twice, none missing
+    assert paper["parts"] == ["A", "B", "C", "D", "E"]
+    for section in ("A (questions 1-20", "B (21-26", "C (27-33", "D (34-36", "E (37-39"):
+        assert section in paper["rules"]
+
+
+def test_science_10_chapters_are_the_exact_database_names():
+    import pyq_extract
+    chapters = pyq_extract.CHAPTERS[("science", "10")]
+    assert len(chapters) == 13 and all(chapters.values())
+    for name in ("Acids, Bases and Salts", "Heredity", "Light Reflection and Refraction",
+                 "The Human Eye and Colorful World", "How do Organisms Reproduce"):
+        assert name in chapters                                           # spelled as stored (no dash / ? / "the")
+    assert "Carbon and its Compounds" in chapters                         # PYQ-only: no textbook rows in the table
+
+
+def test_science_10_prompt_names_every_chapter_the_marks_and_the_notation():
+    import pyq_extract
+    paper = pyq_extract.PAPERS[("science", "10")]
+    text = pyq_extract.prompt(1, 10, pyq_extract.CHAPTERS[("science", "10")], paper["rules"], "Class 10")
+    assert "Return every question numbered 1 to 10" in text and "Class 10" in text
+    assert text.count("\n- ") >= 13 + 5                                   # the chapter list and the rules
+    assert "Never use LaTeX" in text and "Visually" in text
+    schema = pyq_extract.schema(list(pyq_extract.CHAPTERS[("science", "10")]), paper["parts"])
+    item = schema["properties"]["questions"]["items"]["properties"]
+    assert item["part"]["enum"] == ["A", "B", "C", "D", "E"] and len(item["chapter"]["enum"]) == 13
+
+
+def test_loader_accepts_a_science_10_paper_and_rejects_a_foreign_chapter():
+    paper = {**_paper("31/5/1", [_q("1", "Which gas is released when zinc reacts with dilute HCl?",
+                                    chapter="Acids, Bases and Salts")]),
+             "subject": "Science", "class_grade": "10", "year": 2024}
+    rows, errors = pyq_load.build_rows([paper])
+    assert errors == [] and {r["subject"] for r in rows} == {"Science"} and len(rows) == 2     # English + Hindi
+    paper["questions"][0]["chapter"] = "Accounting Ratios"
+    assert pyq_load.build_rows([paper])[1]                                                      # not a Science chapter

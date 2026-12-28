@@ -147,7 +147,8 @@ def run_import_job(job_id: str, owner: str, path: str) -> None:
             raise importer.ImportRejected(MISSING_MSG)
         pages = importer.check_pdf(local)
         _set(job_id, progress=10)
-        result = importer.import_paper(local, pages, deadline, progress=lambda p: _set(job_id, progress=p))
+        result = importer.import_paper(local, pages, deadline, progress=lambda p: _set(job_id, progress=p),
+                                       user_id=owner)
         _set(job_id, status="done", progress=100, result=result, error=None, retryable=False)
         final = True
         logger.info(f"[import] {job_id}: done in {time.monotonic() - start:.1f}s, "

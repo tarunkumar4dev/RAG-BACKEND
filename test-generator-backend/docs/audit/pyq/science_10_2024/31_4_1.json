@@ -1,0 +1,1012 @@
+{
+ "exam": "CBSE",
+ "year": 2024,
+ "subject": "Science",
+ "class_grade": "10",
+ "paper": "31/4/1",
+ "source_pdf": "31_4_1_Science.pdf",
+ "questions": [
+  {
+   "question_number": "1",
+   "part": "A",
+   "chapter": "Chemical Reactions and Equations",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "Zn + 2CH3COOH -> (CH3COO)2Zn + H2 The above reaction is a :",
+    "options": [
+     "Decomposition reaction",
+     "Displacement reaction",
+     "Double displacement reaction",
+     "Combination reaction"
+    ]
+   },
+   "hi": {
+    "text": "Zn + 2CH3COOH -> (CH3COO)2Zn + H2 उपयुक्त अभिक्रिया है :",
+    "options": [
+     "वियोजन (अपघटन) अभिक्रिया",
+     "विस्थापन अभिक्रिया",
+     "द्विविस्थापन अभिक्रिया",
+     "संयोजन अभिक्रिया"
+    ]
+   },
+   "answer": "B: Displacement reaction"
+  },
+  {
+   "question_number": "2",
+   "part": "A",
+   "chapter": "Acids, Bases and Salts",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "An aqueous solution of a salt turns blue litmus to red. The salt could be the one obtained by the reaction of :",
+    "options": [
+     "HNO3 and NaOH",
+     "H2SO4 and KOH",
+     "CH3COOH and NaOH",
+     "HCl and NH4OH"
+    ]
+   },
+   "hi": {
+    "text": "किसी लवण का जलीय विलयन नीले लिटमस को लाल कर देता है । इस लवण को निम्नलिखित में से किसके बीच अभिक्रिया से प्राप्त किया जा सकता है ?",
+    "options": [
+     "HNO3 और NaOH",
+     "H2SO4 और KOH",
+     "CH3COOH और NaOH",
+     "HCl और NH4OH"
+    ]
+   },
+   "answer": "D: HCl and NH4OH"
+  },
+  {
+   "question_number": "3",
+   "part": "A",
+   "chapter": "Acids, Bases and Salts",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Four solutions, namely glucose, alcohol, hydrochloric acid and sulphuric acid filled in four separate beakers are connected one by one in an electric circuit with a bulb. The solutions in which the bulb will glow when current is passed are :",
+    "options": [
+     "Glucose and alcohol",
+     "Alcohol and hydrochloric acid",
+     "Glucose and sulphuric acid",
+     "Hydrochloric acid and sulphuric acid"
+    ]
+   },
+   "hi": {
+    "text": "चार अलग-अलग बीकरों में भरे चार विलयनों - ग्लूकोस, ऐल्कोहॉल, हाइड्रोक्लोरिक अम्ल और सल्फ्यूरिक अम्ल, को एक-एक करके किसी विद्युत परिपथ से संयोजित किया गया है जिसमें एक बल्ब भी जुड़ा है । विद्युत धारा प्रवाहित करने पर इनमें बल्ब जलेगा वह विलयन हैं :",
+    "options": [
+     "ग्लूकोस और ऐल्कोहॉल",
+     "ऐल्कोहॉल और हाइड्रोक्लोरिक अम्ल",
+     "ग्लूकोस और सल्फ्यूरिक अम्ल",
+     "हाइड्रोक्लोरिक अम्ल और सल्फ्यूरिक अम्ल"
+    ]
+   },
+   "answer": "D: Hydrochloric acid and sulphuric acid"
+  },
+  {
+   "question_number": "4",
+   "part": "A",
+   "chapter": "Metals and Non-metals",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "The metals which are found in both free state as well as combined state are :",
+    "options": [
+     "Gold and platinum",
+     "Platinum and silver",
+     "Copper and silver",
+     "Gold and silver"
+    ]
+   },
+   "hi": {
+    "text": "स्वतंत्र अवस्था और संयुक्त अवस्था दोनों में पाई जाने वाली धातुएँ हैं :",
+    "options": [
+     "गोल्ड और प्लेटिनम",
+     "प्लेटिनम और सिल्वर",
+     "कॉपर और सिल्वर",
+     "गोल्ड और सिल्वर"
+    ]
+   },
+   "answer": "C: Copper and silver"
+  },
+  {
+   "question_number": "5",
+   "part": "A",
+   "chapter": "Carbon and its Compounds",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "The number of single and double bonds present in a molecule of benzene (C6H6) respectively, are :",
+    "options": [
+     "6 and 6",
+     "9 and 3",
+     "3 and 9",
+     "3 and 3"
+    ]
+   },
+   "hi": {
+    "text": "बेन्जीन (C6H6) के अणु में उपस्थित एकल आबन्ध और द्विआबन्ध की संख्या क्रमशः है :",
+    "options": [
+     "6 और 6",
+     "9 और 3",
+     "3 और 9",
+     "3 और 3"
+    ]
+   },
+   "answer": "B: 9 and 3"
+  },
+  {
+   "question_number": "6",
+   "part": "A",
+   "chapter": "Life Processes",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "In human beings, when the process of digestion is completed, the (i) proteins, (ii) carbohydrates, and (iii) fats are respectively finally converted into :",
+    "options": [
+     "(i) Amino acids, (ii) glucose and (iii) fatty acids",
+     "(i) Amino acids, (ii) glucose, (iii) fatty acids and glycerol",
+     "(i) Glucose, (ii) fatty acids and glycerol, (iii) amino acids",
+     "(i) Sugars, (ii) amino acids, (iii) fatty acids and glycerol"
+    ]
+   },
+   "hi": {
+    "text": "मानवों में, जब पाचन की प्रक्रिया पूर्ण हो जाती है तब (i) प्रोटीन, (ii) कार्बोहाइड्रेट, और (iii) वसा अंतिमतः परिवर्तित हो जाते हैं क्रमशः :",
+    "options": [
+     "(i) ऐमीनो अम्ल, (ii) ग्लूकोस और (iii) वसीय अम्ल में",
+     "(i) ऐमीनो अम्ल, (ii) ग्लूकोस, (iii) वसीय अम्ल और ग्लिसरॉल में",
+     "(i) ग्लूकोस, (ii) वसीय अम्ल और ग्लिसरॉल, (iii) ऐमीनो अम्ल में",
+     "(i) शर्करा, (ii) ऐमीनो अम्ल, (iii) वसीय अम्ल और ग्लिसरॉल में"
+    ]
+   },
+   "answer": "B: (i) Amino acids, (ii) glucose, (iii) fatty acids and glycerol"
+  },
+  {
+   "question_number": "7",
+   "part": "A",
+   "chapter": "Control and Coordination",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "A plant growth inhibitor hormone which causes wilting of leaves is called :",
+    "options": [
+     "Auxin",
+     "Cytokinin",
+     "Abscisic acid",
+     "Gibberellin"
+    ]
+   },
+   "hi": {
+    "text": "पत्तियों के मुरझाने का कारण है वृद्धि संदमक करने वाला पादप हॉर्मोन जिसे कहते हैं :",
+    "options": [
+     "ऑक्सिन",
+     "साइटोकइनिन",
+     "ऐब्सिक एसिड",
+     "जिबरेलिन"
+    ]
+   },
+   "answer": "C: Abscisic acid"
+  },
+  {
+   "question_number": "8",
+   "part": "A",
+   "chapter": "How do Organisms Reproduce",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "The plants that can be raised by the method of vegetative propagation are :",
+    "options": [
+     "Sugarcane, roses, grapes",
+     "Sugarcane, mustard, potato",
+     "Banana, orange, mustard",
+     "Papaya, mustard, potato"
+    ]
+   },
+   "hi": {
+    "text": "कायिक प्रवर्धन की विधि द्वारा उगाए जा सकने वाले पादप हैं :",
+    "options": [
+     "गन्ना, गुलाब, अंगूर",
+     "गन्ना, सरसों, आलू",
+     "केला, संतरा, सरसों",
+     "पपीता, सरसों, आलू"
+    ]
+   },
+   "answer": "A: Sugarcane, roses, grapes"
+  },
+  {
+   "question_number": "9",
+   "part": "A",
+   "chapter": "How do Organisms Reproduce",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "The part of seed which is a source of food during germination of seed is :",
+    "options": [
+     "Cotyledon",
+     "Radicle",
+     "Plumule",
+     "Embryo"
+    ]
+   },
+   "hi": {
+    "text": "बीज के अंकुरण के समय खाद्य के स्रोत वाला बीज का भाग है :",
+    "options": [
+     "बीजपत्र",
+     "मूलांकुर",
+     "प्रांकुर",
+     "भ्रूण"
+    ]
+   },
+   "answer": "A: Cotyledon"
+  },
+  {
+   "question_number": "10",
+   "part": "A",
+   "chapter": "How do Organisms Reproduce",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "A zygote is formed by the fusion of a male gamete and a female gamete. The number of chromosomes in the zygote of a human is :",
+    "options": [
+     "23",
+     "44",
+     "46",
+     "92"
+    ]
+   },
+   "hi": {
+    "text": "नर युग्मक और मादा युग्मक के संलयन द्वारा युग्मनज बनता है । किसी मानव के युग्मनज में गुणसूत्रों की संख्या होती है :",
+    "options": [
+     "23",
+     "44",
+     "46",
+     "92"
+    ]
+   },
+   "answer": "C: 46"
+  },
+  {
+   "question_number": "11",
+   "part": "A",
+   "chapter": "Light Reflection and Refraction",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Absolute refractive index of glass and water is 3/2 and 4/3 respectively. If the speed of light in glass is 2 x 10^8 m/s, the speed of light in water is :",
+    "options": [
+     "9/4 x 10^8 m/s",
+     "5/2 x 10^8 m/s",
+     "7/3 x 10^8 m/s",
+     "16/9 x 10^8 m/s"
+    ]
+   },
+   "hi": {
+    "text": "काँच और जल के निरपेक्ष अपवर्तनांक क्रमशः 3/2 और 4/3 हैं। यदि काँच में प्रकाश की चाल 2 x 10^8 m/s है, तो जल में प्रकाश की चाल है :",
+    "options": [
+     "9/4 x 10^8 m/s",
+     "5/2 x 10^8 m/s",
+     "7/3 x 10^8 m/s",
+     "16/9 x 10^8 m/s"
+    ]
+   },
+   "answer": "A: 9/4 x 10^8 m/s"
+  },
+  {
+   "question_number": "12",
+   "part": "A",
+   "chapter": "The Human Eye and Colorful World",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "When a beam of white light passes through a region having very fine dust particles, the colour of light mainly scattered in that region is :",
+    "options": [
+     "Red",
+     "Orange",
+     "Blue",
+     "Yellow"
+    ]
+   },
+   "hi": {
+    "text": "जब श्वेत प्रकाश का कोई किरण-पुंज किसी ऐसे क्षेत्र से गुज़रता है जहाँ धूल के अत्यन्त सूक्ष्म कण विद्यमान हैं, तो उस क्षेत्र मुख्य रूप से प्रकीर्णित होने वाला प्रकाश का वर्ण (रंग) है :",
+    "options": [
+     "लाल",
+     "संतरी",
+     "नीला",
+     "पीला"
+    ]
+   },
+   "answer": "C: Blue"
+  },
+  {
+   "question_number": "14",
+   "part": "A",
+   "chapter": "Electricity",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "easy",
+   "en": {
+    "text": "An electric iron of resistance 20 Ω draws a current of 5 A. The heat developed in the iron in 30 seconds is :",
+    "options": [
+     "15000 J",
+     "6000 J",
+     "1500 J",
+     "3000 J"
+    ]
+   },
+   "hi": {
+    "text": "20 Ω प्रतिरोध की कोई विधुत इस्तरी 5 A धारा लेती है । इस इस्तरी में 30 सेकण्ड में उत्पन्न ऊष्मा है :",
+    "options": [
+     "15000 J",
+     "6000 J",
+     "1500 J",
+     "3000 J"
+    ]
+   },
+   "answer": "A: 15000 J"
+  },
+  {
+   "question_number": "16",
+   "part": "A",
+   "chapter": "Our Environment",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Some wastes are given below : (i) Garden waste (ii) Ball point pen refills (iii) Empty medicine bottles made of glass (iv) Peels of fruits and vegetables (v) Old cotton shirt. The non-biodegradable wastes among these are :",
+    "options": [
+     "(i) and (ii)",
+     "(ii) and (iii)",
+     "(i), (iv) and (v)",
+     "(i), (iii) and (iv)"
+    ]
+   },
+   "hi": {
+    "text": "नीचे कुछ अपशिष्ट दिए गए हैं : (i) बगीचे का अपशिष्ट (ii) बॉल प्वाइंट पेन के रिफिल (iii) दवाइयों की खाली काँच की बोतल (iv) फलों और सब्जियों के छिलके (v) पुरानी सूती कमीज. इनमें से अजैव-निम्नीकरणीय अपशिष्ट हैं :",
+    "options": [
+     "(i) और (ii)",
+     "(ii) और (iii)",
+     "(i), (iv) और (v)",
+     "(i), (iii) और (iv)"
+    ]
+   },
+   "answer": "B: (ii) and (iii)"
+  },
+  {
+   "question_number": "17",
+   "part": "A",
+   "chapter": "Metals and Non-metals",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "For Questions number 17 to 20, two statements are given - one labelled as Assertion (A) and the other labelled as Reason (R). Select the correct answer to these questions from the codes (A), (B), (C) and (D) as given below. Assertion (A) : The extraction of metals from their sulphide ores cannot take place without roasting of the ore. Reason (R) : Roasting converts sulphide ores directly into metals.",
+    "options": [
+     "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+     "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+     "Assertion (A) is true, but Reason (R) is false.",
+     "Assertion (A) is false, but Reason (R) is true."
+    ]
+   },
+   "hi": {
+    "text": "प्रश्न संख्या 17 से 20 के लिए, दो कथन दिए गए हैं - जिनमें एक को अभिकथन (A) तथा दूसरे को कारण (R) द्वारा अंकित किया गया है । इन प्रश्नों के सही उत्तर नीचे दिए गए कोडों (A), (B), (C) और (D) में से चुनकर दीजिए । अभिकथन (A) : धातु के सल्फाइड अयस्कों से अयस्क को बिना भर्जन किए धातु निष्कर्षण नहीं किया जा सकता है । कारण (R) : भर्जन से सल्फाइड अयस्क सीधे ही धातु में परिवर्तित हो जाते हैं ।",
+    "options": [
+     "अभिकथन (A) और कारण (R) दोनों सही हैं और कारण (R), अभिकथन (A) की सही व्याख्या करता है ।",
+     "अभिकथन (A) और कारण (R) दोनों सही हैं, परन्तु कारण (R), अभिकथन (A) की सही व्याख्या नहीं करता है ।",
+     "अभिकथन (A) सही है, परन्तु कारण (R) ग़लत है ।",
+     "अभिकथन (A) ग़लत है, परन्तु कारण (R) सही है ।"
+    ]
+   },
+   "answer": "B: Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A)."
+  },
+  {
+   "question_number": "18",
+   "part": "A",
+   "chapter": "Life Processes",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Assertion (A) : In the human heart ventricles have thicker muscular walls than atria. Reason (R) : Ventricles have to pump the blood into various organs.",
+    "options": [
+     "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+     "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+     "Assertion (A) is true, but Reason (R) is false.",
+     "Assertion (A) is false, but Reason (R) is true."
+    ]
+   },
+   "hi": {
+    "text": "अभिकथन (A) : मानव हृदय में अलिन्द की अपेक्षा निलय की पेशीय भित्ति मोटी होती है । कारण (R) : निलय को शरीर के विभिन्न अंगों में रुधिर को पंप करना होता है ।",
+    "options": [
+     "अभिकथन (A) और कारण (R) दोनों सही हैं और कारण (R), अभिकथन (A) की सही व्याख्या करता है ।",
+     "अभिकथन (A) और कारण (R) दोनों सही हैं, परन्तु कारण (R), अभिकथन (A) की सही व्याख्या नहीं करता है ।",
+     "अभिकथन (A) सही है, परन्तु कारण (R) ग़लत है ।",
+     "अभिकथन (A) ग़लत है, परन्तु कारण (R) सही है ।"
+    ]
+   },
+   "answer": "A: Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A)."
+  },
+  {
+   "question_number": "19",
+   "part": "A",
+   "chapter": "Magnetic Effects of Electric Current",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Assertion (A) : Magnetic field lines never intersect each other. Reason (R) : If they intersect, then at the point of intersection, the compass needle would point towards two directions, which is not possible.",
+    "options": [
+     "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+     "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+     "Assertion (A) is true, but Reason (R) is false.",
+     "Assertion (A) is false, but Reason (R) is true."
+    ]
+   },
+   "hi": {
+    "text": "अभिकथन (A) : चुम्बकीय क्षेत्र रेखाएँ कभी भी एक-दूसरे का प्रतिच्छेदन नहीं करती हैं । कारण (R) : यदि वह प्रतिच्छेदन करें, तो प्रतिच्छेदन बिन्दु पर दिक्सूच की सुई दो दिशाओं की ओर संकेत करेगी जो संभव नहीं है ।",
+    "options": [
+     "अभिकथन (A) और कारण (R) दोनों सही हैं और कारण (R), अभिकथन (A) की सही व्याख्या करता है ।",
+     "अभिकथन (A) और कारण (R) दोनों सही हैं, परन्तु कारण (R), अभिकथन (A) की सही व्याख्या नहीं करता है ।",
+     "अभिकथन (A) सही है, परन्तु कारण (R) ग़लत है ।",
+     "अभिकथन (A) ग़लत है, परन्तु कारण (R) सही है ।"
+    ]
+   },
+   "answer": "A: Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A)."
+  },
+  {
+   "question_number": "20",
+   "part": "A",
+   "chapter": "Our Environment",
+   "question_type": "mcq",
+   "marks": 1,
+   "difficulty": "medium",
+   "en": {
+    "text": "Assertion (A) : Oxygen is essential for all aerobic forms of life. Reason (R) : Free oxygen atoms combine with molecular oxygen to form ozone.",
+    "options": [
+     "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A).",
+     "Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A).",
+     "Assertion (A) is true, but Reason (R) is false.",
+     "Assertion (A) is false, but Reason (R) is true."
+    ]
+   },
+   "hi": {
+    "text": "अभिकथन (A) : जीवन के सभी वायवीय रूपों के लिए ऑक्सीजन आवश्यक है । कारण (R) : ऑक्सीजन के स्वतंत्र परमाणु आणविक ऑक्सीजन से संयुक्त होकर ओजोन बनाते हैं ।",
+    "options": [
+     "अभिकथन (A) और कारण (R) दोनों सही हैं और कारण (R), अभिकथन (A) की सही व्याख्या करता है ।",
+     "अभिकथन (A) और कारण (R) दोनों सही हैं, परन्तु कारण (R), अभिकथन (A) की सही व्याख्या नहीं करता है ।",
+     "अभिकथन (A) सही है, परन्तु कारण (R) ग़लत है ।",
+     "अभिकथन (A) ग़लत है, परन्तु कारण (R) सही है ।"
+    ]
+   },
+   "answer": "B: Both Assertion (A) and Reason (R) are true, but Reason (R) is not the correct explanation of Assertion (A)."
+  },
+  {
+   "question_number": "21(a)",
+   "part": "B",
+   "chapter": "Acids, Bases and Salts",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "1 gram of solid sodium chloride was taken in a clean and dry test tube and concentrated sulphuric acid was added to it.\n(i) Name the gas evolved in the reaction.\n(ii) What will be observed when this gas is tested with (I) dry, and (II) wet blue litmus paper ? Write your conclusion about the nature (acidic/basic) of this gas.",
+    "options": []
+   },
+   "hi": {
+    "text": "किसी स्वच्छ व शुष्क परखनली में 1 ग्राम ठोस सोडियम क्लोराइड लेकर उसमें सांद्र सल्फ्यूरिक अम्ल मिलाया गया ।\n(i) अभिक्रिया में उत्सर्जित होने वाली गैस का नाम लिखिए ।\n(ii) क्या प्रेक्षण किया जाएगा जब इस गैस का परीक्षण (I) शुष्क, तथा (II) आर्द्र (गीले) नीले लिटमस पेपर से किया जाएगा ? इस गैस की प्रकृति (अम्लीय/क्षारकीय) के बारे में अपना निष्कर्ष लिखिए ।",
+    "options": []
+   },
+   "answer": "(i) HCl gas was evolved\n(ii) (I) No change in colour\n(II) Wet blue litmus turns red\nHCl gas is acidic in nature"
+  },
+  {
+   "question_number": "21(b)",
+   "part": "B",
+   "chapter": "Acids, Bases and Salts",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "easy",
+   "en": {
+    "text": "Some metals react with acids to produce salt and hydrogen gas. Illustrate it with an example. How will you test the presence of this gas ?",
+    "options": []
+   },
+   "hi": {
+    "text": "कुछ धातुएँ अम्लों से अभिक्रिया करके लवण और हाइड्रोजन गैस बनाती हैं । कोई उदाहरण देकर इसे स्पष्ट कीजिए । इस गैस की उपस्थिति का परीक्षण आप किस प्रकार करेंगे ?",
+    "options": []
+   },
+   "answer": "Zn + H2SO4 → ZnSO4 + H2\nHydrogen burns with a pop sound when a burning matchstick is brought near it."
+  },
+  {
+   "question_number": "22",
+   "part": "B",
+   "chapter": "Carbon and its Compounds",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "Distinguish between a saturated and an unsaturated hydrocarbon by flame test. List the products of combustion reaction of a saturated hydrocarbon.",
+    "options": []
+   },
+   "hi": {
+    "text": "ज्वाला परीक्षण द्वारा संतृप्त और असंतृप्त हाइड्रोकार्बन के बीच विभेद कीजिए । संतृप्त हाइड्रोकार्बन के दहन की अभिक्रिया के उत्पादों की सूची बनाइए ।",
+    "options": []
+   },
+   "answer": "Saturated hydrocarbon: Burns with clean blue flame / Complete combustion\nUnsaturated hydrocarbon: Burns with yellow flame with lots of black smoke, or Sooty flame / Incomplete combustion\nCarbon dioxide; Water"
+  },
+  {
+   "question_number": "23(a)",
+   "part": "B",
+   "chapter": "Life Processes",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "We need to water the soil in plants on a regular basis. But it ultimately reaches the leaves of the plant. Explain how this takes place.",
+    "options": []
+   },
+   "hi": {
+    "text": "हमें पौधों की मृदा को नियमित रूप से पानी देने की आवश्यकता होती है । परन्तु यह पानी अंततः पौधे की पत्तियों तक पहुँच जाता है । व्याख्या कीजिए कि ऐसा किस प्रकार होता है ।",
+    "options": []
+   },
+   "answer": "When water is lost through stomata in the leaves by transpiration, it creates a suction force/transpiration pull. Due to which water is pulled up through xylem of the roots to the leaves."
+  },
+  {
+   "question_number": "23(b)",
+   "part": "B",
+   "chapter": "Life Processes",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "Name the type of nutrition exhibited by Amoeba. Explain how food is taken in and digested by this organism.",
+    "options": []
+   },
+   "hi": {
+    "text": "अमीबा द्वारा दर्शाए जाने वाले पोषण के प्रकार का नाम लिखिए । व्याख्या कीजिए कि यह जीव अपना भोजन किस प्रकार ग्रहण करता है और उसे पचाता है ।",
+    "options": []
+   },
+   "answer": "Heterotrophic / Holozoic Nutrition\nAmoeba takes in food using temporary finger-like projections/pseudopodia of the cell which fuse over the food particle forming a food vacuole. Inside the food vacuole complex substances are broken down into simpler substances."
+  },
+  {
+   "question_number": "24",
+   "part": "B",
+   "chapter": "Heredity",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "The survival of a species is promoted through creation of variations. Illustrate with an example.",
+    "options": []
+   },
+   "hi": {
+    "text": "किसी प्रजाति (स्पीशीज़) की उत्तरजीविता को भिन्नताओं द्वारा बढ़ावा मिलता है । उदाहरण देकर इसे स्पष्ट कीजिए ।",
+    "options": []
+   },
+   "answer": "A population of bacteria living in temperate waters that can withstand heat due to the rise in temperature due to global warming will survive better in a heat wave than the non-variant bacteria having no capacity to tolerate heat wave. Thus, suitable variations promote survival."
+  },
+  {
+   "question_number": "25",
+   "part": "B",
+   "chapter": "The Human Eye and Colorful World",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "A person suffering from presbyopia needs bifocal lens. If he needs two lens of power -4.0 dioptre and +2.0 dioptre, which one of these two lenses is for the correction of distant vision and what is its focal length ?",
+    "options": []
+   },
+   "hi": {
+    "text": "जरा-दूरदृष्टिता से पीड़ित किसी व्यक्ति को द्विफोकसी लेंसों की आवश्यकता है । यदि उसे -4.0 डाइऑप्टर और +2.0 डाइऑप्टर क्षमता के दो लेंसों की आवश्यकता हो, तो उन दोनों में से कौन-सा लेंस उसकी दूर की दृष्टि (निकट-दृष्टि दोष) का संशोधन करेगा और इसकी फोकस दूरी क्या है ?",
+    "options": []
+   },
+   "answer": "For distant vision: lens of power -4.0 dioptre\nf(meter) = 1/P = 1/(-4.0D) = -0.25 m or -25 cm"
+  },
+  {
+   "question_number": "26",
+   "part": "B",
+   "chapter": "Electricity",
+   "question_type": "short_answer",
+   "marks": 2,
+   "difficulty": "medium",
+   "en": {
+    "text": "Two wires A and B of same material, having same lengths and diameters 0.2 mm and 0.3 mm respectively, are connected one by one in a circuit. Which one of these two wires will offer more resistance to the flow of current in the circuit ? Justify your answer.",
+    "options": []
+   },
+   "hi": {
+    "text": "दो तारों A और B जो समान पदार्थ, समान लम्बाई और क्रमशः व्यास 0.2 mm और 0.3 mm के हैं, को एक-एक करके किसी परिपथ में संयोजित किया गया है । इन दोनों में से कौन-सा तार परिपथ में धारा के प्रवाह में अधिक प्रतिरोध उत्पन्न करेगा ? अपने उत्तर की पुष्टि कीजिए ।",
+    "options": []
+   },
+   "answer": "Wire A will offer more resistance\nJustification: R proportional to 1/A / thinner the wire, more resistance to the flow of current."
+  },
+  {
+   "question_number": "27",
+   "part": "C",
+   "chapter": "Acids, Bases and Salts",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Write the common name and the chemical name of the compound CaSO4 . 1/2 H2O. Write the method of its preparation. Give chemical equation for the reaction, when water reacts with CaSO4 . 1/2 H2O.",
+    "options": []
+   },
+   "hi": {
+    "text": "यौगिक CaSO4 . 1/2 H2O का सामान्य नाम और रासायनिक नाम लिखिए। इसको बनाने की विधि लिखिए। इस अभिक्रिया का रासायनिक समीकरण दीजिए जिसमें CaSO4 . 1/2 H2O जल से अभिक्रिया करता है।",
+    "options": []
+   },
+   "answer": "Plaster of Paris; Calcium sulphate hemihydrate\nPrepared from gypsum (CaSO4 . 2H2O) by heating it at 373K\nCaSO4 . 1/2 H2O + 1 1/2 H2O → CaSO4 . 2H2O"
+  },
+  {
+   "question_number": "28",
+   "part": "C",
+   "chapter": "Carbon and its Compounds",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Why is the conversion of ethanol to ethanoic acid an oxidation reaction ? Name the oxidising agent used in this conversion. Write chemical equation for this oxidation reaction. How is this reaction different from the reaction in which ethanol burns in the presence of oxygen ?",
+    "options": []
+   },
+   "hi": {
+    "text": "एथेनॉल का एथेनॉइक अम्ल में परिवर्तन उपचयन (ऑक्सीकरण) अभिक्रिया क्यों है ? इस परिवर्तन में उपयोग होने वाले उपचायक का नाम लिखिए। इस उपचयन अभिक्रिया का रासायनिक समीकरण लिखिए। यह अभिक्रिया उस अभिक्रिया से किस प्रकार भिन्न है जिसमें एथेनॉल का ऑक्सीजन की उपस्थिति में दहन होता है ?",
+    "options": []
+   },
+   "answer": "Oxygen is added to ethanol to produce ethanoic acid.\nAlkaline potassium permanganate or Acidified potassium dichromate\nCH3 - CH2OH + Alkaline KMnO4 + Heat or acidified K2Cr2O7 + Heat → CH3COOH\nIt is oxidation reaction while other is combustion reaction/ burning of ethanol is exothermic while other is endothermic."
+  },
+  {
+   "question_number": "29(a)",
+   "part": "C",
+   "chapter": "How do Organisms Reproduce",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Explain with the help of a labelled diagram, the process of reproduction in Hydra by budding. Name the cells used for reproduction in this process.",
+    "options": []
+   },
+   "hi": {
+    "text": "नामांकित आरेख की सहायता से, मुकुलन द्वारा हाइड्रा में जनन की प्रक्रिया की व्याख्या कीजिए । इस प्रक्रिया में जनन में भाग लेने वाली कोशिकाओं के नाम लिखिए।",
+    "options": []
+   },
+   "answer": "In hydra, a bud develops as an outgrowth due to repeated cell division at one specific site. These buds develop into tiny individuals and when fully mature, detach from the parent body and become new independent individuals.\nRegenerative cells."
+  },
+  {
+   "question_number": "29(b)",
+   "part": "C",
+   "chapter": "How do Organisms Reproduce",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "List two roles of each of the following in human reproductive system :\n(i) Seminal vesicles and prostate gland\n(ii) Oviduct\n(iii) Testis",
+    "options": []
+   },
+   "hi": {
+    "text": "मानव जनन तंत्र में निम्नलिखित में से प्रत्येक की दो-दो भूमिकाओं की सूची बनाइए :\n(i) शुक्राशय और प्रोस्टेट ग्रंथि\n(ii) अण्डावाहिनी\n(iii) वृषण",
+    "options": []
+   },
+   "answer": "(i) Seminal vesicles and prostate glands: Secrete a fluid for nourishment of sperms. Secrete a fluid which makes the transport of the sperms easier\n(ii) Oviduct: Egg is carried from ovary to the womb or uterus. Site of Fertilization\n(iii) Testis: Produces sperms. Secretion of hormone - testosterone"
+  },
+  {
+   "question_number": "30",
+   "part": "C",
+   "chapter": "Heredity",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "List two differences between dominant traits and recessive traits. What percentage of pea plants in the F2 generation were with yellow seeds in Mendel's cross between the pea plants having yellow (YY) and green coloured (yy) seeds ?",
+    "options": []
+   },
+   "hi": {
+    "text": "प्रभावी लक्षणों और अप्रभावी लक्षणों के बीच दो अन्तरों की सूची बनाइए। मेंडल के पीले बीज (YY) और हरे बीज (yy) के मटर के पौधों के बीच संकरण कराने पर F2 संतति के मटर के पौधों में पीले बीज वाले पौधों की प्रतिशतता क्या थी ?",
+    "options": []
+   },
+   "answer": "Dominant Traits: (i) When both dominant and recessive traits are inherited, the dominant trait gets expressed. (ii) A single copy of dominant trait is enough to get it expressed.\nRecessive Traits: (i) When both dominant and recessive traits are inherited, the recessive trait does not get expressed. (ii) Both the copies of a trait should be recessive to get it expressed.\n75% yellow seeds"
+  },
+  {
+   "question_number": "31",
+   "part": "C",
+   "chapter": "The Human Eye and Colorful World",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "Define the term power of accommodation of human eye. What happens to the image distance in the eye when we increase the distance of an object from the eye ? Name and explain the role of the part of human eye responsible for it in this case.",
+    "options": []
+   },
+   "hi": {
+    "text": "मानव नेत्र की समंजन क्षमता की परिभाषा दीजिए । जब हम किसी बिम्ब की नेत्र से दूरी में वृद्धि करते हैं, तो नेत्र में प्रतिविम्ब दूरी का क्या होता है ? इस प्रकरण में मानव नेत्र के उस भाग का नाम और भूमिका की व्याख्या कीजिए जो इसके लिए उत्तरदायी है ।",
+    "options": []
+   },
+   "answer": "Ability of the eye lens to adjust its focal length.\nImage distance remains unchanged\nCiliary muscles –\nWhile focusing on distant objects ciliary muscles relax, eye lens becomes thin and its focal length increases."
+  },
+  {
+   "question_number": "32",
+   "part": "C",
+   "chapter": "Magnetic Effects of Electric Current",
+   "question_type": "short_answer",
+   "marks": 3,
+   "difficulty": "medium",
+   "en": {
+    "text": "A student fixes a sheet of white paper on a drawing board. He places a bar magnet in the centre of it. He sprinkles some iron filings uniformly around the bar magnet. Then he taps the drawing board gently and observes that the iron filings arrange themselves in a particular pattern.\n(a) Why do iron filings arrange in a particular pattern ?\n(b) What does the crowding of iron filings at the ends of the magnet indicate ?\n(c) What do the lines, along which the iron filings align, represent ?\n(d) If the student places a cardboard horizontally in a current carrying solenoid and repeats the above activity, in what pattern would the iron filings arrange ? State the conclusion drawn about the magnetic field based on the observed pattern of the lines.",
+    "options": []
+   },
+   "hi": {
+    "text": "कोई छात्र ड्राइंग बोर्ड पर सफेद कागज़ की शीट लगाता है । वह इस कागज़ के केन्द्र पर एक छड़ चुम्बक रखता है । वह इस छड़ चुम्बक के चारों ओर एकसमान रूप से कुछ लोह-चूर्ण छिड़कता है । इसके पश्चात वह ड्राइंग बोर्ड को धीरे से थपथपाता है और देखता है कि, लोह-चूर्ण स्वयं एक विशेष पैटर्न में व्यवस्थित हो जाता है ।\n(a) लोह-चूर्ण एक विशेष पैटर्न में क्यों व्यवस्थित हो जाता है ?\n(b) चुम्बक के सिरों पर लोह-चूर्ण की भीड़ (अधिक निकटता) क्या इंगित करती है ?\n(c) वह रेखाएँ, जिनके अनुदिश लोह-चूर्ण संरेखित होता है, क्या निरूपित करती हैं ?\n(d) यदि यह छात्र किसी धारावाही परिनालिका के भीतर किसी कार्डबोर्ड को क्षैतिजतः रखकर उपर्युक्त क्रियाकलाप को दोहराए, तो लोह-चूर्ण किस पैटर्न में व्यवस्थित होगा ? इन प्रेक्षित रेखाओं के पैटर्न के आधार पर चुंबकीय क्षेत्र के बारे में निकाले गए निष्कर्ष का उल्लेख कीजिए ।",
+    "options": []
+   },
+   "answer": "(a) Because a magnetic field exists around the bar magnet\n(b) Strength of the magnetic field is maximum near the poles of the magnet\n(c) The lines represent the magnetic field lines\n(d) Equidistant parallel lines, magnetic field inside the solenoid is uniform"
+  },
+  {
+   "question_number": "34(a)",
+   "part": "D",
+   "chapter": "Chemical Reactions and Equations",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "What is a chemical reaction ? Describe one activity each to show that a chemical change has occurred in which (i) change of colour, and (ii) change in temperature has taken place.",
+    "options": []
+   },
+   "hi": {
+    "text": "रासायनिक अभिक्रिया किसे कहते हैं ? यह दर्शाने के लिए कि रासायनिक अभिक्रिया हुई है जिसमें (i) रंग में परिवर्तन तथा (ii) ताप में परिवर्तन हुआ है, प्रत्येक प्रकरण के लिए एक-एक क्रियाकलाप का वर्णन कीजिए ।",
+    "options": []
+   },
+   "answer": "A chemical reaction involves the breaking and making of bonds between atoms to produce new substances. (i) Add lead nitrate solution to potassium iodide solution taken in a test tube. The colour changes from colourless solution to yellow ppt. (ii) Calcium oxide reacts vigorously with water to produce slaked lime (calcium hydroxide) releasing a large amount of heat."
+  },
+  {
+   "question_number": "34(b)",
+   "part": "D",
+   "chapter": "Chemical Reactions and Equations",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "Define a decomposition reaction. How can we say that (I) electrolysis of water, and (II) blackening of silver bromide when exposed to sunlight, are decomposition reactions ? Mention the type of energy involved in each case. (ii) \"The type of reactions in which (I) calcium oxide is formed, and (II) calcium hydroxide is formed are opposite reactions to each other.\" Justify this statement with the help of chemical equations.",
+    "options": []
+   },
+   "hi": {
+    "text": "वियोजन (अपघटन) अभिक्रिया की परिभाषा लिखिए । हम यह किस प्रकार कह सकते हैं कि (I) जल का विद्युत-अपघटन, तथा (II) सूर्य के प्रकाश में उद्भासित करने पर सिल्वर ब्रोमाइड का काला हो जाना वियोजन अभिक्रियाएँ हैं ? प्रत्येक प्रकरण में सम्मिलित ऊर्जा के प्रकार का उल्लेख कीजिए । (ii) \"रासायनिक अभिक्रियाएँ जिनमें (I) कैल्शियम ऑक्साइड बनता है, और (II) जिसमें कैल्शियम हाइड्रोक्साइड बनता है, एक-दूसरे की विपरीत अभिक्रियाएँ हैं ।\" रासायनिक समीकरणों की सहायता से इस कथन की पुष्टि कीजिए ।",
+    "options": []
+   },
+   "answer": "A reactant breaks down to give two or more products. (I) Water splits into hydrogen gas and oxygen gas using electrical energy. (II) Silver bromide decomposes into silver and bromine using light energy. (ii) (I) Formation of calcium oxide is an endothermic/decomposition reaction. (II) Formation of calcium hydroxide is an exothermic/combination reaction."
+  },
+  {
+   "question_number": "35(a)",
+   "part": "D",
+   "chapter": "Control and Coordination",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "Define a reflex arc. Why have reflex arcs evolved in animals ? Trace the sequence of events which occur, when you suddenly touch a hot object. (ii) Name the part of nervous system which helps in communication between the central nervous system and other parts of the body. What are the two components of this system ?",
+    "options": []
+   },
+   "hi": {
+    "text": "प्रतिवर्ती चाप की परिभाषा लिखिए । जन्तुओं में प्रतिवर्ती चाप क्यों विकसित हुआ है ? जब आप अचानक किसी गर्म वस्तु को स्पर्श करते हैं, तो होने वाली घटनाओं को क्रमवार रेखांकित कीजिए । (ii) तंत्रिका तंत्र के उस भाग का नाम लिखिए जो केन्द्रीय तंत्रिका तंत्र तथा शरीर के अन्य भागों के बीच संचार में सहायता करता है । इस तंत्र के दो अवयव कौन-से हैं ?",
+    "options": []
+   },
+   "answer": "The pathway in which impulses travel during the reflex action is called a reflex arc. It evolved because the thinking part of the brain is not fast enough for quick response to avoid injury. Sequence: Hot Plate (Stimulus) -> Receptors (like skin) -> Sensory Neurons -> Spinal Cord -> Motor Neurons -> Effectors (like muscles) -> Response. (ii) Peripheral Nervous System. Components: Cranial Nerves; Spinal Nerves."
+  },
+  {
+   "question_number": "35(b)",
+   "part": "D",
+   "chapter": "Control and Coordination",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "medium",
+   "en": {
+    "text": "Leaves of 'chhui-mui' plant begin to fold up and droop in response to a stimulus. Name the stimulus and write the cause for such a rapid movement. Is there any growth involved in the movement ? (ii) Define geotropism in plants. What is meant by positive and negative geotropism ? Give one example of each type.",
+    "options": []
+   },
+   "hi": {
+    "text": "किसी उद्दीपन की अनुक्रिया में 'छुई-मुई' पौधे की पत्तियाँ मुड़ने लगती हैं और मुरझा जाती हैं । उद्दीपन का नाम लिखिए और इतनी तीव्र गति का कारण दीजिए । क्या इस गति में कोई वृद्धि सम्मिलित होती है ? (ii) पौधों में गुरुत्वाकर्षण की परिभाषा लिखिए । धनात्मक और ऋणात्मक गुरुत्वाकर्षण से क्या तात्पर्य है ? प्रत्येक प्रकार का एक-एक उदाहरण दीजिए ।",
+    "options": []
+   },
+   "answer": "Touch. The shape of the leaves changes by changing the amount of water in them. No growth is involved. (ii) Growth of a part of plant in response to the pull of earth or gravity is called geotropism. Positive geotropism: Movement of plant part towards the earth gravity, e.g., Roots grow downwards. Negative geotropism: Movement of plant part away from the force of gravity, e.g., Shoots grow upwards."
+  },
+  {
+   "question_number": "36(a)",
+   "part": "D",
+   "chapter": "Light Reflection and Refraction",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "hard",
+   "en": {
+    "text": "The variation of image distance (v) with object distance (u) for a convex lens is given in the following observation table. Analyse it and answer the questions that follow : | S. No. | Object distance (u) cm | Image distance (v) cm | |---|---|---| | 1 | - 150 | + 30 | | 2 | - 75 | + 37.5 | | 3 | - 50 | + 50 | | 4 | - 37.5 | + 75 | | 5 | - 30 | + 150 | | 6 | - 15 | + 37.5 | (i) Without calculation, find the focal length of the convex lens. Justify your answer. (ii) Which observation is not correct ? Why ? Draw ray diagram to find the position of the image formed for this position of the object. (iii) Find the approximate value of magnification for u = -30 cm.",
+    "options": []
+   },
+   "hi": {
+    "text": "निम्नलिखित प्रेक्षण तालिका में किसी उत्तल लेंस के लिए बिम्ब दूरी (u) के साथ प्रतिबिम्ब दूरी (v) का विचरण दिया गया है । इसका विश्लेषण कीजिए और नीचे दिए गए प्रश्नों के उत्तर दीजिए : | क्रम संख्या | बिम्ब दूरी (u) cm | प्रतिबिम्ब दूरी (v) cm | |---|---|---| | 1 | - 150 | + 30 | | 2 | - 75 | + 37.5 | | 3 | - 50 | + 50 | | 4 | - 37.5 | + 75 | | 5 | - 30 | + 150 | | 6 | - 15 | + 37.5 | (i) परिकलित किए बिना उत्तल लेंस की फोकस दूरी ज्ञात कीजिए । अपने उत्तर की पुष्टि कीजिए । (ii) कौन-सा प्रेक्षण सही नहीं है ? क्यों ? बिम्ब की इसी स्थिति के लिए प्रतिबिम्ब की स्थिति ज्ञात करने के लिए किरण आरेख खींचिए । (iii) u = - 30 cm के लिए आवर्धन का सन्निकट मान ज्ञात कीजिए ।",
+    "options": []
+   },
+   "answer": "(i) S. No. 3, 2f is 50 cm, so f = 25 cm. Justification: Object distance (u) and image distance (v) are same so it implies that object is placed at 2F. (ii) S. No. 6 is not correct because for u = -15 cm, sign of v must be negative as the image is formed on the same side of the lens as the object. (iii) Magnification m = v / u = (+150 cm) / (-30 cm) = -5 cm."
+  },
+  {
+   "question_number": "36(b)",
+   "part": "D",
+   "chapter": "Light Reflection and Refraction",
+   "question_type": "long_answer",
+   "marks": 5,
+   "difficulty": "hard",
+   "en": {
+    "text": "Define principal axis of a lens. Draw a ray diagram to show what happens when a ray of light parallel to the principal axis of a concave lens passes through it. (ii) The focal length of a concave lens is 20 cm. At what distance from the lens should a 5 cm tall object be placed so that its image is formed at a distance of 15 cm from the lens ? Also calculate the size of the image formed.",
+    "options": []
+   },
+   "hi": {
+    "text": "किसी लेंस के मुख्य अक्ष की परिभाषा दीजिए । यह दर्शाने के लिए किरण आरेख खींचिए कि क्या होता है जब किसी अवतल लेंस के मुख्य अक्ष के समान्तर कोई प्रकाश किरण इस लेंस से गुज़रती है । (ii) किसी अवतल लेंस की फोकस दूरी 20 cm है । किसी 5 cm ऊँचे बिम्ब को इस लेंस के सामने कितनी दूरी पर रखा जाए कि उसका प्रतिबिम्ब लेंस से 15 cm दूरी पर बने ? प्रतिबिम्ब का साइज़ भी परिकलित कीजिए ।",
+    "options": []
+   },
+   "answer": "(i) Principal axis is an imaginary line passing through the two centres of curvatures of a lens. (ii) f = -20 cm, h = 5 cm, v = -15 cm. Using lens formula 1/v - 1/u = 1/f, we get u = -60 cm. Size of the image h' = (v/u) * h = 1.25 cm."
+  },
+  {
+   "question_number": "37",
+   "part": "E",
+   "chapter": "Metals and Non-metals",
+   "question_type": "case_study",
+   "marks": 4,
+   "difficulty": "medium",
+   "en": {
+    "text": "Three metal samples of magnesium, aluminium and iron were taken and rubbed with sand paper. These samples were then put separately in test tubes containing dilute hydrochloric acid. Thermometers were also suspended in each test tube so that their bulbs dipped in the acid. The rate of formation of bubbles was observed. The above activity was repeated with dilute nitric acid and the observations were recorded. Answer the following questions :\n(a) When activity was done with dilute hydrochloric acid, then in which one of the test tubes was the rate of formation of bubbles the fastest and the thermometer showed the highest temperature ?\n(b) Which metal did not react with dilute hydrochloric acid ? Give reason.\n(c) (i) Why is hydrogen gas not evolved when a metal reacts with dilute nitric acid ? Name the ultimate products formed in the reaction.\nOR\n(c) (ii) Name the type of reaction on the basis of which reactivity of metals is decided. You have two metals X and Y. How would you decide which is more reactive than the other ?",
+    "options": []
+   },
+   "hi": {
+    "text": "तीन धातुओं मैग्नीशियम, एलुमीनियम और आयरन के नमूने लिए गए और इनके पृष्ठों को रेगमाल से रगड़ा गया । इसके पश्चात इन नमूनों को पृथक्-पृथक् परखनलियाँ, जिनमें तनु हाइड्रोक्लोरिक अम्ल था, में रखा गया था । प्रत्येक परखनली में थर्मामीटर भी इस प्रकार निलंबित किए गए कि उनके बल्ब अम्ल में डूबे हों । बुलबुले बनने की दर का प्रेक्षण किया गया । उपर्युक्त क्रियाकलाप को तनु नाइट्रिक अम्ल के साथ दोहराया गया और प्रेक्षणों को रिकॉर्ड किया गया ।\nनिम्नलिखित प्रश्नों के उत्तर दीजिए :\n(a) जब क्रियाकलाप को तनु हाइड्रोक्लोरिक अम्ल के साथ किया गया, तब किस परखनली में बुलबुले बनने की दर सबसे तीव्र थी तथा थर्मामीटर ने उच्चतम ताप दर्शाया था ?\n(b) किस धातु ने तनु हाइड्रोक्लोरिक अम्ल से अभिक्रिया नहीं की ? कारण दीजिए ।\n(c) (i) जब कोई धातु तनु नाइट्रिक अम्ल से अभिक्रिया करती है, तो हाइड्रोजन गैस क्यों नहीं निकलती है ? इस अभिक्रिया में उत्पन्न अंतिम उत्पाद के नाम लिखिए ।\nअथवा\n(c) (ii) उस अभिक्रिया के प्रकार का नाम लिखिए जिसके आधार पर धातुओं की सक्रियता निश्चित की जाती है । आपके पास दो धातुएँ X और Y हैं । आप यह किस प्रकार सुनिश्चित करेंगे कि इनमें से कौन-सी अन्य से अधिक अभिक्रियाशील है ?",
+    "options": []
+   },
+   "answer": "(a) In the test tube containing magnesium.\n(b) All three metals react with HCl because they are more reactive than hydrogen.\n(c) (i) Because HNO3 is a strong oxidizing agent and oxidizes the H2 produced to water. Ultimate products are water, oxides of nitrogen.\n(c) (ii) Displacement Reaction. If metal X displaces metal Y from its salt solution it is more reactive than Y or vice versa."
+  },
+  {
+   "question_number": "38",
+   "part": "E",
+   "chapter": "Life Processes",
+   "question_type": "case_study",
+   "marks": 4,
+   "difficulty": "medium",
+   "en": {
+    "text": "Kidneys are vital organs for survival. Several factors like infections, injury or restricted blood flow to kidneys reduce the activity of kidneys. This leads to accumulation of poisonous wastes in the body, which can even lead to death. In case of kidney failure, an artificial kidney can be used. An artificial kidney is a device to remove waste products from the blood through dialysis.\n(a) (i) Name the artery that brings oxygenated blood to the kidney.\n(ii) Name the cluster the thin-walled blood capillaries present in the Bowman's capsule.\n(b) In human excretory system name the organ which stores urine. Is this organ under hormonal control or nervous control ?\n(c) (i) List two major steps involved in the formation of urine and state in brief their functions.\nOR\n(c) (ii) In which part of the nephron does selective reabsorption take place ? List the factors which the amount of water reabsorbed depends on.",
+    "options": []
+   },
+   "hi": {
+    "text": "वृक्क उत्तरजीविता के लिए महत्वपूर्ण जैव अंग हैं । संक्रमण, आघात अथवा वृक्क में सीमित रुधिर प्रवाह जैसे कई कारक हैं जो वृक्क की क्रियाशीलता को कम कर देते हैं । ये शरीर में विषैले अपशिष्टों को संचित कराते हैं जिनके कारण मृत्यु तक हो सकती है । वृक्क के अप्रक्रिय होने की अवस्था में, कृत्रिम वृक्क का उपयोग किया जा सकता है । कृत्रिम वृक्क अपशिष्ट उत्पादों को रुधिर से अपोहन (dialysis) द्वारा निकालने की एक युक्ति है ।\n(a) (i) उस धमनी का नाम लिखिए जो ऑक्सीजनेटेड रुधिर को वृक्क तक ले जाती है ।\n(ii) बोमन संपुट में उपस्थित बहुत पतली भत्ति वाली रुधिर केशिकाओं के गुच्छ का नाम लिखिए ।\n(b) मानव उत्सर्जन तंत्र के उस अंग का नाम लिखिए जहाँ मूत्र एकत्र (भंडारित) होता है । यह अंग तंत्रिका नियंत्रण में होता है अथवा हॉर्फ़ोन नियंत्रण में ?\n(c) (i) मूत्र बनने में सम्मिलित दो प्रमुख चरणों की सूची बनाइए और इनके कार्यों का संक्षेप में उल्लेख कीजिए ।\nअथवा\n(c) (ii) वृक्काणु के किस भाग में चयनित पुनरवशोषण होता है ? उन कारकों की सूची बनाइए जिन पर जल की मात्रा का पुनरवशोषण निर्भर करता है ।",
+    "options": []
+   },
+   "answer": "(a) (i) Renal Artery. (ii) Glomerulus.\n(b) Urinary bladder. Nervous control.\n(c) (i) Filtration: Nitrogenous wastes such as urea or uric acid are removed. Reabsorption: Glucose, amino acids, salts/some useful materials and major amounts of water reabsorbed.\n(c) (ii) Tubular part of nephron. The amount of water absorbed depends on: how much water is there in the body, how much dissolved waste is there to be excreted."
+  }
+ ],
+ "marking_scheme": "X-086-31-4 -MS-UNSIGNED ALL SET....pdf",
+ "scheme_key_changes": [
+  [
+   1,
+   "",
+   "B"
+  ],
+  [
+   2,
+   "",
+   "D"
+  ],
+  [
+   3,
+   "",
+   "D"
+  ],
+  [
+   4,
+   "",
+   "C"
+  ],
+  [
+   5,
+   "",
+   "B"
+  ],
+  [
+   6,
+   "",
+   "B"
+  ],
+  [
+   7,
+   "",
+   "C"
+  ],
+  [
+   8,
+   "",
+   "A"
+  ],
+  [
+   9,
+   "",
+   "A"
+  ],
+  [
+   10,
+   "",
+   "C"
+  ],
+  [
+   11,
+   "",
+   "A"
+  ],
+  [
+   12,
+   "",
+   "C"
+  ],
+  [
+   13,
+   "",
+   "C"
+  ],
+  [
+   14,
+   "",
+   "A"
+  ],
+  [
+   15,
+   "",
+   "B"
+  ],
+  [
+   16,
+   "",
+   "B"
+  ],
+  [
+   17,
+   "",
+   "B"
+  ],
+  [
+   18,
+   "",
+   "A"
+  ],
+  [
+   19,
+   "",
+   "A"
+  ],
+  [
+   20,
+   "",
+   "B"
+  ]
+ ],
+ "omitted": [
+  {
+   "number": "15",
+   "marks": 1,
+   "why": "figure (loop and conductor)"
+  },
+  {
+   "number": "33",
+   "marks": 3,
+   "why": "figure (picture of three food chains)"
+  },
+  {
+   "number": "39",
+   "marks": 4,
+   "why": "figure (circuit drawn)"
+  },
+  {
+   "number": "13",
+   "marks": 1,
+   "why": "figure (resistor combinations)"
+  }
+ ]
+}

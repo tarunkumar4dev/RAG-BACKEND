@@ -128,7 +128,8 @@ class TestAssignmentExportsNoMarksOrSections:
         assert "ASSIGNMENT" in text
         assert "Meera Nair" in text
         # Strictly absent test artifacts
-        for forbidden in ("Max Marks", "Max. Marks", "Maximum Marks", "Time Allowed", "General Instructions", "Section A", "Section B", "SECTION A", "[1 Mark", "[5 Marks", "[4]", "Marking Scheme"):
+        # Assignments now print total marks and per-question marks (owner request 27 Dec); the CBSE test furniture stays out
+        for forbidden in ("Max Marks", "Max. Marks", "Maximum Marks", "Time Allowed", "General Instructions", "Section A", "Section B", "SECTION A", "[4]", "Marking Scheme"):
             assert forbidden not in text, f"Forbidden test string leaked in Assignment PDF: {forbidden}"
         # Continuous 1..5 question numbers
         for q_prefix in ("Q1.", "Q2.", "Q3.", "Q4.", "Q5."):
@@ -162,7 +163,7 @@ class TestAssignmentExportsNoMarksOrSections:
         text = _extract_pdf_text(ak_bytes)
         assert "ASSIGNMENT" in text
         assert "ANSWER KEY" in text
-        for forbidden in ("Total Marks", "Max Marks", "Marking Scheme", "[Marks:", "[1m]", "[4m]", "[5m]"):
+        for forbidden in ("Max Marks", "Marking Scheme", "[Marks:", "[1m]", "[4m]", "[5m]"):
             assert forbidden not in text
 
     def test_assignment_docx_and_answer_key_docx_contain_zero_marks_or_sections(self):
@@ -179,7 +180,8 @@ class TestAssignmentExportsNoMarksOrSections:
         text = _extract_docx_all_text(docx_bytes)
         assert "ASSIGNMENT" in text
         assert "DELHI PUBLIC SCHOOL" in text.upper()
-        for forbidden in ("Max Marks", "Time Allowed", "General Instructions", "Section A", "SECTION A", "[5]", "[1 Mark"):
+        # Assignments now print total marks and per-question marks in Word too (see test_assignment_pdf_quality)
+        for forbidden in ("Max Marks", "Time Allowed", "General Instructions", "Section A", "SECTION A", "[5]"):
             assert forbidden not in text
 
         ak_docx = export_service.generate_answer_key_docx(
@@ -192,7 +194,7 @@ class TestAssignmentExportsNoMarksOrSections:
         )
         ak_text = _extract_docx_all_text(ak_docx)
         assert "ANSWER KEY" in ak_text
-        for forbidden in ("Total Marks", "Max Marks", "Marking Scheme", "Mark]", "Marks]"):
+        for forbidden in ("Max Marks", "Marking Scheme"):
             assert forbidden not in ak_text
 
     def test_test_mode_baseline_preserved(self):

@@ -17,3 +17,4 @@ PyMuPDF==1.25.3
 python-docx==1.1.2
 uharfbuzz==0.57.0   # Hindi in PDFs: ReportLab shapes Devanagari (matras, conjuncts) only when this is installed
 pillow-heif==1.8.1
+cryptography==50.0.2   # contest mode: AES-256-GCM question bundle (app/services/contest_bundle.py); also pulled in by google-auth
