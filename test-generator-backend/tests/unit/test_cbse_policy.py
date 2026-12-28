@@ -537,15 +537,14 @@ def test_the_institute_level_on_the_rubric_wins(policy_on):
 
 from tests.unit.test_grade_output_lean import RUBRIC as PROMPT_RUBRIC  # noqa: E402
 
-# Re-pinned 25 Dec 2026 (English-only teacher voice): the only change vs main is report_language.TEACHER_VOICE_RULE in the reason rule (applied to
-# every copy, no flag). The CHECKER_LENIENCY=off guard below still holds against the new baseline.
-FROZEN = {("medium", True): "b072182139719caddbde1d473c59567a8c48bd918811b0b653781ed1a48a20d6",
-          ("medium", False): "1ce4497f247091188ed93667d9f5ec7b58d34c753539ef9c502284e38c91e8db",
-          ("easy", False): "f0648202edbf98de127c91cf71b5729663bfd50589e4b138fd6e79ee4d61ecd2",
-          ("hard", False): "364e87124116f7cf423fa7fb83f10073332cd342e4f25ce453aaef6b630e80b0"}
+# Freeze the merged evidence and teacher-voice prompt with CBSE policy disabled.
+FROZEN = {("medium", True): "1faeb784f8c9c18774f887c72f81362dda585b2364f790d3dfc52b64b3bd7b7f",
+          ("medium", False): "8bed8680edc129ccd48aafe20d0684ba7ab792b8c676b0a06c88d3ad6848ceca",
+          ("easy", False): "fa439892bfe4d4713a41e3715c217f1b5bd67cf6c24591d74826428469c8d9d9",
+          ("hard", False): "d3148316f6c93870f1d9e9694b7a90d14d544dec51e31bc057592a6f2591959f"}
 
 
-def test_prompt_with_the_flag_off_is_byte_identical_to_main(monkeypatch):
+def test_prompt_with_the_flag_off_matches_frozen_baseline(monkeypatch):
     monkeypatch.delenv("CHECKER_LENIENCY", raising=False)
     for (strictness, identity), want in FROZEN.items():
         got = hashlib.sha256(svc._build_grading_prompt(PROMPT_RUBRIC, strictness, identity).encode()).hexdigest()

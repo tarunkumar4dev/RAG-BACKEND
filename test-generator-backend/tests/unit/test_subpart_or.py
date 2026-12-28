@@ -86,7 +86,7 @@ class TestGroupingByPrintedSum:
     def test_sum_match_groups_and_keeps_question_marks(self, flag_on):
         """Printed 4; collapsing (iii)a/b makes the sub-parts add to 4 → group, Q15 stays 4, paper 30."""
         q = _q15(printed=4)
-        others = [_q(str(i), 1, section="A") for i in range(1, 27)]        # 26 × 1M
+        others = [_q(str(i), 1, section="A") for i in range(1, 28) if i != 15]  # 26 unique questions plus Q15
         rubric = svc._validate_rubric({"questions": [q, *others], "stated_max_marks": 30})
         rq = rubric["questions"][0]
         assert rq["subparts"][2]["or_group"] == "15iii"

@@ -38,7 +38,7 @@ from app.services.answer_checker import key_math as km
 
 logger = logging.getLogger("a4ai.checker.key_generation")
 
-KEYGEN_VERSION = "2026-12-24.1"
+KEYGEN_VERSION = "2026-12-26.1"
 
 PROVENANCE = ("teacher_key", "generated_agreed", "generated_tiebreak", "generated_disputed", "teacher_edited",
               "generated_unverified")
@@ -103,7 +103,8 @@ def _items_block(items: list) -> str:
 
 def solve_prompt(route: str, items: list) -> str:
     note = {"A": _ROUTE_A, "B": _ROUTE_B, "C": _ROUTE_TIEBREAK}[route]
-    return _SOLVE_RULES + note + _items_block(items)
+    from app.services.answer_checker.evidence_rules import DOCUMENT
+    return DOCUMENT + _SOLVE_RULES + note + _items_block(items)
 
 
 # ─── the scheme's leaves ────────────────────────────────────────────────────────────────────────────────────────────
@@ -120,7 +121,8 @@ def leaves(rubric: dict) -> list:
 
 
 def _from_teacher_key(q: dict, leaf: dict) -> bool:
-    return (leaf.get("scheme_source") or q.get("scheme_source")) in ("key", "adjusted")
+    return (leaf.get("answer_from_key") is True or leaf.get("provenance") == "teacher_edited"
+            or (leaf.get("scheme_source") or q.get("scheme_source")) in ("key", "adjusted"))
 
 
 def wanted(rubric: dict) -> bool:
@@ -555,11 +557,18 @@ def strengthen(rubric: dict, call: Callable[[str, str], dict]) -> dict:
     replies go to rubric["_key_solves"] (stored with the key version, never in the scheme)."""
     all_leaves = leaves(rubric)
     todo = [] if not wanted(rubric) else \
-        [(q, leaf, lid) for q, leaf, lid in all_leaves if not _from_teacher_key(q, leaf)]
+        [(q, leaf, lid) for q, leaf, lid in all_leaves if not _from_teacher_key(q, leaf) and not leaf.get("accounting")]
     stats = {"version": KEYGEN_VERSION, "leaves": len(all_leaves), "solved": 0, "agreed": 0, "tiebreak": 0,
              "disputed": 0, "unverified": 0, "flagged": 0, "changed": [], "skipped": None}
     raw = {"a": None, "b": None, "c": None}
     for q, leaf, lid in all_leaves:
+        if leaf.get("accounting") and not _from_teacher_key(q, leaf):
+            if leaf.get("reference"):
+                stats["solved"] += 1
+                stats["agreed"] += 1
+            else:
+                stats["disputed"] += 1
+                stats["flagged"] += 1
         leaf["split_basis"] = split_basis(q, leaf)
         if _from_teacher_key(q, leaf) or not wanted(rubric):
             leaf["provenance"] = "teacher_key"

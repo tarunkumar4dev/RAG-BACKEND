@@ -124,10 +124,12 @@ def test_a_real_skip_on_a_fully_read_copy_stays_not_attempted(on):
 
 # ══ (3) flag OFF = exactly as before ════════════════════════════════════════════════════════════════
 
-def test_off_is_unchanged(off):
+def test_off_keeps_explicit_skips_unchanged(off):
     rubric = _rubric()
-    before = svc._score(_first_reply(), rubric)
-    r, calls, _ = _grade(_first_reply(), rubric=rubric)
+    reply = _first_reply()
+    reply["answers"].extend(b.ans(n, [], attempted=False) for n in QS[6:])
+    before = svc._score(reply, rubric)
+    r, calls, _ = _grade(reply, rubric=rubric)
     r.pop("sheet_flags")
     assert r == before and calls == []
     assert _q(r, "7")["not_attempted"] is True and "not_located" not in _q(r, "7")
@@ -137,7 +139,9 @@ def test_off_grade_sheet_makes_one_call(off, monkeypatch):
     tags = []
     monkeypatch.setattr(svc, "_get_client", lambda: None)
     monkeypatch.setattr(svc, "_generate_json", lambda c, contents, tag, mr=2: tags.append(tag) or _first_reply())
-    svc.grade_sheet(["p"], _rubric(), require_identity=False, _uploaded_sheet=["i0", "i1", "i2", "i3"])
+    # Without recovery an incomplete model response fails the check. It cannot become a row of zeros.
+    with pytest.raises(svc.UnreadableReply, match="Incomplete or invalid evaluation"):
+        svc.grade_sheet(["p"], _rubric(), require_identity=False, _uploaded_sheet=["i0", "i1", "i2", "i3"])
     assert tags == ["GRADE"]
 
 
@@ -296,6 +300,16 @@ def test_incomplete_marked_copy_has_red_warning_and_no_final_total():
                                                     incomplete=True))
     assert "Some answers not read." in text and "Do not send." in text
     assert "Total: 4/30 (not final)" in text
+    assert "Q7: Not read - needs review" in text
+
+
+def test_incomplete_evidence_pdf_keeps_warning_and_withholds_blocked_total():
+    qs = [{"q_no": "7", "max_marks": 2.5, "marks_awarded": 0, "not_located": True,
+           "read_status": "NEEDS_REVIEW", "points": [], "page_index": None}]
+    text = _pdf_text(marked_copy.render_marked_copy([_jpeg()], qs, [{"index": 0, "w": 1240, "h": 1754}],
+                                                    None, 30, incomplete=True))
+    assert "Some answers not read." in text and "Do not send." in text
+    assert "Provisional review" in text and "Total:" not in text
     assert "Q7: Not read - needs review" in text
 
 

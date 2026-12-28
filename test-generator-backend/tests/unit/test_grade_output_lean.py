@@ -77,6 +77,11 @@ def _grade(monkeypatch, reply, page_meta=False):
     sent = {}
 
     def fake(client, contents, tag, max_retries=2):
+        if tag == "READ_UNCERTAIN":
+            # The fixture has one legibility flag. This blind pass must not see the rubric.
+            assert "RUBRIC:" not in contents[0]
+            return {"readings": []}
+        assert tag == "GRADE"
         sent["contents"] = contents
         return copy.deepcopy(reply)
 

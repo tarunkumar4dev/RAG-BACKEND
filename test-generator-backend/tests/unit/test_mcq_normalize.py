@@ -122,10 +122,12 @@ def test_already_working_format_still_works_on_and_off(on, monkeypatch):
     assert g_on["marks_awarded"] == g_off["marks_awarded"] == 1
 
 
-def test_off_leaves_the_missed_formats_missed(off):
+def test_off_keeps_fuzzy_matching_disabled_but_holds_conflicting_choices(off):
     # Today's behaviour: the option text alone is not recognised, so the model's verdict stands.
     assert svc._score_leaf(_leaf(), _ans("cathode, anode"), "mcq", "key")["marks_awarded"] == 0
-    assert not svc._score_leaf(_leaf(), _ans("A and C"), "mcq", "key")["review_reasons"]
+    conflict = svc._score_leaf(_leaf(), _ans("A and C"), "mcq", "key")
+    assert conflict["review_required"] and "Conflicting option choices" in conflict["review_reasons"]
+    assert conflict["marks_awarded"] == 0
 
 
 # ── prompt ────────────────────────────────────────────────────────────────────────────────────────

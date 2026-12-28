@@ -36,10 +36,18 @@ def off(monkeypatch):
 
 
 def _grade(rubric, awarded):
-    """awarded: {sub_id: marks}; a sub_id left out is a blank."""
-    answers = [{"sub_id": k, "student_answer": "x", "attempted": True,
-                "points": [{"id": f"{k}.1", "verdict": "full" if v else "none", "evidence": "x"}]}
-               for k, v in awarded.items()]
+    """A blank requires an explicit reading. A missing answer would be an incomplete check."""
+    answers = [{"q_no": "1", "attempted": False, "read_status": "blank", "points": []}]
+    for i, part in enumerate(rubric["questions"][1]["subparts"]):
+        k = part["sub_id"]
+        if k not in awarded:
+            answers.append({"sub_id": k, "attempted": False, "read_status": "blank", "points": []})
+        else:
+            answer = "x" if awarded[k] else "y"
+            answers.append({"sub_id": k, "student_answer": answer, "attempted": True,
+                            "page_index": 0, "y_start": 100 * (i + 1),
+                            "points": [{"id": f"{k}.1", "verdict": "full" if awarded[k] else "none",
+                                        "evidence": answer, "reason": "" if awarded[k] else "Expected x, got y."}]})
     res = svc._score({"answers": answers}, rubric)
     return res, next(g for g in res["graded_questions"] if g["q_no"] == "2")
 
@@ -87,6 +95,18 @@ def test_answered_zero_outranks_blank(on):
     _, q2 = _grade(svc._validate_rubric(_rubric(ENGLISH)), {"2ii": 0, "2iii": 0, "2iv": 0, "2v": 0})
     left_out = [s["sub_id"] for s in q2["subpart_grades"] if not s["counted"]]
     assert left_out == ["2i"]                                      # the blank
+
+
+@pytest.mark.parametrize("policy, marks, held", [("first", 3, False), ("best", 4, False), (None, 4, True)])
+def test_any_n_respects_attempt_policy_and_part_count(on, policy, marks, held):
+    raw = _rubric(ENGLISH)
+    question = raw["questions"][1]
+    question.pop("attempt_count")  # Only the parts specify how many to count.
+    question["attempt_policy"] = policy
+    _, q2 = _grade(svc._validate_rubric(raw), {"2i": 0, "2ii": 1, "2iii": 1, "2iv": 1, "2v": 1})
+    counted = [s for s in q2["subpart_grades"] if s["counted"]]
+    assert len(counted) == 4 and q2["marks_awarded"] == marks
+    assert any(s.get("review_required") for s in counted) is held
 
 
 def test_stored_wrong_scheme_is_repaired_at_scoring(monkeypatch):

@@ -155,9 +155,8 @@ def test_off_is_a_noop(monkeypatch):
 
 # ── documented current behaviour (NOT changed in this pass) ───────────────────────────────────────
 
-def test_mapping_layer_is_off_by_default_so_the_models_q_no_stands(monkeypatch):
-    """CHECKER_MAPPING defaults to v1: the deterministic region resolver does not run, so a wrong or missing
-    question number from the model is what the scorer uses. Documented, not changed here."""
+def test_mapping_off_rejects_unknown_question_instead_of_scoring_a_blank(monkeypatch):
+    """With no region resolver, a wrong question ID must fail validation before marks are assigned."""
     monkeypatch.delenv("CHECKER_MAPPING", raising=False)
     assert answer_mapping.enabled() is False
     rubric = {"questions": [{"q_no": "1", "marks": 2, "subparts": [], "answer_type": "short",
@@ -167,9 +166,8 @@ def test_mapping_layer_is_off_by_default_so_the_models_q_no_stands(monkeypatch):
     # the model answered, but labelled it Q9 — nothing maps it back to Q1
     grading = {"answers": [{"q_no": "9", "attempted": True, "student_answer": "x",
                             "points": [{"id": "1.1", "verdict": "full"}]}]}
-    out = svc._score(grading, rubric)
-    assert out["graded_questions"][0]["marks_awarded"] == 0              # Q1 scores nothing
-    assert out["graded_questions"][0]["not_attempted"] is True
+    with pytest.raises(svc.UnreadableReply, match="Incomplete or invalid evaluation"):
+        svc._score(grading, rubric)
 
 
 def test_rubric_points_are_re_split_to_the_questions_marks():

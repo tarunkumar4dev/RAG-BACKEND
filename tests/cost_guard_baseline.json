@@ -4,8 +4,8 @@
     "prompt_tokens": 7180
   },
   "copy_check_rubric_plus_one_copy": {
-    "calls": 2,
-    "prompt_tokens": 4813
+    "calls": 3,
+    "prompt_tokens": 5823
   },
   "test_paper_cbse_2ch": {
     "calls": 14,

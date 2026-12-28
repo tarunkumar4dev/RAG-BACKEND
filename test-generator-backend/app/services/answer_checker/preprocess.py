@@ -229,6 +229,14 @@ def _page_number(s: Optional[str]) -> Optional[int]:
     return int(m.group()) if m else None
 
 
+def written_order(metadata):
+    """Map each legible sheet index to the same ordering used by finalize_pages."""
+    numbers = {p["page_index"]: _page_number(p.get("student_page_number")) for p in metadata if not p.get("blank")}
+    if None in numbers.values() or len(set(numbers.values())) != len(numbers):
+        return {}
+    return numbers
+
+
 def finalize_pages(pages: list, graded_index: list, page_meta: list) -> tuple:
     """
     Apply the grader's page report.
@@ -254,6 +262,11 @@ def finalize_pages(pages: list, graded_index: list, page_meta: list) -> tuple:
     written = [p for p in pages if not p.blank]
     numbers = [_page_number(p.student_page_no) for p in written]
     order = list(range(len(pages)))
+    if None not in numbers and numbers:
+        if max(numbers) - min(numbers) + 1 > len(set(numbers)):
+            flags.append({"code": "MISSING_PAGE", "message": "Check gaps in the written page numbers."})
+    if len({p.jpeg for p in written if p.jpeg}) < sum(bool(p.jpeg) for p in written):
+        flags.append({"code": "DUPLICATE_PAGE", "message": "Identical pages found. Check for duplicate work."})
     if written and None not in numbers and len(set(numbers)) == len(numbers):
         key, last = {}, 0.0
         for i, p in enumerate(pages):          # a blank page stays right after the page before it
@@ -287,6 +300,12 @@ def finalize_pages(pages: list, graded_index: list, page_meta: list) -> tuple:
 def remap_positions(result: dict, old_to_new: list) -> None:
     """Answer positions from the grader (graded image index) → index on the final, ordered pages."""
     def fix(item: dict) -> None:
+        for point in item.get("points") or []:
+            region = point.get("region")
+            if region:
+                fix(region)
+                if region.get("page_index") is None:
+                    point.pop("region")
         pi = item.get("page_index")
         if isinstance(pi, int) and 0 <= pi < len(old_to_new):
             item["page_index"] = old_to_new[pi]

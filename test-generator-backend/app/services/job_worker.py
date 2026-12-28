@@ -919,7 +919,8 @@ class JobWorker:
                 self._finish_unchanged(job, "same pages and scheme as before")
                 return
             others = self.store.fingerprinted_sheets(job["teacher_id"], sheet["id"])
-            if self._copy_earlier_result(job, sheet, fp, others):
+            prior = sheet.get("ai_result") or {}
+            if not prior.get("key_recheck") and self._copy_earlier_result(job, sheet, fp, others):
                 self._finish_unchanged(job, "same result as this student's earlier check")
                 return
             if answer_mapping.enabled():
@@ -928,13 +929,19 @@ class JobWorker:
                 if dup and not result_fingerprint.override(sheet):
                     raise JobError("BAD_FILE", result_fingerprint.duplicate_message(
                         dup, str(dup.get("session_id")) == str(session["id"])), final=True)
-            result, ordered, gusage = self._grade(temps, rubric, strictness)
-            if scheme_verify.enabled():                # CHECKER_VERIFY: an unread-looking copy gets one more read
-                result, ordered, gusage = self._reread_if_near_zero(temps, rubric, strictness, result, ordered, gusage)
+            result = None
+            if prior.get("key_recheck") and key_confirm.generator_on():
+                result = key_confirm.reuse_objective(prior, rubric, preprocess.sha256_files(temps), strictness)
+            if result is None:
+                result, ordered, gusage = self._grade(temps, rubric, strictness)
+                if scheme_verify.enabled():
+                    result, ordered, gusage = self._reread_if_near_zero(temps, rubric, strictness, result, ordered, gusage)
+                with self._stage("save_pages"):
+                    result["norm_pages"] = self._save_pages(job, ordered, "p", 0)
+                result["usage"] = gusage
+            else:
+                gusage = result["usage"]
             result["_fp"] = fp
-            with self._stage("save_pages"):
-                result["norm_pages"] = self._save_pages(job, ordered, "p", 0)
-            result["usage"] = gusage
             meta = {"pages": gusage.get("pages"), "grade_time_s": round(time.time() - t0, 2), "chunks": 1}
             with self._stage("save"):
                 self._save_direct(job, sheet, session, rubric, result, meta, strictness)
@@ -1034,7 +1041,10 @@ class JobWorker:
         keyed = key_confirm.generator_on()
         if keyed:          # a re-check because the answer key changed: only the changed questions move
             key_recheck_merge(sheet.get("ai_result"), result, rubric)
-        self._second_check(result, rubric, strictness)
+        if (result.get("usage") or {}).get("reused_transcription"):
+            result["reliability"] = reliability.annotate(result, rubric)
+        else:
+            self._second_check(result, rubric, strictness)
         fp = result.pop("_fp", None)
         consistency_extras(result, fp, sheet.get("ai_result"), sheet.get("student_name"))
         if fp:                 # stored with every result, so the same inputs get these marks again (mapping v1 too)
