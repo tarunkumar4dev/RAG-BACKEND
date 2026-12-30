@@ -161,7 +161,7 @@ class PendingApproval(_Base):
     card past expires_at is returned as "expired", so a replay never shows a stale approve button."""
     type: Literal["pending_approval"] = "pending_approval"
     approval_id: str
-    action: Literal["finalize_test", "assign_to_section"]
+    action: Literal["finalize_test", "assign_to_section", "mark_attendance"]
     summary: str
     args_sha256: str
     expires_at: str

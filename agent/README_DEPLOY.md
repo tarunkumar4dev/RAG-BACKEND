@@ -1,5 +1,11 @@
 # Deploying the a4ai Agent
 
+## Attendance marking (mark_attendance)
+Needs `SUPABASE_URL` and `SUPABASE_ANON_KEY` (the public anon key, the same one the frontend ships; never the
+service-role key). Without the anon key the agent says marking is not available. It writes only after the teacher taps
+Approve, through `save_class_attendance` with that teacher's own token. No migration. With `AGENT_STORE=postgres`,
+`agent/sql/draft_claims.sql` must have been run (the pending card is stored there).
+
 ## Why not the current Vercel serverless function
 `RAG-BACKEND/vercel.json` routes everything to one `@vercel/python` function (`api/index.py`, region bom1).
 That is wrong for the agent:

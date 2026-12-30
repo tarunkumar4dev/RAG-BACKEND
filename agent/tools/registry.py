@@ -7,7 +7,8 @@ from typing import Callable, Literal
 from pydantic import BaseModel
 
 from . import exports, insights, paper
-from .. import routes
+from .. import attendance, routes
+from ..attendance import MarkAttendanceArgs
 
 
 @dataclass(frozen=True)
@@ -69,6 +70,13 @@ TOOLS: dict[str, ToolSpec] = {t.name: t for t in [
 ]}
 
 
+# run by core with the signed-in user's own token (agent/user_rpc.py): only real mode has one, and the database
+# functions they call exist only there
+LIVE_ONLY_TOOLS: dict[str, ToolSpec] = {
+    attendance.TOOL: ToolSpec(attendance.TOOL, attendance.DESCRIPTION, MarkAttendanceArgs, "approval"),
+}
+
+
 INSIGHT_TOOLS = ("resolve_entity", "attendance_stats", "low_attendance_list", "attendance_trend", "marks_stats",
                  "tests_created_by_teacher", "my_scope", "section_comparison",
                  "defaulters_export", "proctor_month_report")
@@ -82,8 +90,10 @@ def active_tools(real: bool | None = None) -> dict[str, ToolSpec]:
     if not (real_mode() if real is None else real):
         return TOOLS
     from ..real import schema_adapter as real_tools
-    return {n: (replace(t, fn=getattr(real_tools, n)) if n in INSIGHT_TOOLS and hasattr(real_tools, n) else t)
-            for n, t in TOOLS.items()}
+    out = {n: (replace(t, fn=getattr(real_tools, n)) if n in INSIGHT_TOOLS and hasattr(real_tools, n) else t)
+           for n, t in TOOLS.items()}
+    out.update(LIVE_ONLY_TOOLS)
+    return out
 
 
 def tool_schemas(tools: dict[str, ToolSpec] | None = None) -> list[dict]:

@@ -2465,7 +2465,8 @@
       "type": "string",
       "enum": [
        "finalize_test",
-       "assign_to_section"
+       "assign_to_section",
+       "mark_attendance"
       ],
       "title": "Action"
      },

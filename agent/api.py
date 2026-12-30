@@ -10,6 +10,7 @@ import json
 import logging
 import uuid
 from contextlib import asynccontextmanager
+from datetime import datetime, timezone
 from typing import Iterator, Optional
 
 import os
@@ -18,6 +19,7 @@ from fastapi import APIRouter, Depends, FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import Response, StreamingResponse
 
+from . import attendance
 from .approval import ApprovalError, execute_approval
 from .api_v2 import own_session
 from .api_models import MetaResponse, RateLimitDetail, RateLimitResponse
@@ -30,6 +32,7 @@ from .rate_limit import check_institute_budget, check_user_rate, record_tokens
 from .runs import RUNS
 from .schemas import CONTRACT_VERSION, ApproveRequest, ChatRequest, SessionCtx
 from .store import DRAFTS, Owner, auto_title, get_store, iso, valid_id
+from .user_rpc import PostgrestRpc, RpcError
 
 router = APIRouter(prefix="/agent", tags=["agent"])
 HISTORY_MESSAGES = 30
@@ -259,8 +262,51 @@ def make_executor(conn, ctx: SessionCtx, session_id: str):
     return run
 
 
+# Attendance cards ("att:<uuid>") are saved in the institute database as the signed-in user. Tests replace the client.
+ATTENDANCE_RPC_FACTORY = None
+
+
+def _card_status(store, owner, session_id: str, approval_id: str) -> Optional[str]:
+    for m in store.all_messages(owner, session_id):
+        for e in m.get("events") or []:
+            if e.get("type") == "pending_approval" and e.get("approval_id") == approval_id:
+                return e.get("status")
+    return None
+
+
+def _approve_attendance(body: ApproveRequest, ctx: SessionCtx, jwt: Optional[str]) -> dict:
+    store, owner = get_store(), Owner.of(ctx)
+    action_id = body.approval_id[len(attendance.APPROVAL_PREFIX):]
+    plan = attendance.load_plan(store, owner, body.session_id, action_id) if valid_id(action_id) else None
+    if plan is None:
+        raise HTTPException(404, "approval not found")
+    status = _card_status(store, owner, body.session_id, body.approval_id)
+    if body.decision == "cancel":
+        if status == "approved":
+            raise HTTPException(409, "Ye attendance pehle hi save ho chuki hai.")
+        store.update_approval_in_events(owner, body.session_id, body.approval_id, "cancelled")
+        return {"approval_id": body.approval_id, "status": "cancelled"}
+    if status == "approved":   # a second tap / a reload: never written twice
+        return {"approval_id": body.approval_id, "status": "approved", "replayed": True, **plan["counts"]}
+    if status == "cancelled":
+        raise HTTPException(409, "Ye card cancel ho chuka hai. Dobara boliye.")
+    if datetime.fromisoformat(plan["expires_at"]) < datetime.now(timezone.utc):
+        raise HTTPException(410, "approval expired")
+    try:
+        rpc = ATTENDANCE_RPC_FACTORY() if ATTENDANCE_RPC_FACTORY else PostgrestRpc.from_env(jwt)
+        result = attendance.execute(rpc, plan)
+    except RpcError:
+        raise HTTPException(503, "Attendance marking abhi chalu nahi hai.")
+    except attendance.SaveError as e:
+        raise HTTPException(e.http_status, e.message)
+    store.update_approval_in_events(owner, body.session_id, body.approval_id, "approved")
+    return {"approval_id": body.approval_id, "status": "approved", **result}
+
+
 @router.post("/approve")
-def approve(body: ApproveRequest, ctx: SessionCtx = Depends(get_session)):
+def approve(body: ApproveRequest, request: Request, ctx: SessionCtx = Depends(get_session)):
+    if body.approval_id.startswith(attendance.APPROVAL_PREFIX):
+        return _approve_attendance(body, ctx, _bearer(request))
     if ctx.data_source == "live":
         raise HTTPException(403, READ_ONLY_MESSAGE)
     store, owner = get_store(), Owner.of(ctx)
