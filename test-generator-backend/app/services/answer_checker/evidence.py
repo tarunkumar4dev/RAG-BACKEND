@@ -204,6 +204,40 @@ def _compact(text):
     )
 
 
+def quoted(quote, transcript):
+    """Is the grader's quote in the transcription? Spacing and commas are ignored.
+
+    A quote may also leave out MIDDLE steps of one chain of equalities: "65000 - 6000 = 47000" quotes
+    "65000 - 6000 = 65000 - 18000 = 47000". Every part it does quote must be a whole step of that chain,
+    in the same order, so a number the student never wrote is still refused.
+    """
+    q = _compact(quote)
+    if not q:
+        return False
+    if q in _compact(transcript):
+        return True
+    parts = q.split("=")
+    if len(parts) < 2 or not all(parts):
+        return False
+    first, *middle, last = parts
+    # the quote may start or end inside a longer step, but never inside a number or a word
+    head = re.compile(r"(?<![0-9A-Za-z.])" + re.escape(first) + r"$")
+    tail = re.compile(r"^" + re.escape(last) + r"(?![0-9]|\.[0-9])")
+    for line in re.split(r"[;\n]", str(transcript)):
+        steps = _compact(line).split("=")
+        for start, step in enumerate(steps):
+            if not head.search(step):
+                continue
+            at = start
+            for part in middle:
+                at = next((i for i in range(at + 1, len(steps)) if steps[i] == part), None)
+                if at is None:
+                    break
+            if at is not None and any(tail.search(x) for x in steps[at + 1:]):
+                return True
+    return False
+
+
 def equations(text):
     """Only entire literal equalities. Never evaluate an arbitrary substring of an algebraic formula."""
     for line in re.split(r"[;\n]", text):
@@ -407,7 +441,7 @@ def assess(leaf, ans, answer_type, approved):
         v = verdicts.get(pid, {})
         field = p.get("check")
         quote = str(v.get("evidence") or "")
-        grounded = bool(_compact(quote)) and _compact(quote) in _compact(transcript)
+        grounded = quoted(quote, transcript)
         if not grounded:
             v.pop("bbox", None)
         if uncertain:
@@ -541,7 +575,7 @@ def assess(leaf, ans, answer_type, approved):
                 and root in verdicts
                 and verdicts[root].get("verdict") != "full"
                 and quote
-                and _compact(quote) in _compact(transcript)
+                and quoted(quote, transcript)
                 and not v.get("error_type")
                 and calcs
                 and all(
