@@ -271,6 +271,13 @@ CLAIM_POLL_S = 0.05            # a request that lost the generation claim looks 
 CLAIM_LEASE_MARGIN_S = 60.0    # a claim older than the paper tool timeout + this is taken over (its worker died)
 
 
+def _paper_hint(saved: bool) -> str:
+    if saved:
+        return "Paper is saved as a draft and opened in the editor; tell the teacher it is ready to review."
+    return ("The paper is shown in chat but is NOT saved in the Test Generator; tell the teacher. "
+            "save_draft tries again.")
+
+
 def _draft_lock(did: str) -> threading.Lock:
     with _DRAFT_LOCKS_GUARD:
         lock = _DRAFT_LOCKS.get(did)
@@ -458,6 +465,13 @@ class Agent:
             # In live mode a generated paper is ALREADY a saved draft (the real generator wrote the tests row). So
             # save_draft is a no-op that confirms, instead of the read-only refusal.
             if d is not None and d.get("test_id"):
+                was_saved = d.get("saved")
+                if not self._ensure_saved(did, d):
+                    return {"status": "not_saved", "draft_id": did,
+                            "message": "The paper could not be saved to the Test Generator. Try again in a minute."}
+                if not was_saved:   # it was not stored before: keep that, and open it now
+                    self._persist(did)
+                    self._emit_real_paper(did, d, emit)
                 return {"status": "saved", "draft_id": did, "test_id": d["test_id"]}
             return {"status": "read_only", "message": READ_ONLY_MESSAGE}
         if self.read_only and name in WRITE_TOOLS:
@@ -529,10 +543,12 @@ class Agent:
         all handled by the backend, run as the teacher via the forwarded JWT). On success the paper is already a saved
         draft; we emit a preview and a deep link that opens it in the existing editor."""
         if d.get("test_id") and d.get("preview"):   # generated already (a repeated confirm): replay, never spend again
+            saved = self._ensure_saved(did, d)
+            self._persist(did)
             self._emit_real_paper(did, d, emit)
-            return {"status": "ok", "draft_id": did, "test_id": d["test_id"], "replayed": True,
+            return {"status": "ok", "draft_id": did, "test_id": d["test_id"], "replayed": True, "saved": saved,
                     "total_marks": d["preview"].get("total_marks"), "total_questions": len(d["preview"]["questions"]),
-                    "hint": "Paper is saved as a draft and opened in the editor; tell the teacher it is ready to review."}
+                    "hint": _paper_hint(saved)}
         emit(self.ev("thinking_status", key="status.generating", params={"n": None}))
         res = RP.generate(self.auth_token, d["blueprint"], self.session_id, did,
                           custom_instructions=d.get("custom_instructions"))
@@ -553,30 +569,81 @@ class Agent:
                         "total_marks": res.get("total_marks") or bp["total_marks"],
                         "duration_min": bp.get("duration_min", 90),
                         "questions": RP.preview_questions(res.get("questions"), bp)}
+        saved = self._ensure_saved(did, d, fresh=True)
         self._emit_real_paper(did, d, emit)
         self._persist(did)
-        return {"status": "ok", "draft_id": did, "test_id": test_id,
+        return {"status": "ok", "draft_id": did, "test_id": test_id, "saved": saved,
                 "total_marks": res.get("total_marks"), "total_questions": res.get("total_questions"),
-                "usage": res.get("usage"), "warnings": res.get("warnings"),
-                "hint": "Paper is saved as a draft and opened in the editor; tell the teacher it is ready to review."}
+                "usage": res.get("usage"), "warnings": res.get("warnings"), "hint": _paper_hint(saved)}
+
+    def _ensure_saved(self, did: str, d: dict, fresh: bool = False) -> bool:
+        """The generator stores only the `tests` row, so the editor opens a paper with 0 questions until they are saved
+        here. A test that already has questions is never overwritten (the teacher may have edited it)."""
+        if d.get("saved"):
+            return True
+        test_id = d.get("test_id")
+        if not test_id:
+            return False
+        if not fresh:   # a replay: look first; when it cannot be read, do not risk overwriting
+            have = RP.saved_questions(self.auth_token, test_id)
+            if have is None:
+                return False
+            if have:
+                d["saved"] = True
+                return True
+        raw = (d.get("paper") or {}).get("questions") or self._claimed_questions(did)
+        d["saved"] = RP.save_questions(self.auth_token, test_id, raw)["status"] == "ok"
+        return d["saved"]
+
+    def _claimed_questions(self, did: str) -> list:
+        """A draft rebuilt from stored events has no questions; the generating request's claim still holds them."""
+        from .store import Owner, get_store
+        try:
+            row = get_store().get_draft_claim(Owner.of(self.ctx), did)
+            return json.loads(row["result"])["paper"]["questions"] if row and row.get("result") else []
+        except Exception as e:  # noqa: BLE001
+            log_crash("claimed questions", e)
+            return []
+
+    def _replace_saved(self, d: dict, pairs: list) -> bool:
+        """Put regenerated questions into the saved test without touching anything else the teacher has there.
+        False (nothing written) when an old question is not there as generated: the teacher changed it."""
+        test_id = d.get("test_id")
+        rows = RP.saved_questions(self.auth_token, test_id)
+        if rows is None:
+            return False
+        if not rows:    # never stored: store the whole paper, new questions included
+            rows = d["paper"]["questions"]
+        else:
+            rows = list(rows)
+            for old, new in pairs:
+                text = str(old.get("text") or "").strip()
+                hits = [i for i, r in enumerate(rows) if str(r.get("text") or "").strip() == text]
+                if len(hits) != 1:
+                    return False
+                rows[hits[0]] = {**new, "id": rows[hits[0]].get("id"), "section": new.get("section") or rows[hits[0]].get("section"),
+                                 "is_or": rows[hits[0]].get("is_or")}
+        return RP.save_questions(self.auth_token, test_id, rows)["status"] == "ok"
 
     def _emit_real_paper(self, did: str, d: dict, emit) -> None:
         pv = d["preview"]
+        test_id = d.get("test_id") if d.get("saved") else None   # unsaved: the editor would open empty
         emit(self.ev("paper_preview", draft_id=did, title=pv["title"], total_marks=pv["total_marks"],
-                     duration_min=pv["duration_min"], questions=pv["questions"], test_id=d.get("test_id")))
-        if d.get("test_id"):  # open the saved test in the editor: route_key + typed params, never a URL
+                     duration_min=pv["duration_min"], questions=pv["questions"], test_id=test_id))
+        if test_id:  # open the saved test in the editor: route_key + typed params, never a URL
             emit(self.ev("ui_action", action="navigate", route_key="test_generator.ai",
                          params={"test_id": str(d["test_id"])}, label="Paper kholein"))
 
     def _regenerate_real(self, did: str, d: dict, question_ids: list, emit) -> dict:
         """Live mode: replace the named questions one by one through the real one-question endpoint (no paper quota),
-        then show the updated preview. The saved test is not rewritten here: the editor saves what the teacher keeps."""
+        put them into the saved test too (only those rows) and show the updated preview."""
         raw = (d.get("paper") or {}).get("questions") or []
         if not raw or not d.get("preview"):
             return {"status": "no_questions_yet", "hint": "call generate_questions first"}
         bp = d["blueprint"]
         ids = [q["id"] for q in d["preview"]["questions"]]
         done: list[str] = []
+        pairs: list = []
         for qid in dict.fromkeys(question_ids):
             if qid not in ids:
                 continue
@@ -586,15 +653,25 @@ class Agent:
                 if done:
                     break   # keep what was replaced; the status below tells the teacher
                 return {k: res[k] for k in res if k in ("status", "message", "suggestions", "retryable", "hint")}
-            raw[i] = {**res["raw"], "id": qid}
+            old = raw[i]
+            raw[i] = {**res["raw"], "id": qid, "section": res["raw"].get("section") or old.get("section")}
+            pairs.append((old, raw[i]))
             d["preview"]["questions"][i] = {**res["question"], "id": qid}
             done.append(qid)
         d["paper"]["questions"] = raw
+        synced = bool(pairs) and self._replace_saved(d, pairs)
+        if synced:
+            d["saved"] = True
         self._persist(did)
         pv = d["preview"]
         emit(self.ev("paper_preview", draft_id=did, title=pv["title"], total_marks=pv["total_marks"],
-                     duration_min=pv["duration_min"], questions=pv["questions"], test_id=d.get("test_id")))
-        return {"status": "ok", "draft_id": did, "regenerated": done, "test_id": d.get("test_id")}
+                     duration_min=pv["duration_min"], questions=pv["questions"],
+                     test_id=d.get("test_id") if d.get("saved") else None))
+        out = {"status": "ok", "draft_id": did, "regenerated": done, "test_id": d.get("test_id"), "saved": synced}
+        if done and not synced:
+            out["hint"] = ("The new question is shown in chat only; the saved paper in the Test Generator was NOT "
+                           "changed. Tell the teacher.")
+        return out
 
     # -- paper blueprint + the confirm step ---------------------------------------------------------------
     def _build_blueprint(self, a: P.BlueprintArgs, ref: Optional[dict]) -> dict:
@@ -784,9 +861,10 @@ class Agent:
             while out:
                 yield out.popleft()
             if res.get("status") == "ok":
-                text = paper_messages.ready_text(self.language)
+                saved = res.get("saved", True)
+                text = (paper_messages.ready_text if saved else paper_messages.not_saved_text)(self.language)
                 if self.voice:
-                    speech = paper_messages.ready_speech(self.language)
+                    speech = (paper_messages.ready_speech if saved else paper_messages.not_saved_speech)(self.language)
                     yield self.ev("text_delta", text=text)
                     yield self.ev("speech", text=speech, language=classify(speech))
                     if self.speech_stream is not None:

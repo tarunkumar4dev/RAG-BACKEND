@@ -20,6 +20,7 @@ from agent.store import DraftCache, MemoryStore, Owner, set_store
 from agent.tools import chapter_ref as CR
 from agent.tools import paper as P
 from agent.tools import real_paper as RP
+from _saved_fake import Saved
 
 FIX = Path(__file__).parent / "fixtures"
 BODIES = {"mathematics": json.loads((FIX / "chapters_10_mathematics.json").read_text(encoding="utf-8")),
@@ -118,6 +119,7 @@ def env(monkeypatch, tmp_path):
     monkeypatch.setattr(CR, "_chapter_list",
                         lambda cls, subject: CR._from_payload(BODIES[str(subject).lower()]))
     monkeypatch.setattr(RP, "generate", gen)
+    saved = Saved().install(monkeypatch)
     app = api_mod.create_app({})
 
     async def who(request: Request):   # live identities, chosen per request (the real auth needs Supabase)
@@ -131,6 +133,7 @@ def env(monkeypatch, tmp_path):
 
     e = E()
     e.c, e.prov, e.gen, e.store, e.api = c, prov, gen, store, api_mod
+    e.saved = saved
     yield e
     set_store(None)
     reset_rate_limits()
@@ -504,3 +507,56 @@ def test_prompt_ends_with_the_language_lines_and_says_generation_needs_confirm()
         assert "taps Confirm" in p and p.index("taps Confirm") < p.index("Reply language")
         assert p.rstrip().endswith("reply language never changes the language of generated test-paper questions.")
     assert re.search(r"never say or imply that a paper is being made", system_prompt(CTXS["t1"]))
+
+
+def test_a_failed_save_says_so_and_a_confirm_on_a_cold_worker_saves_without_generating(env, monkeypatch):
+    env.saved.down = True
+    _, bp, sid = ask(env, *REQUESTS["en"])
+    _, evs = post(env, session_id=sid, confirm_draft_id=bp["draft_id"], language="en")
+    text = "".join(e["text"] for e in of_type(evs, "text_delta"))
+    assert "could not be saved" in text and not of_type(evs, "ui_action")
+    assert of_type(evs, "paper_preview")[0]["test_id"] is None
+    env.saved.down = False
+    monkeypatch.setattr(env.api, "DRAFTS", DraftCache())          # another worker: nothing in memory
+    _, evs = post(env, session_id=sid, confirm_draft_id=bp["draft_id"], language="en")
+    assert len(env.gen.calls) == 1 and len(env.saved.rows[env.gen.test_id]) == 20
+    assert of_type(evs, "ui_action")[0]["params"] == {"test_id": env.gen.test_id}
+
+
+class _Http:
+    """httpx.Client stand-in for save_questions: answers the queued (status, body) pairs."""
+
+    def __init__(self, *replies):
+        self.replies, self.sent = list(replies), []
+
+    def __call__(self, **kw):
+        return self
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *a):
+        return False
+
+    def post(self, url, headers, json):
+        self.sent.append((url, headers, json))
+        return _Resp(*self.replies.pop(0))
+
+
+@pytest.mark.parametrize("replies,status,posts", [
+    ([(200, {"success": True, "savedQuestions": 2})], "ok", 1),
+    ([(500, {}), (200, {"success": True, "savedQuestions": 2})], "ok", 2),
+    ([(500, {}), (502, {})], "error", 2),
+    ([(403, {})], "error", 1),
+    ([(200, {"success": True, "savedQuestions": 1}), (200, {"success": True, "savedQuestions": 1})], "error", 2),
+])
+def test_save_questions_succeeds_only_when_every_question_is_stored(monkeypatch, replies, status, posts):
+    import httpx
+    http = _Http(*replies)
+    monkeypatch.setattr(httpx, "Client", http)
+    monkeypatch.setattr(RP, "GEN_RETRY_DELAY_S", 0)
+    res = RP.save_questions("tok", "T-1", [{"text": "a"}, {"text": "b"}], {"AGENT_TESTGEN_URL": "https://gen.example"})
+    assert res["status"] == status and len(http.sent) == posts
+    url, headers, body = http.sent[0]
+    assert url == "https://gen.example/api/v1/test-generator/save" and headers["Authorization"] == "Bearer tok"
+    assert body["test_id"] == "T-1" and len(body["questions"]) == 2

@@ -4,7 +4,9 @@ The agent does NOT generate papers itself in live mode. It calls the existing ge
 teacher's own JWT, so the paper is identical to the one the "Generate" button produces and every rail the UI already
 has is reused without duplication:
   - quota: reserve -> generate -> consume | release (app/core/quota.py), keyed by our Idempotency-Key;
-  - persistence: the backend writes the `tests` row (status=draft) and returns its test_id;
+  - persistence: the backend writes ONLY the `tests` row (status=draft) and returns its test_id. The questions are
+    stored by POST /save (the editor's Save button), which the agent must call too (save_questions) or the editor
+    opens an empty paper;
   - chapter resolution: the backend's resolver (multi-chapter, same-unit fallback, "did you mean" suggestions).
 
 Why HTTP and not an in-process import: the generator needs the backend's service-role Supabase key, which the agent
@@ -498,6 +500,54 @@ def regenerate_question(jwt: Optional[str], q: dict, bp: dict, test_id: Optional
     if res["status"] == "not_configured":
         forget_resolved()
     return res
+
+
+# --- store the questions of a generated paper --------------------------------------------------------------------------
+SAVE_PATH = "/api/v1/test-generator/save"
+TEST_PATH = "/api/v1/test-generator/test/"
+SAVE_TIMEOUT_S = 20.0
+SAVE_ATTEMPTS = 2   # /save is safe to send again: questions are upserted by id, then the rest removed
+
+
+def save_questions(jwt: Optional[str], test_id: str, questions: list, env=os.environ) -> dict:
+    """Store the paper's questions as the teacher. {status:"ok"} only when the backend says it stored every one."""
+    root = resolve_root(env)
+    if not (root and jwt and test_id and questions):
+        return {"status": "error"}
+    import httpx
+    for attempt in range(SAVE_ATTEMPTS):
+        if attempt:
+            time.sleep(GEN_RETRY_DELAY_S)
+        try:
+            with httpx.Client(timeout=httpx.Timeout(SAVE_TIMEOUT_S, connect=5.0)) as c:
+                r = c.post(root + SAVE_PATH, headers={"Authorization": f"Bearer {jwt}", "Content-Type": "application/json"},
+                           json={"test_id": str(test_id), "questions": questions})
+            data = r.json() if r.status_code == 200 else {}
+        except Exception as e:  # noqa: BLE001  network / timeout / not JSON
+            logger.warning("save paper HTTP error: %s", type(e).__name__)
+            continue
+        if data.get("success") and data.get("savedQuestions") == len(questions):
+            return {"status": "ok"}
+        logger.warning("save paper failed: HTTP %s", r.status_code)
+        if 400 <= r.status_code < 500:
+            break
+    return {"status": "error"}
+
+
+def saved_questions(jwt: Optional[str], test_id: str, env=os.environ) -> Optional[list]:
+    """The questions rows the saved test has now; [] when none are stored, None when it cannot be read."""
+    root = resolve_root(env)
+    if not (root and jwt and test_id):
+        return None
+    import httpx
+    try:
+        with httpx.Client(timeout=httpx.Timeout(SAVE_TIMEOUT_S, connect=5.0)) as c:
+            r = c.get(root + TEST_PATH + str(test_id), headers={"Authorization": f"Bearer {jwt}"})
+        rows = r.json().get("questions") if r.status_code == 200 else None
+    except Exception as e:  # noqa: BLE001
+        logger.warning("read saved paper HTTP error: %s", type(e).__name__)
+        return None
+    return rows if isinstance(rows, list) else None
 
 
 def list_chapters(subject: str, class_grade, env=os.environ) -> dict:

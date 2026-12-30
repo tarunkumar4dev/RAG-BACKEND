@@ -30,6 +30,8 @@ def _outputs(lang, bp=BP):
         "ask_missing": pm.ask_missing(["chapter", "count", "class"], lang),
         "ask_missing_one": pm.ask_missing(["chapter"], lang),
         "ready_text": pm.ready_text(lang),
+        "not_saved_text": pm.not_saved_text(lang),
+        "not_saved_speech": pm.not_saved_speech(lang),
         "ready_speech": pm.ready_speech(lang),
         "not_found": pm.not_found_text(["Real Numbers", "Polynomials"], lang),
         "not_found_none": pm.not_found_text([], lang),

@@ -11,6 +11,7 @@ from agent.store import DraftCache
 from agent.tools import real_paper as RP
 from agent.tools.paper import BlueprintArgs, ListChaptersArgs
 from agent.tools.registry import TOOLS
+from _saved_fake import Saved
 
 _INST = uuid.UUID("aaaaaaaa-0000-0000-0000-000000000001")
 _USER = uuid.UUID("bbbbbbbb-0000-0000-0000-000000000001")
@@ -19,6 +20,11 @@ LIVE_CTX = SessionCtx(user_id=_USER, institute_id=_INST, teacher_id=_USER, role=
 
 class _Prov:
     model = "test-model"
+
+
+@pytest.fixture(autouse=True)
+def saved(monkeypatch):
+    return Saved().install(monkeypatch)
 
 
 def _agent():
@@ -166,3 +172,91 @@ def test_list_chapters_tool_registered():
     # schema has no free-text ctx leak; args are class_grade + subject
     props = set(ListChaptersArgs.model_json_schema()["properties"])
     assert props == {"class_grade", "subject"}
+
+
+# -- the questions must reach the Test Generator (the generator itself stores only the `tests` row) -------------------
+def _q(qid, text, section="A"):
+    return {"id": qid, "text": text, "correctAnswer": "A", "marks": 1, "format": "mcq", "section": section,
+            "options": ["a", "b", "c", "d"], "validationStatus": "needs_review"}
+
+
+def _generator(monkeypatch, *texts):
+    monkeypatch.setattr(RP, "generate", lambda *a, **k: {
+        "status": "ok", "test_id": "T-1", "exam_title": "Science", "total_marks": 20, "total_questions": len(texts),
+        "questions": [_q(f"q{i}", t) for i, t in enumerate(texts, 1)], "usage": {}, "warnings": []})
+
+
+def _of(events, type_):
+    return [e for e in events if e["type"] == type_]
+
+
+def _fake_regen(monkeypatch, text):
+    def regen(jwt, q, bp, test_id=None, env=None):
+        raw = {**_q("x", text), "section": None}
+        return {"status": "ok", "question": RP._preview_question(raw, bp), "raw": raw}
+    monkeypatch.setattr(RP, "regenerate_question", regen)
+
+
+def _generated(monkeypatch, *texts):
+    _generator(monkeypatch, *texts)
+    agent, events = _agent(), []
+    did = _confirmed(agent, events.append)
+    res = agent._paper_tool("generate_questions", _Args(did), events.append)
+    return agent, did, res, events
+
+
+def test_generated_questions_are_saved_before_the_editor_is_opened(monkeypatch, saved):
+    _, _, res, events = _generated(monkeypatch, "one", "two")
+    assert res["saved"] is True and [r["text"] for r in saved.rows["T-1"]] == ["one", "two"]
+    assert _of(events, "paper_preview")[0]["test_id"] == "T-1" and _of(events, "ui_action")
+
+
+def test_a_failed_save_shows_the_paper_but_never_opens_an_empty_editor(monkeypatch, saved):
+    saved.down = True
+    agent, did, res, events = _generated(monkeypatch, "one")
+    assert res["status"] == "ok" and res["saved"] is False and "NOT saved" in res["hint"]
+    pv = _of(events, "paper_preview")[0]
+    assert pv["test_id"] is None and len(pv["questions"]) == 1 and not _of(events, "ui_action")
+    events.clear()
+    assert agent._paper_tool("save_draft", _Args(did), events.append)["status"] == "not_saved"
+    saved.down = False      # the next try stores it, opens it, and does not generate again
+    monkeypatch.setattr(RP, "generate", lambda *a, **k: pytest.fail("generated twice"))
+    res = agent._paper_tool("generate_questions", _Args(did), events.append)
+    assert res["saved"] is True and res["replayed"] is True and len(saved.rows["T-1"]) == 1
+    assert _of(events, "paper_preview")[-1]["test_id"] == "T-1" and _of(events, "ui_action")
+
+
+def test_a_replay_never_overwrites_what_the_teacher_saved(monkeypatch, saved):
+    agent, did, _, events = _generated(monkeypatch, "one", "two")
+    saved.rows["T-1"] = [_q("q1", "teacher's own wording")]
+    agent.drafts[did].pop("saved")          # a copy that does not know it was saved
+    writes = saved.writes
+    assert agent._paper_tool("generate_questions", _Args(did), events.append)["saved"] is True
+    assert saved.writes == writes and [r["text"] for r in saved.rows["T-1"]] == ["teacher's own wording"]
+
+
+def test_a_replay_that_cannot_read_the_test_writes_nothing(monkeypatch, saved):
+    agent, did, _, events = _generated(monkeypatch, "one")
+    agent.drafts[did].pop("saved")
+    saved.unreadable, writes = True, saved.writes
+    assert agent._paper_tool("generate_questions", _Args(did), events.append)["saved"] is False
+    assert saved.writes == writes
+
+
+def test_regenerate_changes_only_that_question_in_the_saved_test(monkeypatch, saved):
+    agent, did, _, events = _generated(monkeypatch, "one", "two")
+    saved.rows["T-1"][0]["text"] = "one, edited by the teacher"
+    _fake_regen(monkeypatch, "new two")
+    res = agent._paper_tool("regenerate_failed", _Args(did, ["q2"]), events.append)
+    assert res["saved"] is True
+    assert [r["text"] for r in saved.rows["T-1"]] == ["one, edited by the teacher", "new two"]
+    assert [r["id"] for r in saved.rows["T-1"]] == ["q1", "q2"] and saved.rows["T-1"][1]["section"] == "A"
+
+
+def test_regenerate_leaves_a_question_the_teacher_rewrote(monkeypatch, saved):
+    agent, did, _, events = _generated(monkeypatch, "one", "two")
+    saved.rows["T-1"][1]["text"] = "two, edited by the teacher"
+    _fake_regen(monkeypatch, "new two")
+    writes = saved.writes
+    res = agent._paper_tool("regenerate_failed", _Args(did, ["q2"]), events.append)
+    assert res["saved"] is False and "NOT changed" in res["hint"] and saved.writes == writes

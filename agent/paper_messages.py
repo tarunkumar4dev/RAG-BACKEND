@@ -97,6 +97,20 @@ _READY_SPEECH = {
     "hinglish": "Aapka paper taiyaar hai.",
 }
 
+_NOT_SAVED_TEXT = {   # generated and shown in chat, but the questions could not be stored in the Test Generator
+    "en": "Your paper is ready here in the chat, but it could not be saved to the Test Generator. Reload the page and "
+          "tap Confirm again: it only saves this paper, it does not make a new one.",
+    "hi": "आपका पेपर यहाँ चैट में तैयार है, लेकिन टेस्ट जनरेटर में सेव नहीं हो पाया। पेज रीलोड करके Confirm दोबारा दबाइए: "
+          "नया पेपर नहीं बनेगा, सिर्फ़ यही सेव होगा।",
+    "hinglish": "Aapka paper yahan chat mein taiyaar hai, lekin Test Generator mein save nahi ho paya. Page reload karke "
+                "Confirm dobara dabaiye: naya paper nahi banega, sirf yahi save hoga.",
+}
+_NOT_SAVED_SPEECH = {
+    "en": "Your paper is ready in the chat, but it is not saved yet.",
+    "hi": "आपका पेपर चैट में तैयार है, पर अभी सेव नहीं हुआ।",
+    "hinglish": "Paper chat mein taiyaar hai, par abhi save nahi hua.",
+}
+
 _NOT_FOUND = {
     "en": ("I could not find that chapter.", "Did you mean: {items}?",
            "Please tell me the chapter name again."),
@@ -215,6 +229,14 @@ def ready_text(lang: str) -> str:
 
 def ready_speech(lang: str) -> str:
     return _READY_SPEECH[_lang(lang)]
+
+
+def not_saved_text(lang: str) -> str:
+    return _NOT_SAVED_TEXT[_lang(lang)]
+
+
+def not_saved_speech(lang: str) -> str:
+    return _NOT_SAVED_SPEECH[_lang(lang)]
 
 
 def not_found_text(suggestions: Iterable[str] | None, lang: str) -> str:
