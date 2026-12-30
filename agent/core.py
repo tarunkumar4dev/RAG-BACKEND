@@ -12,6 +12,7 @@ import os
 import random
 import re
 import threading
+import traceback
 from collections import OrderedDict, deque
 from concurrent.futures import ThreadPoolExecutor, TimeoutError as FutureTimeout
 import time
@@ -138,6 +139,13 @@ class DataUnavailable(Exception):
 _plog = logging.getLogger("agent.provider")
 
 
+def log_crash(where: str, e: Exception) -> None:
+    """Type and place only: exception messages can carry names from the data."""
+    frame = traceback.extract_tb(e.__traceback__)[-1:]
+    at = f"{os.path.basename(frame[0].filename)}:{frame[0].lineno}" if frame else "?"
+    logging.getLogger("agent.core").error("%s failed: %s at %s", where, type(e).__name__, at)
+
+
 class ProviderFailed(Exception):
     def __init__(self, cause: Exception, retryable: bool):
         super().__init__(type(cause).__name__)
@@ -187,6 +195,27 @@ def close_turn(msgs: list[dict]) -> list[dict]:
         out.pop()
     if not out or out[-1].get("role") != "assistant":
         out.append({"role": "assistant", "text": "[stopped by the user]", "tool_calls": []})
+    return out
+
+
+def repair_history(msgs: list[dict]) -> list[dict]:
+    """Providers reject the WHOLE request (400) when an assistant tool call has no result, so one turn that died between
+    the two would break every later message of that chat. Such a call is dropped, as is a result with no call."""
+    out: list[dict] = []
+    i = 0
+    while i < len(msgs):
+        m = msgs[i]
+        if m.get("role") == "assistant" and m.get("tool_calls"):
+            ids = {tc["id"] for tc in m["tool_calls"]}
+            nxt = msgs[i + 1] if i + 1 < len(msgs) else {}
+            if nxt.get("role") == "tool" and ids <= {r["id"] for r in nxt["results"]}:
+                out += [m, {**nxt, "results": [r for r in nxt["results"] if r["id"] in ids]}]
+                i += 2
+                continue
+            out.append({**m, "text": m.get("text") or "[incomplete reply]", "tool_calls": []})
+        elif m.get("role") != "tool":
+            out.append(m)
+        i += 1
     return out
 
 
@@ -335,8 +364,9 @@ class Agent:
         if name == "resolve_entity" and st == "ambiguous":
             return [self.ev("clarify", question="Kaun sa? / Which one?", chips=clarify_chips(res["matches"][:5]))]
         if name == "list_chapters" and st == "ok" and res.get("chapters"):
-            return [self.ev("clarify", question="Kaun sa chapter? / Which chapter?",
-                            chips=[{"label": c, "value": c, "hint": None} for c in res["chapters"][:12]])]
+            more = " Naam ya number bhi bol sakte hain." if len(res["chapters"]) > 5 else ""
+            return [self.ev("clarify", question="Kaun sa chapter? / Which chapter?" + more,
+                            chips=[{"label": c, "value": c, "hint": None} for c in res["chapters"][:5]])]   # contract max
         if name == "open_feature" and st == "ok":  # navigation only: the frontend executes registry keys, never URLs
             return [self.ev("ui_action", action="navigate", route_key=res["route_key"], params=res.get("params") or {},
                             label=(res.get("label") or {}).get("hi"))]
@@ -1009,8 +1039,12 @@ class Agent:
             while out:  # the tool's own events (paper tools emit from the worker) go first
                 yield out.popleft()
             if self._read_tool(c.name):
-                for e in self._ui_events(c.name, res):
-                    yield e
+                try:
+                    cards = self._ui_events(c.name, res)
+                except Exception as e:  # noqa: BLE001  a card that cannot be drawn must not lose the answer
+                    log_crash(f"card for {c.name}", e)
+                    cards = []
+                yield from cards
             ok = res.get("status") not in ("error", "invalid_args", "timeout", "db_unavailable")
             yield self.ev("thinking_status", key=f"tool.{c.name}",
                           params={"phase": "done", "ms": int((time.time() - ts) * 1000), "ok": ok})
@@ -1100,11 +1134,12 @@ class Agent:
                           message=(MSG_PROVIDER_BUSY if pf.retryable else MSG_PROVIDER_FAILED) +
                           f" ({type(pf.cause).__name__})", partial={"tools_used": self.tools_used})
         except Exception as e:  # internal error -> structured error, never a stack trace
+            log_crash("agent turn", e)
             while out:
                 yield out.popleft()
             yield self.ev("error", code="provider_error" if _is_provider_error(e) else "internal",
                           message=type(e).__name__, partial={"tools_used": self.tools_used})
-        self.history = msgs
+        self.history = repair_history(msgs)   # a turn that stopped between a tool call and its result
         yield from self._audio_flush(out)
         yield self.ev("final", session_id=self.session_id, cancelled=self.cancelled,
                       usage={"tokens_in": self.tokens[0], "tokens_out": self.tokens[1],

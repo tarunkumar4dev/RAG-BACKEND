@@ -23,7 +23,7 @@ from .api_v2 import own_session
 from .api_models import MetaResponse, RateLimitDetail, RateLimitResponse
 from .auth import check_dev_mode_safe, dev_mode_enabled, get_identity, get_session
 from .mode import READ_ONLY_MESSAGE, check_modes, real_mode
-from .core import CONFIRM_USER_TEXT, Agent, ConfirmError
+from .core import CONFIRM_USER_TEXT, Agent, ConfirmError, repair_history
 from .db import connect
 from .llm import fast_provider_for, get_provider, voice_provider
 from .rate_limit import check_institute_budget, check_user_rate, record_tokens
@@ -60,7 +60,7 @@ def build_history(messages: list[dict]) -> list[dict]:
     out = out[-HISTORY_MESSAGES:]
     while out and out[0].get("role") != "user":  # never start mid tool-exchange
         out.pop(0)
-    return out
+    return repair_history(out)   # chats already stored with an unanswered tool call work again
 
 
 def _sse(ev: dict) -> str:
