@@ -769,12 +769,15 @@ def _edit_marks(c: _Caller, sheet_id: str, body: MarkEdit) -> dict:
         if paper_max and final > paper_max:
             final = paper_max              # grace is lowered, earned never cut (same rule as the DB trigger)
         fields["final_marks"] = final    # already approved -> the approved marks follow the change
-    try:                                 # teacher_edited needs the migration; work before and after it is run
-        with_retry(lambda: c.db.table("check_sheets").update({**fields, "teacher_edited": True})
+    # Service-role write: ai_result and final_marks are not client-writable (migration 55 design).
+    # Ownership was verified by the RLS-guarded SELECT above.
+    admin = get_supabase_admin()
+    try:
+        with_retry(lambda: admin.table("check_sheets").update({**fields, "teacher_edited": True})
                    .eq("id", sheet_id).execute())
-    except Exception as e:               # noqa: BLE001 - column not there yet: the edit itself must still land
+    except Exception as e:
         logger.warning(f"[teacher-edit] teacher_edited not stored ({type(e).__name__}); migration not run yet")
-        with_retry(lambda: c.db.table("check_sheets").update(fields).eq("id", sheet_id).execute())
+        with_retry(lambda: admin.table("check_sheets").update(fields).eq("id", sheet_id).execute())
     return {**edited, "new_total": total, "teacher_edited": True}
 
 
