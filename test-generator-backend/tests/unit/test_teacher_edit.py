@@ -175,9 +175,11 @@ class _DB:
         return _Chain(self, name)
 
 
-def _caller(sheet_row):
+def _caller(sheet_row, monkeypatch=None):
     from types import SimpleNamespace
     db = _DB({"check_sheets": [sheet_row], "check_sessions": [{"id": "s1", "rubric": None}]})
+    if monkeypatch is not None:
+        monkeypatch.setattr("app.routers.copy_checker_router.get_supabase_admin", lambda: db)
     return SimpleNamespace(db=db, user=SimpleNamespace(id="t1")), db
 
 
@@ -189,7 +191,7 @@ def _sheet(status="checked"):
 def test_route_does_not_overwrite_ai_marks(monkeypatch):
     monkeypatch.setenv("CHECKER_TEACHER_EDIT", "on")
     from app.routers.copy_checker_router import MarkEdit, _edit_marks
-    c, db = _caller(_sheet())
+    c, db = _caller(_sheet(), monkeypatch)
     out = _edit_marks(c, "sh1", MarkEdit(question_label="Q1", teacher_marks=2.5, reason="ok"))
     payload = db.updates[0][1]
     assert "ai_marks" not in payload                      # the AI's own total is left alone
@@ -201,7 +203,7 @@ def test_route_does_not_overwrite_ai_marks(monkeypatch):
 def test_route_sets_final_marks_on_an_approved_sheet(monkeypatch):
     monkeypatch.setenv("CHECKER_TEACHER_EDIT", "on")
     from app.routers.copy_checker_router import MarkEdit, _edit_marks
-    c, db = _caller(_sheet("approved"))
+    c, db = _caller(_sheet("approved"), monkeypatch)
     _edit_marks(c, "sh1", MarkEdit(question_label="Q1", teacher_marks=2.5))
     payload = db.updates[0][1]
     assert payload["final_marks"] == 21.5 and "ai_marks" not in payload
@@ -221,7 +223,7 @@ def test_both_routes_write_teacher_marks_and_differ_only_on_equal_marks(monkeypa
                   if g["q_no"] == "2")
     assert "teacher_marks" not in old_gq                  # old route: override removed
 
-    c_new, _ = _caller(_sheet())
+    c_new, _ = _caller(_sheet(), monkeypatch)
     _edit_marks(c_new, "sh1", MarkEdit(question_label="Q2", teacher_marks=6.0))
     new_gq = next(g for g in c_new.db.rows["check_sheets"][0]["ai_result"]["graded_questions"]
                   if g["q_no"] == "2")
@@ -246,7 +248,7 @@ def test_edit_approved_graced_copy_includes_grace_in_final(monkeypatch):
     grace disappeared from the displayed total."""
     monkeypatch.setenv("CHECKER_TEACHER_EDIT", "on")
     from app.routers.copy_checker_router import MarkEdit, _edit_marks
-    c, db = _caller(_sheet_grace(grace=2, sheet_max=30))
+    c, db = _caller(_sheet_grace(grace=2, sheet_max=30), monkeypatch)
     out = _edit_marks(c, "sh1", MarkEdit(question_label="Q1", teacher_marks=2.5, reason="fix"))
     payload = db.updates[0][1]
     teacher_total = out["new_total"]                           # 2.5 + 6 + 1 + 12 = 21.5
@@ -259,13 +261,13 @@ def test_edit_approved_graced_copy_caps_at_paper_max(monkeypatch):
     """If earned + grace would exceed the paper's max, final_marks is capped at max (grace reduced)."""
     monkeypatch.setenv("CHECKER_TEACHER_EDIT", "on")
     from app.routers.copy_checker_router import MarkEdit, _edit_marks
-    c, db = _caller(_sheet_grace(grace=5, sheet_max=30))       # grace=5, so if earned=28 → 33 > 30 → cap
+    c, db = _caller(_sheet_grace(grace=5, sheet_max=30), monkeypatch)   # grace=5, so if earned=28 → 33 > 30 → cap
     # Edit Q4 from 12 → 16 → earned = 1 + 6 + 1 + 16 = 24;  24 + 5 = 29 ≤ 30 → no cap
     _edit_marks(c, "sh1", MarkEdit(question_label="Q4", teacher_marks=16))
     assert db.updates[0][1]["final_marks"] == 29.0
     # Now make earned = 27 by editing Q1 → 4:  4 + 6 + 1 + 16 = 27;  27 + 5 = 32 > 30 → capped
     c2, db2 = _caller({**_sheet_grace(grace=5, sheet_max=30),
-                        "ai_result": db.updates[0][1]["ai_result"]})
+                        "ai_result": db.updates[0][1]["ai_result"]}, monkeypatch)
     _edit_marks(c2, "sh1", MarkEdit(question_label="Q1", teacher_marks=4))
     assert db2.updates[0][1]["final_marks"] == 30.0
 
@@ -274,7 +276,7 @@ def test_edit_approved_no_grace_keeps_today_behaviour(monkeypatch):
     """An approved copy with no grace still gets final_marks = teacher_total (unchanged from before)."""
     monkeypatch.setenv("CHECKER_TEACHER_EDIT", "on")
     from app.routers.copy_checker_router import MarkEdit, _edit_marks
-    c, db = _caller({**_sheet("approved"), "grace_marks": 0, "max_marks": 30})
+    c, db = _caller({**_sheet("approved"), "grace_marks": 0, "max_marks": 30}, monkeypatch)
     _edit_marks(c, "sh1", MarkEdit(question_label="Q1", teacher_marks=2.5))
     assert db.updates[0][1]["final_marks"] == 21.5             # same as before the grace fix
 
@@ -309,7 +311,7 @@ def test_edit_route_raises_the_marked_copy_total_box(monkeypatch):
     before = copy_total(sheet, 30)["total"]
     assert before == 19.0                                    # 1 + 6 + 0 + 12
 
-    c, db = _caller(sheet)
+    c, db = _caller(sheet, monkeypatch)
     out = _edit_marks(c, "sh1", MarkEdit(question_label="Q3", teacher_marks=2.0, reason="answer was correct"))
     assert out["new_total"] == 21.0                          # 1 + 6 + 2 + 12
 
