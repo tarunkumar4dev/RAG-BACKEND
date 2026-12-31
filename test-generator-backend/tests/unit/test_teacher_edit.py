@@ -287,3 +287,32 @@ def test_old_route_approved_graced_copy_includes_grace(monkeypatch):
     payload = db.updates[0][1]
     # teacher_total = 2.5 + 6 + 1 + 12 = 21.5; final = 21.5 + 2 = 23.5
     assert payload["final_marks"] == 23.5
+
+
+# ── end to end: edit route -> the number printed in the marked-copy total box ──────────────────────
+
+def test_edit_route_raises_the_marked_copy_total_box(monkeypatch):
+    """The teacher's worry, proven in one flow: the model gives a question 0, the teacher edits it to 2
+    through the edit-marks route, and the total box on the downloadable marked copy goes up by exactly 2.
+    copy_total() is the same number the PDF prints and the parent marksheet (final_marks) uses."""
+    monkeypatch.setenv("CHECKER_TEACHER_EDIT", "on")
+    from app.routers.copy_checker_router import MarkEdit, _edit_marks
+    from app.services.answer_checker.marked_copy import copy_total
+
+    sheet = {"id": "sh1", "session_id": "s1", "status": "checked", "ai_marks": 19.0, "final_marks": None,
+             "max_marks": 30, "grace_marks": 0, "student_name": "X", "roll_no": "1",
+             "ai_result": {"max_marks": 30, "total_marks_awarded": 19, "graded_questions": [
+                 {"q_no": "1", "max_marks": 4, "marks_awarded": 1.0, "counted": True},
+                 {"q_no": "2", "max_marks": 6, "marks_awarded": 6.0, "counted": True},
+                 {"q_no": "3", "max_marks": 4, "marks_awarded": 0.0, "counted": True},  # model gave 0
+                 {"q_no": "4", "max_marks": 16, "marks_awarded": 12.0, "counted": True}]}}
+    before = copy_total(sheet, 30)["total"]
+    assert before == 19.0                                    # 1 + 6 + 0 + 12
+
+    c, db = _caller(sheet)
+    out = _edit_marks(c, "sh1", MarkEdit(question_label="Q3", teacher_marks=2.0, reason="answer was correct"))
+    assert out["new_total"] == 21.0                          # 1 + 6 + 2 + 12
+
+    saved = db.updates[0][1]["ai_result"]                    # what the sheet now stores
+    after = copy_total({**sheet, "ai_result": saved}, 30)["total"]
+    assert after == before + 2                               # the edit shows in the total box, exactly +2
